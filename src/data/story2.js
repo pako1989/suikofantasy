@@ -5,7 +5,7 @@ import { T } from '../util.js';
 import { STORY, D, F, set, talk, turns, dentro, accanto, congeda } from './story.js';
 import { voto, candele, votoNpc } from './voto.js';
 // Come D, ma salta le battute dei compagni che non sono stati reclutati
-export const G = (C, txt, o) => D(C, txt.split('\n').filter(l => { const w = l.trim().split(/[\s|]/)[0]; return !CHARS[w] || w === 'aren' || dentro(w) || (o && o[w]); }).join('\n'), o);
+export const G = (C, txt, o) => D(C, txt.split('\n').filter(l => { const w = l.trim().split(/[\s|]/)[0]; return !CHARS[w] || w === 'aren' || w === 'ilaria' || dentro(w) || (o && o[w]); }).join('\n'), o);
 const cel = () => S.flags.salvata === 'celeste', lvl = () => Math.max(8, S.roster.aren.lv);
 const tappa = () => F('fine2') ? 'fine' : F('piano') ? 'piano' : F('serata') ? 'serata' : F('evasione') ? 'evasione' : F('portoOk') ? 'porto' : 'inizio';
 // Da solo sulla mappa: il resto del gruppo passeggia per la base

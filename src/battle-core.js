@@ -10,7 +10,7 @@ export class Core {
     this.diff = diff(); this.cnt = {}; this.fasi = [...(f.fasi || [])]; const tutti = [...f.foes, ...this.fasi.flatMap(q => q.foes || [])]; this.many = id => tutti.filter(q => q[0] === id).length > 1; for (const q of f.foes) this.foe(...q);
     for (const u of this.units) u.at = 420 / u.vel * (.6 + this.rand() * .5) + (o.back && u.side ? 26 : 0); this.bonus = [0, 0, 0, 0].concat(Array.from({ length: 8 }, () => this.rollBonus()));
   }
-  foe(id, x, y) { const e = { ...ENEMIES[id] }, n = this.cnt[id] = (this.cnt[id] || 0) + 1; if (!this.f.tut) e.pv = Math.round(e.pv * this.diff.pv); const u = { ...e, id: id + n, kind: id, name: e.name + (this.many(id) ? ' ' + 'ABCDEF'[n - 1] : ''), side: 1, x, y, maxPv: e.pv, ps: 0, pe: 0, st: {}, foe: 1, el: null, big: !!e.big }; this.units.push(u); return u; }
+  foe(id, x, y) { const e = { ...ENEMIES[id] }, n = this.cnt[id] = (this.cnt[id] || 0) + 1; if (!this.f.tut) { if (S.flags.plus) this.cresce(e); e.pv = Math.round(e.pv * this.diff.pv); } const u = { ...e, id: id + n, kind: id, name: e.name + (this.many(id) ? ' ' + 'ABCDEF'[n - 1] : ''), side: 1, x, y, maxPv: e.pv, ps: 0, pe: 0, st: {}, foe: 1, el: null, big: !!e.big }; this.units.push(u); return u; }
   // Svolte di uno scontro: scattano quando il capo scende sotto una soglia (at) o quando sono caduti abbastanza nemici (caduti)
   svolte(ev) {
     for (;;) {
@@ -21,6 +21,8 @@ export class Core {
     }
   }
   libera(x, y) { let b = null, bd = 99; for (let j = 0; j < GH; j++) for (let i = 4; i < GW; i++) if (!this.taken(i, j)) { const d = Math.hypot(i - x, j - y); if (d < bd) { bd = d; b = { x: i, y: j }; } } return b; }
+  // Nuova partita +: i nemici salgono al livello del gruppo, seguendo la crescita media dei nemici del gioco
+  cresce(e) { const L = Math.round(S.party.reduce((a, k) => a + S.roster[k].lv, 0) / S.party.length), l = e.lv || 1; if (L <= l) return; const k = f => f(L) / f(l), pv = k(x => 40 + 24 * x), at = k(x => 16 + 4.1 * x), di = k(x => 7 + 1.55 * x); e.pv = Math.round(e.pv * pv); for (const s of ['atk', 'mag']) if (e[s]) e[s] = Math.round(e[s] * at); for (const s of ['dif', 'res']) if (e[s]) e[s] = Math.round(e[s] * di); e.vel = Math.round(e.vel * k(x => 12 + .3 * x)); e.xp = Math.round(e.xp * k(x => 8 + 6 * x + .4 * x * x)); e.lv = L; }
   rollBonus() { const r = this.rand(); return r < .1 ? 'crit' : r < .2 ? 'cura' : r < .3 ? 'spirito' : 0; }
   alive(side) { return this.units.filter(u => u.pv > 0 && (side === undefined || u.side === side)); }
   at(x, y) { return this.units.find(u => u.pv > 0 && u.x === x && u.y === y); }
