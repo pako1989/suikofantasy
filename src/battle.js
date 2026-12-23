@@ -69,7 +69,9 @@ export class Battle {
   full(f) { return f && opts.anim && (!auto.on || auto.slow); }
   async walk(u, path) { if (auto.on && !auto.slow) { u.v.x = cx(u); u.v.y = cy(u); return; } const v = u.v; for (const [x, y] of path) { const X = cx(u, x), Y = cy(u, y); if (Math.abs(X - v.x) > 1) v.flip = X < v.x; v.run = 1; await this.tween(.09, k => { v.x = lerp(v.sx, X, k); v.y = lerp(v.sy, Y, k); }, () => { v.sx = v.x; v.sy = v.y; }); } v.run = 0; v.flip = !!u.side; }
   tween(d, f, init) { init?.(); if (auto.on && !auto.slow) { f(1); return; } return new Promise(r => { this.tw ||= []; this.tw.push({ t: 0, d, f, r }); }); }
-  float(u, s, c) { this.floatAt(u.v.x + (Math.random() - .5) * 12, u.v.y - (u.big ? 60 : 34), s, c); } floatAt(x, y, s, c = '') { if (auto.on && !auto.slow) return; const p = this.g.r.toScreen(x, y); const e = el('div', 'fl ' + c, s, this.root); e.style.left = p[0] + 'px'; e.style.top = p[1] + 'px'; setTimeout(() => e.remove(), 1050); }
+  // Le scritte ravvicinate sulla stessa figura si impilano invece di coprirsi
+  float(u, s, c) { const v = u.v, now = performance.now(); v.pila = now - (v.pilaT || 0) < 650 ? (v.pila + 1) % 4 : 0; v.pilaT = now; this.floatAt(v.x + (Math.random() - .5) * 8, v.y - (u.big ? 60 : 34) + v.pila * 11, s, c); }
+  floatAt(x, y, s, c = '') { if (auto.on && !auto.slow) return; const p = this.g.r.toScreen(x, y); const e = el('div', 'fl ' + c, s, this.root); e.style.left = p[0] + 'px'; e.style.top = p[1] + 'px'; setTimeout(() => e.remove(), 1050); }
   async cry(names, title) { if (auto.on && !auto.slow) return; Audio.sfx('riso'); const g = el('div', '#grido', `<div class="st"></div>${names.map(n => `<img alt="" src="${portraitURL(n, 'd')}">`).join('')}<h2>${title}</h2>`, this.root); await this.w(1150); g.remove(); }
   async zoom(v) { this.zoomT = v; }
   async play(evs) {

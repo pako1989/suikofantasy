@@ -44,18 +44,18 @@ Object.assign(ITEMS, {
   zuppa: { name: 'Zuppa della Casa', key: 1, d: 'Profuma di rosmarino e di sonno profondo.' }, alfiere: { name: 'Alfiere Nero', key: 1, d: 'Un pezzo degli scacchi di Ilaria. Consumato da una parte sola.' },
 });
 Object.assign(ENEMIES, {
-  lupoB: { name: 'Lupo di Vetro', spr: 'lupoB', lv: 9, pv: 190, atk: 43, dif: 22, mag: 20, res: 18, vel: 17, mov: 5, rng: 1, xp: 82, gold: 34, sk: [['morso', .35]], weak: 'fuoco', drop: ['pozione2', .25] },
-  civetta: { name: 'Civetta Brinata', spr: 'civetta', fly: 1, lv: 9, pv: 140, atk: 34, dif: 18, mag: 38, res: 28, vel: 19, mov: 5, rng: 3, magA: 1, xp: 78, gold: 32, sk: [['piumagelo', .4]], weak: 'vento', drop: ['tisana', .3] },
-  cervo: { name: 'Cervo di Cristallo', spr: 'cervo', lv: 10, pv: 280, atk: 48, dif: 28, mag: 30, res: 24, vel: 14, mov: 4, rng: 1, xp: 112, gold: 46, sk: [['corna', .4]], weak: 'fuoco', drop: ['tisana2', .15] },
-  segugio: { name: 'Segugio a Vapore', spr: 'segugio', lv: 10, pv: 210, atk: 46, dif: 30, mag: 18, res: 16, vel: 18, mov: 5, rng: 1, xp: 96, gold: 52, sk: [['morso', .25], ['vapore', .25]], weak: 'acqua', drop: ['grappa', .15] },
-  corazza: { name: 'Corazza Imperiale', spr: 'corazza', lv: 11, pv: 420, atk: 54, dif: 38, mag: 20, res: 18, vel: 10, mov: 3, rng: 1, xp: 170, gold: 95, sk: [['stantuffo', .35], ['vapore', .25]], weak: 'acqua', drop: ['pozione3', .3] },
-  mercenario: { name: 'Mercenario', look: 'mercenario', lv: 10, pv: 230, atk: 47, dif: 29, mag: 12, res: 20, vel: 14, mov: 4, rng: 2, xp: 100, gold: 70, sk: [['fendin', .35]], weak: 'fuoco', drop: ['pozione2', .35] },
-  tiratore: { name: 'Tiratore', look: 'tiratore', lv: 10, pv: 180, atk: 46, dif: 22, mag: 12, res: 20, vel: 16, mov: 3, rng: 5, xp: 96, gold: 66, sk: [['tiro', .35]], weak: 'terra', drop: ['pozione2', .3] },
-  carceriere: { name: 'Carceriere', look: 'carceriere', lv: 11, pv: 300, atk: 50, dif: 32, mag: 12, res: 18, vel: 11, mov: 3, rng: 1, xp: 118, gold: 80, sk: [['fendin', .3], ['ordine', .2]], weak: 'vento', drop: ['grappa', .2] },
-  esattore: { name: 'Esattore Cardo', look: 'gabelliere', boss: 1, lv: 12, pv: 1350, atk: 42, dif: 28, mag: 46, res: 30, vel: 16, mov: 3, rng: 4, magA: 1, xp: 420, gold: 400, sk: [['sigillo', .35], ['mora', .45]], weak: 'fuoco', drop: ['stivali', 1] },
-  lanciere2: { name: 'Lanciere d\'Inverno', look: 'imperiale', lv: 12, pv: 270, atk: 52, dif: 33, mag: 12, res: 22, vel: 15, mov: 4, rng: 2, xp: 132, gold: 72, sk: [['fendin', .35]], weak: 'fuoco', drop: ['pozione2', .35] },
-  incendiario2: { name: 'Artigliere', look: 'magoimp', lv: 12, pv: 200, atk: 18, dif: 24, mag: 50, res: 34, vel: 13, mov: 3, rng: 4, magA: 1, xp: 138, gold: 78, sk: [['palla', .6]], weak: 'acqua', drop: ['tisana2', .25] },
-  mietitore: { name: 'Mietitore', spr: 'mietitore', boss: 1, big: 1, lv: 14, pv: 3100, atk: 56, dif: 34, mag: 48, res: 26, vel: 15, mov: 2, rng: 2, xp: 900, gold: 700, sk: [['raccolto', .38], ['falciata', .5], ['pressione', .12]], weak: 'acqua', drop: ['pozione3', 1] },
+  lupoB: { name: 'Lupo di Vetro', spr: 'lupoB', lv: 9, pv: 230, atk: 58, dif: 22, mag: 27, res: 18, vel: 17, mov: 5, rng: 1, xp: 82, gold: 34, sk: [['morso', .35]], weak: 'fuoco', drop: ['pozione2', .25] },
+  civetta: { name: 'Civetta Brinata', spr: 'civetta', fly: 1, lv: 9, pv: 170, atk: 46, dif: 18, mag: 51, res: 28, vel: 19, mov: 5, rng: 3, magA: 1, xp: 78, gold: 32, sk: [['piumagelo', .4]], weak: 'vento', drop: ['tisana', .3] },
+  cervo: { name: 'Cervo di Cristallo', spr: 'cervo', lv: 10, pv: 340, atk: 65, dif: 28, mag: 40, res: 24, vel: 14, mov: 4, rng: 1, xp: 112, gold: 46, sk: [['corna', .4]], weak: 'fuoco', drop: ['tisana2', .15] },
+  segugio: { name: 'Segugio a Vapore', spr: 'segugio', lv: 10, pv: 250, atk: 62, dif: 30, mag: 24, res: 16, vel: 18, mov: 5, rng: 1, xp: 96, gold: 52, sk: [['morso', .25], ['vapore', .25]], weak: 'acqua', drop: ['grappa', .15] },
+  corazza: { name: 'Corazza Imperiale', spr: 'corazza', lv: 11, pv: 480, atk: 68, dif: 38, mag: 25, res: 18, vel: 10, mov: 3, rng: 1, xp: 170, gold: 95, sk: [['stantuffo', .35], ['vapore', .25]], weak: 'acqua', drop: ['pozione3', .3] },
+  mercenario: { name: 'Mercenario', look: 'mercenario', lv: 10, pv: 280, atk: 63, dif: 29, mag: 16, res: 20, vel: 14, mov: 4, rng: 2, xp: 100, gold: 70, sk: [['fendin', .35]], weak: 'fuoco', drop: ['pozione2', .35] },
+  tiratore: { name: 'Tiratore', look: 'tiratore', lv: 10, pv: 220, atk: 62, dif: 22, mag: 16, res: 20, vel: 16, mov: 3, rng: 5, xp: 96, gold: 66, sk: [['tiro', .35]], weak: 'terra', drop: ['pozione2', .3] },
+  carceriere: { name: 'Carceriere', look: 'carceriere', lv: 11, pv: 360, atk: 68, dif: 32, mag: 16, res: 18, vel: 11, mov: 3, rng: 1, xp: 118, gold: 80, sk: [['fendin', .3], ['ordine', .2]], weak: 'vento', drop: ['grappa', .2] },
+  esattore: { name: 'Esattore Cardo', look: 'gabelliere', boss: 1, lv: 12, pv: 1450, atk: 50, dif: 28, mag: 54, res: 30, vel: 16, mov: 3, rng: 4, magA: 1, xp: 420, gold: 400, sk: [['sigillo', .35], ['mora', .45]], weak: 'fuoco', drop: ['stivali', 1] },
+  lanciere2: { name: 'Lanciere d\'Inverno', look: 'imperiale', lv: 12, pv: 320, atk: 70, dif: 33, mag: 16, res: 22, vel: 15, mov: 4, rng: 2, xp: 132, gold: 72, sk: [['fendin', .35]], weak: 'fuoco', drop: ['pozione2', .35] },
+  incendiario2: { name: 'Artigliere', look: 'magoimp', lv: 12, pv: 240, atk: 24, dif: 24, mag: 68, res: 34, vel: 13, mov: 3, rng: 4, magA: 1, xp: 138, gold: 78, sk: [['palla', .6]], weak: 'acqua', drop: ['tisana2', .25] },
+  mietitore: { name: 'Mietitore', spr: 'mietitore', boss: 1, big: 1, lv: 14, pv: 3720, atk: 78, dif: 34, mag: 67, res: 26, vel: 15, mov: 2, rng: 2, xp: 900, gold: 700, sk: [['raccolto', .38], ['falciata', .5], ['pressione', .12]], weak: 'acqua', drop: ['pozione3', 1] },
 });
 ENEMIES.guardiano.big = 1;
 Object.assign(FIGHTS, {
