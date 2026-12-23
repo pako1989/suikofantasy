@@ -17,7 +17,7 @@ export class Battle {
     for (const u of this.core.units) { const v = u.v = { u, look: u.look, sp: null, fr: 'idle', flip: !!u.side, a: 1, fl: 0, z: 0, blob: u.big ? 96 : 26, an: Math.random() * 6 }; v.x = cx(u); v.y = cy(u); v.x0 = v.x; if (u.spr) v.cre = u.spr; v.fly = u.fly; v.x += u.side ? 90 : -90; v.in = 1; }
     this.ents = this.core.units.map(u => u.v); this.dom();
   }
-  dom() { this.root = el('div', '#bat', '', ui.root); this.dT = el('div', '#turni', '', this.root); this.dS = el('div', '#squad', '', this.root); this.dC = el('div', '#cmd hide', '', this.root); this.dL = el('div', '#lista win hide', '', this.root); this.dI = el('div', '#info win hide', '', this.root); if (this.core.units.some(u => u.boss)) { this.dB = el('div', '#hpboss', '', this.root); this.dT.style.paddingBottom = '14px'; } this.refresh(); }
+  dom() { this.root = el('div', '#bat', '', ui.root); this.dT = el('div', '#turni', '', this.root); this.dS = el('div', '#squad', '', this.root); this.dC = el('div', '#cmd hide', '', this.root); this.dL = el('div', '#lista win hide', '', this.root); this.dI = el('div', '#info win hide', '', this.root); if (this.core.units.some(u => u.boss)) { this.root.className = 'boss'; this.dB = el('div', '#hpboss', '', this.root); this.dT.style.paddingBottom = '14px'; } this.refresh(); }
   icon(u) { return u.look ? portraitURL(u.look) : this.g.creIcon(u.spr); }
   refresh() {
     const q = this.core.queue(innerWidth < 520 ? 8 : 10); const cur = this.cur; const L = cur ? [{ u: cur, bonus: this.core.turnBonus }, ...q] : q;
