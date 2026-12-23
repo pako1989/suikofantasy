@@ -2,7 +2,7 @@
 
 Un gioco di ruolo a turni in italiano, da giocare nel browser del telefono o del computer. Questa versione contiene il **capitolo 1**.
 
-Grafica, musica ed effetti sono originali e vengono generati dal codice all'avvio. Non servono installazioni né librerie.
+Grafica, musica ed effetti sono originali. La grafica e gli effetti sonori vengono generati dal codice, i brani sono file già pronti in `audio/`. Non servono installazioni né librerie per giocare.
 
 ## Come si gioca
 
