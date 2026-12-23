@@ -1,0 +1,75 @@
+// Avvio, ciclo principale, titolo e passaggio fra esplorazione e combattimento
+import { Renderer } from './gl.js';
+import { buildAtlas } from './assets.js';
+import { Stage } from './scene.js';
+import { World } from './world.js';
+import { Battle } from './battle.js';
+import { Duel } from './duel.js';
+import { MAPS } from './data/maps.js';
+import { FIGHTS, ENEMIES } from './data/chars.js';
+import { STORY } from './data/story.js';
+import { S, newGame, addMember, load, peek, save, opts, healAll } from './state.js';
+import { Input, initInput } from './input.js';
+import { ui, el, auto } from './ui.js';
+import { Audio } from './audio.js';
+import { openMenu, menuOpen, openShop, opzioni } from './menu.js';
+import { T, wait, clamp } from './util.js';
+const $ = s => document.querySelector(s);
+const g = { mode: 'title', shakeK: opts.shake, autoK: 3, r: null, atlas: null, world: null, battleV: null, fadeV: 1, icons: {} };
+g.quality = () => { const k = Math.min(opts.q, g.autoK); if (g.r.k !== k) { g.r.k = k; g.r.resize(); } };
+g.fade = (v, ms = 400) => { const f = g.r.post.fade, a = f[3]; if (!ms || auto.on) { f[3] = v; return Promise.resolve(); } return new Promise(res => { g.fd?.res(); g.fd = { a, v, t: 0, d: ms / 1000, res }; }); };
+g.flash = (v = .8) => { g.r.post.flash = Math.max(g.r.post.flash || 0, v * (opts.shake ? 1 : .3)); };
+g.foeSprite = f => { const e = ENEMIES[FIGHTS[f].foes[0][0]]; return e.spr ? { cre: e.spr, fly: e.fly } : { look: e.look }; };
+g.creIcon = k => { if (g.icons[k]) return g.icons[k]; const e = g.atlas.get(k + ':idle'), c = document.createElement('canvas'), n = Math.max(e.w, e.h); c.width = c.height = n; const x = c.getContext('2d'), im = x.createImageData(e.w, e.h), A = g.atlas; for (let y = 0; y < e.h; y++) im.data.set(A.c.subarray(((e.y + y) * A.s + e.x) * 4, ((e.y + y) * A.s + e.x + e.w) * 4), y * e.w * 4); x.putImageData(im, (n - e.w) >> 1, (n - e.h) >> 1); return g.icons[k] = c.toDataURL(); };
+g.keep = () => { const h = g.world.hero; S.x = h.x / T - .5; S.y = h.y / T - .8; };
+// Un combattimento. Nelle scene di storia la sconfitta permette di riprovare subito.
+g.battle = async (id, o = {}) => {
+  const snap = JSON.stringify([S.roster, S.items, S.gold]);
+  for (;;) {
+    if (!o.quick) await g.fade(1, 260); const b = g.battleV = new Battle(g, id, o); g.mode = 'battle'; Input.on = false; ui.showHud(false); ui.bars(false); const r = await b.start(); 
+    if (r === 'lose' && !o.noretry) {
+      await g.fade(1, 500); const n = auto.on ? 0 : await ui.choose('Il gruppo è caduto.', ['Riprova lo scontro', 'Torna al titolo']); auto.lose?.(id); if (n === 1) { location.reload(); return new Promise(() => {}); } const [ro, it, go] = JSON.parse(snap); S.roster = ro; S.items = it; S.gold = go; healAll(); continue;
+    }
+    g.mode = 'world'; g.battleV = null; await g.fade(1, 200); if (!o.story) await g.fade(0, 280); return r;
+  }
+};
+g.duel = async (id, o) => { await g.fade(1, 260); const d = g.battleV = new Duel(g, id, o); g.mode = 'battle'; Input.on = false; const r = await d.start(); g.mode = 'world'; g.battleV = null; return r; };
+g.shop = (id) => openShop(g, id);
+g.theEnd = () => { auto.end?.(); if (auto.on) return; location.reload(); };
+// --- comandi ---
+g.okFn = () => { if (g.mode === 'world' && !menuOpen()) g.world.ok(); };
+g.menuFn = async () => { if (g.mode !== 'world') return; if (menuOpen()) { openMenu.close?.(); return; } if (g.world.lock) return; g.world.lock++; ui.showHud(false); await openMenu(g); g.world.lock--; ui.showHud(true); };
+// --- titolo ---
+function title() {
+  g.mode = 'title'; g.titleS = new Stage(g.r, g.atlas, MAPS.ponteluce); g.titleS.setEnv('tramonto'); Audio.music('titolo'); g.r.post.fade[3] = 1; g.fade(0, 1400);
+  const t = el('div', '#titolo', '<div class="logo"><small>Suikofantasy</small>Il Centesimo Rintocco</div>', ui.root), m = el('div', 'm', '', t); el('footer', '', 'Capitolo 1 · Con le cuffie è meglio', t);
+  const a = peek('auto'), s = peek('1'); const B = (n, f) => { const b = el('button', 'win', n, m); b.onclick = () => { Audio.sfx('ok'); f(); }; };
+  const go = async f => { m.style.pointerEvents = 'none'; await g.fade(1, 600); t.remove(); g.titleS.free(); g.titleS = null; g.mode = 'world'; f(); };
+  const resume = slot => go(async () => { load(slot); g.world.enter(S.map, S.x, S.y, S.dir); if (!g.world.lock) ui.showHud(true); g.fade(0, 500); });
+  if (a) B('Continua', () => resume('auto')); B('Nuova partita', async () => { if (a && await ui.choose('Iniziare da capo? Il salvataggio automatico verrà sostituito.', ['Annulla', 'Inizia da capo']) === 0) return; go(() => begin()); }); if (s) B('Carica', () => resume('1')); B('Opzioni', () => { const o = el('div', '#menu', '', ui.root); o.style.zIndex = 80; const n = el('nav', '', '<span style="flex:1"></span>', o); const x = el('button', 'x', 'Chiudi', n); const q = el('main', '', '', o); opzioni(g, q); x.onclick = () => o.remove(); });
+}
+function begin() { g.mode = 'world'; newGame(); addMember('aren', 1); g.world.enter('torre', 12, 15, 'up', true); return g.world.run(STORY.intro); }
+g.begin = begin;
+// --- ciclo ---
+let last = 0, slow = 0, seen = 0;
+function frame(t) {
+  requestAnimationFrame(frame); const raw = (t - last) / 1000; last = t; const dt = clamp(raw, 0, .05); g.tick(dt, true);
+  if (raw < .2) { seen++; slow = slow * .97 + raw * .03; if (seen > 150 && slow > .027 && g.autoK > 1 && !auto.on) { g.autoK = Math.min(g.autoK, g.r.k) - 1; g.autoK = Math.max(1, g.autoK); g.quality(); seen = 0; slow = .016; } }
+}
+g.tick = (dt, draw) => {
+  const r = g.r, p = r.post; r.time += dt; if (p.flash > 0) p.flash = Math.max(0, p.flash - dt * 2.6); if (g.fd) { const f = g.fd; f.t += dt; const k = clamp(f.t / f.d); p.fade[3] = f.a + (f.v - f.a) * k; if (k >= 1) { g.fd = null; f.res(); } }
+  Input.on = g.mode === 'world' && !!g.world.stage && !g.world.lock && !menuOpen();
+  if (g.mode === 'title' && g.titleS) { if (draw) { const s = g.titleS, x = 25 * T + Math.sin(r.time * .07) * 9 * T, y = 17 * T + Math.sin(r.time * .05) * 3 * T; r.begin(x, y, s.env); s.draw([], r.time, null); r.end(); } } else if (g.battleV) { g.battleV.update(dt); if (draw && g.battleV) g.battleV.draw(); } else if (g.world.stage) { g.world.update(dt); if (draw) g.world.draw(); }
+};
+async function start() {
+  const bar = $('#carica .barra i'), msg = $('#carica p'); let r; try { r = g.r = new Renderer($('#gioco')); } catch (e) { console.error(e); msg.textContent = 'Questo browser non supporta WebGL 2, che serve per la grafica del gioco. Prova con una versione recente di Chrome, Firefox o Safari.'; return; }
+  r.post = Object.assign({ fade: [0, 0, 0, 1], sepia: 0, wave: 0, flash: 0 }, r.post, { fade: [0, 0, 0, 1] }); g.quality(); g.atlas = await buildAtlas(k => { bar.style.width = k * 100 + '%'; }); g.atlas.tex = r.makeTex(g.atlas.s, g.atlas.s, g.atlas.c, g.atlas.n);
+  ui.init(); initInput($('#gioco'), ui.pad); g.world = new World(g); Input.onOk = g.okFn; Input.onMenu = g.menuFn; Input.tap = (x, y) => { if (g.battleV) g.battleV.tap(x, y); else if (g.mode === 'world') g.world.tap(x, y); }; ui.act.onclick = g.okFn; ui.bmenu.onclick = g.menuFn;
+  const wake = () => Audio.init(); for (const e of ['pointerdown', 'pointerup', 'keydown', 'touchend']) addEventListener(e, wake, { capture: true, passive: true });
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { r.resize(); g.world.stage && g.world.snap(); }, 120); }); addEventListener('contextmenu', e => e.preventDefault());
+  $('#gioco').addEventListener('webglcontextlost', e => { e.preventDefault(); ui.toast('Ricarico la grafica…'); setTimeout(() => location.reload(), 800); });
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+  $('#carica').style.opacity = 0; setTimeout(() => $('#carica').remove(), 600); if (location.hash !== '#prova') { title(); requestAnimationFrame(t => { last = t; frame(t); }); } window.ok = 1;
+}
+if (location.hash === '#prova') window.G = { g, S, auto, ui, MAPS, STORY, Input, T, save, load, Audio, wait };
+start();

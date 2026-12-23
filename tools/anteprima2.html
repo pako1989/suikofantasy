@@ -1,0 +1,6 @@
+<!doctype html><meta charset=utf8><body style="margin:0;background:#5d7a55"><script type=module>
+import {PROPS} from '../src/art/props.js'; import {CREATURES,creatureFrames} from '../src/art/creatures.js';
+const c=document.createElement('canvas'); c.width=960;c.height=780;c.style='image-rendering:pixelated;width:1920px';document.body.append(c);const g=c.getContext('2d');let x=0,y=0,rh=0;
+const put=p=>{if(x+p.w>c.width){x=0;y+=rh+2;rh=0}const t=document.createElement('canvas');t.width=p.w;t.height=p.h;t.getContext('2d').putImageData(new ImageData(p.c,p.w,p.h),0,0);g.drawImage(t,x,y);x+=p.w+2;rh=Math.max(rh,p.h)};
+for(const n of CREATURES){const f=creatureFrames(n);put(f.idle);put(f.hit)} for(const k in PROPS){try{put(PROPS[k]().p)}catch(e){console.log(k,e.message)}}
+</script>

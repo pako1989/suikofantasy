@@ -1,0 +1,39 @@
+// Interfaccia in HTML: dialoghi, scelte, avvisi. Testi nitidi e adatti a ogni schermo.
+import { portraitURL } from './art/portraits.js';
+import { LOOKS } from './data/looks.js';
+import { opts } from './state.js';
+import { wait } from './util.js';
+import { Audio } from './audio.js';
+export const auto = { on: false, pick: () => 0 }; // usato dalle prove automatiche
+const root = document.getElementById('ui');
+export const el = (tag, cls = '', html = '', parent) => { const e = document.createElement(tag); if (cls) { if (cls[0] === '#') { const [i, ...c] = cls.slice(1).split(' '); e.id = i; if (c.length) e.className = c.join(' '); } else e.className = cls; } if (html) e.innerHTML = html; parent?.append(e); return e; };
+export const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+export const ui = {
+  root, hud: null, adv: null, busy: false, log: [],
+  init() {
+    const h = this.hud = el('div', '#hud', '', root); this.pad = el('div', '#pad', '<i></i>', h); this.ob = el('div', '#ob win', '', h); this.bmenu = el('button', '#bmenu win', '<svg viewBox="0 0 24 24" fill="none" stroke="#e8c477" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>', h); this.bmenu.setAttribute('aria-label', 'Menu'); this.act = el('button', '#act win', 'Azione', h); this.hint = el('div', '#hint win hide', '', h); this.toasts = el('div', '#toasts', '', root); h.classList.add('hide');
+  },
+  showHud(v) { this.hud.classList.toggle('hide', !v); }, bars(v) { root.classList.toggle('bars', v); },
+  objective(t) { this.ob.innerHTML = t ? `<b>Obiettivo</b>${esc(t)}` : ''; this.ob.classList.toggle('hide', !t); },
+  toast(t) { if (this.toasts.children.length > 3) this.toasts.firstChild.remove(); const e = el('div', 'toast win', t, this.toasts); setTimeout(() => e.remove(), 2800); },
+  area(name, sub) { document.getElementById('zona')?.remove(); if (!name) return; const e = el('div', '#zona', (sub ? `<small>${esc(sub)}</small>` : '') + esc(name) + '<i></i>', root); setTimeout(() => e.remove(), 3400); },
+  async say(who, name, ex, text, right) {
+    this.log.push([name, text]); if (this.log.length > 80) this.log.shift();
+    if (auto.on) { auto.log?.(name, text); return; }
+    let d = document.getElementById('dia'); if (!d) d = el('div', '#dia', '', root); d.className = (who || name ? '' : 'narr') + (right ? ' dx' : '');
+    const pic = who && LOOKS[who] ? portraitURL(who, ex) : null; d.innerHTML = `<div class="box win">${pic ? `<img class="rit" alt="" src="${pic}">` : ''}${name ? `<div class="nome win">${esc(name)}</div>` : ''}<span class="tx"></span><span class="av hide">▼</span></div>`;
+    const tx = d.querySelector('.tx'), av = d.querySelector('.av'); let done = false, i = 0, last = 0; const speed = [26, 50, 110, 1e6][opts.txt];
+    const all = el('span'); all.style.visibility = 'hidden'; all.textContent = text; const shown = el('span'); tx.append(shown, all);
+    await new Promise(res => {
+      let raf; const fin = () => { i = text.length; shown.textContent = text; all.textContent = ''; done = true; av.classList.remove('hide'); };
+      const step = t => { if (done) return; if (!last) last = t; const n = Math.floor((t - last) * speed / 1000); if (n > 0) { last = t; const o = i; i = Math.min(text.length, i + n); shown.textContent = text.slice(0, i); all.textContent = text.slice(i); if (Math.floor(o / 3) !== Math.floor(i / 3)) Audio.voice(who || name); } if (i >= text.length) fin(); else raf = requestAnimationFrame(step); };
+      raf = requestAnimationFrame(step); this.adv = () => { if (!done) { cancelAnimationFrame(raf); fin(); } else { this.adv = null; res(); } }; d.onpointerdown = e => { e.preventDefault(); this.adv?.(); };
+    });
+  },
+  endSay() { document.getElementById('dia')?.remove(); this.adv = null; },
+  choose(q, list) {
+    if (auto.on) { const i = auto.pick(q, list); auto.log?.('SCELTA', list[i]); return Promise.resolve(i); }
+    return new Promise(res => { const s = el('div', '#scelte', q ? `<p>${esc(q)}</p>` : '', root); list.forEach((t, i) => { const b = el('button', 'win', esc(t), s); b.onclick = () => { Audio.sfx('ok'); s.remove(); res(i); }; if (!i && matchMedia('(hover:hover)').matches) b.focus(); }); });
+  },
+  async card(title, text, ms = 3200) { if (auto.on) return; const c = el('div', '#cap', `<p>${esc(text || '')}</p><h1>${esc(title)}</h1>`, root); await Promise.race([wait(ms), new Promise(r => { setTimeout(() => c.onclick = r, 500); })]); c.style.transition = 'opacity .6s'; c.style.opacity = 0; await wait(600); c.remove(); },
+};

@@ -1,0 +1,90 @@
+// Esplorazione: movimento, compagni al seguito, incontri visibili, dialoghi e scene.
+import { T, clamp, lerp, wait } from './util.js';
+import { Stage } from './scene.js';
+import { MAPS } from './data/maps.js';
+import { S, save, healAll, give, addMember, stats } from './state.js';
+import { ITEMS, CHARS } from './data/chars.js';
+import { LOOKS } from './data/looks.js';
+import { Input, axis } from './input.js';
+import { ui, auto, el } from './ui.js';
+import { Audio } from './audio.js';
+import { STORY } from './data/story.js';
+export const LOOK_OF = { latta: 'latta' };
+const px = v => v * T + T / 2, py = v => v * T + 20;
+class Ent {
+  constructor(o) { Object.assign(this, { dir: 'down', spd: 46, a: 1, an: Math.random() * 9, solid: 1 }, o); this.x = px(o.x); this.y = py(o.y); this.hx = this.x; this.hy = this.y; this.fr = 'down0'; this.t = Math.random() * 3; this.mv = false; }
+  face(dx, dy) { if (Math.abs(dx) > Math.abs(dy) * .9) { this.dir = 'side'; this.flip = dx < 0; } else if (dy) { this.dir = dy < 0 ? 'up' : 'down'; this.flip = false; } }
+  setDir(d) { this.dir = d === 'left' || d === 'right' ? 'side' : d; this.flip = d === 'left'; }
+  anim(dt) { if (this.pose) { this.fr = this.pose; return; } if (this.cre) { this.an += dt * 3; this.sp = this.cre + ':' + (Math.floor(this.an) % 2 ? 'idle2' : 'idle'); if (this.fly) this.z = 8 + Math.sin(this.an * 1.4) * 4; return; } if (this.mv) { this.an += dt * (this.spd > 80 ? 9 : 7); this.fr = this.dir + [0, 1, 0, 2][Math.floor(this.an) % 4]; } else this.fr = this.dir + '0'; }
+}
+export class World {
+  constructor(g) { this.g = g; this.ents = []; this.lock = 0; this.cam = { x: 0, y: 0, t: null }; this.trail = []; this.t = 0; this.emos = []; this.shakeV = 0; this.C = this.api(); }
+  enter(map, x, y, dir = 'down', quiet) {
+    this.stage?.free(); const d = MAPS[map]; this.map = map; S.map = map; const st = this.stage = new Stage(this.g.r, this.g.atlas, d); const envO = STORY.env?.(map); if (envO) st.setEnv(envO);
+    this.ents = []; this.hero = new Ent({ look: 'aren', x, y, spd: 104, hero: 1 }); this.hero.setDir(dir); this.ents.push(this.hero); this.followers(); this.trail = []; this.arm = false;
+    (d.chests || []).forEach(([id, cx, cy, it, n]) => { const p = st.addProp(S.chests[id] ? 'forziere1' : 'forziere0', cx, cy, { id: 'ch' + id }); p.act = S.chests[id] ? null : { l: 'Apri', run: () => this.openChest(p, id, it, n) }; });
+    if (d.save) { const p = st.addProp('salvataggio', d.save[0], d.save[1]); p.act = { l: 'Riposa', run: () => this.savePoint() }; }
+    S.foes ||= {}; (d.foes || []).forEach(([f, fx, fy], i) => { const k = map + i; if (S.foes[k] || STORY.noFoes?.(map)) return; const sp = this.g.foeSprite(f); this.ents.push(new Ent({ ...sp, x: fx, y: fy, foe: f, key: k, spd: 40, solid: 0, blob: 30 })); });
+    for (const n of STORY.npcs(map)) this.add(n); STORY.dress?.(map, this); this.cam.t = null; this.snap(); Audio.music(STORY.music?.(map) || d.music); if (!quiet && d.name && this.lastArea !== d.name) ui.area(d.name); this.lastArea = d.name; this.unstick(); S.x = x; S.y = y; S.dir = dir; this.wild = !!d.foes; if (!quiet) save('auto'); ui.objective(S.obj);
+    const en = STORY.enter[map]?.(); if (en && !quiet) this.run(en);
+  }
+  add(n) { const L = LOOKS[n.look]; const e = new Ent({ ...n, look: n.look, id: n.id || n.look }); e.setDir(n.dir || 'down'); if (n.cre) { e.cre = n.cre; } void L; this.ents.push(e); return e; }
+  sync() { for (const n of STORY.npcs(this.map)) if (!this.ents.some(e => !e.fol && e.id === (n.id || n.look))) this.add(n); }
+  followers() { this.ents = this.ents.filter(e => !e.fol); S.party.slice(1).forEach((id, i) => { const e = new Ent({ look: id, id, x: 0, y: 0, spd: 104, solid: 0, fol: i + 1 }); e.x = this.hero.x; e.y = this.hero.y; e.dir = this.hero.dir; e.a = 0; this.ents.push(e); }); }
+  get(id) { return id === 'aren' ? this.hero : this.ents.find(e => e.id === id && !e.fol) || this.ents.find(e => e.id === id); }
+  free(x, y, me) { const st = this.stage; for (const [a, b] of [[-6, -4], [6, -4], [-6, 2], [6, 2]]) if (st.blocked(x + a, y + b)) return false; for (const e of this.ents) if (e !== me && e.solid && !e.hero && !e.hidden && Math.abs(e.x - x) < 14 && Math.abs(e.y - y) < 10) return Math.hypot(e.x - me.x, e.y - me.y) < Math.hypot(e.x - x, e.y - y); return true; }
+  move(e, dx, dy) { let ok = false; if (dx && this.free(e.x + dx, e.y, e)) { e.x += dx; ok = true; } if (dy && this.free(e.x, e.y + dy, e)) { e.y += dy; ok = true; } if (!ok && e.hero) { const s = Math.abs(dx) + Math.abs(dy); if (Math.abs(dx) > Math.abs(dy)) for (const k of [-1, 1]) { if (this.free(e.x + dx, e.y + k * 9, e) && this.free(e.x, e.y + k * s * .7, e)) { e.y += k * s * .7; return true; } } else for (const k of [-1, 1]) if (this.free(e.x + k * 9, e.y + dy, e) && this.free(e.x + k * s * .7, e.y, e)) { e.x += k * s * .7; return true; } } return ok; }
+  update(dt) {
+    this.t += dt; const h = this.hero; S.time += dt;
+    if (!this.lock) {
+      const [ax, ay] = axis(), m = Math.hypot(ax, ay); h.mv = m > .1; if (h.mv) { h.face(ax, ay); const v = h.spd * dt; const ox = h.x, oy = h.y; this.move(h, ax * v, ay * v); this.trail.unshift([h.x, h.y, h.dir, h.flip]); if (this.trail.length > 90) this.trail.pop(); this.dist = (this.dist || 0) + Math.hypot(h.x - ox, h.y - oy); if (this.dist > 26) { this.dist = 0; Audio.sfx('passo'); } this.checkSpots(ay); }
+      for (const e of this.ents) if (e.fol) { const k = this.trail[Math.min(this.trail.length - 1, Math.round(e.fol * .19 / Math.max(dt, .008)))]; if (k && this.trail.length > 6) { const dx = k[0] - e.x, dy = k[1] - e.y, d = Math.hypot(dx, dy); e.mv = d > 1.2 && h.mv; if (d > .4) { const q = Math.min(1, dt * 11); e.x += dx * q; e.y += dy * q; if (e.mv) { e.dir = k[2]; e.flip = k[3]; } } } const dd = Math.hypot(e.x - h.x, e.y - h.y); e.a = lerp(e.a, dd < 9 ? 0 : 1, .2); }
+      for (const e of this.ents) { if (e.foe) this.foeAI(e, dt); else if (e.wander) { e.t -= dt; if (e.t < 0) { e.t = 1 + Math.random() * 3; const a = Math.random() * 6.28; e.w = Math.random() < .5 ? null : [Math.cos(a), Math.sin(a)]; } e.mv = !!e.w; if (e.w) { if (Math.hypot(e.x + e.w[0] * 9 - e.hx, e.y + e.w[1] * 9 - e.hy) > e.wander * T || Math.hypot(h.x - e.x, h.y - e.y) < 26) { e.w = null; } else { e.face(...e.w); if (!this.move(e, e.w[0] * 26 * dt, e.w[1] * 26 * dt)) e.w = null; } } } }
+      this.findTarget();
+    }
+    for (const e of this.ents) { if (e.path) this.walkStep(e, dt); e.anim(dt); if (e.fadeTo !== undefined) { e.a = lerp(e.a, e.fadeTo, Math.min(1, dt * 4)); } }
+    const c = this.cam, tgt = c.t || this.focus(); if (c.pan) { c.pan.k += dt / c.pan.d; const k = clamp(c.pan.k), s = k * k * (3 - 2 * k); c.x = lerp(c.pan.x0, tgt[0], s); c.y = lerp(c.pan.y0, tgt[1], s); if (k >= 1) { const r = c.pan.r; c.pan = null; r?.(); } } else { const q = Math.min(1, dt * 7); c.x += (tgt[0] - c.x) * q; c.y += (tgt[1] - c.y) * q; }
+    this.shakeV = Math.max(0, this.shakeV - dt * 1.4); const o = this.emos; for (const e of o) { const s = this.g.r.toScreen(e.e.x, e.e.y - 46 - (e.e.tall || 0)); e.d.style.left = s[0] + 'px'; e.d.style.top = s[1] + 'px'; }
+    if (this.tg && !this.lock) { const s = this.g.r.toScreen(this.tg.x, this.tg.y - (this.tg.k ? 34 : 48)); ui.hint.style.left = s[0] + 'px'; ui.hint.style.top = s[1] + 'px'; }
+  }
+  focus() { const r = this.g.r, W = this.stage.w * T, H = this.stage.h * T; const f = (v, s, m) => m <= s ? m / 2 : clamp(v, s / 2, m - s / 2); return [f(this.hero.x, r.vw, W), f(this.hero.y - 16, r.vh, H)]; }
+  snap() { const f = this.focus(); this.cam.x = f[0]; this.cam.y = f[1]; }
+  foeAI(e, dt) { const h = this.hero, dx = h.x - e.x, dy = h.y - e.y, d = Math.hypot(dx, dy); if ((this.grace || 0) > this.t) { e.a = .5; e.mv = false; return; } e.a = 1; const see = d < 92; if (see && !e.saw) { e.saw = 1; this.emote(e, '!', 600); } if (!see && d > 140) e.saw = 0; let vx = 0, vy = 0; if (e.saw && Math.hypot(e.x - e.hx, e.y - e.hy) < 150) { vx = dx / d * 72; vy = dy / d * 72; } else { e.t -= dt; if (e.t < 0) { e.t = 1 + Math.random() * 2; const a = Math.random() * 6.28; e.w = Math.random() < .4 ? null : Math.hypot(e.x - e.hx, e.y - e.hy) > 50 ? Math.atan2(e.hy - e.y, e.hx - e.x) : a; } if (e.w != null) { vx = Math.cos(e.w) * 28; vy = Math.sin(e.w) * 28; } } e.mv = !!(vx || vy); if (e.mv) { if (Math.abs(vx) > 6) e.flip = vx < 0; if (!e.cre) e.face(vx, vy); this.move(e, vx * dt, vy * dt); } if (d < 20) this.meet(e); }
+  async meet(e) { if (this.lock) return; this.lock++; ui.showHud(false); const back = e.saw === 0; Audio.sfx('incontro'); const r = await this.g.battle(e.foe, { back }); if (r === 'win') { S.foes[e.key] = 1; this.ents = this.ents.filter(x => x !== e); } this.grace = this.t + 2.5; this.lock--; if (r !== 'lose') { ui.showHud(true); Audio.music(STORY.music?.(this.map) || MAPS[this.map].music); } }
+  checkSpots(ay) {
+    const h = this.hero, tx = h.x / T, ty = h.y / T, d = MAPS[this.map];
+    const inR = r => tx >= r.x && tx < r.x + r.w && ty >= r.y && ty < r.y + r.h; const hit = (d.exits || []).find(inR);
+    if (!hit) this.arm = true; else if (this.arm) { this.arm = false; const ok = !hit.need || (hit.need[0] === '!' ? !S.flags[hit.need.slice(1)] : S.flags[hit.need]); const alt = STORY.exit?.(this.map, hit.to); if (alt) { this.run(alt); return; } if (!ok) { this.run(async C => { await C.say('aren', hit.no); const [vx, vy] = { up: [0, 1.4], down: [0, -1.4], left: [1.4, 0], right: [-1.4, 0] }[hit.dir]; await C.walk('aren', tx - .5 + vx, ty - .8 + vy); }); return; } this.go(hit); return; }
+    if (ay < -.4) for (const o of d.doors || []) if (Math.abs(h.x - px(o.x)) < 13 && Math.floor(ty) === o.y + 1 && ty % 1 < .42) { if (o.to && STORY.closed?.(this.map)) this.doorAct({ y: o.y, act: 'chiuso' }); else if (o.to) this.go(o); else this.doorAct(o); return; }
+    for (const z of STORY.zones[this.map] || []) if (inR(z) && (!z.if || z.if())) { this.run(z.run); return; }
+  }
+  doorAct(o) { this.hero.y += 5; this.run(async C => { await STORY.shop(o.act, C); }); }
+  async go(o) { this.lock++; Audio.sfx(o.to && MAPS[o.to].theme === 'interno' ? 'door' : 'passo'); await this.g.fade(1, 260); this.enter(o.to, o.tx, o.ty, o.dir); this.lock--; await this.g.fade(0, 300); }
+  findTarget() { const h = this.hero; let best = null, bd = 34; const fx = h.dir === 'side' ? (h.flip ? -1 : 1) : 0, fy = h.dir === 'up' ? -1 : h.dir === 'down' ? 1 : 0; const test = (o, x, y, l) => { const dx = x - h.x, dy = y - h.y, d = Math.hypot(dx, dy) - (dx * fx + dy * fy) * .3; if (d < bd) { bd = d; best = o; best.label = l; } }; for (const e of this.ents) if (e.talk && !e.hidden) test(e, e.x, e.y, e.verb || 'Parla'); for (const p of this.stage.props) if (p.act) test(p, p.x, p.y - 4, p.act.l); this.tg = best; ui.hint.classList.toggle('hide', !best); if (best) ui.hint.textContent = best.label; ui.act.classList.toggle('off', !best); ui.act.textContent = best ? best.label : 'Azione'; }
+  ok() { if (this.lock) { ui.adv?.(); return; } const t = this.tg; if (!t) return; if (t.k) { this.run(async C => t.act.run(C)); return; } this.run(async C => { const od = [t.dir, t.flip]; if (!t.still) t.face(this.hero.x - t.x, this.hero.y - t.y); this.hero.face(t.x - this.hero.x, t.y - this.hero.y); await t.talk(C, t); if (!t.still && this.ents.includes(t)) [t.dir, t.flip] = od; }); }
+  tap(x, y) { if (this.lock) { ui.adv?.(); return; } if (this.tg) this.ok(); }
+  async openChest(p, id, it, n) { S.chests[id] = 1; p.k = 'forziere1'; p.act = null; Audio.sfx('chest'); give(it, n); ui.toast(`Hai trovato: <b>${ITEMS[it].name}</b>${n > 1 ? ' ×' + n : ''}`); await wait(auto.on ? 0 : 350); }
+  savePoint() { healAll(); S.x = this.hero.x / T - .5; S.y = this.hero.y / T - .8; S.dir = 'down'; Audio.sfx('save'); const ok = save('1') && save('auto'); ui.toast(ok ? 'Gruppo ristorato. Partita salvata.' : 'Gruppo ristorato. Questo browser non permette di salvare: usa Menu, Opzioni, Esporta.'); }
+  emote(e, s, ms = 1100) { const d = el('div', 'emo win', s, ui.root), o = { e, d }; this.emos.push(o); setTimeout(() => { d.remove(); this.emos.splice(this.emos.indexOf(o), 1); }, ms); }
+  walkStep(e, dt) { const p = e.path[0]; const dx = p[0] - e.x, dy = p[1] - e.y, d = Math.hypot(dx, dy), v = (e.wspd || 74) * dt; if (d <= v) { e.x = p[0]; e.y = p[1]; e.path.shift(); if (!e.path.length) { e.path = null; e.mv = false; e.done?.(); } } else { e.mv = true; e.face(dx, dy); e.x += dx / d * v; e.y += dy / d * v; } }
+  // Esegue una scena: blocca i comandi e mostra le bande nere
+  // Dopo una scena il protagonista può trovarsi su un ostacolo: lo sposta nel punto libero più vicino
+  unstick() { const h = this.hero; if (this.free(h.x, h.y, h)) return; for (let r = 4; r < 120; r += 4) for (let a = 0; a < 16; a++) { const x = h.x + Math.cos(a * .3927) * r, y = h.y + Math.sin(a * .3927) * r; if (this.free(x, y, h)) { if (r > 12 && auto.on) auto.log?.('SPOSTATO', `${this.map} ${h.x / T | 0},${h.y / T | 0} di ${r}`); h.x = x; h.y = y; return; } } }
+  async run(fn) { this.lock++; ui.showHud(false); this.hero.mv = false; for (const e of this.ents) e.mv = !!e.path; try { await fn(this.C); } catch (err) { console.error(err); auto.err?.(err); } ui.endSay(); ui.bars(false); this.cam.t = null; this.lock--; if (!this.lock && this.g.mode === 'world') { this.unstick(); ui.showHud(true); ui.objective(S.obj); this.arm = false; } }
+  api() {
+    const W = this, E = id => W.get(id); const nm = w => STORY.names[w] || CHARS[w]?.name || w; const fast = () => auto.on;
+    const C = {
+      W, S, scene() { ui.bars(true); }, say: (who, text, ex = 'n', o = {}) => { const e = E(who); if (e && !e.pose && !fast()) e.talkT = 1; return ui.say(o.look || (LOOKS[who] ? who : null), o.name || nm(who), ex, text, o.right ?? (who !== 'aren')); }, narr: t => ui.say(null, null, 'n', t), choose: (q, l) => { ui.endSay(); return ui.choose(q, l); }, end: () => ui.endSay(),
+      wait: ms => fast() ? null : wait(ms), walk: (id, x, y, spd) => { const e = E(id); if (!e) return; if (fast()) { e.x = px(x); e.y = py(y); return; } if (e.fol) { e.a = 1; } e.wspd = spd; e.path = [[px(x), py(y)]]; return new Promise(r => { e.done = r; setTimeout(r, 6000); }); }, face: (id, d) => E(id)?.setDir(d), pose: (id, p) => { const e = E(id); if (e) { e.pose = p; if (!p) e.anim(0); } }, flip: (id, v) => { const e = E(id); if (e) e.flip = v; }, emote: async (id, s) => { const e = E(id); if (!e || fast()) return; Audio.sfx('ok'); W.emote(e, s); await wait(650); },
+      spawn: (look, x, y, dir = 'down', o = {}) => W.add({ look, x, y, dir, ...o }), remove: id => { const e = E(id); if (e) W.ents = W.ents.filter(q => q !== e); }, vanish: async id => { const e = E(id); if (!e) return; e.fadeTo = 0; await C.wait(700); C.remove(id); }, place: (id, x, y, d) => { const e = E(id); if (e) { e.x = px(x); e.y = py(y); if (d) e.setDir(d); e.a = 1; } },
+      // dispone il gruppo in formazione visibile
+      group: (x, y, d = 'up', gap = 1.3) => { const n = S.party.length; W.trail = []; S.party.forEach((id, i) => { const e = id === 'aren' ? W.hero : W.ents.find(q => q.fol && q.id === id); if (!e) return; const o = i === 0 ? 0 : (i % 2 ? 1 : -1) * Math.ceil(i / 2); const v = d === 'up' || d === 'down'; e.x = px(x + (v ? o * gap : d === 'right' ? (i ? -1.1 : 0) : (i ? 1.1 : 0))); e.y = py(y + (v ? (i ? (d === 'up' ? .7 : -.7) : 0) : o * .9)); e.setDir(d); e.a = 1; }); void n; },
+      cam: (x, y, ms = 900) => { if (fast()) return; const c = W.cam; c.t = [px(x), py(y)]; if (!ms) { c.x = c.t[0]; c.y = c.t[1]; return; } return new Promise(r => { c.pan = { x0: c.x, y0: c.y, k: 0, d: ms / 1000, r }; }); }, camBack: ms => { W.cam.t = null; if (fast()) return; return new Promise(r => { W.cam.pan = { x0: W.cam.x, y0: W.cam.y, k: 0, d: (ms || 700) / 1000, r }; }); },
+      fade: (v, ms = 500) => { ui.endSay(); return W.g.fade(v, fast() ? 0 : ms); }, flash: () => W.g.flash(), shake: v => { W.shakeV = Math.max(W.shakeV, v); Audio.sfx('quake'); }, sfx: n => Audio.sfx(n), music: n => Audio.music(n), env: n => W.stage.setEnv(n), post: (k, v) => { W.g.r.post[k] = v; }, swap: (id, k) => W.stage.swap(id, k), prop: (...a) => W.stage.addProp(...a), fire: (x, y, s = 1.4) => W.stage.fires.push([px(x), py(y), s]),
+      goto: (m, x, y, d) => { ui.endSay(); W.enter(m, x, y, d, true); }, area: (a, b) => ui.area(a, b), card: (a, b, c) => { ui.endSay(); return ui.card(a, b, c); }, obj: t => { S.obj = t; ui.objective(t); if (!fast() && t) ui.toast('Nuovo obiettivo'); }, flag: (k, v = true) => { S.flags[k] = v; }, has: k => S.flags[k], give: (id, n = 1) => { give(id, n); Audio.sfx('chest'); ui.toast(`Ottenuto: <b>${ITEMS[id].name}</b>${n > 1 ? ' ×' + n : ''}`); }, take: (id, n = 1) => give(id, -n), gold: n => { S.gold = Math.max(0, S.gold + n); ui.toast(`${n > 0 ? '+' : ''}${n} corone`); }, heal: healAll, party: () => S.party, save: () => { S.x = W.hero.x / T - .5; S.y = W.hero.y / T - .8; save('auto'); },
+      join: async (id, lv) => { addMember(id, lv); W.followers(); ui.endSay(); Audio.sfx('join'); if (!fast()) { await ui.card(`${CHARS[id].full} si unisce a te`, CHARS[id].bio, 3600); } }, leave: id => { S.party = S.party.filter(p => p !== id); W.followers(); },
+      battle: async (id, o) => { ui.endSay(); const r = await W.g.battle(id, { story: 1, ...o }); ui.showHud(false); return r; }, duel: (id, o) => { ui.endSay(); return W.g.duel(id, o); }, shop: (id, o) => { ui.endSay(); return W.g.shop(id, o); }, stats, menuJoin: null, theEnd: () => W.g.theEnd(),
+    }; return C;
+  }
+  draw() { const r = this.g.r, sh = this.shakeV * this.shakeV * 7 * this.g.shakeK, t = r.time; r.begin(this.cam.x + Math.sin(t * 41) * sh, this.cam.y + Math.sin(t * 53) * sh, this.stage.env); const dark = this.stage.env.amb[0] < .34; if (dark) r.light(this.hero.x, this.hero.y - 22, 120, [1, .82, .58], .75, 34); this.stage.draw(this.ents, t, this.hero); r.end(); }
+}

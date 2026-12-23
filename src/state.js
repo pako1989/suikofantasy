@@ -1,0 +1,29 @@
+// Stato della partita e salvataggi (con versione e copia di riserva)
+import { CHARS, ITEMS, SKILLS } from './data/chars.js';
+export const S = {};
+export const VERSION = 1;
+export function newGame() {
+  for (const k in S) delete S[k];
+  Object.assign(S, { v: VERSION, map: 'ufficio', x: 0, y: 0, dir: 'down', flags: {}, party: [], roster: {}, items: { pozione: 4, tisana: 1 }, gold: 80, time: 0, chests: {}, met: {}, obj: '' });
+}
+export function addMember(id, lv) { if (S.roster[id]) return; const avg = S.party.length ? Math.round(S.party.reduce((a, k) => a + S.roster[k].lv, 0) / S.party.length) : 1; const m = S.roster[id] = { lv: lv || avg, xp: 0, wl: 1, arm: null, acc: null, ps: 20 }; const s = stats(id); m.pv = s.pv; m.pe = s.pe; if (S.party.length < 4) S.party.push(id); }
+export function stats(id) {
+  const c = CHARS[id], m = S.roster[id], o = {}; for (const k in c.st) o[k] = Math.floor(c.st[k][0] + c.st[k][1] * (m.lv - 1));
+  o.atk += (m.wl - 1) * 4; o.mag += (m.wl - 1) * 3; for (const s of ['arm', 'acc']) if (m[s]) for (const k in ITEMS[m[s]].mod) o[k] += ITEMS[m[s]].mod[k];
+  o.mov = c.mov; o.rng = c.rng; return o;
+}
+export const skillsOf = id => { const m = S.roster[id]; const l = CHARS[id].sk.filter(([, v]) => v <= m.lv).map(([k]) => k); for (const s of ['arm', 'acc']) { const g = m[s] && ITEMS[m[s]].grant; if (g) l.push(g); } return l; };
+export const xpNext = lv => Math.round(26 + 17 * lv + 5.5 * lv * lv);
+export function gainXp(xp, lvFoe) {
+  const ups = []; for (const id in S.roster) { const m = S.roster[id]; const k = Math.max(.2, Math.min(1.8, 1 + (lvFoe - m.lv) * .18)) * (S.party.includes(id) ? 1 : .8); m.xp += Math.round(xp * k); const from = m.lv; while (m.xp >= xpNext(m.lv)) { const a = stats(id); m.xp -= xpNext(m.lv); m.lv++; const b = stats(id); m.pv = Math.min(b.pv, m.pv + b.pv - a.pv + 20); m.pe = Math.min(b.pe, m.pe + b.pe - a.pe + 10); } if (m.lv > from) ups.push({ id, from, to: m.lv, sk: CHARS[id].sk.filter(([, v]) => v > from && v <= m.lv).map(([k2]) => SKILLS[k2].name) }); } return ups;
+}
+export const give = (id, n = 1) => { S.items[id] = (S.items[id] || 0) + n; if (S.items[id] <= 0) delete S.items[id]; };
+export const healAll = () => { for (const id in S.roster) { const s = stats(id), m = S.roster[id]; m.pv = s.pv; m.pe = s.pe; } };
+const mem = {}; const store = { get(k) { try { return localStorage.getItem(k) ?? mem[k] ?? null; } catch { return mem[k] ?? null; } }, set(k, v) { mem[k] = v; try { localStorage.setItem(k, v); return true; } catch { return false; } } };
+export { store };
+const KEY = n => 'suikofantasy.' + n;
+export function save(slot = 'auto') { S.when = Date.now(); const d = JSON.stringify(S), old = store.get(KEY(slot)); if (old) store.set(KEY(slot) + '.bak', old); return store.set(KEY(slot), d); }
+export function peek(slot) { for (const k of [KEY(slot), KEY(slot) + '.bak']) { try { const d = JSON.parse(store.get(k)); if (d && d.v && d.v <= VERSION && d.roster && d.map) return d; } catch { /* prova la copia */ } } return null; }
+export function load(slot) { const d = peek(slot); if (!d) return false; for (const k in S) delete S[k]; Object.assign(S, d); return true; }
+export const opts = Object.assign({ mus: .7, sfx: .8, txt: 1, shake: 1, q: 3 }, JSON.parse(store.get(KEY('opzioni')) || '{}'));
+export const saveOpts = () => store.set(KEY('opzioni'), JSON.stringify(opts));

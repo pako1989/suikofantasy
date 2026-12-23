@@ -1,0 +1,6 @@
+<!doctype html><meta charset=utf8><body style="margin:0;background:#5d7a55"><script type=module>
+import {LOOKS} from '../src/data/looks.js'; import {charFrames} from '../src/art/characters.js';
+const q=new URLSearchParams(location.search); const names=(q.get('n')||Object.keys(LOOKS).join()).split(',');
+const c=document.createElement('canvas'); const fr=['down0','down1','side0','side1','up0','idle','wind','hit','cast','hurt']; c.width=64*fr.length*2; c.height=56*Math.ceil(names.length/2); document.body.append(c); c.style='image-rendering:pixelated;width:'+c.width*(+q.get('z')||2)+'px';
+const g=c.getContext('2d'); names.forEach((n,i)=>{const f=charFrames(LOOKS[n]); fr.forEach((k,j)=>{const p=f[k]; const t=document.createElement('canvas'); t.width=p.w;t.height=p.h; t.getContext('2d').putImageData(new ImageData(p.c,p.w,p.h),0,0); g.drawImage(t,(j+(i%2)*fr.length)*64,(i>>1)*56);});}); document.title='ok';
+</script>

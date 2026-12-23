@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf8><meta name=viewport content="width=device-width"><style>body{margin:0;background:#000}canvas{position:fixed;inset:0;width:100vw;height:100vh}</style><canvas id=c></canvas><script type=module>
+import {Renderer} from '../src/gl.js';import {buildAtlas} from '../src/assets.js';import {Stage} from '../src/scene.js';import {MAPS,ARENAS} from '../src/data/maps.js';import {T} from '../src/util.js';
+const q=new URLSearchParams(location.search);const t0=performance.now();const r=new Renderer(document.getElementById('c'));const A=await buildAtlas();A.tex=r.makeTex(A.s,A.s,A.c,A.n);console.log('atlante',performance.now()-t0|0,'ms, usato fino a y',A.y+A.rh);
+const d=(MAPS[q.get('m')]||ARENAS[q.get('m')]);const t1=performance.now();const s=new Stage(r,A,d);console.log('mappa',performance.now()-t1|0);if(q.get('e'))s.setEnv(q.get('e'));
+const x=+q.get('x')*T,y=+q.get('y')*T;if(q.get('z')){r.zoom=+q.get('z');r.vw=r.cssW/r.zoom;r.vh=r.cssH/r.zoom;r.rk=1;const w=Math.ceil(r.vw),h=Math.ceil(r.vh);r.target('g',w,h,2);r.target('l',w,h,1,r.half);r.target('c',w,h,1,r.half)}
+const ents=q.get('p')?(q.get('p').split(',')).map((l,i)=>({look:l,fr:i%2?'side0':'down0',x:x+i*30-30,y:y+20+(i%2)*14})):[];
+r.time=3;r.begin(x,y,s.env);s.draw(ents,3,null);r.end();window.ok=1;
+</script>
