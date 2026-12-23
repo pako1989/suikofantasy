@@ -104,7 +104,7 @@ function extras(p, x, y, dir, L) {
   if (L.hat === 'ufficiale') { p.ell(x, y - 7, 9.6, 3.8, L.hatc || '#2c3350'); p.rect(x - 7.5, y - 5.5, 15, 2.4, '#1c2036', { bulge: .7 }); if (!up) p.ell(x + (side ? 5 : 0), y - 7, 1.5, 1.6, '#f0c860'); }
   if (L.hat === 'fascia') { p.rect(x - 8, y - 4.4, 16, 2.2, L.hatc || '#c23b4a', { bulge: .7 }); if (side || up) p.cap(x - 7, y - 3, x - 11, y + 1, 1.2, L.hatc || '#c23b4a'); }
   if (L.gem && !up) { p.ell(x + (side ? 5.6 : 0), y - 3, 1.3, 1.5, L.gem, { em: 1 }); }
-  if (L.mask && !up) { p.shape(x - 8, y - 5, x + 8, y + 8, L.mask, (X, Y) => { const a = (X - x - (side ? 2 : 0)) / 6.4, b = (Y - y - 1) / 6; return a * a + b * b <= 1 ? [a * .8, b * .8] : null; }); p.dots(side ? [[x + 4, y + 2], [x + 5, y + 2]] : [[x - 4, y + 2], [x - 3, y + 2], [x + 2, y + 2], [x + 3, y + 2]], '#1a1420'); }
+  if (L.mask && !up) { p.shape(x - 8, y - 5, x + 8, y + 8, L.mask, (X, Y) => { const a = (X - x - (side ? 2 : 0)) / 6.4, b = (Y - y - 1) / 6; return a * a + b * b <= 1 ? [a * .8, b * .8] : null; }); p.dots(side ? [[x + 4, y + 2], [x + 5, y + 2]] : [[x - 4, y + 2], [x - 3, y + 2], [x + 2, y + 2], [x + 3, y + 2]], '#1a1420'); if (L.becco) side ? p.cap(x + 7, y + 3, x + 12, y + 7, 2.4, L.becco, { r2: .7 }) : p.cap(x, y + 4, x, y + 10, 2.2, L.becco, { r2: .7 }); }
 }
 function robotHead(p, x, y, dir, L) {
   const c = L.hair, side = dir === 'side', up = dir === 'up'; p.rect(x - 3, y + 4, 6, 4, '#4a4a58', { bulge: .8 });

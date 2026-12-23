@@ -33,4 +33,14 @@ export const ENVS = {
   specchiB: { amb: [.25, .28, .46], fog: [.3, .36, .6, .2], parts: 'eco', grade: [.96, .98, 1.1], bloom: 1.3, vig: 1.15 },
   galleria: { amb: [.3, .3, .46], sun: [.14, .18, .3], fog: [.2, .24, .4, .16], rays: [.6, .7, 1, .18], parts: 'polvere', bloom: 1.05, vig: 1.1 },
   lago: { amb: [.27, .31, .52], sun: [.2, .26, .44], shadow: .2, fog: [.24, .3, .5, .2], parts: 'neve', grade: [.97, .99, 1.06], bloom: 1.05 },
+  // capitolo 4
+  lume: { amb: [.3, .34, .56], sun: [.3, .32, .5], shadow: .24, fog: [.3, .36, .58, .16], parts: 'neve', grade: [.97, .99, 1.06], bloom: 1 },
+  studio: { amb: [.36, .34, .44], sun: [.16, .16, .22], rays: [.6, .75, 1, .14], parts: 'polvere', bloom: 1.05, vig: 1.05 },
+  bivio: { amb: [.44, .46, .56], sun: [.68, .58, .46], clouds: .35, shadow: .36, rays: [1, .86, .6, .2], fog: [.72, .74, .8, .12], parts: 'polline', bloom: .75 },
+  vetraia: { amb: [.38, .46, .62], sun: [.34, .42, .52], shadow: .22, rays: [.6, .95, 1, .26], fog: [.34, .56, .72, .22], parts: 'eco', grade: [.96, 1.01, 1.06], bloom: 1.05 },
+  vetraiaN: { amb: [.23, .29, .5], sun: [.12, .2, .36], shadow: .14, fog: [.12, .24, .42, .2], parts: 'eco', grade: [.96, .99, 1.09], bloom: 1.2 },
+  pozzo: { amb: [.3, .35, .52], fog: [.16, .3, .5, .24], rays: [.5, .85, 1, .14], parts: 'eco', bloom: 1.2, vig: 1.12 },
+  frontealba: { amb: [.4, .4, .54], sun: [.56, .42, .38], shadow: .28, clouds: .5, rays: [1, .74, .56, .2], fog: [.6, .54, .62, .32], parts: 'polvere', grade: [1.02, .99, 1.01], bloom: .9 },
+  cuore: { amb: [.33, .31, .52], sun: [.34, .22, .28], shadow: .2, fog: [.34, .26, .48, .24], parts: 'brace', grade: [1.03, .98, 1.05], bloom: 1.15 },
+  cuoreL: { amb: [.38, .42, .62], sun: [.24, .32, .48], shadow: .18, rays: [.8, .95, 1, .3], fog: [.4, .5, .8, .2], parts: 'eco', grade: [.99, 1, 1.07], bloom: 1.35, vig: 1.05 },
 };

@@ -6,11 +6,12 @@ const THEMES = {
   roccia: { wall: ramp('#7d7078'), top: ramp('#3d3844') }, terra: { wall: ramp('#94745a'), top: ramp('#5a8a4c') }, forte: { wall: ramp('#98949f'), top: ramp('#7d7a88') }, rovina: { wall: ramp('#c2bdae'), top: ramp('#57606e') }, interno: { wall: ramp('#c9ad84'), top: ramp('#33262a') },
   neve: { wall: ramp('#7c8398'), top: ramp('#cfdcec') }, citta: { wall: ramp('#c9a58c'), top: ramp('#6a5a6e') }, cella: { wall: ramp('#7f7a86'), top: ramp('#2c2a36') },
   ferro: { wall: ramp('#6c6a78'), top: ramp('#3a3a46') }, marmo: { wall: ramp('#d8b8b4'), top: ramp('#5a4256') }, cielo: { wall: ramp('#8a5a40'), top: ramp('#9ab4d8') },
+  vetro: { wall: ramp('#5f7fa6'), top: ramp('#2c3f5e'), pal: { grass: '#5f9fae', dirt: '#7d8fae', cave: '#5d6f96', ruin: '#8fb0c8', stair: '#9cc0d8' } },
 };
 const PAL = { grass: ramp('#6c9a50'), dirt: ramp('#b08e64'), sand: ramp('#d6bf8c'), stone: ramp('#9a96a0'), cave: ramp('#6a6270'), ruin: ramp('#a9a89f'), wood: ramp('#a3744a'), plank: ramp('#96714c'), ash: ramp('#4e464c'), carpet: ramp('#9a3440'), stair: ramp('#a39fa8'), tile: ramp('#8f8a94'), snow: ramp('#b4c4dc'), ice: ramp('#7fb0cc'), sett: ramp('#9a918c'), cloud: ramp('#8ea8d0'), marb: ramp('#a8a2b4'), marbD: ramp('#6a5a78'), iron: ramp('#6e6c78') };
 export function bakeTerrain(rows, theme = 'terra', tones = {}) {
   const h = rows.length, w = rows[0].length, W = w * T, H = h * T, C = new Uint8ClampedArray(W * H * 4), N = new Uint8ClampedArray(W * H * 4), Z = new Float32Array(W * H), E = new Uint8Array(W * H);
-  const th = THEMES[theme], P = { ...PAL }; for (const k in tones) P[k] = ramp(tones[k]);
+  const th = THEMES[theme], P = { ...PAL }; for (const k in th.pal) P[k] = ramp(th.pal[k]); for (const k in tones) P[k] = ramp(tones[k]);
   const at = (x, y) => x < 0 || y < 0 || x >= w || y >= h ? '#' : rows[y][x]; const wallish = c => c === '#';
   // Caselle circondate da terreno uguale: il bordo irregolare non le tocca, si salta il calcolo
   const piena = rows.map((r, y) => [...r].map((c, x) => { for (let j = -1; j < 2; j++) for (let i = -1; i < 2; i++) { const q = at(x + i, y + j); if (q !== c && !STRUCT.has(q)) return false; } return true; }));
