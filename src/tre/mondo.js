@@ -3,6 +3,7 @@ import * as THREE from '../vendor/three.js';
 import { hash2, noise } from '../util.js';
 import { bakeTerrain } from '../art/terrain.js';
 import { Pezzi, modello, haModello } from './modelli.js';
+import './modelli3.js';
 import { U, vesti, tinta } from './materiali.js';
 export const ORLO = 6; // caselle aggiunte tutt'attorno, per non vedere mai la fine del mondo
 const PARETI = {
