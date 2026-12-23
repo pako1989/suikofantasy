@@ -21,7 +21,7 @@ Object.assign(STORY.names, { voce: 'Una voce', voci: 'Voci', leandro: 'Leandro',
 
 // ---------------------------------------------------------------- 1. L'osservatorio di Monte Lume
 async function pietra(C) {
-  await palco(C, 'pietra'); await C.card('Ricordi di vetro', 'Capitolo 4 · Tre settimane alla primavera', 3800); C.music('lume'); await C.fade(0, 1200);
+  await palco(C, 'pietra'); await C.racconto('dopo3'); await C.card('Ricordi di vetro', 'Capitolo 4 · Tre settimane alla primavera', 3800); C.music('lume'); await C.fade(0, 1200);
   await D(C, `| Osservatorio di Monte Lume, di notte. Quattromila pietre in quattromila cassetti. Una donna in camice parla da sola, o quasi.
     vera n| Diciannovesima ora. Ecolite quattromilacentodiciassette. Peso a freddo: un'oncia. La scaldo. La uso. La peso di nuovo.
     | Posa la pietra sulla bilancia. Il piatto non scende.

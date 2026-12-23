@@ -7,7 +7,11 @@ import { miniatura, portraitURL } from './art/portraits.js';
 import { mappaScelte } from './data/scelte.js';
 import { persone, mondo, nuova, leggi, novita, tutte, GRUPPI, CAPITOLI_MONDO } from './data/diario.js';
 import { PAGINE, trovata, mancanti, foglio } from './data/pagine.js';
-let sez = 0;
+import { mappe } from './mappe.js';
+import { RACCONTI } from './data/racconti.js';
+import { racconta, anteprima } from './quadri.js';
+import { vale } from './data/diario.js';
+let sez = 0; const stato = {};
 const SEGNO = { imperatore: '♛', telaio: '✳', bertoN: '' };
 const ritratto = (v, cl = '') => v.look && v.look !== 'vuoto' ? `<img class="${cl}" alt="" data-r="${v.look}">` : `<i class="senza ${cl}">${SEGNO[v.id] || '?'}</i>`;
 // I ritratti si disegnano uno alla volta e solo quando servono, così la pagina si apre subito anche sul telefono
@@ -15,17 +19,18 @@ function pigri(box) {
   const Q = []; let va = false; const giro = () => { const i = Q.shift(); if (!i || !box.isConnected) { va = false; return; } i.src = miniatura(i.dataset.r); setTimeout(giro, 0); };
   const o = new IntersectionObserver(L => { for (const e of L) if (e.isIntersecting) { o.unobserve(e.target); Q.push(e.target); } if (Q.length && !va) { va = true; setTimeout(giro, 0); } }, { root: box, rootMargin: '200px' }); box.querySelectorAll('img[data-r]').forEach(i => o.observe(i));
 }
-export function diario(main) {
+export function diario(main, g) {
   const vuota = () => { main.innerHTML = ''; main.scrollTop = 0; }, tasto = (h, cl, f, p) => { const b = el('button', cl, h, p); b.onclick = () => { Audio.sfx('ok'); f(); }; return b; };
-  const tab = () => { const r = el('div', 'full schede', '', main), n = [0, novita(persone()), novita(mondo()), 0]; ['Storia', 'Personaggi', 'Il mondo', 'Lettere'].forEach((t, i) => tasto(t + (n[i] ? `<sup>${n[i]}</sup>` : ''), i === sez ? 'on' : '', () => { sez = i; mostra(); }, r)); };
+  const tab = () => { const r = el('div', 'full schede', '', main), n = [0, novita(persone()), novita(mondo()), 0, 0]; ['Storia', 'Personaggi', 'Il mondo', 'Mappe', 'Lettere'].forEach((t, i) => tasto(t + (n[i] ? `<sup>${n[i]}</sup>` : ''), i === sez ? 'on' : '', () => { sez = i; stato.luogo = null; mostra(); }, r)); };
   // Il punto sul Diario si spegne appena non resta niente da leggere; con molte novità si possono segnare tutte insieme
   const punto = () => { if (!novita(tutte())) document.querySelector('#menu nav sup')?.remove(); }, lette = L => { if (novita(L) > 4) tasto('Segna tutto come letto', 'btn lette', () => { L.forEach(leggi); punto(); mostra(); }, main); };
-  const mostra = () => { vuota(); tab(); [storia, gente, luoghi, pagine][sez](); };
+  const mostra = () => { vuota(); tab(); [storia, gente, luoghi, () => mappe(main, g, { tasto, mostra, stato }), pagine][sez](); };
   // Una voce aperta: si torna all'elenco nel punto in cui si era, e si può passare alla vicina
   const apri = (L, i, disegna) => { const y = main.scrollTop, vai = j => { vuota(); const r = el('div', 'full naviga', '', main); tasto('‹ Indietro', 'btn', () => { mostra(); main.scrollTop = y; }, r); const g = el('span', '', '', r); const a = tasto('‹', 'btn', () => vai(j - 1), g), b = tasto('›', 'btn', () => vai(j + 1), g); a.disabled = !j; b.disabled = j === L.length - 1; a.setAttribute('aria-label', 'Precedente'); b.setAttribute('aria-label', 'Successiva'); disegna(L[j]); punto(); }; vai(i); };
   const righe = (v, prima) => v.righe.map((t, i) => `<p${i >= prima && prima ? ' class="nuova"' : ''}>${esc(t)}</p>`).join('');
   function storia() {
     el('div', 'card win full', `<div class="sp"><h3>Obiettivo</h3><p>${esc(S.obj || 'Nessuno')}</p></div>`, main);
+    const r = el('div', 'full racconti', '<h4>Racconti illustrati</h4>', main); for (const k in RACCONTI) if (vale(RACCONTI[k].se)) { const R = RACCONTI[k], b = tasto(`<span>${esc(R.t)}<small>${esc(R.sotto || 'Prima di cominciare')}</small></span>`, 'win', async () => { const m = Audio.current; await racconta(k); Audio.music(m); }, r); b.prepend(anteprima(k)); }
     el('div', 'card win full', `<div class="sp"><h3>Compagni incontrati</h3><div class="stelle">${Array.from({ length: 20 }, (_, i) => { const id = Object.keys(S.roster)[i]; return `<div class="${id ? '' : 'no'}">${id ? esc(CHARS[id].full) : '· · ·'}</div>`; }).join('')}</div></div>`, main);
     el('div', 'card win full', `<div class="sp"><h3>Mappa delle scelte</h3>${mappaScelte(esc)}</div>`, main);
     el('div', 'card win full', `<div class="sp"><h3>Ultime battute</h3>${ui.log.slice(-40).map(([n, t]) => n === '»' ? `<p><i>Hai scelto: ${esc(t)}</i></p>` : `<p>${n ? `<b style="color:var(--oro)">${esc(n)}</b> ` : ''}${n ? esc(t) : `<i>${esc(t)}</i>`}</p>`).join('') || '<p>Ancora niente.</p>'}</div>`, main);

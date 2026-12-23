@@ -23,7 +23,7 @@ function shell(tabs, onClose) {
 export const menuOpen = () => !!root;
 export function openMenu(g) {
   return new Promise(res => { let api; const done = () => { g.world.followers(); res(); }; const re = f => { main.innerHTML = ''; f(); };
-    api = shell([['Gruppo', () => gruppo(re)], ['Oggetti', () => oggetti(re)], ['Equipaggia', () => equip(re)], ['Tecniche', tecniche], ['Diario' + (novita(tutte()) ? ' <sup></sup>' : ''), () => diario(main)], ['Opzioni', () => opzioni(g)]], done); openMenu.close = () => api.close(); });
+    api = shell([['Gruppo', () => gruppo(re)], ['Oggetti', () => oggetti(re)], ['Equipaggia', () => equip(re)], ['Tecniche', tecniche], ['Diario' + (novita(tutte()) ? ' <sup></sup>' : ''), () => diario(main, g)], ['Opzioni', () => opzioni(g)]], done); openMenu.close = () => api.close(); });
 }
 function gruppo(re) {
   const lock = S.flags.gruppoFesta && !S.flags.fuoco; const L = members(); el('p', 'full', lock ? 'Stasera ognuno festeggia per conto suo.' : L.length > 4 ? 'Combattono in quattro. Aren resta sempre nel gruppo.' : 'I compagni che viaggiano con te.', main).style.margin = 0;
