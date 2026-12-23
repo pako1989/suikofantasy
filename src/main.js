@@ -7,6 +7,8 @@ import { World } from './world.js';
 import { Battle } from './battle.js';
 import { Duel } from './duel.js';
 import { MAPS } from './data/maps.js';
+import './data/maps2.js';
+import './data/chars2.js';
 import { FIGHTS, ENEMIES } from './data/chars.js';
 import { STORY } from './data/story.js';
 import { S, newGame, addMember, load, peek, save, opts, healAll, DIFF } from './state.js';

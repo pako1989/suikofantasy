@@ -28,4 +28,18 @@ export const LOOKS = {
   minatore: { skin: '#cf9a72', hair: '#5a4a3a', style: 'helmet', helm: '#c9a03c', plume: '#ffd870', coat: '#6d6a72', beard: '#5a4a3a', pants: '#4a4248', wide: 1.15, eye: '#3a3a3a', weapon: 'martello', blush: 0 },
   anziano: { skin: '#dcb090', hair: '#dedee4', style: 'bald', beard: '#e4e2e6', coat: '#6a5a8a', robe: '#57497a', trim: '#e8c468', eye: '#4a4a5a', old: 1 },
   cuoco: { skin: '#e2ae86', hair: '#6a4a34', style: 'short', hat: 'cuoco', coat: '#e8e2d4', apron: '#ffffff', pants: '#5a5a68', wide: 1.2, eye: '#4a3a2a' },
+  // capitolo 2
+  ottavia: { skin: '#d9a27c', hair: '#3b2c4a', style: 'long', hat: 'basco', hatc: '#a8324a', eye: '#4fae6a', coat: '#e2c98c', tail: 1, trim: '#7a4a3a', shirt: '#f4ecdc', sash: '#3f6f5a', pants: '#3a3448', boots: '#5a3a2c', glasses: 1, weapon: 'bastone', wcol: '#ffd36a', fem: 1 },
+  goran: { skin: '#8c5a3e', hair: '#d8d4d0', style: 'bald', beard: '#d8d4d0', eye: '#c98a3a', coat: '#6a4a3c', apron: '#4a3a34', pads: '#7d8596', pants: '#3a3438', boots: '#2c2628', glove: '#3a2c28', wide: 1.42, tall: 3, weapon: 'martello', scar: 1, blush: 0 },
+  fosco: { skin: '#e6bd9c', hair: '#8f8f9c', style: 'slick', baffi: '#6f6f7c', eye: '#6a8aa0', coat: '#2f2c3a', apron: '#f2ece0', scarf: '#8f2f3a', pants: '#2a2834', boots: '#1f1c26', tall: 2, weapon: 'pugnali', blush: 0 },
+  runa: { skin: '#cd9068', hair: '#efe6d8', style: 'longwild', eye: '#e8a828', coat: '#4d6e58', cape: '#8a7564', skirt: '#6a5240', scarf: '#c2ae94', paint: '#3fc0b8', pants: '#5a4a40', boots: '#7a6250', weapon: 'lancia', wcol: '#8df0ff', fem: 1, pet: 'grigio' },
+  mercenario: { skin: '#d9a57e', hair: '#5a4030', style: 'helmet', helm: '#b8a05a', plume: '#2f7a4a', coat: '#2f6a4a', pads: '#b8a05a', pants: '#3a3a34', weapon: 'lancia', eye: '#3a3a4a', blush: 0 },
+  tiratore: { skin: '#cf9870', hair: '#4a3428', style: 'hood', hood: '#2a5a42', coat: '#2f6a4a', pants: '#3a3a34', weapon: 'balestra', eye: '#3a3a4a', blush: 0 },
+  gabelliere: { skin: '#f0cdb4', hair: '#4a3a34', style: 'slick', baffi: '#4a3a34', coat: '#3a7a5a', trim: '#e8c050', glasses: 1, eye: '#5a5a4a', pants: '#3a3448', cape: '#2a4a3a', blush: 0 },
+  banchiera: { skin: '#edc4a4', hair: '#b8763a', style: 'bun', coat: '#7a3a5a', robe: '#5a2a48', trim: '#e8c050', gem: '#7affb0', eye: '#4a7a5a', fem: 1 },
+  tribuno: { skin: '#d8a684', hair: '#4a4048', style: 'short', beard: '#4a4048', coat: '#8f2f3a', pads: '#c9a44e', cape: '#2a2030', trim: '#e6c46a', pants: '#2c2836', wide: 1.2, tall: 3, eye: '#7a4a3a', blush: 0, weapon: 'spada' },
+  consiglio: { skin: '#1c1826', hair: '#1c1826', style: 'hood', hood: '#3a3448', coat: '#3a3448', robe: '#2f2a3c', nohair: 1, tall: 3, belt: '#b8a878', eye: '#1c1826', blush: 0 },
+  carceriere: { skin: '#dba888', hair: '#5a4434', style: 'bald', beard: '#5a4434', coat: '#4a5a4a', wide: 1.3, pants: '#3a3438', eye: '#4a3a2a', belt: '#c39a4a' },
+  gondoliere: { skin: '#c98f66', hair: '#2c2422', style: 'short', hat: 'paglia', coat: '#e8e2d4', sash: '#b8485a', pants: '#33405a', eye: '#4a3a2a' },
+  dama: { skin: '#f4d2b8', hair: '#8a3a3a', style: 'ponytail', coat: '#4a8a9a', robe: '#3a6a7a', trim: '#f0e0c0', eye: '#5a7a4a', fem: 1, ribbon: '#e8c050' },
 };

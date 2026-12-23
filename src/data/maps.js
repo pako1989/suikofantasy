@@ -1,6 +1,6 @@
 // Mappe costruite per operazioni: rettangoli, sentieri, macchie. Coordinate in caselle.
 import { rng, noise } from '../util.js';
-class M {
+export class M {
   constructor(w, h, c) { this.w = w; this.h = h; this.g = Array.from({ length: h }, () => Array(w).fill(c)); this.props = []; this.wood = []; }
   set(x, y, c) { if (x >= 0 && y >= 0 && x < this.w && y < this.h) this.g[y][x] = c; return this; }
   rect(x, y, w, h, c) { for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) this.set(i, j, c); return this; }
@@ -8,7 +8,7 @@ class M {
   path(pts, w, c) { for (let i = 0; i < pts.length - 1; i++) { const [x0, y0] = pts[i], [x1, y1] = pts[i + 1], n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)) * 2 || 1; for (let k = 0; k <= n; k++) { const x = x0 + (x1 - x0) * k / n, y = y0 + (y1 - y0) * k / n; this.rect(Math.round(x - (w - 1) / 2), Math.round(y - (w - 1) / 2), w, w, c); } } return this; }
   put(...l) { for (const p of l) this.props.push(p); return this; }
   // Riempie di alberi le zone marcate 'T' (terreno erba, bloccato)
-  forest(kinds, seed = 1, dens = .62) { const r = rng(seed); for (let y = 0; y < this.h; y++) for (let x = 0; x < this.w; x++) if (this.g[y][x] === 'T') { this.g[y][x] = '.'; this.wood.push(x + ',' + y); const odd = (x + y) % 2 === 0; const nearOpen = [[0, 1], [1, 0], [-1, 0], [0, -1]].some(([a, b]) => { const c = this.g[y + b]?.[x + a]; return c && c !== 'T' && !this.wood.includes((x + a) + ',' + (y + b)); }); if (odd ? r() < dens + .3 : r() < .1) this.props.push([r.pick(kinds), x + r.range(-.2, .2), y + r.range(-.15, .15), { nofoot: 1 }]); else if (nearOpen && r() < .5) this.props.push(['cespuglio', x, y, { nofoot: 1 }]); } return this; }
+  forest(kinds, seed = 1, dens = .62, ground = '.') { const r = rng(seed); for (let y = 0; y < this.h; y++) for (let x = 0; x < this.w; x++) if (this.g[y][x] === 'T') { this.g[y][x] = ground; this.wood.push(x + ',' + y); const odd = (x + y) % 2 === 0; const nearOpen = [[0, 1], [1, 0], [-1, 0], [0, -1]].some(([a, b]) => { const c = this.g[y + b]?.[x + a]; return c && c !== 'T' && !this.wood.includes((x + a) + ',' + (y + b)); }); if (odd ? r() < dens + .3 : r() < .1) this.props.push([r.pick(kinds), x + r.range(-.2, .2), y + r.range(-.15, .15), { nofoot: 1 }]); else if (nearOpen && r() < .5) this.props.push([ground === '.' ? 'cespuglio' : 'cumulo', x, y, { nofoot: 1 }]); } return this; }
   out() { return { rows: this.g.map(r => r.join('')), props: this.props, wood: new Set(this.wood) }; }
 }
 const AL = ['albero', 'albero2', 'albero3', 'albero'];
@@ -38,7 +38,7 @@ export const MAPS = {
   torre: { name: '', theme: 'rovina', env: 'sogno', music: 'sogno', build: () => { const m = new M(24, 22, ' '); m.rect(7, 4, 10, 15, 'r').rect(11, 4, 2, 15, 'q').rect(7, 2, 10, 2, '#'); m.put(['campana', 12, 5.4, { nofoot: 1 }], ['pilastro', 8, 7], ['pilastro', 15.6, 7], ['pilastro', 8, 12], ['pilastroR', 15.6, 12], ['pilastroR', 8, 17], ['pilastro', 15.6, 17]); return m.out(); }, exits: [] },
 };
 // Campi di battaglia: griglia 8x6 al centro di una mappa 16x14
-const arena = (theme, env, base, deco, wood) => ({ theme, env, build: () => { const m = new M(16, 14, base); wood ? m.rect(0, 0, 16, 3, 'T').rect(0, 11, 16, 3, 'T').rect(0, 0, 2, 14, 'T').rect(14, 0, 2, 14, 'T') : m.rect(0, 0, 16, 3, '#').rect(0, 0, 1, 14, '#').rect(15, 0, 1, 14, '#').rect(0, 13, 16, 1, '#'); deco(m); if (wood) m.forest(wood, 3); return m.out(); } });
+export const arena = (theme, env, base, deco, wood, ground) => ({ theme, env, build: () => { const m = new M(16, 14, base); wood ? m.rect(0, 0, 16, 3, 'T').rect(0, 11, 16, 3, 'T').rect(0, 0, 2, 14, 'T').rect(14, 0, 2, 14, 'T') : m.rect(0, 0, 16, 3, '#').rect(0, 0, 1, 14, '#').rect(15, 0, 1, 14, '#').rect(0, 13, 16, 1, '#'); deco(m); if (wood) m.forest(wood, 3, .62, ground); return m.out(); } });
 export const ARENAS = {
   bosco: arena('terra', 'foresta', '.', m => m.blob(8, 7, 5, 3, ',').put(['sasso', 3, 4], ['cespuglio', 12.6, 10.6]), [...AL, 'pino', 'autunno']), forte: arena('forte', 'mattina', 's', m => m.put(['stendardoB', 3, 3.6], ['stendardoB', 12, 3.6], ['cassa', 13.6, 4], ['barile', 1.6, 4], ['fieno', 13, 11.6])),
   villaggio: arena('terra', 'giorno', ':', m => m.put(['casa', 4.4, 3], ['casa2', 11, 3], ['lampione', 7.6, 3.4], ['barile', 13.6, 4], ['vaso', 1.8, 10.8]), AL), miniera: arena('roccia', 'miniera', 'f', m => m.put(['cristallo', 2, 3.7], ['cristalloV', 12.6, 3.7], ['carrello', 7.4, 3.5], ['cristallino', 13.6, 10.8], ['torcia', 5, 3], ['cristalloA', 1.8, 11.2], ['torcia', 10, 3])),

@@ -71,6 +71,8 @@ function face(p, x, y, side, L, eyes) {
   const E = (cx, inner) => { if (open) { p.dots([[cx, y + 1], [cx + 1, y + 1]], dk); p.dots([[cx, y + 2], [cx + 1, y + 2], [cx, y + 3], [cx + 1, y + 3]], e); p.dot(cx + inner, y + 2, w); p.dot(cx + (inner ? 0 : 1), y + 2, dk); } else p.dots([[cx, y + 3], [cx + 1, y + 3], [cx + (inner ? 2 : -1), y + 2]], dk); };
   if (side) { E(x + 3, 1); if (L.blush !== 0) p.dot(x + 3, y + 5, '#e8958a'); }
   else { E(x - 5, 0); E(x + 3, 1); if (L.blush !== 0) p.dots([[x - 5, y + 5], [x + 4, y + 5]], '#ea9a8c'); p.dots([[x - 1, y + 5], [x, y + 5]], '#b5695f'); }
+  if (L.baffi) p.dots(side ? [[x + 3, y + 5], [x + 4, y + 5], [x + 5, y + 5], [x + 6, y + 4], [x + 2, y + 5]] : [[x - 4, y + 4], [x - 3, y + 5], [x - 2, y + 5], [x - 1, y + 4], [x, y + 4], [x + 1, y + 5], [x + 2, y + 5], [x + 3, y + 4]], L.baffi);
+  if (L.paint) p.dots(side ? [[x + 1, y + 5], [x + 2, y + 5], [x + 3, y + 5]] : [[x - 6, y + 5], [x - 5, y + 5], [x - 4, y + 5], [x + 3, y + 5], [x + 4, y + 5], [x + 5, y + 5]], L.paint);
   if (L.scar) p.dots([[x + (side ? 4 : 5), y], [x + (side ? 4 : 5), y + 4]], '#b0524a');
   if (L.blind) p.rect(x - 7, y + 1, 14, 3, '#e9e2d2', { bulge: .7 });
   if (L.patch) { p.rect(x + (side ? 2 : 2), y + 1, 4, 3, '#2a2430'); p.rect(x - 6, y, 12, 1, '#2a2430'); }
@@ -98,6 +100,7 @@ function extras(p, x, y, dir, L) {
   if (L.glasses && !up) { const g = '#e8eef8'; if (!side) p.dots([[x - 6, y + 1], [x - 6, y + 2], [x - 6, y + 3], [x - 3, y + 2], [x - 5, y + 4], [x - 4, y + 4], [x - 2, y + 2], [x + 1, y + 2]], g); p.dots([[x + 2, y + 2], [x + 5, y + 1], [x + 5, y + 2], [x + 5, y + 3], [x + 3, y + 4], [x + 4, y + 4]], g); }
   if (L.hat === 'paglia') { p.ell(x, y - 4.5, 11.5, 3, '#d9b765'); p.ell(x, y - 7, 6, 4, '#e2c274'); p.rect(x - 6, y - 6, 12, 1.6, '#a8443a', { bulge: .7 }); }
   if (L.hat === 'cuoco') { p.rect(x - 6, y - 10, 12, 6, '#eee8dc', { bulge: .7 }); p.ell(x, y - 11, 7.4, 3.6, '#f7f2e8'); }
+  if (L.hat === 'basco') { p.shape(x - 11, y - 12, x + 11, y - 2, L.hatc, (X, Y) => { const a = (X - x + 1.4) / 9.4, b = (Y - y + 6.4 - (X - x) * .12) / 3.8; return a * a + b * b <= 1 ? [a * .8, b * .8] : null; }); p.cap(x - 2, y - 10, x - 3, y - 12, .8, L.hatc); if (!up) p.ell(x + (side ? 5 : 5.4), y - 5.4, 1.3, 1.3, '#f0c860'); }
   if (L.hat === 'ufficiale') { p.ell(x, y - 7, 9.6, 3.8, L.hatc || '#2c3350'); p.rect(x - 7.5, y - 5.5, 15, 2.4, '#1c2036', { bulge: .7 }); if (!up) p.ell(x + (side ? 5 : 0), y - 7, 1.5, 1.6, '#f0c860'); }
   if (L.hat === 'fascia') { p.rect(x - 8, y - 4.4, 16, 2.2, L.hatc || '#c23b4a', { bulge: .7 }); if (side || up) p.cap(x - 7, y - 3, x - 11, y + 1, 1.2, L.hatc || '#c23b4a'); }
   if (L.gem && !up) { p.ell(x + (side ? 5.6 : 0), y - 3, 1.3, 1.5, L.gem, { em: 1 }); }
