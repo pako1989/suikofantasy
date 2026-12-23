@@ -14,10 +14,10 @@ export class Pezzi {
 }
 // Scatola con la trama in scala reale
 export function box(w, h, d) { const g = new THREE.BoxGeometry(w, h, d), u = g.attributes.uv, n = g.attributes.normal; for (let i = 0; i < u.count; i++) u.setXY(i, u.getX(i) * (Math.abs(n.getX(i)) > .5 ? d : w), u.getY(i) * (Math.abs(n.getY(i)) > .5 ? d : h)); return g; }
-const cil = (a, b, h, n = 10) => { const g = new THREE.CylinderGeometry(a, b, h, n), u = g.attributes.uv; for (let i = 0; i < u.count; i++) u.setXY(i, u.getX(i) * Math.round(6.28 * Math.max(a, b)) || u.getX(i), u.getY(i) * h); return g; };
-const palla = (r, a = 8, b = 6) => new THREE.SphereGeometry(r, a, b), toro = (r, s, n = 14) => new THREE.TorusGeometry(r, s, 5, n), cono = (r, h, n = 6) => new THREE.ConeGeometry(r, h, n), sasso = (r, d = 0) => new THREE.IcosahedronGeometry(r, d);
-function timpano(w, h, d) { const s = new THREE.Shape(); s.moveTo(-w / 2, 0); s.lineTo(w / 2, 0); s.lineTo(0, h); s.closePath(); const g = new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: false }); g.translate(0, 0, -d / 2); return g; }
-const buio = (c, k = .8) => { const n = parseInt(c.slice(1), 16); return '#' + [n >> 16, n >> 8 & 255, n & 255].map(v => Math.round(v * k).toString(16).padStart(2, '0')).join(''); };
+export const cil = (a, b, h, n = 10) => { const g = new THREE.CylinderGeometry(a, b, h, n), u = g.attributes.uv; for (let i = 0; i < u.count; i++) u.setXY(i, u.getX(i) * Math.round(6.28 * Math.max(a, b)) || u.getX(i), u.getY(i) * h); return g; };
+export const palla = (r, a = 8, b = 6) => new THREE.SphereGeometry(r, a, b), toro = (r, s, n = 14) => new THREE.TorusGeometry(r, s, 5, n), cono = (r, h, n = 6) => new THREE.ConeGeometry(r, h, n), sasso = (r, d = 0) => new THREE.IcosahedronGeometry(r, d);
+export function timpano(w, h, d) { const s = new THREE.Shape(); s.moveTo(-w / 2, 0); s.lineTo(w / 2, 0); s.lineTo(0, h); s.closePath(); const g = new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: false }); g.translate(0, 0, -d / 2); return g; }
+export const buio = (c, k = .8) => { const n = parseInt(c.slice(1), 16); return '#' + [n >> 16, n >> 8 & 255, n & 255].map(v => Math.round(v * k).toString(16).padStart(2, '0')).join(''); };
 const LEG = '#8a6442', TRA = '#6a4632', PIE = '#96939f', FER = '#4a4652', ORO = '#e0b04a', FIORI = ['#e0584a', '#f0c04a', '#5f9a48'];
 // --- edifici ---
 export function casa(B, o, X, Z) {
@@ -34,7 +34,7 @@ export function casa(B, o, X, Z) {
   if (camino) { A(box(.46, 1.2, .46), 'pietra', pietra, w * .3, h + rh * .78, -.4); A(box(.58, .14, .58), 'pietra', buio(pietra), w * .3, h + rh * .78 + .64, -.4); }
   if (insegna) { A(box(.6, .07, .07), 'liscio', FER, .95, 1.92, F + .26, 0, Math.PI / 2); A(box(.07, .5, .6), 'legno', LEG, .95, 1.6, F + .36); A(sasso(.17, 1), 'liscio', insegna, .95, 1.6, F + .36); }
 }
-const CASE = {
+export const CASE = {
   casa: { roof: '#b8573c', abbaino: 1 }, casa2: { w: 3.8, h: 2.7, rh: 1.5, roof: '#4f7398', wall: '#e6dac0', piani: 2 }, casa3: { roof: '#76884a', wall: '#d2ba94', beam: '#5a3e30' }, locanda: { w: 6.6, h: 3.1, rh: 1.8, roof: '#c0683e', piani: 2, abbaino: 1, insegna: '#f0c050' }, bottega: { roof: '#80609a', insegna: '#6ac07a' }, fucina: { h: 2.2, roof: '#62627a', wall: '#9a949a', sasso: 1, insegna: '#dfe6f0' },
   caserma: { w: 6.7, h: 2.6, rh: 1.6, roof: '#3f5f86', wall: '#a39ea2', sasso: 1, camino: 0, piani: 2 }, comando: { w: 6.7, h: 3.2, rh: 1.9, roof: '#3a5078', wall: '#b3aca8', sasso: 1, camino: 0, piani: 2, porta: '#8a3a34', fronte: 1, abbaino: 1 }, mulino: { w: 3, h: 3, rh: 1.5, roof: '#4f7398', piani: 2, camino: 0 },
   capanna: { w: 3.8, h: 1.9, rh: 1.7, roof: '#6a5648', wall: '#9a7a58', beam: '#5a4030', pietra: '#7d8194', neve: 1 }, palazzo: { w: 8.7, h: 4, rh: 1.9, roof: '#2f6a5a', wall: '#dcc8b0', pietra: '#a89a94', beam: '#8a6a5a', porta: '#8a3a34', sasso: 1, piani: 3, camino: 0, fronte: 1, abbaino: 1 }, casaV: { h: 2.8, rh: 1.4, roof: '#b8624a', wall: '#e8b8a0', beam: '#a86a58', pietra: '#a08c86', piani: 2, imposta: '#5a8a7a' }, casaV2: { w: 3.8, h: 2.8, rh: 1.3, roof: '#8a5a7a', wall: '#a8c8c0', beam: '#5a7a78', pietra: '#a08c86', piani: 2, imposta: '#d8c8a0' }, casaV3: { h: 2.8, rh: 1.4, roof: '#4a6a8a', wall: '#e8d49a', beam: '#a8865a', pietra: '#a08c86', piani: 2, imposta: '#8a4a4a' }, carcere: { w: 6.7, h: 3.2, rh: 1.4, roof: '#4a4656', wall: '#8a8490', sasso: 1, camino: 0, porta: '#3a3240', finestre: 0, fronte: 1 },
