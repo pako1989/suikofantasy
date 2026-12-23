@@ -83,9 +83,9 @@ export const ENEMIES = {
   guardiano: { name: 'Custode della Soglia', spr: 'guardiano', boss: 1, lv: 8, pv: 1200, atk: 37, dif: 24, mag: 32, res: 18, vel: 13, mov: 2, rng: 2, xp: 320, gold: 300, sk: [['giudizio', .4], ['pugno', .55]], weak: 'vento', drop: ['veste', 1] },
   imperiale: { name: 'Lanciere', look: 'imperiale', lv: 7, pv: 150, atk: 38, dif: 22, mag: 10, res: 14, vel: 13, mov: 4, rng: 2, xp: 46, gold: 38, sk: [['fendin', .3]], weak: 'fuoco', drop: ['pozione2', .2], carica: 1, nota: 'Più rincorsa prende, più forte colpisce.' },
   balestriere: { name: 'Balestriere', look: 'balestriere', lv: 7, pv: 118, atk: 36, dif: 16, mag: 10, res: 14, vel: 15, mov: 3, rng: 5, xp: 44, gold: 36, sk: [['tiro', .3]], weak: 'terra', drop: ['pozione', .4], mira: 1, nota: 'Punta sempre chi ha meno vita.' },
-  magoimp: { name: 'Incendiario', look: 'magoimp', lv: 8, pv: 112, atk: 14, dif: 14, mag: 36, res: 26, vel: 12, mov: 3, rng: 3, magA: 1, xp: 54, gold: 48, sk: [['palla', .6]], weak: 'acqua', drop: ['tisana', .4] },
+  magoimp: { name: 'Incendiario', look: 'magoimp', lv: 8, pv: 112, atk: 14, dif: 14, mag: 33, res: 26, vel: 12, mov: 3, rng: 3, magA: 1, xp: 54, gold: 48, sk: [['palla', .6]], weak: 'acqua', drop: ['tisana', .4] },
   falco: { name: 'Falco Nero', look: 'soldato', lv: 9, pv: 190, atk: 41, dif: 24, mag: 12, res: 17, vel: 14, mov: 4, rng: 1, xp: 60, gold: 40, sk: [['fendin', .4]], weak: 'terra', drop: ['pozione2', .3], guardia: 1, nota: 'Protegge chi gli combatte accanto.' },
-  ilaria: { name: 'Capitana Ilaria', look: 'ilaria', boss: 1, lv: 11, pv: 1500, atk: 40, dif: 27, mag: 33, res: 24, vel: 19, mov: 5, rng: 2, xp: 500, gold: 0, sk: [['tempesta', .35], ['lezione', .45], ['ordine', .1]], weak: 'tempo' },
+  ilaria: { name: 'Capitana Ilaria', look: 'ilaria', boss: 1, lv: 11, pv: 1360, atk: 38, dif: 27, mag: 33, res: 24, vel: 19, mov: 5, rng: 2, xp: 500, gold: 0, sk: [['tempesta', .35], ['lezione', .45], ['ordine', .1]], weak: 'tempo' },
 };
 // arena, nemici con posizione (colonna 5-8, riga 0-5)
 export const FIGHTS = {
@@ -102,9 +102,9 @@ const svolte = (id, ...fasi) => { FIGHTS[id].fasi = fasi; };
 svolte('ladri', { caduti: 3, sfx: 'no', dice: [['bandito', 'La cassa può aspettare! Tenetevela!'], ['zaira', 'Di\' alla Gilda che la porto io. Un giorno. Forse.']], fugge: 'bandito' });
 svolte('agguato', { caduti: 1, sfx: 'no', dice: [['bandito', 'Questi non sono contadini. Chiudete il cerchio!']] });
 svolte('custode',
-  { at: .66, dice: [[null, 'La lastra sul petto del Custode si incrina. Per la prima volta smette di guardare la porta e guarda voi.'], ['nives', 'Aren... ha appena cambiato idea su di noi.']], foes: [['drone', 7, 0], ['drone', 7, 5]] },
+  { at: .66, dice: [[null, 'La lastra sul petto del Custode si incrina. Per la prima volta smette di guardare la porta e guarda voi.'], ['nives', 'Aren... ha appena cambiato idea su di noi.']], foes: [['drone', 5, 5]] },
   { at: .33, dice: [[null, 'La corazza cade a pezzi. Dentro, scoperto, batte un nucleo di luce.'], ['aren', 'Adesso! Tutto quello che avete!']], mod: { dif: .55, res: .6, atk: 1.12, mag: 1.1 }, nota: 'Il nucleo è scoperto: ogni colpo fa molto più male.' });
 svolte('fuoco3', { caduti: 2, sfx: 'no', dice: [['imperiale', 'Serrate! Fino all\'ultimo!'], ['nives', 'Dietro di loro c\'è la strada. Ancora un poco.']] });
 svolte('ilaria',
   { at: .8, sfx: 'hit', luce: [.7, .8, 1], dice: [['ilaria', 'Il piede sinistro, Aren. Non lo sposti mai.'], ['aren', 'Smettila di insegnarmi a batterti!']], buff: 'scudo' },
-  { at: .58, sfx: 'hit', luce: [.45, 1, .65], dice: [['ilaria', 'Falchi, indietro. Questa è mia.'], [null, 'I due soldati esitano, abbassano le lame, si fanno da parte. Ilaria impugna la spada con tutte e due le mani.']], fugge: 'falco', sk: [['tempesta', .5], ['lezione', .45]], nota: 'Combatte da sola, senza più protezioni. La sua Tempesta illumina le caselle prima di cadere.' });
+  { at: .58, sfx: 'hit', luce: [.45, 1, .65], dice: [['ilaria', 'Falchi, indietro. Questa è mia.'], [null, 'I due soldati esitano, abbassano le lame, si fanno da parte. Ilaria impugna la spada con tutte e due le mani.']], fugge: 'falco', sk: [['tempesta', .42], ['lezione', .45]], nota: 'Combatte da sola, senza più protezioni. La sua Tempesta illumina le caselle prima di cadere.' });
