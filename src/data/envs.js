@@ -43,4 +43,14 @@ export const ENVS = {
   frontealba: { amb: [.4, .4, .54], sun: [.56, .42, .38], shadow: .28, clouds: .5, rays: [1, .74, .56, .2], fog: [.6, .54, .62, .32], parts: 'polvere', grade: [1.02, .99, 1.01], bloom: .9 },
   cuore: { amb: [.33, .31, .52], sun: [.34, .22, .28], shadow: .2, fog: [.34, .26, .48, .24], parts: 'brace', grade: [1.03, .98, 1.05], bloom: 1.15 },
   cuoreL: { amb: [.38, .42, .62], sun: [.24, .32, .48], shadow: .18, rays: [.8, .95, 1, .3], fog: [.4, .5, .8, .2], parts: 'eco', grade: [.99, 1, 1.07], bloom: 1.35, vig: 1.05 },
+  // capitolo 5
+  bianca: { amb: [.36, .36, .48], sun: [.62, .5, .42], shadow: .26, rays: [1, .9, .74, .2], fog: [.86, .84, .86, .26], parts: 'neve', grade: [1.01, .99, 1], sepia: .12, bloom: .7 },
+  biancaS: { amb: [.32, .28, .42], sun: [.62, .35, .24], shadow: .32, rays: [1, .64, .42, .22], fog: [.7, .5, .52, .2], parts: 'neve', grade: [1.05, .97, .98], bloom: 1.05 },
+  casaM: { amb: [.42, .36, .4], sun: [.24, .17, .12], rays: [1, .82, .58, .16], parts: 'polvere', grade: [1.05, .99, .95], bloom: .95, vig: 1.05 },
+  scala: { amb: [.4, .39, .48], sun: [.3, .26, .2], shadow: .16, rays: [1, .86, .56, .22], fog: [.7, .64, .56, .2], parts: 'eco', grade: [1.03, 1, .97], bloom: 1.15, vig: 1.08 },
+  porte: { amb: [.3, .29, .44], sun: [.16, .15, .24], fog: [.24, .22, .38, .18], parts: 'eco', grade: [1, .98, 1.05], bloom: 1.3, vig: 1.14 },
+  primo: { amb: [.48, .5, .6], sun: [.5, .46, .42], shadow: .24, fog: [.8, .82, .9, .22], parts: 'neve', sepia: .3, bloom: .9 },
+  vetta: { amb: [.38, .34, .5], sun: [.46, .3, .26], shadow: .26, rays: [1, .62, .5, .24], fog: [.72, .54, .62, .26], parts: 'eco', grade: [1.03, .97, 1.03], bloom: 1.2, vig: 1.06 },
+  telaio: { amb: [.26, .25, .42], sun: [.26, .2, .16], fog: [.2, .17, .34, .2], rays: [1, .84, .5, .24], parts: 'eco', grade: [1.03, .99, 1.02], bloom: 1.4, vig: 1.12 },
+  telaioL: { amb: [.38, .34, .42], sun: [.32, .25, .16], rays: [1, .88, .58, .34], fog: [.8, .68, .5, .2], parts: 'eco', grade: [1.05, 1.01, .95], bloom: 1.35 },
 };

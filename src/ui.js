@@ -21,19 +21,26 @@ export const ui = {
     this.log.push([name, text]); if (this.log.length > 80) this.log.shift();
     if (auto.on) { auto.log?.(name, text); return; }
     let d = document.getElementById('dia'); if (!d) d = el('div', '#dia', '', root); d.className = (who || name ? '' : 'narr') + (right ? ' dx' : '');
-    const pic = who && LOOKS[who] ? portraitURL(who, ex) : null; d.innerHTML = `<div class="box win">${pic ? `<img class="rit" alt="" src="${pic}">` : ''}${name ? `<div class="nome win">${esc(name)}</div>` : ''}<span class="tx"></span><span class="av hide">▼</span></div>`;
+    const pic = who && LOOKS[who] ? portraitURL(who, ex) : null; d.innerHTML = `<div class="box win">${pic ? `<img class="rit" alt="" src="${pic}">` : ''}${name ? `<div class="nome win">${esc(name)}</div>` : ''}<span class="tx"></span><span class="av hide">▼</span></div>`; this.tastoRileggi(d.firstChild);
     const tx = d.querySelector('.tx'), av = d.querySelector('.av'); let done = false, i = 0, last = 0; const speed = [26, 50, 110, 1e6][opts.txt];
     const all = el('span'); all.style.visibility = 'hidden'; all.textContent = text; const shown = el('span'); tx.append(shown, all);
     await new Promise(res => {
       let raf; const fin = () => { i = text.length; shown.textContent = text; all.textContent = ''; done = true; av.classList.remove('hide'); };
       const step = t => { if (done) return; if (!last) last = t; const n = Math.floor((t - last) * speed / 1000); if (n > 0) { last = t; const o = i; i = Math.min(text.length, i + n); shown.textContent = text.slice(0, i); all.textContent = text.slice(i); if (Math.floor(o / 3) !== Math.floor(i / 3)) Audio.voice(who || name); } if (i >= text.length) fin(); else raf = requestAnimationFrame(step); };
-      raf = requestAnimationFrame(step); this.adv = () => { if (!done) { cancelAnimationFrame(raf); fin(); } else { this.adv = null; res(); } }; d.onpointerdown = e => { e.preventDefault(); this.adv?.(); };
+      raf = requestAnimationFrame(step); this.adv = () => { if (this.rilegge) return; if (!done) { cancelAnimationFrame(raf); fin(); } else { this.adv = null; res(); } }; d.onpointerdown = e => { e.preventDefault(); this.adv?.(); };
     });
+  },
+  // Le battute già passate, da rileggere senza uscire dal dialogo
+  tastoRileggi(p) { const b = el('button', 'rl win', 'Rileggi', p); b.onpointerdown = e => e.stopPropagation(); b.onclick = e => { e.stopPropagation(); Audio.sfx('ok'); this.rileggi(); }; return b; },
+  rileggi() {
+    if (this.rilegge) return; const L = this.log.slice(-60), o = this.rilegge = el('div', '#rileggi', `<div class="win"><header><h2>Battute precedenti</h2><button class="btn">Chiudi</button></header><main>${L.map(([n, t]) => n === '»' ? `<p class="sc">Hai scelto: ${esc(t)}</p>` : `<p${n ? '' : ' class="nr"'}>${n ? `<b>${esc(n)}</b>` : ''}${esc(t)}</p>`).join('')}</main></div>`, root), m = o.querySelector('main'); m.scrollTop = m.scrollHeight;
+    const via = () => { removeEventListener('keydown', k, true); o.remove(); this.rilegge = null; Audio.sfx('no'); }, k = e => { if (/^Arrow(Up|Down)$/.test(e.code)) m.scrollTop += e.code === 'ArrowUp' ? -60 : 60; else if (!['Escape', 'Enter', 'Space', 'KeyZ', 'KeyX', 'KeyR'].includes(e.code)) return; else if (!e.repeat) via(); e.preventDefault(); e.stopPropagation(); };
+    addEventListener('keydown', k, true); o.querySelector('button').onclick = via; o.onclick = e => { if (e.target === o) via(); };
   },
   endSay() { document.getElementById('dia')?.remove(); this.adv = null; },
   choose(q, list) {
     if (auto.on) { const i = auto.pick(q, list); auto.log?.('SCELTA', list[i]); return Promise.resolve(i); }
-    return new Promise(res => { const s = el('div', '#scelte', q ? `<p>${esc(q)}</p>` : '', root); list.forEach((t, i) => { const b = el('button', 'win', esc(t), s); b.onclick = () => { Audio.sfx('ok'); s.remove(); res(i); }; if (!i && matchMedia('(hover:hover)').matches) b.focus(); }); });
+    return new Promise(res => { const s = el('div', '#scelte', q ? `<p>${esc(q)}</p>` : '', root); list.forEach((t, i) => { const b = el('button', 'win', esc(t), s); b.onclick = () => { Audio.sfx('ok'); s.remove(); if (list.length > 1) this.log.push(['»', t]); res(i); }; if (!i && matchMedia('(hover:hover)').matches) b.focus(); }); if (q && this.log.length) this.tastoRileggi(s); });
   },
   // Il voto: le pietre si girano una alla volta. list: [{ look, name, v: 'apri' | 'chiudi' }]
   async vote(list) {

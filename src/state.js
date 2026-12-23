@@ -6,7 +6,7 @@ export function newGame() {
   for (const k in S) delete S[k];
   Object.assign(S, { v: VERSION, map: 'ufficio', x: 0, y: 0, dir: 'down', flags: {}, party: [], roster: {}, items: { pozione: 4, tisana: 1 }, gold: 80, time: 0, chests: {}, met: {}, bond: {}, chat: {}, diff: 1, obj: '' });
 }
-export function addMember(id, lv) { if (S.roster[id]) return; const avg = S.party.length ? Math.round(S.party.reduce((a, k) => a + S.roster[k].lv, 0) / S.party.length) : 1; const m = S.roster[id] = { lv: lv || avg, xp: 0, wl: 1, arm: null, acc: null, ps: 20 }; const s = stats(id); m.pv = s.pv; m.pe = s.pe; if (S.party.length < 4) S.party.push(id); }
+export function addMember(id, lv) { if (S.roster[id]) return; const avg = S.party.length ? Math.round(S.party.reduce((a, k) => a + S.roster[k].lv, 0) / S.party.length) : 1; const e = S.eredita, m = S.roster[id] = { lv: Math.max(lv || avg, e?.lv[id] || 0), xp: 0, wl: Math.max(1, e?.wl[id] || 1), arm: null, acc: null, ps: 20 }; const s = stats(id); m.pv = s.pv; m.pe = s.pe; if (S.party.length < 4) S.party.push(id); }
 // Il piatto scelto alla cucina della Rocca vale fino al prossimo pasto
 export const PASTI = { arrosto: { n: 'Arrosto della Lega', d: 'Attacco +10%', mod: { atk: 1.1 } }, zuppa: { n: 'Zuppa di funghi e pazienza', d: 'Magia e Resistenza +10%', mod: { mag: 1.1, res: 1.1 } }, polenta: { n: 'Polenta che non perdona', d: 'PV massimi e Difesa +10%', mod: { pv: 1.1, dif: 1.1 } } };
 export function stats(id) {
