@@ -47,13 +47,12 @@ Object.assign(ENEMIES, {
   sicario: { name: 'Maschera Muta', look: 'sicario', lv: 16, pv: 340, atk: 90, dif: 28, mag: 24, res: 30, vel: 22, mov: 5, rng: 4, xp: 192, gold: 126, sk: [['tiro', .4]], weak: 'vento', drop: ['bomba2', .2] },
   ecoG: { name: 'Eco Affamata', spr: 'eco', fly: 1, lv: 14, pv: 270, atk: 40, dif: 24, mag: 74, res: 48, vel: 16, mov: 3, rng: 3, magA: 1, xp: 160, gold: 60, sk: [['lamento', .45]], weak: 'tempo', drop: ['tisana2', .2] },
   riflesso: { name: 'Riflesso', look: 'riflesso', lv: 17, pv: 330, atk: 78, dif: 30, mag: 70, res: 38, vel: 18, mov: 4, rng: 2, xp: 170, gold: 0, sk: [['scheggia', .4]], weak: 'terra', drop: ['tisana3', .15] },
-  inquisitrice: { name: 'Inquisitrice Vohl', look: 'selene', boss: 1, lv: 17, pv: 3500, atk: 75, dif: 40, mag: 71, res: 42, vel: 19, mov: 4, rng: 2, xp: 1100, gold: 0, sk: [['condanna', .35], ['inchino', .4], ['gelo3', .25]], weak: 'fuoco' },
+  inquisitrice: { name: 'Inquisitrice Vohl', look: 'selene', boss: 1, lv: 17, pv: 3200, atk: 71, dif: 40, mag: 68, res: 42, vel: 19, mov: 4, rng: 2, xp: 1100, gold: 0, sk: [['condanna', .35], ['inchino', .4], ['gelo3', .25]], weak: 'fuoco' },
   cerimoniera: { name: 'La Cerimoniera', spr: 'cerimoniera', boss: 1, big: 1, lv: 19, pv: 4700, atk: 74, dif: 38, mag: 68, res: 38, vel: 17, mov: 3, rng: 2, xp: 1700, gold: 1500, sk: [['terzopasso', .36], ['invito', .3], ['giro', .5]], weak: 'terra', drop: ['scheggiaS', 1] },
 });
-// Le arene sono quelle dei capitoli 1 e 2: quelle nuove arriveranno con le mappe
 Object.assign(FIGHTS, {
-  nave: { arena: 'neve', foes: [['ecoG', 6, 1], ['ecoG', 6, 4], ['cervo', 7, 2]], noflee: 1 }, vostrad1: { arena: 'valico', foes: [['guardiaV', 5, 1], ['guardiaV', 5, 4], ['gelatore', 7, 3]], noflee: 1 }, vostrad2: { arena: 'valico', foes: [['corazza', 6, 2], ['gelatore', 7, 0], ['gelatore', 7, 5]] },
-  inquisitrice: { arena: 'valico', foes: [['inquisitrice', 6, 2], ['guardiaV', 6, 0], ['guardiaV', 6, 5]], music: 'boss', noflee: 1, until: .3 }, trono1: { arena: 'cella', foes: [['guardiaV', 5, 2], ['guardiaV', 6, 4], ['gelatore', 7, 1], ['ecoG', 7, 5]], noflee: 1 },
-  teatro1: { arena: 'cella', foes: [['valletto', 5, 1], ['valletto', 5, 4], ['sicario', 7, 3]], noflee: 1 }, circo1: { arena: 'porto', foes: [['sicario', 7, 1], ['valletto', 5, 3], ['sicario', 7, 5]], noflee: 1 }, altariva1: { arena: 'porto', foes: [['valletto', 6, 1], ['sicario', 7, 4]] },
-  specchi1: { arena: 'cella', foes: [['riflesso', 6, 1], ['riflesso', 6, 4], ['riflesso', 7, 2]] }, cerimoniera: { arena: 'cella', foes: [['cerimoniera', 6, 2], ['riflesso', 5, 0], ['riflesso', 5, 5]], music: 'cerimoniera', noflee: 1 },
+  nave: { arena: 'neve', foes: [['ecoG', 6, 1], ['ecoG', 6, 4], ['cervo', 7, 2]], noflee: 1 }, vostrad1: { arena: 'ferro', foes: [['guardiaV', 5, 1], ['guardiaV', 5, 4], ['gelatore', 7, 3]], noflee: 1 }, vostrad2: { arena: 'caldaie', foes: [['corazza', 6, 2], ['gelatore', 7, 0], ['gelatore', 7, 5]] },
+  inquisitrice: { arena: 'ferro', foes: [['inquisitrice', 6, 2], ['guardiaV', 6, 0], ['guardiaV', 6, 5]], music: 'boss', noflee: 1, until: .3 }, trono1: { arena: 'caldaie', foes: [['guardiaV', 5, 2], ['guardiaV', 6, 4], ['gelatore', 7, 1], ['ecoG', 7, 5]], noflee: 1 },
+  teatro1: { arena: 'teatro', foes: [['valletto', 5, 1], ['valletto', 5, 4], ['sicario', 7, 3]], noflee: 1 }, circo1: { arena: 'circo', foes: [['sicario', 7, 1], ['valletto', 5, 3], ['sicario', 7, 5]], noflee: 1 }, altariva1: { arena: 'altariva', foes: [['valletto', 6, 1], ['sicario', 7, 4]] },
+  specchi1: { arena: 'specchi', foes: [['riflesso', 6, 1], ['riflesso', 6, 4], ['riflesso', 7, 2]] }, cerimoniera: { arena: 'specchi', foes: [['cerimoniera', 6, 2], ['riflesso', 5, 0], ['riflesso', 5, 5]], music: 'cerimoniera', noflee: 1 },
 });

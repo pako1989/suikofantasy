@@ -1,6 +1,6 @@
 # Suikofantasy: Il Centesimo Rintocco
 
-Un gioco di ruolo a turni in italiano, da giocare nel browser del telefono o del computer. Questa versione contiene i **capitoli 1 e 2**.
+Un gioco di ruolo a turni in italiano, da giocare nel browser del telefono o del computer. Questa versione contiene i **capitoli 1, 2 e 3**.
 
 Grafica, musica ed effetti sono originali. La grafica e gli effetti sonori vengono generati dal codice, i brani sono file già pronti in `audio/`. Non servono installazioni né librerie per giocare.
 
@@ -28,9 +28,9 @@ Poi apri `http://localhost:8123`. Serve un browser con WebGL 2.
 
 ## Prova automatica
 
-`node test/partita.cjs 0` (richiede Playwright e il server avviato) gioca tutti e due i capitoli. Il numero indica quale risposta scegliere nelle decisioni.
+`node test/partita.cjs 0` (richiede Playwright e il server avviato) gioca tutti e tre i capitoli. Il numero indica quale risposta scegliere nelle decisioni.
 
-> Attenzione: `src/data/story.js` contiene tutta la trama.
+> Attenzione: `src/data/story.js`, `story2.js` e `story3.js` contengono tutta la trama.
 
 ## Musica
 

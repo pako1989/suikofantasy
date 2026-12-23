@@ -216,7 +216,7 @@ async function trono(C) {
     selene n| Da quando?
     fuochista t| Dieci settimane. Prima era freddoloso. Dormiva con due gatti.
     zaira n| E i gatti?
-    fuochista t| Se ne sono andati. Tutti e due. Lo stesso giorno.`); await C.battle('trono1');
+    fuochista t| Se ne sono andati. Tutti e due. Lo stesso giorno.`); await C.battle('trono1'); await palco(C, 'tronoSala');
   await D(C, `| La sala del trono. La tenda di velluto. La sagoma, dritta.
     aren n| Maestà?
     imperatore n| Noi siamo stanchi.
@@ -226,7 +226,7 @@ async function trono(C) {
     | Silenzio. Un colpo di tosse.
     imperatore n| Noi siamo stanchi.
     saya n| Lì dietro non c'è nessuno che respira.`);
-  await C.emote('aren', '!'); C.sfx('door'); await D(C, `| È Ione a tirare la tenda.
+  await C.emote('aren', '!'); C.sfx('door'); C.swap('velo', 'velluto1'); await D(C, `| È Ione a tirare la tenda.
     | Sul trono c'è un'armatura vuota, con il mantello e la corona. Dove dovrebbe esserci il viso, qualcuno ha appeso un ecolite grande come un pugno. Quando parla, si accende.
     imperatore n| Fate come dice il consigliere.
     nives s| È una... registrazione?
@@ -264,7 +264,7 @@ async function altariva(C) {
     | Risate. Aren ride anche lui. Poi vede le mani dell'attrice. Sono ferme e precise. La corona è di cartone. L'anello no.
     amalia n| «Dite al popolo che lo amo. Chiedete prima al signor banchiere se me lo posso permettere.»
     | Questa volta non ride nessuno. Durante l'inchino, l'attrice guarda dritto la terza fila.`);
-  await D(C, `| Camerino. Odore di cipria e di candele.
+  await palco(C, 'camerino'); await D(C, `| Camerino. Odore di cipria e di candele.
     amalia n| Autografi a sinistra, creditori a destra. Voi da che parte... ah. Voi siete armati.
     aren n| È stata molto brava. Sembrava vera.
     amalia n| La critica non è d'accordo. «L'interprete non è credibile nel ruolo.» Terza stroncatura in un mese.
@@ -353,7 +353,7 @@ async function ballo(C) {
     | Nel quarto ha una cicatrice. Nel settimo i capelli grigi. Nel dodicesimo c'è la sala, ci sono le candele, c'è Ione che balla da sola con le braccia intorno a qualcuno. E lui non c'è.
     aren s| Avete visto...?
     maschera n| Non guardarli tutti. Fanno venire il mal di mare.`);
-  await C.emote('aren', '!'); await D(C, `| Una donna alta, vestita di blu notte. La maschera le copre tutto il viso. Un guanto gli porge la mano, con il palmo in su, come si offre a un bambino per attraversare la strada.
+  await C.emote('aren', '!'); C.spawn('maschera', 14, 12.8, 'down'); await D(C, `| Una donna alta, vestita di blu notte. La maschera le copre tutto il viso. Un guanto gli porge la mano, con il palmo in su, come si offre a un bambino per attraversare la strada.
     maschera n| Un giro, esploratore. Poi mi puoi odiare di nuovo.
     aren s| ...Tu.
     maschera n| Sorridi. Ci guardano in trecento.`); const q = await C.duel('valzer'); set('valzer', q === 'win'); await C.fade(0, 300);
@@ -365,7 +365,7 @@ async function ballo(C) {
     maschera t| Tutti quelli che ti vengono in mente. Quelli che non ti vengono in mente sono già il problema.
     | La musica finisce. Lei gli sistema la sciarpa con due gesti precisi. Ha le mani fredde.
     maschera n| Va' a ballare con lei. Ti sta guardando da tre minuti e non sa dove mettere le mani.`);
-  await D(C, `| Ione ha un vestito che Amalia ha giurato di non rivolere indietro. Conta sottovoce.
+  await C.vanish('maschera'); await D(C, `| Ione ha un vestito che Amalia ha giurato di non rivolere indietro. Conta sottovoce.
     ione n| Uno, due, tre. Ci siamo. Questo è il pezzo in cui mi pesti il piede.
     | Uno, due, tre. Uno, due, tre. Il lampadario gira, o girano loro.
     ${S.flags.ioneInverno === 0 || S.flags.prova3 === 0 ? 'ione r| Niente! Niente piede!' : 'ione s| ...Non l\'hai pestato.'}
@@ -428,8 +428,8 @@ async function mezzanotte(C) {
     | Le due figure alzano una mano. La stessa altezza. Lo stesso istante. Una la destra, l'altra la sinistra.
     banchiera s| ...Uno specchio.
     ottavia d| Non sono due uomini. È uno solo, e il suo riflesso. In questa stanza, uno di voi ha preso ordini per anni da un'immagine.`);
-  await C.emote('aren', '!'); await D(C, `| Il riflesso smette di fingere. Abbassa la mano, un secondo dopo l'altro. Poi si scioglie, come fiato su un vetro.
-    | L'uomo che resta si toglie il cappuccio. Sotto c'è una maschera bianca. Aren la conosce da sempre.
+  await C.emote('aren', '!'); C.vanish('riflesso3'); await D(C, `| Il riflesso smette di fingere. Abbassa la mano, un secondo dopo l'altro. Poi si scioglie, come fiato su un vetro.
+`); const u = C.W.get('campanaro'); if (u) u.look = 'campanaro'; await D(C, `| L'uomo che resta si toglie il cappuccio. Sotto c'è una maschera bianca. Aren la conosce da sempre.
     aren s| Tu. La torre.
     campanaro c| Novantanove volte ho provato a fargli fare la pace. Con le buone. Con le lettere, con i matrimoni, con il grano. Firmano. Firmano sempre.
     campanaro c| Poi in primavera ricominciano.

@@ -7,6 +7,7 @@ Object.assign(LOOKS, {
   selene: { skin: '#f5dcc8', hair: '#e2cd8c', style: 'braid', hat: 'ufficiale', hatc: '#e8e6ee', eye: '#6fa6d8', coat: '#eceaf2', tail: 1, trim: '#9c2f3e', pads: '#c9a44e', cape: '#7a2432', pants: '#2c2836', boots: '#231f2a', ribbon: '#9c2f3e', tall: 2, weapon: 'lancia', wcol: '#dff0ff', glove: '#ffffff', fem: 1, blush: 0 },
   amalia: { skin: '#e2ac86', hair: '#5a2c3c', style: 'bun', gem: '#ff9ab8', eye: '#4a9a6a', coat: '#d86a8a', robe: '#a83e66', trim: '#f6dca0', shirt: '#fff2e2', belt: '#e0b050', weapon: 'bastone', wcol: '#ff9ab8', fem: 1 },
   milo: { ...gemelli, style: 'spiky', coat: '#3f7ac0', weapon: 'pugnali', pet: 'mela', petS: .97 },
+  miloS: { ...gemelli, style: 'spiky', coat: '#3f7ac0', weapon: 'pugnali' }, // Milo da solo, quando Mela è in scena accanto a lui
   mela: { ...gemelli, style: 'bob', coat: '#d8584e', skirt: '#f0e2c0', ribbon: '#f0d070', fem: 1 },
   jun: { skin: '#dcb090', hair: '#e8e6ea', style: 'ponytail', beard: '#e8e6ea', eye: '#8a8a94', coat: '#6a6e78', robe: '#565a66', trim: '#d8d4cc', belt: '#3a3a44', ribbon: '#3a3a44', weapon: 'spada', wcol: '#e6f0ff', old: 1, blush: 0 },
   maschera: { skin: '#ecc2a0', hair: '#4c5c86', style: 'long', mask: '#e8ecf6', coat: '#22305c', robe: '#1a2548', trim: '#c8d4f0', cape: '#16203e', tall: 2, fem: 1 },

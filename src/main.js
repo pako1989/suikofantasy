@@ -15,7 +15,8 @@ import './data/story2.js';
 import './data/looks3.js';
 import './data/chars3.js';
 import './data/chats3.js';
-import './data/story3.js';
+import './art/props3.js';
+import './data/scene3.js';
 import { S, newGame, addMember, load, peek, save, opts, healAll, DIFF } from './state.js';
 import { Input, initInput } from './input.js';
 import { ui, el, auto } from './ui.js';
@@ -50,7 +51,7 @@ g.menuFn = async () => { if (g.mode !== 'world') return; if (menuOpen()) { openM
 // --- titolo ---
 function title() {
   g.mode = 'title'; g.titleS = new Stage(g.r, g.atlas, MAPS.ponteluce); g.titleS.setEnv('tramonto'); Audio.music('titolo'); g.r.post.fade[3] = 1; g.fade(0, 1400);
-  const t = el('div', '#titolo', '<div class="logo"><small>Suikofantasy</small>Il Centesimo Rintocco</div>', ui.root), m = el('div', 'm', '', t); el('footer', '', `Capitoli 1 e 2 · Con le cuffie è meglio<span class="ver">Versione ${VERSION} · ${DATE}</span>`, t);
+  const t = el('div', '#titolo', '<div class="logo"><small>Suikofantasy</small>Il Centesimo Rintocco</div>', ui.root), m = el('div', 'm', '', t); el('footer', '', `Capitoli 1, 2 e 3 · Con le cuffie è meglio<span class="ver">Versione ${VERSION} · ${DATE}</span>`, t);
   const a = peek('auto'), s = peek('1'); const B = (n, f) => { const b = el('button', 'win', n, m); b.onclick = () => { Audio.sfx('ok'); f(); }; };
   const go = async f => { m.style.pointerEvents = 'none'; await g.fade(1, 600); t.remove(); g.titleS.free(); g.titleS = null; g.mode = 'world'; f(); };
   const resume = slot => go(async () => { load(slot); g.world.enter(S.map, S.x, S.y, S.dir); if (!g.world.lock) ui.showHud(true); g.fade(0, 500); });
