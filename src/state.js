@@ -28,7 +28,7 @@ const KEY = n => 'suikofantasy.' + n;
 export function save(slot = 'auto') { S.when = Date.now(); const d = JSON.stringify(S), old = store.get(KEY(slot)); if (old) store.set(KEY(slot) + '.bak', old); return store.set(KEY(slot), d); }
 export function peek(slot) { for (const k of [KEY(slot), KEY(slot) + '.bak']) { try { const d = JSON.parse(store.get(k)); if (d && d.v && d.v <= VERSION && d.roster && d.map) return d; } catch { /* prova la copia */ } } return null; }
 export function load(slot) { const d = peek(slot); if (!d) return false; for (const k in S) delete S[k]; Object.assign(S, d); return true; }
-export const opts = Object.assign({ mus: .7, sfx: .8, txt: 1, shake: 1, q: 3, anim: 1, g3: 1 }, JSON.parse(store.get(KEY('opzioni')) || '{}'));
+export const opts = Object.assign({ mus: .7, sfx: .8, txt: 1, shake: 1, q: 3, anim: 1, g3: 1, ritratti: 0 }, JSON.parse(store.get(KEY('opzioni')) || '{}'));
 // Difficoltà scelta per questa partita: moltiplica i PV dei nemici e i danni che fanno. I salvataggi precedenti valgono Normale.
 export const DIFF = [{ n: 'Storia', pv: .75, dmg: .55, d: 'Scontri leggeri, per chi vuole godersi il racconto.' }, { n: 'Normale', pv: 1, dmg: 1, d: 'La sfida pensata per il gioco.' }, { n: 'Difficile', pv: 1.2, dmg: 1.12, d: 'Nemici resistenti e colpi pesanti: posizioni e combo contano.' }];
 export const diff = () => DIFF[S.diff ?? 1] || DIFF[1];
