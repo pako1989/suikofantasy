@@ -6,7 +6,7 @@ const { V, dash, leap, charge, quake, near } = mattoni;
 const SETTE = [[1, .35, .35], [1, .62, .25], [1, .92, .4], [.45, 1, .6], [.4, .85, 1], [.5, .55, 1], [.85, .5, 1]], NERO = [.42, .42, .62];
 const foes = B => B.core.units.filter(q => q.side && q.pv > 0);
 // Le piume cadono girando intorno a un punto
-const piume = (B, x, y, r, n) => { for (let i = 0; i < n; i++) B.fx.petals(x + (Math.random() - .5) * r, y + (Math.random() - .5) * r * .5, i % 3 ? NERO : V.bia, r * .5, 3, .9); };
+const piume = (B, x, y, r, n) => { for (let i = 0; i < n; i++) B.fx.petals(x + (Math.random() - .5) * r, y + (Math.random() - .5) * r * .5, NERO, r * .4, 2, .8); };
 Object.assign(RIS, {
   // Vera apre i cassetti: ogni pietra risponde con il suo colore
   async arcobaleno(B, u) {
@@ -22,7 +22,7 @@ Object.assign(RIS, {
   // Due bandiere si alzano sul campo, e nessuna delle due è vera
   async duebandiere(B, u, x, y) {
     const v = u.v; await charge(B, v, NERO, .3); v.a = 0; piume(B, v.x, v.y - 14, 30, 5); Audio.sfx('wind'); await B.w(260); for (const [dx, c] of [[-56, V.ros], [56, V.ver]]) { B.fx.beam(x + dx, y + 8, x + dx, y - 74, V.bia, .9, 3); for (let i = 0; i < 4; i++) B.fx.beam(x + dx, y - 70 + i * 6, x + dx + 30, y - 66 + i * 6, c, .9, 5); Audio.sfx('door'); await B.w(170); }
-    for (let i = 0; i < 6; i++) { const a = i * 1.1; v.a = .9; v.x = x - Math.cos(a) * 54; v.y = y - Math.sin(a) * 24; dash(B, v, x + Math.cos(a) * 54, y + Math.sin(a) * 24, .07, NERO); B.fx.slash(x, y - 14, i % 2 ? V.ros : V.ver, a, 66, .03); quake(B, .3 + i * .1); await B.w(90); v.a = 0; } piume(B, x, y - 20, 90, 9); await B.w(140); v.a = 1; v.x = near(B, x, -1); v.y = y; quake(B, .9);
+    for (let i = 0; i < 6; i++) { const a = i * 1.1; v.a = .9; v.x = x - Math.cos(a) * 54; v.y = y - Math.sin(a) * 24; dash(B, v, x + Math.cos(a) * 54, y + Math.sin(a) * 24, .07, NERO); B.fx.slash(x, y - 14, i % 2 ? [.7, .2, .2] : [.2, .6, .35], a, 60, .03); quake(B, .3 + i * .1); await B.w(90); v.a = 0; } piume(B, x, y - 20, 90, 9); await B.w(140); v.a = 1; v.x = near(B, x, -1); v.y = y; quake(B, .9);
   },
 });
 Object.assign(COMBO, {

@@ -6,10 +6,11 @@ import { PALCHI, SCENE3, GENTE3 } from './story3.js';
 import './maps3.js';
 
 let muto = false; // durante una scena gli abitanti li sceglie il palco
+export const zitti = v => v === undefined ? muto : (muto = !!v);
 const una = { npcs: STORY.npcs, dress: STORY.dress, shop: STORY.shop, music: STORY.music };
 const fuori = k => dentro(k) && !S.party.includes(k);
 // Un palco: mappa, posto del gruppo, comparse, compagni non in squadra, inquadratura. buio: la dissolvenza la fa la scena
-const palco = o => async C => {
+export const palco = o => async C => {
   await C.fade(1, 350); C.goto(o.map, o.x, o.y, o.dir || 'up'); C.scene(); C.W.ents = C.W.ents.filter(e => !e.foe); C.W.stage.props = C.W.stage.props.filter(p => !/salva|forziere/.test(p.k)); if (o.soli) { C.W.hero.hidden = true; for (const e of C.W.ents) if (e.fol) e.hidden = true; } else C.group(o.x, o.y, o.dir || 'up');
   for (const [l, x, y, d, q] of o.cast || []) C.spawn(l, x, y, d, q); for (const [k, x, y, d] of o.altri || []) if (fuori(k)) C.spawn(k, x, y, d); if (C.W.get('mela')) for (const e of C.W.ents) if (e.id === 'milo') e.look = 'miloS'; o.prima?.(C);
   await C.cam(...(o.cam || [o.x, o.y - 1.5]), 0); if (o.env) C.env(o.env); if (!o.buio) await C.fade(0, 500);
@@ -43,17 +44,21 @@ Object.assign(PALCHI, {
 });
 
 // Esegue una scena: dopo ogni scontro riaccende luci e musica, poi rimette il gruppo in un punto da cui si gioca
-const scena = (id, map, x, y, dir) => async C => {
+export const regia = SCENE => (id, map, x, y, dir) => async C => {
   let tema = null; const Q = Object.assign(Object.create(C), { music: n => { tema = n; C.music(n); }, battle: async (k, o) => { const r = await C.battle(k, o); await C.fade(0, 350); C.music(tema); return r; }, duel: async (k, o) => { const r = await C.duel(k, o); await C.fade(0, 350); C.music(tema); return r; } });
-  muto = true; try { await SCENE3.find(s => s.id === id).run(Q); } finally { muto = false; C.post('wave', 0); }
+  muto = true; try { await SCENE.find(s => s.id === id).run(Q); } finally { muto = false; C.post('wave', 0); }
   await C.fade(1, 450); C.goto(map, x, y, dir); C.save(); C.end(); await C.fade(0, 500);
 };
-const vai = (map, x, y, dir) => async C => { await C.fade(1, 400); C.W.enter(map, x, y, dir); await C.fade(0, 400); };
+const scena = regia(SCENE3);
+export const vai = (map, x, y, dir) => async C => { await C.fade(1, 400); C.W.enter(map, x, y, dir); await C.fade(0, 400); };
 const nave = vai('aeronave', 8, 10.4, 'right');
 
+// Tappe aggiunte dai capitoli successivi: [nome, si vede quando, mappa, x, y, direzione]
+export const ROTTE = [];
 async function timone(C) {
   const L = [['La Rocca Sommersa', vai('rocca', 26, 13, 'down')]]; if (F('volo')) L.push(['Vostrad', vai('vostrad', 23.5, 32.6, 'up')]); if (F('trono')) L.push(['Altariva', vai('altariva', 26.5, 34, 'up')]);
   if (F('piano3') && !F('fine3')) L.push(['Il Palazzo dei Cento Specchi', F('ballo') ? vai('specchi', 14, 20, 'up') : scena('ballo', 'specchi', 14, 18, 'up')]);
+  for (const [n, se, ...d] of ROTTE) if (se()) L.push([n, vai(...d)]);
   const r = await C.choose('Il timone della Malanotte tira un po\' a sinistra. Dove si va?', [...L.map(l => l[0]), 'Restare in volo']); if (!L[r]) return;
   if (/Specchi/.test(L[r][0]) && !F('ballo') && await C.choose('È la notte più lunga dell\'anno. Una volta al ballo non si torna indietro fino a mezzanotte.', ['Si va al ballo', 'Prima finiamo di prepararci'])) return; await L[r][1](C);
 }
@@ -114,4 +119,4 @@ zone('vostrad', { x: 16, y: 13, w: 16, h: 13, if: () => F('volo') && !F('saya'),
 zone('caldaie', { x: 18, y: 3, w: 6, h: 6, if: () => !F('trono'), run: async C => { await scena('trono', 'aeronave', 8, 10.4, 'right')(C); } });
 zone('altariva', { x: 18, y: 10, w: 18, h: 9, if: () => F('trono') && !F('amalia'), run: scena('altariva', 'altariva', 26.5, 13, 'down') });
 zone('galleria', { x: 30, y: 5, w: 12, h: 12, if: () => F('ballo') && !F('jun'), run: scena('maestro', 'galleria', 34, 12, 'left') });
-zone('specchi', { x: 10, y: 9, w: 8, h: 7, if: () => F('jun') && !F('fine3'), run: async C => { if (await C.choose('Mancano pochi minuti. Il tavolo è pronto, la penna anche.', ['È ora', 'Ancora un momento'])) { C.place('aren', 14, 18.6, 'down'); return; } await scena('mezzanotte', 'rocca', 21, 19, 'down')(C); C.obj('Il capitolo 4 è in arrivo. La Malanotte ti porta dove vuoi'); C.save(); C.theEnd(); } });
+zone('specchi', { x: 10, y: 9, w: 8, h: 7, if: () => F('jun') && !F('fine3'), run: async C => { if (await C.choose('Mancano pochi minuti. Il tavolo è pronto, la penna anche.', ['È ora', 'Ancora un momento'])) { C.place('aren', 14, 18.6, 'down'); return; } await scena('mezzanotte', 'rocca', 21, 19, 'down')(C); C.obj('Rientra alla Rocca per cominciare il capitolo 4'); C.save(); await STORY.capitolo4(C); } });

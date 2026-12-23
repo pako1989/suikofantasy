@@ -583,7 +583,7 @@ export const SCENE4 = [
 // ---------------------------------------------------------------- Voci da ascoltare: nove pietre sparse per la Marca, dopo la scoperta. Facoltative.
 export const VOCI4 = [
   { id: 'v1', map: 'rocca', x: 34.4, y: 17, txt: `voce n| ...e allora il sergente dice: porte quarantuno, finestre nessuna. E io: sergente, è una grotta. E lui: appunto...\n| Si sente ridere in tanti. Poi, sotto, una cascata.\naren n| È la Rocca. Un'altra volta. C'eravamo già tutti.` },
-  { id: 'v2', map: 'brina', x: 30, y: 27, txt: `voce n| ...il lupo non se ne va. Gli ho detto vai, e non se ne va. Stupido. Stupido Grigio. Mettiti qui, allora. Fa freddo, fai la coperta...\n| Poi solo un respiro. Poi due. Poi, per molto tempo, uno.` },
+  { id: 'v2', map: 'brina', x: 30.2, y: 26.2, txt: `voce n| ...il lupo non se ne va. Gli ho detto vai, e non se ne va. Stupido. Stupido Grigio. Mettiti qui, allora. Fa freddo, fai la coperta...\n| Poi solo un respiro. Poi due. Poi, per molto tempo, uno.` },
   { id: 'v3', map: 'vostrad', x: 10.6, y: 32.6, txt: `voce f| ...Selene, guarda, ha fatto un uovo sul mio berretto. No, non ridere. Stai ridendo. Papà, Selene sta ridendo!...\n| Dopo, un uomo tossisce, imbarazzato. E poi ride anche lui.` },
   { id: 'v4', map: 'altariva', x: 24.4, y: 36.6, txt: `voce d| ...signore e signori, stasera la principessa non recita. Stasera la principessa apre i granai. Uscite a destra, prendete un sacco, e fate piano, che i ricchi dormono...\n| Un applauso lunghissimo.` },
   { id: 'v5', map: 'lume', x: 6.4, y: 23.4, txt: `voce n| ...ecolite numero uno. L'ho trovata nel prato. È tiepida. Mamma dice di buttarla. Io le ho messo un cuscino...\n| È una voce di bambina. Precisa già allora.` },

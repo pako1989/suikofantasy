@@ -4,7 +4,7 @@ const corvo = { skin: '#dcb394', coat: '#2b2a3a', cape: '#1e1d2b', trim: '#5a5f7
 Object.assign(LOOKS, {
   vera: { skin: '#f2cdb0', hair: '#7fa08a', style: 'bun', eye: '#4a7f9a', coat: '#f0efe8', tail: 1, robe: '#dcdcd8', shirt: '#8a4f6a', trim: '#6fb8c8', belt: '#8a6a4a', glasses: 1, gem: '#8df0ff', weapon: 'bastone', wcol: '#a6f0ff', fem: 1 },
   oreste: { skin: '#dcae8c', hair: '#e6e2dc', style: 'slick', baffi: '#e6e2dc', beard: '#e6e2dc', eye: '#5a8ab0', coat: '#7d8aa2', pads: '#b4bccb', cape: '#2f5a4a', trim: '#d8b45a', pants: '#4a5064', boots: '#5a6070', glove: '#b4bccb', wide: 1.18, tall: 3, weapon: 'spada', wcol: '#eef2ff', old: 1, blush: 0 },
-  corvo: { ...corvo, hair: '#2b2a3a', style: 'hood', hood: '#23222f', mask: '#d8d2c4', nohair: 1 },
+  corvo: { ...corvo, hair: '#2b2a3a', style: 'hood', hood: '#23222f', mask: '#d8d2c4', becco: '#b8a47c', nohair: 1 },
   corvoS: { ...corvo, hair: '#7a6654', style: 'short', eye: '#7a7a6a' }, // Corvo senza maschera
   commissario: { skin: '#edc6a8', hair: '#5a4a44', style: 'slick', baffi: '#5a4a44', hat: 'ufficiale', hatc: '#6a5a78', eye: '#5a5a4a', coat: '#6a5a78', trim: '#e6d08a', glasses: 1, pants: '#3a3448', wide: 1.15, blush: 0 },
   recluta: { skin: '#e2b08a', hair: '#5a4030', style: 'helmet', helm: '#8a909e', plume: '#c8485a', coat: '#7d2b34', pads: '#7a7684', pants: '#2c2836', weapon: 'lancia', eye: '#3a3a4a' },

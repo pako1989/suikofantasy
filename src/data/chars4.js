@@ -42,8 +42,8 @@ Object.assign(ENEMIES, {
   cervoV: { name: 'Cervo di Vetro', spr: 'cervoV', lv: 21, pv: 640, atk: 100, dif: 44, mag: 50, res: 40, vel: 18, mov: 5, rng: 1, xp: 310, gold: 0, sk: [['incorna', .45]], weak: 'terra', drop: ['pozione4', .25] },
   ecoV: { name: 'Eco che Cerca', spr: 'eco', fly: 1, lv: 21, pv: 430, atk: 44, dif: 32, mag: 94, res: 54, vel: 19, mov: 3, rng: 4, magA: 1, xp: 300, gold: 0, sk: [['richiamo', .4], ['benda', .2]], weak: 'tempo', drop: ['tisana3', .25] },
   vetroso: { name: 'Quasi Qualcuno', look: 'vetroso', lv: 22, pv: 560, atk: 100, dif: 40, mag: 88, res: 44, vel: 20, mov: 4, rng: 2, xp: 330, gold: 0, sk: [['scheggia', .35], ['richiamo', .2]], weak: 'fuoco', drop: ['tisana3', .2] },
-  ilaria4: { name: 'Capitana Ilaria', look: 'ilaria', boss: 1, lv: 23, pv: 5200, atk: 92, dif: 50, mag: 84, res: 48, vel: 22, mov: 5, rng: 2, xp: 2200, gold: 0, sk: [['rogo', .24], ['margine', .34], ['ultimalezione', .4]], weak: 'tempo' },
-  coro: { name: 'Il Coro di Vetro', spr: 'coro', boss: 1, big: 1, lv: 24, pv: 7400, atk: 92, dif: 48, mag: 86, res: 46, vel: 18, mov: 2, rng: 2, xp: 3000, gold: 0, sk: [['ancoraV', .34], ['ninnav', .32], ['mani', .5]], weak: 'terra', drop: ['foglia4', 1] },
+  ilaria4: { name: 'Capitana Ilaria', look: 'ilaria', boss: 1, lv: 23, pv: 5800, atk: 98, dif: 50, mag: 90, res: 48, vel: 22, mov: 5, rng: 2, xp: 2200, gold: 0, sk: [['rogo', .24], ['margine', .34], ['ultimalezione', .4]], weak: 'tempo' },
+  coro: { name: 'Il Coro di Vetro', spr: 'coro', boss: 1, big: 1, lv: 24, pv: 8200, atk: 100, dif: 48, mag: 92, res: 46, vel: 18, mov: 2, rng: 2, xp: 3000, gold: 0, sk: [['ancoraV', .34], ['ninnav', .32], ['mani', .5]], weak: 'terra', drop: ['foglia4', 1] },
 });
 Object.assign(FIGHTS, {
   lume1: { arena: 'lume', foes: [['commissario', 7, 2], ['reclutaK', 5, 1], ['reclutaV', 7, 4]], noflee: 1 }, lume2: { arena: 'lume', foes: [['reclutaK', 5, 2], ['reclutaV', 7, 1], ['reclutaV', 7, 4]] }, bivio1: { arena: 'bivio', foes: [['reclutaK', 5, 1], ['reclutaK', 5, 4], ['commissario', 7, 3]] },
