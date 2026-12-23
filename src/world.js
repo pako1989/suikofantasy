@@ -12,6 +12,7 @@ import { ui, auto, el } from './ui.js';
 import { Audio } from './audio.js';
 import { STORY, D } from './data/story.js';
 import { chatsNow } from './data/chats.js';
+import { preparaDiario, novita, tutte } from './data/diario.js';
 export const LOOK_OF = { latta: 'latta' };
 const px = v => v * T + T / 2, py = v => v * T + 20;
 class Ent {
@@ -28,9 +29,11 @@ export class World {
     (d.chests || []).forEach(([id, cx, cy, it, n]) => { const p = st.addProp(S.chests[id] ? 'forziere1' : 'forziere0', cx, cy, { id: 'ch' + id }); p.act = S.chests[id] ? null : { l: 'Apri', run: () => this.openChest(p, id, it, n) }; });
     if (d.save) { const p = st.addProp('salvataggio', d.save[0], d.save[1]); p.act = { get l() { return chatsNow().length ? 'Riposa e parla' : 'Riposa'; }, run: C => this.camp(C) }; }
     S.foes ||= {}; (d.foes || []).forEach(([f, fx, fy], i) => { const k = map + i; if (S.foes[k] || STORY.noFoes?.(map)) return; const sp = this.g.foeSprite(f); this.ents.push(new Ent({ ...sp, x: fx, y: fy, foe: f, key: k, spd: 40, solid: 0, blob: 30 })); });
-    for (const n of STORY.npcs(map)) this.add(n); STORY.dress?.(map, this); this.cam.t = null; this.snap(); Audio.music(STORY.music?.(map) || d.music); if (!quiet && d.name && this.lastArea !== d.name) ui.area(d.name); this.lastArea = d.name; this.unstick(); S.x = x; S.y = y; S.dir = dir; this.wild = !!d.foes; if (!quiet) save('auto'); ui.objective(S.obj);
+    for (const n of STORY.npcs(map)) this.add(n); STORY.dress?.(map, this); this.cam.t = null; this.snap(); Audio.music(STORY.music?.(map) || d.music); if (!quiet && d.name && this.lastArea !== d.name) ui.area(d.name); this.lastArea = d.name; this.unstick(); S.x = x; S.y = y; S.dir = dir; this.wild = !!d.foes; if (!quiet) save('auto'); ui.objective(S.obj); preparaDiario(); this.segnaDiario();
     const en = STORY.enter[map]?.(); if (en && !quiet) this.run(en);
   }
+  // Un punto sul tasto del menu avvisa quando nel Diario c'è qualcosa di nuovo
+  segnaDiario() { ui.bmenu.classList.toggle('novo', novita(tutte()) > 0); }
   add(n) { const L = LOOKS[n.look]; const e = new Ent({ ...n, look: n.look, id: n.id || n.look }); e.setDir(n.dir || 'down'); if (n.cre) { e.cre = n.cre; } void L; this.ents.push(e); return e; }
   sync() { for (const n of STORY.npcs(this.map)) if (!this.ents.some(e => !e.fol && e.id === (n.id || n.look))) this.add(n); }
   followers() { this.ents = this.ents.filter(e => !e.fol); S.party.slice(1).forEach((id, i) => { const e = new Ent({ look: id, id, x: 0, y: 0, spd: 104, solid: 0, fol: i + 1 }); e.x = this.hero.x; e.y = this.hero.y; e.dir = this.hero.dir; e.a = 0; this.ents.push(e); }); }
@@ -78,7 +81,7 @@ export class World {
   // Esegue una scena: blocca i comandi e mostra le bande nere
   // Dopo una scena il protagonista può trovarsi su un ostacolo: lo sposta nel punto libero più vicino
   unstick() { const h = this.hero; if (this.free(h.x, h.y, h)) return; for (let r = 4; r < 120; r += 4) for (let a = 0; a < 16; a++) { const x = h.x + Math.cos(a * .3927) * r, y = h.y + Math.sin(a * .3927) * r; if (this.free(x, y, h)) { if (r > 12 && auto.on) auto.log?.('SPOSTATO', `${this.map} ${h.x / T | 0},${h.y / T | 0} di ${r}`); h.x = x; h.y = y; return; } } }
-  async run(fn) { this.lock++; ui.showHud(false); this.hero.mv = false; for (const e of this.ents) e.mv = !!e.path; try { await fn(this.C); } catch (err) { console.error(err); auto.err?.(err); } ui.endSay(); ui.bars(false); this.cam.t = null; this.lock--; if (!this.lock && this.g.mode === 'world') { this.unstick(); ui.showHud(true); ui.objective(S.obj); this.arm = false; } }
+  async run(fn) { this.lock++; ui.showHud(false); this.hero.mv = false; for (const e of this.ents) e.mv = !!e.path; try { await fn(this.C); } catch (err) { console.error(err); auto.err?.(err); } ui.endSay(); ui.bars(false); this.cam.t = null; this.lock--; if (!this.lock && this.g.mode === 'world') { this.unstick(); ui.showHud(true); ui.objective(S.obj); this.segnaDiario(); this.arm = false; } }
   api() {
     const W = this, E = id => W.get(id); const nm = w => STORY.names[w] || CHARS[w]?.name || w; const fast = () => auto.on;
     const C = {

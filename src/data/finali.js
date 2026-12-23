@@ -10,7 +10,7 @@ const CHIAVE = 'suikofantasy.finali';
 export const visti = () => { try { return JSON.parse(store.get(CHIAVE) || '{}'); } catch { return {}; } };
 export const scrivi = v => store.set(CHIAVE, JSON.stringify(v));
 // Quello che passa alla Nuova partita +: livelli, armi, corone, oggetti ed equipaggiamento
-const eredita = () => { const o = { lv: {}, wl: {}, gold: S.gold, items: {} }, dai = (k, n = 1) => { if (ITEMS[k] && !ITEMS[k].key) o.items[k] = (o.items[k] || 0) + n; }; for (const k in S.items) dai(k, S.items[k]); for (const [k, m] of Object.entries({ ...S.flags.tenuti, ...S.roster })) { o.lv[k] = m.lv; o.wl[k] = m.wl; for (const s of ['arm', 'acc']) if (m[s]) dai(m[s]); } return o; };
+const eredita = () => { const o = { lv: {}, wl: {}, gold: S.gold, items: {}, pagine: S.pagine || [] }, dai = (k, n = 1) => { if (ITEMS[k] && !ITEMS[k].key) o.items[k] = (o.items[k] || 0) + n; }; for (const k in S.items) dai(k, S.items[k]); for (const [k, m] of Object.entries({ ...S.flags.tenuti, ...S.roster })) { o.lv[k] = m.lv; o.wl[k] = m.wl; for (const s of ['arm', 'acc']) if (m[s]) dai(m[s]); } return o; };
 const segna = id => { const v = visti(); v.f = { ...v.f, [id]: 1 }; v.eredita = eredita(); scrivi(v); };
 const puoVenti = () => accesi() >= 20 && !caduti() && dentro('ilaria');
 

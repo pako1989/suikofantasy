@@ -191,3 +191,6 @@ function robot(p, L, ex) {
 }
 const cache = new Map();
 export function portraitURL(n, ex = 'n') { const k = n + ex; if (!cache.has(k)) { cache.set(k, drawPortrait(n, ex, undefined, 2).toDataURL('image/webp', .9)); if (cache.size > 60) cache.delete(cache.keys().next().value); } return cache.get(k); }
+// Ritratti piccoli per gli elenchi del Diario: restano in memoria tutti
+const mini = new Map();
+export function miniatura(n) { if (!mini.has(n)) mini.set(n, drawPortrait(n, 'n', undefined, .6).toDataURL('image/webp', .85)); return mini.get(n); }

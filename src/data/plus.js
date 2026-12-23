@@ -4,7 +4,7 @@ import { D } from './story.js';
 import { CHATS } from './chats.js';
 import { visti } from './finali.js';
 // Senza argomenti dice se si può cominciare; con prepara = 1 mette l'eredità nella partita appena creata
-export const nuovaPiu = prepara => { const v = visti(), e = v.eredita; if (!e) return false; if (prepara) { S.eredita = { lv: e.lv, wl: e.wl }; S.gold = Math.max(S.gold, e.gold); for (const k in e.items) S.items[k] = Math.max(S.items[k] || 0, e.items[k]); S.flags.plus = v.giri = (v.giri || 0) + 1; store.set('suikofantasy.finali', JSON.stringify(v)); } return true; };
+export const nuovaPiu = prepara => { const v = visti(), e = v.eredita; if (!e) return false; if (prepara) { S.eredita = { lv: e.lv, wl: e.wl }; S.gold = Math.max(S.gold, e.gold); if (e.pagine?.length) S.pagine = [...e.pagine]; for (const k in e.items) S.items[k] = Math.max(S.items[k] || 0, e.items[k]); S.flags.plus = v.giri = (v.giri || 0) + 1; store.set('suikofantasy.finali', JSON.stringify(v)); } return true; };
 export const prologoPiu = async C => {
   C.scene(); await D(C, `| Buio. Una scala. Un passo, e poi un altro.
     campanaro c| ...

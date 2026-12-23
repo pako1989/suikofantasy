@@ -11,7 +11,7 @@ const una = { npcs: STORY.npcs, dress: STORY.dress, shop: STORY.shop, music: STO
 const fuori = k => dentro(k) && !S.party.includes(k);
 // Un palco: mappa, posto del gruppo, comparse, compagni non in squadra, inquadratura. buio: la dissolvenza la fa la scena
 export const palco = o => async C => {
-  await C.fade(1, 350); C.goto(o.map, o.x, o.y, o.dir || 'up'); C.scene(); C.W.ents = C.W.ents.filter(e => !e.foe); C.W.stage.props = C.W.stage.props.filter(p => !/salva|forziere/.test(p.k)); if (o.soli) { C.W.hero.hidden = true; for (const e of C.W.ents) if (e.fol) e.hidden = true; } else C.group(o.x, o.y, o.dir || 'up');
+  await C.fade(1, 350); C.goto(o.map, o.x, o.y, o.dir || 'up'); C.scene(); C.W.ents = C.W.ents.filter(e => !e.foe); C.W.stage.props = C.W.stage.props.filter(p => !/salva|forziere|foglio|cesta/.test(p.k)); if (o.soli) { C.W.hero.hidden = true; for (const e of C.W.ents) if (e.fol) e.hidden = true; } else C.group(o.x, o.y, o.dir || 'up');
   for (const [l, x, y, d, q] of o.cast || []) C.spawn(l, x, y, d, q); for (const [k, x, y, d] of o.altri || []) if (fuori(k)) C.spawn(k, x, y, d); if (C.W.get('mela')) for (const e of C.W.ents) if (e.id === 'milo') e.look = 'miloS'; o.prima?.(C);
   await C.cam(...(o.cam || [o.x, o.y - 1.5]), 0); if (o.env) C.env(o.env); if (!o.buio) await C.fade(0, 500);
 };

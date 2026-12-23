@@ -1,7 +1,8 @@
 // Interfaccia in HTML: dialoghi, scelte, avvisi. Testi nitidi e adatti a ogni schermo.
-import { portraitURL } from './art/portraits.js';
+import { portraitURL, miniatura } from './art/portraits.js';
 import { LOOKS } from './data/looks.js';
-import { opts } from './state.js';
+import { S, opts } from './state.js';
+import { adesso } from './data/diario.js';
 import { wait } from './util.js';
 import { Audio } from './audio.js';
 export const auto = { on: false, pick: () => 0 }; // usato dalle prove automatiche
@@ -9,7 +10,7 @@ const root = document.getElementById('ui');
 export const el = (tag, cls = '', html = '', parent) => { const e = document.createElement(tag); if (cls) { if (cls[0] === '#') { const [i, ...c] = cls.slice(1).split(' '); e.id = i; if (c.length) e.className = c.join(' '); } else e.className = cls; } if (html) e.innerHTML = html; parent?.append(e); return e; };
 export const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 export const ui = {
-  root, hud: null, adv: null, busy: false, log: [],
+  root, hud: null, adv: null, busy: false, log: [], vicini: [],
   init() {
     const h = this.hud = el('div', '#hud', '', root); this.pad = el('div', '#pad', '<i></i>', h); this.ob = el('div', '#ob win', '', h); this.bmenu = el('button', '#bmenu win', '<svg viewBox="0 0 24 24" fill="none" stroke="#e8c477" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>', h); this.bmenu.setAttribute('aria-label', 'Menu'); this.act = el('button', '#act win', 'Azione', h); this.hint = el('div', '#hint win hide', '', h); this.toasts = el('div', '#toasts', '', root); h.classList.add('hide');
   },
@@ -18,6 +19,7 @@ export const ui = {
   toast(t) { if (this.toasts.children.length > 3) this.toasts.firstChild.remove(); const e = el('div', 'toast win', t, this.toasts); setTimeout(() => e.remove(), 2800); },
   area(name, sub) { document.getElementById('zona')?.remove(); if (!name) return; const e = el('div', '#zona', (sub ? `<small>${esc(sub)}</small>` : '') + esc(name) + '<i></i>', root); setTimeout(() => e.remove(), 3400); },
   async say(who, name, ex, text, right) {
+    if (who && who !== 'aren') this.vicini = [who, ...this.vicini.filter(k => k !== who)].slice(0, 8);
     this.log.push([name, text]); if (this.log.length > 80) this.log.shift();
     if (auto.on) { auto.log?.(name, text); return; }
     let d = document.getElementById('dia'); if (!d) d = el('div', '#dia', '', root); d.className = (who || name ? '' : 'narr') + (right ? ' dx' : '');
@@ -33,9 +35,10 @@ export const ui = {
   // Le battute già passate, da rileggere senza uscire dal dialogo
   tastoRileggi(p) { const b = el('button', 'rl win', 'Rileggi', p); b.onpointerdown = e => e.stopPropagation(); b.onclick = e => { e.stopPropagation(); Audio.sfx('ok'); this.rileggi(); }; return b; },
   rileggi() {
-    if (this.rilegge) return; const L = this.log.slice(-60), o = this.rilegge = el('div', '#rileggi', `<div class="win"><header><h2>Battute precedenti</h2><button class="btn">Chiudi</button></header><main>${L.map(([n, t]) => n === '»' ? `<p class="sc">Hai scelto: ${esc(t)}</p>` : `<p${n ? '' : ' class="nr"'}>${n ? `<b>${esc(n)}</b>` : ''}${esc(t)}</p>`).join('')}</main></div>`, root), m = o.querySelector('main'); m.scrollTop = m.scrollHeight;
+    if (this.rilegge) return; const L = this.log.slice(-60), o = this.rilegge = el('div', '#rileggi', `<div class="win"><header><div class="schede"><button class="on">Battute</button><button>Chi e dove</button></div><button class="btn">Chiudi</button></header><main>${L.map(([n, t]) => n === '»' ? `<p class="sc">Hai scelto: ${esc(t)}</p>` : `<p${n ? '' : ' class="nr"'}>${n ? `<b>${esc(n)}</b>` : ''}${esc(t)}</p>`).join('')}</main></div>`, root), m = o.querySelector('main'), [A, B] = o.querySelectorAll('.schede button'), battute = m.innerHTML; m.scrollTop = m.scrollHeight;
+    A.onclick = () => { m.innerHTML = battute; m.scrollTop = m.scrollHeight; A.className = 'on'; B.className = ''; }; B.onclick = () => { m.innerHTML = adesso(S.map, this.vicini).map(v => `<div class="chi">${v.look ? `<img alt="" src="${miniatura(v.look)}">` : ''}<div><h3>${esc(v.nome)}</h3>${v.righe.map(t => `<p>${esc(t)}</p>`).join('')}</div></div>`).join('') || '<p class="nr">Nel Diario non c\'è ancora niente su chi sta parlando.</p>'; m.scrollTop = 0; A.className = ''; B.className = 'on'; };
     const via = () => { removeEventListener('keydown', k, true); o.remove(); this.rilegge = null; Audio.sfx('no'); }, k = e => { if (/^Arrow(Up|Down)$/.test(e.code)) m.scrollTop += e.code === 'ArrowUp' ? -60 : 60; else if (!['Escape', 'Enter', 'Space', 'KeyZ', 'KeyX', 'KeyR'].includes(e.code)) return; else if (!e.repeat) via(); e.preventDefault(); e.stopPropagation(); };
-    addEventListener('keydown', k, true); o.querySelector('button').onclick = via; o.onclick = e => { if (e.target === o) via(); };
+    addEventListener('keydown', k, true); o.querySelector('header > .btn').onclick = via; o.onclick = e => { if (e.target === o) via(); };
   },
   endSay() { document.getElementById('dia')?.remove(); this.adv = null; },
   choose(q, list) {

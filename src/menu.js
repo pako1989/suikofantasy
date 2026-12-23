@@ -5,7 +5,8 @@ import { ui, el, esc, auto } from './ui.js';
 import { portraitURL } from './art/portraits.js';
 import { Audio } from './audio.js';
 import { STORY } from './data/story.js';
-import { mappaScelte } from './data/scelte.js';
+import { diario } from './diario.js';
+import { novita, tutte } from './data/diario.js';
 const LAB = { pv: 'PV', pe: 'PE', atk: 'Attacco', dif: 'Difesa', mag: 'Magia', res: 'Resistenza', vel: 'Velocità' };
 const members = () => [...S.party, ...Object.keys(S.roster).filter(k => !S.party.includes(k))];
 const btn = (t, f, p, cls = '', dis = false) => { const b = el('button', 'btn ' + cls, t, p); b.disabled = dis; b.onclick = () => { Audio.sfx('ok'); f(); }; return b; };
@@ -21,7 +22,7 @@ function shell(tabs, onClose) {
 export const menuOpen = () => !!root;
 export function openMenu(g) {
   return new Promise(res => { let api; const done = () => { g.world.followers(); res(); }; const re = f => { main.innerHTML = ''; f(); };
-    api = shell([['Gruppo', () => gruppo(re)], ['Oggetti', () => oggetti(re)], ['Equipaggia', () => equip(re)], ['Tecniche', tecniche], ['Diario', diario], ['Opzioni', () => opzioni(g)]], done); openMenu.close = () => api.close(); });
+    api = shell([['Gruppo', () => gruppo(re)], ['Oggetti', () => oggetti(re)], ['Equipaggia', () => equip(re)], ['Tecniche', tecniche], ['Diario' + (novita(tutte()) ? ' <sup></sup>' : ''), () => diario(main)], ['Opzioni', () => opzioni(g)]], done); openMenu.close = () => api.close(); });
 }
 function gruppo(re) {
   const lock = S.flags.gruppoFesta && !S.flags.fuoco; const L = members(); el('p', 'full', lock ? 'Stasera ognuno festeggia per conto suo.' : L.length > 4 ? 'Combattono in quattro. Aren resta sempre nel gruppo.' : 'I compagni che viaggiano con te.', main).style.margin = 0;
@@ -49,12 +50,6 @@ function equip(re) {
 function tecniche() {
   for (const id of members()) { const L = [...skillsOf(id), CHARS[id].ris]; el('div', 'card win', `<div class="sp"><h3>${esc(CHARS[id].name)}</h3>${L.map(k => { const s = SKILLS[k]; return `<p><b>${s.name}</b> <span style="opacity:.75">${s.kind === 'arte' ? s.pe + ' PE' : s.kind === 'ris' ? '100 PS' : s.ps + ' PS'}${s.el ? ' · ' + ELEM[s.el][0] : ''}</span><br>${s.d}</p>`; }).join('')}</div>`, main); }
   const C = COMBOS.filter(c => c.pair.every(p => S.roster[p])); if (C.length) el('div', 'card win', `<div class="sp"><h3>Combo</h3><p>Servono i due compagni vicini, con 30 PS a testa.</p>${C.map(c => `<p><b>${c.name}</b> <span style="opacity:.75">${c.pair.map(p => CHARS[p].name).join(' e ')}${S.bond?.[c.id] ? ` · legame ${'★'.repeat(Math.min(3, S.bond[c.id]))}` : ''}</span><br>${c.d}</p>`).join('')}</div>`, main);
-}
-function diario() {
-  el('div', 'card win full', `<div class="sp"><h3>Obiettivo</h3><p>${esc(S.obj || 'Nessuno')}</p></div>`, main);
-  el('div', 'card win full', `<div class="sp"><h3>Compagni incontrati</h3><div class="stelle">${Array.from({ length: 20 }, (_, i) => { const id = Object.keys(S.roster)[i]; return `<div class="${id ? '' : 'no'}">${id ? esc(CHARS[id].full) : '· · ·'}</div>`; }).join('')}</div></div>`, main);
-  el('div', 'card win full', `<div class="sp"><h3>Mappa delle scelte</h3>${mappaScelte(esc)}</div>`, main);
-  el('div', 'card win full', `<div class="sp"><h3>Ultime battute</h3>${ui.log.slice(-40).map(([n, t]) => n === '»' ? `<p><i>Hai scelto: ${esc(t)}</i></p>` : `<p>${n ? `<b style="color:var(--oro)">${esc(n)}</b> ` : ''}${n ? esc(t) : `<i>${esc(t)}</i>`}</p>`).join('') || '<p>Ancora niente.</p>'}</div>`, main);
 }
 export function opzioni(g, box = main) {
   const c = el('div', 'card win full', '', box), s = el('div', 'sp', '', c); const sl = (t, k, f) => { const l = el('label', '', `${t}<input type="range" min="0" max="1" step="0.05" value="${opts[k]}" aria-label="${t}">`, s); l.lastChild.oninput = e => { opts[k] = +e.target.value; saveOpts(); f?.(); }; }; sl('Musica', 'mus', () => Audio.vol()); sl('Effetti', 'sfx', () => Audio.vol());
