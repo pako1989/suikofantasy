@@ -1,3 +1,3 @@
 <!doctype html><meta charset=utf8><body style="margin:0;background:#4a5570"><script type=module>
-import {drawPortrait} from '../src/art/portraits.js';import {LOOKS} from '../src/data/looks.js';const q=new URLSearchParams(location.search);for(const n of (q.get('n')||Object.keys(LOOKS).join()).split(',')){const [a,e]=n.split(':');const c=drawPortrait(a,e||'n');c.style='width:'+(q.get('w')||230)+'px';document.body.append(c)}window.ok=1;
+import '../src/data/looks3.js';import {drawPortrait} from '../src/art/portraits.js';import {LOOKS} from '../src/data/looks.js';const q=new URLSearchParams(location.search);for(const n of (q.get('n')||Object.keys(LOOKS).join()).split(',')){const [a,e]=n.split(':');const c=drawPortrait(a,e||'n');c.style='width:'+(q.get('w')||230)+'px';document.body.append(c)}window.ok=1;
 </script>

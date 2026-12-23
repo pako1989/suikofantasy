@@ -15,6 +15,7 @@ const quake = (B, k = 1) => { B.shake = Math.max(B.shake, k); };
 const near = (B, x, side) => x + side * T * .95;
 // Il lupo di Runa attraversa il campo
 const wolf = (B, x0, y0, x1, y1, d = .2, c = V.ghi) => { let n = 0; Audio.sfx('passo'); return B.tween(d, k => { if (k * 6 >= n) { n++; B.ghosts.push({ sp: 'grigio:' + (n & 1 ? 'hit' : 'idle'), flip: x1 < x0, x: lerp(x0, x1, k), y: lerp(y0, y1, k), z: Math.sin(k * Math.PI) * 14, t: 0, d: .26, tint: c, blob: 0 }); } }); };
+export const mattoni = { V, dash, leap, rise, fall, charge, quake, near };
 // --- colpi finali personali ---
 export const RIS = {
   // Aren sale, il falco di luce gira sul campo e scende con lui

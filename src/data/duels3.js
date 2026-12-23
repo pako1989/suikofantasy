@@ -1,0 +1,8 @@
+// Duelli del capitolo 3: un valzer e una lezione. Stesse regole di duel.js, dolce: 1 toglie colpi e scossoni.
+import { DUELS } from '../duel.js';
+Object.assign(DUELS, {
+  valzer: { kind: 'duello', dolce: 1, arena: 'cella', music: 'valzer', tip: 'È un valzer: ascolta la dama e rispondi con il passo giusto.', me: ['aren', 'Aren'], foe: ['maschera', 'Dama in maschera'], pv: [90, 90], moves: [['Avanza', 'segue l\'Attesa'], ['Aspetta', 'accompagna il Giro'], ['Gira', 'risponde all\'Avanzata']], order: [0, 1, 2],
+    say: [['«Non indietreggiare. Mai con me.»', '«Tre passi, dritti, verso la finestra.»', '«La sala è lunga. Prendiamocela.»'], ['«Fermo. Ci stanno guardando.»', '«Un respiro. Uno solo.»', '«Senti? Qui la musica trattiene il fiato.»'], ['«La gonna è larga. Lasciale spazio.»', '«Da piccolo ridevi, a questo punto. Ti girava la testa.»', '«Segui il lampadario, non i miei piedi.»']] },
+  maestro: { kind: 'duello', arena: 'cella', music: 'lama', tip: 'Il maestro non ricorda Saya, ma insegna ancora: ogni frase annuncia il colpo.', me: ['saya', 'Saya'], foe: ['jun', 'Maestro Jun'], pv: [100, 120], moves: [['Taglio', 'supera l\'Attesa'], ['Attesa', 'svuota l\'Affondo'], ['Affondo', 'precede il Taglio']], order: [0, 1, 2],
+    say: [['«Il bambù si taglia prima di deciderlo.»', '«Il gomito resta basso. Così.»', '«La foglia cade una volta sola.»'], ['«Chi ha fretta arriva dove non voleva.»', '«Lo stagno non insegue la luna.»', '«Beva pure il tè. Si raffredda.»'], ['«L\'ago non chiede permesso alla stoffa.»', '«Tra due battiti c\'è una porta.»', '«La pioggia trova sempre il buco nel tetto.»']] },
+});

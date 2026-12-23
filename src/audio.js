@@ -4,7 +4,7 @@ import { TRACKS } from './data/music.js';
 import { opts } from './state.js';
 import { ac, enter, reverb, speaker, osc, pluck, hiss, kick, snare, tom, I } from './synth.js';
 const bus = {}, LEAD = .1, KEEP = 5; let cur = null, wanted = null, src = null, ask = 0; const ready = new Map(), jobs = new Map();
-const length = id => { const t = TRACKS[id]; return t.ch.split(' ').length * 240 / t.bpm; };
+const length = id => { const t = TRACKS[id]; return t.ch.split(' ').length * (t.m || 16) * 15 / t.bpm; };
 async function bytes(id) { const m = globalThis.BRANI?.[id]; if (m) return Uint8Array.from(atob(m), x => x.charCodeAt(0)).buffer; const r = await fetch(`audio/${id}.mp3`); if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }
 function load(id) {
   if (ready.has(id)) { const v = ready.get(id); ready.delete(id); ready.set(id, v); return Promise.resolve(v); } if (jobs.has(id)) return jobs.get(id);
