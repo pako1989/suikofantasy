@@ -1,0 +1,21 @@
+// I cartelli di legno agli ingressi e ai bivi: si leggono con Azione. Per ogni mappa, nell'ordine in cui sono messi in maps*.js.
+import { S } from '../state.js';
+import { STORY, D } from './story.js';
+export const CARTELLI = {
+  forte: [`| «A sud: Bosco dei Sussurri. Oltre il bosco: Ponteluce.» Sotto, a matita: «Se il bosco vi chiama per nome, non siete in ritardo. Non rispondete e basta.»`],
+  bosco: [
+    `| «A nord: Forte Falco. Visite: no. Reclute: sempre.»`,
+    `| «A est: Ponteluce. Ponte, locanda, mulino.» Qualcuno ha aggiunto a coltello: «In quest'ordine, se avete sete.»`],
+  ponteluce: [
+    () => S.flags.fuoco ? `| «Benvenuti a Ponteluce.» Il legno scotta.` : `| «Benvenuti a Ponteluce. Il ponte regge, la locanda pende. A ovest: Bosco dei Sussurri.»`,
+    () => S.flags.fuoco ? `| «A nord: Miniera.» Il fumo copre il resto.` : `| «A nord: Miniera di Ponteluce. Casco obbligatorio.» Al chiodo per i caschi è appesa una pentola.`],
+  brina: [`| «Selva di Brina. A nord: il valico. Non date da mangiare agli animali. Non fatevi mangiare dagli animali.» La freccia per il sud è stata tolta. Con cura.`],
+  varco: [`| «Varco Grigio vi augura buona fes...» Il resto è bruciato. La vernice ha undici anni.\n| Dietro, più recente: «A est: Portoventa. Preparate le monete.»`],
+  bivio: [`| «Bivio di Sant'Orso.» Le frecce sono quattro. Tre le ha girate il vento. La quarta dice «Vetraia», indica est, ed è inchiodata due volte.\n| Sotto, in piccolo: «Per favore, non chiedete alla pastora.»`],
+  ponteB: [`| «Benvenuti a Ponteluce.» Metà del cartello è carbone. L'altra metà ha la vernice ancora fresca.`, `| «A nord: Miniera di Ponteluce.» La freccia cambia lato ogni volta che si battono le palpebre.`],
+};
+const prima = STORY.dress;
+STORY.dress = (m, W) => {
+  prima(m, W); const L = CARTELLI[m]; if (!L) return;
+  W.stage.props.filter(p => p.k === 'cartello' && !p.act).forEach((p, i) => { const t = L[i]; if (t) p.act = { l: 'Leggi', run: C => D(C, typeof t === 'function' ? t() : t) }; });
+};
