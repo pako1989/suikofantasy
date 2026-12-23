@@ -42,7 +42,7 @@ export const SKILLS = {
   scarica: { name: 'Scarica', kind: 'arte', pe: 16, pow: 1.7, range: 4, area: 1, el: 'vento', fx: 'bolt', d: 'Fulmini in una piccola area.' },
   scudo: { name: 'Modalità Ombrello', kind: 'tec', ps: 30, target: 'self', area: 2, buff: 'scudo', fx: 'buff', d: 'Protegge tutti i compagni vicini.' },
   protocollo: { name: 'Protocollo Teo', kind: 'ris', pow: 3.3, range: 5, area: 2, el: 'fuoco', fx: 'fire', d: 'Tutto quello che Teo gli aveva proibito di fare.' },
-  eco: { name: 'Eco', kind: 'arte', pe: 12, pow: 1.6, range: 5, el: 'tempo', cast: 9, fx: 'time', d: 'Un suono che colpisce prima di partire.' },
+  eco: { name: 'Eco', kind: 'arte', pe: 12, pow: 1.6, range: 5, el: 'tempo', cast: 9, fx: 'time', d: 'Un suono che colpisce prima di partire.', nota: 'Cura gli altri nemici con un canto. Conviene zittirla per prima.' },
   luce: { name: 'Luce Ricordata', kind: 'arte', pe: 22, pow: 1.55, range: 5, area: 1, el: 'tempo', fx: 'time', d: 'Luce di un giorno che nessuno ha vissuto.' },
   lento: { name: 'Lancette Pesanti', kind: 'arte', pe: 14, pow: .5, range: 5, area: 1, el: 'tempo', slow: 1, fx: 'time', d: 'Rallenta i nemici in un\'area.' },
   riavvolgi: { name: 'Riavvolgi', kind: 'arte', pe: 28, heal: 2.4, haste: 40, range: 5, target: 'ally', cast: 8, fx: 'time', d: 'Cura un compagno e anticipa il suo turno.' },
@@ -58,7 +58,7 @@ export const SKILLS = {
   fiamma: { name: 'Fiammata', kind: 'arte', pe: 14, pow: 1.5, range: 4, area: 1, el: 'fuoco', dot: 1, fx: 'fire', d: 'Fuoco in un\'area. Lascia scottature.' },
   macigno: { name: 'Macigno', kind: 'arte', pe: 14, pow: 1.8, range: 4, el: 'terra', delay: 10, fx: 'smash', d: 'Una pietra molto convinta.' },
   // dei nemici
-  morso: { name: 'Morso Feroce', kind: 'tec', ps: 0, pow: 1.4, range: 1, fx: 'slash' }, spore: { name: 'Nube di Spore', kind: 'arte', pe: 0, pow: .8, range: 3, area: 1, dot: 1, fx: 'poison' }, stridio: { name: 'Stridio', kind: 'tec', ps: 0, pow: .8, range: 3, area: 1, slow: 1, fx: 'time' }, tela: { name: 'Tela di Cristallo', kind: 'tec', ps: 0, pow: .9, range: 4, slow: 1, fx: 'ice' }, lamento: { name: 'Lamento', kind: 'arte', pe: 0, pow: 1.4, range: 4, area: 1, el: 'tempo', fx: 'time' }, raggio: { name: 'Raggio', kind: 'tec', ps: 0, pow: 1.2, range: 5, fx: 'bolt' }, fendin: { name: 'Fendente Pesante', kind: 'tec', ps: 0, pow: 1.5, range: 1, fx: 'slash' },
+  morso: { name: 'Morso Feroce', kind: 'tec', ps: 0, pow: 1.4, range: 1, fx: 'slash' }, spore: { name: 'Nube di Spore', kind: 'arte', pe: 0, pow: .8, range: 3, area: 1, dot: 1, fx: 'poison' }, ninna: { name: 'Canto Smarrito', kind: 'tec', ps: 0, range: 5, target: 'ally', heal: 1.1, fx: 'heal' }, stridio: { name: 'Stridio', kind: 'tec', ps: 0, pow: .8, range: 3, area: 1, slow: 1, fx: 'time' }, tela: { name: 'Tela di Cristallo', kind: 'tec', ps: 0, pow: .9, range: 4, slow: 1, fx: 'ice' }, lamento: { name: 'Lamento', kind: 'arte', pe: 0, pow: 1.4, range: 4, area: 1, el: 'tempo', fx: 'time' }, raggio: { name: 'Raggio', kind: 'tec', ps: 0, pow: 1.2, range: 5, fx: 'bolt' }, fendin: { name: 'Fendente Pesante', kind: 'tec', ps: 0, pow: 1.5, range: 1, fx: 'slash' },
   pugno: { name: 'Pugno del Custode', kind: 'tec', ps: 0, pow: 1.5, range: 2, area: 1, delay: 10, fx: 'smash' }, giudizio: { name: 'Giudizio del Nucleo', kind: 'arte', pe: 0, pow: 2.5, range: 9, area: 2, cast: 22, el: 'tempo', warn: 1, fx: 'time' }, palla: { name: 'Palla di Fuoco', kind: 'arte', pe: 0, pow: 1.4, range: 5, area: 1, el: 'fuoco', cast: 14, warn: 1, fx: 'fire' }, tiro: { name: 'Tiro Mirato', kind: 'tec', ps: 0, pow: 1.4, range: 6, fx: 'shot' },
   lezione: { name: 'Lezione del Falco', kind: 'tec', ps: 0, pow: 1.5, range: 2, delay: 12, fx: 'slash' }, tempesta: { name: 'Tempesta di Lame', kind: 'arte', pe: 0, pow: 2.1, range: 9, area: 2, cast: 18, el: 'vento', warn: 1, fx: 'wind' }, ordine: { name: 'Serrare i ranghi', kind: 'tec', ps: 0, target: 'self', area: 9, buff: 'scudo', fx: 'buff' },
 };
@@ -72,20 +72,20 @@ export const ITEMS = {
 };
 export const ENEMIES = {
   manichino: { name: 'Sergente Holt', look: 'sergente', lv: 1, pv: 130, atk: 16, dif: 10, mag: 8, res: 8, vel: 8, mov: 3, rng: 1, xp: 20, gold: 10, sk: [], quota: 1 },
-  lupo: { name: 'Lupo d\'Ombra', spr: 'lupo', lv: 2, pv: 62, atk: 20, dif: 8, mag: 8, res: 8, vel: 14, mov: 4, rng: 1, xp: 16, gold: 12, sk: [['morso', .3]], weak: 'fuoco', drop: ['pozione', .25] },
+  lupo: { name: 'Lupo d\'Ombra', spr: 'lupo', lv: 2, pv: 62, atk: 20, dif: 8, mag: 8, res: 8, vel: 14, mov: 4, rng: 1, xp: 16, gold: 12, sk: [['morso', .3]], weak: 'fuoco', drop: ['pozione', .25], branco: 'lupi', nota: 'Morde più forte se un altro lupo è già addosso al bersaglio.' },
   pipistrello: { name: 'Alasega', spr: 'pipistrello', fly: 1, lv: 2, pv: 44, atk: 17, dif: 5, mag: 12, res: 8, vel: 17, mov: 5, rng: 1, xp: 13, gold: 9, sk: [['stridio', .3]], weak: 'vento', drop: ['tisana', .12] },
-  fungo: { name: 'Cappuccino Funesto', spr: 'fungo', lv: 2, pv: 74, atk: 16, dif: 10, mag: 17, res: 12, vel: 8, mov: 2, rng: 1, xp: 17, gold: 14, sk: [['spore', .5]], weak: 'fuoco', drop: ['pozione', .3] },
-  bandito: { name: 'Bandito', look: 'bandito', lv: 3, pv: 84, atk: 23, dif: 11, mag: 8, res: 8, vel: 13, mov: 4, rng: 1, xp: 22, gold: 34, sk: [['fendin', .3]], weak: 'acqua', drop: ['pozione', .4] },
+  fungo: { name: 'Cappuccino Funesto', spr: 'fungo', lv: 2, pv: 62, atk: 16, dif: 10, mag: 17, res: 12, vel: 8, mov: 2, rng: 1, xp: 17, gold: 14, sk: [['spore', .5]], weak: 'fuoco', drop: ['pozione', .3], scoppio: 1, nota: 'Quando cade sparge spore velenose sulle caselle vicine. Meglio finirlo da lontano.' },
+  bandito: { name: 'Bandito', look: 'bandito', lv: 3, pv: 84, atk: 23, dif: 11, mag: 8, res: 8, vel: 13, mov: 4, rng: 1, xp: 22, gold: 34, sk: [['fendin', .3]], weak: 'acqua', drop: ['pozione', .4], branco: 'banditi', nota: 'Colpisce più forte in due contro uno.' },
   ragno: { name: 'Ragno di Quarzo', spr: 'ragno', lv: 4, pv: 100, atk: 27, dif: 18, mag: 14, res: 10, vel: 12, mov: 4, rng: 1, xp: 28, gold: 20, sk: [['tela', .35]], weak: 'terra', drop: ['bomba', .2] },
-  eco: { name: 'Eco Errante', spr: 'eco', fly: 1, lv: 5, pv: 82, atk: 16, dif: 9, mag: 29, res: 24, vel: 13, mov: 3, rng: 3, magA: 1, xp: 31, gold: 18, sk: [['lamento', .45]], weak: 'tempo', drop: ['tisana', .25] },
-  drone: { name: 'Occhio Custode', spr: 'drone', fly: 1, lv: 5, pv: 88, atk: 27, dif: 16, mag: 24, res: 14, vel: 16, mov: 4, rng: 4, xp: 32, gold: 24, sk: [['raggio', .4]], weak: 'vento', drop: ['grappa', .1] },
-  sentinella: { name: 'Sentinella', spr: 'sentinella', lv: 6, pv: 170, atk: 34, dif: 24, mag: 14, res: 12, vel: 10, mov: 3, rng: 1, xp: 48, gold: 40, sk: [['fendin', .35]], weak: 'acqua', drop: ['pozione2', .3] },
-  guardiano: { name: 'Custode della Soglia', spr: 'guardiano', boss: 1, lv: 8, pv: 1500, atk: 39, dif: 24, mag: 32, res: 18, vel: 13, mov: 2, rng: 2, xp: 320, gold: 300, sk: [['giudizio', .4], ['pugno', .55]], weak: 'vento', drop: ['veste', 1] },
-  imperiale: { name: 'Lanciere', look: 'imperiale', lv: 7, pv: 150, atk: 38, dif: 22, mag: 10, res: 14, vel: 13, mov: 4, rng: 2, xp: 46, gold: 38, sk: [['fendin', .3]], weak: 'fuoco', drop: ['pozione2', .2] },
-  balestriere: { name: 'Balestriere', look: 'balestriere', lv: 7, pv: 118, atk: 36, dif: 16, mag: 10, res: 14, vel: 15, mov: 3, rng: 5, xp: 44, gold: 36, sk: [['tiro', .3]], weak: 'terra', drop: ['pozione', .4] },
+  eco: { name: 'Eco Errante', spr: 'eco', fly: 1, lv: 5, pv: 82, atk: 16, dif: 9, mag: 29, res: 24, vel: 13, mov: 3, rng: 3, magA: 1, xp: 31, gold: 18, sk: [['ninna', .5], ['lamento', .45]], weak: 'tempo', drop: ['tisana', .25] },
+  drone: { name: 'Occhio Custode', spr: 'drone', fly: 1, lv: 5, pv: 88, atk: 27, dif: 16, mag: 24, res: 14, vel: 16, mov: 4, rng: 4, xp: 32, gold: 24, sk: [['raggio', .4]], weak: 'vento', drop: ['grappa', .1], mira: 1, nota: 'Punta sempre chi ha meno vita.' },
+  sentinella: { name: 'Sentinella', spr: 'sentinella', lv: 6, pv: 170, atk: 34, dif: 24, mag: 14, res: 12, vel: 10, mov: 3, rng: 1, xp: 48, gold: 40, sk: [['fendin', .35]], weak: 'acqua', drop: ['pozione2', .3], guardia: 1, nota: 'Fa da scudo ai compagni che le stanno accanto.' },
+  guardiano: { name: 'Custode della Soglia', spr: 'guardiano', boss: 1, lv: 8, pv: 1200, atk: 37, dif: 24, mag: 32, res: 18, vel: 13, mov: 2, rng: 2, xp: 320, gold: 300, sk: [['giudizio', .4], ['pugno', .55]], weak: 'vento', drop: ['veste', 1] },
+  imperiale: { name: 'Lanciere', look: 'imperiale', lv: 7, pv: 150, atk: 38, dif: 22, mag: 10, res: 14, vel: 13, mov: 4, rng: 2, xp: 46, gold: 38, sk: [['fendin', .3]], weak: 'fuoco', drop: ['pozione2', .2], carica: 1, nota: 'Più rincorsa prende, più forte colpisce.' },
+  balestriere: { name: 'Balestriere', look: 'balestriere', lv: 7, pv: 118, atk: 36, dif: 16, mag: 10, res: 14, vel: 15, mov: 3, rng: 5, xp: 44, gold: 36, sk: [['tiro', .3]], weak: 'terra', drop: ['pozione', .4], mira: 1, nota: 'Punta sempre chi ha meno vita.' },
   magoimp: { name: 'Incendiario', look: 'magoimp', lv: 8, pv: 112, atk: 14, dif: 14, mag: 36, res: 26, vel: 12, mov: 3, rng: 3, magA: 1, xp: 54, gold: 48, sk: [['palla', .6]], weak: 'acqua', drop: ['tisana', .4] },
-  falco: { name: 'Falco Nero', look: 'soldato', lv: 9, pv: 190, atk: 41, dif: 24, mag: 12, res: 17, vel: 14, mov: 4, rng: 1, xp: 60, gold: 40, sk: [['fendin', .4]], weak: 'terra', drop: ['pozione2', .3] },
-  ilaria: { name: 'Capitana Ilaria', look: 'ilaria', boss: 1, lv: 11, pv: 1750, atk: 42, dif: 27, mag: 36, res: 24, vel: 19, mov: 5, rng: 2, xp: 500, gold: 0, sk: [['tempesta', .35], ['lezione', .45], ['ordine', .1]], weak: 'tempo' },
+  falco: { name: 'Falco Nero', look: 'soldato', lv: 9, pv: 190, atk: 41, dif: 24, mag: 12, res: 17, vel: 14, mov: 4, rng: 1, xp: 60, gold: 40, sk: [['fendin', .4]], weak: 'terra', drop: ['pozione2', .3], guardia: 1, nota: 'Protegge chi gli combatte accanto.' },
+  ilaria: { name: 'Capitana Ilaria', look: 'ilaria', boss: 1, lv: 11, pv: 1500, atk: 40, dif: 27, mag: 33, res: 24, vel: 19, mov: 5, rng: 2, xp: 500, gold: 0, sk: [['tempesta', .35], ['lezione', .45], ['ordine', .1]], weak: 'tempo' },
 };
 // arena, nemici con posizione (colonna 5-8, riga 0-5)
 export const FIGHTS = {
@@ -97,3 +97,14 @@ export const FIGHTS = {
   fuoco1: { arena: 'fuoco', foes: [['imperiale', 6, 1], ['imperiale', 6, 4], ['balestriere', 7, 2]] }, fuoco2: { arena: 'fuoco', foes: [['magoimp', 7, 1], ['imperiale', 5, 3], ['balestriere', 7, 4]] }, fuoco3: { arena: 'fuoco', foes: [['imperiale', 5, 2], ['magoimp', 7, 1], ['magoimp', 7, 5], ['balestriere', 7, 3]], noflee: 1 },
   ilaria: { arena: 'fuoco', foes: [['ilaria', 6, 2], ['falco', 6, 0], ['falco', 6, 5]], music: 'boss', noflee: 1, until: .35 },
 };
+// Svolte degli scontri: battute, rinforzi, fughe e cambi di passo a metà battaglia (regole in battle-core.js)
+const svolte = (id, ...fasi) => { FIGHTS[id].fasi = fasi; };
+svolte('ladri', { caduti: 3, sfx: 'no', dice: [['bandito', 'La cassa può aspettare! Tenetevela!'], ['zaira', 'Di\' alla Gilda che la porto io. Un giorno. Forse.']], fugge: 'bandito' });
+svolte('agguato', { caduti: 1, sfx: 'no', dice: [['bandito', 'Questi non sono contadini. Chiudete il cerchio!']] });
+svolte('custode',
+  { at: .66, dice: [[null, 'La lastra sul petto del Custode si incrina. Per la prima volta smette di guardare la porta e guarda voi.'], ['nives', 'Aren... ha appena cambiato idea su di noi.']], foes: [['drone', 7, 0], ['drone', 7, 5]] },
+  { at: .33, dice: [[null, 'La corazza cade a pezzi. Dentro, scoperto, batte un nucleo di luce.'], ['aren', 'Adesso! Tutto quello che avete!']], mod: { dif: .55, res: .6, atk: 1.12, mag: 1.1 }, nota: 'Il nucleo è scoperto: ogni colpo fa molto più male.' });
+svolte('fuoco3', { caduti: 2, sfx: 'no', dice: [['imperiale', 'Serrate! Fino all\'ultimo!'], ['nives', 'Dietro di loro c\'è la strada. Ancora un poco.']] });
+svolte('ilaria',
+  { at: .8, sfx: 'hit', luce: [.7, .8, 1], dice: [['ilaria', 'Il piede sinistro, Aren. Non lo sposti mai.'], ['aren', 'Smettila di insegnarmi a batterti!']], buff: 'scudo' },
+  { at: .58, sfx: 'hit', luce: [.45, 1, .65], dice: [['ilaria', 'Falchi, indietro. Questa è mia.'], [null, 'I due soldati esitano, abbassano le lame, si fanno da parte. Ilaria impugna la spada con tutte e due le mani.']], fugge: 'falco', sk: [['tempesta', .5], ['lezione', .45]], nota: 'Combatte da sola, senza più protezioni. La sua Tempesta illumina le caselle prima di cadere.' });
