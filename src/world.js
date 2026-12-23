@@ -3,12 +3,13 @@ import { T, clamp, lerp, wait } from './util.js';
 import { Stage } from './scene.js';
 import { MAPS } from './data/maps.js';
 import { S, save, healAll, give, addMember, stats } from './state.js';
-import { ITEMS, CHARS } from './data/chars.js';
+import { ITEMS, CHARS, COMBOS } from './data/chars.js';
 import { LOOKS } from './data/looks.js';
 import { Input, axis } from './input.js';
 import { ui, auto, el } from './ui.js';
 import { Audio } from './audio.js';
-import { STORY } from './data/story.js';
+import { STORY, D } from './data/story.js';
+import { chatsNow } from './data/chats.js';
 export const LOOK_OF = { latta: 'latta' };
 const px = v => v * T + T / 2, py = v => v * T + 20;
 class Ent {
@@ -23,7 +24,7 @@ export class World {
     this.stage?.free(); const d = MAPS[map]; this.map = map; S.map = map; const st = this.stage = new Stage(this.g.r, this.g.atlas, d); const envO = STORY.env?.(map); if (envO) st.setEnv(envO);
     this.ents = []; this.hero = new Ent({ look: 'aren', x, y, spd: 104, hero: 1 }); this.hero.setDir(dir); this.ents.push(this.hero); this.followers(); this.trail = []; this.arm = false;
     (d.chests || []).forEach(([id, cx, cy, it, n]) => { const p = st.addProp(S.chests[id] ? 'forziere1' : 'forziere0', cx, cy, { id: 'ch' + id }); p.act = S.chests[id] ? null : { l: 'Apri', run: () => this.openChest(p, id, it, n) }; });
-    if (d.save) { const p = st.addProp('salvataggio', d.save[0], d.save[1]); p.act = { l: 'Riposa', run: () => this.savePoint() }; }
+    if (d.save) { const p = st.addProp('salvataggio', d.save[0], d.save[1]); p.act = { get l() { return chatsNow().length ? 'Riposa e parla' : 'Riposa'; }, run: C => this.camp(C) }; }
     S.foes ||= {}; (d.foes || []).forEach(([f, fx, fy], i) => { const k = map + i; if (S.foes[k] || STORY.noFoes?.(map)) return; const sp = this.g.foeSprite(f); this.ents.push(new Ent({ ...sp, x: fx, y: fy, foe: f, key: k, spd: 40, solid: 0, blob: 30 })); });
     for (const n of STORY.npcs(map)) this.add(n); STORY.dress?.(map, this); this.cam.t = null; this.snap(); Audio.music(STORY.music?.(map) || d.music); if (!quiet && d.name && this.lastArea !== d.name) ui.area(d.name); this.lastArea = d.name; this.unstick(); S.x = x; S.y = y; S.dir = dir; this.wild = !!d.foes; if (!quiet) save('auto'); ui.objective(S.obj);
     const en = STORY.enter[map]?.(); if (en && !quiet) this.run(en);
@@ -65,6 +66,11 @@ export class World {
   tap(x, y) { if (this.lock) { ui.adv?.(); return; } if (this.tg) this.ok(); }
   async openChest(p, id, it, n) { S.chests[id] = 1; p.k = 'forziere1'; p.act = null; Audio.sfx('chest'); give(it, n); ui.toast(`Hai trovato: <b>${ITEMS[it].name}</b>${n > 1 ? ' ×' + n : ''}`); await wait(auto.on ? 0 : 350); }
   savePoint() { healAll(); S.x = this.hero.x / T - .5; S.y = this.hero.y / T - .8; S.dir = 'down'; Audio.sfx('save'); const ok = save('1') && save('auto'); ui.toast(ok ? 'Gruppo ristorato. Partita salvata.' : 'Gruppo ristorato. Questo browser non permette di salvare: usa Menu, Opzioni, Esporta.'); }
+  // Riposo al cristallo: cura, salva e, se ci sono, propone le conversazioni facoltative
+  async camp(C) {
+    this.savePoint(); for (;;) { const L = chatsNow().slice(0, 3); if (!L.length) return; ui.endSay(); const n = await ui.choose('Il gruppo riprende fiato. Con chi ti siedi?', [...L.map(c => c.t), 'Ripartiamo']); const c = L[n]; if (!c) return;
+      C.scene(); await C.fade(1, 300); C.group(this.hero.x / T - .5, this.hero.y / T - .8, 'down'); await C.fade(0, 350); await D(C, c.txt); S.chat[c.id] = 1; ui.endSay(); ui.bars(false); const k = COMBOS.find(q => q.id === c.bond); if (k) { const b = S.bond ||= {}; b[k.id] = Math.min(3, (b[k.id] || 0) + 1); Audio.sfx('join'); ui.toast(`Legame più forte: <b>${k.name}</b> ora colpisce di più`); } save('auto'); }
+  }
   emote(e, s, ms = 1100) { const d = el('div', 'emo win', s, ui.root), o = { e, d }; this.emos.push(o); setTimeout(() => { d.remove(); this.emos.splice(this.emos.indexOf(o), 1); }, ms); }
   walkStep(e, dt) { const p = e.path[0]; const dx = p[0] - e.x, dy = p[1] - e.y, d = Math.hypot(dx, dy), v = (e.wspd || 74) * dt; if (d <= v) { e.x = p[0]; e.y = p[1]; e.path.shift(); if (!e.path.length) { e.path = null; e.mv = false; e.done?.(); } } else { e.mv = true; e.face(dx, dy); e.x += dx / d * v; e.y += dy / d * v; } }
   // Esegue una scena: blocca i comandi e mostra le bande nere

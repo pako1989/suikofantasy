@@ -2,7 +2,7 @@
 import { T, wait } from './util.js';
 import { Stage } from './scene.js';
 import { ARENAS } from './data/maps.js';
-import { S, stats } from './state.js';
+import { S, stats, diff } from './state.js';
 import { ui, el, auto, esc } from './ui.js';
 import { Fx } from './fx.js';
 import { Audio } from './audio.js';
@@ -28,7 +28,7 @@ export class Duel {
     while (this.pv[0] > 0 && this.pv[1] > 0) {
       let m = Math.floor(Math.random() * 3); if (m === last && Math.random() < .6) m = (m + 1) % 3; last = m; const line = this.D.say[m][n++ % this.D.say[m].length]; this.dF.innerHTML = (tip ? `<b>${tip}</b>` : '') + line; tip = '';
       const c = auto.on ? (Math.random() < .75 ? beat.indexOf(m) : Math.floor(Math.random() * 3)) : await new Promise(res => { this.dB.innerHTML = ''; if (war) { const O = el('div', 'ord', '', this.dB); const b = (t, f, off) => { const q = el('button', 'btn win', t, O); q.disabled = off; q.onclick = () => { Audio.sfx('ok'); f(); q.disabled = true; }; }; if (has('zaira')) b('Zaira: spia', () => { spy++; this.dF.innerHTML = `<b>Zaira torna dal fumo</b>Stanno preparando: ${this.D.moves[m][0]}.`; }, spy >= 2); if (has('brando')) b('Brando: colpo doppio', () => { boost = 1; hammer = 1; this.dF.innerHTML = '<b>Brando sputa per terra</b>«La prossima la sentono fino alla capitale.»'; }, !!hammer); if (has('nives') && heal) b('Nives: soccorsi', () => { heal = 0; this.pv[0] = Math.min(this.max[0], this.pv[0] + 30); this.bar(); Audio.sfx('heal'); }, !heal); void charge; } const R = el('div', 'tre', '', this.dB); this.D.moves.forEach(([a, d], i) => { const q = el('button', 'win', `${a}<small>${d}</small>`, R); q.onclick = () => { this.dB.innerHTML = ''; res(i); }; }); });
-      const r = c === m ? 0 : beat[c] === m ? 1 : -1; await this.clash(r, c, m); const k = stats('aren').lv ? 1 : 1; let a = 0, b = 0; const rnd = () => 18 + Math.random() * 8; if (r > 0) b = rnd() * 1.25 * (boost ? 2 : 1); else if (r < 0) a = rnd(); else { a = 7; b = 9 * (boost ? 2 : 1); } boost = 0; void k; this.pv[0] -= Math.round(a); this.pv[1] -= Math.round(b); this.bar(); tip = r > 0 ? `${this.D.moves[c][0]} batte ${this.D.moves[m][0]}: colpo pieno!` : r < 0 ? `${this.D.moves[m][0]} batte ${this.D.moves[c][0]}: hai sbagliato lettura.` : 'Stessa mossa: vi colpite a vicenda.'; await this.w(450);
+      const r = c === m ? 0 : beat[c] === m ? 1 : -1; await this.clash(r, c, m); const k = stats('aren').lv ? 1 : 1; let a = 0, b = 0; const rnd = () => 18 + Math.random() * 8; if (r > 0) b = rnd() * 1.25 * (boost ? 2 : 1); else if (r < 0) a = rnd(); else { a = 7; b = 9 * (boost ? 2 : 1); } boost = 0; void k; this.pv[0] -= Math.round(a * diff().dmg); this.pv[1] -= Math.round(b); this.bar(); tip = r > 0 ? `${this.D.moves[c][0]} batte ${this.D.moves[m][0]}: colpo pieno!` : r < 0 ? `${this.D.moves[m][0]} batte ${this.D.moves[c][0]}: hai sbagliato lettura.` : 'Stessa mossa: vi colpite a vicenda.'; await this.w(450);
     }
     const win = this.pv[1] <= 0; await this.w(500); await this.g.fade(1, 400); this.root.remove(); this.stage.free(); return win ? 'win' : 'lose';
   }

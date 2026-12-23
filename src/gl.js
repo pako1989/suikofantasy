@@ -123,13 +123,14 @@ export class Renderer {
     this.cssW = cw; this.cssH = ch; const W = Math.round(cw * dpr), H = Math.round(ch * dpr);
     this.cv.width = W; this.cv.height = H;
     // Il lato corto mostra circa 10 caselle, così i personaggi restano leggibili sul telefono.
-    const z = Math.min(cw, ch) / (cw > ch ? 246 : 236); this.zoom = z; this.vw = cw / z; this.vh = ch / z;
+    const z = Math.min(cw, ch) / (cw > ch ? 246 : 236); this.zoom = this.zoom0 = z; this.vw = this.vw0 = cw / z; this.vh = this.vh0 = ch / z;
     const k = Math.min(this.k, Math.max(1, Math.ceil(z * dpr))); this.rk = k;
     const w = Math.ceil(this.vw * k), h = Math.ceil(this.vh * k); const c = (a, b) => Math.max(1, Math.round(a / b));
     this.target('g', w, h, 2); this.target('l', c(w, 2), c(h, 2), 1, this.half); this.target('c', w, h, 1, this.half);
     this.target('d1', c(w, 3), c(h, 3)); this.target('d2', c(w, 3), c(h, 3)); this.target('b1', c(w, 6), c(h, 6)); this.target('b2', c(w, 6), c(h, 6));
   }
-  begin(cx, cy, env) {
+  begin(cx, cy, env, mag = 1) {
+    this.zoom = this.zoom0 * mag; this.vw = this.vw0 / mag; this.vh = this.vh0 / mag;
     this.env = env; const k = this.rk; this.cx = Math.round((cx - this.vw / 2) * k) / k; this.cy = Math.round((cy - this.vh / 2) * k) / k;
     this.lights.length = 0; this.parts.length = 0; this.nq = 0; this.cur = null;
     const gl = this.gl, f = this.fbo.g; gl.bindFramebuffer(gl.FRAMEBUFFER, f.f); gl.viewport(0, 0, f.w, f.h);

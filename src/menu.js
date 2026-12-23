@@ -1,5 +1,5 @@
 // Menu di gioco: gruppo, oggetti, equipaggiamento, diario, opzioni. E le botteghe.
-import { S, stats, skillsOf, xpNext, give, save, opts, saveOpts, peek } from './state.js';
+import { S, DIFF, stats, skillsOf, xpNext, give, save, opts, saveOpts, peek } from './state.js';
 import { CHARS, ITEMS, SKILLS, ELEM, COMBOS } from './data/chars.js';
 import { ui, el, esc, auto } from './ui.js';
 import { portraitURL } from './art/portraits.js';
@@ -47,7 +47,7 @@ function equip(re) {
 }
 function tecniche() {
   for (const id of members()) { const L = [...skillsOf(id), CHARS[id].ris]; el('div', 'card win', `<div class="sp"><h3>${esc(CHARS[id].name)}</h3>${L.map(k => { const s = SKILLS[k]; return `<p><b>${s.name}</b> <span style="opacity:.75">${s.kind === 'arte' ? s.pe + ' PE' : s.kind === 'ris' ? '100 PS' : s.ps + ' PS'}${s.el ? ' · ' + ELEM[s.el][0] : ''}</span><br>${s.d}</p>`; }).join('')}</div>`, main); }
-  const C = COMBOS.filter(c => c.pair.every(p => S.roster[p])); if (C.length) el('div', 'card win', `<div class="sp"><h3>Combo</h3><p>Servono i due compagni vicini, con 30 PS a testa.</p>${C.map(c => `<p><b>${c.name}</b> <span style="opacity:.75">${c.pair.map(p => CHARS[p].name).join(' e ')}</span><br>${c.d}</p>`).join('')}</div>`, main);
+  const C = COMBOS.filter(c => c.pair.every(p => S.roster[p])); if (C.length) el('div', 'card win', `<div class="sp"><h3>Combo</h3><p>Servono i due compagni vicini, con 30 PS a testa.</p>${C.map(c => `<p><b>${c.name}</b> <span style="opacity:.75">${c.pair.map(p => CHARS[p].name).join(' e ')}${S.bond?.[c.id] ? ` · legame ${'★'.repeat(Math.min(3, S.bond[c.id]))}` : ''}</span><br>${c.d}</p>`).join('')}</div>`, main);
 }
 function diario() {
   el('div', 'card win full', `<div class="sp"><h3>Obiettivo</h3><p>${esc(S.obj || 'Nessuno')}</p></div>`, main);
@@ -57,7 +57,8 @@ function diario() {
 export function opzioni(g, box = main) {
   const c = el('div', 'card win full', '', box), s = el('div', 'sp', '', c); const sl = (t, k, f) => { const l = el('label', '', `${t}<input type="range" min="0" max="1" step="0.05" value="${opts[k]}" aria-label="${t}">`, s); l.lastChild.oninput = e => { opts[k] = +e.target.value; saveOpts(); f?.(); }; }; sl('Musica', 'mus', () => Audio.vol()); sl('Effetti', 'sfx', () => Audio.vol());
   const pick = (t, k, L, f) => { el('p', '', t, s); const r = el('div', 'row', '', s); const B = L.map(([n, v]) => { const b = btn(n, () => { opts[k] = v; saveOpts(); f?.(); B.forEach(([q, w]) => q.classList.toggle('pri', w === v)); }, r, opts[k] === v ? 'pri' : ''); return [b, v]; }); };
-  pick('Velocità del testo', 'txt', [['Lenta', 0], ['Normale', 1], ['Veloce', 2], ['Subito', 3]]); pick('Scosse dello schermo', 'shake', [['Sì', 1], ['Ridotte', .4], ['No', 0]], () => g.shakeK = opts.shake); pick('Qualità grafica', 'q', [['Leggera', 1], ['Media', 2], ['Alta', 3]], () => { g.autoK = 3; g.quality(); });
+  pick('Velocità del testo', 'txt', [['Lenta', 0], ['Normale', 1], ['Veloce', 2], ['Subito', 3]]); pick('Scosse dello schermo', 'shake', [['Sì', 1], ['Ridotte', .4], ['No', 0]], () => g.shakeK = opts.shake); pick('Colpi finali e combo', 'anim', [['Animazioni complete', 1], ['Brevi', 0]]); pick('Qualità grafica', 'q', [['Leggera', 1], ['Media', 2], ['Alta', 3]], () => { g.autoK = 3; g.quality(); });
+  if (S.map && g.mode !== 'title') { el('p', '', 'Difficoltà di questa partita', s); const r = el('div', 'row', '', s), n = el('p', '', '', s); const B = DIFF.map((d, i) => btn(d.n, () => { S.diff = i; upd(); }, r)); const upd = () => { B.forEach((b, i) => b.classList.toggle('pri', i === (S.diff ?? 1))); n.textContent = DIFF[S.diff ?? 1].d; }; upd(); }
   const r = el('div', 'row', '', s); r.style.marginTop = '14px'; if (document.documentElement.requestFullscreen) btn('Schermo intero', () => { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); }, r);
   if (S.map && g.mode !== 'title' && self === top) btn('Esporta salvataggio', () => { g.keep(); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: 'application/json' })); a.download = 'suikofantasy-salvataggio.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }, r);
   btn('Importa salvataggio', () => { const f = document.createElement('input'); f.type = 'file'; f.accept = '.json,application/json'; f.onchange = async () => { try { const d = JSON.parse(await f.files[0].text()); if (!d.v || !d.roster || !d.map) throw 0; localStorage.setItem('suikofantasy.1', JSON.stringify(d)); localStorage.setItem('suikofantasy.auto', JSON.stringify(d)); location.reload(); } catch { ui.toast('Questo file non è un salvataggio valido.'); } }; f.click(); }, r);
