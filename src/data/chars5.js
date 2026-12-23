@@ -1,0 +1,40 @@
+// Capitolo 5: Ilaria in squadra, combo, oggetti, nemici e scontri finali. Si aggiungono a chars.js.
+import { CHARS, COMBOS, SKILLS, ITEMS, ENEMIES, FIGHTS } from './chars.js';
+import './looks5.js';
+import '../coreo5.js';
+Object.assign(CHARS, {
+  ilaria: { name: 'Ilaria', full: 'Capitana Ilaria Vesk', role: 'Capitana di Forte Falco', st: { pv: [142, 16.5], pe: [66, 5.5], atk: [28, 3.75], dif: [17, 2.4], mag: [20, 2.6], res: [16, 2.3], vel: [17, .95] }, mov: 5, rng: 2, sk: [['falcata', 1], ['ranghi', 1], ['margineI', 23], ['ritirata', 24]], ris: 'novantanove', bio: 'Sa tutti i nomi. Li dice ogni sera, prima di dormire, da molto più tempo di quanto dimostri.' },
+});
+COMBOS.push(
+  { id: 'lezionefinita', pair: ['aren', 'ilaria'], name: 'Lezione Finita', pow: 3.6, area: 0, hits: 2, delay: 20, d: 'La stessa guardia, lo stesso passo. Il piede sinistro è giusto a tutti e due.' },
+  { id: 'treccia', pair: ['ione', 'ilaria'], name: 'Tre Capi', pow: 2.8, area: 2, el: 'tempo', slow: 1, d: 'Dividere, incrociare, tirare.' },
+  { id: 'quarantuno', pair: ['nives', 'ilaria'], name: 'Quarantuno Nomi', heal: .5, buff: 'furia', all: 1, d: 'Li dicono insieme. Nessuna delle due guarda l\'altra.' },
+  { id: 'allieva', pair: ['ottavia', 'ilaria'], name: 'Zero Caduti', pow: 2.5, area: 2, delay: 40, d: 'La domanda di una bambina, e finalmente una risposta.' });
+Object.assign(SKILLS, {
+  falcata: { name: 'Falcata del Falco', kind: 'tec', ps: 25, pow: 1.9, range: 4, dash: 1, delay: 12, fx: 'slash', d: 'Attraversa il campo e colpisce prima che il nemico se ne accorga.' }, ranghi: { name: 'Serrare i Ranghi', kind: 'tec', ps: 28, target: 'self', area: 3, buff: 'scudo', haste: 15, fx: 'buff', d: 'Protegge i compagni vicini e anticipa i loro turni.' }, margineI: { name: 'Margine di Errore', kind: 'arte', pe: 28, pow: 2.3, range: 6, area: 1, el: 'vento', cast: 8, delay: 15, fx: 'wind', d: 'Ha calcolato tutto. Anche il vento.' }, ritirata: { name: 'Nessuno Resta Indietro', kind: 'tec', ps: 45, target: 'self', area: 4, heal: 4, buff: 'furia', fx: 'buff', d: 'Cura i compagni vicini e aumenta il loro attacco.' }, novantanove: { name: 'Novantanove Inverni', kind: 'ris', pow: 5.4, hits: 3, range: 6, dash: 1, delay: 25, fx: 'slash', d: 'Ogni mondo le ha insegnato un colpo. Li ricorda tutti.' },
+  // nemici
+  rammendo: { name: 'Rammendo', kind: 'arte', pe: 0, heal: 1.3, range: 6, target: 'ally', cast: 7, fx: 'heal' }, imbastire: { name: 'Imbastire', kind: 'tec', ps: 0, pow: 1.5, range: 4, slow: 1, delay: 12, fx: 'shot' }, spolata: { name: 'Avanti e Indietro', kind: 'tec', ps: 0, pow: 1.3, range: 5, dash: 1, hits: 2, fx: 'slash' }, agopunto: { name: 'Punto Croce', kind: 'arte', pe: 0, pow: 1.7, range: 7, area: 1, cast: 13, el: 'terra', warn: 1, fx: 'bolt' },
+  stessopasso: { name: 'Lo Stesso Passo', kind: 'tec', ps: 0, pow: 1.6, range: 3, dash: 1, fx: 'slash' }, falcoN: { name: 'Falco Spento', kind: 'arte', pe: 0, pow: 1.9, range: 8, area: 1, cast: 15, el: 'vento', warn: 1, fx: 'wind' },
+  ancoraunminuto: { name: 'Ancora un Minuto', kind: 'arte', pe: 0, pow: 1.5, range: 9, area: 1, slow: 1, delay: 30, cast: 12, el: 'tempo', warn: 1, fx: 'time' }, novantanoveC: { name: 'Novantanove Volte', kind: 'arte', pe: 0, pow: 2.2, range: 9, area: 2, cast: 22, el: 'tempo', warn: 1, fx: 'time' }, cordaC: { name: 'Colpo di Corda', kind: 'tec', ps: 0, pow: 1.7, range: 4, hits: 2, delay: 10, fx: 'slash' },
+  ordito: { name: 'Ordito', kind: 'arte', pe: 0, pow: 1.8, range: 9, area: 1, cast: 13, el: 'terra', warn: 1, delay: 12, fx: 'bolt' }, trama: { name: 'Trama', kind: 'arte', pe: 0, pow: 2.3, range: 9, area: 2, cast: 24, el: 'tempo', warn: 1, fx: 'time' }, nonperdere: { name: 'Non Perdere Nessuno', kind: 'arte', pe: 0, pow: 1.5, range: 9, slow: 1, cast: 9, el: 'tempo', fx: 'time' }, bracciaT: { name: 'Sei Braccia', kind: 'tec', ps: 0, pow: 1.5, range: 2, area: 1, delay: 12, fx: 'smash' },
+});
+Object.assign(ITEMS, {
+  gessetto: { name: 'Gesso di Lina', key: 1, d: 'Se finiscono i giorni, se ne disegna un altro.' },
+  pozione6: { name: 'Minestra che Fuma', use: 'heal', v: 1200, price: 900, d: 'Ripristina 1200 PV. È calda da sempre.' }, tisana5: { name: 'Neve di Ponteluce', use: 'pe', v: 400, price: 700, d: 'Ripristina 400 PE. O petali. O cenere.' },
+  mantelloB: { name: 'Mantello di Filo Bianco', slot: 'arm', mod: { dif: 34, res: 34, vel: 2 }, price: 2400, d: 'Difesa +34, Resistenza +34, Velocità +2' }, corazzaT: { name: 'Corazza della Terza Lancia', slot: 'arm', mod: { dif: 46, res: 18, pv: 80 }, price: 2200, d: 'Difesa +46, Resistenza +18, PV massimi +80' },
+  ditale: { name: 'Ditale d\'Oro', slot: 'acc', mod: { mag: 22, res: 10 }, price: 0, d: 'Magia +22, Resistenza +10. Chi cuce, prima o poi, si punge.' }, spillaF: { name: 'Spilla del Falco', slot: 'acc', mod: { atk: 22, vel: 4 }, price: 0, d: 'Attacco +22, Velocità +4. Sul retro c\'è inciso un nome da bambina.' }, scarpetta: { name: 'Scarpetta Spaiata', slot: 'acc', mod: { pv: 240, dif: 10 }, price: 0, d: 'PV massimi +240, Difesa +10. Numero ventiquattro.' }, volpeL: { name: 'Volpe di Legno', slot: 'acc', mod: { atk: 14, mag: 14, vel: 4 }, price: 0, d: 'Attacco e Magia +14, Velocità +4. Ha tutte e quattro le zampe, finalmente.' },
+});
+const E = (o) => ({ mov: 4, rng: 1, gold: 110, ...o });
+Object.assign(ENEMIES, {
+  senzafilo: E({ name: 'Senza Nome', look: 'vuoto', lv: 24, pv: 680, atk: 112, dif: 52, mag: 70, res: 48, vel: 19, rng: 2, xp: 390, sk: [['imbastire', .4]], weak: 'fuoco', drop: ['pozione5', .25] }),
+  spolaN: E({ name: 'Spola Perduta', spr: 'spola', fly: 1, lv: 24, pv: 480, atk: 108, dif: 40, mag: 60, res: 50, vel: 25, mov: 6, rng: 1, xp: 370, sk: [['spolata', .45]], weak: 'vento', drop: ['tisana4', .25] }),
+  agone: E({ name: 'Ago Guardiano', spr: 'ago', lv: 25, pv: 860, atk: 104, dif: 60, mag: 104, res: 46, vel: 17, mov: 3, rng: 3, magA: 1, xp: 460, sk: [['agopunto', .45], ['rammendo', .25]], weak: 'terra', drop: ['tisana4', .3] }),
+  arenK: E({ name: 'Aren di Kharsa', look: 'arenK', lv: 25, pv: 1500, atk: 116, dif: 56, mag: 60, res: 46, vel: 20, xp: 620, sk: [['stessopasso', .45]], weak: 'tempo' }), arenV: E({ name: 'Aren di Valmora', look: 'arenV', lv: 25, pv: 1300, atk: 100, dif: 48, mag: 104, res: 52, vel: 22, rng: 4, xp: 620, sk: [['falcoN', .45]], weak: 'tempo' }), arenM: E({ name: 'Aren che Restò', look: 'arenM', lv: 25, pv: 1700, atk: 108, dif: 50, mag: 60, res: 50, vel: 17, xp: 620, sk: [['stessopasso', .3], ['rammendo', .3]], weak: 'tempo' }),
+  campanaro5: E({ name: 'Il Campanaro', look: 'campanaro', boss: 1, lv: 26, pv: 6600, atk: 112, dif: 56, mag: 104, res: 54, vel: 23, mov: 5, rng: 3, xp: 3200, sk: [['novantanoveC', .26], ['ancoraunminuto', .34], ['cordaC', .45]], weak: 'vento' }),
+  telaio5: E({ name: 'Il Telaio', spr: 'telaio', boss: 1, big: 1, lv: 27, pv: 8400, atk: 114, dif: 56, mag: 106, res: 54, vel: 20, mov: 2, rng: 2, xp: 4200, sk: [['trama', .28], ['ordito', .34], ['nonperdere', .3], ['bracciaT', .5]], weak: 'terra' }),
+});
+Object.assign(FIGHTS, {
+  bianca1: { arena: 'bianca', foes: [['senzafilo', 5, 2], ['spolaN', 7, 4]] }, bianca2: { arena: 'bianca', foes: [['senzafilo', 5, 1], ['senzafilo', 5, 4], ['spolaN', 7, 2]] }, scala1: { arena: 'scala', foes: [['spolaN', 6, 1], ['spolaN', 6, 4], ['agone', 7, 2]] }, scala2: { arena: 'scala', foes: [['agone', 6, 1], ['senzafilo', 5, 3], ['senzafilo', 6, 5]] },
+  soglia1: { arena: 'scala', foes: [['senzafilo', 5, 1], ['senzafilo', 5, 4], ['agone', 7, 2]], noflee: 1 }, soglia2: { arena: 'scala', foes: [['agone', 6, 1], ['agone', 6, 4], ['spolaN', 7, 2]], noflee: 1 }, soglia3: { arena: 'scala', foes: [['agone', 7, 2], ['senzafilo', 5, 0], ['senzafilo', 5, 5], ['spolaN', 6, 3]], noflee: 1 },
+  altri: { arena: 'porte', foes: [['arenK', 5, 1], ['arenM', 5, 4], ['arenV', 7, 2]], music: 'boss', noflee: 1 }, campanaro5: { arena: 'vetta', foes: [['campanaro5', 6, 2]], music: 'campanaro', noflee: 1, until: .12 }, telaio5: { arena: 'telaio', foes: [['telaio5', 6, 2], ['spolaN', 5, 0], ['spolaN', 5, 5]], music: 'telaio', noflee: 1, until: .1 },
+});

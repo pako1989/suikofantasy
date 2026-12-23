@@ -5,6 +5,7 @@ import { ui, el, esc, auto } from './ui.js';
 import { portraitURL } from './art/portraits.js';
 import { Audio } from './audio.js';
 import { STORY } from './data/story.js';
+import { mappaScelte } from './data/scelte.js';
 const LAB = { pv: 'PV', pe: 'PE', atk: 'Attacco', dif: 'Difesa', mag: 'Magia', res: 'Resistenza', vel: 'Velocità' };
 const members = () => [...S.party, ...Object.keys(S.roster).filter(k => !S.party.includes(k))];
 const btn = (t, f, p, cls = '', dis = false) => { const b = el('button', 'btn ' + cls, t, p); b.disabled = dis; b.onclick = () => { Audio.sfx('ok'); f(); }; return b; };
@@ -52,7 +53,8 @@ function tecniche() {
 function diario() {
   el('div', 'card win full', `<div class="sp"><h3>Obiettivo</h3><p>${esc(S.obj || 'Nessuno')}</p></div>`, main);
   el('div', 'card win full', `<div class="sp"><h3>Compagni incontrati</h3><div class="stelle">${Array.from({ length: 20 }, (_, i) => { const id = Object.keys(S.roster)[i]; return `<div class="${id ? '' : 'no'}">${id ? esc(CHARS[id].full) : '· · ·'}</div>`; }).join('')}</div></div>`, main);
-  el('div', 'card win full', `<div class="sp"><h3>Ultime battute</h3>${ui.log.slice(-40).map(([n, t]) => `<p>${n ? `<b style="color:var(--oro)">${esc(n)}</b> ` : ''}${n ? esc(t) : `<i>${esc(t)}</i>`}</p>`).join('') || '<p>Ancora niente.</p>'}</div>`, main);
+  el('div', 'card win full', `<div class="sp"><h3>Mappa delle scelte</h3>${mappaScelte(esc)}</div>`, main);
+  el('div', 'card win full', `<div class="sp"><h3>Ultime battute</h3>${ui.log.slice(-40).map(([n, t]) => n === '»' ? `<p><i>Hai scelto: ${esc(t)}</i></p>` : `<p>${n ? `<b style="color:var(--oro)">${esc(n)}</b> ` : ''}${n ? esc(t) : `<i>${esc(t)}</i>`}</p>`).join('') || '<p>Ancora niente.</p>'}</div>`, main);
 }
 export function opzioni(g, box = main) {
   const c = el('div', 'card win full', '', box), s = el('div', 'sp', '', c); const sl = (t, k, f) => { const l = el('label', '', `${t}<input type="range" min="0" max="1" step="0.05" value="${opts[k]}" aria-label="${t}">`, s); l.lastChild.oninput = e => { opts[k] = +e.target.value; saveOpts(); f?.(); }; }; sl('Musica', 'mus', () => Audio.vol()); sl('Effetti', 'sfx', () => Audio.vol());
@@ -66,7 +68,7 @@ export function opzioni(g, box = main) {
   void peek;
 }
 // --- Botteghe ---
-const STOCK = { ada: ['pozione', 'pozione2', 'tisana', 'sale', 'grappa', 'bomba', 'ciondolo', 'anello', 'sigFuoco', 'sigTerra'], mina: ['giubba', 'cotta', 'veste'], ada2: ['pozione', 'pozione2', 'pozione3', 'tisana', 'tisana2', 'sale', 'grappa', 'bomba', 'bomba2', 'anello', 'sigFuoco', 'sigTerra'], mina2: ['cotta', 'veste', 'mantello'], goran: ['mantello', 'cotta2', 'veste2', 'corazzaF', 'stivali', 'spilloro'], porto: ['pozione2', 'pozione3', 'tisana2', 'sale', 'grappa', 'bomba2', 'stivali', 'spilloro', 'sigGelo'], vostrad: ['pozione3', 'tisana2', 'sale', 'grappa', 'bomba2', 'pelliccia', 'stivali'], altariva: ['pozione3', 'pozione4', 'tisana2', 'tisana3', 'sale', 'bomba2', 'frac', 'corazzaV', 'mascheraA', 'scarpette'], lume: ['pozione4', 'pozione5', 'tisana3', 'tisana4', 'sale', 'bomba2', 'camice', 'occhialiV'], bivio: ['pozione4', 'pozione5', 'tisana3', 'sale', 'grappa', 'bomba2', 'armatura4', 'mantelloC', 'piumaN'] };
+const STOCK = { ada: ['pozione', 'pozione2', 'tisana', 'sale', 'grappa', 'bomba', 'ciondolo', 'anello', 'sigFuoco', 'sigTerra'], mina: ['giubba', 'cotta', 'veste'], ada2: ['pozione', 'pozione2', 'pozione3', 'tisana', 'tisana2', 'sale', 'grappa', 'bomba', 'bomba2', 'anello', 'sigFuoco', 'sigTerra'], mina2: ['cotta', 'veste', 'mantello'], goran: ['mantello', 'cotta2', 'veste2', 'corazzaF', 'stivali', 'spilloro'], porto: ['pozione2', 'pozione3', 'tisana2', 'sale', 'grappa', 'bomba2', 'stivali', 'spilloro', 'sigGelo'], vostrad: ['pozione3', 'tisana2', 'sale', 'grappa', 'bomba2', 'pelliccia', 'stivali'], altariva: ['pozione3', 'pozione4', 'tisana2', 'tisana3', 'sale', 'bomba2', 'frac', 'corazzaV', 'mascheraA', 'scarpette'], lume: ['pozione4', 'pozione5', 'tisana3', 'tisana4', 'sale', 'bomba2', 'camice', 'occhialiV'], bivio: ['pozione4', 'pozione5', 'tisana3', 'sale', 'grappa', 'bomba2', 'armatura4', 'mantelloC', 'piumaN'], bianca: ['pozione5', 'pozione6', 'tisana4', 'tisana5', 'sale', 'grappa', 'bomba2', 'mantelloB', 'corazzaT'] };
 const maxWl = () => S.roster.goran ? 8 : 5;
 export function openShop(g, id) {
   if (auto.on) { auto.shop?.(id, { STOCK, buy, forge }); return Promise.resolve(); }

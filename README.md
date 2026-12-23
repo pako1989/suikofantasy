@@ -1,6 +1,6 @@
 # Suikofantasy: Il Centesimo Rintocco
 
-Un gioco di ruolo a turni in italiano, da giocare nel browser del telefono o del computer. Questa versione contiene i **capitoli 1, 2, 3 e 4**.
+Un gioco di ruolo a turni in italiano, da giocare nel browser del telefono o del computer. La storia è completa: **cinque capitoli**, con più di un finale.
 
 Grafica, musica ed effetti sono originali. La grafica e gli effetti sonori vengono generati dal codice, i brani sono file già pronti in `audio/`. Il mondo è in 3D, con personaggi in pixel art; da Menu, Opzioni, Grafica si può passare al mondo in 2D in qualsiasi momento. Non servono installazioni per giocare.
 
@@ -16,6 +16,9 @@ Grafica, musica ed effetti sono originali. La grafica e gli effetti sonori vengo
 - **PE e PS:** le arti consumano PE e partono dopo una breve preparazione. Le tecniche consumano PS, che si caricano colpendo e venendo colpiti. A 100 PS si sblocca la Risonanza.
 - **Combo:** due compagni vicini con 30 PS a testa possono attaccare insieme.
 - **Duelli:** ascolta la frase dell'avversario, che tradisce la prossima mossa.
+- **Rileggi:** durante i dialoghi il pulsante Rileggi mostra le ultime battute.
+- **Mappa delle scelte:** nel Diario ricorda le decisioni prese. Quelle non ancora viste restano nascoste.
+- **Nuova partita +:** compare nella schermata del titolo dopo il primo finale. Si riparte con livelli, armi, corone e oggetti, e i nemici crescono di conseguenza.
 - **Salvataggi:** il gioco salva da solo a ogni cambio di zona. I cristalli dorati curano il gruppo e salvano. Da Menu, Opzioni puoi esportare il salvataggio.
 
 ## Avvio in locale
@@ -28,9 +31,9 @@ Poi apri `http://localhost:8123`. Serve un browser con WebGL 2.
 
 ## Prova automatica
 
-`node test/partita.cjs 0` (richiede Playwright e il server avviato) gioca tutti e quattro i capitoli. Il numero indica quale risposta scegliere nelle decisioni.
+`node test/partita.cjs 0` (richiede Playwright e il server avviato) gioca tutti e cinque i capitoli. Il numero indica quale risposta scegliere nelle decisioni.
 
-> Attenzione: `src/data/story.js`, `story2.js`, `story3.js` e `story4.js` contengono tutta la trama.
+> Attenzione: in `src/data/` i file `story*.js`, `scene*.js`, `chats*.js`, `finali.js` e `scelte.js` contengono tutta la trama.
 
 ## Musica
 

@@ -12,5 +12,5 @@ export async function buildAtlas(progress = () => {}) {
   for (const k of CREATURES) jobs.push(() => { const f = creatureFrames(k); for (const n in f) A.add(k + ':' + n, f[n], f[n].w / 2, f[n].h - 2); });
   for (const k in PROPS) jobs.push(() => { const o = PROPS[k](); A.add('o:' + k, o.p, o.ax, o.ay); });
   let t = performance.now(); for (let i = 0; i < jobs.length; i++) { jobs[i](); if (performance.now() - t > 40) { progress(i / jobs.length); await new Promise(r => setTimeout(r)); t = performance.now(); } }
-  progress(1); return A;
+  A.chiudi(); progress(1); return A;
 }

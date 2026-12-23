@@ -4,10 +4,11 @@ import { hash2, noise } from '../util.js';
 import { bakeTerrain } from '../art/terrain.js';
 import { Pezzi, modello, haModello } from './modelli.js';
 import './modelli3.js';
-import './modelli4.js';
+import './modelli4.js'; import './modelli5.js';
 import { U, vesti, tinta } from './materiali.js';
 export const ORLO = 6; // caselle aggiunte tutt'attorno, per non vedere mai la fine del mondo
 const PARETI = {
+  avorio: ['liscio', '#ded6c8', 2.6, 'liscio', '#a89eb0'], bianca: ['roccia', '#a0805e', 2, 'erba', '#a4b89c'],
   vetro: ['roccia', '#7da2cc', 2.8, 'liscio', '#2c4468'],
   ferro: ['mattoni', '#6f6a7c', 3, 'liscio', '#26242f'], marmo: ['blocchi', '#c9b8c4', 3, 'liscio', '#4a3f52'], cielo: ['muro', '#8fb0e0', .1, 'liscio', '#6f92d0'],
   terra: ['roccia', '#a0805e', 2, 'erba', '#6f9c56'], roccia: ['roccia', '#8d8088', 2.9, 'liscio', '#3a3542'], neve: ['roccia', '#8b93a8', 2.2, 'liscio', '#dbe6f4'], forte: ['pietra', '#a8a4b0', 2.7, 'pietra', '#8d8a98'], rovina: ['blocchi', '#cdc8b8', 3, 'liscio', '#4a5260'], interno: ['muro', '#d8bc92', 2.5, 'liscio', '#2a2024'], citta: ['mattoni', '#cfab92', 2.8, 'liscio', '#6a5a6e'], cella: ['mattoni', '#8a8592', 2.6, 'liscio', '#2c2a36'],
