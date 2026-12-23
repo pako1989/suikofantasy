@@ -26,6 +26,11 @@ import { T, wait, clamp } from './util.js';
 const $ = s => document.querySelector(s);
 const g = { mode: 'title', shakeK: opts.shake, autoK: 3, r: null, atlas: null, world: null, battleV: null, fadeV: 1, icons: {} };
 g.quality = () => { const k = Math.min(opts.q, g.autoK); if (g.r.k !== k) { g.r.k = k; g.r.resize(); } };
+// Passa tra mondo in 3D e grafica 2D, anche a partita in corso. Se il 3D non parte si resta in 2D.
+g.grafica = async () => {
+  if (opts.g3 && !g.m3) try { const { Motore3D } = await import('./tre/motore.js'), c = $('#gioco3d'); g.m3 = new Motore3D(c, g.atlas, g.r.post); c.addEventListener('webglcontextlost', e => { e.preventDefault(); ui.toast('Ricarico la grafica…'); setTimeout(() => location.reload(), 800); }); } catch (e) { console.error(e); opts.g3 = 0; ui.toast?.('Questo dispositivo non riesce a usare il 3D: resto in 2D.'); }
+  const si = !!opts.g3; $('#gioco3d').style.display = si ? 'block' : 'none'; $('#gioco').style.opacity = si ? 0 : 1; g.r.usa3D(si ? g.m3 : null); g.world?.stage && g.world.snap();
+};
 g.fade = (v, ms = 400) => { const f = g.r.post.fade, a = f[3]; if (!ms || auto.on) { f[3] = v; return Promise.resolve(); } return new Promise(res => { g.fd?.res(); g.fd = { a, v, t: 0, d: ms / 1000, res }; }); };
 g.flash = (v = .8) => { g.r.post.flash = Math.max(g.r.post.flash || 0, v * (opts.shake ? 1 : .3)); };
 g.foeSprite = f => { const e = ENEMIES[FIGHTS[f].foes[0][0]]; return e.spr ? { cre: e.spr, fly: e.fly } : { look: e.look }; };
@@ -68,12 +73,12 @@ function frame(t) {
 g.tick = (dt, draw) => {
   const r = g.r, p = r.post; r.time += dt; if (p.flash > 0) p.flash = Math.max(0, p.flash - dt * 2.6); if (g.fd) { const f = g.fd; f.t += dt; const k = clamp(f.t / f.d); p.fade[3] = f.a + (f.v - f.a) * k; if (k >= 1) { g.fd = null; f.res(); } }
   Input.on = g.mode === 'world' && !!g.world.stage && !g.world.lock && !menuOpen();
-  if (g.mode === 'title' && g.titleS) { if (draw) { const s = g.titleS, x = 25 * T + Math.sin(r.time * .07) * 9 * T, y = 17 * T + Math.sin(r.time * .05) * 3 * T; r.begin(x, y, s.env); s.draw([], r.time, null); r.end(); } } else if (g.battleV) { g.battleV.update(dt); if (draw && g.battleV) g.battleV.draw(); } else if (g.world.stage) { g.world.update(dt); if (draw) g.world.draw(); }
+  if (g.mode === 'title' && g.titleS) { if (draw) { const s = g.titleS, d3 = !!r.m3, x = (d3 ? 19 + Math.sin(r.time * .06) * 6 : 25 + Math.sin(r.time * .07) * 9) * T, y = (17 + Math.sin(r.time * .05) * (d3 ? 1.5 : 3)) * T; r.begin(x, y, s.env, d3 ? .66 : 1); s.draw([], r.time, null); r.end(); } } else if (g.battleV) { g.battleV.update(dt); if (draw && g.battleV) g.battleV.draw(); } else if (g.world.stage) { g.world.update(dt); if (draw) g.world.draw(); }
 };
 async function start() {
   const bar = $('#carica .barra i'), msg = $('#carica p'); let r; try { r = g.r = new Renderer($('#gioco')); } catch (e) { console.error(e); msg.textContent = 'Questo browser non supporta WebGL 2, che serve per la grafica del gioco. Prova con una versione recente di Chrome, Firefox o Safari.'; return; }
   r.post = Object.assign({ fade: [0, 0, 0, 1], sepia: 0, wave: 0, flash: 0 }, r.post, { fade: [0, 0, 0, 1] }); g.quality(); g.atlas = await buildAtlas(k => { bar.style.width = k * 100 + '%'; }); g.atlas.tex = r.makeTex(g.atlas.s, g.atlas.s, g.atlas.c, g.atlas.n);
-  ui.init(); initInput($('#gioco'), ui.pad); g.world = new World(g); Input.onOk = g.okFn; Input.onMenu = g.menuFn; Input.tap = (x, y) => { if (g.battleV) g.battleV.tap(x, y); else if (g.mode === 'world') g.world.tap(x, y); }; ui.act.onclick = g.okFn; ui.bmenu.onclick = g.menuFn;
+  ui.init(); await g.grafica(); initInput($('#gioco'), ui.pad); g.world = new World(g); Input.onOk = g.okFn; Input.onMenu = g.menuFn; Input.tap = (x, y) => { if (g.battleV) g.battleV.tap(x, y); else if (g.mode === 'world') g.world.tap(x, y); }; ui.act.onclick = g.okFn; ui.bmenu.onclick = g.menuFn;
   const wake = () => Audio.init(); for (const e of ['pointerdown', 'pointerup', 'keydown', 'touchend']) addEventListener(e, wake, { capture: true, passive: true });
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { r.resize(); g.world.stage && g.world.snap(); }, 120); }); addEventListener('contextmenu', e => e.preventDefault());
   $('#gioco').addEventListener('webglcontextlost', e => { e.preventDefault(); ui.toast('Ricarico la grafica…'); setTimeout(() => location.reload(), 800); });

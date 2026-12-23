@@ -7,13 +7,15 @@ import { LOOKS } from './data/looks.js';
 export class Stage {
   constructor(r, atlas, def) {
     this.r = r; this.A = atlas; this.def = def; const b = def.build(); this.rows = b.rows; this.w = b.rows[0].length; this.h = b.rows.length; this.setEnv(def.env);
-    const t = bakeTerrain(b.rows, def.theme); this.tex = r.makeTex(t.W, t.H, t.C, t.N); this.solid = b.rows.map((row, y) => [...row].map((c, x) => BLOCK.has(c) || b.wood.has(x + ',' + y) ? 1 : 0));
+    this.legno = b.wood; this.solid = b.rows.map((row, y) => [...row].map((c, x) => BLOCK.has(c) || b.wood.has(x + ',' + y) ? 1 : 0));
     this.props = b.props.map(([k, x, y, o = {}]) => ({ k, x: x * T + T / 2, y: y * T + T, o, ph: (x * 7 + y * 13) % TAU, fade: 1 })); for (const p of this.props) this.foot(p, 1);
     this.water = []; b.rows.forEach((row, y) => { let s = -1; for (let x = 0; x <= row.length; x++) { const wet = '~b'.includes(row[x] || '#') || (row[x] && row[x] !== '#' && row[x] !== ' ' && ['~'].some(c => (b.rows[y][x + 1] === c || b.rows[y][x - 1] === c || b.rows[y + 1]?.[x] === c || b.rows[y - 1]?.[x] === c))); if (wet && s < 0) s = x; if (!wet && s >= 0) { this.water.push([s * T, y * T, (x - s) * T, T]); s = -1; } } });
     this.motes = []; this.seed = rng(7); this.fires = [];
   }
   setEnv(n) { this.envName = n; this.env = ENVS[n]; this.motes = []; }
-  free() { this.r.freeTex(this.tex); }
+  free() { this.r.freeTex(this.tex); this.tex = null; this.v3?.getta(); this.v3 = null; }
+  // Il terreno 2D si prepara al primo disegno: con la grafica 3D non serve
+  terreno() { const t = bakeTerrain(this.rows, this.def.theme); return this.r.makeTex(t.W, t.H, t.C, t.N); }
   foot(p, v) { const f = p.o.nofoot ? [0, 0] : FOOT[p.k] || [1, 1]; p.f = f; if (!f[0]) return; const cx = p.x / T, by = Math.round(p.y / T); const x0 = Math.round(cx - f[0] / 2); for (let y = by - f[1]; y < by; y++) for (let x = x0; x < x0 + f[0]; x++) if (this.solid[y]?.[x] !== undefined && !(v === 0 && BLOCK.has(this.rows[y][x]))) this.solid[y][x] = v; }
   prop(id) { return this.props.find(p => p.o.id === id); }
   swap(id, k) { const p = this.prop(id); if (!p) return; this.foot(p, 0); p.k = k; this.foot(p, 1); }
@@ -27,7 +29,8 @@ export class Stage {
     if (k) { const h = e.ay * .5, sk = e.ay * .42, px = o.flip ? x - (e.w - e.ax) : x - e.ax; this.r.quad(this.A.tex, e.x, e.y + e.ay, e.w, -e.ay, px + sk, y - 1, e.w, h, { kind: 1, a: k * (o.a ?? 1), skew: -sk, flip: o.flip }); }
   }
   draw(ents, t, hero) {
-    const r = this.r, env = this.env; const wc = env.amb[0] < .3 ? [.2, .36, .62] : [.26, .56, .74]; for (const [x, y, w, h] of this.water) r.water(x, y, w, h, wc, .04);
+    if (this.r.m3) return this.r.m3.stage(this, ents, t, hero);
+    const r = this.r, env = this.env; this.tex ||= this.terreno(); const wc = env.amb[0] < .3 ? [.2, .36, .62] : [.26, .56, .74]; for (const [x, y, w, h] of this.water) r.water(x, y, w, h, wc, .04);
     r.quad(this.tex, 0, 0, this.tex.w, this.tex.h, 0, 0, this.tex.w, this.tex.h); this.under?.(r, t);
     const L = []; for (const p of this.props) L.push(p); for (const e of ents) if (!e.hidden) L.push(e); L.sort((a, b) => a.y - b.y);
     for (const p of L) if (p.k) { if (!['lanterna', 'corda', 'torcia', 'cascata'].includes(p.k)) this.shadow('o:' + p.k, p.x, p.y - 2, { blob: Math.min(90, (p.f?.[0] || 1) * 26) }); } else if (p.draw) { } else this.shadow(p.sp || p.look + ':' + p.fr, p.x, p.y, { flip: p.flip, blob: p.blob || 24, a: p.a ?? 1 });

@@ -12,9 +12,11 @@ export function bakeTerrain(rows, theme = 'terra', tones = {}) {
   const h = rows.length, w = rows[0].length, W = w * T, H = h * T, C = new Uint8ClampedArray(W * H * 4), N = new Uint8ClampedArray(W * H * 4), Z = new Float32Array(W * H), E = new Uint8Array(W * H);
   const th = THEMES[theme], P = { ...PAL }; for (const k in tones) P[k] = ramp(tones[k]);
   const at = (x, y) => x < 0 || y < 0 || x >= w || y >= h ? '#' : rows[y][x]; const wallish = c => c === '#';
+  // Caselle circondate da terreno uguale: il bordo irregolare non le tocca, si salta il calcolo
+  const piena = rows.map((r, y) => [...r].map((c, x) => { for (let j = -1; j < 2; j++) for (let i = -1; i < 2; i++) { const q = at(x + i, y + j); if (q !== c && !STRUCT.has(q)) return false; } return true; }));
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
     const i = y * W + x, tx = x / T | 0, ty = y / T | 0, raw = at(tx, ty), fx = x % T, fy = y % T; let c = raw, edge = 0;
-    if (!STRUCT.has(raw)) { const jx = (noise(x / 11, y / 11) - .5) * 17, jy = (noise(x / 11 + 50, y / 11 + 9) - .5) * 17; const g = (X, Y) => { const q = at(Math.floor((X + jx) / T), Math.floor((Y + jy) / T)); return STRUCT.has(q) ? raw : q; }; c = g(x, y); if (g(x, y - 3) !== c) edge = 1; else if (g(x, y + 2) !== c) edge = 2; }
+    if (!STRUCT.has(raw) && !piena[ty][tx]) { const jx = (noise(x / 11, y / 11) - .5) * 17, jy = (noise(x / 11 + 50, y / 11 + 9) - .5) * 17; const g = (X, Y) => { const q = at(Math.floor((X + jx) / T), Math.floor((Y + jy) / T)); return STRUCT.has(q) ? raw : q; }; c = g(x, y); if (g(x, y - 3) !== c) edge = 1; else if (g(x, y + 2) !== c) edge = 2; }
     let col, z = 0, k = 1, em = 0, a = 255; const n = fbm(x / 26, y / 26), hs = hash2(x, y);
     const q = (r, t) => r[t < .3 ? 1 : t < .62 ? 2 : t < .8 ? 3 : 4];
     if (c === '~' || c === 'L') { a = edge === 1 ? 190 : 0; if (edge === 2) { a = 235; col = P.sand[3]; } else col = P.dirt[0]; z = -2; }
