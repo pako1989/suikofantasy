@@ -7,9 +7,12 @@ export function newGame() {
   Object.assign(S, { v: VERSION, map: 'ufficio', x: 0, y: 0, dir: 'down', flags: {}, party: [], roster: {}, items: { pozione: 4, tisana: 1 }, gold: 80, time: 0, chests: {}, met: {}, bond: {}, chat: {}, diff: 1, obj: '' });
 }
 export function addMember(id, lv) { if (S.roster[id]) return; const avg = S.party.length ? Math.round(S.party.reduce((a, k) => a + S.roster[k].lv, 0) / S.party.length) : 1; const m = S.roster[id] = { lv: lv || avg, xp: 0, wl: 1, arm: null, acc: null, ps: 20 }; const s = stats(id); m.pv = s.pv; m.pe = s.pe; if (S.party.length < 4) S.party.push(id); }
+// Il piatto scelto alla cucina della Rocca vale fino al prossimo pasto
+export const PASTI = { arrosto: { n: 'Arrosto della Lega', d: 'Attacco +10%', mod: { atk: 1.1 } }, zuppa: { n: 'Zuppa di funghi e pazienza', d: 'Magia e Resistenza +10%', mod: { mag: 1.1, res: 1.1 } }, polenta: { n: 'Polenta che non perdona', d: 'PV massimi e Difesa +10%', mod: { pv: 1.1, dif: 1.1 } } };
 export function stats(id) {
   const c = CHARS[id], m = S.roster[id], o = {}; for (const k in c.st) o[k] = Math.floor(c.st[k][0] + c.st[k][1] * (m.lv - 1));
   o.atk += (m.wl - 1) * 4; o.mag += (m.wl - 1) * 3; for (const s of ['arm', 'acc']) if (m[s]) for (const k in ITEMS[m[s]].mod) o[k] += ITEMS[m[s]].mod[k];
+  if (S.pasto && PASTI[S.pasto]) for (const k in PASTI[S.pasto].mod) o[k] = Math.round(o[k] * PASTI[S.pasto].mod[k]);
   o.mov = c.mov; o.rng = c.rng; return o;
 }
 export const skillsOf = id => { const m = S.roster[id]; const l = CHARS[id].sk.filter(([, v]) => v <= m.lv).map(([k]) => k); for (const s of ['arm', 'acc']) { const g = m[s] && ITEMS[m[s]].grant; if (g) l.push(g); } return l; };

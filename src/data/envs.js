@@ -13,4 +13,11 @@ export const ENVS = {
   internoN: { amb: [.27, .24, .34], parts: 'polvere', bloom: 1, vig: 1.05 },
   alba: { amb: [.42, .42, .6], sun: [.72, .5, .46], shadow: .34, rays: [1, .7, .55, .3], fog: [.7, .55, .6, .25], parts: 'polline', bloom: .85 },
   sogno: { amb: [.5, .5, .62], sun: [.3, .3, .4], fog: [.8, .82, 1, .4], parts: 'eco', sepia: .35, bloom: 1.3, vig: 1.1 },
+  neve: { amb: [.38, .44, .58], sun: [.46, .45, .5], clouds: .6, shadow: .26, rays: [.7, .8, 1, .1], fog: [.6, .68, .85, .1], parts: 'neve', grade: [1, 1, 1.03], bloom: .5 },
+  grigio: { amb: [.42, .42, .52], sun: [.4, .36, .38], clouds: .6, shadow: .22, fog: [.58, .58, .66, .3], parts: 'neve', grade: [.98, .98, 1.02], bloom: .7, vig: .95 },
+  porto: { amb: [.38, .36, .54], sun: [.5, .36, .3], shadow: .3, rays: [1, .7, .5, .12], parts: 'polvere', grade: [1.02, .99, 1.02], bloom: .85 },
+  cella: { amb: [.34, .33, .46], fog: [.14, .16, .24, .18], parts: 'polvere', bloom: 1.1, vig: 1.1 },
+  rocca: { amb: [.42, .42, .56], sun: [.5, .4, .32], shadow: .22, rays: [.8, .85, 1, .26], fog: [.4, .5, .62, .16], parts: 'polline', bloom: .7 },
+  roccaN: { amb: [.27, .28, .46], fog: [.14, .2, .34, .18], parts: 'lucciole', grade: [.97, .99, 1.07], bloom: 1.15 },
+  valico: { amb: [.4, .34, .46], sun: [.52, .3, .24], clouds: .6, shadow: .24, fog: [.46, .36, .4, .34], parts: 'bufera', grade: [1.03, .97, 1], bloom: 1 },
 };

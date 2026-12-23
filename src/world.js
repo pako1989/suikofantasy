@@ -2,6 +2,8 @@
 import { T, clamp, lerp, wait } from './util.js';
 import { Stage } from './scene.js';
 import { MAPS } from './data/maps.js';
+import './data/maps2.js';
+import './data/chars2.js';
 import { S, save, healAll, give, addMember, stats } from './state.js';
 import { ITEMS, CHARS, COMBOS } from './data/chars.js';
 import { LOOKS } from './data/looks.js';

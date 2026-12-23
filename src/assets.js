@@ -3,6 +3,7 @@ import { Atlas, Pix } from './art/pixel.js';
 import { charFrames, CHAR_AX, CHAR_AY } from './art/characters.js';
 import { CREATURES, creatureFrames } from './art/creatures.js';
 import { PROPS } from './art/props.js';
+import './art/props2.js';
 import { LOOKS } from './data/looks.js';
 export async function buildAtlas(progress = () => {}) {
   const A = new Atlas(2048), jobs = [];

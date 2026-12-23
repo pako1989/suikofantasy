@@ -35,5 +35,12 @@ export const ui = {
     if (auto.on) { const i = auto.pick(q, list); auto.log?.('SCELTA', list[i]); return Promise.resolve(i); }
     return new Promise(res => { const s = el('div', '#scelte', q ? `<p>${esc(q)}</p>` : '', root); list.forEach((t, i) => { const b = el('button', 'win', esc(t), s); b.onclick = () => { Audio.sfx('ok'); s.remove(); res(i); }; if (!i && matchMedia('(hover:hover)').matches) b.focus(); }); });
   },
+  // Il voto: le pietre si girano una alla volta. list: [{ look, name, v: 'apri' | 'chiudi' }]
+  async vote(list) {
+    if (auto.on) { auto.log?.('VOTO', list.map(q => q.name + ' ' + q.v).join(', ')); return; } this.endSay();
+    const d = el('div', '#voto', `<div class="conta"><b class="a">0</b><span>accesa · spenta</span><b class="c">0</b></div><div class="giro">${list.map(q => `<figure class="win"><img alt="" src="${portraitURL(q.look, 'n')}"><figcaption>${esc(q.name)}</figcaption><i></i></figure>`).join('')}</div>`, root), F = [...d.querySelectorAll('figure')], n = { apri: 0, chiudi: 0 }; let fast = 0; d.onclick = () => { fast = 1; };
+    await wait(900); for (const [i, q] of list.entries()) { await wait(fast ? 90 : 520); F[i].classList.add(q.v); n[q.v]++; d.querySelector('.a').textContent = n.apri; d.querySelector('.c').textContent = n.chiudi; Audio.sfx(q.v === 'apri' ? 'ok' : 'passo'); }
+    await wait(500); const b = el('button', 'btn win', 'Continua', d); await new Promise(r => { b.onclick = r; }); Audio.sfx('ok'); d.remove();
+  },
   async card(title, text, ms = 3200) { if (auto.on) return; const c = el('div', '#cap', `<p>${esc(text || '')}</p><h1>${esc(title)}</h1>`, root); await Promise.race([wait(ms), new Promise(r => { setTimeout(() => c.onclick = r, 500); })]); c.style.transition = 'opacity .6s'; c.style.opacity = 0; await wait(600); c.remove(); },
 };

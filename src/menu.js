@@ -1,5 +1,5 @@
 // Menu di gioco: gruppo, oggetti, equipaggiamento, diario, opzioni. E le botteghe.
-import { S, DIFF, stats, skillsOf, xpNext, give, save, opts, saveOpts, peek } from './state.js';
+import { S, DIFF, PASTI, stats, skillsOf, xpNext, give, save, opts, saveOpts, peek } from './state.js';
 import { CHARS, ITEMS, SKILLS, ELEM, COMBOS } from './data/chars.js';
 import { ui, el, esc, auto } from './ui.js';
 import { portraitURL } from './art/portraits.js';
@@ -25,7 +25,7 @@ export function openMenu(g) {
 function gruppo(re) {
   const lock = S.flags.gruppoFesta && !S.flags.fuoco; const L = members(); el('p', 'full', lock ? 'Stasera ognuno festeggia per conto suo.' : L.length > 4 ? 'Combattono in quattro. Aren resta sempre nel gruppo.' : 'I compagni che viaggiano con te.', main).style.margin = 0;
   for (const id of L) { const c = el('div', 'card win' + (S.party.includes(id) ? '' : ' fuori'), who(id, `<p>${esc(CHARS[id].role)}</p>${bars(id)}<p>Esperienza ${S.roster[id].xp}/${xpNext(S.roster[id].lv)}</p><div class="bar xp"><i style="width:${S.roster[id].xp / xpNext(S.roster[id].lv) * 100}%"></i></div>`), main); if (id !== 'aren' && L.length > 4 && !lock) { const on = S.party.includes(id); btn(on ? 'A riposo' : 'Schiera', () => { if (on) S.party = S.party.filter(p => p !== id); else S.party.push(id); re(() => gruppo(re)); }, c, on ? '' : 'pri', !on && S.party.length >= 4); } }
-  el('div', 'full row', `<span>Corone: <b>${S.gold}</b></span><span>Tempo di gioco: <b>${orario(S.time)}</b></span>`, main);
+  el('div', 'full row', `<span>Corone: <b>${S.gold}</b></span><span>Tempo di gioco: <b>${orario(S.time)}</b></span>${S.pasto ? `<span>Pasto: <b>${PASTI[S.pasto].n}</b> (${PASTI[S.pasto].d})</span>` : ''}`, main);
 }
 function oggetti(re) {
   const ids = Object.keys(S.items); if (!ids.length) el('p', 'full', 'Lo zaino è vuoto.', main);
@@ -66,14 +66,15 @@ export function opzioni(g, box = main) {
   void peek;
 }
 // --- Botteghe ---
-const STOCK = { ada: ['pozione', 'pozione2', 'tisana', 'sale', 'grappa', 'bomba', 'ciondolo', 'anello', 'sigFuoco', 'sigTerra'], mina: ['giubba', 'cotta', 'veste'] };
+const STOCK = { ada: ['pozione', 'pozione2', 'tisana', 'sale', 'grappa', 'bomba', 'ciondolo', 'anello', 'sigFuoco', 'sigTerra'], mina: ['giubba', 'cotta', 'veste'], ada2: ['pozione', 'pozione2', 'pozione3', 'tisana', 'tisana2', 'sale', 'grappa', 'bomba', 'bomba2', 'anello', 'sigFuoco', 'sigTerra'], mina2: ['cotta', 'veste', 'mantello'], goran: ['mantello', 'cotta2', 'veste2', 'corazzaF', 'stivali', 'spilloro'], porto: ['pozione2', 'pozione3', 'tisana2', 'sale', 'grappa', 'bomba2', 'stivali', 'spilloro', 'sigGelo'] };
+const maxWl = () => S.roster.goran ? 8 : 5;
 export function openShop(g, id) {
   if (auto.on) { auto.shop?.(id, { STOCK, buy, forge }); return Promise.resolve(); }
   return new Promise(res => { const re = f => { const y = main.scrollTop; main.innerHTML = ''; f(); main.scrollTop = y; };
     const stock = () => { el('p', 'full', `Hai <b>${S.gold}</b> corone.`, main).style.margin = 0; for (const k of STOCK[id]) { const it = ITEMS[k]; const c = el('div', 'card win', `<div class="sp"><h3>${it.name}</h3><p>${it.d}</p><p>${it.price} corone · ne hai ${S.items[k] || 0}</p></div>`, main); btn('Compra', () => { buy(k); re(stock); }, c, 'pri', S.gold < it.price); } };
-    const armi = () => { el('p', 'full', `Hai <b>${S.gold}</b> corone. Ogni livello dell'arma aumenta Attacco e Magia.`, main).style.margin = 0; for (const k of members()) { const m = S.roster[k], p = m.wl * 100; const c = el('div', 'card win', who(k, `<p>Arma livello ${m.wl}</p><p>${m.wl >= 5 ? 'Mina non può fare di meglio, per ora.' : `Prossimo livello: ${p} corone`}</p>`), main); if (m.wl < 5) btn('Forgia', () => { forge(k); Audio.sfx('hit'); re(armi); }, c, 'pri', S.gold < p); } };
-    shell(id === 'mina' ? [['Forgia', armi], ['Armature', stock]] : [['Merci', stock]], res); });
+    const armi = () => { el('p', 'full', `Hai <b>${S.gold}</b> corone. Ogni livello dell'arma aumenta Attacco e Magia.`, main).style.margin = 0; for (const k of members()) { const m = S.roster[k], p = m.wl * 100; const c = el('div', 'card win', who(k, `<p>Arma livello ${m.wl}</p><p>${m.wl >= maxWl() ? (S.roster.goran ? 'Neanche Goran può fare di meglio, per ora.' : 'Mina non può fare di meglio, per ora.') : `Prossimo livello: ${p} corone`}</p>`), main); if (m.wl < maxWl()) btn('Forgia', () => { forge(k); Audio.sfx('hit'); re(armi); }, c, 'pri', S.gold < p); } };
+    shell(['mina', 'mina2', 'goran'].includes(id) ? [['Forgia', armi], ['Armature', stock]] : [['Merci', stock]], res); });
 }
 function buy(k) { if (S.gold < ITEMS[k].price) return false; S.gold -= ITEMS[k].price; give(k); return true; }
-function forge(k) { const m = S.roster[k], p = m.wl * 100; if (m.wl >= 5 || S.gold < p) return false; S.gold -= p; m.wl++; return true; }
+function forge(k) { const m = S.roster[k], p = m.wl * 100; if (m.wl >= maxWl() || S.gold < p) return false; S.gold -= p; m.wl++; return true; }
 void STORY;

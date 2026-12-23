@@ -3,6 +3,7 @@ import { T, rng, TAU } from './util.js';
 import { bakeTerrain, BLOCK } from './art/terrain.js';
 import { FOOT, LIGHTS } from './art/props.js';
 import { ENVS } from './data/envs.js';
+import { LOOKS } from './data/looks.js';
 export class Stage {
   constructor(r, atlas, def) {
     this.r = r; this.A = atlas; this.def = def; const b = def.build(); this.rows = b.rows; this.w = b.rows[0].length; this.h = b.rows.length; this.setEnv(def.env);
@@ -36,21 +37,22 @@ export class Stage {
         const sway = /albero|pino|rosa|autunno/.test(p.k) ? Math.sin(t * 1.1 + p.ph) * 1.7 : /stendardo/.test(p.k) ? Math.sin(t * 2 + p.ph) * 1.1 : 0; const o = { a: p.fade, skew: sway }; if (p.o.burn) { o.tint = [.34, .24, .24]; }
         let y = p.y; if (p.k === 'salvataggio') y -= 6 + Math.sin(t * 2) * 3; if (p.k === 'cascata') { r.water(p.x - 34, p.y - 116, 68, 112, [.62, .86, .98], .22); for (let i = 0; i < 5; i++) r.fx(p.x - 28 + (t * 37 + i * 13) % 56, p.y - 4 - (t * 21 + i * 5) % 10, 9, [.5, .7, .8], .18); }
         else this.spr('o:' + p.k, p.x, y - 2, o);
-        const l = LIGHTS[p.k]; if (l && !p.o.burn) { const day = env.sun && env.sun[0] > .6 ? .35 : this.envName === 'festa' && /lampione|lanterna|corda/.test(p.k) ? .5 : 1, fl = /torcia|falo|stufa/.test(p.k) ? .86 + Math.sin(t * 11 + p.ph) * .07 + Math.sin(t * 17.3 + p.ph * 2) * .07 : /crist|stele|grande/.test(p.k) ? .9 + Math.sin(t * 1.4 + p.ph) * .12 : 1; r.light(p.x, p.y - l[3], l[1], l[0], l[2] * fl * day); if (/torcia|falo/.test(p.k)) this.flame(p.x, p.y - l[3] + 3, p.k === 'falo' ? 1.5 : .7, t, p.ph); if (day > .4 && /lampione|lanterna|corda/.test(p.k)) r.fx(p.x, p.y - l[3], 26, l[0], .3); }
+        const l = LIGHTS[p.k]; if (l && !p.o.burn) { const day = env.sun && env.sun[0] > .6 ? .35 : this.envName === 'festa' && /lampione|lanterna|corda/.test(p.k) ? .5 : 1, fl = /torcia|falo|stufa|forn|brac|cald/.test(p.k) ? .86 + Math.sin(t * 11 + p.ph) * .07 + Math.sin(t * 17.3 + p.ph * 2) * .07 : /crist|stele|grande/.test(p.k) ? .9 + Math.sin(t * 1.4 + p.ph) * .12 : 1; r.light(p.x, p.y - l[3], l[1], l[0], l[2] * fl * day); if (/torcia|falo/.test(p.k)) this.flame(p.x, p.y - l[3] + 3, p.k === 'falo' ? 1.5 : .7, t, p.ph); if (day > .4 && /lampione(?!V)|lanterna|corda/.test(p.k)) r.fx(p.x, p.y - l[3], 26, l[0], .3); }
         if (p.o.burn) { const w = e.w * .36; for (let i = 0; i < 5; i++) this.flame(p.x - w + i * w / 2, p.y - 14 - ((i * 37) % 50), 1.9 + (i % 3) * .4, t + i * 1.7, p.ph + i); r.light(p.x, p.y - 26, 170, [1, .42, .14], 1.15 + Math.sin(t * 9 + p.ph) * .2); }
-      } else if (p.draw) p.draw(this, t); else { this.spr(p.sp || p.look + ':' + p.fr, p.x, p.y - (p.z || 0), { flip: p.flip, a: p.a ?? 1, fl: p.fl || 0, tint: p.tint, rot: p.rot, s: p.s, em: p.em || 0, sx: p.sx, sy: p.sy }); if (p.lit) r.light(p.x, p.y - 20, p.lit[1], p.lit[0], p.lit[2]); }
+      } else if (p.draw) p.draw(this, t); else { const pet = LOOKS[p.look]?.pet; if (pet && !p.d && !p.nopet) this.spr(pet + ':' + (p.fr === 'hit' ? 'hit' : Math.sin(t * 2.4 + 1) > 0 ? 'idle' : 'idle2'), p.x + (p.flip ? 21 : -21), p.y + 3, { flip: p.flip, a: p.a ?? 1, s: .74, fl: p.fl || 0 }); this.spr(p.sp || p.look + ':' + p.fr, p.x, p.y - (p.z || 0), { flip: p.flip, a: p.a ?? 1, fl: p.fl || 0, tint: p.tint, rot: p.rot, s: p.s, em: p.em || 0, sx: p.sx, sy: p.sy }); if (p.lit) r.light(p.x, p.y - 20, p.lit[1], p.lit[0], p.lit[2]); }
     }
     for (const f of this.fires) { this.flame(f[0], f[1], f[2], t, f[0]); r.light(f[0], f[1] - 8, 90 * f[2], [1, .45, .16], 1 + Math.sin(t * 10 + f[0]) * .2); }
     this.particles(t);
   }
   flame(x, y, s, t, ph) { const r = this.r; for (let i = 0; i < 6; i++) { const k = ((t * 1.5 + i / 6 + ph) % 1), w = Math.sin(t * 5 + i * 2 + ph) * 2.5 * s * k; r.fx(x + w + (i % 3 - 1) * 2.4 * s, y - k * 20 * s, (8 - k * 6) * s, [1, .5 - k * .32, .12], (1 - k) * .55); } }
   particles(t) {
-    const r = this.r, kind = this.env.parts; if (!kind) return; const W = r.vw + 40, H = r.vh + 40, N = { foglie: 16, polline: 34, lucciole: 30, brace: 60, polvere: 30, eco: 40 }[kind], S0 = this.seed; const n = Math.round(N * Math.min(1.6, W * H / 90000));
+    const r = this.r, kind = this.env.parts; if (!kind) return; const W = r.vw + 40, H = r.vh + 40, N = { foglie: 16, polline: 34, lucciole: 30, brace: 60, polvere: 30, eco: 40, neve: 90, bufera: 100 }[kind], S0 = this.seed; const n = Math.round(N * Math.min(1.6, W * H / 90000));
     while (this.motes.length < n) this.motes.push([S0() * W, S0() * H, S0() * TAU, .5 + S0()]); const wrap = (v, m) => ((v % m) + m) % m;
     for (const [a, b, ph, s] of this.motes) {
       let x = a, y = b, sz = 2.4, c = [1, 1, .8], al = .5; const w = Math.sin(t * s + ph);
       if (kind === 'foglie') { x += t * 14 * s + w * 10; y += t * 11 * s; sz = 2.6; c = [.95, .75, .35]; al = .5; } if (kind === 'polline') { x += t * 5 * s + w * 8; y += -t * 3 * s + Math.cos(t * .7 + ph) * 6; al = .3 + w * .25; c = [1, .95, .65]; } if (kind === 'lucciole') { x += Math.sin(t * .5 * s + ph) * 26; y += Math.cos(t * .4 * s + ph * 2) * 18; al = Math.max(0, Math.sin(t * 1.3 * s + ph * 3)) * .85; c = [.75, 1, .4]; sz = 4.5; }
       if (kind === 'brace') { x += Math.sin(t * s + ph) * 14 + t * 10; y -= t * 32 * s; c = [1, .45, .12]; sz = 2.6 * s + 1; al = .85; } if (kind === 'polvere') { x += t * 3 * s; y += w * 9 - t * 2; c = [.8, .8, 1]; al = .18 + w * .1; } if (kind === 'eco') { y -= t * 8 * s; x += w * 7; c = s > 1 ? [.7, .5, 1] : [.4, 1, .9]; al = .3 + w * .28; sz = 2.8; }
+      if (kind === 'neve') { x += t * 9 * s + w * 9; y += t * 30 * s; sz = 1.3 + s * 1.1; c = [.95, .98, 1]; al = .62; } if (kind === 'bufera') { const f = ph > 5; x += t * (f ? 22 : 74) * s; y += f ? -t * 26 * s : t * 38 * s; sz = 1.4 + s; c = f ? [1, .45, .15] : [.95, .97, 1]; al = f ? .8 : .6; }
       r.fx(r.cx - 20 + wrap(x - r.cx, W), r.cy - 20 + wrap(y - r.cy, H), sz, c, Math.max(0, al));
     }
   }

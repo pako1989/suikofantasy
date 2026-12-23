@@ -3,13 +3,13 @@
 // Espressioni: n neutro, f felice, r ride, a arrabbiato, t triste, s sorpreso, d deciso, c occhi chiusi, g ghigno
 import { S } from '../state.js';
 import { T } from '../util.js';
-const F = k => !!S.flags[k], set = (k, v = true) => { S.flags[k] = v; };
+export const F = k => !!S.flags[k], set = (k, v = true) => { S.flags[k] = v; };
 export const D = async (C, txt, o = {}) => { for (const raw of txt.split('\n')) { const l = raw.trim(); if (!l) continue; const i = l.indexOf('|'), h = l.slice(0, i).trim(), t = l.slice(i + 1).trim(); if (!h) { await C.narr(t); continue; } const [who, ex = 'n'] = h.split(/\s+/); await C.say(who, t, ex, o[who] || {}); } };
-const talk = (txt, o) => async C => D(C, typeof txt === 'function' ? txt() : txt, o);
+export const talk = (txt, o) => async C => D(C, typeof txt === 'function' ? txt() : txt, o);
 // Battute che cambiano ogni volta che riparli con la stessa persona
-const turns = (id, ...L) => async C => { const n = S.met[id] || 0; S.met[id] = Math.min(L.length - 1, n + 1); await D(C, L[Math.min(n, L.length - 1)]); };
+export const turns = (id, ...L) => async C => { const n = S.met[id] || 0; S.met[id] = Math.min(L.length - 1, n + 1); await D(C, L[Math.min(n, L.length - 1)]); };
 const fase = () => F('fuoco') ? 'fuoco' : F('sera') ? 'sera' : 'giorno';
-const dentro = id => S.party.includes(id) || !!S.roster[id];
+export const dentro = id => S.party.includes(id) || !!S.roster[id];
 
 export const STORY = {
   names: { sergente: 'Holt', soldato: 'Dario', soldatessa: 'Petra', cuoco: 'Ferrando', oste: 'Gualtiero', minatore: 'Berto', mercante: 'Ada', fabbro: 'Mina', bimba: 'Lina', bimbo: 'Pico', donna: 'Sara', contadino: 'Ugo', celeste: 'Nonna Celeste', campanaro: '???', teo: 'Teo', latta: 'Latta', bandito: 'Bandito', imperiale: 'Lanciere', anziano: 'Maestro Orso', ilaria: 'Ilaria', falco1: 'Soldato' },
@@ -261,5 +261,5 @@ async function finale(C) {
   await C.walk('aren', 14, 12.4, 52); await C.cam(14, 8, 1500); await D(C, `nives n| Aren. Vieni a vedere. C'è qualcosa, in fondo.\n| Una stele, alta due volte un uomo. Venti righe incise. Venti spazi per venti nomi.`);
   const names = ['nives', 'brando', 'latta', 'ione', 'zaira', 'kasimir'].filter(dentro).map(k => ({ nives: 'Nives', brando: 'Brando', latta: 'Teo e Latta', ione: 'Ione', zaira: 'Zaira', kasimir: 'Kasimir' })[k]); await D(C, `| Le prime righe si accendono mentre si avvicina. Una lingua che non conosce. La legge lo stesso.\n| ${names.join('. ')}.\nbrando s| Quello è il mio nome. Perché c'è il mio nome su un sasso di mille anni?\nteo n| Milleduecento, direi. A giudicare dal calcare.\nione t| Non era qui, prima. Qualcuno l'ha spostata. Qualcuno voleva che la trovassi.`);
   C.music('sogno'); await C.walk('aren', 14, 9, 36); C.sfx('time'); await D(C, `| Sotto i nomi, dove il muschio è più spesso, c'è un'altra scritta. Incisa in fretta, con la punta di una lama. Storta.\n| Nives solleva la torcia. Poi guarda la mappa che Aren ha disegnato durante il viaggio. Poi di nuovo la pietra.\nnives s| Aren... questa è la tua calligrafia.`); C.post('wave', .5); C.post('sepia', .4); await C.wait(500); await D(C, `| La stessa «r» sbagliata. La stessa «e» che pende. Milleduecento anni di muschio.\naren s| Non è possibile.\nnives n| Cosa dice?\n| Aren lo legge due volte. Poi una terza, in silenzio, sperando che cambi.`);
-  C.sfx('bell'); await C.fade(1, 1400); C.post('wave', 0); C.post('sepia', 0); await C.card('«Non fidarti di me.»', 'Firmato: Aren', 5200); await C.card('Fine del capitolo 1', 'Capitolo 2 · La Rocca Sommersa', 4200); C.save(); C.theEnd();
+  C.sfx('bell'); await C.fade(1, 1400); C.post('wave', 0); C.post('sepia', 0); await C.card('«Non fidarti di me.»', 'Firmato: Aren', 5200); await C.card('Fine del capitolo 1', 'La storia continua', 3000); C.save(); await STORY.capitolo2(C);
 }

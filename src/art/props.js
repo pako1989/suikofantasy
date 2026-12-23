@@ -1,7 +1,7 @@
 // Oggetti di scena. Ogni voce: { p: Pix, ax, ay } con ancora alla base.
 import { Pix } from './pixel.js';
 import { rng, hash2, noise } from '../util.js';
-const mk = (w, h, f, ay = h - 2, ax = w / 2, ol = [.3, .82]) => { const p = new Pix(w, h); f(p); p.outline(...ol); return { p, ax, ay }; };
+export const mk = (w, h, f, ay = h - 2, ax = w / 2, ol = [.3, .82]) => { const p = new Pix(w, h); f(p); p.outline(...ol); return { p, ax, ay }; };
 function tree(seed, col, w = 74, h = 88, trunk = '#6b4a34') {
   const r = rng(seed); return mk(w, h, p => {
     const cx = w / 2; p.cap(cx, h - 34, cx, h - 7, 5, trunk, { r2: 6, tex: .4 }); p.cap(cx, h - 8, cx - 9, h - 4, 2.6, trunk, { r2: 1.2 }); p.cap(cx, h - 8, cx + 9, h - 4, 2.6, trunk, { r2: 1.2 }); p.cap(cx, h - 30, cx - 13, h - 44, 2.4, trunk); p.cap(cx, h - 30, cx + 13, h - 44, 2.4, trunk);
@@ -11,8 +11,8 @@ function tree(seed, col, w = 74, h = 88, trunk = '#6b4a34') {
     for (let i = 0; i < p.id.length; i++) if (p.id[i] >= id) p.id[i] = id;
   }, h - 4);
 }
-function pine(seed, col, h = 96) { const w = 56; return mk(w, h, p => { const c = w / 2; p.cap(c, h - 20, c, h - 6, 3.6, '#5f4030', { tex: .4 }); for (let i = 0; i < 5; i++) { const y = h - 18 - i * 15, W = 25 - i * 4.2; p.shape(c - W - 3, y - 25, c + W + 3, y + 5, col, (X, Y) => { const t = (Y - (y - 24)) / 27; if (t < 0 || t > 1) return null; const hw = W * t * (1 - .18 * ((Math.floor(X * .5 + seed) & 1) ? 1 : 0)), d = (X - c) / (hw || 1); return Math.abs(d) <= 1 && t < 1 - Math.abs(d) * -.0 - (noise(X * .4, i * 9 + seed) * .2) ? [d * .8, .1 - t * .5 + .2] : null; }, { tex: .55 }); } }, h - 5); }
-function house(o) {
+export function pine(seed, col, h = 96, snow) { const w = 56; return mk(w, h, p => { const c = w / 2; p.cap(c, h - 20, c, h - 6, 3.6, '#5f4030', { tex: .4 }); for (let i = 0; i < 5; i++) { const y = h - 18 - i * 15, W = 25 - i * 4.2; p.shape(c - W - 3, y - 25, c + W + 3, y + 5, col, (X, Y) => { const t = (Y - (y - 24)) / 27; if (t < 0 || t > 1) return null; const hw = W * t * (1 - .18 * ((Math.floor(X * .5 + seed) & 1) ? 1 : 0)), d = (X - c) / (hw || 1); return Math.abs(d) <= 1 && t < 1 - Math.abs(d) * -.0 - (noise(X * .4, i * 9 + seed) * .2) ? [d * .8, .1 - t * .5 + .2] : null; }, { tex: .55 }); if (snow) p.shape(c - W - 3, y - 25, c + W + 3, y + 5, '#dfe9f6', (X, Y) => { const t = (Y - (y - 24)) / 27, hw = W * t, d = (X - c) / (hw || 1), e = noise(X * .35 + i * 5, Y * .3 + seed); return t > .02 && t < .98 && Math.abs(d) < .93 && e + (1 - t) * .42 - Math.max(0, d) * .3 > .62 ? [d * .7, -.35] : null; }, { b: .1 }); } }, h - 5); }
+export function house(o) {
   const { w = 5, wall = '#d8c6a4', roof = '#a8503c', beam = '#6a4632', stone = '#8a8890', door = '#7a4a30', wins = 2, wh = 36, rh = 44, sign, chim = 1, stoneW } = o; const W = w * 24 + 12, H = wh + rh + 12;
   return mk(W, H, p => {
     const x0 = 8, x1 = W - 8, wy = H - 3 - wh, r = rng(w * 7 + wins);
@@ -28,6 +28,7 @@ function house(o) {
     p.part++; const rid = p.part; const ry0 = wy - rh + 6, ry1 = wy + 7;
     p.shape(0, ry0, W - 1, ry1, roof, (x, y) => { const t = (y - ry0) / (ry1 - ry0), ins = (1 - t) * 15 + 2; if (t < 0 || t > 1 || x < ins || x > W - ins) return null; const row = Math.floor((y - ry0) / 5), off = (row & 1) * 4, fx = ((x + off) % 8 + 8) % 8, fy = (y - ry0) % 5; const edge = fx < 1 || fy > 4 - Math.abs(fx - 4.5) * .2; return [(fx - 4) * .07, edge ? .75 : -.3 + (hash2(Math.floor((x + off) / 8), row) - .5) * .5]; }, { b: -.05 });
     p.rect(14, ry0 - 1, W - 28, 4, roof, { b: .25 }); p.rect(0, ry1 - 1, W - 1, 3, beam, { b: .1 });
+    if (o.neve) p.shape(0, ry0 - 3, W - 1, ry1, '#e2ebf7', (x, y) => { const t = (y - ry0) / (ry1 - ry0), ins = (1 - Math.max(0, t)) * 15 + 2; return x < ins || x > W - ins || t > .5 + noise(x * .13, 3) * .55 ? null : [(x - W / 2) / W * .8, -.4 + noise(x * .2, y * .3) * .5]; }, { b: .12 });
     if (sign) { p.rect(dx + 22, H - 33, 1.5, 6, '#3a3038'); p.rect(dx + 18, H - 28, 14, 11, '#8a5a38', { tex: .2 }); if (sign === 'birra') { p.rect(dx + 21, H - 25, 6, 6, '#f0c050', { em: .3 }); p.rect(dx + 21, H - 26, 6, 2, '#ffffff'); p.rect(dx + 27, H - 24, 1.5, 4, '#f0c050'); } if (sign === 'spada') { p.rect(dx + 24, H - 26, 2, 7, '#dfe6f0'); p.rect(dx + 22, H - 21, 6, 1.5, '#d8a640'); } if (sign === 'erba') { p.ell(dx + 25, H - 22, 3, 3.4, '#6ac07a', { em: .2 }); p.rect(dx + 24, H - 27, 2, 3, '#c9d4e2'); } }
   }, H - 3);
 }
