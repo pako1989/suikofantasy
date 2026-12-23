@@ -118,7 +118,10 @@ export class Renderer {
     gl.bindFramebuffer(gl.FRAMEBUFFER, f); t.forEach((x, i) => gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0 + i, gl.TEXTURE_2D, x, 0));
     gl.drawBuffers(t.map((_, i) => gl.COLOR_ATTACHMENT0 + i)); this.fbo[name] = { f, t, w, h };
   }
+  // Accende o spegne la grafica 3D. Con il 3D acceso i comandi di disegno passano a lei.
+  usa3D(m) { this.m3 = m || null; this.resize(); }
   resize() {
+    if (this.m3) { const m = this.m3; m.k = this.k; m.resize(this.cv.clientWidth || innerWidth, this.cv.clientHeight || innerHeight); this.copia(); return; }
     const cw = this.cv.clientWidth || innerWidth, ch = this.cv.clientHeight || innerHeight, dpr = Math.min(devicePixelRatio || 1, 3);
     this.cssW = cw; this.cssH = ch; const W = Math.round(cw * dpr), H = Math.round(ch * dpr);
     this.cv.width = W; this.cv.height = H;
@@ -129,7 +132,9 @@ export class Renderer {
     this.target('g', w, h, 2); this.target('l', c(w, 2), c(h, 2), 1, this.half); this.target('c', w, h, 1, this.half);
     this.target('d1', c(w, 3), c(h, 3)); this.target('d2', c(w, 3), c(h, 3)); this.target('b1', c(w, 6), c(h, 6)); this.target('b2', c(w, 6), c(h, 6));
   }
-  begin(cx, cy, env, mag = 1) {
+  copia() { const m = this.m3; this.vw = m.vw; this.vh = m.vh; this.zoom = m.zoom; this.cx = m.cx; this.cy = m.cy; }
+  begin(cx, cy, env, mag = 1, campo = false) {
+    if (this.m3) { this.m3.time = this.time; this.m3.begin(cx, cy, env, mag, campo); this.copia(); return; }
     this.zoom = this.zoom0 * mag; this.vw = this.vw0 / mag; this.vh = this.vh0 / mag;
     this.env = env; const k = this.rk; this.cx = Math.round((cx - this.vw / 2) * k) / k; this.cy = Math.round((cy - this.vh / 2) * k) / k;
     this.lights.length = 0; this.parts.length = 0; this.nq = 0; this.cur = null;
@@ -149,10 +154,10 @@ export class Renderer {
     else { V(x + skew, y, u0, v0); V(x + w + skew, y, u1, v0); V(x + w, y + h, u1, v1); V(x, y + h, u0, v1); }
     this.nq++;
   }
-  rect(x, y, w, h, tint, a, em = 0) { this.quad(this.white, 0, 0, 1, 1, x, y, w, h, { tint, a, em, kind: 3 }); }
+  rect(x, y, w, h, tint, a, em = 0) { if (this.m3) return this.m3.rect(x, y, w, h, tint, a, em); this.quad(this.white, 0, 0, 1, 1, x, y, w, h, { tint, a, em, kind: 3 }); }
   water(x, y, w, h, tint, em = 0) { const t = this.white; this.quad(t, x, y, w, h, x, y, w, h, { tint, kind: 2, em }); }
-  light(x, y, r, c, i = 1, z = 30) { x -= this.cx; y -= this.cy; if (x + r < 0 || y + r < 0 || x - r > this.vw || y - r > this.vh) return; this.lights.push(x, y, r, 0, c[0] * i, c[1] * i, c[2] * i, z); }
-  fx(x, y, s, c, a = 1, rot = 0) { x -= this.cx; y -= this.cy; if (x < -s || y < -s || x > this.vw + s || y > this.vh + s) return; this.parts.push(x, y, s, rot, c[0], c[1], c[2], a); }
+  light(x, y, r, c, i = 1, z = 30) { if (this.m3) return this.m3.light(x, y, r, c, i); x -= this.cx; y -= this.cy; if (x + r < 0 || y + r < 0 || x - r > this.vw || y - r > this.vh) return; this.lights.push(x, y, r, 0, c[0] * i, c[1] * i, c[2] * i, z); }
+  fx(x, y, s, c, a = 1, rot = 0) { if (this.m3) return this.m3.fx(x, y, s, c, a, rot); x -= this.cx; y -= this.cy; if (x < -s || y < -s || x > this.vw + s || y > this.vh + s) return; this.parts.push(x, y, s, rot, c[0], c[1], c[2], a); }
   flush() {
     if (!this.nq) return; const gl = this.gl, { p, u } = this.pG; gl.useProgram(p); gl.uniform2f(u.view, this.vw, this.vh); gl.uniform1f(u.time, this.time);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.cur.a); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, this.cur.n);
@@ -169,6 +174,7 @@ export class Renderer {
   full() { this.gl.bindVertexArray(this.vaoQ); this.gl.drawArrays(this.gl.TRIANGLE_STRIP, 0, 4); }
   inst(arr) { const gl = this.gl; gl.bindVertexArray(this.vaoI); gl.bindBuffer(gl.ARRAY_BUFFER, this.ib); for (let o = 0; o < arr.length; o += this.idata.length) { const n = Math.min(this.idata.length, arr.length - o); for (let i = 0; i < n; i++) this.idata[i] = arr[o + i]; gl.bufferSubData(gl.ARRAY_BUFFER, 0, this.idata.subarray(0, n)); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, n / 8); } }
   end() {
+    if (this.m3) return this.m3.end();
     this.flush(); const gl = this.gl, e = this.env, F = this.fbo, view = [this.vw, this.vh], cam = [this.cx, this.cy], time = this.time, P = this.post;
     gl.disable(gl.BLEND); this.bind('l');
     const sd = e.sdir || [-.45, -.55, .7]; this.use(this.pB, { N: F.g.t[1] }, { amb: e.amb, sun: e.sun || [0, 0, 0], sdir: sd, clouds: e.clouds || 0, time, cam, view }); this.full();
@@ -179,8 +185,11 @@ export class Renderer {
     bl('c', 'd1', 1, 0, 0); bl('d1', 'd2', 0, 1, 0); bl('c', 'b1', 1, 0, .62); bl('b1', 'b2', 0, 1, 0); bl('b2', 'b1', 2.2, 0, 0); bl('b1', 'b2', 0, 2.2, 0);
     this.bind(null); this.use(this.pZ, { A: F.c.t[0], B: F.b2.t[0], D: F.d2.t[0] }, { fade: P.fade, grade: e.grade || [1, 1, 1], time, dof: e.dof ?? .8, sepia: clamp(P.sepia + (e.sepia || 0)), wave: P.wave, bloom: e.bloom ?? .9, vig: e.vig ?? .85, flash: P.flash }); this.full();
   }
-  // da coordinate mondo a pixel CSS e viceversa
-  toScreen(x, y) { return [(x - this.cx) * this.zoom, (y - this.cy) * this.zoom]; }
-  toWorld(x, y) { return [x / this.zoom + this.cx, y / this.zoom + this.cy]; }
+  // Dove poggia, nel 3D, ciò che si disegna: base = y dei piedi, lift = altezza fissa in pixel. Nel 2D non cambia nulla.
+  base(y) { if (this.m3) this.m3.base = y ?? null; }
+  lift(h) { if (this.m3) this.m3.lift = h || 0; }
+  // da coordinate mondo a pixel CSS e viceversa; h = altezza dal suolo
+  toScreen(x, y, h = 0) { if (this.m3) return this.m3.toScreen(x, y, h); return [(x - this.cx) * this.zoom, (y - h - this.cy) * this.zoom]; }
+  toWorld(x, y) { if (this.m3) return this.m3.toWorld(x, y); return [x / this.zoom + this.cx, y / this.zoom + this.cy]; }
 }
 const W4 = [1, 1, 1];

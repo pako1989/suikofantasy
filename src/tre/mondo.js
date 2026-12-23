@@ -1,0 +1,63 @@
+// Costruisce in 3D la mappa di uno Stage: terreno a rilievo, pareti, acqua, arredi fermi.
+import * as THREE from '../vendor/three.js';
+import { hash2, noise } from '../util.js';
+import { bakeTerrain } from '../art/terrain.js';
+import { Pezzi, modello, haModello } from './modelli.js';
+import { U, vesti, tinta } from './materiali.js';
+export const ORLO = 6; // caselle aggiunte tutt'attorno, per non vedere mai la fine del mondo
+const PARETI = {
+  terra: ['roccia', '#a0805e', 2, 'erba', '#6f9c56'], roccia: ['roccia', '#8d8088', 2.9, 'liscio', '#3a3542'], neve: ['roccia', '#8b93a8', 2.2, 'liscio', '#dbe6f4'], forte: ['pietra', '#a8a4b0', 2.7, 'pietra', '#8d8a98'], rovina: ['blocchi', '#cdc8b8', 3, 'liscio', '#4a5260'], interno: ['muro', '#d8bc92', 2.5, 'liscio', '#2a2024'], citta: ['mattoni', '#cfab92', 2.8, 'liscio', '#6a5a6e'], cella: ['mattoni', '#8a8592', 2.6, 'liscio', '#2c2a36'],
+};
+const VS_ACQUA = 'varying vec3 p; void main(){ vec4 w = modelMatrix * vec4(position, 1.); p = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }';
+const FS_ACQUA = `uniform float t; uniform vec3 luce, neb; uniform vec2 nebD; uniform sampler2D suolo; uniform vec4 area; uniform float giu; varying vec3 p;
+float h(vec2 q){ return fract(sin(dot(q, vec2(127.1, 311.7))) * 43758.5); } vec2 hh(vec2 q){ return vec2(h(q), h(q + 7.7)); }
+float vo(vec2 q){ vec2 i = floor(q), f = fract(q); float a = 9., b = 9.; for (int y = -1; y < 2; y++) for (int x = -1; x < 2; x++) { vec2 g = vec2(x, y), o = .5 + .4 * sin(t * .9 + 6.28 * hh(i + g)); float d = length(g + o - f); if (d < a) { b = a; a = d; } else if (d < b) b = d; } return b - a; }
+void main(){ vec3 V = normalize(cameraPosition - p); float ombra = 1.;
+ if (giu > .5) { q2: ; }
+ vec2 q = giu > .5 ? vec2(p.x * 1.6, p.y * .55 + t * 2.6) : p.xz; q = floor(q * 24.) / 24.; if (giu < .5) q.y -= t * .5;
+ if (giu < .5) { for (int i = 1; i < 9; i++) { vec3 s = p + V * (float(i) / 8. * ${'.42'} / V.y); vec4 g = texture2D(suolo, (s.xz - area.xy) / area.zw); if (g.a > .5) { vec3 b = vec3(.16, .1, .06) * (.35 + float(i) / 8.) * (.8 + .4 * h(floor(s.xz * vec2(9., 9.)))); float fb = smoothstep(nebD.x, nebD.y, distance(cameraPosition, p)); gl_FragColor = vec4(mix(b * luce, neb, fb), 1.); return; } } float o = texture2D(suolo, (p.xz + vec2(-.3, -.2) - area.xy) / area.zw).a; ombra = 1. - .35 * o; }
+ float v = vo(q * vec2(1.5, .95)), w = vo(q * vec2(2.8, 1.7) + 5.), z = .05 * smoothstep(.35, .75, sin(q.x * 1.1 + q.y * .5) * .25 + sin(q.y * .8 - q.x * .6 + t * .2) * .25 + .5) + giu * .06;
+ vec3 c = mix(vec3(.015, .09, .2), vec3(.03, .24, .38), smoothstep(.0, .6, w)) + giu * vec3(.1, .22, .3); c = mix(vec3(.5, .86, .95), c, step(z, v)); c *= luce * ombra;
+ float f = smoothstep(nebD.x, nebD.y, distance(cameraPosition, p)); gl_FragColor = vec4(mix(c, neb, f), 1.); }`.replace(' if (giu > .5) { q2: ; }\n', '');
+export const ACQUA = { t: U.tempo, luce: { value: new THREE.Color(1, 1, 1) }, neb: { value: new THREE.Color() }, nebD: { value: new THREE.Vector2(40, 80) } };
+const tex = (d, w, h, srgb) => { const t = new THREE.DataTexture(new Uint8Array(d.buffer), w, h); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.magFilter = THREE.NearestFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 4; t.needsUpdate = true; return t; };
+// Gli ultimi terreni restano pronti: tornare in una mappa appena lasciata è immediato
+const pronti = new Map(); function cotto(rows, tema) { const k = tema + rows.join(); let t = pronti.get(k); if (t) pronti.delete(k); else { t = bakeTerrain(rows, tema); if (pronti.size > 3) pronti.delete(pronti.keys().next().value); } pronti.set(k, t); return t; }
+export class Mondo {
+  constructor(st) {
+    this.st = st; this.g = new THREE.Group(); this.butta = []; const R0 = st.rows, w = st.w, h = st.h, O = ORLO, cl = (v, m) => Math.max(0, Math.min(m - 1, v));
+    this.rows = Array.from({ length: h + O * 2 }, (_, y) => Array.from({ length: w + O * 2 }, (_, x) => { const c = R0[cl(y - O, h)][cl(x - O, w)]; return c; }).join('')); const W = w + O * 2, H = h + O * 2; this.W = W; this.H = H; this.at = (x, y) => this.rows[y + O]?.[x + O] ?? '#';
+    const t = cotto(this.rows, st.def.theme), C = tex(t.C, t.W, t.H, 1), N = tex(t.N, t.W, t.H); this.butta.push(C, N); const pg = new THREE.PlaneGeometry(W, H); pg.rotateX(-Math.PI / 2); pg.translate(w / 2, 0, h / 2); const u = pg.attributes.uv; for (let i = 0; i < u.count; i++) u.setY(i, 1 - u.getY(i));
+    const m = vesti(new THREE.MeshLambertMaterial({ map: C, alphaTest: .5 }), { extra: 'suolo', uni: { rilievo: { value: N } }, frag: 'uniform sampler2D rilievo;', norm: 'vec4 rl = texture2D(rilievo, vMapUv); { vec2 q = rl.xy * 2. - 1.; normal = normalize((viewMatrix * vec4(normalize(vec3(q.x * .8, sqrt(max(.1, 1. - dot(q, q))), q.y * .8)), 0.)).xyz); }', em: 'totalEmissiveRadiance += diffuseColor.rgb * texture2D(rilievo, vMapUv).z * 2.;' });
+    const s = new THREE.Mesh(pg, m); s.receiveShadow = true; this.g.add(s); this.butta.push(pg, m);
+    if (this.rows.some(r => /[~L]/.test(r))) { const a = new THREE.Mesh(pg, new THREE.ShaderMaterial({ uniforms: { ...ACQUA, suolo: { value: C }, area: { value: new THREE.Vector4(-O, -O, W, H) }, giu: { value: 0 } }, vertexShader: VS_ACQUA, fragmentShader: FS_ACQUA })); a.position.y = -.42; this.g.add(a); this.butta.push(a.material); }
+    this.pareti(); this.fermi = null; this.firma = null;
+  }
+  alto(x, y) { // altezza della parete in quella casella, 0 se non è parete
+    const at = this.at; if (at(x, y) !== '#') return 0; const H = PARETI[this.st.def.theme][2], libero = c => c !== '#' && c !== ' '; let su = 0, giu = 0; for (let k = 1; k <= 4 && !su; k++) if (libero(at(x, y - k))) su = k; for (let k = 1; k <= 3 && !giu; k++) if (libero(at(x, y + k))) giu = k; if (giu && su && su + giu <= 3) return .95; if (su) return Math.min(H, .28 + (su - 1) * .34); return H;
+  }
+  pareti() {
+    const O = ORLO, { w, h } = this.st, [k, c, , kt, ct] = PARETI[this.st.def.theme], B = new Pezzi(), org = k === 'roccia', q = new Map(), alt = (x, y) => { const i = x + ',' + y; if (!q.has(i)) q.set(i, this.alto(x, y)); return q.get(i); }; let qualcosa = 0;
+    const jit = (x, y, z) => org ? [x + (noise(x * 1.7, z * 1.7 + y) - .5) * .7, y + (y > .1 ? (noise(x * .9 + 9, z * .9) - .5) * .9 : 0), z + (noise(x * 1.7 + 30, z * 1.7 + y) - .5) * .7] : [x, y, z];
+    const G = { lati: [[], []], cima: [[], []] }, quad = (T, a, b, cc, d, uv) => { const P = [a, b, cc, a, cc, d], V = [uv[0], uv[1], uv[2], uv[0], uv[2], uv[3]]; for (let i = 0; i < 6; i++) { T[0].push(...P[i]); T[1].push(...V[i]); } };
+    for (let y = -O; y < h + O; y++) for (let x = -O; x < w + O; x++) {
+      const a = alt(x, y); if (!a) continue; qualcosa = 1; const p = (X, Y, Z) => jit(X, Y, Z); quad(G.cima, p(x, a, y + 1), p(x + 1, a, y + 1), p(x + 1, a, y), p(x, a, y), [[x, -y - 1], [x + 1, -y - 1], [x + 1, -y], [x, -y]]);
+      for (const [dx, dy, x0, z0, x1, z1] of [[0, 1, x, y + 1, x + 1, y + 1], [1, 0, x + 1, y + 1, x + 1, y], [-1, 0, x, y, x, y + 1], [0, -1, x + 1, y, x, y]]) { const b = alt(x + dx, y + dy); if (b >= a) continue; const n = Math.max(1, Math.round((a - b) / 1)); const u0 = dx ? z0 : x0, u1 = dx ? z1 : x1; for (let i = 0; i < n; i++) { const Y0 = b + (a - b) * i / n, Y1 = b + (a - b) * (i + 1) / n; quad(G.lati, p(x0, Y0, z0), p(x1, Y0, z1), p(x1, Y1, z1), p(x0, Y1, z0), [[u0, Y0], [u1, Y0], [u1, Y1], [u0, Y1]]); } }
+    }
+    if (!qualcosa) return; for (const [n, kk, cc] of [['lati', k, c], ['cima', kt, ct]]) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(G[n][0].flat()), 3)); g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(G[n][1].flat()), 2)); g.computeVertexNormals(); B.add(g, kk, cc); }
+    // Zoccolo e cornice di legno negli interni, merlatura chiara nelle altre pareti
+    const th = this.st.def.theme; if (th !== 'terra' && !org) for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const a = alt(x, y); if (a < 1.5 || this.at(x, y + 1) === '#') continue; const g = (hh, yy, d, kk, cc) => { const b = new THREE.BoxGeometry(1, hh, d); B.add(b, kk, cc, x + .5, yy, y + 1 + d / 2 - .02); }; if (th === 'interno') { g(.7, .35, .06, 'legno', '#8a6040'); g(.08, .74, .1, 'legno', '#a87a50'); g(.14, a - .07, .12, 'legno', '#7a5236'); if (x % 3 === 0) { const b = new THREE.BoxGeometry(.16, a - .8, .08); B.add(b, 'legno', '#7a5236', x, .78 + (a - .8) / 2, y + 1.03); } } else { g(.16, a - .08, .12, k, ct === '#2c2a36' ? '#a09ba8' : '#e2dccf'); g(.24, .12, .1, k, '#8a8692'); } }
+    B.chiudi(this.g);
+  }
+  // Gli arredi con un modello sono uniti insieme: si rifanno solo quando cambiano
+  arredi() {
+    const L = this.st.props.filter(p => haModello(p.k)), f = L.length + L.reduce((a, p) => a + p.k.length * (p.o.burn ? 7 : 1), 0) + L.map(p => p.k).join(); if (f === this.firma) return; this.firma = f; if (this.fermi) { this.g.remove(this.fermi); this.fermi.traverse(o => o.geometry?.dispose()); }
+    this.fermi = new THREE.Group(); const B = new Pezzi(); for (const p of L) { B.t = p.o.burn ? .3 : 1; modello(B, p.k, p.x / 24, p.y / 24); } B.t = 1; B.chiudi(this.fermi); this.g.add(this.fermi);
+  }
+  // Alberi oltre il bordo, dove la mappa finisce in un bosco
+  orlo(at) {
+    if (this.bordo) return this.bordo; const st = this.st, L = [], K = [...new Set(st.props.filter(p => /^(albero|autunno|rosa|pino|secco)/.test(p.k) && p.o.nofoot).map(p => p.k))]; if (K.length) for (let y = -ORLO; y < st.h + ORLO; y++) for (let x = -ORLO; x < st.w + ORLO; x++) { if (x >= 0 && y >= 0 && x < st.w && y < st.h) continue; const cx = Math.max(0, Math.min(st.w - 1, x)), cy = Math.max(0, Math.min(st.h - 1, y)); if (!st.legno?.has(cx + ',' + cy) || (x + y) % 2 || hash2(x + 50, y + 50) > .92) continue; L.push({ k: K[hash2(x + 9, y + 70) * K.length | 0], x: (x + .5 + (hash2(x, y + 99) - .5) * .5) * 24, y: (y + 1) * 24, ph: x, o: {}, fade: 1, bordo: 1 }); } return this.bordo = L;
+  }
+  getta() { this.g.removeFromParent(); this.g.traverse(o => { if (o.geometry) o.geometry.dispose(); }); for (const b of this.butta) b.dispose(); }
+}
+void tinta;

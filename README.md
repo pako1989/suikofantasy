@@ -2,7 +2,7 @@
 
 Un gioco di ruolo a turni in italiano, da giocare nel browser del telefono o del computer. Questa versione contiene i **capitoli 1 e 2**.
 
-Grafica, musica ed effetti sono originali. La grafica e gli effetti sonori vengono generati dal codice, i brani sono file già pronti in `audio/`. Non servono installazioni né librerie per giocare.
+Grafica, musica ed effetti sono originali. La grafica e gli effetti sonori vengono generati dal codice, i brani sono file già pronti in `audio/`. Il mondo è in 3D, con personaggi in pixel art; da Menu, Opzioni, Grafica si può passare al mondo in 2D in qualsiasi momento. Non servono installazioni per giocare.
 
 ## Come si gioca
 
@@ -35,6 +35,10 @@ Poi apri `http://localhost:8123`. Serve un browser con WebGL 2.
 ## Musica
 
 Gli spartiti sono in `src/data/music.js`. Dopo averli cambiati, con un server locale sulla porta 8123, `node tools/musica.cjs [brano]` ricrea i file in `audio/` (servono Playwright e ffmpeg).
+
+## Grafica 3D
+
+Il motore 3D è in `src/tre/` e usa three.js (licenza MIT), incluso in `src/vendor/three.js` solo con le parti necessarie. `sh tools/three.sh <cartella>` lo ricrea.
 
 ## Versione
 
