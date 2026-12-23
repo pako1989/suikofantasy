@@ -1,7 +1,7 @@
 // Schede aspetto: usate sia per gli sprite sia per i ritratti.
 export const LOOKS = {
   aren: { skin: '#f0c09a', hair: '#7b4a2c', style: 'spiky', eye: '#3f9c8c', coat: '#2f5f8f', tail: 1, trim: '#e8dcc0', shirt: '#efe6d2', scarf: '#c8433a', pants: '#4a4152', boots: '#5b3a28', glove: '#6b4a32', weapon: 'spada' },
-  nives: { skin: '#f6d2b4', hair: '#e4d9c4', style: 'bob', eye: '#5a7fc8', coat: '#e9e4da', skirt: '#4d7c8c', trim: '#4d9aa8', sash: '#c94f52', pants: '#33394f', boots: '#574236', weapon: 'balestra', fem: 1, gem: null },
+  nives: { skin: '#f8d6ba', hair: '#f2d995', style: 'bob', eye: '#5a7fc8', coat: '#e9e4da', skirt: '#4d7c8c', trim: '#4d9aa8', sash: '#c94f52', pants: '#33394f', boots: '#574236', weapon: 'balestra', fem: 1, gem: null },
   brando: { skin: '#c98d62', hair: '#3a2a26', style: 'short', eye: '#6a4a2a', beard: '#4a342c', coat: '#8a4b2e', pads: '#7d8596', pants: '#4b4438', boots: '#3a2a22', belt: '#c39a4a', wide: 1.32, tall: 3, weapon: 'martello', scar: 1, blush: 0 },
   teo: { skin: '#eebd93', hair: '#c96a2e', style: 'spiky', eye: '#4f8f3f', coat: '#d6a03c', trim: '#6b4a32', pants: '#56654a', boots: '#4a3328', goggles: 1, child: 1, weapon: 'chiave', glove: '#6b4a32' },
   latta: { robot: 1, skin: '#8f97a6', hair: '#b98a55', coat: '#a87a4a', pads: '#c79a62', pants: '#6a7080', boots: '#4a4f60', glove: '#6a7080', wide: 1.38, style: 'bald', belt: '#55402e', eye: '#7df5e6' },
