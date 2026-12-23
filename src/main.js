@@ -26,6 +26,7 @@ import './data/chats5.js';
 import './art/props5.js';
 import './data/scene5.js';
 import './art/props6.js';
+import './data/cartelli.js';
 import './data/pagine.js';
 import { nuovaPiu, prologoPiu } from './data/plus.js';
 import { S, newGame, addMember, load, peek, save, opts, healAll, DIFF } from './state.js';
