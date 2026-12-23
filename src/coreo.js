@@ -9,12 +9,13 @@ const ghost = (B, v, c, life = .32) => B.ghosts.push({ look: v.look, fr: v.fr, f
 const dash = (B, v, x, y, d = .14, c = V.blu) => { const x0 = v.x, y0 = v.y; if (Math.abs(x - x0) > 3) v.flip = x < x0; let n = 0; v.pose = 'hit'; Audio.sfx('slash'); return B.tween(d, k => { v.x = lerp(x0, x, k); v.y = lerp(y0, y, k); if (k * 5 >= n) { n++; ghost(B, v, c); } }); };
 const leap = (B, v, x, y, h, d, spin = 0) => { const x0 = v.x, y0 = v.y, z0 = v.z || 0; let n = 0; return B.tween(d, k => { v.x = lerp(x0, x, k); v.y = lerp(y0, y, k); v.z = z0 * (1 - k) + Math.sin(k * Math.PI) * h; v.rot = spin * TAU * k; if (spin && k * 7 >= n) { n++; ghost(B, v, V.oro, .22); } if (k >= 1) { v.z = 0; v.rot = 0; } }); };
 const rise = (B, v, h, d) => { const z0 = v.z || 0; B.fx.burst(v.x, v.y, V.bia, 14, 40, .4, 5); B.fx.ring(v.x, v.y, V.bia, 26, .4); Audio.sfx('wind'); let n = 0; return B.tween(d, k => { v.z = lerp(z0, h, out(k)); v.a = 1 - into(k); if (k * 5 >= n) { n++; ghost(B, v, V.blu, .25); } }); };
-const fall = (B, v, x, y, h, d, c = V.oro) => { v.x = x; v.y = y; v.a = 1; v.pose = 'hit'; let n = 0; return B.tween(d, k => { v.z = h * (1 - into(k)); if (k * 6 >= n) { n++; ghost(B, v, c, .2); } B.g.r && B.fx.add(.1, q => B.g.r.fx(x, y - v.z - 20, 20 * (1 - q), c, .5 * (1 - q))); if (k >= 1) v.z = 0; }); };
+const fall = (B, v, x, y, h, d, c = V.oro) => { v.x = x; v.y = y; v.a = 1; v.pose = 'hit'; let n = 0; return B.tween(d, k => { v.z = h * (1 - into(k)); if (k * 6 >= n) { n++; ghost(B, v, c, .2); } B.g.r && B.fx.add(.1, q => B.g.r.fx(x, y - v.z - 20, 20 * (1 - q), c, .5 * (1 - q)), 0, { base: y }); if (k >= 1) v.z = 0; }); };
 const charge = (B, v, c, d = .5) => { v.pose = 'cast'; B.fx.gather(v.x, v.y - 16, c, 26, 54, d); B.fx.ring(v.x, v.y, c, 34, d); Audio.sfx('cast'); return B.w(d * 1000); };
 const quake = (B, k = 1) => { B.shake = Math.max(B.shake, k); };
 const near = (B, x, side) => x + side * T * .95;
 // Il lupo di Runa attraversa il campo
 const wolf = (B, x0, y0, x1, y1, d = .2, c = V.ghi) => { let n = 0; Audio.sfx('passo'); return B.tween(d, k => { if (k * 6 >= n) { n++; B.ghosts.push({ sp: 'grigio:' + (n & 1 ? 'hit' : 'idle'), flip: x1 < x0, x: lerp(x0, x1, k), y: lerp(y0, y1, k), z: Math.sin(k * Math.PI) * 14, t: 0, d: .26, tint: c, blob: 0 }); } }); };
+export const mattoni = { V, dash, leap, rise, fall, charge, quake, near };
 // --- colpi finali personali ---
 export const RIS = {
   // Aren sale, il falco di luce gira sul campo e scende con lui

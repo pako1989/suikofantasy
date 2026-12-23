@@ -1,6 +1,7 @@
 :root{--oro:#e8c477;--oro2:#8f6f3c;--carta:#f4ead6;--notte:rgba(13,16,34,.9);--notte2:rgba(30,34,66,.92);--rosso:#e0604f;--verde:#7fd49a;--blu:#7cc0f2;--viola:#c79af5;--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--serif:"Palatino Linotype",Palatino,"Noto Serif",Georgia,serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 html,body{margin:0;height:100%;overflow:hidden;background:#07080f;color:var(--carta);font:15px/1.4 system-ui,"Noto Sans",Roboto,sans-serif;overscroll-behavior:none;touch-action:none}
+#gioco3d{position:fixed;inset:0;width:100%;height:100%;display:none}
 #gioco{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
 #ui{position:fixed;inset:0;pointer-events:none}#ui>*{pointer-events:auto}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}

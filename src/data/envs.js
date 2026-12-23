@@ -20,4 +20,17 @@ export const ENVS = {
   rocca: { amb: [.42, .42, .56], sun: [.5, .4, .32], shadow: .22, rays: [.8, .85, 1, .26], fog: [.4, .5, .62, .16], parts: 'polline', bloom: .7 },
   roccaN: { amb: [.27, .28, .46], fog: [.14, .2, .34, .18], parts: 'lucciole', grade: [.97, .99, 1.07], bloom: 1.15 },
   valico: { amb: [.4, .34, .46], sun: [.52, .3, .24], clouds: .6, shadow: .24, fog: [.46, .36, .4, .34], parts: 'bufera', grade: [1.03, .97, 1], bloom: 1 },
+  // capitolo 3
+  volo: { amb: [.42, .47, .62], sun: [.6, .52, .42], shadow: .3, rays: [1, .85, .6, .24], fog: [.75, .82, 1, .1], grade: [1.02, 1, 1.02], bloom: .75 },
+  voloN: { amb: [.25, .29, .52], sun: [.18, .24, .44], shadow: .16, fog: [.14, .2, .4, .16], parts: 'lucciole', grade: [.96, .99, 1.08], bloom: 1.1 },
+  vostrad: { amb: [.36, .37, .5], sun: [.36, .3, .34], clouds: .7, shadow: .22, fog: [.36, .36, .46, .26], parts: 'neve', grade: [.97, .98, 1.04], bloom: .85, vig: 1 },
+  caldaie: { amb: [.4, .35, .44], fog: [.24, .18, .2, .24], parts: 'polvere', bloom: 1.15, vig: 1.1 },
+  tronoK: { amb: [.3, .34, .5], fog: [.3, .4, .6, .2], rays: [.6, .75, 1, .16], parts: 'neve', bloom: 1.1, vig: 1.1 },
+  altariva: { amb: [.42, .42, .54], sun: [.62, .5, .42], clouds: .25, shadow: .34, rays: [1, .7, .5, .16], parts: 'foglie', grade: [1.05, .98, 1], bloom: .8 },
+  teatro: { amb: [.34, .27, .36], sun: [.24, .16, .14], parts: 'polvere', grade: [1.05, .97, 1], bloom: 1.05, vig: 1.1 },
+  circo: { amb: [.4, .32, .42], sun: [.36, .24, .16], rays: [1, .8, .5, .16], parts: 'polvere', grade: [1.06, .99, .96], bloom: .95 },
+  specchi: { amb: [.42, .37, .46], sun: [.3, .22, .18], rays: [1, .84, .6, .1], parts: 'polvere', grade: [1.05, .99, 1], bloom: 1, vig: 1 },
+  specchiB: { amb: [.25, .28, .46], fog: [.3, .36, .6, .2], parts: 'eco', grade: [.96, .98, 1.1], bloom: 1.3, vig: 1.15 },
+  galleria: { amb: [.3, .3, .46], sun: [.14, .18, .3], fog: [.2, .24, .4, .16], rays: [.6, .7, 1, .18], parts: 'polvere', bloom: 1.05, vig: 1.1 },
+  lago: { amb: [.27, .31, .52], sun: [.2, .26, .44], shadow: .2, fog: [.24, .3, .5, .2], parts: 'neve', grade: [.97, .99, 1.06], bloom: 1.05 },
 };

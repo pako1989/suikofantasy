@@ -47,8 +47,8 @@ export class World {
     }
     for (const e of this.ents) { if (e.path) this.walkStep(e, dt); e.anim(dt); if (e.fadeTo !== undefined) { e.a = lerp(e.a, e.fadeTo, Math.min(1, dt * 4)); } }
     const c = this.cam, tgt = c.t || this.focus(); if (c.pan) { c.pan.k += dt / c.pan.d; const k = clamp(c.pan.k), s = k * k * (3 - 2 * k); c.x = lerp(c.pan.x0, tgt[0], s); c.y = lerp(c.pan.y0, tgt[1], s); if (k >= 1) { const r = c.pan.r; c.pan = null; r?.(); } } else { const q = Math.min(1, dt * 7); c.x += (tgt[0] - c.x) * q; c.y += (tgt[1] - c.y) * q; }
-    this.shakeV = Math.max(0, this.shakeV - dt * 1.4); const o = this.emos; for (const e of o) { const s = this.g.r.toScreen(e.e.x, e.e.y - 46 - (e.e.tall || 0)); e.d.style.left = s[0] + 'px'; e.d.style.top = s[1] + 'px'; }
-    if (this.tg && !this.lock) { const s = this.g.r.toScreen(this.tg.x, this.tg.y - (this.tg.k ? 34 : 48)); ui.hint.style.left = s[0] + 'px'; ui.hint.style.top = s[1] + 'px'; }
+    this.shakeV = Math.max(0, this.shakeV - dt * 1.4); const o = this.emos; for (const e of o) { const s = this.g.r.toScreen(e.e.x, e.e.y, 46 + (e.e.tall || 0)); e.d.style.left = s[0] + 'px'; e.d.style.top = s[1] + 'px'; }
+    if (this.tg && !this.lock) { const s = this.g.r.toScreen(this.tg.x, this.tg.y, this.tg.k ? 34 : 48); ui.hint.style.left = s[0] + 'px'; ui.hint.style.top = s[1] + 'px'; }
   }
   focus() { const r = this.g.r, W = this.stage.w * T, H = this.stage.h * T; const f = (v, s, m) => m <= s ? m / 2 : clamp(v, s / 2, m - s / 2); return [f(this.hero.x, r.vw, W), f(this.hero.y - 16, r.vh, H)]; }
   snap() { const f = this.focus(); this.cam.x = f[0]; this.cam.y = f[1]; }
