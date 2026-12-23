@@ -31,3 +31,11 @@ Poi apri `http://localhost:8123`. Serve un browser con WebGL 2.
 `node test/partita.cjs 0` (richiede Playwright e il server avviato) gioca tutto il capitolo. Il numero indica quale risposta scegliere nelle decisioni.
 
 > Attenzione: `src/data/story.js` contiene tutta la trama.
+
+## Musica
+
+Gli spartiti sono in `src/data/music.js`. Dopo averli cambiati, con un server locale sulla porta 8123, `node tools/musica.cjs [brano]` ricrea i file in `audio/` (servono Playwright e ffmpeg).
+
+## Versione
+
+Il numero mostrato nella schermata del titolo è in `src/version.js`. A ogni uscita va aggiornato anche in `package.json` e in `sw.js`.
