@@ -3,6 +3,7 @@ import { S, DIFF, PASTI, stats, skillsOf, xpNext, give, save, opts, saveOpts, pe
 import { CHARS, ITEMS, SKILLS, ELEM, COMBOS } from './data/chars.js';
 import { ui, el, esc, auto } from './ui.js';
 import { portraitURL } from './art/portraits.js';
+import { ANIME } from './data/ritratti.js';
 import { Audio } from './audio.js';
 import { STORY } from './data/story.js';
 import { diario } from './diario.js';
@@ -22,7 +23,7 @@ function shell(tabs, onClose) {
 export const menuOpen = () => !!root;
 export function openMenu(g) {
   return new Promise(res => { let api; const done = () => { g.world.followers(); res(); }; const re = f => { main.innerHTML = ''; f(); };
-    api = shell([['Gruppo', () => gruppo(re)], ['Oggetti', () => oggetti(re)], ['Equipaggia', () => equip(re)], ['Tecniche', tecniche], ['Diario' + (novita(tutte()) ? ' <sup></sup>' : ''), () => diario(main)], ['Opzioni', () => opzioni(g)]], done); openMenu.close = () => api.close(); });
+    api = shell([['Gruppo', () => gruppo(re)], ['Oggetti', () => oggetti(re)], ['Equipaggia', () => equip(re)], ['Tecniche', tecniche], ['Diario' + (novita(tutte()) ? ' <sup></sup>' : ''), () => diario(main, g)], ['Opzioni', () => opzioni(g)]], done); openMenu.close = () => api.close(); });
 }
 function gruppo(re) {
   const lock = S.flags.gruppoFesta && !S.flags.fuoco; const L = members(); el('p', 'full', lock ? 'Stasera ognuno festeggia per conto suo.' : L.length > 4 ? 'Combattono in quattro. Aren resta sempre nel gruppo.' : 'I compagni che viaggiano con te.', main).style.margin = 0;
@@ -55,6 +56,7 @@ export function opzioni(g, box = main) {
   const c = el('div', 'card win full', '', box), s = el('div', 'sp', '', c); const sl = (t, k, f) => { const l = el('label', '', `${t}<input type="range" min="0" max="1" step="0.05" value="${opts[k]}" aria-label="${t}">`, s); l.lastChild.oninput = e => { opts[k] = +e.target.value; saveOpts(); f?.(); }; }; sl('Musica', 'mus', () => Audio.vol()); sl('Effetti', 'sfx', () => Audio.vol());
   const pick = (t, k, L, f) => { el('p', '', t, s); const r = el('div', 'row', '', s); const B = L.map(([n, v]) => { const b = btn(n, () => { opts[k] = v; saveOpts(); f?.(); B.forEach(([q, w]) => q.classList.toggle('pri', w === v)); }, r, opts[k] === v ? 'pri' : ''); return [b, v]; }); };
   pick('Velocità del testo', 'txt', [['Lenta', 0], ['Normale', 1], ['Veloce', 2], ['Subito', 3]]); pick('Scosse dello schermo', 'shake', [['Sì', 1], ['Ridotte', .4], ['No', 0]], () => g.shakeK = opts.shake); pick('Colpi finali e combo', 'anim', [['Animazioni complete', 1], ['Brevi', 0]]); pick('Grafica', 'g3', [['3D', 1], ['2D', 0]], () => g.grafica()); pick('Qualità grafica', 'q', [['Leggera', 1], ['Media', 2], ['Alta', 3]], () => { g.autoK = 3; g.quality(); });
+  if (Object.keys(ANIME).length) { pick('Ritratti', 'ritratti', [['Classici', 0], ['Anime', 1]]); el('p', '', 'Chi non ha ancora la versione anime resta con il ritratto classico.', s); }
   if (S.map && g.mode !== 'title') { el('p', '', 'Difficoltà di questa partita', s); const r = el('div', 'row', '', s), n = el('p', '', '', s); const B = DIFF.map((d, i) => btn(d.n, () => { S.diff = i; upd(); }, r)); const upd = () => { B.forEach((b, i) => b.classList.toggle('pri', i === (S.diff ?? 1))); n.textContent = DIFF[S.diff ?? 1].d; }; upd(); }
   const r = el('div', 'row', '', s); r.style.marginTop = '14px'; if (document.documentElement.requestFullscreen) btn('Schermo intero', () => { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); }, r);
   if (S.map && g.mode !== 'title' && self === top) btn('Esporta salvataggio', () => { g.keep(); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: 'application/json' })); a.download = 'suikofantasy-salvataggio.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }, r);

@@ -18,7 +18,7 @@ Object.assign(STORY.names, { mela: 'Mela', milo: 'Milo', jun: 'Maestro Jun', val
 
 // ---------------------------------------------------------------- 1. Vostrad, dietro la tenda
 async function tenda(C) {
-  await palco(C, 'tenda'); await C.card('Il Valzer dei Cento Specchi', 'Capitolo 3 · Dieci settimane dopo', 3800); C.music('vostrad'); await C.fade(0, 1200);
+  await palco(C, 'tenda'); await C.racconto('dopo2'); await C.card('Il Valzer dei Cento Specchi', 'Capitolo 3 · Dieci settimane dopo', 3800); C.music('vostrad'); await C.fade(0, 1200);
   await D(C, `| Vostrad, capitale di Kharsa. Nella sala del trono fa così freddo che le parole si vedono.
     tribuno n| Maestà. Sono dieci settimane che parlo con una tenda.
     | Dietro la tenda di velluto c'è una sagoma seduta. Alta. Molto dritta.

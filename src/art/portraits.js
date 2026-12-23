@@ -3,6 +3,8 @@
 // ombre portate (frangia sul viso, mento sul collo) e controluce freddo a destra.
 import { ramp, css, hashStr, rng } from '../util.js';
 import { LOOKS } from '../data/looks.js';
+import { ANIME } from '../data/ritratti.js';
+import { opts } from '../state.js';
 const W = 360, H = 400, INK = '#2b1a30', X = 180;
 const mix = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k), sides = f => { f(-1); f(1); }, big0 = () => { const p = new Path2D(); p.rect(-80, -80, W + 160, H + 160); return p; };
 class Pen {
@@ -190,7 +192,16 @@ function robot(p, L, ex) {
   for (const [x, y] of [[98, 104], [262, 104], [96, 216], [264, 216]]) p.ell(x, y, 5, 5, '#e8c98a'); p.line('M150 214 h60', '#4a3324', 5); p.line('M106 206 q14 8 26 0', '#7a5030', 3);
 }
 const cache = new Map();
-export function portraitURL(n, ex = 'n') { const k = n + ex; if (!cache.has(k)) { cache.set(k, drawPortrait(n, ex, undefined, 2).toDataURL('image/webp', .9)); if (cache.size > 60) cache.delete(cache.keys().next().value); } return cache.get(k); }
+// Ritratti anime, scelti nelle Opzioni: chi non ne ha uno, o se il file non arriva, resta con quello disegnato qui
+const UMORI = { f: 'sorriso', r: 'sorriso', g: 'sorriso', t: 'triste', s: 'sorpreso', a: 'arrabbiato', c: 'chiusi' }, pronti = new Set();
+function anime(n, ex) {
+  const L = opts.ritratti ? ANIME[n] : null; if (!L) return null; const via = u => `ritratti/${n}${u ? '_' + u : ''}.webp`;
+  if (!pronti.has(n)) { pronti.add(n); for (const u of L) new Image().src = via(u); }
+  return via(L.includes(UMORI[ex]) ? UMORI[ex] : '');
+}
+addEventListener('error', e => { const m = e.target.tagName === 'IMG' && /ritratti\/([A-Za-z0-9]+)(?:_[a-z]+)?\.webp$/.exec(e.target.src); if (m) e.target.src = disegnato(m[1]); }, true);
+export const portraitURL = (n, ex = 'n') => anime(n, ex) || disegnato(n, ex);
+function disegnato(n, ex = 'n') { const k = n + ex; if (!cache.has(k)) { cache.set(k, drawPortrait(n, ex, undefined, 2).toDataURL('image/webp', .9)); if (cache.size > 60) cache.delete(cache.keys().next().value); } return cache.get(k); }
 // Ritratti piccoli per gli elenchi del Diario: restano in memoria tutti
 const mini = new Map();
-export function miniatura(n) { if (!mini.has(n)) mini.set(n, drawPortrait(n, 'n', undefined, .6).toDataURL('image/webp', .85)); return mini.get(n); }
+export function miniatura(n) { const a = anime(n, 'n'); if (a) return a; if (!mini.has(n)) mini.set(n, drawPortrait(n, 'n', undefined, .6).toDataURL('image/webp', .85)); return mini.get(n); }

@@ -27,7 +27,7 @@ Object.assign(STORY.names, { telaio: 'Il Telaio', arenU: 'Un uomo', arenP: 'Un u
 
 // ---------------------------------------------------------------- 1. Il rintocco
 async function rintocco(C) {
-  await palco(C, 'rintocco'); await C.card('La centesima campana', 'Capitolo 5 · Il primo giorno di primavera, di nuovo', 3800); C.music('memoria'); C.sfx('bell'); C.post('wave', .5); await C.fade(0, 1200); C.post('wave', 0);
+  await palco(C, 'rintocco'); await C.racconto('dopo4'); await C.card('La centesima campana', 'Capitolo 5 · Il primo giorno di primavera, di nuovo', 3800); C.music('memoria'); C.sfx('bell'); C.post('wave', .5); await C.fade(0, 1200); C.post('wave', 0);
   await D(C, `| L'ultimo rintocco non finisce. Si assottiglia, come un filo, e resta teso sopra le teste di tutti.
     | Davanti alla stele la cascata è ferma. Poi, con calma, comincia a salire.
     fosco s| La torta. La torta è di nuovo farina.

@@ -35,6 +35,7 @@ import { Input, initInput } from './input.js';
 import { ui, el, auto } from './ui.js';
 import { Audio } from './audio.js';
 import { openMenu, menuOpen, openShop, opzioni } from './menu.js';
+import { racconta, atlante, attivo } from './quadri.js';
 import { T, wait, clamp } from './util.js';
 const $ = s => document.querySelector(s);
 const g = { mode: 'title', shakeK: opts.shake, autoK: 3, r: null, atlas: null, world: null, battleV: null, fadeV: 1, icons: {} };
@@ -73,15 +74,15 @@ function title() {
   const a = peek('auto'), s = peek('1'); const B = (n, f) => { const b = el('button', 'win', n, m); b.onclick = () => { Audio.sfx('ok'); f(); }; };
   const go = async f => { m.style.pointerEvents = 'none'; await g.fade(1, 600); t.remove(); g.titleS.free(); g.titleS = null; g.mode = 'world'; f(); };
   const resume = slot => go(async () => { load(slot); g.world.enter(S.map, S.x, S.y, S.dir); if (!g.world.lock) ui.showHud(true); g.fade(0, 500); });
-  if (a) B('Continua', () => resume('auto')); B('Nuova partita', async () => { if (a && await ui.choose('Iniziare da capo? Il salvataggio automatico verrà sostituito.', ['Annulla', 'Inizia da capo']) === 0) return; go(() => begin()); }); if (nuovaPiu()) B('Nuova partita +', async () => { if (await ui.choose('Si ricomincia dall\'inizio con livelli, armi, corone e oggetti dell\'ultima partita finita. Anche i nemici saranno più forti.' + (a ? ' Il salvataggio automatico verrà sostituito.' : ''), ['Annulla', 'Ricomincia']) === 0) return; go(() => begin(1)); }); if (s) B('Carica', () => resume('1')); B('Opzioni', () => { const o = el('div', '#menu', '', ui.root); o.style.zIndex = 80; const n = el('nav', '', '<span style="flex:1"></span>', o); const x = el('button', 'x', 'Chiudi', n); const q = el('main', '', '', o); opzioni(g, q); x.onclick = () => o.remove(); });
+  if (a) B('Continua', () => resume('auto')); B('Nuova partita', async () => { if (a && await ui.choose('Iniziare da capo? Il salvataggio automatico verrà sostituito.', ['Annulla', 'Inizia da capo']) === 0) return; go(() => begin()); }); if (nuovaPiu()) B('Nuova partita +', async () => { if (await ui.choose('Si ricomincia dall\'inizio con livelli, armi, corone e oggetti dell\'ultima partita finita. Anche i nemici saranno più forti.' + (a ? ' Il salvataggio automatico verrà sostituito.' : ''), ['Annulla', 'Ricomincia']) === 0) return; go(() => begin(1)); }); if (s) B('Carica', () => resume('1')); B('Introduzione', async () => { await racconta('intro'); Audio.music('titolo'); }); B('Opzioni', () => { const o = el('div', '#menu', '', ui.root); o.style.zIndex = 80; const n = el('nav', '', '<span style="flex:1"></span>', o); const x = el('button', 'x', 'Chiudi', n); const q = el('main', '', '', o); opzioni(g, q); x.onclick = () => o.remove(); });
 }
-async function begin(piu) { g.mode = 'world'; ui.log.length = ui.vicini.length = 0; newGame(); if (piu) nuovaPiu(1); await wait(0); S.diff = await ui.choose('Scegli la difficoltà. Potrai cambiarla quando vuoi dal menu, alla voce Opzioni.', DIFF.map(d => `${d.n}. ${d.d}`)); addMember('aren', 1); g.world.enter('torre', 12, 15, 'up', true); return g.world.run(piu ? async C => { await prologoPiu(C); await STORY.intro(C); } : STORY.intro); }
+async function begin(piu) { g.mode = 'world'; ui.log.length = ui.vicini.length = 0; newGame(); if (piu) nuovaPiu(1); await wait(0); S.diff = await ui.choose('Scegli la difficoltà. Potrai cambiarla quando vuoi dal menu, alla voce Opzioni.', DIFF.map(d => `${d.n}. ${d.d}`)); addMember('aren', 1); await racconta('intro'); g.world.enter('torre', 12, 15, 'up', true); return g.world.run(piu ? async C => { await prologoPiu(C); await STORY.intro(C); } : STORY.intro); }
 g.begin = begin;
 // --- ciclo ---
 let last = 0, slow = 0, seen = 0;
 function frame(t) {
-  requestAnimationFrame(frame); const raw = (t - last) / 1000; last = t; const dt = clamp(raw, 0, .05); g.tick(dt, true);
-  if (raw < .2) { seen++; slow = slow * .97 + raw * .03; if (seen > 150 && slow > .027 && g.autoK > 1 && !auto.on) { g.autoK = Math.min(g.autoK, g.r.k) - 1; g.autoK = Math.max(1, g.autoK); g.quality(); seen = 0; slow = .016; } }
+  requestAnimationFrame(frame); const raw = (t - last) / 1000; last = t; const dt = clamp(raw, 0, .05); g.tick(dt, !attivo);
+  if (raw < .2 && !attivo) { seen++; slow = slow * .97 + raw * .03; if (seen > 150 && slow > .027 && g.autoK > 1 && !auto.on) { g.autoK = Math.min(g.autoK, g.r.k) - 1; g.autoK = Math.max(1, g.autoK); g.quality(); seen = 0; slow = .016; } }
 }
 g.tick = (dt, draw) => {
   const r = g.r, p = r.post; r.time += dt; if (p.flash > 0) p.flash = Math.max(0, p.flash - dt * 2.6); if (g.fd) { const f = g.fd; f.t += dt; const k = clamp(f.t / f.d); p.fade[3] = f.a + (f.v - f.a) * k; if (k >= 1) { g.fd = null; f.res(); } }
@@ -91,7 +92,7 @@ g.tick = (dt, draw) => {
 async function start() {
   const bar = $('#carica .barra i'), msg = $('#carica p'); let r; try { r = g.r = new Renderer($('#gioco')); } catch (e) { console.error(e); msg.textContent = 'Questo browser non supporta WebGL 2, che serve per la grafica del gioco. Prova con una versione recente di Chrome, Firefox o Safari.'; return; }
   r.post = Object.assign({ fade: [0, 0, 0, 1], sepia: 0, wave: 0, flash: 0 }, r.post, { fade: [0, 0, 0, 1] }); g.quality(); g.atlas = await buildAtlas(k => { bar.style.width = k * 100 + '%'; }); g.atlas.tex = r.makeTex(g.atlas.s, g.atlas.s, g.atlas.c, g.atlas.n);
-  ui.init(); await g.grafica(); initInput($('#gioco'), ui.pad); g.world = new World(g); Input.onOk = g.okFn; Input.onMenu = g.menuFn; Input.tap = (x, y) => { if (g.battleV) g.battleV.tap(x, y); else if (g.mode === 'world') g.world.tap(x, y); }; ui.act.onclick = g.okFn; ui.bmenu.onclick = g.menuFn;
+  atlante(g.atlas); ui.init(); await g.grafica(); initInput($('#gioco'), ui.pad); g.world = new World(g); Input.onOk = g.okFn; Input.onMenu = g.menuFn; Input.tap = (x, y) => { if (g.battleV) g.battleV.tap(x, y); else if (g.mode === 'world') g.world.tap(x, y); }; ui.act.onclick = g.okFn; ui.bmenu.onclick = g.menuFn;
   const wake = () => Audio.init(); for (const e of ['pointerdown', 'pointerup', 'keydown', 'touchend']) addEventListener(e, wake, { capture: true, passive: true });
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { r.resize(); g.world.stage && g.world.snap(); }, 120); }); addEventListener('contextmenu', e => e.preventDefault());
   $('#gioco').addEventListener('webglcontextlost', e => { e.preventDefault(); ui.toast('Ricarico la grafica…'); setTimeout(() => location.reload(), 800); });

@@ -108,7 +108,7 @@ zone('portoventa', { x: 18, y: 14, w: 16, h: 9, if: () => !F('foscoVisto'), run:
 
 // --- Dal capitolo 1 al capitolo 2 ---
 export async function capitolo2(C) {
-  C.scene(); await C.fade(1, 500); await C.card('La Rocca Sommersa', 'Capitolo 2 · Tre settimane dopo', 3800);
+  C.scene(); await C.fade(1, 500); await C.racconto('dopo1'); await C.card('La Rocca Sommersa', 'Capitolo 2 · Tre settimane dopo', 3800);
   // Punto di vista: chi è rimasto dall'altra parte del fiume
   C.goto('ufficio', 6.5, 8, 'up'); C.W.hero.hidden = true; for (const e of C.W.ents) if (e.fol) e.hidden = true; C.remove('ilaria'); const i = C.spawn('ilaria', 6.5, 3.2, 'down'); void i; C.music('triste'); C.scene(); await C.cam(6.5, 4.4, 0); await C.fade(0, 1200);
   await D(C, `| Forte Falco. Le brande vuote sono quaranta, adesso. Nessuno ha ancora avuto il coraggio di piegare le coperte.\n| La capitana Ilaria Vesk muove un pezzo, gira la scacchiera, ci pensa.`); C.spawn('soldato', 6.5, 7.6, 'up'); await C.walk('soldato', 6.5, 5.6, 50);

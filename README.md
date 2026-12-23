@@ -18,7 +18,8 @@ Grafica, musica ed effetti sono originali. La grafica e gli effetti sonori vengo
 - **Duelli:** ascolta la frase dell'avversario, che tradisce la prossima mossa.
 - **Rileggi:** durante i dialoghi il pulsante Rileggi mostra le ultime battute.
 - **Mappa delle scelte:** nel Diario ricorda le decisioni prese. Quelle non ancora viste restano nascoste.
-- **Diario:** si riempie giocando. Personaggi raccoglie una scheda per chi hai incontrato, Il mondo i luoghi, i popoli e le parole importanti, Lettere i trenta fogli nascosti nelle mappe. Un punto arancione sul menu avvisa quando c'è qualcosa di nuovo. I salvataggi di prima recuperano le voci dei capitoli già giocati, e le lettere dei posti in cui non si torna finiscono nella cesta alla Rocca.
+- **Diario:** si riempie giocando. Personaggi raccoglie una scheda per chi hai incontrato, Il mondo i luoghi, i popoli e le parole importanti, Mappe la carta della Marca con i luoghi già visti e la pianta di ognuno, Lettere i trenta fogli nascosti nelle mappe. Un punto arancione sul menu avvisa quando c'è qualcosa di nuovo. I salvataggi di prima recuperano le voci dei capitoli già giocati, e le lettere dei posti in cui non si torna finiscono nella cesta alla Rocca.
+- **Introduzione e intermezzi:** quadri illustrati all'inizio e fra un capitolo e l'altro. Si possono saltare, e rivedere dal titolo o dal Diario, alla voce Storia.
 - **Chi e dove:** dentro Rileggi, spiega chi sta parlando e il posto in cui sei.
 - **Nuova partita +:** compare nella schermata del titolo dopo il primo finale. Si riparte con livelli, armi, corone e oggetti, e i nemici crescono di conseguenza.
 - **Salvataggi:** il gioco salva da solo a ogni cambio di zona. I cristalli dorati curano il gruppo e salvano. Da Menu, Opzioni puoi esportare il salvataggio.
@@ -33,7 +34,7 @@ Poi apri `http://localhost:8123`. Serve un browser con WebGL 2.
 
 ## Prova automatica
 
-`node test/partita.cjs 0` (richiede Playwright e il server avviato) gioca tutti e cinque i capitoli. Il numero indica quale risposta scegliere nelle decisioni. `node test/diario.cjs` controlla le voci del Diario e che ogni lettera si possa raggiungere.
+`node test/partita.cjs 0` (richiede Playwright e il server avviato) gioca tutti e cinque i capitoli. Il numero indica quale risposta scegliere nelle decisioni. `node test/diario.cjs` controlla le voci del Diario e che ogni lettera si possa raggiungere. `node test/racconti.cjs` controlla introduzione, intermezzi e mappe.
 
 > Attenzione: in `src/data/` i file `story*.js`, `scene*.js`, `chats*.js`, `finali.js` e `scelte.js` contengono tutta la trama.
 
