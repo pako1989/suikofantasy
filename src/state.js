@@ -4,7 +4,7 @@ export const S = {};
 export const VERSION = 1;
 export function newGame() {
   for (const k in S) delete S[k];
-  Object.assign(S, { v: VERSION, map: 'ufficio', x: 0, y: 0, dir: 'down', flags: {}, party: [], roster: {}, items: { pozione: 4, tisana: 1 }, gold: 80, time: 0, chests: {}, met: {}, obj: '' });
+  Object.assign(S, { v: VERSION, map: 'ufficio', x: 0, y: 0, dir: 'down', flags: {}, party: [], roster: {}, items: { pozione: 4, tisana: 1 }, gold: 80, time: 0, chests: {}, met: {}, bond: {}, chat: {}, diff: 1, obj: '' });
 }
 export function addMember(id, lv) { if (S.roster[id]) return; const avg = S.party.length ? Math.round(S.party.reduce((a, k) => a + S.roster[k].lv, 0) / S.party.length) : 1; const m = S.roster[id] = { lv: lv || avg, xp: 0, wl: 1, arm: null, acc: null, ps: 20 }; const s = stats(id); m.pv = s.pv; m.pe = s.pe; if (S.party.length < 4) S.party.push(id); }
 export function stats(id) {
@@ -25,5 +25,8 @@ const KEY = n => 'suikofantasy.' + n;
 export function save(slot = 'auto') { S.when = Date.now(); const d = JSON.stringify(S), old = store.get(KEY(slot)); if (old) store.set(KEY(slot) + '.bak', old); return store.set(KEY(slot), d); }
 export function peek(slot) { for (const k of [KEY(slot), KEY(slot) + '.bak']) { try { const d = JSON.parse(store.get(k)); if (d && d.v && d.v <= VERSION && d.roster && d.map) return d; } catch { /* prova la copia */ } } return null; }
 export function load(slot) { const d = peek(slot); if (!d) return false; for (const k in S) delete S[k]; Object.assign(S, d); return true; }
-export const opts = Object.assign({ mus: .7, sfx: .8, txt: 1, shake: 1, q: 3 }, JSON.parse(store.get(KEY('opzioni')) || '{}'));
+export const opts = Object.assign({ mus: .7, sfx: .8, txt: 1, shake: 1, q: 3, anim: 1 }, JSON.parse(store.get(KEY('opzioni')) || '{}'));
+// Difficoltà scelta per questa partita: moltiplica i PV dei nemici e i danni che fanno. I salvataggi precedenti valgono Normale.
+export const DIFF = [{ n: 'Storia', pv: .75, dmg: .55, d: 'Scontri leggeri, per chi vuole godersi il racconto.' }, { n: 'Normale', pv: 1, dmg: 1, d: 'La sfida pensata per il gioco.' }, { n: 'Difficile', pv: 1.2, dmg: 1.12, d: 'Nemici resistenti e colpi pesanti: posizioni e combo contano.' }];
+export const diff = () => DIFF[S.diff ?? 1] || DIFF[1];
 export const saveOpts = () => store.set(KEY('opzioni'), JSON.stringify(opts));

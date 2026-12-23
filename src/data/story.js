@@ -4,7 +4,7 @@
 import { S } from '../state.js';
 import { T } from '../util.js';
 const F = k => !!S.flags[k], set = (k, v = true) => { S.flags[k] = v; };
-const D = async (C, txt, o = {}) => { for (const raw of txt.split('\n')) { const l = raw.trim(); if (!l) continue; const i = l.indexOf('|'), h = l.slice(0, i).trim(), t = l.slice(i + 1).trim(); if (!h) { await C.narr(t); continue; } const [who, ex = 'n'] = h.split(/\s+/); await C.say(who, t, ex, o[who] || {}); } };
+export const D = async (C, txt, o = {}) => { for (const raw of txt.split('\n')) { const l = raw.trim(); if (!l) continue; const i = l.indexOf('|'), h = l.slice(0, i).trim(), t = l.slice(i + 1).trim(); if (!h) { await C.narr(t); continue; } const [who, ex = 'n'] = h.split(/\s+/); await C.say(who, t, ex, o[who] || {}); } };
 const talk = (txt, o) => async C => D(C, typeof txt === 'function' ? txt() : txt, o);
 // Battute che cambiano ogni volta che riparli con la stessa persona
 const turns = (id, ...L) => async C => { const n = S.met[id] || 0; S.met[id] = Math.min(L.length - 1, n + 1); await D(C, L[Math.min(n, L.length - 1)]); };

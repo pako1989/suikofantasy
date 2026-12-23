@@ -9,7 +9,7 @@ import { Duel } from './duel.js';
 import { MAPS } from './data/maps.js';
 import { FIGHTS, ENEMIES } from './data/chars.js';
 import { STORY } from './data/story.js';
-import { S, newGame, addMember, load, peek, save, opts, healAll } from './state.js';
+import { S, newGame, addMember, load, peek, save, opts, healAll, DIFF } from './state.js';
 import { Input, initInput } from './input.js';
 import { ui, el, auto } from './ui.js';
 import { Audio } from './audio.js';
@@ -29,7 +29,7 @@ g.battle = async (id, o = {}) => {
   for (;;) {
     if (!o.quick) await g.fade(1, 260); const b = g.battleV = new Battle(g, id, o); g.mode = 'battle'; Input.on = false; ui.showHud(false); ui.bars(false); const r = await b.start(); 
     if (r === 'lose' && !o.noretry) {
-      await g.fade(1, 500); const n = auto.on ? 0 : await ui.choose('Il gruppo è caduto.', ['Riprova lo scontro', 'Torna al titolo']); auto.lose?.(id); if (n === 1) { location.reload(); return new Promise(() => {}); } const [ro, it, go] = JSON.parse(snap); S.roster = ro; S.items = it; S.gold = go; healAll(); continue;
+      await g.fade(1, 500); const easy = (S.diff ?? 1) > 0, L = ['Riprova lo scontro', 'Torna al titolo']; if (easy) L.push(`Riprova in modalità ${DIFF[S.diff - 1 || 0].n}`); const n = auto.on ? 0 : await ui.choose('Il gruppo è caduto.', L); if (n === 2) S.diff = (S.diff ?? 1) - 1; auto.lose?.(id); if (n === 1) { location.reload(); return new Promise(() => {}); } const [ro, it, go] = JSON.parse(snap); S.roster = ro; S.items = it; S.gold = go; healAll(); continue;
     }
     g.mode = 'world'; g.battleV = null; await g.fade(1, 200); if (!o.story) await g.fade(0, 280); return r;
   }
@@ -49,7 +49,7 @@ function title() {
   const resume = slot => go(async () => { load(slot); g.world.enter(S.map, S.x, S.y, S.dir); if (!g.world.lock) ui.showHud(true); g.fade(0, 500); });
   if (a) B('Continua', () => resume('auto')); B('Nuova partita', async () => { if (a && await ui.choose('Iniziare da capo? Il salvataggio automatico verrà sostituito.', ['Annulla', 'Inizia da capo']) === 0) return; go(() => begin()); }); if (s) B('Carica', () => resume('1')); B('Opzioni', () => { const o = el('div', '#menu', '', ui.root); o.style.zIndex = 80; const n = el('nav', '', '<span style="flex:1"></span>', o); const x = el('button', 'x', 'Chiudi', n); const q = el('main', '', '', o); opzioni(g, q); x.onclick = () => o.remove(); });
 }
-function begin() { g.mode = 'world'; newGame(); addMember('aren', 1); g.world.enter('torre', 12, 15, 'up', true); return g.world.run(STORY.intro); }
+async function begin() { g.mode = 'world'; newGame(); await wait(0); S.diff = await ui.choose('Scegli la difficoltà. Potrai cambiarla quando vuoi dal menu, alla voce Opzioni.', DIFF.map(d => `${d.n}. ${d.d}`)); addMember('aren', 1); g.world.enter('torre', 12, 15, 'up', true); return g.world.run(STORY.intro); }
 g.begin = begin;
 // --- ciclo ---
 let last = 0, slow = 0, seen = 0;
