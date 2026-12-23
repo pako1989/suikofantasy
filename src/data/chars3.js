@@ -48,7 +48,7 @@ Object.assign(ENEMIES, {
   ecoG: { name: 'Eco Affamata', spr: 'eco', fly: 1, lv: 14, pv: 270, atk: 40, dif: 24, mag: 74, res: 48, vel: 16, mov: 3, rng: 3, magA: 1, xp: 160, gold: 60, sk: [['lamento', .45]], weak: 'tempo', drop: ['tisana2', .2] },
   riflesso: { name: 'Riflesso', look: 'riflesso', lv: 17, pv: 330, atk: 78, dif: 30, mag: 70, res: 38, vel: 18, mov: 4, rng: 2, xp: 170, gold: 0, sk: [['scheggia', .4]], weak: 'terra', drop: ['tisana3', .15] },
   inquisitrice: { name: 'Inquisitrice Vohl', look: 'selene', boss: 1, lv: 17, pv: 3200, atk: 71, dif: 40, mag: 68, res: 42, vel: 19, mov: 4, rng: 2, xp: 1100, gold: 0, sk: [['condanna', .35], ['inchino', .4], ['gelo3', .25]], weak: 'fuoco' },
-  cerimoniera: { name: 'La Cerimoniera', spr: 'cerimoniera', boss: 1, big: 1, lv: 19, pv: 4700, atk: 74, dif: 38, mag: 68, res: 38, vel: 17, mov: 3, rng: 2, xp: 1700, gold: 1500, sk: [['terzopasso', .36], ['invito', .3], ['giro', .5]], weak: 'terra', drop: ['scheggiaS', 1] },
+  cerimoniera: { name: 'La Cerimoniera', spr: 'cerimoniera', boss: 1, big: 1, lv: 19, pv: 3400, atk: 74, dif: 38, mag: 68, res: 38, vel: 17, mov: 3, rng: 2, xp: 1700, gold: 1500, sk: [['terzopasso', .36], ['invito', .3], ['giro', .5]], weak: 'terra', drop: ['scheggiaS', 1] },
 });
 Object.assign(FIGHTS, {
   nave: { arena: 'neve', foes: [['ecoG', 6, 1], ['ecoG', 6, 4], ['cervo', 7, 2]], noflee: 1 }, vostrad1: { arena: 'ferro', foes: [['guardiaV', 5, 1], ['guardiaV', 5, 4], ['gelatore', 7, 3]], noflee: 1 }, vostrad2: { arena: 'caldaie', foes: [['corazza', 6, 2], ['gelatore', 7, 0], ['gelatore', 7, 5]] },

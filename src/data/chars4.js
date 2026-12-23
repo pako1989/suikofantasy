@@ -36,14 +36,14 @@ Object.assign(ITEMS, {
   piccoloCoro: { name: 'Piccolo Coro', slot: 'acc', mod: { mag: 14, atk: 14, res: 10 }, price: 0, d: 'Attacco e Magia +14, Resistenza +10. Nove voci che hanno detto sì.' }, foglia4: { name: 'Foglia di Vetro', slot: 'acc', mod: { mag: 12, pv: 160 }, price: 0, d: 'Magia +12, PV massimi +160. Quando c\'è vento racconta.' },
 });
 Object.assign(ENEMIES, {
-  commissario: { name: 'Commissario', look: 'commissario', lv: 20, pv: 620, atk: 74, dif: 44, mag: 92, res: 44, vel: 15, mov: 3, rng: 4, magA: 1, xp: 300, gold: 220, sk: [['editto', .5]], weak: 'fuoco', drop: ['tisana3', .3] },
-  reclutaK: { name: 'Lanciere della Commissione', look: 'recluta', lv: 20, pv: 540, atk: 98, dif: 48, mag: 26, res: 34, vel: 17, mov: 4, rng: 2, xp: 270, gold: 150, sk: [['fendin', .35]], weak: 'vento', drop: ['pozione4', .2] },
-  reclutaV: { name: 'Balestriera della Commissione', look: 'recluta2', lv: 20, pv: 460, atk: 96, dif: 40, mag: 26, res: 36, vel: 19, mov: 4, rng: 5, xp: 270, gold: 160, sk: [['tiro', .4]], weak: 'terra', drop: ['bomba2', .25] },
-  cervoV: { name: 'Cervo di Vetro', spr: 'cervoV', lv: 21, pv: 640, atk: 100, dif: 44, mag: 50, res: 40, vel: 18, mov: 5, rng: 1, xp: 310, gold: 0, sk: [['incorna', .45]], weak: 'terra', drop: ['pozione4', .25] },
-  ecoV: { name: 'Eco che Cerca', spr: 'eco', fly: 1, lv: 21, pv: 430, atk: 44, dif: 32, mag: 94, res: 54, vel: 19, mov: 3, rng: 4, magA: 1, xp: 300, gold: 0, sk: [['richiamo', .4], ['benda', .2]], weak: 'tempo', drop: ['tisana3', .25] },
-  vetroso: { name: 'Quasi Qualcuno', look: 'vetroso', lv: 22, pv: 560, atk: 100, dif: 40, mag: 88, res: 44, vel: 20, mov: 4, rng: 2, xp: 330, gold: 0, sk: [['scheggia', .35], ['richiamo', .2]], weak: 'fuoco', drop: ['tisana3', .2] },
-  ilaria4: { name: 'Capitana Ilaria', look: 'ilaria', boss: 1, lv: 23, pv: 5800, atk: 98, dif: 50, mag: 90, res: 48, vel: 22, mov: 5, rng: 2, xp: 2200, gold: 0, sk: [['rogo', .24], ['margine', .34], ['ultimalezione', .4]], weak: 'tempo' },
-  coro: { name: 'Il Coro di Vetro', spr: 'coro', boss: 1, big: 1, lv: 24, pv: 8200, atk: 100, dif: 48, mag: 92, res: 46, vel: 18, mov: 2, rng: 2, xp: 3000, gold: 0, sk: [['ancoraV', .34], ['ninnav', .32], ['mani', .5]], weak: 'terra', drop: ['foglia4', 1] },
+  commissario: { name: 'Commissario', look: 'commissario', lv: 20, pv: 620, atk: 83, dif: 44, mag: 103, res: 44, vel: 15, mov: 3, rng: 4, magA: 1, xp: 300, gold: 220, sk: [['editto', .5]], weak: 'fuoco', drop: ['tisana3', .3] },
+  reclutaK: { name: 'Lanciere della Commissione', look: 'recluta', lv: 20, pv: 540, atk: 110, dif: 48, mag: 29, res: 34, vel: 17, mov: 4, rng: 2, xp: 270, gold: 150, sk: [['fendin', .35]], weak: 'vento', drop: ['pozione4', .2] },
+  reclutaV: { name: 'Balestriera della Commissione', look: 'recluta2', lv: 20, pv: 460, atk: 108, dif: 40, mag: 29, res: 36, vel: 19, mov: 4, rng: 5, xp: 270, gold: 160, sk: [['tiro', .4]], weak: 'terra', drop: ['bomba2', .25] },
+  cervoV: { name: 'Cervo di Vetro', spr: 'cervoV', lv: 21, pv: 640, atk: 112, dif: 44, mag: 56, res: 40, vel: 18, mov: 5, rng: 1, xp: 310, gold: 0, sk: [['incorna', .45]], weak: 'terra', drop: ['pozione4', .25] },
+  ecoV: { name: 'Eco che Cerca', spr: 'eco', fly: 1, lv: 21, pv: 430, atk: 49, dif: 32, mag: 105, res: 54, vel: 19, mov: 3, rng: 4, magA: 1, xp: 300, gold: 0, sk: [['richiamo', .4], ['benda', .2]], weak: 'tempo', drop: ['tisana3', .25] },
+  vetroso: { name: 'Quasi Qualcuno', look: 'vetroso', lv: 22, pv: 560, atk: 112, dif: 40, mag: 99, res: 44, vel: 20, mov: 4, rng: 2, xp: 330, gold: 0, sk: [['scheggia', .35], ['richiamo', .2]], weak: 'fuoco', drop: ['tisana3', .2] },
+  ilaria4: { name: 'Capitana Ilaria', look: 'ilaria', boss: 1, lv: 23, pv: 5000, atk: 104, dif: 50, mag: 90, res: 48, vel: 22, mov: 5, rng: 2, xp: 2200, gold: 0, sk: [['rogo', .24], ['margine', .34], ['ultimalezione', .4]], weak: 'tempo' },
+  coro: { name: 'Il Coro di Vetro', spr: 'coro', boss: 1, big: 1, lv: 24, pv: 5600, atk: 104, dif: 48, mag: 96, res: 46, vel: 18, mov: 2, rng: 2, xp: 3000, gold: 0, sk: [['ancoraV', .34], ['ninnav', .32], ['mani', .5]], weak: 'terra', drop: ['foglia4', 1] },
 });
 Object.assign(FIGHTS, {
   lume1: { arena: 'lume', foes: [['commissario', 7, 2], ['reclutaK', 5, 1], ['reclutaV', 7, 4]], noflee: 1 }, lume2: { arena: 'lume', foes: [['reclutaK', 5, 2], ['reclutaV', 7, 1], ['reclutaV', 7, 4]] }, bivio1: { arena: 'bivio', foes: [['reclutaK', 5, 1], ['reclutaK', 5, 4], ['commissario', 7, 3]] },

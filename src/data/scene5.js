@@ -51,7 +51,8 @@ STORY.dress = (m, W) => {
   if (m === 'scala') for (const [i, y] of [[1, 36.4], [2, 22.4], [3, 7.4]]) P(F('soglia' + i) ? 'portaBA' : 'portaB', 14.5, y, { id: 'soglia' + i });
 };
 STORY.music = m => m === 'rocca' && F('cap5') ? 'memoria' : m === 'ponteB' && F('casa5') && !F('vigilia') ? 'legame' : una.music(m);
-const POSTI = [[31, 15, 'down'], [34.6, 15, 'down'], [38.4, 15.4, 'left'], [39.6, 16.8, 'left'], [30.4, 20.4, 'up'], [32, 21, 'up'], [33.8, 20.6, 'up'], [35.6, 21.2, 'up'], [37.4, 20.6, 'up'], [39.2, 20.4, 'up'], [40.6, 18.8, 'left'], [41.4, 15.4, 'left'], [42.4, 16.8, 'left'], [43, 19.2, 'left'], [31.6, 22.8, 'up'], [38.4, 22.6, 'up']];
+// Un posto per ogni compagno fuori dal gruppo: se fossero meno, due finirebbero uno sopra l'altro
+const POSTI = [[31, 15, 'down'], [34.6, 15, 'down'], [38.4, 15.4, 'left'], [39.6, 16.8, 'left'], [30.4, 20.4, 'up'], [32, 21, 'up'], [33.8, 20.6, 'up'], [35.6, 21.2, 'up'], [37.4, 20.6, 'up'], [39.2, 20.4, 'up'], [40.6, 18.8, 'left'], [41.4, 15.4, 'left'], [42.4, 16.8, 'left'], [43, 19.2, 'left'], [31.6, 22.8, 'up'], [38.4, 22.6, 'up'], [29.2, 23.6, 'up'], [34, 23, 'up'], [36.2, 24, 'up'], [28.6, 18.2, 'right'], [40.6, 21.8, 'left']];
 const ECO = { celeste: [40.6, 10.6, 'left'], zaira: [21, 15, 'left'], kasimir: [22.4, 20.4, 'right'], selene: [33, 26, 'down'] }, ALTRI_ECHI = [[8, 23.4], [17, 25.4], [11, 28.6], [40, 24.4], [45.6, 20], [17.6, 9.6], [38, 27], [30, 25], [4, 14], [41, 12]];
 STORY.npcs = m => {
   if (zitti()) return []; let L = una.npcs(m); const N = (look, x, y, dir, tk, o = {}) => L.push({ look, x, y, dir, talk: typeof tk === 'string' ? talk(tk) : tk, ...o });
