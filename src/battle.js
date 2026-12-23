@@ -13,7 +13,7 @@ import { Input } from './input.js';
 const OX = 3.5, OY = 5; const cx = (u, x = u.x) => (OX + x + (u.big ? 1 : .5)) * T, cy = (u, y = u.y) => (OY + y + (u.big ? 1.9 : .82)) * T;
 export class Battle {
   constructor(g, id, o = {}) {
-    this.g = g; this.o = o; this.core = new Core(id, Math.random, o); this.f = this.core.f; this.stage = new Stage(g.r, g.atlas, ARENAS[this.f.arena]); this.fx = new Fx(g.r); this.t = 0; this.shake = 0; this.slow = 0; this.cam = { x: (OX + GW / 2) * T, y: (OY + 2.4) * T, z: 0 }; this.cam0 = { ...this.cam }; this.cells = []; this.flo = [];
+    this.g = g; this.o = o; this.core = new Core(id, Math.random, o); this.f = this.core.f; this.stage = new Stage(g.r, g.atlas, ARENAS[this.f.arena]); this.fx = new Fx(g.r); this.t = 0; for (const p of this.stage.props) { const e = g.atlas.get('o:' + p.k), low = (OY + GH) * T + 4; if (e && p.y > low - T && p.y - e.h < low) p.y = low + e.h + (p.y - low) * .5; } this.shake = 0; this.slow = 0; this.cam = { x: (OX + GW / 2) * T, y: (OY + 2.4) * T, z: 0 }; this.cam0 = { ...this.cam }; this.cells = []; this.flo = [];
     for (const u of this.core.units) { const v = u.v = { u, look: u.look, sp: null, fr: 'idle', flip: !!u.side, a: 1, fl: 0, z: 0, blob: u.big ? 96 : 26, an: Math.random() * 6 }; v.x = cx(u); v.y = cy(u); v.x0 = v.x; if (u.spr) v.cre = u.spr; v.fly = u.fly; v.x += u.side ? 90 : -90; v.in = 1; }
     this.ents = this.core.units.map(u => u.v); this.dom();
   }

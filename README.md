@@ -1,0 +1,33 @@
+# Suikofantasy: Il Centesimo Rintocco
+
+Un gioco di ruolo a turni in italiano, da giocare nel browser del telefono o del computer. Questa versione contiene il **capitolo 1**.
+
+Grafica, musica ed effetti sono originali e vengono generati dal codice all'avvio. Non servono installazioni né librerie.
+
+## Come si gioca
+
+| | Telefono | Tastiera |
+|---|---|---|
+| Muoversi | trascina il dito sullo schermo | frecce o WASD |
+| Parlare, aprire, confermare | pulsante in basso a destra, o tocco | Invio o Spazio |
+| Menu | pulsante in alto a destra | Esc |
+
+- **Combattimento:** tocca una casella azzurra per muoverti, poi scegli un'azione. In alto vedi l'ordine dei turni e i bonus: se il turno con il bonus è tuo, lo prendi tu.
+- **PE e PS:** le arti consumano PE e partono dopo una breve preparazione. Le tecniche consumano PS, che si caricano colpendo e venendo colpiti. A 100 PS si sblocca la Risonanza.
+- **Combo:** due compagni vicini con 30 PS a testa possono attaccare insieme.
+- **Duelli:** ascolta la frase dell'avversario, che tradisce la prossima mossa.
+- **Salvataggi:** il gioco salva da solo a ogni cambio di zona. I cristalli dorati curano il gruppo e salvano. Da Menu, Opzioni puoi esportare il salvataggio.
+
+## Avvio in locale
+
+```sh
+python3 -m http.server 8123
+```
+
+Poi apri `http://localhost:8123`. Serve un browser con WebGL 2.
+
+## Prova automatica
+
+`node test/partita.cjs 0` (richiede Playwright e il server avviato) gioca tutto il capitolo. Il numero indica quale risposta scegliere nelle decisioni.
+
+> Attenzione: `src/data/story.js` contiene tutta la trama.
