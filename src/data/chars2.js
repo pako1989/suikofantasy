@@ -44,16 +44,16 @@ Object.assign(ITEMS, {
   zuppa: { name: 'Zuppa della Casa', key: 1, d: 'Profuma di rosmarino e di sonno profondo.' }, alfiere: { name: 'Alfiere Nero', key: 1, d: 'Un pezzo degli scacchi di Ilaria. Consumato da una parte sola.' },
 });
 Object.assign(ENEMIES, {
-  lupoB: { name: 'Lupo di Vetro', spr: 'lupoB', lv: 9, pv: 230, atk: 58, dif: 22, mag: 27, res: 18, vel: 17, mov: 5, rng: 1, xp: 82, gold: 34, sk: [['morso', .35]], weak: 'fuoco', drop: ['pozione2', .25] },
-  civetta: { name: 'Civetta Brinata', spr: 'civetta', fly: 1, lv: 9, pv: 170, atk: 46, dif: 18, mag: 51, res: 28, vel: 19, mov: 5, rng: 3, magA: 1, xp: 78, gold: 32, sk: [['piumagelo', .4]], weak: 'vento', drop: ['tisana', .3] },
-  cervo: { name: 'Cervo di Cristallo', spr: 'cervo', lv: 10, pv: 340, atk: 65, dif: 28, mag: 40, res: 24, vel: 14, mov: 4, rng: 1, xp: 112, gold: 46, sk: [['corna', .4]], weak: 'fuoco', drop: ['tisana2', .15] },
-  segugio: { name: 'Segugio a Vapore', spr: 'segugio', lv: 10, pv: 250, atk: 62, dif: 30, mag: 24, res: 16, vel: 18, mov: 5, rng: 1, xp: 96, gold: 52, sk: [['morso', .25], ['vapore', .25]], weak: 'acqua', drop: ['grappa', .15] },
-  corazza: { name: 'Corazza Imperiale', spr: 'corazza', lv: 11, pv: 480, atk: 68, dif: 38, mag: 25, res: 18, vel: 10, mov: 3, rng: 1, xp: 170, gold: 95, sk: [['stantuffo', .35], ['vapore', .25]], weak: 'acqua', drop: ['pozione3', .3] },
-  mercenario: { name: 'Mercenario', look: 'mercenario', lv: 10, pv: 280, atk: 63, dif: 29, mag: 16, res: 20, vel: 14, mov: 4, rng: 2, xp: 100, gold: 70, sk: [['fendin', .35]], weak: 'fuoco', drop: ['pozione2', .35] },
-  tiratore: { name: 'Tiratore', look: 'tiratore', lv: 10, pv: 220, atk: 62, dif: 22, mag: 16, res: 20, vel: 16, mov: 3, rng: 5, xp: 96, gold: 66, sk: [['tiro', .35]], weak: 'terra', drop: ['pozione2', .3] },
-  carceriere: { name: 'Carceriere', look: 'carceriere', lv: 11, pv: 360, atk: 68, dif: 32, mag: 16, res: 18, vel: 11, mov: 3, rng: 1, xp: 118, gold: 80, sk: [['fendin', .3], ['ordine', .2]], weak: 'vento', drop: ['grappa', .2] },
+  lupoB: { name: 'Lupo di Vetro', spr: 'lupoB', lv: 9, pv: 245, atk: 61, dif: 22, mag: 27, res: 18, vel: 17, mov: 5, rng: 1, xp: 82, gold: 34, sk: [['morso', .35]], weak: 'fuoco', drop: ['pozione2', .25], branco: 'lupi', nota: 'Morde più forte se un altro lupo è già addosso al bersaglio.' },
+  civetta: { name: 'Civetta Brinata', spr: 'civetta', fly: 1, lv: 9, pv: 170, atk: 46, dif: 18, mag: 51, res: 28, vel: 19, mov: 5, rng: 3, magA: 1, xp: 78, gold: 32, sk: [['piumagelo', .4]], weak: 'vento', drop: ['tisana', .3], mira: 1, nota: 'Punta sempre chi ha meno vita.' },
+  cervo: { name: 'Cervo di Cristallo', spr: 'cervo', lv: 10, pv: 340, atk: 65, dif: 28, mag: 40, res: 24, vel: 14, mov: 4, rng: 1, xp: 112, gold: 46, sk: [['corna', .4]], weak: 'fuoco', drop: ['tisana2', .15], carica: 1, nota: 'Più rincorsa prende, più forte colpisce.' },
+  segugio: { name: 'Segugio a Vapore', spr: 'segugio', lv: 10, pv: 250, atk: 62, dif: 30, mag: 24, res: 16, vel: 18, mov: 5, rng: 1, xp: 96, gold: 52, sk: [['morso', .25], ['vapore', .25]], weak: 'acqua', drop: ['grappa', .15], branco: 'segugi', nota: 'Morde più forte se un altro segugio è già addosso al bersaglio.' },
+  corazza: { name: 'Corazza Imperiale', spr: 'corazza', lv: 11, pv: 480, atk: 68, dif: 38, mag: 25, res: 18, vel: 10, mov: 3, rng: 1, xp: 170, gold: 95, sk: [['stantuffo', .35], ['vapore', .25]], weak: 'acqua', drop: ['pozione3', .3], guardia: 1, nota: 'Fa da scudo ai compagni che le stanno accanto.' },
+  mercenario: { name: 'Mercenario', look: 'mercenario', lv: 10, pv: 280, atk: 63, dif: 29, mag: 16, res: 20, vel: 14, mov: 4, rng: 2, xp: 100, gold: 70, sk: [['fendin', .35]], weak: 'fuoco', drop: ['pozione2', .35], branco: 'mercenari', nota: 'Colpisce più forte in due contro uno.' },
+  tiratore: { name: 'Tiratore', look: 'tiratore', lv: 10, pv: 220, atk: 62, dif: 22, mag: 16, res: 20, vel: 16, mov: 3, rng: 5, xp: 96, gold: 66, sk: [['tiro', .35]], weak: 'terra', drop: ['pozione2', .3], mira: 1, nota: 'Punta sempre chi ha meno vita.' },
+  carceriere: { name: 'Carceriere', look: 'carceriere', lv: 11, pv: 360, atk: 68, dif: 32, mag: 16, res: 18, vel: 11, mov: 3, rng: 1, xp: 118, gold: 80, sk: [['fendin', .3], ['ordine', .2]], weak: 'vento', drop: ['grappa', .2], guardia: 1, nota: 'Protegge chi gli combatte accanto.' },
   esattore: { name: 'Esattore Cardo', look: 'gabelliere', boss: 1, lv: 12, pv: 1450, atk: 50, dif: 28, mag: 54, res: 30, vel: 16, mov: 3, rng: 4, magA: 1, xp: 420, gold: 400, sk: [['sigillo', .35], ['mora', .45]], weak: 'fuoco', drop: ['stivali', 1] },
-  lanciere2: { name: 'Lanciere d\'Inverno', look: 'imperiale', lv: 12, pv: 320, atk: 70, dif: 33, mag: 16, res: 22, vel: 15, mov: 4, rng: 2, xp: 132, gold: 72, sk: [['fendin', .35]], weak: 'fuoco', drop: ['pozione2', .35] },
+  lanciere2: { name: 'Lanciere d\'Inverno', look: 'imperiale', lv: 12, pv: 320, atk: 70, dif: 33, mag: 16, res: 22, vel: 15, mov: 4, rng: 2, xp: 132, gold: 72, sk: [['fendin', .35]], weak: 'fuoco', drop: ['pozione2', .35], carica: 1, nota: 'Più rincorsa prende, più forte colpisce.' },
   incendiario2: { name: 'Artigliere', look: 'magoimp', lv: 12, pv: 240, atk: 24, dif: 24, mag: 68, res: 34, vel: 13, mov: 3, rng: 4, magA: 1, xp: 138, gold: 78, sk: [['palla', .6]], weak: 'acqua', drop: ['tisana2', .25] },
   mietitore: { name: 'Mietitore', spr: 'mietitore', boss: 1, big: 1, lv: 14, pv: 3720, atk: 78, dif: 34, mag: 67, res: 26, vel: 15, mov: 2, rng: 2, xp: 900, gold: 700, sk: [['raccolto', .38], ['falciata', .5], ['pressione', .12]], weak: 'acqua', drop: ['pozione3', 1] },
 });
@@ -65,3 +65,13 @@ Object.assign(FIGHTS, {
   valico1: { arena: 'valico', foes: [['lanciere2', 5, 1], ['lanciere2', 5, 4], ['incendiario2', 7, 3]] }, valico2: { arena: 'valico', foes: [['corazza', 6, 2], ['segugio', 6, 5]] }, mietitore: { arena: 'valico', foes: [['mietitore', 6, 2]], music: 'mietitore', noflee: 1 },
   allena: { arena: 'neve', foes: [['mercenario', 6, 1], ['mercenario', 6, 4]], tut: 1 },
 });
+Object.assign(FIGHTS.branco, { fasi: [{ caduti: 1, sfx: 'quake', luce: [.6, .8, 1], dice: [['runa', 'Il grande è caduto. Adesso vengono i fratelli piccoli. Dalla parte del vento.']], foes: [['lupoB', 8, 0], ['lupoB', 8, 5]] }] });
+Object.assign(FIGHTS.trivella, { fasi: [{ caduti: 1, dice: [[null, 'La trivella sfiata. Una nube bollente copre la neve, e nella nube si accendono due occhi rossi.'], ['nives', 'Quanti cani hanno, questi?!']], foes: [['segugio', 8, 3]] }] });
+Object.assign(FIGHTS.cardo1, { fasi: [{ caduti: 2, sfx: 'no', dice: [['mercenario', 'Per questa paga non si muore!'], ['brando', 'Ragionevole.']], fugge: 'mercenario' }] });
+Object.assign(FIGHTS.cella2, { fasi: [{ caduti: 2, sfx: 'no', dice: [['ottavia', 'Il terzo sta cercando le chiavi. Non diteglielo: le ho io.']] }] });
+Object.assign(FIGHTS.esattore, { fasi: [
+  { at: .7, sfx: 'no', dice: [['esattore', 'Straordinari! Festivi! Rischio di lama! Tutto questo lo trattengo dalle vostre paghe!'], ['mercenario', '...Dalle nostre?']], fugge: 'mercenario' },
+  { at: .4, sfx: 'chest', luce: [1, .85, .3], dice: [['esattore', 'E va bene. Riscuoto di persona.'], ['fosco', 'Finalmente un lavoro onesto.']], buff: 'furia', sk: [['sigillo', .5], ['mora', .4]], foes: [['tiratore', 8, 5]] }] });
+Object.assign(FIGHTS.mietitore, { fasi: [
+  { at: .7, luce: [.75, .5, 1], dice: [[null, 'Le lame rallentano, si fermano, ripartono al contrario. Dalla gabbia esce un suono che somiglia a molte voci.'], ['ottavia', 'Ha cambiato giro. Adesso miete più spesso: state larghi, mai in due sulla stessa fila!']], sk: [['raccolto', .5], ['falciata', .5]] },
+  { at: .35, luce: [.6, .8, 1], dice: [[null, 'La gabbia del petto si apre di schianto. Le ecoliti brillano, scoperte.'], ['aren', 'Là dentro! Fateli uscire!']], mod: { dif: .55, res: .55, atk: 1.1 }, nota: 'La gabbia è aperta: ogni colpo fa molto più male.' }] });
