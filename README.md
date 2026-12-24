@@ -13,7 +13,7 @@ Grafica, musica ed effetti sono originali. La grafica e gli effetti sonori vengo
 | Menu | pulsante in alto a destra | Esc |
 
 - **Combattimento:** tocca una casella azzurra per muoverti, poi scegli un'azione. In alto vedi l'ordine dei turni e i bonus: se il turno con il bonus è tuo, lo prendi tu.
-- **Intenzioni:** sopra ogni nemico c'è chi vuole colpire e quanti danni farà. Se il bersaglio si allontana troppo o cade, il nemico cambia idea.
+- **Intenzioni:** sopra ogni nemico c'è chi vuole colpire. In Opzioni si possono vedere anche i danni e i nomi delle mosse, oppure nascondere tutto. Se il bersaglio si allontana troppo o cade, il nemico cambia idea.
 - **Guardia:** le tacche ai piedi di un nemico. Le tecniche e le arti ne tolgono una, i colpi normali solo se sono critici; il punto debole, le combo e le Risonanze una in più. Il colore dice il punto debole. Quando finiscono il nemico perde il turno, le arti che prepara si interrompono e subisce più danni finché non si riprende.
 - **Velocità:** il pulsante ×1 in alto a destra raddoppia la velocità delle battaglie. Si cambia anche in Opzioni.
 - **PE e PS:** le arti consumano PE e partono dopo una breve preparazione. Le tecniche consumano PS, che si caricano colpendo e venendo colpiti. A 100 PS si sblocca la Risonanza.
