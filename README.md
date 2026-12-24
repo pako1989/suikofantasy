@@ -13,6 +13,9 @@ Grafica, musica ed effetti sono originali. La grafica e gli effetti sonori vengo
 | Menu | pulsante in alto a destra | Esc |
 
 - **Combattimento:** tocca una casella azzurra per muoverti, poi scegli un'azione. In alto vedi l'ordine dei turni e i bonus: se il turno con il bonus è tuo, lo prendi tu.
+- **Intenzioni:** sopra ogni nemico c'è chi vuole colpire e quanti danni farà. Se il bersaglio si allontana troppo o cade, il nemico cambia idea.
+- **Guardia:** le tacche ai piedi di un nemico. Le tecniche e le arti ne tolgono una, i colpi normali solo se sono critici; il punto debole, le combo e le Risonanze una in più. Il colore dice il punto debole. Quando finiscono il nemico perde il turno, le arti che prepara si interrompono e subisce più danni finché non si riprende.
+- **Velocità:** il pulsante ×1 in alto a destra raddoppia la velocità delle battaglie. Si cambia anche in Opzioni.
 - **PE e PS:** le arti consumano PE e partono dopo una breve preparazione. Le tecniche consumano PS, che si caricano colpendo e venendo colpiti. A 100 PS si sblocca la Risonanza.
 - **Combo:** due compagni vicini con 30 PS a testa possono attaccare insieme.
 - **Duelli:** ascolta la frase dell'avversario, che tradisce la prossima mossa.
@@ -39,7 +42,7 @@ Poi apri `http://localhost:8123`. Serve un browser con WebGL 2.
 
 ## Prova automatica
 
-`node test/partita.cjs 0` (richiede Playwright e il server avviato) gioca tutti e cinque i capitoli. Il numero indica quale risposta scegliere nelle decisioni. `node test/diario.cjs` controlla le voci del Diario e che ogni lettera si possa raggiungere. `node test/racconti.cjs` controlla introduzione, intermezzi e mappe. `node test/capitana.cjs`, `node test/zaira.cjs`, `node test/nord.cjs` e `node test/primo.cjs` giocano le storie a parte con scelte diverse (con `vere` combattono anche gli scontri).
+`node test/partita.cjs 0` (richiede Playwright e il server avviato) gioca tutti e cinque i capitoli. Il numero indica quale risposta scegliere nelle decisioni. `node test/diario.cjs` controlla le voci del Diario e che ogni lettera si possa raggiungere. `node test/scontri.cjs` controlla le regole di battaglia in tutti gli scontri. `node test/racconti.cjs` controlla introduzione, intermezzi e mappe. `node test/capitana.cjs`, `node test/zaira.cjs`, `node test/nord.cjs` e `node test/primo.cjs` giocano le storie a parte con scelte diverse (con `vere` combattono anche gli scontri).
 
 > Attenzione: in `src/data/` i file `story*.js`, `scene*.js`, `chats*.js`, `chars*.js`, `maps*.js`, `racconti.js`, `finali.js` e `scelte.js` contengono tutta la trama.
 
