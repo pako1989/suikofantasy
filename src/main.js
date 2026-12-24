@@ -64,7 +64,10 @@ g.fade = (v, ms = 400) => { const f = g.r.post.fade, a = f[3]; if (!ms || auto.o
 g.flash = (v = .8) => { g.r.post.flash = Math.max(g.r.post.flash || 0, v * (opts.shake ? 1 : .3)); };
 g.foeSprite = f => { const e = ENEMIES[FIGHTS[f].foes[0][0]]; return e.spr ? { cre: e.spr, fly: e.fly } : { look: e.look }; };
 g.creIcon = k => { if (g.icons[k]) return g.icons[k]; const e = g.atlas.get(k + ':idle'), c = document.createElement('canvas'), n = Math.max(e.w, e.h); c.width = c.height = n; const x = c.getContext('2d'), im = x.createImageData(e.w, e.h), A = g.atlas; for (let y = 0; y < e.h; y++) im.data.set(A.c.subarray(((e.y + y) * A.s + e.x) * 4, ((e.y + y) * A.s + e.x + e.w) * 4), y * e.w * 4); x.putImageData(im, (n - e.w) >> 1, (n - e.h) >> 1); return g.icons[k] = c.toDataURL(); };
-g.keep = () => { const h = g.world.hero; S.x = h.x / T - .5; S.y = h.y / T - .8; };
+g.keep = () => { const h = g.world.hero; S.x = h.x / T - .5; S.y = h.y / T - .8; S.dir = h.dir === 'side' ? h.flip ? 'left' : 'right' : h.dir; };
+// Salvataggio automatico sul posto, quando si è liberi di muoversi: dopo ogni azione, dopo gli scontri e quando l'app passa in secondo piano
+g.fissa = () => { if (auto.on || g.mode !== 'world' || !g.world.hero || g.world.lock && !g.inMenu) return; g.keep(); save('auto'); };
+document.addEventListener('visibilitychange', () => { if (document.hidden) g.fissa(); }); addEventListener('pagehide', () => g.fissa());
 // Un combattimento. Nelle scene di storia la sconfitta permette di riprovare subito.
 g.battle = async (id, o = {}) => {
   const snap = JSON.stringify([S.roster, S.items, S.gold]);
@@ -81,7 +84,7 @@ g.shop = (id) => openShop(g, id);
 g.theEnd = () => { auto.end?.(); if (auto.on) return; location.reload(); };
 // --- comandi ---
 g.okFn = () => { if (g.mode === 'world' && !menuOpen()) g.world.ok(); };
-g.menuFn = async () => { if (menuOpen()) { if (!$('#scelte')) chiudiMenu(); return; } if (g.mode !== 'world') return; if (g.world.lock) return; g.world.lock++; ui.showHud(false); await openMenu(g); g.world.segnaDiario(); g.world.lock--; ui.showHud(true); };
+g.menuFn = async () => { if (menuOpen()) { if (!$('#scelte')) chiudiMenu(); return; } if (g.mode !== 'world') return; if (g.world.lock) return; g.world.lock++; ui.showHud(false); g.inMenu = 1; await openMenu(g); g.inMenu = 0; g.world.segnaDiario(); g.world.lock--; ui.showHud(true); };
 // Carica un altro salvataggio della stessa storia senza passare dal titolo. Il menu si è appena chiuso: si aspetta che lasci i comandi
 g.riprendi = async k => { const d = peek(k); if (!d) return; g.keep(); save('auto'); await wait(0); g.world.lock++; ui.showHud(false); await g.fade(1, 400); ui.log.length = ui.vicini.length = 0; const p = g.r.post; p.sepia = p.wave = 0; riprendi(k, d, 1); g.world.lock = 0; g.world.lastArea = null; g.world.enter(S.map, S.x, S.y, S.dir); if (!g.world.lock) ui.showHud(true); g.fade(0, 500); };
 // Il tasto Indietro del telefono chiude quello che è aperto; per uscire dal gioco va premuto due volte

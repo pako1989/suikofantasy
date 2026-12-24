@@ -52,7 +52,7 @@ Object.assign(ENEMIES, {
 });
 Object.assign(FIGHTS, {
   nave: { arena: 'neve', foes: [['ecoG', 6, 1], ['ecoG', 6, 4], ['cervo', 7, 2]], noflee: 1 }, vostrad1: { arena: 'ferro', foes: [['guardiaV', 5, 1], ['guardiaV', 5, 4], ['gelatore', 7, 3]], noflee: 1 }, vostrad2: { arena: 'caldaie', foes: [['corazza', 6, 2], ['gelatore', 7, 0], ['gelatore', 7, 5]] },
-  inquisitrice: { arena: 'ferro', foes: [['inquisitrice', 6, 2], ['guardiaV', 6, 0], ['guardiaV', 6, 5]], music: 'boss', noflee: 1, until: .3 }, trono1: { arena: 'caldaie', foes: [['guardiaV', 5, 2], ['guardiaV', 6, 4], ['gelatore', 7, 1], ['ecoG', 7, 5]], noflee: 1 },
+  inquisitrice: { arena: 'ferro', foes: [['inquisitrice', 6, 2], ['guardiaV', 6, 0], ['guardiaV', 6, 5]], music: 'boss', noflee: 1, until: .3 }, trono1: { arena: 'caldaie', lieve: .9, foes: [['guardiaV', 5, 2], ['guardiaV', 6, 4], ['gelatore', 7, 1], ['ecoG', 7, 5]], noflee: 1 },
   teatro1: { arena: 'teatro', foes: [['valletto', 5, 1], ['valletto', 5, 4], ['sicario', 7, 3]], noflee: 1 }, circo1: { arena: 'circo', foes: [['sicario', 7, 1], ['valletto', 5, 3], ['sicario', 7, 5]], noflee: 1 }, altariva1: { arena: 'altariva', foes: [['valletto', 6, 1], ['sicario', 7, 4]] },
   specchi1: { arena: 'specchi', foes: [['riflesso', 6, 1], ['riflesso', 6, 4], ['riflesso', 7, 2]] }, cerimoniera: { arena: 'specchi', foes: [['cerimoniera', 6, 2], ['riflesso', 5, 0], ['riflesso', 5, 5]], music: 'cerimoniera', noflee: 1 },
 });
