@@ -10,7 +10,7 @@ const gola = rotto => { const m = new M(34, 22, 'T'); m.rect(0, 4, 34, 13, 'n').
 const stazione = treno => { const m = new M(44, 24, 'T'); m.rect(0, 5, 44, 15, 'n'); if (treno) m.rect(0, 8, 44, 2, 'u'); m.rect(2, 11, 40, 5, 'v').forest(NEVE, 21, .62, 'n'); if (treno) m.put(['locoT', 35, 9], ['vagoneT3', 26.6, 9], ['vagoneT', 18.6, 9], ['vagoneT2', 10.6, 9], ['vagoneT3', 2.6, 9]); m.put(['caselloF', 9, 17.4], ['cartelloT', 21, 16.4], ['lampione', 15, 15.6], ['lampione', 28, 15.6], ['lampione', 38, 15.6], ['panca', 18, 15.8], ['casseT', 5, 12.8], ['cassa', 6.8, 13.6], ['barile', 33, 15.8], ['carrelloT', 32, 18], ['cumulo', 24.6, 17.8], ['cumulo', 3, 18], ['bracere', 24, 13.8]); return m.out(); };
 Object.assign(MAPS, {
   stazioneT: { name: 'Stazione di Valfredda', theme: 'neve', env: 'neveT', music: 'brina', build: () => stazione(1),
-    exits: [], doors: [{ x: 26, y: 10, act: 'sali' }], chests: [['mt1', 40.4, 14.6, 'pozione', 2]], save: [12.6, 14.6] },
+    exits: [], doors: [{ x: 26, y: 9, act: 'sali', l: 'Sali' }], chests: [['mt1', 40.4, 14.6, 'pozione', 2]], save: [12.6, 14.6] },
   stazioneT2: { name: 'Stazione di Valfredda', theme: 'neve', env: 'albaT', music: 'villaggio', build: () => stazione(0), exits: [] },
   trenoT: { name: 'L\'ultimo treno', theme: 'interno', env: 'trenoT', music: 'lume', build: () => {
     const m = new M(93, 13, '#'); for (const [a, b] of Object.values(VAGONI)) m.rect(a, 4, b - a + 1, 6, 'w'); for (const x of [18, 38, 58, 78]) m.rect(x, 6, 2, 2, 'b'); m.rect(20, 6, 18, 2, 'R').rect(41, 5, 16, 4, 'k').rect(80, 4, 11, 6, 'b').rect(84, 10, 3, 2, 'b');
