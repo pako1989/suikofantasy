@@ -10,7 +10,7 @@ export class Pix {
   }
   tone(r, nx, ny, x, y, o) {
     const nz = Math.sqrt(Math.max(0, 1 - nx * nx - ny * ny)); let t = nx * LX + ny * LY + nz * LZ + (o.b || 0);
-    if (o.tex) t += (hash2(x * 3 + 1, y * 5 + 2) - .5) * o.tex; t += ((x + y) & 1) * .025;
+    if (o.tex) t += (hash2(x * 3 + 1, y * 5 + 2) - .5) * o.tex; if (o.k) t += o.k(x + .5 - this.ox, y + .5 - this.oy); else t += ((x + y) & 1) * .025;
     return r[t < .02 ? 0 : t < .4 ? 1 : t < .82 ? 2 : t < .97 ? 3 : 4];
   }
   // f(x,y) restituisce [nx,ny] se il punto è dentro la forma
