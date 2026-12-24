@@ -1,0 +1,16 @@
+// Prova della cura rapida: il piano riporta il gruppo sopra il 60% finché bastano gli oggetti, e i pulsanti della vittoria e del menu la applicano.
+// Uso: python3 -m http.server 8123 & node test/cura.cjs [cartella per le schermate]
+const { chromium } = require('playwright');
+(async () => {
+  const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), p = await b.newPage({ viewport: { width: 412, height: 860 } }); let bad = 0; p.on('pageerror', e => { bad++; console.log('ERRORE', e.stack); });
+  await p.goto('http://localhost:8123/#prova'); await p.waitForFunction('window.ok', null, { timeout: 60000 }); const foto = n => process.argv[2] && p.screenshot({ path: `${process.argv[2]}/${n}.png` });
+  const err = await p.evaluate(async () => {
+    const { S } = window.G, st = await import('/src/state.js'), { pianoCura, curaGruppo } = await import('/src/cura.js'), err = [], q = k => S.roster[k].pv / st.stats(k).pv; st.newGame(); for (const k of ['aren', 'nives']) st.addMember(k, 3); st.healAll(); S.items = { pozione: 9, pozione2: 1 };
+    if (pianoCura()) err.push('cura chi sta bene'); S.roster.aren.pv = 5; S.roster.nives.pv = 1; const c = pianoCura(); curaGruppo(c); if (q('aren') < .6 || q('nives') < .6) err.push('non basta'); for (const k of ['aren', 'nives']) if (q(k) > 1) err.push('troppi PV'); if (Object.values(c.usati).reduce((a, n) => a + n) !== 10 - Object.values(S.items).reduce((a, n) => a + n, 0)) err.push('conto degli oggetti');
+    S.items = { pozione: 1 }; S.roster.aren.pv = S.roster.nives.pv = 1; curaGruppo(pianoCura()); if (S.items.pozione !== undefined || pianoCura()) err.push('oggetti finiti'); S.items = { pozione: 6 }; S.roster.aren.pv = 9; S.roster.nives.pv = 1; return err;
+  });
+  await p.evaluate(async () => { const { g } = window.G, { S } = window.G; g.mode = 'world'; g.world.lock = 0; g.world.enter('bosco', 24, 12, 'down', true); const { Battle } = await import('/src/battle.js'); void Battle; const giro = setInterval(() => g.tick(1 / 30, false), 30); window.fermo = () => clearInterval(giro); window.vinto = g.battle('bosco1', { story: 1 }).then(r => { window.esito = r; }); for (let i = 0; i < 200 && !g.battleV?.core; i++) await new Promise(r => setTimeout(r, 30)); S.flags.nota_intenti = 1; for (const u of g.battleV.core.units) u.side ? u.pv = 0 : u.pv = u.id === 'nives' ? 0 : 20; });
+  await p.waitForFunction(() => { const c = document.querySelector('#bat #cmd button:last-child'); if (c && !document.querySelector('#esito') && c.offsetParent) c.click(); return document.querySelector('#esito .cura'); }, null, { timeout: 40000 }).catch(() => err.push('manca il pulsante dopo la vittoria')); await p.waitForTimeout(700); await foto('vittoria');
+  const dopo = await p.evaluate(async () => { const { S } = window.G, st = await import('/src/state.js'), prima = S.roster.nives.pv; document.querySelector('#esito .cura')?.click(); return { prima: prima / st.stats('nives').pv, poi: S.party.map(k => S.roster[k].pv / st.stats(k).pv) }; }); if (dopo.prima < .2 || dopo.poi.some(v => v < .55)) err.push('dopo la vittoria ' + JSON.stringify(dopo)); await p.waitForTimeout(200); await foto('curati');
+  console.log(err.length ? 'PROBLEMI\n' + err.join('\n') : 'Tutto a posto'); await b.close(); process.exit(bad || err.length ? 1 : 0);
+})();
