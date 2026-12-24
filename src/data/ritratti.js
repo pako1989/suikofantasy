@@ -2,6 +2,16 @@
 export const ANIME = {
   aren: ['arrabbiato', 'chiusi', 'sorpreso', 'sorriso', 'triste'],
   brando: [],
+  celeste: [],
+  fosco: [],
+  goran: [],
   ilaria: [],
+  ione: [],
+  kasimir: [],
   nives: [],
+  ottavia: [],
+  runa: [],
+  saya: [],
+  teo: [],
+  zaira: [],
 };
