@@ -28,8 +28,9 @@ export async function scelta(C) {
   const i = await C.choose('La corda oscilla. Il filo d\'oro trema. Il mondo aspetta.', L.map(q => q[0])); S.flags.finaleScelto = i; await L[i][1](C);
 }
 const chiudi = async (C, id, sotto) => {
-  segna(id); await C.fade(1, 1600); C.post('wave', 0); C.post('sepia', 0); await C.card(FINALI[id], sotto, 4600);
+  const primo = !Object.keys(visti().f || {}).length; segna(id); await C.fade(1, 1600); C.post('wave', 0); C.post('sepia', 0); await C.card(FINALI[id], sotto, 4600);
   await titoli(C); const n = Object.keys(visti().f).length; await C.card('Suikofantasy: Il Centesimo Rintocco', `Finali visti: ${n} di 4`, 4200);
+  if (primo) await C.card('La Capitana', 'Si è aperta una nuova storia nella schermata del titolo', 4600);
   // Il salvataggio resta davanti alla scelta: chi vuole può tornare indietro e provarne un'altra
   set('fine5'); C.theEnd();
 };

@@ -2,7 +2,7 @@
 import { T, wait } from './util.js';
 import { Stage } from './scene.js';
 import { ARENAS } from './data/maps.js';
-import { S, diff } from './state.js';
+import { S, diff, eroe } from './state.js';
 import { CHARS } from './data/chars.js';
 import { ui, el, auto, esc } from './ui.js';
 import { Fx } from './fx.js';
@@ -32,13 +32,14 @@ const ORDERS = {
   runa: ['branco', 1, d => { d.pv[1] -= 16; d.bar(); Audio.sfx('slash'); return ['Runa ulula. Qualcuno risponde', 'Ombre grigie attraversano le retrovie nemiche.']; }],
   kasimir: ['stratagemma', 1, (d, q) => { q.again = 1; return ['Kasimir indica un punto sulla neve', 'Se sbagli la prossima lettura, il nemico colpisce a vuoto.']; }],
   fosco: ['rancio', 1, d => { d.cure(20); return ['Fosco serve qualcosa di caldo', '«Nessuno muore a stomaco vuoto. È maleducazione.»']; }],
+  holt: ['di qui no', 1, (d, q) => { q.guard = 1; d.cure(12); return ['Holt si pianta in mezzo alla strada', 'Il prossimo colpo subito farà metà danno.']; }],
 };
 // Relazione: la mossa m batte la mossa BEAT[m]
 const BEAT = { duello: [1, 2, 0], guerra: [1, 2, 0] };
 export class Duel {
   constructor(g, id, o = {}) {
     const D = this.D = DUELS[id]; this.g = g; this.o = o; this.stage = new Stage(g.r, g.atlas, ARENAS[D.arena]); this.fx = new Fx(g.r); this.pv = [...D.pv]; this.max = [...D.pv]; this.t = 0; this.shake = 0; const war = D.kind === 'guerra'; const mk = (look, x, y, flip) => ({ look, fr: 'idle', flip, x: x * T, y: y * T, x0: x * T, a: 1, blob: 26, an: Math.random() * 4, fl: 0 });
-    this.A = war ? [] : [mk(D.me[0], 6, 8.4, false)]; this.B = war ? [] : [mk(D.foe[0], 10, 8.4, true)]; if (war) { const L = D.army || ['minatore', 'contadino', 'brando', 'minatore', 'contadino', 'minatore'], FO = D.foes || ['imperiale', 'balestriere', 'magoimp', 'imperiale'], P = S.party.filter(p => p !== 'aren' && p !== 'brando'); [...['aren'], ...P, ...L].slice(0, 9).forEach((k, i) => this.A.push(mk(k, 5.6 - (i / 3 | 0) * 1.1, 6.4 + (i % 3) * 1.7 + (i / 3 | 0) * .3, false))); for (let i = 0; i < 12; i++) this.B.push(mk(FO[(i / 3 | 0) % FO.length], 10.2 + (i / 3 | 0) * 1.05, 6.3 + (i % 3) * 1.7 + (i / 3 | 0) * .3, true)); }
+    this.A = war ? [] : [mk(D.me[0], 6, 8.4, false)]; this.B = war ? [] : [mk(D.foe[0], 10, 8.4, true)]; if (war) { const L = D.army || ['minatore', 'contadino', 'brando', 'minatore', 'contadino', 'minatore'], FO = D.foes || ['imperiale', 'balestriere', 'magoimp', 'imperiale'], P = S.party.filter(p => p !== eroe() && p !== 'brando'); [eroe(), ...P, ...L].slice(0, 9).forEach((k, i) => this.A.push(mk(k, 5.6 - (i / 3 | 0) * 1.1, 6.4 + (i % 3) * 1.7 + (i / 3 | 0) * .3, false))); for (let i = 0; i < 12; i++) this.B.push(mk(FO[(i / 3 | 0) % FO.length], 10.2 + (i / 3 | 0) * 1.05, 6.3 + (i % 3) * 1.7 + (i / 3 | 0) * .3, true)); }
     this.ents = [...this.A, ...this.B]; this.root = el('div', '#duello', '', ui.root); this.dV = el('div', 'vs', '', this.root); this.dF = el('div', 'fr win', '', this.root); this.dB = el('div', '', '', this.root); this.bar();
   }
   bar() { const p = i => Math.max(0, this.pv[i] / this.max[i] * 100); this.dV.innerHTML = [0, 1].map(i => `<div class="win"><b>${esc(i ? this.D.foe[1] : this.D.me[1])}</b><div class="bar ${i ? 'bad' : ''}"><i style="width:${p(i)}%"></i></div></div>`).join(''); }

@@ -1,5 +1,5 @@
 // Menu di gioco: gruppo, oggetti, equipaggiamento, diario, opzioni. E le botteghe.
-import { S, DIFF, PASTI, stats, skillsOf, xpNext, give, save, opts, saveOpts, peek } from './state.js';
+import { S, eroe, posto, DIFF, PASTI, stats, skillsOf, xpNext, give, save, opts, saveOpts, peek } from './state.js';
 import { CHARS, ITEMS, SKILLS, ELEM, COMBOS } from './data/chars.js';
 import { ui, el, esc, auto } from './ui.js';
 import { portraitURL } from './art/portraits.js';
@@ -7,6 +7,7 @@ import { ANIME } from './data/ritratti.js';
 import { Audio } from './audio.js';
 import { STORY } from './data/story.js';
 import { diario } from './diario.js';
+import { quaderno } from './quaderno.js';
 import { novita, tutte } from './data/diario.js';
 const LAB = { pv: 'PV', pe: 'PE', atk: 'Attacco', dif: 'Difesa', mag: 'Magia', res: 'Resistenza', vel: 'Velocità' };
 const members = () => [...S.party, ...Object.keys(S.roster).filter(k => !S.party.includes(k))];
@@ -23,11 +24,11 @@ function shell(tabs, onClose) {
 export const menuOpen = () => !!root;
 export function openMenu(g) {
   return new Promise(res => { let api; const done = () => { g.world.followers(); res(); }; const re = f => { main.innerHTML = ''; f(); };
-    api = shell([['Gruppo', () => gruppo(re)], ['Oggetti', () => oggetti(re)], ['Equipaggia', () => equip(re)], ['Tecniche', tecniche], ['Diario' + (novita(tutte()) ? ' <sup></sup>' : ''), () => diario(main, g)], ['Opzioni', () => opzioni(g)]], done); openMenu.close = () => api.close(); });
+    api = shell([['Gruppo', () => gruppo(re)], ['Oggetti', () => oggetti(re)], ['Equipaggia', () => equip(re)], ['Tecniche', tecniche], S.storia ? ['Quaderno', () => quaderno(main)] : ['Diario' + (novita(tutte()) ? ' <sup></sup>' : ''), () => diario(main, g)], ['Opzioni', () => opzioni(g)]], done); openMenu.close = () => api.close(); });
 }
 function gruppo(re) {
-  const lock = S.flags.gruppoFesta && !S.flags.fuoco; const L = members(); el('p', 'full', lock ? 'Stasera ognuno festeggia per conto suo.' : L.length > 4 ? 'Combattono in quattro. Aren resta sempre nel gruppo.' : 'I compagni che viaggiano con te.', main).style.margin = 0;
-  for (const id of L) { const c = el('div', 'card win' + (S.party.includes(id) ? '' : ' fuori'), who(id, `<p>${esc(CHARS[id].role)}</p>${bars(id)}<p>Esperienza ${S.roster[id].xp}/${xpNext(S.roster[id].lv)}</p><div class="bar xp"><i style="width:${S.roster[id].xp / xpNext(S.roster[id].lv) * 100}%"></i></div>`), main); if (id !== 'aren' && L.length > 4 && !lock) { const on = S.party.includes(id); btn(on ? 'A riposo' : 'Schiera', () => { if (on) S.party = S.party.filter(p => p !== id); else S.party.push(id); re(() => gruppo(re)); }, c, on ? '' : 'pri', !on && S.party.length >= 4); } }
+  const lock = S.flags.gruppoFesta && !S.flags.fuoco; const L = members(); el('p', 'full', lock ? 'Stasera ognuno festeggia per conto suo.' : L.length > 4 ? `Combattono in quattro. ${CHARS[eroe()].name} resta sempre nel gruppo.` : 'I compagni che viaggiano con te.', main).style.margin = 0;
+  for (const id of L) { const c = el('div', 'card win' + (S.party.includes(id) ? '' : ' fuori'), who(id, `<p>${esc(CHARS[id].role)}</p>${bars(id)}<p>Esperienza ${S.roster[id].xp}/${xpNext(S.roster[id].lv)}</p><div class="bar xp"><i style="width:${S.roster[id].xp / xpNext(S.roster[id].lv) * 100}%"></i></div>`), main); if (id !== eroe() && L.length > 4 && !lock) { const on = S.party.includes(id); btn(on ? 'A riposo' : 'Schiera', () => { if (on) S.party = S.party.filter(p => p !== id); else S.party.push(id); re(() => gruppo(re)); }, c, on ? '' : 'pri', !on && S.party.length >= 4); } }
   el('div', 'full row', `<span>Corone: <b>${S.gold}</b></span><span>Tempo di gioco: <b>${orario(S.time)}</b></span>${S.pasto ? `<span>Pasto: <b>${PASTI[S.pasto].n}</b> (${PASTI[S.pasto].d})</span>` : ''}`, main);
 }
 function oggetti(re) {
@@ -43,14 +44,14 @@ function usa(id, re) {
 const delta = (id, slot, it) => { const m = S.roster[id], a = stats(id), o = m[slot]; m[slot] = it; const b = stats(id); m[slot] = o; return Object.keys(LAB).filter(k => a[k] !== b[k]).map(k => `<span style="color:var(--${b[k] > a[k] ? 'verde' : 'rosso'})">${LAB[k]} ${b[k] > a[k] ? '+' : ''}${b[k] - a[k]}</span>`).join(' · ') || 'Nessuna differenza'; };
 let sel = 'aren';
 function equip(re) {
-  if (!S.roster[sel]) sel = 'aren'; const r = el('div', 'full row', '', main); for (const id of members()) btn(CHARS[id].name, () => { sel = id; re(() => equip(re)); }, r, id === sel ? 'pri' : '');
+  if (!S.roster[sel]) sel = eroe(); const r = el('div', 'full row', '', main); for (const id of members()) btn(CHARS[id].name, () => { sel = id; re(() => equip(re)); }, r, id === sel ? 'pri' : '');
   const m = S.roster[sel], s = stats(sel); el('div', 'card win', who(sel, `<p>${esc(CHARS[sel].bio)}</p><p>Arma: livello ${m.wl}</p>`), main); el('div', 'card win', `<div class="stat sp">${Object.keys(LAB).map(k => `<span>${LAB[k]} <b>${s[k]}</b></span>`).join('')}<span>Passi <b>${s.mov}</b></span><span>Portata <b>${s.rng}</b></span></div>`, main);
   const set = (slot, id) => { if (m[slot]) give(m[slot]); m[slot] = id; if (id) give(id, -1); const n = stats(sel); m.pv = Math.min(n.pv, m.pv); m.pe = Math.min(n.pe, m.pe); re(() => equip(re)); };
   for (const [slot, n] of [['arm', 'Armatura'], ['acc', 'Accessorio']]) { const it = m[slot] && ITEMS[m[slot]]; const c = el('div', 'card win full', `<div class="sp"><h3>${n}: ${it ? it.name : 'niente'}</h3>${it ? `<p>${it.d}</p>` : ''}</div>`, main); if (it) btn('Togli', () => set(slot, null), c); const L = Object.keys(S.items).filter(k => ITEMS[k].slot === slot); for (const k of L) { const q = el('div', 'card win', `<div class="sp"><h3>${ITEMS[k].name}</h3><p>${ITEMS[k].d}</p><p>${delta(sel, slot, k)}</p></div>`, main); btn('Indossa', () => set(slot, k), q, 'pri'); } if (!L.length) el('p', 'full', `Nessun altro ${n.toLowerCase()} nello zaino.`.replace('altro armatura', 'altra armatura').replace('Nessun altra', 'Nessun\'altra'), main).style.opacity = .7; }
 }
 function tecniche() {
   for (const id of members()) { const L = [...skillsOf(id), CHARS[id].ris]; el('div', 'card win', `<div class="sp"><h3>${esc(CHARS[id].name)}</h3>${L.map(k => { const s = SKILLS[k]; return `<p><b>${s.name}</b> <span style="opacity:.75">${s.kind === 'arte' ? s.pe + ' PE' : s.kind === 'ris' ? '100 PS' : s.ps + ' PS'}${s.el ? ' · ' + ELEM[s.el][0] : ''}</span><br>${s.d}</p>`; }).join('')}</div>`, main); }
-  const C = COMBOS.filter(c => c.pair.every(p => S.roster[p])); if (C.length) el('div', 'card win', `<div class="sp"><h3>Combo</h3><p>Servono i due compagni vicini, con 30 PS a testa.</p>${C.map(c => `<p><b>${c.name}</b> <span style="opacity:.75">${c.pair.map(p => CHARS[p].name).join(' e ')}${S.bond?.[c.id] ? ` · legame ${'★'.repeat(Math.min(3, S.bond[c.id]))}` : ''}</span><br>${c.d}</p>`).join('')}</div>`, main);
+  const C = COMBOS.filter(c => c.pair.every(p => S.roster[p]) && !(c.tranne && c.tranne === S.storia)); if (C.length) el('div', 'card win', `<div class="sp"><h3>Combo</h3><p>Servono i due compagni vicini, con 30 PS a testa.</p>${C.map(c => `<p><b>${c.name}</b> <span style="opacity:.75">${c.pair.map(p => CHARS[p].name).join(' e ')}${S.bond?.[c.id] ? ` · legame ${'★'.repeat(Math.min(3, S.bond[c.id]))}` : ''}</span><br>${c.d}</p>`).join('')}</div>`, main);
 }
 export function opzioni(g, box = main) {
   const c = el('div', 'card win full', '', box), s = el('div', 'sp', '', c); const sl = (t, k, f) => { const l = el('label', '', `${t}<input type="range" min="0" max="1" step="0.05" value="${opts[k]}" aria-label="${t}">`, s); l.lastChild.oninput = e => { opts[k] = +e.target.value; saveOpts(); f?.(); }; }; sl('Musica', 'mus', () => Audio.vol()); sl('Effetti', 'sfx', () => Audio.vol());
@@ -59,8 +60,8 @@ export function opzioni(g, box = main) {
   if (Object.keys(ANIME).length) { pick('Ritratti', 'ritratti', [['Classici', 0], ['Anime', 1]]); el('p', '', 'Chi non ha ancora la versione anime resta con il ritratto classico.', s); }
   if (S.map && g.mode !== 'title') { el('p', '', 'Difficoltà di questa partita', s); const r = el('div', 'row', '', s), n = el('p', '', '', s); const B = DIFF.map((d, i) => btn(d.n, () => { S.diff = i; upd(); }, r)); const upd = () => { B.forEach((b, i) => b.classList.toggle('pri', i === (S.diff ?? 1))); n.textContent = DIFF[S.diff ?? 1].d; }; upd(); }
   const r = el('div', 'row', '', s); r.style.marginTop = '14px'; if (document.documentElement.requestFullscreen) btn('Schermo intero', () => { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); }, r);
-  if (S.map && g.mode !== 'title' && self === top) btn('Esporta salvataggio', () => { g.keep(); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: 'application/json' })); a.download = 'suikofantasy-salvataggio.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }, r);
-  btn('Importa salvataggio', () => { const f = document.createElement('input'); f.type = 'file'; f.accept = '.json,application/json'; f.onchange = async () => { try { const d = JSON.parse(await f.files[0].text()); if (!d.v || !d.roster || !d.map) throw 0; localStorage.setItem('suikofantasy.1', JSON.stringify(d)); localStorage.setItem('suikofantasy.auto', JSON.stringify(d)); location.reload(); } catch { ui.toast('Questo file non è un salvataggio valido.'); } }; f.click(); }, r);
+  if (S.map && g.mode !== 'title' && self === top) btn('Esporta salvataggio', () => { g.keep(); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: 'application/json' })); a.download = `suikofantasy-${S.storia || 'salvataggio'}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }, r);
+  btn('Importa salvataggio', () => { const f = document.createElement('input'); f.type = 'file'; f.accept = '.json,application/json'; f.onchange = async () => { try { const d = JSON.parse(await f.files[0].text()); if (!d.v || !d.roster || !d.map) throw 0; for (const s of ['1', 'auto']) localStorage.setItem('suikofantasy.' + posto(s, d), JSON.stringify(d)); location.reload(); } catch { ui.toast('Questo file non è un salvataggio valido.'); } }; f.click(); }, r);
   if (g.mode !== 'title') { btn('Salva', () => { g.keep(); ui.toast(save('1') ? 'Partita salvata.' : 'Questo browser non permette di salvare. Usa Esporta.'); }, r, 'pri'); btn('Torna al titolo', async () => { const n = await ui.choose('Tornare al titolo? I progressi dopo l\'ultimo salvataggio si perdono.', ['Resta', 'Torna al titolo']); if (n === 1) location.reload(); }, r); }
   void peek;
 }

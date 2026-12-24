@@ -31,6 +31,19 @@ export const RACCONTI = {
     ['risale', 'Era il primo giorno di primavera. Poi la neve che si era sciolta è tornata sui rami, una goccia alla volta.'],
     ['manca', 'Alla Rocca si sono guardati tutti, come quando si esce di casa e si ha l\'impressione di aver dimenticato qualcosa.', 'Nessuno riusciva a dire che cosa. O chi.'],
   ] },
+  // La Capitana: se 'mai' vuol dire che non compaiono nel Diario di Aren
+  cap1: { t: 'La casa vicino al mulino', se: 'mai', musica: 'ninna', quadri: [
+    ['focolare', 'C\'era una casa, vicino a un mulino. Il gradino scricchiolava. D\'inverno entrava uno spiffero, e ogni autunno qualcuno prometteva di aggiustarlo.', 'La sera, prima di dormire, si cantava una canzone di sette note. L\'ultima si faceva con gli occhi chiusi.'],
+    ['orme', 'Una notte il papà disse che andava ad aggiustare una campana. Mise la sciarpa al collo della sua bambina, così, intanto, la sciarpa si riposava.', 'Poi la campana suonò. E il mondo, che è molto educato, tornò indietro per lasciarla passare.', 'Dimenticò soltanto una cosa.'],
+  ] },
+  cap2: { t: 'Quarantuno lanterne', se: 'mai', musica: 'memoria', quadri: [
+    ['lanterne', 'Quell\'autunno, a Ponteluce, non successe niente. Tommaso Venn non aggiustò lo steccato. Un fornaio bruciò il pane. Un ragazzo e una ragazza comprarono una casa senza quasi un tetto.', 'Nei libri di storia non c\'è scritto. I libri non sanno cosa farsene, di un autunno così.'],
+    ['novanta', 'Al forte, sul muro di un ufficio, qualcuno contava.'],
+  ] },
+  cap3: { t: 'Il centesimo mondo', se: 'mai', musica: 'triste', quadri: [
+    ['risale', 'La neve tornò sui rami, una goccia alla volta. Le ferite si chiusero. Le parole rientrarono in bocca a chi le aveva dette.', 'Vent\'anni ripassarono al contrario, in silenzio, come gente che esce da teatro a metà.'],
+    ['orme', 'Di quel mondo non restò niente. Né la tazza scheggiata, né lo steccato, né una zuppa di farro il giovedì.', 'Restò lei, in piedi, con le tasche piene di cose che nessuno le aveva mai dato.'],
+  ] },
 };
 const casette = (q, L, o) => { for (const [n, x, y, s, f] of L) q.metti('o:' + n, q.cx + x, q.O + y, { s, f, ...o }); };
 const gente = (q, L, o = {}) => { for (const [n, x, y, fr = 'down0', f] of L) q.metti(n + ':' + fr, q.cx + x, q.O + y, { f, ...o }); };
@@ -39,6 +52,29 @@ const schiera = (q, x, y, verso, n, look, bandiera, tinta, s = .6, k = .8) => { 
 const cristalli = (q, L, tinta, k) => { for (const [x, y, s, f, v] of L) q.metti(v ? 'o:cristalloV' : 'o:cristallo', q.cx + x, q.O + y, { s, f, t: tinta, k }); };
 const grotta = (q, col, col2, alto = .3, largo = 92) => { const x = q.x; for (let X = 0; X < q.W; X++) { const d = Math.abs(X - q.cx) / largo, v = noise(X / 9, 3) * 16 + noise(X / 3, 9) * 5, y = q.O * alto * (.35 + d * d * .9) + v; x.fillStyle = col; x.fillRect(X, 0, 1, y); x.fillStyle = col2; x.fillRect(X, y - 2, 1, 2); if (d > 1) { x.fillStyle = col; x.fillRect(X, 0, 1, q.O + 6 - Math.max(0, 40 - (d - 1) * 160)); } } return q; };
 export const SCENE = {
+  // --- La Capitana ---
+  focolare: { strati: [
+    [.05, q => q.cielo([0, '#0b1030'], [.55, '#26305f'], [1, '#6a5f8e']).stelle(80).disco(q.cx - 52, q.O * .22, 9, '#f2ecd8')],
+    [.3, q => q.monti(4, 26, 30, 40, '#3a4474', '#c8d2ee', 4)],
+    [.55, q => { q.colli(9, 8, 18, 34, '#8c9cc8', '#dfe8fa', 3); casette(q, [['pinoN', -92, 4, .7], ['pinoN2', -70, 0, .55], ['pinoN', 96, 4, .75], ['pinoN3', 74, -1, .5]], { t: '#3a4a7c', k: .4 }); }],
+    [.9, q => { q.terra('#b9c6e4', '#dbe5f8'); q.alone(q.cx - 6, q.O - 4, 74, '#ffb050', .5); casette(q, [['mulino', 46, 6, 1], ['casa', -10, 12, 1.15]], { t: '#26305c', k: .22 }); q.riq(q.cx - 30, q.O - 6, 6, 7, '#ffd67a').riq(q.cx + 4, q.O - 6, 6, 7, '#ffd67a').alone(q.cx - 27, q.O - 3, 22, '#ffc060', .6).alone(q.cx + 7, q.O - 3, 22, '#ffc060', .6); casette(q, [['staccionata', -58, 18, .9], ['staccionata', -76, 18, .9], ['cumulo', 26, 22, 1], ['pinoN', -100, 26, 1.1]]); }],
+  ], vivo: { 3: (v, t) => { v.fumo(v.cx + 6, v.O - 58, t, '#e6e2f0', 58, .8); v.part('neve', 90, t, '#fff'); v.alone(v.cx - 10, v.O, 46 + Math.sin(t * 3) * 3, '#ffb050', .22); } } },
+  orme: { strati: [
+    [.05, q => q.cielo([0, '#8f9cc0'], [.6, '#bcc7e0'], [1, '#e6ecf8'])],
+    [.3, q => q.monti(6, 16, 30, 46, '#a9b6d4', '#eef3fc', 4)],
+    [.6, q => { q.colli(3, 6, 14, 40, '#c6d1e8', '#f4f8ff', 3); casette(q, [['seccoN', -84, 4, .7], ['seccoN', 90, 2, .6], ['pinoN', 70, 0, .5]], { t: '#8492b8', k: .5 }); }],
+    [.95, q => { q.terra('#dbe4f4', '#eef4fd'); const x = q.x; x.fillStyle = '#7f92bb'; for (let i = 0; i < 26; i++) { const k = i / 26, X = q.cx - 96 + k * 104 + Math.sin(k * 7) * 6, Y = q.H - 8 - k * (q.H - q.O - 26); x.fillRect(X + (i % 2 ? 3 : -3) | 0, Y | 0, 3, 2); } gente(q, [['ilariaB', 14, 20, 'side0']], { s: 1 }); casette(q, [['cumulo', -40, 14, .8], ['cumulo', 66, 26, 1.1], ['seccoN', 104, 30, 1.2]]); }],
+  ], vivo: { 1: (v, t) => v.part('neve', 60, t * .7, '#fff', { a: .7 }), 3: (v, t) => v.part('neve', 130, t, '#fff') } },
+  lanterne: { strati: [
+    [.05, q => q.cielo([0, '#0a0f30'], [.5, '#1e2a5c'], [1, '#4a4a80']).stelle(120).disco(q.cx + 56, q.O * .24, 10, '#f7efd6')],
+    [.35, q => q.colli(5, 14, 28, 36, '#16204a', '#2c3c70')],
+    [.7, q => { casette(q, [['casa', -84, 4, .8], ['casa2', -52, 2, .7], ['mulino', 60, 4, .8], ['casa3', 92, 4, .8]], { t: '#141c44', k: .55 }); for (const [x, y] of [[-92, -6], [-80, -6], [-52, -6], [58, -8], [90, -6]]) q.riq(q.cx + x, q.O + y, 3, 4, '#ffd67a'); }],
+    [1, q => { const x = q.x; for (let y = q.O; y < q.H; y++) for (let X = 0; X < q.W; X++) { x.fillStyle = noise(X / 16, y / 2.4) > .56 ? '#2f4a86' : '#1b2c60'; x.fillRect(X, y, 1, 1); } q.riq(0, q.O - 1, q.W, 5, '#6a4e40').riq(0, q.O - 3, q.W, 2, '#b8906c'); for (let i = 0; i < 16; i++) q.riq(i * 18, q.O - 13, 2, 14, '#5a4236'); q.riq(0, q.O - 14, q.W, 2, '#8a6a52'); gente(q, [['aren', -6, 0, 'down0'], ['ione', 10, 0, 'down0'], ['tommaso', -58, 0, 'down0'], ['agata', -44, 0, 'down0'], ['bimba', 40, 0, 'down0'], ['piero', 66, 0, 'down0']], { t: '#1a2350', k: .3 }); }],
+  ], vivo: { 3: (v, t) => { for (let i = 0; i < 18; i++) { const k = ((t * .02 + i / 18) % 1), X = v.cx + ((i * 47) % 200 - 100) * (.4 + k * .7) + Math.sin(t * .6 + i) * 3, Y = v.O + 10 + k * (v.H - v.O), s = 1 + k * 3; v.alone(X, Y, 9 + k * 24, '#ffb050', .5); v.riq(X - s / 2, Y - s / 2, s, s, '#ffe9a0'); } } } },
+  novanta: { strati: [
+    [.2, q => { q.cielo([0, '#4a3f4c'], [1, '#6a5a60']); const x = q.x; for (let y = 0; y < q.H; y += 14) for (let X = -((y / 14 % 2) * 13); X < q.W; X += 26) { x.fillStyle = noise(X / 9 + 2, y / 9) > .5 ? '#5c4e56' : '#645660'; x.fillRect(X + 1, y + 1, 25, 13); } x.strokeStyle = '#efe9dc'; x.globalAlpha = .85; for (let i = 0; i < 90; i++) { const c = i % 15, r = i / 15 | 0, X = q.cx - 90 + c * 12 + (noise(i, 3) - .5) * 2, Y = q.O * .24 + r * 13 + (noise(i, 7) - .5) * 2; x.strokeRect((X | 0) + .5, (Y | 0) + .5, 8, 8); if (i < 31) { x.beginPath(); x.moveTo(X, Y + 8); x.lineTo(X + 9, Y); x.stroke(); } } x.globalAlpha = 1; q.alone(q.cx + 70, q.O, 110, '#ffb050', .4); }],
+    [.9, q => { q.terra('#5a4030', '#6b4d38'); casette(q, [['scrivania', 34, 22, 1.2], ['candelabro', 92, 24, 1.1]]); gente(q, [['ilaria', -26, 26, 'up0']], { s: 1.3 }); }],
+  ], vivo: { 1: (v, t) => { v.alone(v.cx + 92, v.O - 8, 40 + Math.sin(t * 9) * 3, '#ffb050', .4); v.part('luce', 16, t, '#ffe9c0'); } } },
   marca: { strati: [
     [.05, q => q.cielo([0, '#0c1236'], [.5, '#27316e'], [.82, '#6a5a94'], [1, '#c98a86']).stelle(110).disco(q.cx + 34, q.O * .24, 13, '#f7efd6').disco(q.cx + 30, q.O * .23, 11, '#e6dcc0')],
     [.2, q => { q.alone(q.cx - 78, q.O - 24, 60, '#ff6a3a', .55).alone(q.cx + 80, q.O - 22, 60, '#ffd98a', .5).monti(3, 22, 34, 46, '#3a3c78', '#5a5a98'); for (let i = 0; i < 9; i++) q.riq(q.cx - 108 + i * 7, q.O - 42 - (i * 5 % 14), 3, 40, '#24244e'); q.luci(q.cx - 108, q.O - 30, 60, 12, 26, '#ff9a5a', 3); for (const [x, r, h] of [[62, 7, 14], [80, 11, 22], [98, 7, 15]]) q.disco(q.cx + x, q.O - 18 - h, r, '#2c2c58').riq(q.cx + x - r, q.O - 18 - h, r * 2, 40, '#2c2c58').riq(q.cx + x, q.O - 26 - h - r, 1, 8, '#2c2c58'); q.luci(q.cx + 50, q.O - 34, 60, 16, 34, '#ffe6a0', 8); }],
