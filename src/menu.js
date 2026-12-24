@@ -1,8 +1,9 @@
-// Menu di gioco: gruppo, oggetti, equipaggiamento, diario, opzioni. E le botteghe.
-import { S, eroe, posto, DIFF, PASTI, stats, skillsOf, xpNext, give, save, opts, saveOpts, peek } from './state.js';
+// Menu di gioco: gruppo, oggetti, equipaggiamento, tecniche, diario, salvataggi, opzioni. E le botteghe.
+import { S, eroe, DIFF, PASTI, stats, skillsOf, xpNext, give, save, opts, saveOpts } from './state.js';
 import { CHARS, ITEMS, SKILLS, ELEM, COMBOS } from './data/chars.js';
 import { ui, el, esc, auto } from './ui.js';
-import { portraitURL } from './art/portraits.js';
+import { portraitURL, miniatura } from './art/portraits.js';
+import { salva } from './salvataggi.js';
 import { ANIME } from './data/ritratti.js';
 import { Audio } from './audio.js';
 import { STORY } from './data/story.js';
@@ -12,19 +13,27 @@ import { novita, tutte } from './data/diario.js';
 const LAB = { pv: 'PV', pe: 'PE', atk: 'Attacco', dif: 'Difesa', mag: 'Magia', res: 'Resistenza', vel: 'Velocità' };
 const members = () => [...S.party, ...Object.keys(S.roster).filter(k => !S.party.includes(k))];
 const btn = (t, f, p, cls = '', dis = false) => { const b = el('button', 'btn ' + cls, t, p); b.disabled = dis; b.onclick = () => { Audio.sfx('ok'); f(); }; return b; };
-const bars = (id) => { const m = S.roster[id], s = stats(id); return `<p>PV ${m.pv}/${s.pv}</p><div class="bar ${m.pv < s.pv * .3 ? 'bad' : ''}"><i style="width:${m.pv / s.pv * 100}%"></i></div><p>PE ${m.pe}/${s.pe}</p><div class="bar pe"><i style="width:${m.pe / s.pe * 100}%"></i></div>`; };
+const bars = (id) => { const m = S.roster[id], s = stats(id); return `<div class="due2"><div><p>PV ${m.pv}/${s.pv}</p><div class="bar ${m.pv < s.pv * .3 ? 'bad' : ''}"><i style="width:${m.pv / s.pv * 100}%"></i></div></div><div><p>PE ${m.pe}/${s.pe}</p><div class="bar pe"><i style="width:${m.pe / s.pe * 100}%"></i></div></div></div>`; };
 const who = (id, extra = '') => `<img alt="" src="${portraitURL(id)}"><div class="sp"><h3>${esc(CHARS[id].name)} <small>liv. ${S.roster[id].lv}</small></h3>${extra}</div>`;
 const orario = s => `${Math.floor(s / 3600)} h ${String(Math.floor(s / 60) % 60).padStart(2, '0')} min`;
-let root = null, main = null;
-function shell(tabs, onClose) {
+let root = null, main = null, ultima = 0, vaiA = null;
+function shell(tabs, onClose, da = 0, scelta) {
   root = el('div', '#menu', '', ui.root); const nav = el('nav', '', '', root); main = el('main', '', '', root); const bs = [];
-  tabs.forEach(([t, f], i) => { const b = el('button', '', t, nav); bs.push(b); b.onclick = () => { bs.forEach(x => x.classList.toggle('on', x === b)); main.innerHTML = ''; main.scrollTop = 0; f(); if (i >= 0) Audio.sfx('ok'); }; });
-  const x = el('button', 'x', 'Chiudi', nav); x.onclick = () => { root.remove(); root = null; Audio.sfx('no'); onClose(); }; bs[0].onclick(); return { close: () => x.onclick(), tab: i => bs[i].onclick() };
+  tabs.forEach(([t, f], i) => { const b = el('button', '', t, nav); bs.push(b); b.onclick = () => { bs.forEach(x => x.classList.toggle('on', x === b)); main.innerHTML = ''; main.scrollTop = 0; f(); scelta?.(i); Audio.sfx('ok'); }; });
+  const x = el('button', 'x', 'Chiudi', nav); x.onclick = () => { root.remove(); root = null; Audio.sfx('no'); onClose(); }; chiudiMenu = () => x.onclick(); (bs[da] || bs[0]).onclick(); vaiA = i => bs[i].onclick(); return { close: () => x.onclick(), tab: i => bs[i].onclick() };
 }
 export const menuOpen = () => !!root;
+export let chiudiMenu = () => {};
+// Una schermata sola, con il suo titolo: serve nella schermata iniziale
+export const pannello = (titolo, f, poi) => { const a = shell([[titolo, () => f(main)]], poi); root.classList.add('solo'); return a; };
 export function openMenu(g) {
   return new Promise(res => { let api; const done = () => { g.world.followers(); res(); }; const re = f => { main.innerHTML = ''; f(); };
-    api = shell([['Gruppo', () => gruppo(re)], ['Oggetti', () => oggetti(re)], ['Equipaggia', () => equip(re)], ['Tecniche', tecniche], S.storia ? ['Quaderno', () => quaderno(main)] : ['Diario' + (novita(tutte()) ? ' <sup></sup>' : ''), () => diario(main, g)], ['Opzioni', () => opzioni(g)]], done); openMenu.close = () => api.close(); });
+    api = shell([['Gruppo', () => gruppo(re)], ['Oggetti', () => oggetti(re)], ['Equipaggia', () => equip(re)], ['Tecniche', () => tecniche(re)], S.storia ? ['Quaderno', () => quaderno(main)] : ['Diario' + (novita(tutte()) ? ' <sup></sup>' : ''), () => diario(main, g)], ['Salva', () => salva(main, g, k => { api.close(); g.riprendi(k); })], ['Opzioni', () => opzioni(g)]], done, ultima, i => { ultima = i; }); openMenu.close = () => api.close(); });
+}
+// Chi guardare in Equipaggia e Tecniche: una fila di volti, prima chi combatte
+function volti(rifai) {
+  if (!S.roster[sel]) sel = eroe(); const r = el('div', 'full visi', '', main); for (const id of members()) { const b = el('button', (id === sel ? 'on' : '') + (S.party.includes(id) ? '' : ' fuori'), `<img alt="" src="${miniatura(id)}"><span>${esc(CHARS[id].name)}</span>`, r); b.onclick = () => { Audio.sfx('ok'); sel = id; const x = r.scrollLeft; rifai(); main.querySelector('.visi').scrollLeft = x; }; }
+  const on = r.querySelector('.on'); r.scrollLeft = on.offsetLeft - r.clientWidth / 2 + 32;
 }
 function gruppo(re) {
   const lock = S.flags.gruppoFesta && !S.flags.fuoco; const L = members(); el('p', 'full', lock ? 'Stasera ognuno festeggia per conto suo.' : L.length > 4 ? `Combattono in quattro. ${CHARS[eroe()].name} resta sempre nel gruppo.` : 'I compagni che viaggiano con te.', main).style.margin = 0;
@@ -33,7 +42,8 @@ function gruppo(re) {
 }
 function oggetti(re) {
   const ids = Object.keys(S.items); if (!ids.length) el('p', 'full', 'Lo zaino è vuoto.', main);
-  for (const id of ids.sort((a, b) => (ITEMS[a].key || 0) - (ITEMS[b].key || 0))) { const it = ITEMS[id], c = el('div', 'card win', `<div class="sp"><h3>${it.name} ×${S.items[id]}</h3><p>${it.d}</p></div>`, main); if (['heal', 'pe', 'healall', 'ps'].includes(it.use)) btn('Usa', () => usa(id, re), c); }
+  const usabile = k => ['heal', 'pe', 'healall', 'ps'].includes(ITEMS[k].use), G = [['Da usare', usabile], ['In battaglia', k => ITEMS[k].use && !usabile(k)], ['Da indossare', k => ITEMS[k].slot], ['Oggetti importanti', k => !ITEMS[k].use && !ITEMS[k].slot]];
+  for (const [t, f] of G) { const L = ids.filter(f); if (L.length) el('h4', 'full', t, main); for (const id of L) { const it = ITEMS[id], c = el('div', 'card win', `<div class="sp"><h3>${it.name} ×${S.items[id]}</h3><p>${it.d}</p></div>`, main); if (usabile(id)) btn('Usa', () => usa(id, re), c); else if (it.slot) btn('Indossa', () => vaiA(2), c); } }
 }
 function usa(id, re) {
   const it = ITEMS[id], back = () => re(() => oggetti(re)); main.innerHTML = ''; btn('‹ Indietro', back, el('div', 'full', '', main));
@@ -44,26 +54,28 @@ function usa(id, re) {
 const delta = (id, slot, it) => { const m = S.roster[id], a = stats(id), o = m[slot]; m[slot] = it; const b = stats(id); m[slot] = o; return Object.keys(LAB).filter(k => a[k] !== b[k]).map(k => `<span style="color:var(--${b[k] > a[k] ? 'verde' : 'rosso'})">${LAB[k]} ${b[k] > a[k] ? '+' : ''}${b[k] - a[k]}</span>`).join(' · ') || 'Nessuna differenza'; };
 let sel = 'aren';
 function equip(re) {
-  if (!S.roster[sel]) sel = eroe(); const r = el('div', 'full row', '', main); for (const id of members()) btn(CHARS[id].name, () => { sel = id; re(() => equip(re)); }, r, id === sel ? 'pri' : '');
+  volti(() => re(() => equip(re)));
   const m = S.roster[sel], s = stats(sel); el('div', 'card win', who(sel, `<p>${esc(CHARS[sel].bio)}</p><p>Arma: livello ${m.wl}</p>`), main); el('div', 'card win', `<div class="stat sp">${Object.keys(LAB).map(k => `<span>${LAB[k]} <b>${s[k]}</b></span>`).join('')}<span>Passi <b>${s.mov}</b></span><span>Portata <b>${s.rng}</b></span></div>`, main);
   const set = (slot, id) => { if (m[slot]) give(m[slot]); m[slot] = id; if (id) give(id, -1); const n = stats(sel); m.pv = Math.min(n.pv, m.pv); m.pe = Math.min(n.pe, m.pe); re(() => equip(re)); };
   for (const [slot, n] of [['arm', 'Armatura'], ['acc', 'Accessorio']]) { const it = m[slot] && ITEMS[m[slot]]; const c = el('div', 'card win full', `<div class="sp"><h3>${n}: ${it ? it.name : 'niente'}</h3>${it ? `<p>${it.d}</p>` : ''}</div>`, main); if (it) btn('Togli', () => set(slot, null), c); const L = Object.keys(S.items).filter(k => ITEMS[k].slot === slot); for (const k of L) { const q = el('div', 'card win', `<div class="sp"><h3>${ITEMS[k].name}</h3><p>${ITEMS[k].d}</p><p>${delta(sel, slot, k)}</p></div>`, main); btn('Indossa', () => set(slot, k), q, 'pri'); } if (!L.length) el('p', 'full', `Nessun altro ${n.toLowerCase()} nello zaino.`.replace('altro armatura', 'altra armatura').replace('Nessun altra', 'Nessun\'altra'), main).style.opacity = .7; }
 }
-function tecniche() {
-  for (const id of members()) { const L = [...skillsOf(id), CHARS[id].ris]; el('div', 'card win', `<div class="sp"><h3>${esc(CHARS[id].name)}</h3>${L.map(k => { const s = SKILLS[k]; return `<p><b>${s.name}</b> <span style="opacity:.75">${s.kind === 'arte' ? s.pe + ' PE' : s.kind === 'ris' ? '100 PS' : s.ps + ' PS'}${s.el ? ' · ' + ELEM[s.el][0] : ''}</span><br>${s.d}</p>`; }).join('')}</div>`, main); }
-  const C = COMBOS.filter(c => c.pair.every(p => S.roster[p]) && !(c.tranne && c.tranne === S.storia)); if (C.length) el('div', 'card win', `<div class="sp"><h3>Combo</h3><p>Servono i due compagni vicini, con 30 PS a testa.</p>${C.map(c => `<p><b>${c.name}</b> <span style="opacity:.75">${c.pair.map(p => CHARS[p].name).join(' e ')}${S.bond?.[c.id] ? ` · legame ${'★'.repeat(Math.min(3, S.bond[c.id]))}` : ''}</span><br>${c.d}</p>`).join('')}</div>`, main);
+function tecniche(re) {
+  volti(() => re(() => tecniche(re))); const id = sel, costo = k => { const s = SKILLS[k]; return s.kind === 'arte' ? s.pe + ' PE' : s.kind === 'ris' ? '100 PS' : s.ps + ' PS'; };
+  for (const k of [...skillsOf(id), CHARS[id].ris]) { const s = SKILLS[k]; el('div', 'card win tecnica', `<div class="sp"><h3>${s.name}</h3><p>${s.d || ''}</p></div><p><b>${costo(k)}</b>${s.el ? `<br>${ELEM[s.el][0]}` : ''}</p>`, main); }
+  const C = COMBOS.filter(c => c.pair.includes(id) && c.pair.every(p => S.roster[p]) && !(c.tranne && c.tranne === S.storia)); if (C.length) el('h4', 'full', 'Combo', main); for (const c of C) el('div', 'card win tecnica', `<div class="sp"><h3>${c.name}</h3><p>Con ${c.pair.filter(p => p !== id).map(p => esc(CHARS[p].name)).join(' e ')}${S.bond?.[c.id] ? ` · legame ${'★'.repeat(Math.min(3, S.bond[c.id]))}` : ''}</p><p>${c.d}</p></div><p><b>30 PS</b><br>a testa</p>`, main);
+  if (C.length) el('p', 'full nota', 'Per una combo servono i due compagni vicini.', main);
 }
 export function opzioni(g, box = main) {
-  const c = el('div', 'card win full', '', box), s = el('div', 'sp', '', c); const sl = (t, k, f) => { const l = el('label', '', `${t}<input type="range" min="0" max="1" step="0.05" value="${opts[k]}" aria-label="${t}">`, s); l.lastChild.oninput = e => { opts[k] = +e.target.value; saveOpts(); f?.(); }; }; sl('Musica', 'mus', () => Audio.vol()); sl('Effetti', 'sfx', () => Audio.vol());
+  let s; const gruppo = t => { s = el('div', 'sp', `<h3>${t}</h3>`, el('div', 'card win opz', '', box)); };
+  const sl = (t, k, f) => { const l = el('label', '', `${t}<input type="range" min="0" max="1" step="0.05" value="${opts[k]}" aria-label="${t}">`, s); l.lastChild.oninput = e => { opts[k] = +e.target.value; saveOpts(); f?.(); }; };
   const pick = (t, k, L, f) => { el('p', '', t, s); const r = el('div', 'row', '', s); const B = L.map(([n, v]) => { const b = btn(n, () => { opts[k] = v; saveOpts(); f?.(); B.forEach(([q, w]) => q.classList.toggle('pri', w === v)); }, r, opts[k] === v ? 'pri' : ''); return [b, v]; }); };
-  pick('Velocità del testo', 'txt', [['Lenta', 0], ['Normale', 1], ['Veloce', 2], ['Subito', 3]]); pick('Scosse dello schermo', 'shake', [['Sì', 1], ['Ridotte', .4], ['No', 0]], () => g.shakeK = opts.shake); pick('Colpi finali e combo', 'anim', [['Animazioni complete', 1], ['Brevi', 0]]); pick('Grafica', 'g3', [['3D', 1], ['2D', 0]], () => g.grafica()); pick('Qualità grafica', 'q', [['Leggera', 1], ['Media', 2], ['Alta', 3]], () => { g.autoK = 3; g.quality(); });
-  if (Object.keys(ANIME).length) { pick('Personaggi', 'figure', [['Classici', 0], ['Anime', 1]], () => g.figure()); pick('Racconti illustrati', 'quadri', [['Anime', 1], ['Pixel', 0]]); pick('Ritratti', 'ritratti', [['Classici', 0], ['Anime', 1]]); el('p', '', 'Chi non ha ancora la versione anime resta con il ritratto classico.', s); }
-  if (S.map && g.mode !== 'title') { el('p', '', 'Difficoltà di questa partita', s); const r = el('div', 'row', '', s), n = el('p', '', '', s); const B = DIFF.map((d, i) => btn(d.n, () => { S.diff = i; upd(); }, r)); const upd = () => { B.forEach((b, i) => b.classList.toggle('pri', i === (S.diff ?? 1))); n.textContent = DIFF[S.diff ?? 1].d; }; upd(); }
-  const r = el('div', 'row', '', s); r.style.marginTop = '14px'; if (document.documentElement.requestFullscreen) btn('Schermo intero', () => { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); }, r);
-  if (S.map && g.mode !== 'title' && self === top) btn('Esporta salvataggio', () => { g.keep(); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: 'application/json' })); a.download = `suikofantasy-${S.storia || 'salvataggio'}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }, r);
-  btn('Importa salvataggio', () => { const f = document.createElement('input'); f.type = 'file'; f.accept = '.json,application/json'; f.onchange = async () => { try { const d = JSON.parse(await f.files[0].text()); if (!d.v || !d.roster || !d.map) throw 0; for (const s of ['1', 'auto']) localStorage.setItem('suikofantasy.' + posto(s, d), JSON.stringify(d)); location.reload(); } catch { ui.toast('Questo file non è un salvataggio valido.'); } }; f.click(); }, r);
-  if (g.mode !== 'title') { btn('Salva', () => { g.keep(); ui.toast(save('1') ? 'Partita salvata.' : 'Questo browser non permette di salvare. Usa Esporta.'); }, r, 'pri'); btn('Torna al titolo', async () => { const n = await ui.choose('Tornare al titolo? I progressi dopo l\'ultimo salvataggio si perdono.', ['Resta', 'Torna al titolo']); if (n === 1) location.reload(); }, r); }
-  void peek;
+  if (S.map && g.mode !== 'title') { gruppo('Questa partita'); el('p', '', 'Difficoltà', s); const r = el('div', 'row', '', s), n = el('p', '', '', s); const B = DIFF.map((d, i) => btn(d.n, () => { S.diff = i; upd(); }, r)); const upd = () => { B.forEach((b, i) => b.classList.toggle('pri', i === (S.diff ?? 1))); n.textContent = DIFF[S.diff ?? 1].d; }; upd();
+    const q = el('div', 'row fine', '', s); btn('Torna al titolo', async () => { const n = await ui.choose('Tornare al titolo?', ['Resta', 'Salva e torna al titolo', 'Torna senza salvare'], { menu: 1 }); if (n === 1) { g.keep(); if (!save('auto')) return ui.toast('Questo browser non permette di salvare. Da Salva puoi esportare la partita.'); } if (n) location.reload(); }, q); }
+  gruppo('Audio'); sl('Musica', 'mus', () => Audio.vol()); sl('Effetti', 'sfx', () => Audio.vol());
+  gruppo('Testo e animazioni'); pick('Velocità del testo', 'txt', [['Lenta', 0], ['Normale', 1], ['Veloce', 2], ['Subito', 3]]); pick('Scosse dello schermo', 'shake', [['Sì', 1], ['Ridotte', .4], ['No', 0]], () => g.shakeK = opts.shake); pick('Colpi finali e combo', 'anim', [['Animazioni complete', 1], ['Brevi', 0]]);
+  if (Object.keys(ANIME).length) { gruppo('Stile dei disegni'); pick('Personaggi', 'figure', [['Classici', 0], ['Anime', 1]], () => g.figure()); pick('Ritratti', 'ritratti', [['Classici', 0], ['Anime', 1]]); el('p', '', 'Chi non ha ancora la versione anime resta con il ritratto classico.', s); pick('Racconti illustrati', 'quadri', [['Anime', 1], ['Pixel', 0]]); }
+  gruppo('Grafica'); pick('Mondo', 'g3', [['3D', 1], ['2D', 0]], () => g.grafica()); pick('Qualità', 'q', [['Leggera', 1], ['Media', 2], ['Alta', 3]], () => { g.autoK = 3; g.quality(); });
+  if (document.documentElement.requestFullscreen) btn('Schermo intero', () => { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); }, el('div', 'row fine', '', s));
 }
 // --- Botteghe ---
 const STOCK = { zaira: ['pozione', 'pozione2', 'tisana', 'sale', 'grappa', 'bomba', 'giubba', 'veste', 'anello', 'ciondolo', 'sigTerra'], ada: ['pozione', 'pozione2', 'tisana', 'sale', 'grappa', 'bomba', 'ciondolo', 'anello', 'sigFuoco', 'sigTerra'], mina: ['giubba', 'cotta', 'veste'], ada2: ['pozione', 'pozione2', 'pozione3', 'tisana', 'tisana2', 'sale', 'grappa', 'bomba', 'bomba2', 'anello', 'sigFuoco', 'sigTerra'], mina2: ['cotta', 'veste', 'mantello'], goran: ['mantello', 'cotta2', 'veste2', 'corazzaF', 'stivali', 'spilloro'], porto: ['pozione2', 'pozione3', 'tisana2', 'sale', 'grappa', 'bomba2', 'stivali', 'spilloro', 'sigGelo'], vostrad: ['pozione3', 'tisana2', 'sale', 'grappa', 'bomba2', 'pelliccia', 'stivali'], altariva: ['pozione3', 'pozione4', 'tisana2', 'tisana3', 'sale', 'bomba2', 'frac', 'corazzaV', 'mascheraA', 'scarpette'], lume: ['pozione4', 'pozione5', 'tisana3', 'tisana4', 'sale', 'bomba2', 'camice', 'occhialiV'], bivio: ['pozione4', 'pozione5', 'tisana3', 'sale', 'grappa', 'bomba2', 'armatura4', 'mantelloC', 'piumaN'], bianca: ['pozione5', 'pozione6', 'tisana4', 'tisana5', 'sale', 'grappa', 'bomba2', 'mantelloB', 'corazzaT'] };

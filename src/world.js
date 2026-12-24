@@ -74,7 +74,7 @@ export class World {
   ok() { if (this.lock) { ui.adv?.(); return; } const t = this.tg; if (!t) return; if (t.k) { this.run(async C => t.act.run(C)); return; } this.run(async C => { const od = [t.dir, t.flip]; if (!t.still) t.face(this.hero.x - t.x, this.hero.y - t.y); this.hero.face(t.x - this.hero.x, t.y - this.hero.y); await t.talk(C, t); if (!t.still && this.ents.includes(t)) [t.dir, t.flip] = od; }); }
   tap(x, y) { if (this.lock) { ui.adv?.(); return; } if (this.tg) this.ok(); }
   async openChest(p, id, it, n) { S.chests[id] = 1; p.k = 'forziere1'; p.act = null; Audio.sfx('chest'); give(it, n); ui.toast(`Hai trovato: <b>${ITEMS[it].name}</b>${n > 1 ? ' ×' + n : ''}`); await wait(auto.on ? 0 : 350); }
-  savePoint() { healAll(); S.x = this.hero.x / T - .5; S.y = this.hero.y / T - .8; S.dir = 'down'; Audio.sfx('save'); const ok = save('1') && save('auto'); ui.toast(ok ? 'Gruppo ristorato. Partita salvata.' : 'Gruppo ristorato. Questo browser non permette di salvare: usa Menu, Opzioni, Esporta.'); }
+  savePoint() { healAll(); S.x = this.hero.x / T - .5; S.y = this.hero.y / T - .8; S.dir = 'down'; Audio.sfx('save'); const ok = save('1', 'auto'); ui.toast(ok ? 'Gruppo ristorato. Partita salvata.' : 'Gruppo ristorato. Questo browser non permette di salvare: usa Menu, Salva, Esporta.'); }
   // Riposo al cristallo: cura, salva e, se ci sono, propone le conversazioni facoltative
   async camp(C) {
     this.savePoint(); for (;;) { const L = chatsNow().slice(0, 3); if (!L.length) return; ui.endSay(); const n = await ui.choose('Il gruppo riprende fiato. Con chi ti siedi?', [...L.map(c => c.t), 'Ripartiamo']); const c = L[n]; if (!c) return;

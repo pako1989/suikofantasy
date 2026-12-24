@@ -2,10 +2,10 @@
 import { CHARS, COMBOS, SKILLS, ITEMS, ENEMIES, FIGHTS } from './chars.js';
 import { DUELS } from '../duel.js';
 Object.assign(CHARS, {
-  ortensia: { name: 'Ortensia', full: 'Ortensia Balbi', role: 'Suggeritrice', st: { pv: [92, 11], pe: [104, 9], atk: [13, 1.7], dif: [10, 1.5], mag: [22, 3], res: [19, 2.4], vel: [12, .6] }, mov: 3, rng: 4, magA: 1, sk: [['battuta', 1], ['suggerimento', 1], ['applauso', 1], ['papera', 5]], ris: 'sipariofinale', bio: 'Quarant\'anni in una buca, a dire a tutti cosa dire. Sa imitare qualunque voce, tranne la sua.' },
+  ortensia: { name: 'Ortensia', full: 'Ortensia Balbi', role: 'Suggeritrice', st: { pv: [92, 11], pe: [104, 9], atk: [13, 1.7], dif: [10, 1.5], mag: [22, 3], res: [19, 2.4], vel: [12, .6] }, mov: 3, rng: 4, magA: 1, sk: [['battutaZ', 1], ['suggerimento', 1], ['applauso', 1], ['papera', 5]], ris: 'sipariofinale', bio: 'Quarant\'anni in una buca, a dire a tutti cosa dire. Sa imitare qualunque voce, tranne la sua.' },
   nino: { name: 'Nino', full: 'Nino Passalacqua', role: 'Gondoliere di terraferma', st: { pv: [160, 19], pe: [36, 3], atk: [26, 3.4], dif: [18, 2.4], mag: [8, 1], res: [10, 1.4], vel: [9, .5] }, mov: 3, rng: 2, sk: [['remata', 1], ['barcarola', 1], ['ormeggio', 5]], ris: 'altamarea', bio: 'Rema benissimo. A patto che sotto non ci sia acqua.' },
   pia: { name: 'Pia', full: 'Pia Zolfanelli', role: 'Fuochista', st: { pv: [96, 12], pe: [84, 7], atk: [19, 2.5], dif: [10, 1.5], mag: [24, 3.3], res: [12, 1.6], vel: [14, .7] }, mov: 4, rng: 4, magA: 1, sk: [['castagnola', 1], ['girandola', 1], ['miccia', 5]], ris: 'granfinale', bio: 'Ci sente poco, per via del lavoro. Il lavoro si sente benissimo.' },
-  anselmo: { name: 'Anselmo', full: 'Anselmo Quarti', role: 'Contabile onesto', st: { pv: [108, 13], pe: [80, 7], atk: [18, 2.4], dif: [13, 1.9], mag: [19, 2.6], res: [17, 2.2], vel: [13, .6] }, mov: 3, rng: 3, magA: 1, sk: [['partitadoppia', 1], ['mora', 1], ['proroga', 5]], ris: 'pareggio', bio: 'Quando dice una bugia gli viene il singhiozzo. In trent\'anni di conti non è mai stato male.' },
+  anselmo: { name: 'Anselmo', full: 'Anselmo Quarti', role: 'Contabile onesto', st: { pv: [108, 13], pe: [80, 7], atk: [18, 2.4], dif: [13, 1.9], mag: [19, 2.6], res: [17, 2.2], vel: [13, .6] }, mov: 3, rng: 3, magA: 1, sk: [['partitadoppia', 1], ['moraZ', 1], ['proroga', 5]], ris: 'pareggio', bio: 'Quando dice una bugia gli viene il singhiozzo. In trent\'anni di conti non è mai stato male.' },
 });
 COMBOS.push(
   { id: 'remoescasso', pair: ['zaira', 'nino'], name: 'Remo e Scasso', pow: 2.9, area: 0, delay: 25, d: 'Lui fa leva. Lei passa dove si è aperto.' },
@@ -15,7 +15,7 @@ COMBOS.push(
   { id: 'spumante', pair: ['nino', 'pia'], name: 'Spumante', pow: 2.5, area: 2, el: 'fuoco', d: 'Una botte, un remo, una miccia. Alla salute.' },
   { id: 'copialettera', pair: ['ortensia', 'anselmo'], name: 'Copia Conforme', heal: .4, buff: 'scudo', all: 1, d: 'Lui scrive, lei legge ad alta voce. Suona tutto ufficiale.' });
 Object.assign(SKILLS, {
-  battuta: { name: 'Battuta Pungente', kind: 'arte', pe: 9, pow: 1.5, range: 5, slow: 1, cast: 7, fx: 'time', d: 'Una frase detta al momento giusto. Il bersaglio ci ripensa per un pezzo, e rallenta.' },
+  battutaZ: { name: 'Battuta Pungente', kind: 'arte', pe: 9, pow: 1.5, range: 5, slow: 1, cast: 7, fx: 'time', d: 'Una frase detta al momento giusto. Il bersaglio ci ripensa per un pezzo, e rallenta.' },
   suggerimento: { name: 'Suggerimento', kind: 'arte', pe: 10, range: 5, target: 'ally', buff: 'furia', haste: 22, cast: 5, fx: 'buff', d: 'Sussurra a un compagno cosa fare: più attacco, e tocca a lui prima.' },
   applauso: { name: 'Applauso', kind: 'arte', pe: 18, heal: 1.7, range: 5, area: 2, target: 'ally', cast: 10, fx: 'heal', d: 'Cura i compagni in un\'area. Anche gli attori scadenti ne hanno bisogno.' },
   papera: { name: 'Papera', kind: 'arte', pe: 16, pow: 1.3, range: 5, area: 1, delay: 20, cast: 8, fx: 'wind', d: 'Fa sbagliare la battuta ai nemici in un\'area, e fa perdere loro tempo.' },
@@ -29,7 +29,7 @@ Object.assign(SKILLS, {
   miccia: { name: 'Miccia Corta', kind: 'tec', ps: 35, pow: 2.1, range: 3, area: 1, el: 'fuoco', mag: 1, delay: 12, fx: 'fire', d: 'Parte subito. È quello il problema delle micce corte.' },
   granfinale: { name: 'Gran Finale', kind: 'ris', target: 'foes', pow: 2.4, el: 'fuoco', dot: 1, fx: 'fire', d: 'Tutto quello che aveva preparato per l\'ultima sera. Colpisce tutti i nemici.' },
   partitadoppia: { name: 'Partita Doppia', kind: 'arte', pe: 11, heal: 2.3, range: 5, target: 'ally', cast: 7, fx: 'heal', d: 'Quello che manca da una parte lo mette dall\'altra. Cura un compagno.' },
-  mora: { name: 'Interesse di Mora', kind: 'arte', pe: 11, pow: 1.1, range: 5, area: 1, dot: 1, cast: 8, fx: 'poison', d: 'Il danno cresce ogni turno. L\'ha imparato da gente cattiva.' },
+  moraZ: { name: 'Interesse di Mora', kind: 'arte', pe: 11, pow: 1.1, range: 5, area: 1, dot: 1, cast: 8, fx: 'poison', d: 'Il danno cresce ogni turno. L\'ha imparato da gente cattiva.' },
   proroga: { name: 'Proroga', kind: 'arte', pe: 13, range: 5, area: 1, target: 'ally', buff: 'scudo', cast: 7, fx: 'buff', d: 'Rimanda i guai: aumenta la difesa dei compagni in un\'area.' },
   pareggio: { name: 'Pareggio di Bilancio', kind: 'ris', pow: 3.6, range: 6, area: 1, el: 'terra', delay: 30, slow: 1, fx: 'smash', d: 'Il conto, tutto intero, con la data di oggi.' },
   // nemici
