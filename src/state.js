@@ -2,6 +2,8 @@
 import { CHARS, ITEMS, SKILLS } from './data/chars.js';
 export const S = {};
 export const VERSION = 1;
+// Chi si guida: Aren nel gioco, un'altra persona nelle storie da sbloccare (S.storia dice quale, S.eroe chi)
+export const eroe = () => S.eroe || 'aren';
 export function newGame() {
   for (const k in S) delete S[k];
   Object.assign(S, { v: VERSION, map: 'ufficio', x: 0, y: 0, dir: 'down', flags: {}, party: [], roster: {}, items: { pozione: 4, tisana: 1 }, gold: 80, time: 0, chests: {}, met: {}, bond: {}, chat: {}, diff: 1, obj: '' });
@@ -25,7 +27,9 @@ export const healAll = () => { for (const id in S.roster) { const s = stats(id),
 const mem = {}; const store = { get(k) { try { return localStorage.getItem(k) ?? mem[k] ?? null; } catch { return mem[k] ?? null; } }, set(k, v) { mem[k] = v; try { localStorage.setItem(k, v); return true; } catch { return false; } } };
 export { store };
 const KEY = n => 'suikofantasy.' + n;
-export function save(slot = 'auto') { S.when = Date.now(); const d = JSON.stringify(S), old = store.get(KEY(slot)); if (old) store.set(KEY(slot) + '.bak', old); return store.set(KEY(slot), d); }
+// Ogni storia a parte ha i suoi salvataggi, così non tocca quelli del gioco
+export const posto = (slot, d = S) => d.storia ? d.storia + '.' + slot : slot;
+export function save(quale = 'auto') { const slot = posto(quale); S.when = Date.now(); const d = JSON.stringify(S), old = store.get(KEY(slot)); if (old) store.set(KEY(slot) + '.bak', old); return store.set(KEY(slot), d); }
 export function peek(slot) { for (const k of [KEY(slot), KEY(slot) + '.bak']) { try { const d = JSON.parse(store.get(k)); if (d && d.v && d.v <= VERSION && d.roster && d.map) return d; } catch { /* prova la copia */ } } return null; }
 export function load(slot) { const d = peek(slot); if (!d) return false; for (const k in S) delete S[k]; Object.assign(S, d); return true; }
 export const opts = Object.assign({ mus: .7, sfx: .8, txt: 1, shake: 1, q: 3, anim: 1, g3: 1, ritratti: 0 }, JSON.parse(store.get(KEY('opzioni')) || '{}'));

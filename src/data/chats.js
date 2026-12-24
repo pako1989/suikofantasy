@@ -205,4 +205,5 @@ aren f| È un buon piano.
 kasimir f| È l'unico che non ho scritto in codice.` },
 ];
 // Conversazioni ancora da ascoltare in questo momento
-export const chatsNow = () => CHATS.filter(c => !(S.chat ||= {})[c.id] && c.who.every(id => S.roster[id]) && c.if());
+// Le storie a parte (S.storia) hanno le loro conversazioni
+export const chatsNow = () => CHATS.filter(c => c.storia === S.storia && !(S.chat ||= {})[c.id] && c.who.every(id => S.roster[id]) && c.if());
