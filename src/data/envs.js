@@ -14,6 +14,11 @@ export const ENVS = {
   alba: { amb: [.42, .42, .6], sun: [.72, .5, .46], shadow: .34, rays: [1, .7, .55, .3], fog: [.7, .55, .6, .25], parts: 'polline', bloom: .85 },
   sogno: { amb: [.5, .5, .62], sun: [.3, .3, .4], fog: [.8, .82, 1, .4], parts: 'eco', sepia: .35, bloom: 1.3, vig: 1.1 },
   neve: { amb: [.38, .44, .58], sun: [.46, .45, .5], clouds: .6, shadow: .26, rays: [.7, .8, 1, .1], fog: [.6, .68, .85, .1], parts: 'neve', grade: [1, 1, 1.03], bloom: .5 },
+  // L'ultimo treno per il Nord: notte di neve, vagoni illuminati, alba sul ponte
+  neveT: { amb: [.24, .3, .48], sun: [.2, .26, .42], clouds: .5, shadow: .22, rays: [.6, .75, 1, .08], fog: [.3, .38, .58, .16], parts: 'neve', grade: [.98, 1, 1.05], bloom: .9, vig: 1 },
+  trenoT: { amb: [.38, .32, .36], sun: [.14, .1, .08], parts: 'polvere', bloom: .85, vig: 1 },
+  freddoT: { amb: [.24, .3, .44], sun: [.08, .12, .2], parts: 'neve', grade: [.97, 1, 1.05], bloom: .8, vig: 1.05 },
+  albaT: { amb: [.44, .4, .5], sun: [.6, .4, .3], clouds: .4, shadow: .3, rays: [1, .76, .54, .16], fog: [.62, .5, .5, .12], parts: 'neve', grade: [1.03, .99, .98], bloom: .8 },
   grigio: { amb: [.42, .42, .52], sun: [.4, .36, .38], clouds: .6, shadow: .22, fog: [.58, .58, .66, .3], parts: 'neve', grade: [.98, .98, 1.02], bloom: .7, vig: .95 },
   porto: { amb: [.38, .36, .54], sun: [.5, .36, .3], shadow: .3, rays: [1, .7, .5, .12], parts: 'polvere', grade: [1.02, .99, 1.02], bloom: .85 },
   cella: { amb: [.34, .33, .46], fog: [.14, .16, .24, .18], parts: 'polvere', bloom: 1.1, vig: 1.1 },

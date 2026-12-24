@@ -78,6 +78,14 @@ const D = {
     p.ell(cx, 32 + b, 21, 21, '#d8ae58'); p.ell(cx, 32 + b, 17.6, 17.6, '#fff0c0', { em: .5 }); p.ell(cx + 1, 34 + b, 13, 16, '#f6f1e8'); for (const s of [-1, 1]) { p.cap(cx + 1 + s * 8, 33 + b, cx + 1 + s * 3, 34 + b, .8, '#6a5a58'); p.cap(cx + 1 + s * 6, 38 + b, cx + 1 + s * 6, 44 + b, .7, '#ffd880', { em: 1 }); } p.cap(cx - 2, 44 + b, cx + 4, 44 + b, t === 2 ? 1.6 : .7, '#b06a68'); for (let i = 0; i < 7; i++) { const g = -2.7 + i * .38; p.cap(cx + Math.cos(g) * 21, 32 + b + Math.sin(g) * 21, cx + Math.cos(g) * 29, 32 + b + Math.sin(g) * 28, 1.8, o, { r2: .5 }); } return p;
   },
   drone(t) { const p = new Pix(44, 44), b = [0, 2, 1][t], m = '#cfd3cc'; p.poly([[4, 18 + b], [16, 14 + b], [16, 24 + b]], '#c9a44e'); p.poly([[40, 18 + b], [28, 14 + b], [28, 24 + b]], '#c9a44e'); p.ell(22, 20 + b, 11, 11, m); p.ell(25, 20 + b, 6, 6, '#243'); p.ell(26, 20 + b, 3.6, 3.6, t === 2 ? '#ff7a5a' : '#68f0dc', { em: 1 }); for (const x of [16, 22, 28]) p.cap(x, 30 + b, x - 2, 38 + b, 1.2, '#8a94a0', { r2: .5 }); return p; },
+  // macchina da scavo con un uomo alla guida: la punta gira
+  talpa(t) {
+    const p = new Pix(124, 108), b = [0, 1, 0][t], a = t === 2 ? 5 : 0, f = '#4a4e60', o = '#d8ae58', n = '#2c2c38';
+    for (const x of [24, 48, 72]) { p.ell(x, 94, 12, 12, n); p.ell(x, 94, 9.6, 9.6, '#8a3a3e'); p.ell(x, 94, 3, 3, o); } p.rect(12, 82, 76, 8, n, { bulge: .5 });
+    p.rect(20, 14 + b, 10, 34, f, { bulge: .8 }); p.rect(17, 11 + b, 16, 5, f); p.cap(48, 40 + b, 48, 30 + b, 7, '#b08a5c'); p.ell(48, 20 + b, 7, 8, '#e8bf9c'); p.ell(47, 14 + b, 8, 4.6, '#5a3c2a'); p.rect(49, 19 + b, 6, 3, '#dff0ff', { em: .4 }); p.cap(54, 34 + b, 64, 40 + b, 2.6, '#b08a5c');
+    p.rect(14, 42 + b, 66, 42, '#7a4a34', { bulge: .4, tex: .16 }); for (let i = 0; i < 6; i++) p.ell(20 + i * 11, 48 + b, 1.8, 1.8, o); p.ell(34, 64 + b, 10, 10, o); p.ell(34, 64 + b, 7.4, 7.4, t === 2 ? '#ff7a5a' : '#7df5e6', { em: .8 }); p.rect(76, 50 + b, 12 + a, 28, f, { bulge: .8 });
+    p.poly([[86 + a, 42 + b], [118 + a, 64 + b], [86 + a, 86 + b]], '#9aa4b8', { bulge: .8 }); for (let i = 0; i < 4; i++) p.cap(89 + a + i * 6 + t * 1.6, 45 + b + i * 5, 93 + a + i * 6 + t * 1.6, 83 + b - i * 5, 1.4, '#5a6478'); return p;
+  },
 };
 export const CREATURES = Object.keys(D);
 export function creatureFrames(n) { const o = {}; ['idle', 'idle2', 'hit'].forEach((k, i) => o[k] = D[n](i).outline(.28, .8)); return o; }

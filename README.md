@@ -24,6 +24,7 @@ Grafica, musica ed effetti sono originali. La grafica e gli effetti sonori vengo
 - **Nuova partita +:** compare nella schermata del titolo dopo il primo finale. Si riparte con livelli, armi, corone e oggetti, e i nemici crescono di conseguenza.
 - **Altre storie:** dalla schermata del titolo si aprono storie più brevi, ognuna con i suoi salvataggi. Non toccano la partita principale.
 - **Il colpo di Zaira:** la storia di un furto, lunga circa un capitolo. Si può giocare subito, anche senza conoscere il gioco, perché non ne anticipa nulla. Alcune guardie fanno la ronda: la luce della lanterna mostra dove guardano, e si possono sorprendere alle spalle.
+- **L'ultimo treno per il Nord:** un'indagine in una notte sola, su un treno fermo nella neve. Anche questa si può giocare subito e non anticipa nulla. Si osservano i vagoni, si raccolgono fatti nel Quaderno e si mostrano a chi racconta una bugia. Ogni accusa sbagliata costa carbone.
 - **La Capitana:** una storia a parte, lunga circa un capitolo, con un'altra protagonista. Si apre fra le altre storie dopo aver visto un finale qualsiasi, anche se il finale è stato visto con una versione precedente. Ha i suoi salvataggi e non tocca la partita principale. Al posto del Diario c'è un Quaderno.
 - **Salvataggi:** il gioco salva da solo a ogni cambio di zona. I cristalli dorati curano il gruppo e salvano. Da Menu, Opzioni puoi esportare il salvataggio.
 
@@ -37,7 +38,7 @@ Poi apri `http://localhost:8123`. Serve un browser con WebGL 2.
 
 ## Prova automatica
 
-`node test/partita.cjs 0` (richiede Playwright e il server avviato) gioca tutti e cinque i capitoli. Il numero indica quale risposta scegliere nelle decisioni. `node test/diario.cjs` controlla le voci del Diario e che ogni lettera si possa raggiungere. `node test/racconti.cjs` controlla introduzione, intermezzi e mappe. `node test/capitana.cjs` e `node test/zaira.cjs` giocano le storie a parte con scelte diverse (con `vere` combattono anche gli scontri).
+`node test/partita.cjs 0` (richiede Playwright e il server avviato) gioca tutti e cinque i capitoli. Il numero indica quale risposta scegliere nelle decisioni. `node test/diario.cjs` controlla le voci del Diario e che ogni lettera si possa raggiungere. `node test/racconti.cjs` controlla introduzione, intermezzi e mappe. `node test/capitana.cjs`, `node test/zaira.cjs` e `node test/nord.cjs` giocano le storie a parte con scelte diverse (con `vere` combattono anche gli scontri).
 
 > Attenzione: in `src/data/` i file `story*.js`, `scene*.js`, `chats*.js`, `chars*.js`, `maps*.js`, `racconti.js`, `finali.js` e `scelte.js` contengono tutta la trama.
 
