@@ -5,7 +5,7 @@ import { noise, hash2, hex } from '../util.js';
 export const lin = c => new THREE.Color().setRGB(c[0] / 255, c[1] / 255, c[2] / 255, THREE.SRGBColorSpace);
 const colors = new Map(); export const tinta = c => { let q = colors.get(c); if (!q) colors.set(c, q = lin(hex(c))); return q; };
 // Valori condivisi da tutti gli shader
-export const U = { tempo: { value: 0 }, eroe: { value: new THREE.Vector4(0, 0, 0, 0) }, nubi: { value: 0 }, lumi: { value: 0 }, notte: { value: 0 } };
+export const U = { tempo: { value: 0 }, eroe: { value: new THREE.Vector4(0, 0, 0, 0) }, voce: { value: new THREE.Vector4(0, 0, 0, 0) }, nubi: { value: 0 }, lumi: { value: 0 }, notte: { value: 0 } };
 const S = 48;
 const TRAME = {
   tegole: (i, j) => { const r = j / 6 | 0, a = (i + (r & 1) * 4) % 8, b = j % 6; if (a === 0 || b > 4.4 - Math.abs(a - 4) * .3) return -.42; return (hash2((i + (r & 1) * 4) % S >> 3, r + 40) - .5) * .34 + (b === 0 ? .14 : 0); },
@@ -22,14 +22,15 @@ function trama(k) {
   const d = new Uint8Array(S * S * 4); for (let j = 0; j < S; j++) for (let i = 0; i < S; i++) { const v = Math.max(.18, Math.min(1, .8 * (1 + TRAME[k](i, S - 1 - j) + (k === 'liscio' ? 0 : (hash2(i, j) - .5) * .09)))), o = (j * S + i) * 4; d[o] = v * 255; d[o + 1] = v * 252; d[o + 2] = Math.min(255, v * 255 + (1 - v) * 26); d[o + 3] = 255; }
   const t = new THREE.DataTexture(d, S, S); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.magFilter = THREE.NearestFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 4; t.repeat.set(.5, .5); t.needsUpdate = true; return t;
 }
-// Aggiunge a un materiale: apertura attorno al protagonista coperto, ombre di nuvole
+// Aggiunge a un materiale: apertura attorno al protagonista coperto e a chi sta parlando, ombre di nuvole
 const RUMORE = 'float hh(vec2 p){ p=fract(p*vec2(.1031,.1130)); p+=dot(p,p.yx+33.33); return fract((p.x+p.y)*p.x*7.13+p.y*3.1); } float nn(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(hh(i),hh(i+vec2(1,0)),f.x),mix(hh(i+vec2(0,1)),hh(i+vec2(1,1)),f.x),f.y); }';
+const APRE = 'bool copre(vec4 q, vec3 p) { if (q.w <= 0. || p.z >= q.z - .45) return false; float d = length((-p.xy / p.z - q.xy / q.z) * vec2(1., .8)) * q.z; vec2 g = floor(mod(gl_FragCoord.xy / 2., 2.)); return d < (.78 + .3 * (g.x == g.y ? 0. : 1.)) * q.w; }\n';
 export function vesti(m, { apri, extra, uni = {}, vert = '', vmain = '', frag = '', norm = '', em = '', fine = '' } = {}) {
   m.onBeforeCompile = s => {
-    Object.assign(s.uniforms, { uT: U.tempo, uEroe: U.eroe, uNubi: U.nubi, uLumi: U.lumi, uNotte: U.notte }, uni);
+    Object.assign(s.uniforms, { uT: U.tempo, uEroe: U.eroe, uVoce: U.voce, uNubi: U.nubi, uLumi: U.lumi, uNotte: U.notte }, uni);
     s.vertexShader = 'varying vec3 vMondo;\n' + vert + '\n' + s.vertexShader.replace('#include <project_vertex>', vmain + '\n#include <project_vertex>\nvMondo = (modelMatrix * vec4(transformed, 1.)).xyz;');
-    s.fragmentShader = 'varying vec3 vMondo; uniform float uT, uNubi, uLumi, uNotte; uniform vec4 uEroe;\n' + RUMORE + '\n' + frag + '\n' + s.fragmentShader
-      .replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n' + (apri ? 'if (uEroe.w > 0. && vViewPosition.z < uEroe.z - .45) { float dE = length((-vViewPosition.xy / vViewPosition.z - uEroe.xy / uEroe.z) * vec2(1., .8)) * uEroe.z; vec2 g = floor(mod(gl_FragCoord.xy / 2., 2.)); if (dE < .78 + .3 * (g.x == g.y ? 0. : 1.) * uEroe.w) discard; }' : ''))
+    s.fragmentShader = 'varying vec3 vMondo; uniform float uT, uNubi, uLumi, uNotte; uniform vec4 uEroe, uVoce;\n' + APRE + RUMORE + '\n' + frag + '\n' + s.fragmentShader
+      .replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n' + (apri ? 'if (copre(uEroe, vViewPosition) || copre(uVoce, vViewPosition)) discard;' : ''))
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + norm)
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n' + em)
       .replace('#include <opaque_fragment>', 'if (uNubi > 0.) { vec2 cn = vMondo.xz / 7. + uT * vec2(.05, .02); outgoingLight *= 1. - uNubi * .42 * (1. - smoothstep(.36, .62, nn(cn) * .6 + nn(cn * 2.1 + 7.) * .4)); }\n' + fine + '\n#include <opaque_fragment>');
