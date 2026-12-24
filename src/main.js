@@ -12,6 +12,7 @@ import './data/chars2.js';
 import { FIGHTS, ENEMIES } from './data/chars.js';
 import { STORY } from './data/story.js';
 import './data/story2.js';
+import { LOOKS } from './data/looks.js';
 import './data/looks3.js';
 import './data/chars3.js';
 import './data/chats3.js';
@@ -50,7 +51,12 @@ g.quality = () => { const k = Math.min(opts.q, g.autoK); if (g.r.k !== k) { g.r.
 // Passa tra mondo in 3D e grafica 2D, anche a partita in corso. Se il 3D non parte si resta in 2D.
 g.grafica = async () => {
   if (opts.g3 && !g.m3) try { const { Motore3D } = await import('./tre/motore.js'), c = $('#gioco3d'); g.m3 = new Motore3D(c, g.atlas, g.r.post); c.addEventListener('webglcontextlost', e => { e.preventDefault(); ui.toast('Ricarico la grafica…'); setTimeout(() => location.reload(), 800); }); } catch (e) { console.error(e); opts.g3 = 0; ui.toast?.('Questo dispositivo non riesce a usare il 3D: resto in 2D.'); }
-  const si = !!opts.g3; $('#gioco3d').style.display = si ? 'block' : 'none'; $('#gioco').style.opacity = si ? 0 : 1; g.r.usa3D(si ? g.m3 : null); g.world?.stage && g.world.snap();
+  const si = !!opts.g3; $('#gioco3d').style.display = si ? 'block' : 'none'; $('#gioco').style.opacity = si ? 0 : 1; g.r.usa3D(si ? g.m3 : null); g.atlas.svuota(); g.world?.stage && g.world.snap();
+};
+// Personaggi classici o in stile anime: i secondi si disegnano man mano che compaiono
+g.figure = async () => {
+  const A = g.atlas, H = A.sh; if (opts.figure) try { const { animeFrame, ANIME_AX, ANIME_AY, H2 } = await import('./art/anime.js'); A.seconda(n => { const [k, f] = n.split(':'), L = f && LOOKS[k]; return L ? { p: animeFrame(L, f), ax: ANIME_AX, ay: ANIME_AY, k: H2 } : null; }); } catch (e) { console.error(e); opts.figure = 0; } else if (A.disegna) A.seconda(null);
+  A.sali = (x, y, w, h) => g.r.m3 ? g.m3.parteTrama(x, y, w, h) : g.r.parteTex(A.tex, x, y, w, h, A.s, A.c, A.n); if (A.sh !== H) { g.r.freeTex(A.tex); A.tex = g.r.makeTex(A.s, A.sh, A.c, A.n); g.m3?.rifaiTrame(); }
 };
 g.fade = (v, ms = 400) => { const f = g.r.post.fade, a = f[3]; if (!ms || auto.on) { f[3] = v; return Promise.resolve(); } return new Promise(res => { g.fd?.res(); g.fd = { a, v, t: 0, d: ms / 1000, res }; }); };
 g.flash = (v = .8) => { g.r.post.flash = Math.max(g.r.post.flash || 0, v * (opts.shake ? 1 : .3)); };
@@ -99,7 +105,7 @@ g.tick = (dt, draw) => {
 async function start() {
   const bar = $('#carica .barra i'), msg = $('#carica p'); let r; try { r = g.r = new Renderer($('#gioco')); } catch (e) { console.error(e); msg.textContent = 'Questo browser non supporta WebGL 2, che serve per la grafica del gioco. Prova con una versione recente di Chrome, Firefox o Safari.'; return; }
   r.post = Object.assign({ fade: [0, 0, 0, 1], sepia: 0, wave: 0, flash: 0 }, r.post, { fade: [0, 0, 0, 1] }); g.quality(); g.atlas = await buildAtlas(k => { bar.style.width = k * 100 + '%'; }); g.atlas.tex = r.makeTex(g.atlas.s, g.atlas.sh, g.atlas.c, g.atlas.n);
-  atlante(g.atlas); ui.init(); await g.grafica(); initInput($('#gioco'), ui.pad); g.world = new World(g); Input.onOk = g.okFn; Input.onMenu = g.menuFn; Input.tap = (x, y) => { if (g.battleV) g.battleV.tap(x, y); else if (g.mode === 'world') g.world.tap(x, y); }; ui.act.onclick = g.okFn; ui.bmenu.onclick = g.menuFn;
+  atlante(g.atlas); ui.init(); await g.grafica(); await g.figure(); initInput($('#gioco'), ui.pad); g.world = new World(g); Input.onOk = g.okFn; Input.onMenu = g.menuFn; Input.tap = (x, y) => { if (g.battleV) g.battleV.tap(x, y); else if (g.mode === 'world') g.world.tap(x, y); }; ui.act.onclick = g.okFn; ui.bmenu.onclick = g.menuFn;
   const wake = () => Audio.init(); for (const e of ['pointerdown', 'pointerup', 'keydown', 'touchend']) addEventListener(e, wake, { capture: true, passive: true });
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { r.resize(); g.world.stage && g.world.snap(); }, 120); }); addEventListener('contextmenu', e => e.preventDefault());
   $('#gioco').addEventListener('webglcontextlost', e => { e.preventDefault(); ui.toast('Ricarico la grafica…'); setTimeout(() => location.reload(), 800); });
