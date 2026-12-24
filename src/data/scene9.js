@@ -104,7 +104,7 @@ const una = { npcs: STORY.npcs, dress: STORY.dress, music: STORY.music, env: STO
 const giro = (campo, testi, poi) => k => async C => { const L = S.flags[campo] ||= {}; await D(C, testi[k]); L[k] = 1; const n = Object.keys(L).length; if (n < 3) { C.obj(`${campo === 'chiesto' ? 'Accompagna Ione a fare domande' : 'Prima dell\'alba, parla con chi trovi in paese'}: ${n} su 3`); return C.save(); } return poi(C); };
 const domanda = giro('chiesto', R.DOMANDE, scena(fila(R.pane, R.anno2), [U, 15, 11.4, 'down']));
 const ultime = giro('salutati', R.PRIMA_ALBA, C => scena(fila(R.alba, R.sera, R.chiusa), [TOR, 14, 57, 'up'])(C));
-const POSTI = { mercante: [9.6, 20.2], fabbro: [8.4, 27.6], contadino: [40.6, 27], donna: [19.6, 14.8], minatore: [34, 19.8], celeste: [17, 19.4], oste: [16, 9.4] };
+const POSTI = { mercante: [11.5, 20.9], fabbro: [8.4, 27.6], contadino: [40.6, 27], donna: [19.6, 14.8], minatore: [34, 19.8], celeste: [17, 19.4], oste: [16, 9.4] };
 const metti = (N, L, f) => { for (const k of L) N(k, ...POSTI[k], 'down', f(k)); };
 const GENTE = {
   ponteU(N) {

@@ -23,7 +23,7 @@ Object.assign(MAPS, {
     m.put(['strato', 9.5, 4], ['strato', 13, 3.7], ['strato', 17, 3.7], ['strato', 10, 13.6], ['strato', 14, 13.6], ['strato', 18, 13.6], ['strato', 23, 11.7], ['martelli', 9, 23.8], ['strato', 22.6, 25.2], ['cristallo', 4, 16.4], ['cristalloV', 25, 13.6], ['cristallino', 18, 7.8], ['cristallo', 5.4, 28.6], ['cristalloV', 24, 28.6], ['schegge', 12, 32], ['schegge', 19, 31], ['cristallino', 8, 31.6]); return m.out(); },
     exits: [], chests: [['z1', 7, 11, 'guantoL', 1], ['z2', 24.6, 22, 'mantelloC', 1], ['z3', 21, 13, 'tisana4', 2]], foes: [['pozzo2', 14, 16], ['pozzo2', 23.6, 19]], save: [17, 6] },
   cuore: { name: 'Il cuore della foresta', theme: 'vetro', env: 'cuore', music: 'vetro', build: () => {
-    const m = new M(33, 30, 'T'), g = '.'; m.blob(16, 15, 13, 9, g).path([[16, 14], [16, 29]], 5, g); vetro(m, 19); m.put(['grandeV', 16, 9.6], ['schegge', 9, 16], ['schegge', 23, 17], ['cespuglioV', 7, 12], ['cespuglioV', 25, 12], ['cristallo', 6.4, 15], ['cristalloV', 26, 14.6]); return m.out(); }, exits: [{ x: 14, y: 29, w: 5, h: 1, to: 'vetraia', tx: 44, ty: 2.4, dir: 'down' }], save: [12.6, 21.6] },
+    const m = new M(33, 30, 'T'), g = '.'; m.blob(16, 15, 13, 9, g).path([[16, 14], [16, 29]], 5, g); vetro(m, 19); m.put(['grandeV', 16, 9.6], ['schegge', 9, 16], ['schegge', 23, 17], ['cespuglioV', 7, 12], ['cespuglioV', 25, 12], ['cristallo', 6.4, 15], ['cristalloV', 26, 14.6]); return m.out(); }, exits: [{ x: 14, y: 29, w: 5, h: 1, to: 'vetraia', tx: 44, ty: 2.4, dir: 'down' }], save: [13.6, 19.4] },
 });
 Object.assign(ARENAS, {
   lume: arena('neve', 'lume', 'n', m => m.blob(8, 8, 4, 2, 'v').put(['telescopio', 4, 4], ['lampione', 11, 3.8], ['carroP', 13.4, 11.4], ['cumulo', 2.4, 11]), NEVE, 'n'),

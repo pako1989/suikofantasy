@@ -5,7 +5,7 @@ const MAI = 'mai', chiusa = (e, no) => ({ ...e, need: MAI, no });
 // Altariva a Carnevale: la città del gioco, con il Monte al posto di due case e le strade addobbate
 const citta = () => {
   const b = MAPS.altariva.build(), via = p => (p[0] === 'casaA2' && p[1] === 38) || (p[0] === 'casaA' && p[1] === 44.4) || (p[0] === 'vasoV' && p[1] === 40); const props = b.props.filter(p => !via(p));
-  props.push(['palazzo', 42, 9.4], ['stendardoV', 38.6, 11.4], ['stendardoV', 45.4, 11.4], ['palloni', 16.4, 20.6], ['palloni', 35, 23], ['corda', 21, 14], ['corda', 25, 14], ['corda', 29, 14], ['corda', 21, 25.4], ['corda', 30, 25.4], ['carroB2', 35, 16.4], ['barca', 18, 24.8, { id: 'gondola' }], ['cassa', 47.8, 38.6], ['barile', 40, 38.7], ['cassa', 9.4, 25], ['barile', 10.2, 25.6], ['manifesto', 47.4, 12.6], ['cartello', 37.4, 12.8]);
+  props.push(['palazzo', 42, 9.4], ['stendardoV', 38.6, 11.4], ['stendardoV', 45.4, 11.4], ['palloni', 16.4, 20.6], ['palloni', 35, 23], ['corda', 21, 14], ['corda', 25, 14], ['corda', 29, 14], ['corda', 21, 25.4], ['corda', 30, 25.4], ['carroB2', 35, 16.4], ['barca', 18, 24.8, { id: 'gondola' }], ['cassa', 47.8, 38.6], ['barile', 40, 38.7], ['cassa', 9.4, 25], ['barile', 10.2, 25.6], ['manifesto', 46, 13], ['cartello', 37.4, 12.8]);
   return { ...b, props };
 };
 Object.assign(MAPS, {
