@@ -4,6 +4,7 @@ import { ui, el, esc } from './ui.js';
 import { RICORDI, ric, quanti } from './data/story6.js';
 import { tappa } from './data/scene6.js';
 import { ASSI, asso, BANDA } from './data/story7.js';
+import { FATTI, BIGLIETTI, sa, carbone } from './data/story8.js';
 import { CHARS } from './data/chars.js';
 const voci = L => L.map(([t, d]) => `<p><b>${esc(t)}</b><br>${esc(d)}</p>`).join('');
 const PAGINE = {
@@ -16,6 +17,11 @@ const PAGINE = {
     if (S.flags.gilda) carta('L\'elenco', voci(BANDA.map(k => S.roster[k] ? [CHARS[k].full, CHARS[k].bio] : [CHARS[k].role, 'Ancora da trovare.'])));
     if (S.flags.covo) carta('Assi nella manica', (voci(Object.keys(ASSI).filter(asso).map(k => ASSI[k])) || '<p>Ancora nessuno. Si preparano nelle sere prima del colpo.</p>') + '<p style="opacity:.7">Ogni asso può aprire una risposta in più, quando serve. Le sere non bastano per tutti.</p>');
     if (S.flags.dentro) carta('Il colpo', `<p>${S.flags.allarme ? `Volte in cui qualcuno si è insospettito: ${S.flags.allarme}` : 'Finora nessuno si è accorto di niente.'}</p>`);
+  },
+  nord(carta) {
+    if (S.flags.fermo8) { const c = carbone(); carta('Carbone', `<p>${c === 1 ? 'Resta un sacco.' : `Restano ${c} sacchi.`}</p><div class="gessi" aria-hidden="true">${Array.from({ length: 12 }, (_, i) => `<i class="${i < c ? 'fatto' : ''}"></i>`).join('')}</div><p style="opacity:.7">Ogni accusa sbagliata fa perdere tempo, e il tempo si scalda a carbone.</p>`); }
+    if (S.flags.fatti) carta('Fatti', voci(Object.keys(FATTI).filter(sa).map(k => FATTI[k])) + '<p style="opacity:.7">A chi racconta una bugia si mostra il fatto che la smentisce. Ce n\'è uno solo per ciascuno.</p>');
+    if (S.flags.banchina) carta('Biglietti', voci(Object.keys(BIGLIETTI).filter(k => S.flags.forati?.[k]).map(k => BIGLIETTI[k])) || '<p>Ancora nessuno forato.</p>');
   },
 };
 export function quaderno(main) {

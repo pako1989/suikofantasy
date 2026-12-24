@@ -17,5 +17,5 @@ export const CARTELLI = {
 const prima = STORY.dress;
 STORY.dress = (m, W) => {
   prima(m, W); const L = CARTELLI[m]; if (!L) return;
-  W.stage.props.filter(p => p.k === 'cartello' && !p.act).forEach((p, i) => { const t = L[i]; if (t) p.act = { l: 'Leggi', run: C => D(C, typeof t === 'function' ? t() : t) }; });
+  W.stage.props.filter(p => /^cartelloT?$/.test(p.k) && !p.act).forEach((p, i) => { const t = L[i]; if (t) p.act = { l: 'Leggi', run: C => D(C, typeof t === 'function' ? t() : t) }; });
 };
