@@ -32,6 +32,10 @@ const ORDERS = {
   runa: ['branco', 1, d => { d.pv[1] -= 16; d.bar(); Audio.sfx('slash'); return ['Runa ulula. Qualcuno risponde', 'Ombre grigie attraversano le retrovie nemiche.']; }],
   kasimir: ['stratagemma', 1, (d, q) => { q.again = 1; return ['Kasimir indica un punto sulla neve', 'Se sbagli la prossima lettura, il nemico colpisce a vuoto.']; }],
   fosco: ['rancio', 1, d => { d.cure(20); return ['Fosco serve qualcosa di caldo', '«Nessuno muore a stomaco vuoto. È maleducazione.»']; }],
+  ortensia: ['suggerisce', 2, (d, q) => ['Ortensia muove appena le labbra', `«Adesso dicono: ${d.D.moves[q.m][0]}. Lo dicono sempre.»`]],
+  nino: ['sbarramento', 1, (d, q) => { q.guard = 1; return ['Nino mette il remo di traverso', 'Il prossimo colpo subito farà metà danno.']; }],
+  pia: ['botto', 1, d => { d.pv[1] -= 16; d.bar(); Audio.sfx('fire'); return ['PIA HA FINITO DI CONTARE', 'Mezza fila avversaria ha i coriandoli negli occhi.']; }],
+  anselmo: ['riconteggio', 1, d => { d.cure(28); return ['Anselmo ricontrolla chi è in piedi', '«Siamo più di quanti pensassimo. Capita spesso.»']; }],
   holt: ['di qui no', 1, (d, q) => { q.guard = 1; d.cure(12); return ['Holt si pianta in mezzo alla strada', 'Il prossimo colpo subito farà metà danno.']; }],
 };
 // Relazione: la mossa m batte la mossa BEAT[m]

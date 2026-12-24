@@ -102,8 +102,9 @@ const GENTE = {
   valicoI(N) { if (!F('valico')) { N('tribuno', 24, 7.4, 'down', null); N('kasimir', 25.6, 7.6, 'down', null); } },
   primaI(N) { if (!F('bambino')) N('arenB', 22.4, 26.6, 'left', null); N('holtG', 15, 4.2, 'down', talk('holtG n| Buongiorno. Cerca qualcuno?\nilaria n| Fra un momento, sergente.')); },
 };
-STORY.npcs = m => { if (!S.storia) return una.npcs(m); const L = []; if (!muto) GENTE[m]?.((look, x, y, dir, tk, o = {}) => L.push({ look, x, y, dir, talk: tk, ...o })); return L; };
-STORY.music = m => S.storia ? null : una.music(m); STORY.env = m => S.storia ? null : una.env?.(m); STORY.noFoes = m => S.storia ? false : una.noFoes(m); STORY.exit = (m, to) => S.storia ? null : una.exit?.(m, to);
+const qui = () => S.storia === 'capitana'; // le altre storie a parte hanno i loro file
+STORY.npcs = m => { if (!qui()) return una.npcs(m); const L = []; if (!muto) GENTE[m]?.((look, x, y, dir, tk, o = {}) => L.push({ look, x, y, dir, talk: tk, ...o })); return L; };
+STORY.music = m => qui() ? null : una.music(m); STORY.env = m => qui() ? null : una.env?.(m); STORY.noFoes = m => qui() ? false : una.noFoes(m); STORY.exit = (m, to) => qui() ? null : una.exit?.(m, to);
 // Cartelli e piccole cose da guardare
 Object.assign(CARTELLI, {
   boscoI: [`| «A nord: Forte Falco. Visite: no. Reclute: sempre.» L'ha scritto lei, in un anno in cui era di buon umore.`, `| «A est: Ponteluce. Ponte, locanda, mulino.» Qualcuno ha aggiunto a coltello: «In quest'ordine, se avete sete.»`],
@@ -131,7 +132,7 @@ const VESTE = {
   },
   valicoI(st) { st.addProp('tavolo', 24.8, 6.4); st.addProp('tenda', 19, 6); st.addProp('bracere', 22, 7.4); },
 };
-STORY.dress = (m, W) => { if (!S.storia) return una.dress(m, W); VESTE[m]?.(W.stage, (p, l, run) => { if (p) p.act = { l, run }; }, W); if (VESTE[m] || GENTE[m] || m === 'boscoI') una.dress(m, W); };
+STORY.dress = (m, W) => { if (!qui()) return una.dress(m, W); VESTE[m]?.(W.stage, (p, l, run) => { if (p) p.act = { l, run }; }, W); if (VESTE[m] || GENTE[m] || m === 'boscoI') una.dress(m, W); };
 Object.assign(STORY.enter, { ponteI: () => !F('arrivo') && scena(R.arrivo) });
 const passo = (i, y) => ({ x: 0, y, w: 30, h: 2, if: () => !F('passo' + i), run: async C => { set('passo' + i); await D(C, PASSI[i]); } });
 Object.assign(STORY.zones, {
