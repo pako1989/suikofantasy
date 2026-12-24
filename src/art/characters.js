@@ -18,10 +18,26 @@ export function weapon(p, k, x, y, ang, col = '#c9d4e2') {
 }
 // Pieghe della stoffa: righe d'ombra verticali, larghe w pixel, che seguono il movimento
 const pieghe = (cx, w = 4, k = .3, m = 0) => (x, y) => { const u = (((x - cx + m * y * .04) / w) % 1 + 1) % 1; return u < .26 ? -k : u > .62 && u < .86 ? k * .45 : 0; };
+// Gambe incrociate di chi è seduto per terra: y altezza delle anche, f terra, u scala (1 classici, 2 anime), r spessore
+export function siedi(p, L, x, y, f, u, r, panca) {
+  for (let i = Math.floor(y) * p.w; i < p.w * p.h; i++) { p.c[i * 4 + 3] = 0; p.n[i * 4 + 3] = 0; }
+  const cal = L.pants || '#3b3f55', sti = L.boots || '#4a3328', veste = L.robe || L.skirt, w = L.wide || 1, g = ((u > 1 ? 5.6 : 6.8) + 2.4 * w) * u; if (L.cape) p.ell(x, panca ? y : f - 2.6 * u, g + 2 * u, 3 * u, L.cape, { b: -.15 });
+  if (panca) { // gambe giù dal sedile
+    const v = veste || cal; for (const s of [-1, 1]) { const a = x + s * (veste ? 2.8 : 4 + w * .4) * u; p.cap(a, y + 1.6 * u, a - s * .5 * u, f - 3 * u, r * .8, v, { b: -.34 }); p.cap(a - s * .5 * u, f - 3.2 * u, a - s * .5 * u, f - 2 * u, r * .9, sti, { b: -.12 }); p.cap(a - s * .4 * u, f - 1.2 * u, a + s * .5 * u, f - 1.1 * u, r, sti); if (!veste) p.cap(x + s * 2.4 * u, y - 1 * u, a, y + 1.6 * u, r * 1.3, v, { b: .16 }); }
+    if (veste) { p.poly([[x - 6 * u, y + 1 * u], [x + 6 * u, y + 1 * u], [x + 5.6 * u, f - 2.4 * u], [x - 5.6 * u, f - 2.4 * u]], veste, { bulge: .6, b: -.24, k: pieghe(x, 4 * u, .28) }); p.poly([[x - 4 * u, y - 2 * u], [x + 4 * u, y - 2 * u], [x + 6.4 * u, y + 1 * u], [x + 5.8 * u, y + 2.6 * u], [x - 5.8 * u, y + 2.6 * u], [x - 6.4 * u, y + 1 * u]], veste, { bulge: .4, b: .14 }); }
+    if (L.apron) p.poly([[x - 4 * u, y - 2 * u], [x + 4 * u, y - 2 * u], [x + 5 * u, y + 5 * u], [x - 5 * u, y + 5 * u]], L.apron, { bulge: .45 }); return;
+  }
+  if (veste) { for (const s of [-1, 1]) p.cap(x + s * 2.4 * u, f - 1.4 * u, x + s * 4.6 * u, f - 1.2 * u, r * .8, sti); p.poly([[x - 4 * u, y - 1.6 * u], [x + 4 * u, y - 1.6 * u], [x + g, f - 4 * u], [x + g + u, f - 1.6 * u], [x + 3 * u, f - 2 * u], [x, f - 1.2 * u], [x - 3 * u, f - 2 * u], [x - g - u, f - 1.6 * u], [x - g, f - 4 * u]], veste, { bulge: .6, k: pieghe(x, 4 * u, .28) }); }
+  else {
+    for (const s of [-1, 1]) p.cap(x + s * 2.6 * u, y, x + s * g, f - 2.8 * u, r * 1.1, cal, { b: s > 0 ? -.1 : .04 });
+    for (const s of [1, -1]) { p.cap(x + s * g, f - 2.4 * u, x - s * 1.4 * u, f - 1.5 * u, r, cal, { b: -.14 }); p.cap(x - s * 1.8 * u, f - 1.5 * u, x - s * 4.6 * u, f - 1.3 * u, r * .95, sti, { r2: r * .75 }); }
+  }
+  if (L.apron) p.poly([[x - 4 * u, y - 2 * u], [x + 4 * u, y - 2 * u], [x + 5.4 * u, f - 3 * u], [x, f - 1.8 * u], [x - 5.4 * u, f - 3 * u]], L.apron, { bulge: .45 });
+}
 const scuro = c => ramp(c)[1], chiaro = c => ramp(c)[3];
 export function drawChar(L, dir, pose = {}) {
   const p = new Pix(W, H); const { l = 0, b = 0, act } = pose;
-  const side = dir === 'side', up = dir === 'up', giu = !side && !up; const lean = pose.lean || 0; const Y = -b + (L.child ? 4 : 0) + (pose.dy || 0), tall = L.tall || 0;
+  const side = dir === 'side', up = dir === 'up', giu = !side && !up; const lean = pose.lean || 0; const Y = -b + (L.child ? 4 : 0) + (pose.siede ? (pose.panca ? 7 : 10) + (L.tall || 0) * .5 - (L.child ? 4 : 0) : pose.dy || 0), tall = L.tall || 0;
   const hy = FY - 33 + Y - tall, ty = FY - 21 + Y - tall * .5, hx = CX + (side ? 1 : 0) + lean * 1.6, tx = CX + lean; // testa e busto
   const skin = L.skin, wide = L.wide || 1, fem = L.fem && !L.old, pants = L.pants || '#3b3f55', boots = L.boots || '#4a3328', hair = L.hair, coat = L.coat;
   const bw = (side ? 4.5 : fem ? 5.2 : 5.9) * wide, vita = bw - (side ? .5 : fem ? 1.5 : wide > 1.1 ? .2 : .9), sh = ty - 3.6, armR = (fem ? 1.75 : 2) * wide, orlo = L.trim || null;
@@ -81,7 +97,7 @@ export function drawChar(L, dir, pose = {}) {
   p.rect(tx - vita - .2, ty + 2.6, vita * 2 + .4, 2, L.belt || '#4a2f22', { bulge: .6 }); if (!up) { const x = tx + (side ? 2 : 0); p.dots([[x - 1, ty + 3], [x, ty + 3]], '#f0c860').dots([[x - 1, ty + 4], [x, ty + 4]], '#c98f35'); }
   if (!L.robe && !L.apron && !up) p.rect(tx - (side ? 2.6 : vita - .4), ty + 4.4, 2.6, 2.4, '#6a4630', { b: .05 });
   if (L.sash) { p.poly(up ? [[tx + bw, ty - 5], [tx + bw - 3, ty - 6.4], [tx - vita, ty + 1], [tx - vita, ty + 4]] : [[tx - bw, ty - 5], [tx - bw + 3, ty - 6.4], [tx + vita, ty + 1], [tx + vita, ty + 4]], L.sash, { bulge: .35 }); if (!up) p.cap(tx + vita - .6, ty + 3.6, tx + vita + .2 - (side ? 6 : 0), ty + 8, 1.2, L.sash, { r2: .9, b: -.08 }); }
-  if (L.cape && up) mantello();
+  if (L.cape && up) mantello(); if (pose.siede) siedi(p, L, tx, ty + 5.5, FY, 1, (fem ? 2 : 2.25) * (.5 + wide * .5), pose.panca);
   // braccia vicine
   const pads = x => { if (!L.pads) return; p.ell(x, sh - .4, 3 * wide, 2.7, L.pads); p.rect(x - 2.4 * wide, sh + 1.2, 4.8 * wide, .9, L.pads, { b: -.35 }); p.dot(x - 1, sh - 2, ramp(L.pads)[4]); };
   if (side) { const f = armPose ? armPose[0] : [l ? l * 4.4 : -.8, l ? 7 : 8], ax = tx - 1.2; if (act === 'front') weapon(p, L.weapon, ax + f[0] + 1, sh + f[1] + 1, pose.w, L.wcol); braccio(ax, f[0], f[1]); pads(ax); }
@@ -90,7 +106,7 @@ export function drawChar(L, dir, pose = {}) {
   if (!L.robot) p.cap(hx - (side ? .6 : 0), hy + 5, tx, ty - 6, 1.9, skin, { b: -.4 });
   if (L.cape) { p.poly([[tx - bw + .6, ty - 5], [tx - 3.4, ty - 7.8], [tx + 3.4, ty - 7.8], [tx + bw - .6, ty - 5], [tx + (side ? 1 : 3), ty - 4.4], [tx, ty - (up ? 4 : 6)], [tx - 3, ty - 4.4]], L.cape, { bulge: .5, b: .06 }); if (giu && !L.mask) p.dots([[tx - 4, ty - 5], [tx + 3, ty - 5]], '#f0c860'); }
   else if (!L.scarf && !L.robe) { const c = L.collo || (L.shirt && !up ? L.shirt : coat); p.poly([[tx - 3.6, ty - 5], [tx - 3, ty - 7.8], [tx + 3, ty - 7.8], [tx + 3.6, ty - 5]], c, { bulge: .6, b: .08 }); if (giu && !L.collo) p.dots([[tx - 1, ty - 7], [tx, ty - 7]], scuro(skin)); }
-  if (L.robot) { robotHead(p, hx, hy, dir, L); p.outline(); return p; }
+  if (L.robot) { robotHead(p, hx + (pose.spento ? 1 : 0), hy + (pose.spento ? 3 : 0), dir, L, pose.spento); p.outline(); return p; }
   if (L.scarf) { const m = Math.abs(l); if (!giu) { p.cap(tx - 3.4, ty - 6, tx - 8 - m, ty - 5 + l, 1.6, L.scarf, { r2: 1.8 }); p.cap(tx - 8 - m, ty - 5 + l, tx - 12 - m * 1.6, ty - 2 - l, 1.7, L.scarf, { r2: 1, b: -.1 }); } else { p.cap(tx + 3, ty - 5, tx + 4 + l * .6, ty - .4, 1.7, L.scarf); p.cap(tx + 4 + l * .6, ty - .4, tx + 3.4 + l, ty + 3.6, 1.7, L.scarf, { r2: 1.4, b: -.08 }); p.dots([[tx + 2, ty + 4], [tx + 4, ty + 4]], ramp(L.scarf)[3]); } p.ell(tx, ty - 6.4, 5.4, 2.6, L.scarf); for (let i = -3; i <= 3; i++) p.dot(tx + i, ty - 6 + (Math.abs(i) < 2 ? 1 : 0), scuro(L.scarf)); }
   // testa: fronte tonda e mento affusolato, di lato naso e mascella
   const R = L.child ? 7.2 : 7, mento = L.beard || wide > 1.1 ? [6.6, 6, 4.8] : fem || L.child ? [6.4, 5, 3] : [6.5, 5.5, 3.8];
@@ -182,11 +198,11 @@ function extras(p, x, y, dir, L) {
   if (L.gem && !up) { p.ell(x + (side ? 5.6 : 0), y - 3, 1.3, 1.5, L.gem, { em: 1 }); }
   if (L.mask && !up) { p.shape(x - 8, y - 5, x + 8, y + 8, L.mask, (X, Y) => { const a = (X - x - (side ? 2 : 0)) / 6.4, b = (Y - y - 1) / 6; return a * a + b * b <= 1 ? [a * .8, b * .8] : null; }); p.dots(side ? [[x + 4, y + 2], [x + 5, y + 2]] : [[x - 4, y + 2], [x - 3, y + 2], [x + 2, y + 2], [x + 3, y + 2]], '#1a1420'); if (L.becco) side ? p.cap(x + 7, y + 3, x + 12, y + 7, 2.4, L.becco, { r2: .7 }) : p.cap(x, y + 4, x, y + 10, 2.2, L.becco, { r2: .7 }); }
 }
-function robotHead(p, x, y, dir, L) {
+function robotHead(p, x, y, dir, L, spento) {
   const c = L.hair, side = dir === 'side', up = dir === 'up'; p.rect(x - 3, y + 4, 6, 4, '#4a4a58', { bulge: .8 });
   p.shape(x - 9, y - 7, x + 9, y + 6, c, (X, Y) => { const a = Math.abs(X - x) / 9, b = Math.abs(Y - y + .5) / 6.6; return a ** 4 + b ** 4 <= 1 ? [(X - x) / 9 * .8, (Y - y) / 6.6 * .7] : null; });
-  p.cap(x, y - 7, x, y - 11, .8, '#7a7f90'); p.ell(x, y - 12, 1.8, 1.8, '#ffb347', { em: 1 });
-  if (!up) { p.rect(x - (side ? 0 : 6.5), y - 2.5, side ? 8.5 : 13, 4.5, '#23232f'); const e = '#7df5e6'; if (!side) p.rect(x - 5, y - 1.5, 3, 2.5, e, { em: 1 }); p.rect(x + 2, y - 1.5, 3, 2.5, e, { em: 1 }); } p.dots([[x - 7, y + 3], [x + 6, y + 3]], '#e0c080');
+  p.cap(x, y - 7, x, y - 11, .8, '#7a7f90'); p.ell(x, y - 12, 1.8, 1.8, spento ? '#6a5a4a' : '#ffb347', { em: spento ? 0 : 1 });
+  if (!up) { p.rect(x - (side ? 0 : 6.5), y - 2.5, side ? 8.5 : 13, 4.5, '#23232f'); if (spento) return; const e = '#7df5e6'; if (!side) p.rect(x - 5, y - 1.5, 3, 2.5, e, { em: 1 }); p.rect(x + 2, y - 1.5, 3, 2.5, e, { em: 1 }); } p.dots([[x - 7, y + 3], [x + 6, y + 3]], '#e0c080');
 }
 // Fotogrammi usati dal gioco
 export function charFrames(L) {
@@ -195,6 +211,6 @@ export function charFrames(L) {
   P('idle', { act: 'front', w: -.9, arms: [[4, 5], [6, 4]], lean: .5, l: .5 }); P('idle2', { act: 'front', w: -.8, arms: [[4, 6], [6, 5]], lean: .5, l: .5, b: -1 });
   P('wind', { act: 'back', w: -2.4, arms: [[-6, -4], [3, 5]], lean: -2, l: .7 }); P('hit', { act: 'front', w: .35, arms: [[8, 3], [-3, 6]], lean: 3, l: 1 });
   P('cast', { arms: [[9, -3], [9, -.5]], eyes: 'closed', b: 1 }); P('hurt', { arms: [[-3, 5], [-1, 7]], lean: -3, l: .5, eyes: 'closed' });
-  out.sit = drawChar(L, 'down', { dy: 3, eyes: 'closed' }); return out;
+  out.sit = drawChar(L, 'down', { siede: 1 }); out.sitc = drawChar(L, 'down', { siede: 1, eyes: 'closed' }); out.panca = drawChar(L, 'down', { siede: 1, panca: 1 }); out.pancac = drawChar(L, 'down', { siede: 1, panca: 1, eyes: 'closed' }); if (L.robot) out.spento = drawChar(L, 'down', { siede: 1, spento: 1 }); return out;
 }
 export const CHAR_AX = CX, CHAR_AY = FY;

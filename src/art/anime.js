@@ -2,7 +2,7 @@
 // Le misure sono in mezzi pixel d'arte: H2 = 2 punti per ogni pixel del mondo. Le schede aspetto sono le stesse degli altri sprite.
 import { Pix } from './pixel.js';
 import { ramp } from '../util.js';
-import { weapon } from './characters.js';
+import { weapon, siedi } from './characters.js';
 const W = 144, H = 128, CX = 72, FY = 118;
 export const H2 = 2, ANIME_AX = CX, ANIME_AY = FY;
 // Le armi sono quelle di sempre, ingrandite z volte attorno all'impugnatura
@@ -24,7 +24,7 @@ const linea = (p, x0, y0, x1, y1, c, em) => { const n = Math.max(1, Math.round(M
 export function disegnaAnime(L, dir, pose = {}) {
   const p = new Pix(W, H); p.liscio = new Set(); const side = dir === 'side', up = dir === 'up', giu = !side && !up, { l = 0, act } = pose, lean = (pose.lean || 0) * 1.6, m = Math.abs(l);
   const fem = L.fem && !L.old, bimbo = L.child ? 1 : 0, wide = L.wide || 1, k = bimbo ? .78 : 1, alto = (L.tall || 0) * 1.4 - (fem ? 2 : 0);
-  const giuY = (pose.dy || 0) * 2 - (pose.b || 0) * 1.5, terra = FY - 1, anca = FY - (45 + alto * .6) * k + giuY, spalla = anca - (23 + alto * .3) * k, tx = CX + lean, hx = tx + lean * .7 + (side ? 1.5 : 0), hy = spalla - (bimbo ? 15 : 17);
+  const giuY = pose.siede ? (45 + alto * .6) * k - (pose.panca ? 18 : 11) : (pose.dy || 0) * 2 - (pose.b || 0) * 1.5, terra = FY - 1, anca = FY - (45 + alto * .6) * k + giuY, spalla = anca - (23 + alto * .3) * k, tx = CX + lean, hx = tx + lean * .7 + (side ? 1.5 : 0), hy = spalla - (bimbo ? 15 : 17);
   const { skin, coat, hair } = L, pants = L.pants || '#3b3f55', boots = L.boots || '#4a3328', orlo = L.trim, bw = (side ? 7.6 : fem ? 8.6 : 10.4) * wide * (bimbo ? .84 : 1), vita = bw * (fem ? .7 : wide > 1.1 ? .96 : .8), armR = (fem ? 2.5 : 3) * (.5 + wide * .5) * (bimbo ? .9 : 1), gr = (fem ? 3.3 : 3.7) * (.4 + wide * .6);
   const sh = spalla + 4, cint = anca - 5 * k, ginocchio = (anca + terra) / 2;
   // --- dietro: mantello e capelli lunghi
@@ -73,13 +73,13 @@ export function disegnaAnime(L, dir, pose = {}) {
   if (L.apron) { if (!up) { const X = side ? tx + 2.4 : tx, w = side ? 5.2 : 6; p.poly([[X - w, spalla + 6], [X + w, spalla + 6], [X + w + .6, cint], [X + w + 2.4 + o2, anca + 17], [X + o2, anca + 18], [X - w - 2.4 + o2, anca + 17]], L.apron, { bulge: .45, k: pieghe(X, 7, .16) }); for (const s of [-1, 1]) linea(p, X + s * (w - 1), spalla + 5, X + s * (w - 2), spalla - 1, T(L.apron, 1)); p.rect(X - 3.4, cint + 6, 6.8, 4, L.apron, { b: -.2 }); } else { linea(p, tx - 6, spalla, tx + 3, cint - 2, T(L.apron, 2)); linea(p, tx + 6, spalla, tx - 3, cint - 2, T(L.apron, 2)); p.poly([[tx - 3, cint + 1], [tx, cint + 3], [tx + 3, cint + 1], [tx + 2, cint + 10], [tx - 2, cint + 9]], L.apron, { bulge: .3 }); } }
   p.rect(tx - vita - .3, cint - .8, vita * 2 + .6, 3, L.belt || '#4a2f22', { bulge: .6 }); if (!up) { p.rect(cx - 1.6, cint - 1.2, 3.4, 3.8, '#e0b040', { b: .1 }); p.dot(cx, cint + .6, '#7a5320'); if (!L.robe && !L.apron) { p.rect(tx - vita - (side ? -2 : 1), cint + 2, 4.6, 5, '#6a4630', { bulge: .4 }); p.dot(tx - vita + (side ? 4 : 1), cint + 4, '#e0b040'); } }
   if (L.sash) { p.poly(up ? [[tx + bw, spalla + 3], [tx + bw - 4, spalla], [tx - vita, cint - 4], [tx - vita, cint + 1]] : [[tx - bw, spalla + 3], [tx - bw + 4, spalla], [tx + vita, cint - 4], [tx + vita, cint + 1]], L.sash, { bulge: .35 }); if (!up) ciocca(p, tx + vita - 1, cint, tx + vita + 2 - o2 * .4, cint + 6, tx + vita - 1 - o2, cint + 13, 2.4, L.sash, { b: -.05 }); }
-  if (L.cape && up) manto();
+  if (L.cape && up) manto(); if (pose.siede) siedi(p, L, tx, anca, FY, 2, gr, pose.panca);
   // --- braccio vicino, spallacci
   const pads = (x, s) => { if (!L.pads) return; p.ell(x, sh - .6, 5 * (.4 + wide * .6), 4.2, L.pads); p.poly([[x - 5 * wide, sh], [x + 5 * wide, sh], [x + 4.4 * wide, sh + 4], [x - 4.4 * wide, sh + 4]], L.pads, { bulge: .7, b: -.12 }); linea(p, x - 2, sh - 3.4, x + 1, sh - 3.8, T(L.pads, 4)); p.dot(x + s, sh + 2, '#f0d890'); };
   if (side) { const f = AP ? A2(AP[0]) : m ? [l * 8, lung - 2.4] : [-1, lung], ax = tx - 2.4; if (act === 'front') arma(p, L.weapon, ax + f[0] + 2, sh + f[1] + 1.4, pose.w, L.wcol, 1.9); braccio(ax, f[0], f[1], .04, -1); pads(ax, 1); }
   else for (const s of [-1, 1]) { const f = AP ? A2(AP[s < 0 ? 0 : 1]) : [m ? (l * s > 0 ? -.6 : 2) : 2.2, lung - (l * s > 0 ? 3.4 : 0)], x = tx + s * (bw + .3); braccio(x, f[0] * s, f[1], s > 0 ? -.12 : 0, s); pads(x, s); }
   // --- collo, colletto, sciarpa
-  if (L.robot) { robot(p, hx, hy + 2, dir, L); p.outline(.3, .8); return p; }
+  if (L.robot) { robot(p, hx + (pose.spento ? 2 : 0), hy + (pose.spento ? 8 : 2), dir, L, pose.spento); p.outline(.3, .8); return p; }
   p.cap(hx - (side ? 1.6 : 0), hy + 10, tx + (side ? .6 : 0), spalla + 1, fem ? 2.5 : 3.1, skin, { b: -.32 });
   if (L.cape) { p.poly([[tx - bw + 1, spalla + 3], [tx - 5, spalla - 3.6], [tx + 5, spalla - 3.6], [tx + bw - 1, spalla + 3], [tx + 4, spalla + 3], [cx, spalla + (up ? 4 : -1)], [tx - 4, spalla + 3]], L.cape, { bulge: .5, b: .05 }); if (!up && !L.mask) p.ell(cx - (side ? 0 : 4), spalla + 1.6, 1.3, 1.3, '#f0c860'); }
   else if (!L.scarf) { const c = L.collo || (L.shirt && !up ? L.shirt : coat); for (const s of up ? [0] : [-1, 1]) p.poly(up ? [[tx - 5, spalla + 1], [tx - 4.4, spalla - 3], [tx + 4.4, spalla - 3], [tx + 5, spalla + 1]] : [[cx + s * .8, spalla + (L.collo ? 1 : 3)], [cx + s * 5.4, spalla + 1.4], [cx + s * 4.6, spalla - 3.4], [cx + s * (L.collo ? 0 : 2.4), spalla - (L.collo ? 3 : 2)]], c, { bulge: .5, b: .06 }); }
@@ -181,10 +181,10 @@ function ornamenti(p, x, y, dir, L) {
   if (L.hat === 'fascia') { const c = L.hatc || '#c23b4a'; p.rect(x - 11.6, y - 7, 23, 3.6, c, { bulge: .7 }); if (!up || 1) { const s = side ? -10 : up ? -3 : 0; if (side || up) { ciocca(p, x + s, y - 5, x + s - 6, y - 4, x + s - 9, y + 4, 2, c); ciocca(p, x + s, y - 5, x + s - 4, y, x + s - 4, y + 8, 1.8, c); } } }
   if (L.mask && !up) { p.shape(x - 11, y - 9, x + 13, y + 14, L.mask, (X, Y) => { const a = X - x - (side ? 2.4 : 0), d = Y - y - 2, w = d < 0 ? 9 * Math.sqrt(Math.max(0, 1 - (d / 10) ** 2)) : 9 - (d / 10.6) ** 2 * 6; return Math.abs(a) < w && d < 10.6 ? [a / 14, d / 16] : null; }); for (const [X, w] of side ? [[x - 1, 3], [x + 6, 2]] : [[x - 6, 3], [x + 3, 3]]) { linea(p, X, y + 4, X + w, y + 4, '#1a1420'); linea(p, X, y + 5, X + w - 1, y + 5, '#1a1420'); } linea(p, x + f - 1, y + 10, x + f + 2, y + 10, T(L.mask, 0)); if (L.becco) side ? ciocca(p, x + 9, y + 5, x + 20, y + 5, x + 21, y + 14, 4, L.becco) : ciocca(p, x, y + 5, x, y + 12, x, y + 17, 3.4, L.becco); }
 }
-function robot(p, x, y, dir, L) {
+function robot(p, x, y, dir, L, spento) {
   const c = L.hair, side = dir === 'side', up = dir === 'up'; p.rect(x - 4, y + 6, 8, 8, '#4a4a58', { bulge: .8, k: (X, Y) => Math.floor(Y) % 3 ? 0 : -.3 });
   p.shape(x - 15, y - 13, x + 15, y + 9, c, (X, Y) => { const a = Math.abs(X - x) / 14, b = Math.abs(Y - y + 2) / 10.4; return a ** 4 + b ** 4 <= 1 ? [(X - x) / 17, (Y - y + 2) / 14] : null; }); p.ell(x - (side ? 5 : 14), y - 1, side ? 3.6 : 2, 4, '#8a6440'); if (!side) p.ell(x + 14, y - 1, 2, 4, '#8a6440');
-  p.cap(x, y - 12, x, y - 18, 1.1, '#7a7f90'); p.ell(x, y - 20, 2.8, 2.8, '#ffb347', { em: 1 }); if (!up) { const X = side ? x + 1 : x - 10; p.rect(X, y - 6, side ? 13 : 20, 9, '#23232f', { bulge: .4 }); const e = '#7df5e6'; for (const q of side ? [2, 8] : [3, 13]) { p.rect(X + q, y - 4, 4, 5, e, { em: 1 }); p.dot(X + q, y - 4, '#ffffff', 1); } linea(p, x + (side ? 4 : -2), y + 5.6, x + (side ? 8 : 2), y + 5.6, T(c, 0)); }
+  p.cap(x, y - 12, x, y - 18, 1.1, '#7a7f90'); p.ell(x, y - 20, 2.8, 2.8, spento ? '#6a5a4a' : '#ffb347', { em: spento ? 0 : 1 }); if (!up) { const X = side ? x + 1 : x - 10; p.rect(X, y - 6, side ? 13 : 20, 9, '#23232f', { bulge: .4 }); const e = '#7df5e6'; for (const q of spento ? [] : side ? [2, 8] : [3, 13]) { p.rect(X + q, y - 4, 4, 5, e, { em: 1 }); p.dot(X + q, y - 4, '#ffffff', 1); } linea(p, x + (side ? 4 : -2), y + 5.6, x + (side ? 8 : 2), y + 5.6, T(c, 0)); }
   p.dots([[x - 11, y - 9], [x + 10, y - 9], [x - 11, y + 5], [x + 10, y + 5]], '#f0d8a0'); linea(p, x - 8, y - 11, x + 3, y - 11, T(c, 4));
 }
 const PASSI = [{}, { l: 1, b: 1 }, { l: -1, b: 1 }];
@@ -194,6 +194,6 @@ const POSE = {
   cast: { arms: [[8, -3], [8, -.5]], eyes: 'closed', b: 1 }, hurt: { arms: [[-3, 5], [-1, 7]], lean: -3, l: .5, eyes: 'closed' },
 };
 export function animeFrame(L, n) {
-  if (n === 'sit') return disegnaAnime(L, 'down', { dy: 3, eyes: 'closed' }); if (POSE[n]) return disegnaAnime(L, 'side', POSE[n]);
+  if (n === 'spento') return disegnaAnime(L, 'down', { siede: 1, spento: 1 }); if (n === 'panca' || n === 'pancac') return disegnaAnime(L, 'down', { siede: 1, panca: 1, eyes: n === 'pancac' ? 'closed' : undefined }); if (n === 'sit' || n === 'sitc') return disegnaAnime(L, 'down', { siede: 1, eyes: n === 'sitc' ? 'closed' : undefined }); if (POSE[n]) return disegnaAnime(L, 'side', POSE[n]);
   const d = n.slice(0, -1), i = +n.slice(-1); return disegnaAnime(L, d, i === 3 ? { eyes: 'closed' } : PASSI[i]);
 }
