@@ -11,6 +11,7 @@ export const STORIE = [
   { id: 'zaira', nome: 'Il colpo di Zaira', eroe: 'zaira', aperta: () => true, d: 'Un furto, quattro complici, un piano perfetto. Si può giocare anche senza conoscere il gioco: non anticipa nulla.', items: { pozione: 3, tisana: 1 }, gold: 12 },
   { id: 'nord', nome: 'L\'ultimo treno per il Nord', eroe: 'emma', aperta: () => true, d: 'Un treno fermo nella neve, una notte sola, e tutti i passeggeri che dicono bugie. Si può giocare anche senza conoscere il gioco: non anticipa nulla.', items: { pozione: 3, tisana: 2 }, gold: 9 },
   { id: 'capitana', nome: 'La Capitana', eroe: 'ilaria', aperta: unFinale, d: 'Quello che la storia principale non racconta. Da leggere dopo.', items: {}, gold: 0 },
+  { id: 'primo', nome: 'Il primo rintocco', eroe: 'arenG', aperta: unFinale, d: 'La storia che viene prima di tutte le altre. Da leggere dopo.', items: { pozione: 4, tisana: 2 }, gold: 12 },
 ];
 export const storia = id => STORIE.find(s => s.id === id);
 export const finita = id => !!visti()[id];

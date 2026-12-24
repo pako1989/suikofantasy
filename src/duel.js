@@ -39,6 +39,9 @@ const ORDERS = {
   berta: ['spalle larghe', 1, (d, q) => { q.guard = 1; return ['Berta si mette davanti alla caldaia', '«Di qui non esce niente.» Il prossimo colpo farà metà danno.']; }],
   duilio: ['orecchio', 2, (d, q) => ['Duilio chiude gli occhi e ascolta', `«Adesso serve questo: ${d.D.moves[BEAT.guerra.indexOf(q.m)][0]}.»`]],
   isabo: ['maniche su', 1, d => { d.cure(28); return ['Agata si rimbocca le maniche di seta', '«Contessa, lei tiri da quella parte. Io da questa.»']; }],
+  nivesP: ['prima fila', 1, d => { d.cure(28); return ['Nives passa fra i secchi con la borsa aperta', '«Tu, siediti. Tu, no. Tu, respira.»']; }],
+  brandoP: ['straordinario', 1, (d, q) => { q.boost = 2; return ['Brando si toglie il grembiule e lo piega', '«Questa la segno doppia.» La prossima difesa vale il doppio.']; }],
+  ioneP: ['ascolta', 2, (d, q) => ['Ione chiude gli occhi', `«Tirano il filo di qui. Serve questo: ${d.D.moves[BEAT.guerra.indexOf(q.m)][0]}.»`]],
   holt: ['di qui no', 1, (d, q) => { q.guard = 1; d.cure(12); return ['Holt si pianta in mezzo alla strada', 'Il prossimo colpo subito farà metà danno.']; }],
 };
 // Relazione: la mossa m batte la mossa BEAT[m]
