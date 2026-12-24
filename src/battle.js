@@ -10,6 +10,7 @@ import { portraitURL } from './art/portraits.js';
 import { Fx, FXSFX } from './fx.js';
 import { Audio } from './audio.js';
 import { Input } from './input.js';
+import { pianoCura, curaGruppo } from './cura.js';
 import { RIS, COMBO } from './coreo.js';
 const OX = 3.5, OY = 5; const cx = (u, x = u.x) => (OX + x + (u.big ? 1 : .5)) * T, cy = (u, y = u.y) => (OY + y + (u.big ? 1.9 : .82)) * T;
 export class Battle {
@@ -44,14 +45,15 @@ export class Battle {
     Audio.music(this.f.music || 'battaglia'); await this.g.fade(0, 260); await this.w(650);
     if (this.o.back) this.floatAt(this.cam.x, this.cam.y - 30, 'Attacco di sorpresa!', 't'); await this.presenta(); let st;
     while (!(st = this.core.status())) { const n = this.core.next(); if (n.cast) { this.cur = null; this.refresh(); await this.play(this.core.resolveCast(n.cast)); continue; } const u = this.cur = n.u; await this.play(this.core.startTurn(u)); this.refresh(); let a; if (u.side || auto.on || this.auto) { await this.w(u.side ? 260 : 120); a = this.core.ai(u); } else a = await this.command(u); this.info(''); this.cells = []; if (a.k === 'flee') { if (Math.random() < .62) { st = 'flee'; break; } this.floatAt(u.v.x, u.v.y, 'Fuga fallita', 't', 40); this.core.end(u, 100); await this.w(500); continue; } await this.play(this.core.exec(u, a)); this.cur = null; this.refresh(); }
-    this.sync(); if (st === 'win') await this.win(); else if (st === 'flee') { await this.g.fade(1, 300); } else { Audio.music(null); await this.w(900); }
+    this.sync(st === 'win'); if (st === 'win') await this.win(); else if (st === 'flee') { await this.g.fade(1, 300); } else { Audio.music(null); await this.w(900); }
     this.root.remove(); this.stage.free(); return st;
   }
-  sync() { for (const u of this.core.units) if (!u.side) { const m = S.roster[u.id]; m.pv = Math.max(1, u.pv); m.pe = u.pe; m.ps = Math.min(100, u.ps); } }
+  // Dopo una vittoria chi era a terra si rialza con un quarto dei PV
+  sync(vinto) { for (const u of this.core.units) if (!u.side) { const m = S.roster[u.id]; m.pv = u.pv <= 0 && vinto ? Math.ceil(u.maxPv / 4) : Math.max(1, u.pv); m.pe = u.pe; m.ps = Math.min(100, u.ps); } }
   async win() {
     Audio.music('vittoria'); for (const u of this.core.alive(0)) u.v.win = 1; await this.w(700); let xp = 0, g = 0, lv = 0; const dr = {}; for (const u of this.core.units) if (u.side) { const e = ENEMIES[u.kind]; xp += u.xp; g += e.gold; lv = Math.max(lv, u.lv); if (e.drop && Math.random() < e.drop[1]) dr[e.drop[0]] = (dr[e.drop[0]] || 0) + 1; }
-    const ups = gainXp(xp, lv); S.gold += g; for (const k in dr) give(k, dr[k]); if (auto.on) return; if (ups.length) Audio.sfx('level');
-    await new Promise(res => { const e = el('div', '#esito', `<div class="win"><h2>Vittoria</h2><p>Esperienza <b>+${xp}</b> · Corone <b>+${g}</b></p>${Object.keys(dr).map(k => `<p>Ottenuto: ${ITEMS[k].name}${dr[k] > 1 ? ' ×' + dr[k] : ''}</p>`).join('')}${ups.map(u => `<p style="color:var(--oro)">${esc(this.core.units.find(q => q.id === u.id)?.name || u.id)} sale al livello ${u.to}${u.sk.length ? '<br><small>Impara: ' + u.sk.join(', ') + '</small>' : ''}</p>`).join('')}<div class="row" style="justify-content:center;margin-top:14px"><button class="btn pri">Continua</button></div></div>`, this.root); const go = () => { Input.onOk = this.g.okFn; e.remove(); res(); }; setTimeout(() => { e.querySelector('button').onclick = go; e.onclick = go; Input.onOk = go; }, 450); });
+    const ups = gainXp(xp, lv); S.gold += g; for (const k in dr) give(k, dr[k]); if (auto.on) return; if (ups.length) Audio.sfx('level'); const cura = pianoCura();
+    await new Promise(res => { const e = el('div', '#esito', `<div class="win"><h2>Vittoria</h2><p>Esperienza <b>+${xp}</b> · Corone <b>+${g}</b></p>${Object.keys(dr).map(k => `<p>Ottenuto: ${ITEMS[k].name}${dr[k] > 1 ? ' ×' + dr[k] : ''}</p>`).join('')}${ups.map(u => `<p style="color:var(--oro)">${esc(this.core.units.find(q => q.id === u.id)?.name || u.id)} sale al livello ${u.to}${u.sk.length ? '<br><small>Impara: ' + u.sk.join(', ') + '</small>' : ''}</p>`).join('')}<div class="row" style="justify-content:center;margin-top:14px;flex-wrap:wrap">${cura ? `<button class="btn cura">${cura.testo}</button>` : ''}<button class="btn pri">Continua</button></div></div>`, this.root); const go = () => { Input.onOk = this.g.okFn; e.remove(); res(); }; setTimeout(() => { e.querySelector('.pri').onclick = go; const c = e.querySelector('.cura'); if (c) c.onclick = q => { q.stopPropagation(); curaGruppo(cura); Audio.sfx('heal'); c.textContent = 'Gruppo curato'; c.disabled = true; }; e.onclick = go; Input.onOk = go; }, 450); });
     await this.g.fade(1, 260);
   }
   // La prima volta che un nemico ha un'abitudine particolare, una riga la spiega
