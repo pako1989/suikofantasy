@@ -4,7 +4,7 @@ import { ramp } from '../util.js';
 const W = 64, H = 56, CX = 32, FY = 51;
 // Pose: gambe [dxL,dyL,dxR,dyR], braccia, sobbalzo
 const WALK = [{ l: 0, a: 0, b: 0 }, { l: 1, a: 1, b: 1 }, { l: 0, a: 0, b: 0 }, { l: -1, a: -1, b: 1 }];
-function weapon(p, k, x, y, ang, col = '#c9d4e2') {
+export function weapon(p, k, x, y, ang, col = '#c9d4e2') {
   if (!k) return; const s = Math.sin(ang), c = Math.cos(ang), at = (d, o = 0) => [x + c * d - s * o, y + s * d + c * o]; const line = (a, b, r, cc, o) => { const [x1, y1] = at(a), [x2, y2] = at(b); p.cap(x1, y1, x2, y2, r, cc, o); };
   if (k === 'spada') { line(-3, 1, 1, '#5a3b2a'); line(2, 14, 1.35, col, { r2: .7, b: .2 }); const [a, b] = at(1.6, -3), [d, e] = at(1.6, 3); p.cap(a, b, d, e, .9, '#d8a640'); }
   if (k === 'pugnali') { line(-1, 1, 1, '#3b2a3a'); line(2, 8, 1.1, col, { r2: .6, b: .2 }); }

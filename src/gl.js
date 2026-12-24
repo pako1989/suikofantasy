@@ -111,6 +111,11 @@ export class Renderer {
     return t;
   }
   makeTex(w, h, col, nor) { const N = this.gl.NEAREST; const c = col instanceof Uint8Array ? col : new Uint8Array(col.buffer); const n = nor instanceof Uint8Array ? nor : new Uint8Array(nor.buffer); return { w, h, a: this.tex(w, h, c, N), n: this.tex(w, h, n, N) }; }
+  // Aggiorna un rettangolo della texture prendendolo dalla copia in memoria, larga s
+  parteTex(t, x, y, w, h, s, col, nor) {
+    const gl = this.gl; gl.activeTexture(gl.TEXTURE0); gl.pixelStorei(gl.UNPACK_ROW_LENGTH, s); gl.pixelStorei(gl.UNPACK_SKIP_PIXELS, x); gl.pixelStorei(gl.UNPACK_SKIP_ROWS, y);
+    for (const [q, d] of [[t.a, col], [t.n, nor]]) { gl.bindTexture(gl.TEXTURE_2D, q); gl.texSubImage2D(gl.TEXTURE_2D, 0, x, y, w, h, gl.RGBA, gl.UNSIGNED_BYTE, d); } for (const k of [gl.UNPACK_ROW_LENGTH, gl.UNPACK_SKIP_PIXELS, gl.UNPACK_SKIP_ROWS]) gl.pixelStorei(k, 0);
+  }
   freeTex(t) { if (t) { this.gl.deleteTexture(t.a); this.gl.deleteTexture(t.n); } }
   target(name, w, h, n = 1, half = false) {
     const gl = this.gl, o = this.fbo[name]; if (o) { o.t.forEach(t => gl.deleteTexture(t)); gl.deleteFramebuffer(o.f); }
