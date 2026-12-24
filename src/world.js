@@ -21,7 +21,7 @@ class Ent {
   constructor(o) { Object.assign(this, { dir: 'down', spd: 46, a: 1, an: Math.random() * 9, solid: 1 }, o); this.x = px(o.x); this.y = py(o.y); this.hx = this.x; this.hy = this.y; this.fr = 'down0'; this.t = Math.random() * 3; this.mv = false; }
   face(dx, dy) { if (Math.abs(dx) > Math.abs(dy) * .9) { this.dir = 'side'; this.flip = dx < 0; } else if (dy) { this.dir = dy < 0 ? 'up' : 'down'; this.flip = false; } }
   setDir(d) { this.dir = d === 'left' || d === 'right' ? 'side' : d; this.flip = d === 'left'; }
-  anim(dt) { if (this.pose) { this.fr = this.pose; return; } if (this.cre) { this.an += dt * 3; this.sp = this.cre + ':' + (Math.floor(this.an) % 2 ? 'idle2' : 'idle'); if (this.fly) this.z = 8 + Math.sin(this.an * 1.4) * 4; return; } if (this.mv) { this.an += dt * (this.spd > 80 ? 9 : 7); this.fr = this.dir + [0, 1, 0, 2][Math.floor(this.an) % 4]; } else this.fr = this.dir + '0'; }
+  anim(dt) { if (this.pose) { this.fr = this.pose; return; } if (this.cre) { this.an += dt * 3; this.sp = this.cre + ':' + (Math.floor(this.an) % 2 ? 'idle2' : 'idle'); if (this.fly) this.z = 8 + Math.sin(this.an * 1.4) * 4; return; } if (this.mv) { this.an += dt * (this.spd > 80 ? 9 : 7); this.fr = this.dir + [0, 1, 0, 2][Math.floor(this.an) % 4]; } else { this.ciglia = (this.ciglia ?? Math.random() * 4) + dt; if (this.ciglia > 4.2) this.ciglia = Math.random() * 1.6; this.fr = this.dir + (this.ciglia > 4.06 && this.dir !== 'up' ? '3' : '0'); } }
 }
 export class World {
   constructor(g) { this.g = g; this.ents = []; this.lock = 0; this.cam = { x: 0, y: 0, t: null }; this.trail = []; this.t = 0; this.emos = []; this.shakeV = 0; this.C = this.api(); }

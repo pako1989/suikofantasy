@@ -1,14 +1,14 @@
 // Schede aspetto: usate sia per gli sprite sia per i ritratti.
 export const LOOKS = {
   aren: { skin: '#f0c09a', hair: '#7b4a2c', style: 'spiky', eye: '#3f9c8c', coat: '#2f5f8f', tail: 1, trim: '#e8dcc0', shirt: '#efe6d2', scarf: '#c8433a', pants: '#4a4152', boots: '#5b3a28', glove: '#6b4a32', weapon: 'spada' },
-  nives: { skin: '#f8d6ba', hair: '#f2d995', style: 'bob', eye: '#5a7fc8', coat: '#e9e4da', skirt: '#4d7c8c', trim: '#4d9aa8', sash: '#c94f52', pants: '#33394f', boots: '#574236', weapon: 'balestra', fem: 1, gem: null },
+  nives: { skin: '#f8d6ba', hair: '#f2d995', style: 'bob', eye: '#5a7fc8', coat: '#e9e4da', skirt: '#4d7c8c', trim: '#4d9aa8', sash: '#c94f52', pants: '#33394f', boots: '#574236', weapon: 'balestra', fem: 1, gem: null, collo: '#f6f2ea' },
   brando: { skin: '#c98d62', hair: '#3a2a26', style: 'short', eye: '#6a4a2a', beard: '#4a342c', coat: '#8a4b2e', pads: '#7d8596', pants: '#4b4438', boots: '#3a2a22', belt: '#c39a4a', wide: 1.32, tall: 3, weapon: 'martello', scar: 1, blush: 0 },
   teo: { skin: '#eebd93', hair: '#c96a2e', style: 'spiky', eye: '#4f8f3f', coat: '#d6a03c', trim: '#6b4a32', pants: '#56654a', boots: '#4a3328', goggles: 1, child: 1, weapon: 'chiave', glove: '#6b4a32' },
   latta: { robot: 1, skin: '#8f97a6', hair: '#b98a55', coat: '#a87a4a', pads: '#c79a62', pants: '#6a7080', boots: '#4a4f60', glove: '#6a7080', wide: 1.38, style: 'bald', belt: '#55402e', eye: '#7df5e6' },
   ione: { skin: '#f8ddcb', hair: '#8fb8e8', style: 'long', eye: '#a05ad8', coat: '#f2eefb', robe: '#dcd4f2', trim: '#b99be8', belt: '#c9a44e', gem: '#8df0ff', weapon: 'bastone', wcol: '#8df0ff', fem: 1 },
   zaira: { skin: '#a8704c', hair: '#6a2f52', style: 'ponytail', eye: '#e0a030', coat: '#503a5e', trim: '#d8a640', sash: '#b8485a', pants: '#2e2a3c', boots: '#3a2a30', ribbon: '#e0b040', weapon: 'pugnali', fem: 1 },
   kasimir: { skin: '#f3d5bd', hair: '#d9c37e', style: 'slick', eye: '#5a86b8', coat: '#8f2f3a', tail: 1, trim: '#e6c46a', pads: '#c9a44e', cape: '#3a2236', pants: '#2c2836', boots: '#231f2a', tall: 2, weapon: 'lancia', glove: '#efe8dc' },
-  ilaria: { skin: '#ecc2a0', hair: '#7f93b8', style: 'braid', eye: '#a05ad8', coat: '#26375a', tail: 1, trim: '#d9b45c', pads: '#8a97b0', cape: '#6c2333', pants: '#2b2c3e', boots: '#2a2430', ribbon: '#c8433a', tall: 2, weapon: 'spada', fem: 1, scar: 1, blush: 0, wcol: '#b8dcff' },
+  ilaria: { skin: '#ecc2a0', hair: '#7f93b8', style: 'braid', eye: '#a05ad8', coat: '#26375a', tail: 1, trim: '#d9b45c', shirt: '#efe2c8', cravatta: '#b8323e', pads: '#8a97b0', cape: '#6c2333', pants: '#2b2c3e', boots: '#2a2430', ribbon: '#c8433a', tall: 2, weapon: 'spada', fem: 1, scar: 1, blush: 0, wcol: '#b8dcff' },
   celeste: { skin: '#d9ae8c', hair: '#eceaf0', style: 'bun', eye: '#cccccc', coat: '#5a6f8f', robe: '#48597a', trim: '#e9dcc0', blind: 1, child: 1, scarf: '#8d6aa8', fem: 1, old: 1 },
   campanaro: { skin: '#cbb7a8', hair: '#cfd3dc', style: 'hood', hood: '#2a2638', coat: '#2a2638', robe: '#221f30', cape: '#1c1928', trim: '#b8a878', mask: '#efe9dc', nohair: 1, tall: 3, belt: '#b8a878' },
   sergente: { skin: '#c99468', hair: '#8d8d94', style: 'short', beard: '#8d8d94', eye: '#5a4a3a', coat: '#2f4f74', pads: '#8a97b0', pants: '#3a3a4a', wide: 1.15, weapon: 'spada', patch: 1, blush: 0 },
