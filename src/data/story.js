@@ -1,7 +1,7 @@
 // Capitolo 1: Ponteluce. Dialoghi, scene, scelte.
 // Formato delle battute: "chi espressione| testo". Senza nome è la voce narrante.
 // Espressioni: n neutro, f felice, r ride, a arrabbiato, t triste, s sorpreso, d deciso, c occhi chiusi, g ghigno
-import { S } from '../state.js';
+import { S, healAll } from '../state.js';
 import { T } from '../util.js';
 export const F = k => !!S.flags[k], set = (k, v = true) => { S.flags[k] = v; };
 // Righe di regia dentro i dialoghi: "@comando dati ; comando dati". Partono insieme e il dialogo le aspetta; con "@>" prosegue subito.
@@ -140,7 +140,7 @@ async function holtTalk(C) {
   if (!F('missione')) return turns('holt0', `sergente n| Solvane! La capitana ti aspetta. Se ti chiede dove sei stato, io non ti ho visto dormire vicino al fuoco.`)(C);
   if (F('partenza')) return turns('holt1', `sergente n| Schiena dritta, occhi aperti, e lascia parlare la ragazza. È più intelligente di te.\nnives f| Grazie, sergente.`, `sergente t| Solvane... se una notte ricevi un ordine che ti puzza, ricordati che hai un naso.\naren s| Sergente?\nsergente n| Marsch.`)(C);
   C.scene(); await disponi(C, 25.6, 20, 'right'); await D(C, `sergente n| Eccoli, i miei due disastri preferiti.\nsergente n| Regole semplici. Ti muovi sulle caselle, poi agisci. In alto vedi chi tocca dopo. Se accanto al tuo turno c'è un bonus, sfruttalo.\nsergente n| Le tecniche costano Spirito: si carica picchiando e prendendole. Le arti costano Eco e partono con un po' di ritardo.\nsergente n| E soprattutto: state vicini. Due che si coprono valgono tre che corrono. Provate la combo.\naren g| E se la facciamo cadere per sbaglio, sergente?\nsergente f| Allora ti pago da bere. Tranquillo, ho ancora quello del 1140.`);
-  await C.battle('prova', { noretry: 1 }); await C.fade(0, 300); await D(C, `sergente f| Ahi. Bene. Molto bene. Non ditelo a nessuno.\naren f| Mi deve da bere.\nsergente n| Al ritorno. Così sei obbligato a tornare.\nsergente n| Un consiglio per il viaggio: i cristalli dorati che fluttuano sono punti di riposo. Curano, e se il mondo finisce ricominci da lì.`);
+  await C.battle('prova', { noretry: 1 }); healAll(); await C.fade(0, 300); await D(C, `sergente f| Ahi. Bene. Molto bene. Non ditelo a nessuno.\naren f| Mi deve da bere.\nsergente n| Al ritorno. Così sei obbligato a tornare.\nsergente n| Un consiglio per il viaggio: i cristalli dorati che fluttuano sono punti di riposo. Curano, e se il mondo finisce ricominci da lì.`);
   set('partenza'); C.give('pozione', 2); C.obj('Esci dal cancello a sud e raggiungi Ponteluce attraversando il bosco'); C.save();
 }
 // --- Bosco ---
