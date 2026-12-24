@@ -4,6 +4,7 @@ import { ui, el, auto } from './ui.js';
 import { opts } from './state.js';
 import { noise, hash2, clamp, lerp, hex, rng, css } from './util.js';
 import { SCENE, RACCONTI } from './data/racconti.js';
+import { ILLUSTRAZIONI } from './data/illustrazioni.js';
 let A = null; const foto = new Map();
 export const atlante = a => { A = a; };
 const tela = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
@@ -60,13 +61,36 @@ export class Quadro {
   // k va da 0 a 1 lungo la carrellata, t sono i secondi
   disegna(x, t, k) { const pan = (k - .5) * (this.s.corsa ?? 30); x.globalAlpha = 1; for (const [i, [p, c]] of this.L.entries()) { x.drawImage(c, Math.round(-BORDO - pan * p), 0); const f = this.s.vivo?.[i]; if (f) { x.save(); x.translate(Math.round(-pan * p), 0); f(new Vivo(x, this.W, this.H, this.O), t); x.restore(); } } }
 }
+// Le illustrazioni si scaricano quando servono; se non arrivano resta il quadro a pixel
+const lastre = new Map();
+const lastra = id => { if (!opts.quadri || !ILLUSTRAZIONI[id]) return null; let l = lastre.get(id); if (!l) { l = new Image(); l.src = `quadri/${id}.webp`; l.pronta = l.decode().then(() => true, () => { lastre.delete(id); return false; }); lastre.set(id, l); } return l; };
+const macchie = new Map(); // un punto di luce sfumato per ogni colore
+const macchia = col => { let c = macchie.get(col); if (!c) { c = tela(64, 64); const x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32), h = hex(col); g.addColorStop(0, css(h, 1)); g.addColorStop(.3, css(h, .45)); g.addColorStop(1, css(h, 0)); x.fillStyle = g; x.fillRect(0, 0, 64, 64); macchie.set(col, c); } return c; };
+// Un'illustrazione a tutto schermo: la camera scorre piano, le luci respirano e davanti passa l'aria (neve, brace, lucciole, foglie, goccioline)
+export class Illustrazione {
+  constructor(id, img, W, H, piena) { Object.assign(this, { id, img, W, H, piena, s: ILLUSTRAZIONI[id] }); }
+  disegna(x, t, k) {
+    const { img, W, s } = this, H = this.H * (this.piena ? 1 : .91), // in basso c'è la fascia del testo: la figura resta sopra
+      w = img.naturalWidth, h = img.naturalHeight, [a, b, z0 = 1.06] = s.da || [.35, .4], [c, d, z1 = 1.14] = s.a || [.65, .5], z = lerp(z0, z1, k) + Math.sin(t * .17) * .006, q = Math.max(W / w, H / h) * z, iw = w * q, ih = h * q, X = -clamp(lerp(a, c, k) * iw - W / 2, 0, iw - W), Y = -clamp(lerp(b, d, k) * ih - H * .42, 0, ih - H), u = Math.min(W, H) / 412;
+    x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; x.fillStyle = '#05060c'; x.fillRect(0, 0, W, this.H); x.imageSmoothingQuality = 'high'; x.drawImage(img, X, Y, iw, ih); x.globalCompositeOperation = 'lighter';
+    for (const [lx, ly, r, col, f = .3, v = 1.4] of s.luci || []) { const R = r * iw * (1 + Math.sin(t * v + lx * 9) * .06); x.globalAlpha = f * (.72 + Math.sin(t * v * 1.3 + ly * 7) * .2 + Math.sin(t * v * 3.1 + lx * 20) * .08); x.drawImage(macchia(col), X + lx * iw - R, Y + ly * ih - R, R * 2, R * 2); }
+    for (const [tipo, n, col, v = 1] of s.aria || []) { if (['neve', 'foglie', 'cenere'].includes(tipo)) x.globalCompositeOperation = 'source-over'; else x.globalCompositeOperation = 'lighter'; const m = macchia(col); for (let i = 0; i < n; i++) this.granello(x, m, tipo, i, t * v, u, X * .5); }
+    x.globalAlpha = 1; x.globalCompositeOperation = 'source-over';
+  }
+  granello(x, m, tipo, i, t, u, X0) {
+    const { W, H } = this, a = hash2(i, 1), b = hash2(i, 2), v = .5 + hash2(i, 3), P = hash2(i, 4), w = Math.sin(t * v + i), giro = (q, M) => ((q % M) + M) % M; let X = a * W, Y = b * H, r = 2, k = .8, sx = 1; // P: quanto è vicino
+    if (tipo === 'neve') { X += t * 16 * v * u + w * 12 * u; Y += t * (26 + P * 60) * u; r = 2 + P * P * 7; k = .9 - P * .45; } else if (tipo === 'cenere') { X += t * 9 * v * u + w * 18 * u; Y += t * (12 + P * 20) * u; r = 1.6 + P * 3; k = .7; } else if (tipo === 'sale') { X += w * 8 * u; Y -= t * (18 + P * 34) * u; r = 1.8 + P * P * 5; k = .85; } else if (tipo === 'brace') { X += t * 12 * u + w * 16 * u; Y -= t * (30 + P * 50) * u; r = 1.8 + P * 3; k = .55 + .45 * Math.sin(t * 6 * v + i); } else if (tipo === 'foglie') { X += t * 26 * v * u + w * 22 * u; Y += t * (20 + P * 26) * u; r = 3 + P * 3; k = .85; sx = .35 + Math.abs(Math.sin(t * 2 * v + i)) * .65; } else { X += Math.sin(t * .4 * v + i) * 34 * u; Y += Math.cos(t * .5 * v + i) * 24 * u; r = 2.2 + P * 5; k = Math.max(0, Math.sin(t * v + i * 2)) * .9; }
+    r *= u * 1.6; x.globalAlpha = clamp(k); x.drawImage(m, giro(X + X0, W + 40) - 20 - r * sx, giro(Y, H + 40) - 20 - r, r * 2 * sx, r * 2);
+  }
+}
 const misura = () => { const w = innerWidth, h = innerHeight, s = Math.max(1, Math.min(w, h) / 206); return [Math.ceil(w / s), Math.ceil(h / s)]; };
 // Mostra un racconto. Si tocca per andare avanti, «Salta» lo chiude. Torna quando è finito.
 export let attivo = 0; // mentre si racconta, il mondo sotto non si disegna
 export async function racconta(id) {
   if (auto.on) { auto.log?.('RACCONTO', id); return; } const R = RACCONTI[id]; ui.endSay(); Audio.music(R.musica); attivo++;
   const d = el('div', '#quadri', '<canvas></canvas><i class="buio"></i><div class="fascia"><p></p><span class="av hide">▼</span></div><button class="btn win salta">Salta</button>', ui.root), cv = d.querySelector('canvas'), x = cv.getContext('2d'), buio = d.querySelector('.buio'), p = d.querySelector('p'), av = d.querySelector('.av'), attesa = ms => new Promise(r => setTimeout(r, ms));
-  let q = null, qi = 0, t0 = 0, via = false, avanti = null, raf; const crea = i => { const [w, h] = misura(); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } return new Quadro(R.quadri[i][0], w, h); };
+  let q = null, qi = 0, t0 = 0, via = false, avanti = null, raf; const tenda = (w, h) => { if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } }; for (const [n] of R.quadri) lastra(n);
+  const crea = i => { const n = R.quadri[i][0], l = lastra(n), si = !!l?.naturalWidth; cv.classList.toggle('illustrato', si); if (si) { const D = Math.min(devicePixelRatio || 1, opts.q > 1 ? 2 : 1.25), w = Math.round(innerWidth * D), h = Math.round(innerHeight * D); tenda(w, h); return new Illustrazione(n, l, w, h); } const [w, h] = misura(); tenda(w, h); return new Quadro(n, w, h); };
   const giro = t => { raf = requestAnimationFrame(giro); if (!q) return; t0 ||= t; const s = (t - t0) / 1000, k = clamp(s / 22); q.disegna(x, s + 20, k * k * (3 - 2 * k)); }; raf = requestAnimationFrame(giro);
   const gira = () => { if (q) q = crea(qi); }; addEventListener('resize', gira);
   const fine = new Promise(r => { d.querySelector('.salta').onclick = e => { e.stopPropagation(); if (via) return; via = true; Audio.sfx('no'); r(); avanti?.(); }; }); d.onclick = () => avanti?.();
@@ -77,8 +101,11 @@ export async function racconta(id) {
     const s0 = performance.now(); while (!pronto && !via) { const n = Math.floor((performance.now() - s0) * vel / 1000); a.textContent = t.slice(0, n); b.textContent = t.slice(n); if (n >= t.length) break; await attesa(28); }
     a.textContent = t; b.textContent = ''; if (via) return; av.classList.remove('hide'); await new Promise(r => { avanti = r; }); avanti = null; av.classList.add('hide'); if (!via) Audio.sfx('passo');
   };
-  const tutto = async () => { for (qi = 0; qi < R.quadri.length && !via; qi++) { p.textContent = ''; if (qi) { buio.style.opacity = 1; await Promise.race([attesa(520), fine]); if (via) return; } q = crea(qi); t0 = 0; await attesa(40); buio.style.opacity = 0; await Promise.race([attesa(700), fine]); for (const t of R.quadri[qi].slice(1)) { if (via) return; await riga(t); } } };
+  const tutto = async () => { for (qi = 0; qi < R.quadri.length && !via; qi++) { p.textContent = ''; if (qi) { buio.style.opacity = 1; await Promise.race([attesa(520), fine]); if (via) return; } await Promise.race([lastra(R.quadri[qi][0])?.pronta, attesa(4000), fine]); if (via) return; q = crea(qi); t0 = 0; await attesa(40); buio.style.opacity = 0; await Promise.race([attesa(700), fine]); for (const t of R.quadri[qi].slice(1)) { if (via) return; await riga(t); } } };
   await Promise.race([tutto(), fine]); via = true; buio.style.opacity = 1; d.querySelector('.fascia').style.opacity = 0; await attesa(520); cancelAnimationFrame(raf); removeEventListener('resize', gira); removeEventListener('keydown', tasti, true); attivo--; d.remove();
 }
 // Un quadro piccolo e fermo, per il Diario
-export function anteprima(id, w = 206, h = 116) { const c = tela(w, h), q = new Quadro(RACCONTI[id].quadri[0][0], w, h); q.disegna(c.getContext('2d'), 30, .5); return c; }
+export function anteprima(id, w = 206, h = 116) {
+  const n = RACCONTI[id].quadri[0][0], c = tela(w, h), l = lastra(n), pixel = () => new Quadro(n, w, h).disegna(c.getContext('2d'), 30, .5); if (!l) { pixel(); return c; }
+  l.pronta.then(si => { if (!si) return pixel(); c.width = w * 2; c.height = h * 2; c.classList.add('illustrato'); new Illustrazione(n, l, w * 2, h * 2, true).disegna(c.getContext('2d'), 30, .5); }); return c;
+}
