@@ -87,7 +87,7 @@ STORY.npcs = m => {
   if (m === 'aeronave') for (const k in BORDO) if (fuori(k)) N(k, BORDO[k][0], BORDO[k][1], BORDO[k][2], turns(k + 'A', ...BORDO[k].slice(3)), { id: k + 'A' });
   if (m === 'vostrad') {
     const G = GENTE3.vostrad; N('vedova', 18.6, 22.6, 'right', G.vedova); N('donna', 17.2, 22.6, 'right', turns('donnaK', `donna n| Il numero della fila è sul polso, col carbone. Il mio è centosei. Ieri era centodieci. Si migliora.`)); N('fuochista', 32.6, 10.4, 'down', G.fuochista); N('imperiale', 28.6, 13.6, 'down', G.imperiale); N('anziano', 20.4, 26.4, 'up', G.anziano);
-    N('contadino', 31.4, 28.6, 'down', async C => { await turns('pelli', `contadino n| Pellicce! Vere! Una volta avevano anche un animale dentro, ma erano altri tempi.`, `contadino n| Compra, compra. Il freddo non fa credito.`)(C); await C.shop('vostrad'); }, { verb: 'Compra', id: 'pellicciaio', name: 'Pellicciaio' });
+    N('contadino', 29.4, 27.2, 'down', async C => { await turns('pelli', `contadino n| Pellicce! Vere! Una volta avevano anche un animale dentro, ma erano altri tempi.`, `contadino n| Compra, compra. Il freddo non fa credito.`)(C); await C.shop('vostrad'); }, { verb: 'Compra', id: 'pellicciaio', name: 'Pellicciaio' });
   }
   if (m === 'altariva' && F('trono')) {
     const G = GENTE3.altariva; if (!F('amalia')) N('impresario', 26.5, 11.8, 'down', null); else { N('impresario', 23.4, 11.4, 'down', G.impresario); N('dama', 21, 17, 'right', G.dama); N('gondoliere', 31.6, 25, 'left', G.gondoliere); N('mercenario', 38, 23.6, 'left', G.mercenario); N('bimbo', 30.6, 20.6, 'down', G.bimbo, { wander: 1.6 }); }
