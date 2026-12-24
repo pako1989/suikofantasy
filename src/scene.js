@@ -22,13 +22,14 @@ export class Stage {
   addProp(k, x, y, o = {}) { const p = { k, x: x * T + T / 2, y: y * T + T, o, ph: x, fade: 1 }; this.props.push(p); this.foot(p, 1); return p; }
   blocked(x, y) { const a = this.solid[Math.floor(y / T)]; return !a || a[Math.floor(x / T)] !== 0; }
   spr(n, x, y, o = {}) {
-    const e = this.A.get(n); if (!e) return; const s = o.s || 1, sx = o.sx || s, sy = o.sy || s; const px = o.flip ? x - (e.w - e.ax) * sx : x - e.ax * sx, py = y - e.ay * sy; o.py = e.ay / e.h; this.r.quad(this.A.tex, e.x, e.y, e.w, e.h, px, py, e.w * sx, e.h * sy, o);
+    const e = this.A.vivo(n); if (!e) return; const s = o.s || 1, sx = o.sx || s, sy = o.sy || s; const px = o.flip ? x - (e.w - e.ax) * sx : x - e.ax * sx, py = y - e.ay * sy; o.py = e.ay / e.h; this.r.quad(this.A.tex, e.x, e.y, e.tw || e.w, e.th || e.h, px, py, e.w * sx, e.h * sy, o);
   }
   shadow(n, x, y, o = {}) {
-    const e = this.A.get(n); if (!e) return; const k = this.env.shadow || 0; if (o.blob !== 0) { const w = o.blob || 26; const b = this.A.get('ombra'); this.r.quad(this.A.tex, b.x, b.y, b.w, b.h, x - w / 2, y - w / 4 + 1, w, w / 2, { kind: 1, a: .34 * (o.a ?? 1) }); }
-    if (k) { const h = e.ay * .5, sk = e.ay * .42, px = o.flip ? x - (e.w - e.ax) : x - e.ax; this.r.quad(this.A.tex, e.x, e.y + e.ay, e.w, -e.ay, px + sk, y - 1, e.w, h, { kind: 1, a: k * (o.a ?? 1), skew: -sk, flip: o.flip }); }
+    const e = this.A.vivo(n); if (!e) return; const q = e.tw ? e.tw / e.w : 1, k = this.env.shadow || 0; if (o.blob !== 0) { const w = o.blob || 26; const b = this.A.get('ombra'); this.r.quad(this.A.tex, b.x, b.y, b.w, b.h, x - w / 2, y - w / 4 + 1, w, w / 2, { kind: 1, a: .34 * (o.a ?? 1) }); }
+    if (k) { const h = e.ay * .5, sk = e.ay * .42, px = o.flip ? x - (e.w - e.ax) : x - e.ax; this.r.quad(this.A.tex, e.x, e.y + e.ay * q, e.w * q, -e.ay * q, px + sk, y - 1, e.w, h, { kind: 1, a: k * (o.a ?? 1), skew: -sk, flip: o.flip }); }
   }
   draw(ents, t, hero) {
+    this.A.frame();
     if (this.r.m3) return this.r.m3.stage(this, ents, t, hero);
     const r = this.r, env = this.env; this.tex ||= this.terreno(); const wc = env.amb[0] < .3 ? [.2, .36, .62] : [.26, .56, .74]; for (const [x, y, w, h] of this.water) r.water(x, y, w, h, wc, .04);
     r.quad(this.tex, 0, 0, this.tex.w, this.tex.h, 0, 0, this.tex.w, this.tex.h); this.under?.(r, t);

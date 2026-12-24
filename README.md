@@ -2,7 +2,7 @@
 
 Un gioco di ruolo a turni in italiano, da giocare nel browser del telefono o del computer. La storia è completa: **cinque capitoli**, con più di un finale.
 
-Grafica, musica ed effetti sono originali. La grafica e gli effetti sonori vengono generati dal codice, i brani sono file già pronti in `audio/`. Il mondo è in 3D, con personaggi in pixel art; da Menu, Opzioni, Grafica si può passare al mondo in 2D in qualsiasi momento, e da Ritratti si sceglie fra lo stile classico e quello anime (chi non ha ancora la versione anime resta classico). Non servono installazioni per giocare.
+Grafica, musica ed effetti sono originali. La grafica e gli effetti sonori vengono generati dal codice, i brani sono file già pronti in `audio/`. Il mondo è in 3D, con personaggi in pixel art; da Menu, Opzioni, Grafica si può passare al mondo in 2D in qualsiasi momento, da Personaggi si sceglie fra gli sprite classici e quelli in stile anime, più alti e definiti, e da Ritratti si sceglie fra lo stile classico e quello anime (chi non ha ancora la versione anime resta classico). Non servono installazioni per giocare.
 
 ## Come si gioca
 
