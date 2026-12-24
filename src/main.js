@@ -36,13 +36,14 @@ import './data/scene6.js';
 import './data/scene7.js';
 import './data/scene8.js';
 import './data/scene9.js';
-import { altreStorie } from './data/storie.js';
+import { inizio } from './data/storie.js';
 import { nuovaPiu, prologoPiu } from './data/plus.js';
-import { S, newGame, addMember, load, peek, save, opts, healAll, DIFF } from './state.js';
+import { S, newGame, addMember, load, peek, save, opts, riprendi, conserva, healAll, DIFF } from './state.js';
 import { Input, initInput } from './input.js';
 import { ui, el, auto } from './ui.js';
 import { Audio } from './audio.js';
-import { openMenu, menuOpen, openShop, opzioni } from './menu.js';
+import { openMenu, menuOpen, chiudiMenu, pannello, openShop, opzioni } from './menu.js';
+import { carica, altreStorie, ricomincia, ultimoDiTutti, riassunto, cisono } from './salvataggi.js';
 import { racconta, atlante, attivo } from './quadri.js';
 import { T, wait, clamp } from './util.js';
 const $ = s => document.querySelector(s);
@@ -79,17 +80,34 @@ g.shop = (id) => openShop(g, id);
 g.theEnd = () => { auto.end?.(); if (auto.on) return; location.reload(); };
 // --- comandi ---
 g.okFn = () => { if (g.mode === 'world' && !menuOpen()) g.world.ok(); };
-g.menuFn = async () => { if (g.mode !== 'world') return; if (menuOpen()) { openMenu.close?.(); return; } if (g.world.lock) return; g.world.lock++; ui.showHud(false); await openMenu(g); g.world.segnaDiario(); g.world.lock--; ui.showHud(true); };
+g.menuFn = async () => { if (menuOpen()) { if (!$('#scelte')) chiudiMenu(); return; } if (g.mode !== 'world') return; if (g.world.lock) return; g.world.lock++; ui.showHud(false); await openMenu(g); g.world.segnaDiario(); g.world.lock--; ui.showHud(true); };
+// Carica un altro salvataggio della stessa storia senza passare dal titolo. Il menu si è appena chiuso: si aspetta che lasci i comandi
+g.riprendi = async k => { const d = peek(k); if (!d) return; g.keep(); save('auto'); await wait(0); g.world.lock++; ui.showHud(false); await g.fade(1, 400); ui.log.length = ui.vicini.length = 0; const p = g.r.post; p.sepia = p.wave = 0; riprendi(k, d, 1); g.world.lock = 0; g.world.lastArea = null; g.world.enter(S.map, S.x, S.y, S.dir); if (!g.world.lock) ui.showHud(true); g.fade(0, 500); };
+// Il tasto Indietro del telefono chiude quello che è aperto; per uscire dal gioco va premuto due volte
+function indietro() {
+  let guardia = !!history.state?.gioco; addEventListener('pointerup', () => { if (!guardia) { guardia = true; history.pushState({ gioco: 1 }, ''); } });
+  addEventListener('popstate', () => { guardia = !!history.state?.gioco; if (guardia) return; const r = $('#rileggi header > .btn'); if (r) r.click(); else if (menuOpen()) { if (!$('#scelte')) chiudiMenu(); } else ui.toast('Premi ancora Indietro per uscire dal gioco.'); });
+}
 // --- titolo ---
 function title() {
   g.mode = 'title'; g.titleS = new Stage(g.r, g.atlas, MAPS.ponteluce); g.titleS.setEnv('tramonto'); Audio.music('titolo'); g.r.post.fade[3] = 1; g.fade(0, 1400);
   const t = el('div', '#titolo', '<div class="logo"><small>Suikofantasy</small>Il Centesimo Rintocco</div>', ui.root), m = el('div', 'm', '', t); el('footer', '', `Tutti e cinque i capitoli · Con le cuffie è meglio<span class="ver">Versione ${VERSION} · ${DATE}</span>`, t);
-  const a = peek('auto'), s = peek('1'); const B = (n, f) => { const b = el('button', 'win', n, m); b.onclick = () => { Audio.sfx('ok'); f(); }; };
+  const B = (n, f, p = m) => { const b = el('button', 'win', n, p); b.onclick = () => { Audio.sfx('ok'); f(); }; };
   const go = async f => { m.style.pointerEvents = 'none'; await g.fade(1, 600); t.remove(); g.titleS.free(); g.titleS = null; g.mode = 'world'; f(); };
-  const resume = slot => go(async () => { load(slot); g.world.enter(S.map, S.x, S.y, S.dir); if (!g.world.lock) ui.showHud(true); g.fade(0, 500); });
-  if (a) B('Continua', () => resume('auto')); B('Nuova partita', async () => { if (a && await ui.choose('Iniziare da capo? Il salvataggio automatico verrà sostituito.', ['Annulla', 'Inizia da capo']) === 0) return; go(() => begin()); }); if (nuovaPiu()) B('Nuova partita +', async () => { if (await ui.choose('Si ricomincia dall\'inizio con livelli, armi, corone e oggetti dell\'ultima partita finita. Anche i nemici saranno più forti.' + (a ? ' Il salvataggio automatico verrà sostituito.' : ''), ['Annulla', 'Ricomincia']) === 0) return; go(() => begin(1)); }); if (s) B('Carica', () => resume('1')); B('Altre storie', () => altreStorie(g, go, resume)); B('Introduzione', async () => { await racconta('intro'); Audio.music('titolo'); }); B('Opzioni', () => { const o = el('div', '#menu', '', ui.root); o.style.zIndex = 80; const n = el('nav', '', '<span style="flex:1"></span>', o); const x = el('button', 'x', 'Chiudi', n); const q = el('main', '', '', o); opzioni(g, q); x.onclick = () => o.remove(); });
+  const resume = k => go(async () => { riprendi(k); g.world.enter(S.map, S.x, S.y, S.dir); if (!g.world.lock) ui.showHud(true); g.fade(0, 500); });
+  const apri = (n, f) => { const p = pannello(n, main => f(main, h => (...a) => { p.close(); h(...a); }), tasti); };
+  const mostraCarica = id => apri('Carica partita', (main, via) => carica(main, via(resume), id));
+  // I tasti si rifanno quando si chiude una schermata: nel frattempo un salvataggio può essere nato o sparito
+  const tasti = () => {
+    m.innerHTML = ''; const u = ultimoDiTutti(); if (u) B(`Continua<small>${riassunto(u)}</small>`, () => resume(u.k));
+    B('Nuova partita', async () => { let piu = 0; if (nuovaPiu()) { const n = await ui.choose('Nuova partita + ricomincia dall\'inizio con livelli, armi, corone e oggetti dell\'ultima partita finita. Anche i nemici saranno più forti.', ['Nuova partita', 'Nuova partita +', 'Annulla'], { menu: 1 }); if (n === 2) return; piu = n; } if (await ricomincia()) go(() => begin(piu)); });
+    if (cisono()) B('Carica partita', () => mostraCarica(u?.storia));
+    B('Altre storie', () => apri('Altre storie', (main, via) => altreStorie(main, { vai: via(resume), comincia: via(id => go(() => inizio(g, id))), salvataggi: via(mostraCarica) })));
+    const r = el('div', 'due', '', m); B('Introduzione', async () => { await racconta('intro'); Audio.music('titolo'); }, r); B('Opzioni', () => apri('Opzioni', main => opzioni(g, main)), r);
+  };
+  tasti();
 }
-async function begin(piu) { g.mode = 'world'; ui.log.length = ui.vicini.length = 0; newGame(); if (piu) nuovaPiu(1); await wait(0); S.diff = await ui.choose('Scegli la difficoltà. Potrai cambiarla quando vuoi dal menu, alla voce Opzioni.', DIFF.map(d => `${d.n}. ${d.d}`)); addMember('aren', 1); await racconta('intro'); g.world.enter('torre', 12, 15, 'up', true); return g.world.run(piu ? async C => { await prologoPiu(C); await STORY.intro(C); } : STORY.intro); }
+async function begin(piu) { g.mode = 'world'; ui.log.length = ui.vicini.length = 0; conserva(); newGame(); if (piu) nuovaPiu(1); await wait(0); S.diff = await ui.choose('Scegli la difficoltà. Potrai cambiarla quando vuoi dal menu, alla voce Opzioni.', DIFF.map(d => `${d.n}. ${d.d}`)); addMember('aren', 1); await racconta('intro'); g.world.enter('torre', 12, 15, 'up', true); return g.world.run(piu ? async C => { await prologoPiu(C); await STORY.intro(C); } : STORY.intro); }
 g.begin = begin;
 // --- ciclo ---
 let last = 0, slow = 0, seen = 0;
@@ -109,6 +127,7 @@ async function start() {
   const wake = () => Audio.init(); for (const e of ['pointerdown', 'pointerup', 'keydown', 'touchend']) addEventListener(e, wake, { capture: true, passive: true });
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { r.resize(); g.world.stage && g.world.snap(); }, 120); }); addEventListener('contextmenu', e => e.preventDefault());
   $('#gioco').addEventListener('webglcontextlost', e => { e.preventDefault(); ui.toast('Ricarico la grafica…'); setTimeout(() => location.reload(), 800); });
+  if (self === top) indietro();
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
   $('#carica').style.opacity = 0; setTimeout(() => $('#carica').remove(), 600); if (location.hash !== '#prova') { title(); requestAnimationFrame(t => { last = t; frame(t); }); } window.ok = 1;
 }

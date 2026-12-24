@@ -27,7 +27,7 @@ Grafica, musica ed effetti sono originali. La grafica e gli effetti sonori vengo
 - **L'ultimo treno per il Nord:** un'indagine in una notte sola, su un treno fermo nella neve. Anche questa si può giocare subito e non anticipa nulla. Si osservano i vagoni, si raccolgono fatti nel Quaderno e si mostrano a chi racconta una bugia. Ogni accusa sbagliata costa carbone.
 - **Il primo rintocco:** la storia che viene prima di tutte le altre. Si apre nel titolo dopo aver visto un finale, uno qualsiasi, perché racconta cose che il gioco vuole dire per primo. Quando un momento va male si può chiedere «ancora un minuto», oppure tenerselo com'è: il Quaderno ricorda ogni scelta.
 - **La Capitana:** una storia a parte, lunga circa un capitolo, con un'altra protagonista. Si apre fra le altre storie dopo aver visto un finale qualsiasi, anche se il finale è stato visto con una versione precedente. Ha i suoi salvataggi e non tocca la partita principale. Al posto del Diario c'è un Quaderno.
-- **Salvataggi:** il gioco salva da solo a ogni cambio di zona. I cristalli dorati curano il gruppo e salvano. Da Menu, Opzioni puoi esportare il salvataggio.
+- **Salvataggi:** il gioco salva da solo a ogni cambio di zona. I cristalli dorati curano il gruppo e salvano. Da Menu, Salva hai sei posti per ogni storia, da caricare, copiare, esportare o eliminare; l'inizio di ogni capitolo si conserva da solo. Nel titolo, Continua riprende l'ultima partita giocata, di qualsiasi storia, e Carica partita le mostra tutte. Cambiando partita, quella lasciata resta alla voce «Partita precedente».
 
 ## Avvio in locale
 
@@ -42,6 +42,8 @@ Poi apri `http://localhost:8123`. Serve un browser con WebGL 2.
 `node test/partita.cjs 0` (richiede Playwright e il server avviato) gioca tutti e cinque i capitoli. Il numero indica quale risposta scegliere nelle decisioni. `node test/diario.cjs` controlla le voci del Diario e che ogni lettera si possa raggiungere. `node test/racconti.cjs` controlla introduzione, intermezzi e mappe. `node test/capitana.cjs`, `node test/zaira.cjs`, `node test/nord.cjs` e `node test/primo.cjs` giocano le storie a parte con scelte diverse (con `vere` combattono anche gli scontri).
 
 > Attenzione: in `src/data/` i file `story*.js`, `scene*.js`, `chats*.js`, `chars*.js`, `maps*.js`, `racconti.js`, `finali.js` e `scelte.js` contengono tutta la trama.
+
+`node test/salvataggi.cjs [cartella]` prova titolo, salvataggi e menu.
 
 ## Musica
 

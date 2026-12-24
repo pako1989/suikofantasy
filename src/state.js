@@ -6,7 +6,7 @@ export const VERSION = 1;
 export const eroe = () => S.eroe || 'aren';
 export function newGame() {
   for (const k in S) delete S[k];
-  Object.assign(S, { v: VERSION, map: 'ufficio', x: 0, y: 0, dir: 'down', flags: {}, party: [], roster: {}, items: { pozione: 4, tisana: 1 }, gold: 80, time: 0, chests: {}, met: {}, bond: {}, chat: {}, diff: 1, obj: '' });
+  Object.assign(S, { v: VERSION, map: 'ufficio', x: 0, y: 0, dir: 'down', partita: Date.now().toString(36), flags: {}, party: [], roster: {}, items: { pozione: 4, tisana: 1 }, gold: 80, time: 0, chests: {}, met: {}, bond: {}, chat: {}, diff: 1, obj: '' });
 }
 export function addMember(id, lv) { if (S.roster[id]) return; const avg = S.party.length ? Math.round(S.party.reduce((a, k) => a + S.roster[k].lv, 0) / S.party.length) : 1; const e = S.eredita, m = S.roster[id] = { lv: Math.max(lv || avg, e?.lv[id] || 0), xp: 0, wl: Math.max(1, e?.wl[id] || 1), arm: null, acc: null, ps: 20 }; const s = stats(id); m.pv = s.pv; m.pe = s.pe; if (S.party.length < 4) S.party.push(id); }
 // Il piatto scelto alla cucina della Rocca vale fino al prossimo pasto
@@ -24,14 +24,31 @@ export function gainXp(xp, lvFoe) {
 }
 export const give = (id, n = 1) => { S.items[id] = (S.items[id] || 0) + n; if (S.items[id] <= 0) delete S.items[id]; };
 export const healAll = () => { for (const id in S.roster) { const s = stats(id), m = S.roster[id]; m.pv = s.pv; m.pe = s.pe; } };
-const mem = {}; const store = { get(k) { try { return localStorage.getItem(k) ?? mem[k] ?? null; } catch { return mem[k] ?? null; } }, set(k, v) { mem[k] = v; try { localStorage.setItem(k, v); return true; } catch { return false; } } };
+const mem = {}; const store = { get(k) { try { return localStorage.getItem(k) ?? mem[k] ?? null; } catch { return mem[k] ?? null; } }, set(k, v) { mem[k] = v; try { localStorage.setItem(k, v); return true; } catch { return false; } }, del(k) { delete mem[k]; try { localStorage.removeItem(k); } catch { /* niente memoria */ } } };
 export { store };
 const KEY = n => 'suikofantasy.' + n;
 // Ogni storia a parte ha i suoi salvataggi, così non tocca quelli del gioco
 export const posto = (slot, d = S) => d.storia ? d.storia + '.' + slot : slot;
-export function save(quale = 'auto') { const slot = posto(quale); S.when = Date.now(); const d = JSON.stringify(S), old = store.get(KEY(slot)); if (old) store.set(KEY(slot) + '.bak', old); return store.set(KEY(slot), d); }
+// Capitolo di un salvataggio del gioco principale; 0 nelle storie a parte
+export const capitolo = d => { if (d.storia) return 0; for (let n = 5; n > 1; n--) if (d.flags?.['cap' + n]) return n; return 1; };
+const scrivi = (k, d) => { const old = store.get(KEY(k)); if (old) store.set(KEY(k) + '.bak', old); return store.set(KEY(k), d); };
+// I posti di ogni storia: auto (cambio di zona), 1 (cristalli), p1...p6 (scelti da chi gioca), prima (la partita lasciata per un'altra), c2...c5 (inizio dei capitoli)
+export const POSTI = ['p1', 'p2', 'p3', 'p4', 'p5', 'p6'], DEL_GIOCO = ['auto', '1', 'prima'], CAPITOLI = ['c2', 'c3', 'c4', 'c5'];
+export const chiave = (slot, storia) => storia ? storia + '.' + slot : slot;
+export function save(...quali) {
+  if (!quali.length) quali = ['auto']; S.when = Date.now(); const n = capitolo(S); if (n) { if (S.capVisto && n > S.capVisto) quali = [...quali, 'c' + n]; S.capVisto = n; }
+  const d = JSON.stringify(S); return quali.map(q => scrivi(posto(q), d)).every(Boolean);
+}
 export function peek(slot) { for (const k of [KEY(slot), KEY(slot) + '.bak']) { try { const d = JSON.parse(store.get(k)); if (d && d.v && d.v <= VERSION && d.roster && d.map) return d; } catch { /* prova la copia */ } } return null; }
 export function load(slot) { const d = peek(slot); if (!d) return false; for (const k in S) delete S[k]; Object.assign(S, d); return true; }
+export const elimina = k => { store.del(KEY(k)); store.del(KEY(k) + '.bak'); };
+export const copia = (d, k) => scrivi(k, JSON.stringify(d));
+// Una partita è al sicuro se un altro posto della stessa storia la contiene, a meno di un minuto di gioco
+export const alSicuro = (d, storia, posti = [...POSTI, 'prima']) => posti.some(q => { const p = peek(chiave(q, storia)); return p && ((p.when && p.when === d.when) || (p.partita && p.partita === d.partita && Math.abs(p.time - d.time) < 60)); });
+// Prima di cominciare o caricare un'altra partita, quella in corso passa in «prima»: il salvataggio automatico non cancella mai nulla di unico
+export function conserva(storia) { const a = peek(chiave('auto', storia)); if (a && !alSicuro(a, storia)) copia(a, chiave('prima', storia)); }
+// sempre: anche se si carica proprio l'automatico, quando la partita in corso ci è appena finita dentro
+export function riprendi(k, d = peek(k), sempre) { if (!d) return false; if (sempre || k !== chiave('auto', d.storia)) { conserva(d.storia); copia(d, chiave('auto', d.storia)); } for (const q in S) delete S[q]; Object.assign(S, d); return true; }
 export const opts = Object.assign({ mus: .7, sfx: .8, txt: 1, shake: 1, q: 3, anim: 1, g3: 1, ritratti: 0, figure: 0, quadri: 1 }, JSON.parse(store.get(KEY('opzioni')) || '{}'));
 // Difficoltà scelta per questa partita: moltiplica i PV dei nemici e i danni che fanno. I salvataggi precedenti valgono Normale.
 export const DIFF = [{ n: 'Storia', pv: .75, dmg: .55, d: 'Scontri leggeri, per chi vuole godersi il racconto.' }, { n: 'Normale', pv: 1, dmg: 1, d: 'La sfida pensata per il gioco.' }, { n: 'Difficile', pv: 1.2, dmg: 1.12, d: 'Nemici resistenti e colpi pesanti: posizioni e combo contano.' }];
