@@ -6,6 +6,7 @@ import { tappa } from './data/scene6.js';
 import { ASSI, asso, BANDA } from './data/story7.js';
 import { FATTI, BIGLIETTI, sa, carbone } from './data/story8.js';
 import { MOMENTI, minuti } from './data/story9.js';
+import { BALLE, SOSTE, SCAFO, CASSE, scafo, casse, passato, detta } from './data/story10.js';
 import { CHARS } from './data/chars.js';
 const voci = L => L.map(([t, d]) => `<p><b>${esc(t)}</b><br>${esc(d)}</p>`).join('');
 const PAGINE = {
@@ -23,6 +24,12 @@ const PAGINE = {
     if (S.flags.fermo8) { const c = carbone(); carta('Carbone', `<p>${c === 1 ? 'Resta un sacco.' : `Restano ${c} sacchi.`}</p><div class="gessi" aria-hidden="true">${Array.from({ length: 12 }, (_, i) => `<i class="${i < c ? 'fatto' : ''}"></i>`).join('')}</div><p style="opacity:.7">Ogni accusa sbagliata fa perdere tempo, e il tempo si scalda a carbone.</p>`); }
     if (S.flags.fatti) carta('Fatti', voci(Object.keys(FATTI).filter(sa).map(k => FATTI[k])) + '<p style="opacity:.7">A chi racconta una bugia si mostra il fatto che la smentisce. Ce n\'è uno solo per ciascuno.</p>');
     if (S.flags.banchina) carta('Biglietti', voci(Object.keys(BIGLIETTI).filter(k => S.flags.forati?.[k]).map(k => BIGLIETTI[k])) || '<p>Ancora nessuno forato.</p>');
+  },
+  rotta(carta) {
+    const tacche = (n, m) => `<div class="gessi" aria-hidden="true">${Array.from({ length: m }, (_, i) => `<i class="${i < n ? 'fatto' : ''}"></i>`).join('')}</div>`;
+    if (S.flags.salpa) carta('La Malanotte', `<p><b>Scafo</b>: ${scafo()} su ${SCAFO}</p>${tacche(scafo(), SCAFO)}<p><b>Casse di medicine</b>: ${casse()} su ${CASSE}</p>${tacche(casse(), CASSE)}`);
+    const R = Object.keys(SOSTE).filter(passato); if (R.length) carta('La rotta', voci(R.map(k => [SOSTE[k].t, SOSTE[k].d])));
+    const B = Object.keys(BALLE).filter(k => detta(k) !== undefined); if (B.length) carta('Registro di bordo', B.map(k => `<p><b>${esc(BALLE[k].t)}</b><br><b style="color:var(--oro)">Com'è andata</b> ${esc(BALLE[k].vero)}<br><b style="color:var(--oro)">Come la racconterà</b> ${esc(BALLE[k].v[detta(k)][1])}</p>`).join(''));
   },
   primo(carta) {
     if (S.flags.campanella) carta('La campanella', `<p>«La piccola, un minuto. La grande, un giro.»</p><p>${minuti() ? `Minuti ripresi: ${minuti()}` : 'Il battaglio è incastrato.'}</p>`);

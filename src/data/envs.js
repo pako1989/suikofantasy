@@ -58,4 +58,14 @@ export const ENVS = {
   vetta: { amb: [.38, .34, .5], sun: [.46, .3, .26], shadow: .26, rays: [1, .62, .5, .24], fog: [.72, .54, .62, .26], parts: 'eco', grade: [1.03, .97, 1.03], bloom: 1.2, vig: 1.06 },
   telaio: { amb: [.26, .25, .42], sun: [.26, .2, .16], fog: [.2, .17, .34, .2], rays: [1, .84, .5, .24], parts: 'eco', grade: [1.03, .99, 1.02], bloom: 1.4, vig: 1.12 },
   telaioL: { amb: [.38, .34, .42], sun: [.32, .25, .16], rays: [1, .88, .58, .34], fog: [.8, .68, .5, .2], parts: 'eco', grade: [1.05, 1.01, .95], bloom: 1.35 },
+  // Rotta Malanotte: tramonto, tempesta, l'occhio, il mercato, il faro, l'isola, la notte di Treluci, l'ultimo volo
+  salpaD: { amb: [.46, .38, .52], sun: [.92, .54, .32], clouds: .3, shadow: .36, rays: [1, .62, .38, .24], fog: [.9, .6, .5, .1], parts: 'polline', grade: [1.05, .98, .97], bloom: .8 },
+  vedovaD: { amb: [.27, .31, .46], sun: [.2, .25, .38], clouds: .9, shadow: .16, fog: [.2, .26, .4, .26], parts: 'pioggia', grade: [.96, 1, 1.06], bloom: 1, vig: 1.08 },
+  occhioD: { amb: [.3, .34, .58], sun: [.32, .36, .52], shadow: .24, rays: [.7, .8, 1, .2], fog: [.3, .36, .62, .14], parts: 'eco', grade: [.98, 1, 1.07], bloom: 1.1 },
+  mercatoD: { amb: [.48, .42, .52], sun: [.8, .58, .4], clouds: .3, shadow: .32, rays: [1, .76, .5, .2], fog: [1, .78, .66, .12], parts: 'foglie', grade: [1.05, .99, .98], bloom: .85 },
+  relittoD: { amb: [.25, .31, .42], sun: [.16, .24, .32], shadow: .16, fog: [.24, .38, .44, .3], parts: 'eco', grade: [.96, 1.02, 1.03], bloom: 1.15, vig: 1.08 },
+  farettoD: { amb: [.26, .29, .46], sun: [.2, .24, .38], clouds: .8, shadow: .2, fog: [.24, .3, .46, .22], parts: 'pioggia', grade: [.98, 1, 1.05], bloom: 1.1, vig: 1.05 },
+  balenaD: { amb: [.4, .46, .54], sun: [.6, .58, .42], clouds: .4, shadow: .32, rays: [.86, 1, .8, .22], fog: [.66, .82, .84, .16], parts: 'polline', grade: [1, 1.02, .99], bloom: .85 },
+  treluciD: { amb: [.29, .3, .5], sun: [.2, .24, .42], shadow: .22, fog: [.2, .24, .42, .14], parts: 'neve', grade: [1, .99, 1.05], bloom: 1.15 },
+  ritornoD: { amb: [.38, .32, .44], sun: [.62, .34, .26], clouds: .5, shadow: .3, rays: [1, .5, .34, .16], fog: [.5, .34, .4, .18], parts: 'brace', grade: [1.05, .97, .98], bloom: 1 },
 };
