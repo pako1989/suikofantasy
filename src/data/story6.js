@@ -5,7 +5,7 @@ import { D as dici, F, set } from './story.js';
 import { ui } from '../ui.js';
 import { addMember, healAll } from '../state.js';
 import { CHATS } from './chats.js';
-import { capitana } from './capitana.js';
+import { chiudi } from './storie.js';
 
 export const PALCHI6 = {};
 const palco = (C, id) => PALCHI6[id](C);
@@ -828,7 +828,7 @@ async function ultima(C) {
     | La capitana Ilaria Vesk resta in piedi in mezzo alla stanza, con le mani dietro la schiena.
     | Poi va alla credenza. Prende un piatto. Ci pensa.
     | Ne prende un altro.`);
-  C.music('ninna'); await C.wait(900); await C.fade(1, 2600); capitana.chiudi(); set('finita'); S.obj = ''; C.save();
+  C.music('ninna'); await C.wait(900); await C.fade(1, 2600); chiudi('capitana'); set('finita'); S.obj = ''; C.save();
   await C.card('La Capitana', 'Una storia di Suikofantasy', 4200); await C.card('Il centesimo rintocco', 'comincia qui', 3600); await C.card('Grazie', 'per averle tenuto compagnia', 3400); C.theEnd();
 }
 

@@ -6,7 +6,7 @@ const { chromium } = require('playwright');
   let bad = 0; p.on('pageerror', e => { bad++; console.log('ERRORE', e.stack); }); p.on('console', m => { if (m.type() === 'error') { bad++; console.log('ERRORE', m.text()); } });
   await p.goto('http://localhost:8123/#prova'); await p.waitForFunction('window.ok', null, { timeout: 60000 });
   const out = await p.evaluate(async vere => {
-    const { g, S, auto, STORY } = window.G, W = g.world, T = 24, st = await import('/src/state.js'), { inizioCapitana, capitana } = await import('/src/data/capitana.js'), { CHATS, chatsNow } = await import('/src/data/chats.js'), { CHARS, SKILLS, ENEMIES, FIGHTS, COMBOS, ITEMS } = await import('/src/data/chars.js'), { LOOKS } = await import('/src/data/looks.js'), { TRACKS } = await import('/src/data/music.js'), { RIS, COMBO } = await import('/src/coreo.js'), { MAPS, ARENAS } = await import('/src/data/maps.js'), { DUELS } = await import('/src/duel.js'), { RACCONTI, SCENE } = await import('/src/data/racconti.js'), { RICORDI, VISITE } = await import('/src/data/story6.js');
+    const { g, S, auto, STORY } = window.G, W = g.world, T = 24, st = await import('/src/state.js'), { inizio, finita } = await import('/src/data/storie.js'), { CHATS, chatsNow } = await import('/src/data/chats.js'), { CHARS, SKILLS, ENEMIES, FIGHTS, COMBOS, ITEMS } = await import('/src/data/chars.js'), { LOOKS } = await import('/src/data/looks.js'), { TRACKS } = await import('/src/data/music.js'), { RIS, COMBO } = await import('/src/coreo.js'), { MAPS, ARENAS } = await import('/src/data/maps.js'), { DUELS } = await import('/src/duel.js'), { RACCONTI, SCENE } = await import('/src/data/racconti.js'), { RICORDI, VISITE } = await import('/src/data/story6.js');
     const err = new Set(), res = [], OK = 'nfratsdcg', { T: TT } = await import('/src/util.js'); void T; const dopp = COMBOS.map(c => c.id).filter((c, i, L) => L.indexOf(c) !== i); if (dopp.length) err.add('combo doppia ' + dopp);
     for (const [k, c] of Object.entries(CHARS)) { for (const [s] of c.sk) if (!SKILLS[s]) err.add('tecnica ' + s); if (!SKILLS[c.ris] || !RIS[c.ris]) err.add('risonanza ' + c.ris); if (!LOOKS[k]) err.add('aspetto ' + k); }
     for (const c of COMBOS) if (!COMBO[c.id]) err.add('coreografia ' + c.id);
@@ -27,7 +27,7 @@ const { chromium } = require('playwright');
     for (const vario of vere ? [1] : [0, 1, 2, 3]) {
       fine = parole = battute = 0; scontri = []; localStorage.setItem('suikofantasy.auto', 'intatto'); W.g.shop = async () => {}; const viste = [];
       auto.pick = (q, l) => { if (/Una sera libera/.test(q || '')) { const i = vario % 2 ? l.length - 2 : 0; viste.push(l[i].split(',')[0]); return i; } if (/^Mancano|^Manca/.test(q || '')) return 0; if (/difficolt/.test(q || '')) return 1; const ric = l.findIndex(x => /\(ricordo\)/.test(x)); if (vario === 3 && ric >= 0) return l.length - 1; return Math.min(vario, l.length - 1); };
-      await inizioCapitana(g); if (!S.flags.sembra) err.add('prologo'); await tocca('Guarda'); await tocca('Guarda la porta'); for (let i = 0; i < 4; i++) await zona('passo ' + i); await zona('cancello');
+      await inizio(g, 'capitana'); if (!S.flags.sembra) err.add('prologo'); await tocca('Guarda'); await tocca('Guarda la porta'); for (let i = 0; i < 4; i++) await zona('passo ' + i); await zona('cancello');
       if (W.map !== 'boscoI') err.add('dopo il prologo: ' + W.map); casse(); for (const f of MAPS.boscoI.foes) vai('nemico', f[1], f[2]); vai('uscita', 46.4, 24.6); if (vere) for (const f of ['boscoI1', 'boscoI2', 'boscoI3']) { await g.battle(f, { story: 1 }); st.healAll(); }
       W.enter('ponteI', 1.6, 18.5, 'right'); await new Promise(r => setTimeout(r, 60)); while (W.lock) await new Promise(r => setTimeout(r, 30)); if (!S.flags.arrivo) err.add('arrivo'); await parlaTutti(); await zona('ballo'); await parlaTutti(); await zona('dravec');
       if (W.map !== 'ufficioI') err.add('dopo la festa: ' + W.map); let giri = 0;
@@ -38,7 +38,7 @@ const { chromium } = require('playwright');
         if (W.map === 'cellaI') { await tocca('Apri', 'grata'); if (S.flags.grataI) err.add('grata senza chiave'); vai('chiave', 30, 14.4, 2); await tocca('Guarda'); await tocca('Apri', 'grata'); casse(); await zona('Ottavia'); }
         if (W.map === 'valicoI') { casse(); for (const f of MAPS.valicoI.foes) vai('nemico', f[1], f[2]); await zona('Sarn'); }
       }
-      if (W.map !== 'primaI') err.add('dopo l\'ultimo giorno: ' + W.map); await tocca('Guarda la porta'); await zona('bambino'); await zona('forte'); if (fine !== 1) err.add('fine ' + fine); if (!capitana.finita()) err.add('non segna la fine');
+      if (W.map !== 'primaI') err.add('dopo l\'ultimo giorno: ' + W.map); await tocca('Guarda la porta'); await zona('bambino'); await zona('forte'); if (fine !== 1) err.add('fine ' + fine); if (!finita('capitana')) err.add('non segna la fine');
       if (localStorage.getItem('suikofantasy.auto') !== 'intatto') err.add('ha toccato il salvataggio del gioco'); if (!st.peek('capitana.auto')) err.add('nessun salvataggio della storia');
       res.push(`${vario}: ${parole} parole, ${battute} battute, ricordi ${Object.keys(S.flags.ric || {}).join(' ')}, scontri ${scontri.join(' ')}, squadra ${Object.entries(S.roster).map(([k, m]) => k + ' ' + m.lv)}`);
     }

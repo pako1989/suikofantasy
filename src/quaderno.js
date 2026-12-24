@@ -1,12 +1,25 @@
-// Il Quaderno della Capitana: al posto del Diario di Aren, nella storia che si apre dopo il primo finale.
+// Il Quaderno: al posto del Diario di Aren, nelle storie a parte. Ogni storia mostra le sue pagine.
 import { S } from './state.js';
 import { ui, el, esc } from './ui.js';
 import { RICORDI, ric, quanti } from './data/story6.js';
 import { tappa } from './data/scene6.js';
+import { ASSI, asso, BANDA } from './data/story7.js';
+import { CHARS } from './data/chars.js';
+const voci = L => L.map(([t, d]) => `<p><b>${esc(t)}</b><br>${esc(d)}</p>`).join('');
+const PAGINE = {
+  capitana(carta) {
+    if (S.flags.calendario && !S.flags.cento) { const g = tappa()?.[0] ?? 0; carta('Il calendario', `<p>${g === 1 ? 'Manca un giorno.' : g ? `Mancano ${g} giorni.` : 'Non ci sono più quadratini.'}</p><div class="gessi" aria-hidden="true">${Array.from({ length: 90 }, (_, i) => `<i class="${i < 90 - g ? 'fatto' : ''}"></i>`).join('')}</div>`); }
+    if (quanti() || S.flags.calendario) carta('Ricordi', (voci(Object.keys(RICORDI).filter(ric).map(k => RICORDI[k])) || '<p>Ancora nessuno. Si raccolgono nelle sere libere.</p>') + '<p style="opacity:.7">Ogni ricordo può aprire una risposta in più, quando conta. Le sere non bastano per tutti.</p>');
+  },
+  zaira(carta) {
+    carta('Regole del mestiere', voci([['Uno', 'Mai rubare a chi ha meno di te.'], ...(S.flags.gilda ? [['Due', 'I debiti si pagano.']] : [])]));
+    if (S.flags.gilda) carta('L\'elenco', voci(BANDA.map(k => S.roster[k] ? [CHARS[k].full, CHARS[k].bio] : [CHARS[k].role, 'Ancora da trovare.'])));
+    if (S.flags.covo) carta('Assi nella manica', (voci(Object.keys(ASSI).filter(asso).map(k => ASSI[k])) || '<p>Ancora nessuno. Si preparano nelle sere prima del colpo.</p>') + '<p style="opacity:.7">Ogni asso può aprire una risposta in più, quando serve. Le sere non bastano per tutti.</p>');
+    if (S.flags.dentro) carta('Il colpo', `<p>${S.flags.allarme ? `Volte in cui qualcuno si è insospettito: ${S.flags.allarme}` : 'Finora nessuno si è accorto di niente.'}</p>`);
+  },
+};
 export function quaderno(main) {
   const carta = (t, h) => el('div', 'card win full', `<div class="sp"><h3>${t}</h3>${h}</div>`, main);
-  carta('Obiettivo', `<p>${esc(S.obj || 'Nessuno')}</p>`);
-  if (S.flags.calendario && !S.flags.cento) { const g = tappa()?.[0] ?? 0; carta('Il calendario', `<p>${g === 1 ? 'Manca un giorno.' : g ? `Mancano ${g} giorni.` : 'Non ci sono più quadratini.'}</p><div class="gessi" aria-hidden="true">${Array.from({ length: 90 }, (_, i) => `<i class="${i < 90 - g ? 'fatto' : ''}"></i>`).join('')}</div>`); }
-  if (quanti() || S.flags.calendario) carta('Ricordi', (Object.keys(RICORDI).filter(ric).map(k => `<p><b>${esc(RICORDI[k][0])}</b><br>${esc(RICORDI[k][1])}</p>`).join('') || '<p>Ancora nessuno. Si raccolgono nelle sere libere.</p>') + '<p style="opacity:.7">Ogni ricordo può aprire una risposta in più, quando conta. Le sere non bastano per tutti.</p>');
+  carta('Obiettivo', `<p>${esc(S.obj || 'Nessuno')}</p>`); PAGINE[S.storia]?.(carta);
   carta('Ultime battute', ui.log.slice(-40).map(([n, t]) => n === '»' ? `<p><i>Hai scelto: ${esc(t)}</i></p>` : `<p>${n ? `<b style="color:var(--oro)">${esc(n)}</b> ${esc(t)}` : `<i>${esc(t)}</i>`}</p>`).join('') || '<p>Ancora niente.</p>');
 }

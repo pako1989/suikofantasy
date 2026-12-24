@@ -13,6 +13,7 @@ function weapon(p, k, x, y, ang, col = '#c9d4e2') {
   if (k === 'bastone') { line(-9, 11, .95, '#e6dcc4'); const [a, b] = at(13); p.ell(a, b, 2.6, 2.6, col, { em: .9 }); }
   if (k === 'balestra') { line(-2, 7, 1.2, '#6b4a2e'); const [a, b] = at(6, -5), [d, e] = at(6, 5); p.cap(a, b, d, e, .9, col); }
   if (k === 'falce') { line(-12, 15, 1, '#3a3346'); const [a, b] = at(15, 0), [d, e] = at(9, -11); p.cap(a, b, d, e, 1.8, col, { r2: .6, b: .2 }); }
+  if (k === 'libro') { const [a, b] = at(5, -4), [d, e] = at(5, 4), [f, g] = at(12, 4), [h, i] = at(12, -4); p.poly([[a, b], [d, e], [f, g], [h, i]], col === '#c9d4e2' ? '#7a3a34' : col, { bulge: .4 }); const [m, n] = at(11.4, -3.4), [q, r] = at(11.4, 3.4); p.cap(m, n, q, r, .9, '#f4ecd8'); }
   if (k === 'chiave') { line(-4, 9, 1.2, '#a9743a'); const [a, b] = at(10); p.ell(a, b, 3, 3, '#c98f45'); }
 }
 // Pieghe della stoffa: righe d'ombra verticali, larghe w pixel, che seguono il movimento
