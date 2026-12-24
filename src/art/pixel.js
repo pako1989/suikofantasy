@@ -49,17 +49,19 @@ export class Pix {
 }
 // Raccoglie gli sprite in un'unica texture
 export class Atlas {
-  constructor(size = 2048) { this.s = size; this.c = new Uint8Array(size * size * 4); this.n = new Uint8Array(size * size * 4); this.q = []; this.m = new Map(); this.dirty = true; }
+  constructor(size = 2048) { this.s = this.sh = size; this.q = []; this.m = new Map(); this.dirty = true; }
   add(name, p, ax = p.w / 2, ay = p.h) {
     // ritaglia i margini vuoti per risparmiare spazio
     let x0 = p.w, y0 = p.h, x1 = 0, y1 = 0; for (let y = 0; y < p.h; y++) for (let x = 0; x < p.w; x++) if (p.c[(y * p.w + x) * 4 + 3]) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
     const e = { x: 0, y: 0, w: x1 - x0 + 1, h: y1 - y0 + 1, ax: ax - x0, ay: ay - y0 }; this.m.set(name, e); this.q.push([e, p, x0, y0, name]); return e;
   }
-  // Dispone gli sprite dal più alto al più basso: le file restano piene e la texture basta per tutti i capitoli
+  // Dispone gli sprite dal più alto al più basso: le file restano piene e la larghezza è fissa, l'altezza (sh) cresce quanto serve
   chiudi() {
     const s = this.s; let X = 1, Y = 1, rh = 0; this.q.sort((a, b) => b[0].h - a[0].h);
-    for (const [e, p, x0, y0, name] of this.q) { const { w, h } = e; if (X + w + 1 > s) { X = 1; Y += rh + 1; rh = 0; } if (Y + h + 1 > s) throw new Error('atlante pieno: ' + name); for (let y = 0; y < h; y++) { const o = ((Y + y) * s + X) * 4, i = ((y + y0) * p.w + x0) * 4; this.c.set(p.c.subarray(i, i + w * 4), o); this.n.set(p.n.subarray(i, i + w * 4), o); } e.x = X; e.y = Y; X += w + 1; rh = Math.max(rh, h); }
-    this.usato = Y + rh; this.q = [];
+    for (const [e] of this.q) { const { w, h } = e; if (X + w + 1 > s) { X = 1; Y += rh + 1; rh = 0; } e.x = X; e.y = Y; X += w + 1; rh = Math.max(rh, h); }
+    this.usato = Y + rh; const H = this.sh = Math.ceil((this.usato + 1) / 256) * 256; if (H > 4096) throw new Error('atlante pieno'); this.c = new Uint8Array(s * H * 4); this.n = new Uint8Array(s * H * 4);
+    for (const [e, p, x0, y0] of this.q) { const { x: X, y: Y, w, h } = e; for (let y = 0; y < h; y++) { const o = ((Y + y) * s + X) * 4, i = ((y + y0) * p.w + x0) * 4; this.c.set(p.c.subarray(i, i + w * 4), o); this.n.set(p.n.subarray(i, i + w * 4), o); } }
+    this.q = [];
   }
   get(n) { return this.m.get(n); }
 }

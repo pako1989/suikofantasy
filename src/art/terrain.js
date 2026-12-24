@@ -1,6 +1,6 @@
 // Cuoce il terreno di una mappa in una sola immagine, con bordi organici e rilievo.
 import { T, ramp, noise, fbm, hash2, clamp } from '../util.js';
-const STRUCT = new Set(['#', ' ', 'w', 'b', 'r', 'R', 'S', 'q', 'k']);
+const STRUCT = new Set(['#', ' ', 'w', 'b', 'r', 'R', 'S', 'q', 'k', 'u']);
 export const BLOCK = new Set(['#', ' ', '~', 'L', 'c']);
 const THEMES = {
   roccia: { wall: ramp('#7d7078'), top: ramp('#3d3844') }, terra: { wall: ramp('#94745a'), top: ramp('#5a8a4c') }, forte: { wall: ramp('#98949f'), top: ramp('#7d7a88') }, rovina: { wall: ramp('#c2bdae'), top: ramp('#57606e') }, interno: { wall: ramp('#c9ad84'), top: ramp('#33262a') },
@@ -46,6 +46,8 @@ export function bakeTerrain(rows, theme = 'terra', tones = {}) {
     else if (c === 'w') { const row = y / 8 | 0, m = y % 8 < 1, v = hash2(row, (x + row * 37) / 40 | 0), j = (x + row * 37) % 40 < 1; col = m || j ? P.wood[0] : q(P.wood, .3 + v * .3 + noise(x / 14, y / 1.6) * .22); z = m || j ? 0 : 1.2; }
     else if (c === 'b') { const col0 = x / 6 | 0, m = x % 6 < 1, v = hash2(col0, ty); const rail = (!'b'.includes(at(tx, ty - 1)) && fy < 4) || (!'b'.includes(at(tx, ty + 1)) && fy > 19); col = rail ? P.plank[3] : m ? P.plank[0] : q(P.plank, .3 + v * .3 + noise(x / 2, y / 12) * .2); z = rail ? 3 : m ? 0 : 1.2; if (rail && x % 12 < 3) k = .8; }
     else if (c === 'R') { const L = at(tx - 1, ty) !== 'R' && fx < 3, Rr = at(tx + 1, ty) !== 'R' && fx > 20, U = at(tx, ty - 1) !== 'R' && fy < 3, D = at(tx, ty + 1) !== 'R' && fy > 20; col = L || Rr || U || D ? [214, 172, 84] : q(P.carpet, .35 + ((x + y) % 8 < 2 ? .12 : 0) + hs * .1); z = .5; }
+    // Binari: due file di caselle 'u', una sopra l'altra; traversine e due rotaie sulla neve battuta
+    else if (c === 'u') { const su = at(tx, ty - 1) !== 'u', gy = su ? fy : fy + T, tr = x % 16 < 7 && gy > 5 && gy < 43, ro = Math.abs(gy - 13) < 2 || Math.abs(gy - 35) < 2; if (ro) { col = gy === 12 || gy === 34 ? [206, 214, 230] : [104, 104, 122]; z = 4; k = 1.05; } else if (tr) { col = P.plank[hash2(x / 16 | 0, 3) > .5 ? 0 : 1]; z = 2; if (n + noise(x / 7, y / 5) * .5 > .82) col = P.snow[2]; } else { const t = .22 + n * .5 + (hs - .5) * .16; col = q(P.snow, t); z = n * 4; k = .93; } }
     else if (c === 'S') { const s = fy % 8; col = P.stair[s < 1 ? 4 : s < 5 ? 2 : 1]; z = s < 1 ? 2 : 0; k = 1 - fy / T * .12; }
     if (!wallish(c) && c !== ' ') { if (wallish(at(tx, ty - 1)) && fy < 11) k *= .58 + fy / 11 * .42; if (wallish(at(tx - 1, ty)) && fx < 6) k *= .74 + fx / 6 * .26; if (wallish(at(tx + 1, ty)) && fx > 17) k *= .74 + (T - fx) / 7 * .26; }
     C[i * 4] = col[0] * k; C[i * 4 + 1] = col[1] * k; C[i * 4 + 2] = col[2] * k; C[i * 4 + 3] = a; Z[i] = z; E[i] = em * 255;

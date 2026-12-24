@@ -27,11 +27,13 @@ import './art/props5.js';
 import './data/scene5.js';
 import './art/props6.js';
 import './art/props7.js';
+import './art/props8.js';
 import './data/cartelli.js';
 import './data/osserva.js';
 import './data/pagine.js';
 import './data/scene6.js';
 import './data/scene7.js';
+import './data/scene8.js';
 import { altreStorie } from './data/storie.js';
 import { nuovaPiu, prologoPiu } from './data/plus.js';
 import { S, newGame, addMember, load, peek, save, opts, healAll, DIFF } from './state.js';
@@ -95,7 +97,7 @@ g.tick = (dt, draw) => {
 };
 async function start() {
   const bar = $('#carica .barra i'), msg = $('#carica p'); let r; try { r = g.r = new Renderer($('#gioco')); } catch (e) { console.error(e); msg.textContent = 'Questo browser non supporta WebGL 2, che serve per la grafica del gioco. Prova con una versione recente di Chrome, Firefox o Safari.'; return; }
-  r.post = Object.assign({ fade: [0, 0, 0, 1], sepia: 0, wave: 0, flash: 0 }, r.post, { fade: [0, 0, 0, 1] }); g.quality(); g.atlas = await buildAtlas(k => { bar.style.width = k * 100 + '%'; }); g.atlas.tex = r.makeTex(g.atlas.s, g.atlas.s, g.atlas.c, g.atlas.n);
+  r.post = Object.assign({ fade: [0, 0, 0, 1], sepia: 0, wave: 0, flash: 0 }, r.post, { fade: [0, 0, 0, 1] }); g.quality(); g.atlas = await buildAtlas(k => { bar.style.width = k * 100 + '%'; }); g.atlas.tex = r.makeTex(g.atlas.s, g.atlas.sh, g.atlas.c, g.atlas.n);
   atlante(g.atlas); ui.init(); await g.grafica(); initInput($('#gioco'), ui.pad); g.world = new World(g); Input.onOk = g.okFn; Input.onMenu = g.menuFn; Input.tap = (x, y) => { if (g.battleV) g.battleV.tap(x, y); else if (g.mode === 'world') g.world.tap(x, y); }; ui.act.onclick = g.okFn; ui.bmenu.onclick = g.menuFn;
   const wake = () => Audio.init(); for (const e of ['pointerdown', 'pointerup', 'keydown', 'touchend']) addEventListener(e, wake, { capture: true, passive: true });
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { r.resize(); g.world.stage && g.world.snap(); }, 120); }); addEventListener('contextmenu', e => e.preventDefault());

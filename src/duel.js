@@ -36,6 +36,9 @@ const ORDERS = {
   nino: ['sbarramento', 1, (d, q) => { q.guard = 1; return ['Nino mette il remo di traverso', 'Il prossimo colpo subito farà metà danno.']; }],
   pia: ['botto', 1, d => { d.pv[1] -= 16; d.bar(); Audio.sfx('fire'); return ['PIA HA FINITO DI CONTARE', 'Mezza fila avversaria ha i coriandoli negli occhi.']; }],
   anselmo: ['riconteggio', 1, d => { d.cure(28); return ['Anselmo ricontrolla chi è in piedi', '«Siamo più di quanti pensassimo. Capita spesso.»']; }],
+  berta: ['spalle larghe', 1, (d, q) => { q.guard = 1; return ['Berta si mette davanti alla caldaia', '«Di qui non esce niente.» Il prossimo colpo farà metà danno.']; }],
+  duilio: ['orecchio', 2, (d, q) => ['Duilio chiude gli occhi e ascolta', `«Adesso serve questo: ${d.D.moves[BEAT.guerra.indexOf(q.m)][0]}.»`]],
+  isabo: ['maniche su', 1, d => { d.cure(28); return ['Agata si rimbocca le maniche di seta', '«Contessa, lei tiri da quella parte. Io da questa.»']; }],
   holt: ['di qui no', 1, (d, q) => { q.guard = 1; d.cure(12); return ['Holt si pianta in mezzo alla strada', 'Il prossimo colpo subito farà metà danno.']; }],
 };
 // Relazione: la mossa m batte la mossa BEAT[m]
@@ -58,7 +61,7 @@ export class Duel {
         const R = el('div', 'tre', '', this.dB); this.D.moves.forEach(([a, d], i) => { const b = el('button', 'win', `${a}<small>${d}</small>`, R); b.onclick = () => { this.dB.innerHTML = ''; res(i); }; });
       });
       if (c < 0) break; let r = c === m ? 0 : beat[c] === m ? 1 : -1; const saved = r < 0 && q.again; if (saved) r = 0; await this.clash(r, c, m); const rnd = () => 18 + Math.random() * 8; let a = 0, b = 0; if (saved) b = 0; else if (r > 0) b = rnd() * 1.25 * q.boost; else if (r < 0) a = rnd(); else { a = 7; b = 9 * q.boost; }
-      this.pv[0] -= Math.round(a * diff().dmg * (q.guard ? .5 : 1)); this.pv[1] -= Math.round(b); this.bar(); const [mc, mm] = [this.D.moves[c][0], this.D.moves[m][0]]; tip = saved ? 'Il nemico colpisce a vuoto: lo stratagemma ha funzionato.' : r > 0 ? `${mc} batte ${mm}: ${this.D.dolce ? 'passo perfetto!' : 'colpo pieno!'}` : r < 0 ? `${mm} batte ${mc}: hai sbagliato ${this.D.dolce ? 'passo' : 'lettura'}.` : this.D.dolce ? 'Stesso passo: vi trovate a metà strada.' : 'Stessa mossa: vi colpite a vicenda.'; await this.w(450);
+      this.pv[0] -= Math.round(a * diff().dmg * (q.guard ? .5 : 1)); this.pv[1] -= Math.round(b); this.bar(); const [mc, mm] = [this.D.moves[c][0], this.D.foeMoves?.[m] || this.D.moves[m][0]]; tip = saved ? 'Il nemico colpisce a vuoto: lo stratagemma ha funzionato.' : r > 0 ? `${mc} batte ${mm}: ${this.D.dolce ? 'passo perfetto!' : 'colpo pieno!'}` : r < 0 ? `${mm} batte ${mc}: hai sbagliato ${this.D.dolce ? 'passo' : 'lettura'}.` : this.D.dolce ? 'Stesso passo: vi trovate a metà strada.' : this.D.pari ? this.D.pari : 'Stessa mossa: vi colpite a vicenda.'; await this.w(450);
     }
     const win = this.pv[1] <= 0; await this.w(500); await this.g.fade(1, 400); this.root.remove(); this.stage.free(); return win ? 'win' : 'lose';
   }
