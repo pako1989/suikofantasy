@@ -37,7 +37,7 @@ export class Stage {
     for (const p of L) if (p.k) { if (!['lanterna', 'corda', 'torcia', 'cascata'].includes(p.k)) this.shadow('o:' + p.k, p.x, p.y - 2, { blob: Math.min(90, (p.f?.[0] || 1) * 26) }); } else if (p.draw) { } else this.shadow(p.sp || p.look + ':' + p.fr, p.x, p.y, { flip: p.flip, blob: p.blob || 24, a: p.a ?? 1 });
     for (const p of L) {
       if (p.k) {
-        const e = this.A.get('o:' + p.k); if (!e) continue; let a = 1; const tall = e.h > 50; if (tall && hero && p.y > hero.y + 2 && Math.abs(hero.x - p.x) < e.w * .46 && hero.y > p.y - e.h + 12) a = .42; p.fade += (a - p.fade) * .15;
+        const e = this.A.get('o:' + p.k); if (!e) continue; let a = 1; const tall = e.h > 50; if (tall) for (const h of [hero, this.voce]) if (h && p.y > h.y + 2 && Math.abs(h.x - p.x) < e.w * .46 && h.y > p.y - e.h + 12) a = .42; p.fade += (a - p.fade) * .15;
         const sway = /albero|pino|rosa|autunno/.test(p.k) ? Math.sin(t * 1.1 + p.ph) * 1.7 : /stendardo/.test(p.k) ? Math.sin(t * 2 + p.ph) * 1.1 : 0; const o = { a: p.fade, skew: sway }; if (p.o.burn) { o.tint = [.34, .24, .24]; }
         let y = p.y; if (p.k === 'salvataggio') y -= 6 + Math.sin(t * 2) * 3; if (p.k === 'cascata') { r.water(p.x - 34, p.y - 116, 68, 112, [.62, .86, .98], .22); for (let i = 0; i < 5; i++) r.fx(p.x - 28 + (t * 37 + i * 13) % 56, p.y - 4 - (t * 21 + i * 5) % 10, 9, [.5, .7, .8], .18); }
         else this.spr('o:' + p.k, p.x, y - 2, o);
