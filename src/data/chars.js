@@ -89,7 +89,7 @@ export const ENEMIES = {
 };
 // arena, nemici con posizione (colonna 5-8, riga 0-5)
 export const FIGHTS = {
-  prova: { arena: 'forte', foes: [['manichino', 6, 3]], music: 'battaglia', tut: 1 }, bosco1: { arena: 'bosco', lieve: .8, foes: [['lupo', 6, 2], ['lupo', 7, 4]] }, bosco2: { arena: 'bosco', lieve: .85, foes: [['fungo', 6, 1], ['pipistrello', 7, 3], ['fungo', 6, 4]] }, bosco3: { arena: 'bosco', lieve: .85, foes: [['lupo', 6, 1], ['lupo', 6, 4], ['pipistrello', 7, 2]] }, agguato: { arena: 'bosco', foes: [['bandito', 6, 1], ['bandito', 6, 4], ['bandito', 7, 3]] },
+  prova: { arena: 'forte', foes: [['manichino', 6, 3]], music: 'battaglia', tut: 1 }, bosco1: { arena: 'bosco', lieve: .8, foes: [['lupo', 6, 2], ['lupo', 7, 4]] }, bosco2: { arena: 'bosco', lieve: .85, foes: [['fungo', 6, 1], ['pipistrello', 7, 3], ['fungo', 6, 4]] }, bosco3: { arena: 'bosco', lieve: .85, foes: [['lupo', 6, 1], ['lupo', 6, 4], ['pipistrello', 7, 2]] }, agguato: { arena: 'bosco', lieve: .85, foes: [['bandito', 6, 1], ['bandito', 6, 4], ['bandito', 7, 3]] },
   ladri: { arena: 'villaggio', foes: [['bandito', 6, 1], ['bandito', 7, 2], ['bandito', 6, 4], ['bandito', 7, 5]] },
   mina1: { arena: 'miniera', foes: [['ragno', 6, 2], ['pipistrello', 7, 1], ['pipistrello', 7, 4]] }, mina2: { arena: 'miniera', foes: [['ragno', 6, 1], ['ragno', 6, 4]] }, mina3: { arena: 'miniera', foes: [['eco', 7, 2], ['ragno', 6, 3], ['eco', 7, 4]] },
   rov1: { arena: 'rovine', foes: [['drone', 6, 1], ['drone', 6, 4], ['eco', 7, 3]] }, rov2: { arena: 'rovine', foes: [['sentinella', 6, 2], ['drone', 7, 4]] }, rov3: { arena: 'rovine', foes: [['sentinella', 6, 1], ['sentinella', 6, 4]] },
