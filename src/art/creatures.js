@@ -86,6 +86,26 @@ const D = {
     p.rect(14, 42 + b, 66, 42, '#7a4a34', { bulge: .4, tex: .16 }); for (let i = 0; i < 6; i++) p.ell(20 + i * 11, 48 + b, 1.8, 1.8, o); p.ell(34, 64 + b, 10, 10, o); p.ell(34, 64 + b, 7.4, 7.4, t === 2 ? '#ff7a5a' : '#7df5e6', { em: .8 }); p.rect(76, 50 + b, 12 + a, 28, f, { bulge: .8 });
     p.poly([[86 + a, 42 + b], [118 + a, 64 + b], [86 + a, 86 + b]], '#9aa4b8', { bulge: .8 }); for (let i = 0; i < 4; i++) p.cap(89 + a + i * 6 + t * 1.6, 45 + b + i * 5, 93 + a + i * 6 + t * 1.6, 83 + b - i * 5, 1.4, '#5a6478'); return p;
   },
+  // Rotta Malanotte: l'anguilla del tuono, la manta delle nubi, la medusa che vive nel cuore della tempesta
+  anguilla(t) {
+    const p = new Pix(72, 48), a = t === 2 ? 7 : 0, c = '#34589a', y = i => 26 + Math.sin(i * .62 + t * 1.3) * (8 - i * .35);
+    for (let i = 0; i < 14; i++) { const x = 5 + i * 3.7 + a * i / 14; p.ell(x, y(i), 3 + i * .34, 2.6 + i * .36, c, { tex: .16 }); if (i > 2 && i % 2) p.poly([[x - 3, y(i) - 2 - i * .3], [x - 4, y(i) - 9 - i * .3], [x + 3, y(i) - 2 - i * .3]], '#7ab8f0', { em: .45, bulge: .3 }); if (i % 3 === 1) p.ell(x, y(i) + .6, 1.3, 1.3, '#fff0a0', { em: 1 }); }
+    const X = 57 + a, Y = y(14); p.ell(X, Y, 9, 7.4, c, { tex: .16 }); p.cap(X + 3, Y + 1 - (t === 2 ? 2 : 0), X + 12, Y - (t === 2 ? 4 : 0), 3, c, { r2: 1.6 }); p.cap(X + 2, Y + 4, X + 10, Y + 5 + (t === 2 ? 4 : 0), 2.4, '#2a4478', { r2: 1.2 }); if (t === 2) p.dots([[X + 8, Y + 2], [X + 11, Y + 1], [X + 9, Y + 5]], '#ffffff', .8);
+    p.ell(X + 2, Y - 2.4, 2, 2, '#fff0a0', { em: 1 }); p.dot(X + 2.6, Y - 2.4, '#1a2040'); for (const s of [0, 4]) p.cap(X + 4 - s, Y + 6, X + 1 - s, Y + 12, .6, '#7ab8f0', { em: .4 }); return p;
+  },
+  manta(t) {
+    const p = new Pix(84, 52), u = [0, 9, -6][t], c = '#46407a', a = t === 2 ? 4 : 0; p.cap(40, 30, 14, 44 - u * .5, 1.4, c, { r2: .5 }); p.cap(14, 44 - u * .5, 4, 38 - u * .5, .8, '#ffe27a', { r2: .4, em: .8 });
+    for (const s of [-1, 1]) { const X = v => 44 + a + s * v; p.poly([[X(3), 15], [X(20), 8 + u], [X(36), 12 + u * 1.5], [X(26), 24 + u * .8], [X(16), 30 + u * .3], [X(3), 37]], s < 0 ? '#3a356a' : '#544e8e', { bulge: .5, tex: .12 }); p.cap(X(20), 9 + u, X(36), 12 + u * 1.5, 1.1, '#9a90e0', { r2: .5 }); for (let i = 0; i < 3; i++) p.ell(X(11 + i * 6), 18 + i * 1.4 + u * (.3 + i * .2), 1.6, 1.3, '#a8f0ff', { em: .9 }); }
+    p.ell(44 + a, 25, 8, 13, c, { tex: .14 }); for (const s of [-1, 1]) { p.cap(44 + a + s * 5, 14, 44 + a + s * 7, 6, 2, c, { r2: 1 }); p.ell(44 + a + s * 4.4, 18, 1.8, 1.8, '#a8f0ff', { em: 1 }); } p.cap(41 + a, 28, 47 + a, 28, 1, '#1c1a34'); return p;
+  },
+  medusa(t) {
+    const p = new Pix(150, 146), b = [0, 3, -4][t], a = t === 2 ? 8 : 0, cx = 75, c = '#6a62b8', L = '#ffe890', K = '#a8e8ff';
+    for (let i = 0; i < 9; i++) { const x0 = cx - 44 + i * 11, s = i % 2 ? 1 : -1; let x = x0, y = 66 + b; for (let j = 0; j < 7; j++) { const nx = x0 + Math.sin(j * .95 + i * 1.7 + t * 1.2) * (4 + j * 1.5) + s * j * .8 + (t === 2 ? (i - 4) * j * .5 : 0), ny = 66 + b + (j + 1) * (8.6 + (i % 3) * 1.4); p.cap(x, y, nx, ny, 2.8 - j * .3, i % 2 ? '#8a80d8' : '#5a7ac8', { em: .25 }); if (j % 3 === 2) p.ell(nx, ny, 1.7, 1.7, L, { em: 1 }); x = nx; y = ny; } }
+    p.shape(cx - 58, 4 + b, cx + 58, 78 + b, c, (x, y) => { const X = (x - cx) / (56 + a * .4), Y = (y - 62 - b) / 54, orlo = 66 + b + Math.sin(x * .28) * 4; return X * X + Y * Y <= 1 && y < orlo ? [X * .85, Y * .8] : null; }, { tex: .1, em: .12 });
+    for (let i = 0; i < 7; i++) { const s = (i - 3) / 3; p.cap(cx + s * 12, 14 + b + Math.abs(s) * 4, cx + s * 47, 62 + b, 1, '#9a92e8', { em: .3 }); } p.ell(cx, 45 + b, 27, 21, '#3a3478'); p.ell(cx, 45 + b, 22, 16.5, '#7ab0f0', { em: .6 }); p.ell(cx, 46 + b, 15, 11, '#d8f4ff', { em: .9 });
+    p.poly([[cx - 4, 33 + b], [cx + 7, 33 + b], [cx + 1, 43 + b], [cx + 9, 43 + b], [cx - 7, 60 + b], [cx - 2, 48 + b], [cx - 9, 48 + b]], L, { em: 1 });
+    for (const [x, y, r] of [[-38, 40, 3.4], [-28, 24, 2.6], [36, 38, 3.4], [26, 22, 2.6], [-46, 56, 2.4], [45, 56, 2.4], [0, 16, 2.8]]) p.ell(cx + x, y + b, r, r * .8, K, { em: .9 }); return p;
+  },
 };
 export const CREATURES = Object.keys(D);
 export function creatureFrames(n) { const o = {}; ['idle', 'idle2', 'hit'].forEach((k, i) => o[k] = D[n](i).outline(.28, .8)); return o; }
