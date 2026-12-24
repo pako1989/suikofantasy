@@ -49,7 +49,7 @@ export const alSicuro = (d, storia, posti = [...POSTI, 'prima']) => posti.some(q
 export function conserva(storia) { const a = peek(chiave('auto', storia)); if (a && !alSicuro(a, storia)) copia(a, chiave('prima', storia)); }
 // sempre: anche se si carica proprio l'automatico, quando la partita in corso ci è appena finita dentro
 export function riprendi(k, d = peek(k), sempre) { if (!d) return false; if (sempre || k !== chiave('auto', d.storia)) { conserva(d.storia); copia(d, chiave('auto', d.storia)); } for (const q in S) delete S[q]; Object.assign(S, d); return true; }
-export const opts = Object.assign({ mus: .7, sfx: .8, txt: 1, shake: 1, q: 3, anim: 1, g3: 1, ritratti: 0, figure: 0, quadri: 1, vel: 1 }, JSON.parse(store.get(KEY('opzioni')) || '{}'));
+export const opts = Object.assign({ mus: .7, sfx: .8, txt: 1, shake: 1, q: 3, anim: 1, g3: 1, ritratti: 0, figure: 0, quadri: 1, vel: 1, intenti: 1 }, JSON.parse(store.get(KEY('opzioni')) || '{}'));
 // Difficoltà scelta per questa partita: moltiplica i PV dei nemici e i danni che fanno. I salvataggi precedenti valgono Normale.
 export const DIFF = [{ n: 'Storia', pv: .75, dmg: .55, d: 'Scontri leggeri, per chi vuole godersi il racconto.' }, { n: 'Normale', pv: 1, dmg: 1, d: 'La sfida pensata per il gioco.' }, { n: 'Difficile', pv: 1.2, dmg: 1.12, d: 'Nemici resistenti e colpi pesanti: posizioni e combo contano.' }];
 export const diff = () => DIFF[S.diff ?? 1] || DIFF[1];

@@ -24,7 +24,8 @@ export class Battle {
   // Sopra ogni nemico: che cosa farà al suo turno. Sotto: le tacche della guardia, del colore del punto debole
   insegna(u) { if (!u.v.ins) { u.v.ins = el('div', 'ins hide', '<div class="int hide"></div><div class="gd"></div>', this.root); this.root.prepend(u.v.ins); } }
   intento(u) {
-    if (u.rotta) return '<b>Senza guardia</b>'; if (u.casting) return `<b>${esc(u.casting.sk.name)}</b>`; const p = u.piano; if (!p) return ''; if (p.k === 'move') return '<b>Si avvicina</b>'; const sk = p.k === 'sk' && SKILLS[p.id], n = this.core.previsto(u);
+    // opts.intenti: 1 mostra solo chi verrà colpito, 2 anche danni e nomi delle mosse, 0 niente
+    const tutto = opts.intenti === 2; if (u.rotta) return '<b>Senza guardia</b>'; if (!opts.intenti) return ''; if (u.casting) return `<b>${tutto ? esc(u.casting.sk.name) : 'Prepara un\'arte'}</b>`; const p = u.piano; if (!p) return ''; if (!tutto) return p.target && p.target.side !== u.side && p.k !== 'move' ? `<b>→</b><img alt="${esc(p.target.name)}" src="${this.icon(p.target)}">` : '<b>?</b>'; if (p.k === 'move') return '<b>Si avvicina</b>'; const sk = p.k === 'sk' && SKILLS[p.id], n = this.core.previsto(u);
     if (n) return `<img alt="${esc(p.target.name)}" src="${this.icon(p.target)}"><b>${n}</b>${sk && (sk.area || sk.target === 'foes') ? '<i>area</i>' : ''}`; return `<b>${esc(sk.name)}</b>`;
   }
   insegne() {
@@ -55,7 +56,7 @@ export class Battle {
   }
   // La prima volta che un nemico ha un'abitudine particolare, una riga la spiega
   async presenta() {
-    if (!this.f.tut && !S.flags.nota_intenti && !auto.on) { S.flags.nota_intenti = 1; await this.parla([[null, 'Sopra ogni nemico vedi <b>chi vuole colpire</b> e quanti danni farà. Puoi difenderti, spostarti o fermarlo prima.'], [null, 'Le tacche ai suoi piedi sono la <b>guardia</b>. Le tecniche e le arti ne tolgono una, il punto debole una in più. Il colore delle tacche dice qual è.'], [null, 'Quando finiscono, la guardia <b>si spezza</b>: il nemico perde il turno, le arti che prepara si interrompono e subisce più danni finché non si riprende.']]); }
+    if (!this.f.tut && !S.flags.nota_intenti && !auto.on) { S.flags.nota_intenti = 1; await this.parla([...(opts.intenti ? [[null, 'Sopra ogni nemico vedi <b>chi vuole colpire</b>. Puoi difenderti, spostarti o fermarlo prima. In Opzioni scegli se vedere di più o niente.']] : []), [null, 'Le tacche ai suoi piedi sono la <b>guardia</b>. Le tecniche e le arti ne tolgono una, il punto debole una in più. Il colore delle tacche dice qual è.'], [null, 'Quando finiscono, la guardia <b>si spezza</b>: il nemico perde il turno, le arti che prepara si interrompono e subisce più danni finché non si riprende.']]); }
     for (const k of new Set(this.core.units.filter(u => u.side && u.nota).map(u => u.kind))) { const f = 'nota_' + k; if (S.flags[f]) continue; S.flags[f] = 1; await this.parla([[null, `<b>${esc(ENEMIES[k].name)}</b>. ${ENEMIES[k].nota}`]]); } }
   // Battute durante lo scontro: parla solo chi è presente. Un tocco passa oltre
   async parla(L) {
