@@ -4,7 +4,7 @@ import './maps2.js';
 const NEVE = ['pinoN', 'pinoN2', 'pinoN3', 'pinoN', 'seccoN'], VERDE = ['albero', 'albero2', 'albero3', 'pino', 'pino2'];
 // Mette la neve su una mappa già pronta: terreno, alberi e cespugli
 const GELO = { '.': 'n', g: 'n', s: 'n' }, SPOGLIO = { albero: 'pinoN', albero2: 'pinoN2', albero3: 'seccoN', autunno: 'seccoN', rosa: 'cumulo', pino: 'pinoN', pino2: 'pinoN3', cespuglio: 'cumulo', roccia: 'rocciaN' };
-const innevata = b => ({ ...b, rows: b.rows.map(r => r.replace(/[.gs~]/g, c => GELO[c] || 'i')), props: b.props.map(([k, ...r]) => [SPOGLIO[k] || k, ...r]) });
+export const innevata = b => ({ ...b, rows: b.rows.map(r => r.replace(/[.gs~]/g, c => GELO[c] || 'i')), props: b.props.map(([k, ...r]) => [SPOGLIO[k] || k, ...r]) });
 const MAI = 'mai'; // un'uscita che in questa storia non si prende: resta il motivo per non farlo
 const chiusa = (e, no) => ({ ...e, need: MAI, no });
 // La strada verso il forte: la stessa d'inverno e in primavera
