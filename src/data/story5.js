@@ -287,10 +287,10 @@ async function vigilia(C) {
       nives n| Il sergente Holt ha detto questo?
       ilaria n| Ha detto: «Capitana, qui lei non sta proteggendo noi. Si sta nascondendo.»`);
     const r = await C.choose('C\'è un posto libero, vicino al fuoco.', ['«Si sieda. È tardi.»', '«Torni indietro. È un ordine.»']);
-    if (r === 0) { await C.fade(1, 250); C.place('ilaria', 35.4, 16, 'down'); C.pose('ilaria', 'sit'); await C.cam(35, 15.4, 0); await C.fade(0, 400); await D(C, `| Si siede. Tiene la schiena dritta. Nives le passa una scodella senza guardarla.\nnives n| È vuota. La minestra è tornata acqua.\nilaria t| Va benissimo.`); set('ilaria5'); await C.fade(1, 200); C.pose('ilaria', null); C.place('ilaria', 41.4, 17.4, 'left'); await unisci(C, 'ilaria'); await C.fade(0, 400); } else { set('ilariaNo'); await D(C, `ilaria n| ...Ricevuto.\n@passo ilaria aren -3 ; sparisci ilaria\n| Resta ancora un momento, come se avesse dimenticato qualcosa. Poi si volta. I suoi passi, sulla neve, non lasciano impronte.\nione t| Aren. La seconda volta era quella che contava.`); }
+    if (r === 0) { await C.fade(1, 250); C.place('ilaria', 35.4, 16, 'down'); C.pose('ilaria', 'sit'); await C.cam(35, 15.4, 0); await C.fade(0, 400); await D(C, `| Si siede. Tiene la schiena dritta. Nives le passa una scodella senza guardarla.\nnives n| È vuota. La minestra è tornata acqua.\nilaria t| Va benissimo.`); set('ilaria5'); await C.fade(1, 200); await unisci(C, 'ilaria'); await C.fade(0, 400); } else { set('ilariaNo'); await D(C, `ilaria n| ...Ricevuto.\n@passo ilaria aren -3 ; sparisci ilaria\n| Resta ancora un momento, come se avesse dimenticato qualcosa. Poi si volta. I suoi passi, sulla neve, non lasciano impronte.\nione t| Aren. La seconda volta era quella che contava.`); }
   }
   const L = Object.keys(VEGLIE).filter(dentro); for (let i = 0; i < 3 && L.length; i++) { const r = await C.choose(['L\'ultima sera. Con chi ti siedi?', 'La lanterna è ancora accesa. Con chi altro?', 'C\'è tempo per un\'ultima persona.'][i], L.map(k => VEGLIE[k][0])); const k = L.splice(r, 1)[0]; set('vigilia_' + k); await D(C, VEGLIE[k][1]); }
-  C.music('ninna'); await palco(C, 'vigilia2'); await C.fade(0, 900);
+  await C.fade(1, 500); for (const e of C.W.ents) if (e.pose) C.pose(e.id, null); C.music('ninna'); await palco(C, 'vigilia2'); await C.fade(0, 900);
   await D(C, `| Dormono tutti, o fanno finta. Ione è sul ponte, vicino alla lanterna. La lanterna le passa la luce attraverso.
     ione n| Qui sono partite le altre. Quella sera. Tu mi hai chiesto perché piangevo, e io ti ho detto: per una che non parte.
     aren n| Era questa?
@@ -352,7 +352,8 @@ async function porte(C) {
     arenM t| Vattene. Ti prego. Più in là c'è la prima porta. Se la guardi, poi la suoni anche tu. La suonano tutti.
     aren n| Io no.
     arenK d| Lo diceva anche lui. Lo dicevamo tutti!`); C.heal(); await C.battle('altri');
-  await D(C, `| I tre Aren si siedono per terra, uno accanto all'altro. Non sono feriti. Sono stanchi, tutti e tre nello stesso modo.
+  await D(C, `@pose arenK sit ; pose arenV sit ; pose arenM sit
+    | I tre Aren si siedono per terra, uno accanto all'altro. Non sono feriti. Sono stanchi, tutti e tre nello stesso modo.
     arenM n| Il piede sinistro.
     aren s| Cosa?
     arenM f| Lo metti giusto. Io lo sbagliavo sempre. Chi te l'ha insegnato?
