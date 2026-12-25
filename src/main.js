@@ -43,6 +43,7 @@ import { S, newGame, addMember, load, peek, save, opts, riprendi, conserva, heal
 import { Input, initInput } from './input.js';
 import { ui, el, auto } from './ui.js';
 import { Audio } from './audio.js';
+import { ambiente } from './suoni.js';
 import { openMenu, menuOpen, chiudiMenu, pannello, openShop, opzioni } from './menu.js';
 import { carica, altreStorie, ricomincia, ultimoDiTutti, riassunto, cisono } from './salvataggi.js';
 import { racconta, atlante, attivo } from './quadri.js';
@@ -123,6 +124,7 @@ g.tick = (dt, draw) => {
   const r = g.r, p = r.post; r.time += dt; if (p.flash > 0) p.flash = Math.max(0, p.flash - dt * 2.6); if (g.fd) { const f = g.fd; f.t += dt; const k = clamp(f.t / f.d); p.fade[3] = f.a + (f.v - f.a) * k; if (k >= 1) { g.fd = null; f.res(); } }
   Input.on = g.mode === 'world' && !!g.world.stage && !g.world.lock && !menuOpen();
   if (g.mode === 'title' && g.titleS) { if (draw) { const s = g.titleS, d3 = !!r.m3, x = (d3 ? 19 + Math.sin(r.time * .06) * 6 : 25 + Math.sin(r.time * .07) * 9) * T, y = (17 + Math.sin(r.time * .05) * (d3 ? 1.5 : 3)) * T; r.begin(x, y, s.env, d3 ? .66 : 1); s.draw([], r.time, null); r.end(); } } else if (g.battleV) { g.battleV.update(dt); if (draw && g.battleV) g.battleV.draw(); } else if (g.world.stage) { g.world.update(dt); if (draw) g.world.draw(); }
+  ambiente(g.mode === 'title' ? null : g.world.stage && g.world, g.battleV ? .3 : 1, dt);
 };
 async function start() {
   const bar = $('#carica .barra i'), msg = $('#carica p'); let r; try { r = g.r = new Renderer($('#gioco')); } catch (e) { console.error(e); msg.textContent = 'Questo browser non supporta WebGL 2, che serve per la grafica del gioco. Prova con una versione recente di Chrome, Firefox o Safari.'; return; }

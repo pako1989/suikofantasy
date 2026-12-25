@@ -270,6 +270,7 @@ async function altariva(C) {
   await C.fade(1, 400); await palco(C, 'teatro'); await C.fade(0, 600);
   await D(C, `| Il teatro è mezzo vuoto. Sul palco, un'attrice con una corona di cartone inciampa nello strascico con grandissima convinzione.
     amalia r| «Ohimè! Governare è così faticoso! Fatemi firmare qualcosa, che poi ho il parrucchiere!»
+    @sfx applausi
     | Risate. Aren ride anche lui. Poi vede le mani dell'attrice. Sono ferme e precise. La corona è di cartone. L'anello no.
     amalia n| «Dite al popolo che lo amo. Chiedete prima al signor banchiere se me lo posso permettere.»
     | Questa volta non ride nessuno. Durante l'inchino, l'attrice guarda dritto la terza fila.`);
@@ -466,6 +467,7 @@ async function mezzanotte(C) {
 async function specchi(C) {
   await palco(C, 'specchi'); C.music('sogno');
   await D(C, `| Cento specchi si accendono da soli. In ognuno c'è questa stanza, e in ognuno qualcuno balla. Ma le uniformi sono diverse. Le facce no.
+    @sfx bell
     | Il secondo rintocco. Il terzo. La gente si cerca nei vetri e trova qualcun altro.
     aren d| Prendetevi per mano! Tutti! Non guardate!
     | Mani che si trovano nel buio. Nives. Brando. Teo e il ferro freddo di Latta. Saya, con il vecchio. Milo tende la sua.
@@ -490,7 +492,7 @@ async function specchi(C) {
     mela n| Da quando avevamo sette anni. Tu crescevi. E io, ogni compleanno, dovevo ricordarmi di farlo anch'io.`);
   const r = await C.choose('Il settimo rintocco. L\'ottavo. Mela comincia a svanire. Milo guarda Aren, come se lui sapesse cosa fare.', ['«Per me c\'era. C\'è. Dalle la mano lo stesso.»', '«Dille il suo nome. Fortissimo.»', 'Tendere la mano a Mela']); set('melaScelta', r);
   await D(C, [`| Milo tende la mano. Non stringe niente. Non l'ha mai stretta. In dieci anni non se n'era mai accorto, o l'aveva sempre saputo.\nmilo d| Ti tengo.\nmela t| Non mi tieni.\nmilo d| Zitta. È un trucco. Se si vede non è un trucco.`, `milo a| MELA! MELA SERAFINI! NATA PER SECONDA! ALLERGICA ALLE NOCI!\nmela s| Non sono allergica alle...\nmilo a| NON LO SAI! NON LE HAI MAI ASSAGGIATE!\n| Nel buio, da qualche parte, qualcuno ripete quel nome. Poi un altro. Poi tutta la fila. Mela. Mela. Mela.`, `| La mano di Aren attraversa l'aria. Il segno sul dorso si accende, e per un istante, uno solo, sotto le dita c'è qualcosa. Freddo, leggero, vero.\nmela s| ...Oh.\n| Lei guarda la propria mano nella sua. Nessuno l'aveva mai toccata.\nmela t| È così, allora. È calda.\nione s| Aren. Come hai fatto?\naren s| Non lo so.`][r]);
-  C.sfx('bell'); C.shake(1.2); await D(C, `| Al dodicesimo rintocco gli specchi si rompono tutti insieme. Tranne uno.
+  C.sfx('bell'); C.shake(1.2); await D(C, `@sfx vetro\n| Al dodicesimo rintocco gli specchi si rompono tutti insieme. Tranne uno.
     | Dai vetri caduti si alza qualcosa. Una crinolina di schegge, un viso di porcellana, dodici braccia che tendono dodici mani. L'orchestra non suona più. La musica sì.
     amalia s| La Cerimoniera. Era sulla scatola dell'orologio, in biblioteca! Era un disegno!
     latta a| FUNZIONE: FAR BALLARE FINCHÉ NON RESTA NESSUNO.
@@ -583,6 +585,7 @@ async function finale3(C) {
     milo s| C'è anche lei. C'è scritto anche lei! Mela, guarda! Ci sei sul sasso!
     mela n| «Milo e Mela.» Per seconda.
     milo r| Hai aspettato gli applausi.
+    @sfx applausi
     | Alla Rocca, in una sera di neve, un sacco di gente applaude una stele.`);
   await C.fade(1, 1000); C.music('sogno'); await palco(C, 'cornice'); C.post('wave', .3); await C.fade(0, 1200);
   await D(C, `| Il palazzo, vuoto. Un uomo in ginocchio raccoglie i vetri, uno alla volta, e li rimette nelle cornici. Lo fa bene. Lo ha già fatto.

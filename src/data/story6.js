@@ -94,6 +94,7 @@ async function carri(C) {
     holt n| Ho fatto finta di non chiedere per due giorni. Sono bravo a far finta. Ma il fiato mi è finito al ponte.
     ilaria n| Chieda.
     holt t| Quella laggiù è Ponteluce. Ci ho mangiato domenica. Cosa ci facciamo con tre carri d'olio?
+    @sfx violino
     | Fra gli alberi si vedono le lanterne. Il vento porta un pezzo di violino, poi se lo riprende.`);
   const r = await C.choose('Holt aspetta. È la prima volta, in vent\'anni, che ti chiede perché.', ['«L\'aritmetica, sergente.»', '«Qualcosa che ho già fatto.»', 'Guardare le lanterne']); set('olio', r);
   await D(C, [`ilaria n| Quarantuno persone, contro trecentomila. Se stanotte questo paese brucia, la guerra comincia due mesi prima, e la ferma la neve.
@@ -216,7 +217,7 @@ export async function dravec(C) {
     dravec d| Terza Lancia! In guardia!
     ilaria d| Piano, ho detto.`);
   await C.battle('dravec'); await palco(C, 'dravec2'); C.music('festa'); await C.fade(0, 500);
-  await D(C, `| È finita prima della musica. Nella piazza applaudono, e per un attimo sembra che applaudano loro.
+  await D(C, `@sfx applausi\n| È finita prima della musica. Nella piazza applaudono, e per un attimo sembra che applaudano loro.
     dravec t| Perché... non ci avete uccisi?
     ilaria n| Perché poi qualcuno viene a cercarvi. Tornate dal tribuno Sarn. Ditegli che qui non c'è niente. Una miniera crollata e un vino mediocre.
     dravec n| Non mi crederà.
