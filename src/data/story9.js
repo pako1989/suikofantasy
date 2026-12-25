@@ -343,6 +343,7 @@ export async function anno3(C) {
     | Fra debiti, crediti, una teiera e la parola di quattro persone, a sera la casa è loro.`);
   await C.fade(1, 700); await palco(C, 'casa'); C.music('ninna'); await C.fade(0, 900);
   await D(C, `@walk ioneT 8 6.8 45
+    @sfx scricchiolio
     | Il terzo gradino scricchiola. Lei torna indietro e ci risale. Scricchiola ancora.
     ioneT f| Parla!
     arenG n| Si può sistemare. Due chiodi.
@@ -422,7 +423,7 @@ export async function anno7(C) {
     | La voce arriva dalla finestra della cucina.
     arenP f| Ancora un minuto!`);
   await C.fade(1, 700); await palco(C, 'passi'); C.music('ninna'); await C.fade(0, 700);
-  await D(C, `| Quando arriva, il terzo gradino scricchiola in una stanza dove tutti si girano verso di lui, felici.
+  await D(C, `@sfx scricchiolio\n| Quando arriva, il terzo gradino scricchiola in una stanza dove tutti si girano verso di lui, felici.
     nivesP r| Ha camminato! Tre passi! Dalla sedia alla porta!
     brandoP n| Tre e mezzo. L'ultimo l'ha fatto con la faccia.
     ioneP f| Ti cercava. Per questo andava alla porta.

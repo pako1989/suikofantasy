@@ -149,6 +149,7 @@ async function voci(C) {
     brando s| Tu? Piano?
     dragan t| Non lo so perché. È come quando entri in una casa e qualcuno dorme.
     vera n| Tronco centrale. Lo strato più vecchio. Teo, la manovella. Piano. Un giro ogni due secondi.
+    @sfx vetro
     | La tromba di ottone si appoggia alla corteccia. Il vetro trema. Poi trema tutto il bosco.`);
   C.post('wave', .5); C.sfx('time'); await D(C, `voce n| ...diglielo tu, che ho lasciato la porta aperta...
     voce r| ...no, no, aspetta, la racconto meglio...
@@ -245,7 +246,7 @@ async function pozzo(C) {
     vera s| Una pietra costretta si brucia. Una pietra che vuole, no. Aren! Una pietra che VUOLE, no!
     milo t| Mela.
     mela f| Sì, sì. Ti tengo.`); set('melaSalva');
-  C.music('rovine'); C.shake(.9); await D(C, `| In alto, un colpo. Poi un altro. Dal bordo del pozzo cade una pioggia di schegge.
+  C.music('rovine'); C.shake(.9); await D(C, `@sfx vetro\n| In alto, un colpo. Poi un altro. Dal bordo del pozzo cade una pioggia di schegge.
     commissario a| Eccoli! Scendete con le ceste! Prendete tutto quello che luccica!
     latta a| CORREZIONE: QUALCOSA, QUI SOTTO, SI È SVEGLIATO. NON GRADISCE LE CESTE.`); await C.battle('pozzo1');
   await D(C, `| Il commissario scappa su per i gradini senza cappello. Aren è rimasto indietro. Davanti ai martelli.
@@ -599,7 +600,7 @@ export const VOCI4 = [
   { id: 'v1', map: 'rocca', x: 34.4, y: 17, txt: `voce n| ...e allora il sergente dice: porte quarantuno, finestre nessuna. E io: sergente, è una grotta. E lui: appunto...\n| Si sente ridere in tanti. Poi, sotto, una cascata.\naren n| È la Rocca. Un'altra volta. C'eravamo già tutti.` },
   { id: 'v2', map: 'brina', x: 30.2, y: 26.2, txt: `voce n| ...il lupo non se ne va. Gli ho detto vai, e non se ne va. Stupido. Stupido Grigio. Mettiti qui, allora. Fa freddo, fai la coperta...\n| Poi solo un respiro. Poi due. Poi, per molto tempo, uno.` },
   { id: 'v3', map: 'vostrad', x: 10.6, y: 32.6, txt: `voce f| ...Selene, guarda, ha fatto un uovo sul mio berretto. No, non ridere. Stai ridendo. Papà, Selene sta ridendo!...\n| Dopo, un uomo tossisce, imbarazzato. E poi ride anche lui.` },
-  { id: 'v4', map: 'altariva', x: 24.4, y: 36.6, txt: `voce d| ...signore e signori, stasera la principessa non recita. Stasera la principessa apre i granai. Uscite a destra, prendete un sacco, e fate piano, che i ricchi dormono...\n| Un applauso lunghissimo.` },
+  { id: 'v4', map: 'altariva', x: 24.4, y: 36.6, txt: `voce d| ...signore e signori, stasera la principessa non recita. Stasera la principessa apre i granai. Uscite a destra, prendete un sacco, e fate piano, che i ricchi dormono...\n@sfx applausi\n| Un applauso lunghissimo.` },
   { id: 'v5', map: 'lume', x: 6.4, y: 23.4, txt: `voce n| ...ecolite numero uno. L'ho trovata nel prato. È tiepida. Mamma dice di buttarla. Io le ho messo un cuscino...\n| È una voce di bambina. Precisa già allora.` },
   { id: 'v6', map: 'bivio', x: 40.6, y: 8, txt: `voce n| ...se mi prendo la freccia io, lui si arrabbia. Se la prende lui, mi arrabbio io. Quindi. Undici monete, un cavallo... facciamo pari, va bene?...` },
   { id: 'v7', map: 'vetraia', x: 6.4, y: 12.6, txt: `voce r| ...Mina, se apro una locanda la chiamo «Da Brando». No, è troppo. «Da Brando e basta»...\n| Un cucchiaio batte sul bordo di una pentola. Tre colpi. È pronto.` },

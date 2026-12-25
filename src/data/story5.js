@@ -113,6 +113,7 @@ async function casa(C) {
   const il = dentro('ilaria'); await palco(C, 'casa'); C.music('ninna'); await C.fade(0, 1000);
   await D(C, `| È una casa piccola. Due stanze, un camino, uno spiffero. La tavola è apparecchiata per tre. La minestra fuma ancora. Fuma da milleduecento anni.
     ione s| Conosco questo gradino. Il terzo. Scricchiola.
+    @sfx scricchiolio
     | Sale tre gradini. Il terzo scricchiola.
     aren c| È la casa. Quella che hai salvato undici volte.
     ${il ? `ilaria t| Undici. Da fuori. Non sono mai più entrata.

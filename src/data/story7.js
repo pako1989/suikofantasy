@@ -161,6 +161,7 @@ export async function ortensia(C) {
     vanni t| Parto per...
     ortensia n| La guerra, somaro.
     vanni n| La guerra, somaro!
+    @sfx applausi
     | La platea applaude. Credono che sia moderno.
     zaira g| È lei che gli dice le battute?
     ortensia n| Da quarant'anni. Da quella buca lì davanti. Lunedì l'hanno chiusa con le assi. Dicono che oggi gli attori il testo lo «sentono».
@@ -173,7 +174,7 @@ export async function ortensia(C) {
   const r = await C.choose('Il Grande Vanni guarda nel buio. Il buio può dirgli qualunque cosa.', ['«...che vi devo dei soldi.»', '«...di chiudere le galline.»', '«...che torno mercoledì.»']);
   await D(C, [`vanni n| Ricordate che vi devo dei soldi!\ndama s| ...Allora lo ammetti! Davanti a tutti!\n| È la prima battuta sincera della stagione. Il pubblico si alza in piedi.`,
     `vanni n| Ricordate di chiudere le galline!\n| Pausa. In terza fila un vecchio si asciuga gli occhi. «Che verità», mormora. «Che verità.»`,
-    `vanni n| Ricordate che torno mercoledì!\ndama s| Mercoledì? E io fino a mercoledì cosa faccio?\n| La sala esplode. La dama non stava recitando.`][r]);
+    `vanni n| Ricordate che torno mercoledì!\ndama s| Mercoledì? E io fino a mercoledì cosa faccio?\n@sfx applausi\n| La sala esplode. La dama non stava recitando.`][r]);
   await D(C, `ortensia r| Quarant'anni che volevo farlo!
     | Zaira le mostra l'elenco. Lei legge il proprio nome due volte. Non è abituata a vederlo scritto.
     ortensia n| Il Monte. Ho un vestito, là dentro. Rosso. L'ho messo una sera sola.
@@ -503,7 +504,7 @@ export async function ingresso(C) {
   if (s === 'acqua') {
     await palco(C, 'iacqua'); C.music('porto'); await C.fade(0, 800);
     if (asso('acqua')) await D(C, `| Nino sale. Con il piede sinistro. Poi, dopo un tempo lunghissimo, anche con l'altro.\nnino n| Non parlatemi. Non ditemi dove siamo. Se vedete un pesce, tenetevelo.\n| Rema a occhi chiusi, cantando piano. Rema benissimo. È la gondola più dritta di tutta Altariva.\nzaira n| Nino. Siamo arrivati.\nnino s| Di già?`);
-    else { await D(C, `| Nino resta sulla riva. Tiene la gondola con una corda, e cammina.\nzaira n| Ci stai portando a spasso.\nnino n| È come avere un cane. Un cane molto lungo.\n| Alla chiusa la corda si impiglia. La gondola sbatte contro il muro. Da qualche parte si accende una luce.\nnino s| Non sono stato io! È stata l'acqua!`); allarme(1); }
+    else { await D(C, `| Nino resta sulla riva. Tiene la gondola con una corda, e cammina.\nzaira n| Ci stai portando a spasso.\nnino n| È come avere un cane. Un cane molto lungo.\n@sfx hit\n| Alla chiusa la corda si impiglia. La gondola sbatte contro il muro. Da qualche parte si accende una luce.\nnino s| Non sono stato io! È stata l'acqua!`); allarme(1); }
   } else if (s === 'tetti') {
     await palco(C, 'itetti'); C.music('festa'); await C.fade(0, 800);
     if (asso('botti')) await D(C, `| Pia punta il tubo verso il cornicione. Zaira si tappa le orecchie per abitudine.\n@flash\n| Un lampo bianco. La corda sale, si aggancia, si tende. Non si è mossa nemmeno una tortora.\npia n| Com'era?\nzaira n| Muta.\npia t| Lo sapevo. Che tristezza.`);
@@ -525,7 +526,7 @@ export async function visto(C, e) {
 export async function vistoMolo(C, e) { await C.emote(e.id, '!'); await D(C, `gildano a| Articolo novanta! Gli estranei non si avvicinano ai carri!\nzaira n| E gli estranei armati?\ngildano n| ...Articolo novantuno.`);
 }
 export async function lacci(C, e, n) {
-  await D(C, [`| Due nodi, uno per scarpa. Poi un colpetto sulla spalla.\n@sfx hit\n| La guardia cade in avanti con molta grazia e resta lì, a chiedersi dove ha sbagliato.\nzaira n| Doppio nodo alla marinara. Me l'ha insegnato uno che ha paura dell'acqua.`, `| Stavolta li lega fra loro. Anche il fischietto. Con lo stesso laccio.\nzaira f| Buonanotte, tesoro.`, `| Un tonfo morbido. Il tappeto è di buona qualità.`][Math.min(n, 2)]);
+  await D(C, [`| Due nodi, uno per scarpa. Poi un colpetto sulla spalla.\n@sfx hit\n| La guardia cade in avanti con molta grazia e resta lì, a chiedersi dove ha sbagliato.\nzaira n| Doppio nodo alla marinara. Me l'ha insegnato uno che ha paura dell'acqua.`, `| Stavolta li lega fra loro. Anche il fischietto. Con lo stesso laccio.\nzaira f| Buonanotte, tesoro.`, `@sfx hit\n| Un tonfo morbido. Il tappeto è di buona qualità.`][Math.min(n, 2)]);
 }
 export async function porta1(C) {
   await D(C, `| La prima porta è una lastra di vetro spessa un palmo. Dietro si intravede un portiere seduto, con un orecchio enorme. Forse è il vetro.
@@ -589,6 +590,7 @@ async function caveau(C) {
   await D(C, `@passo fermo zaira -2
     | Fermo arretra di due passi. Si guarda la manica: c'è un taglio. Piccolo, pulito.
     fermo n| «SUL SERIO?»
+    @sfx fischietto
     | Fischietti nel corridoio. Tanti.
     pia r| TUTTI GIÙ!
     @flash ; shake 1.2 ; sfx fire
@@ -667,6 +669,7 @@ async function pane(C) {
   await D(C, [`zaira n| È di un fornaio. Non mi ha chiesto niente. Non sa neanche che lo faccio.\nortensia n| E perché lo fa?\nzaira t| Perché quando avevo otto anni mi ha vista rubare. E ha guardato dall'altra parte.`, `zaira n| Da bambina rubavo il pane, sempre dallo stesso davanzale. Un giorno mi hanno vista. Il giorno dopo i pani erano due.\nzaira t| Per un anno. Fanno settecento, più o meno. Con la mora, fate voi il conto.`, `zaira t| C'è uno che da quindici anni lascia aperta una finestra per un gatto. E inforna con le mani.\nzaira t| Io entro nelle case da una vita. Quella è l'unica dove mi avevano già aperto.`][r]);
   await D(C, `| Nessuno fa una battuta. Nemmeno Nino, che ne aveva una pronta.
     anselmo n| Cinque parti.
+    @sfx scricchiolio
     | Il righello scricchiola sulla crosta. Cinque parti uguali, su una gondola, al buio. Al millimetro.
     | Zaira prende la sua. È la prima volta, da anni, che sa di preciso quanto le spetta. È una sensazione spaventosa.
     zaira n| Va bene. Il piano di Donna Clelia è finito. Adesso ne serve uno nostro.

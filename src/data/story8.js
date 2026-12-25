@@ -155,7 +155,7 @@ export async function partenza(C) {
     aurelio n| Avanti. Lo sogna da quando è bambina.
     emma n| Come lo sa?
     aurelio n| Lo sognano tutti. Gli altri lo negano.
-    @sfx time ; shake .4 ; wait 700
+    @sfx fischio ; shake .4 ; wait 1400
     | Il fischio attraversa la valle, sbatte contro la montagna e torna indietro. Berta dà la prima palata. L'Ostinata trema, sbuffa, e parte.
     @corre .5
     emma r| Si muove!
@@ -177,6 +177,7 @@ export async function partenza(C) {
     berta n| Chiave d'inversione. Senza, la macchina non va né avanti né indietro.
     @indietro 600
     emma n| Quindi qualcuno ha fermato il treno, ha preso la chiave, e il signor Aurelio...
+    @sfx ulula
     | Fuori, qualcosa ulula. Poi risponde qualcos'altro, molto più vicino.
     berta n| Prendi la lampada.`);
   await C.fade(1, 500); await palco(C, 'neve'); await C.fade(0, 600);
@@ -262,7 +263,7 @@ const CROLLI = {
       | Emma non trova un articolo per questo. Non c'è.
       duilio n| Volevo scendere prima di arrivare. Alle undici e mezza ho tirato il freno d'emergenza. L'ho fermato io, il treno. Mi arresti.`);
     const r = await C.choose('Tiene i polsi in avanti, uniti.', ['«Mi faccia vedere il freno.»', 'Sedersi accanto a lui', '«Il biglietto dice Cima Brina. Non dice perché.»']); set('duil', r);
-    await D(C, [`| Lui apre la mano. C'è una maniglia rossa, con venti centimetri di corda e poi basta.`, `| La panca scricchiola. Restano lì un po'. Poi lui apre l'altra mano, e c'è una maniglia rossa con un pezzo di corda.`, `duilio n| E lei che cosa ci scriverebbe?\nemma n| Io li foro. Non li scrivo.\n| Lui quasi sorride. Poi apre la mano: una maniglia rossa, con un pezzo di corda.`][r]);
+    await D(C, [`| Lui apre la mano. C'è una maniglia rossa, con venti centimetri di corda e poi basta.`, `@sfx scricchiolio\n| La panca scricchiola. Restano lì un po'. Poi lui apre l'altra mano, e c'è una maniglia rossa con un pezzo di corda.`, `duilio n| E lei che cosa ci scriverebbe?\nemma n| Io li foro. Non li scrivo.\n| Lui quasi sorride. Poi apre la mano: una maniglia rossa, con un pezzo di corda.`][r]);
     await D(C, `duilio n| Mi è rimasta in mano. Ho pensato: ecco, ho rotto anche il treno.
       corradi n| Quella corda è tagliata da anni, figliolo. Guardi il bordo: è vecchio. Non ha fermato proprio niente.
       emma n| Come fa a saperlo, dottore?
@@ -697,7 +698,7 @@ async function fischio(C) {
     emma n| «Articolo due. Il controllore sale per primo e scende per ultimo.»
     berta n| Pressione buona.
     emma f| In carrozza.
-    @sfx time ; shake .3 ; wait 900
+    @sfx fischio ; shake .3 ; wait 1600
     | Il fischio va fino alla montagna, e questa volta, tornando, trova qualcuno.`);
   C.give('berrettoT'); await C.fade(1, 1500); await C.card('Un anno dopo', 'Stazione di Valfredda', 3400); await dopo(C);
 }

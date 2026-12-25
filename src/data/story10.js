@@ -55,7 +55,7 @@ export async function osteria(C) {
     | Il capitano fa girare il bicchiere. È una domanda facile. Ha tante risposte.`);
   const r = await balla(C, 'occhio', 'Il bambino aspetta. Tutta la sala aspetta.');
   await D(C, [`dragan n| Un'aquila. Voleva la fascia. Le ho detto: la fascia no.\nbimbo s| E l'aquila?\ndragan g| Adesso porta la benda anche lei.`, `dragan n| Un duello. All'alba, per una marchesa.\nbimbo n| Era bella?\ndragan n| Non lo so. Avevo il sole contro.`, `dragan n| Ai dadi. Ho puntato l'occhio sul sette.\nbimbo n| E che cosa è uscito?\ndragan g| L'occhio.`][r]);
-  await D(C, `| Applausi. Il bambino ci pensa seriamente. A chi ascolta così, il capitano racconterebbe storie fino a Natale.
+  await D(C, `@sfx applausi\n| Applausi. Il bambino ci pensa seriamente. A chi ascolta così, il capitano racconterebbe storie fino a Natale.
     bice n| Ieri era un pesce spada.
     | Al tavolo d'angolo una donna con gli occhiali non ha alzato gli occhi dal registro.
     dragan f| Bice, la mia nostroma. Tiene i conti. Io tengo alto il morale.
@@ -526,6 +526,7 @@ async function occhio(C) {
     nanni n| La zuppa trema.
     | È vero. Cerchi piccoli, perfetti, uno dentro l'altro. Poi si spengono le stelle.
     @shake .8 ; music lama ; cam 29 6 1100
+    @sfx tuono
     | Dal soffitto dell'occhio scende qualcosa. Prima sembra una nuvola. Poi una gonna. Poi si accende da dentro, e in mezzo c'è un fulmine che non finisce.
     gegio s| La Vedova. La Vedova è... ESISTE?
     dragan n| Dodici anni che le canto le canzoni, e non l'avevo mai vista in faccia.
@@ -534,10 +535,11 @@ async function occhio(C) {
     bice n| Tutti ai posti.
     @indietro 500`);
   healAll(); await C.battle('vedovaD'); C.music('speranza');
-  await D(C, `| La luce si rompe in mille pezzi e ogni pezzo diventa pioggia. Una pioggia normale, che bagna e basta.
+  await D(C, `@sfx vetro\n| La luce si rompe in mille pezzi e ogni pezzo diventa pioggia. Una pioggia normale, che bagna e basta.
     @wait 600
     | Il muro si apre come una tenda. Dall'altra parte c'è una montagna, la neve, la notte pulita. E in cima, piccolissimi, tre lumi in fila.
     livia t| Eccoli. Sono loro. Sono accesi.
+    @sfx scricchiolio
     | Il capitano ha tutte e due le mani sul timone. Lo stringe così forte che la gamba di legno scricchiola.
     bice n| Capitano. La rotta è giusta.
     dragan n| Lo so.
@@ -603,6 +605,7 @@ export async function lumi(C) {
     dragan n| E la seconda?
     marfa n| La seconda no. Per questo la scuola è nuova.
     @wait 1000
+    @sfx wind
     | Il vento passa sulla piazza. Le tre fiamme si piegano, e si rialzano.
     marfa n| Però eravamo in cantina, e siamo centosei. Se la prima non girava, non girava più nessuno.
     marfa n| Da allora, ogni anno facciamo una forma di formaggio e la mettiamo da parte. Per la nave che è tornata indietro. Non è mai venuta a prenderla.
@@ -718,6 +721,7 @@ async function fuoco(C) {
     tarcisio s| La polvere! La polvere è sotto!
     dragan a| CALMA!
     @shake .7 ; wait 900
+    @sfx tuono
     | Il tuono, al confronto, era timido. La parola rimbalza sulle nuvole e torna indietro.
     | Restano tutti immobili. Hanno sentito cannoni, mostri, tempeste. Questo mai. In undici anni, mai.
     livia s| ...Ha gridato.
@@ -763,6 +767,7 @@ async function solo(C) {
     dragan n| Lo so, bella. Lo so. Ma da quella parte siamo già stati.`);
   const r = await C.choose('Il fiocco brucia. Dieci minuti, senza peso. Il timone è durissimo.', ['Girare a destra', 'Girare a destra', 'Girare a destra']); void r;
   await D(C, `@shake .7 ; sfx smash ; wait 400
+    @sfx scricchiolio
     | La gamba scricchiola. Tiene. Quarant'anni in salita, è abituata.
     dragan d| Vedova bella, non chiudere il conto...
     @shake .5

@@ -251,6 +251,7 @@ async function venti(C) {
     | Si guardano, tutti e due, stupiti.`);
   await C.fade(1, 900); C.W.tema = 'legame'; await palco(C, 'ponteV'); C.W.tema = null; await C.fade(0, 1400); C.walk('arenS', 26.3, 18.4, 34); C.walk('ione', 27.6, 18.4, 30);
   await D(C, `| Sul ponte c'è un ragazzo con una mappa. La mappa è sbagliata. Lui la corregge camminando, senza guardare dove va.
+    @sfx organetto
     | In senso contrario arriva una ragazza con i capelli blu. Guarda in aria. Sta ascoltando qualcosa che suona, lontano, forse un organetto.
     @walk arenS 26.4 18.4 60 ; walk ione 27.5 18.4 60
     @> shake .15 ; walk contadino 23.4 19 40
