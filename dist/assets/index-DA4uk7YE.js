@@ -53906,7 +53906,7 @@ var una$5 = {
 };
 STORY.npcs = (m) => qui$5() ? [] : una$5.npcs(m);
 STORY.music = (m) => qui$5() ? F$6("tradimento") ? "boss" : "duello" : una$5.music?.(m);
-STORY.env = (m) => qui$5() ? "sera" : una$5.env?.(m);
+STORY.env = (m) => qui$5() ? "tramonto" : una$5.env?.(m);
 STORY.noFoes = (m) => qui$5() ? false : una$5.noFoes(m);
 STORY.exit = (m, to) => qui$5() ? null : una$5.exit?.(m, to);
 STORY.shop = async (act, C) => qui$5() ? D$1(C, "aren| In questo avamposto non si vende nulla, si combatte.") : una$5.shop?.(act, C);
@@ -77691,7 +77691,7 @@ g.quality = () => {
 g.grafica = async () => {
 	if (opts.g3 && !g.m3) try {
 		const { Motore3D } = await __vitePreload(async () => {
-			const { Motore3D } = await import("./motore-C2cQ31zK.js");
+			const { Motore3D } = await import("./motore-CF1OWb9V.js");
 			return { Motore3D };
 		}, []), c = $("#gioco3d");
 		g.m3 = new Motore3D(c, g.atlas, g.r.post);
@@ -77716,7 +77716,7 @@ g.figure = async () => {
 	const A = g.atlas, H = A.sh;
 	if (opts.figure) try {
 		const { animeFrame, ANIME_AX, ANIME_AY, H2 } = await __vitePreload(async () => {
-			const { animeFrame, ANIME_AX, ANIME_AY, H2 } = await import("./anime-C_L0N6BM.js");
+			const { animeFrame, ANIME_AX, ANIME_AY, H2 } = await import("./anime-CzQu_Rlj.js");
 			return {
 				animeFrame,
 				ANIME_AX,

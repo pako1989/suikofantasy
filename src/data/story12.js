@@ -14,7 +14,7 @@ const una = { npcs: STORY.npcs, dress: STORY.dress, music: STORY.music, env: STO
 
 STORY.npcs = m => qui() ? [] : una.npcs(m);
 STORY.music = m => qui() ? (F('tradimento') ? 'boss' : 'duello') : una.music?.(m);
-STORY.env = m => qui() ? 'sera' : una.env?.(m);
+STORY.env = m => qui() ? 'tramonto' : una.env?.(m);
 STORY.noFoes = m => qui() ? false : una.noFoes(m);
 STORY.exit = (m, to) => qui() ? null : una.exit?.(m, to);
 STORY.shop = async (act, C) => qui() ? D(C, 'aren| In questo avamposto non si vende nulla, si combatte.') : una.shop?.(act, C);
