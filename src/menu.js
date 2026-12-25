@@ -1,5 +1,5 @@
 // Menu di gioco: gruppo, oggetti, equipaggiamento, tecniche, diario, salvataggi, opzioni. E le botteghe.
-import { consiglio, vesti } from './corredo.js';
+import { consiglio, vesti, voto } from './corredo.js';
 import { S, eroe, DIFF, PASTI, stats, skillsOf, xpNext, give, save, opts, saveOpts } from './state.js';
 import { CHARS, ITEMS, SKILLS, ELEM, COMBOS } from './data/chars.js';
 import { ui, el, esc, auto } from './ui.js';
@@ -89,12 +89,16 @@ export function opzioni(g, box = main) {
 // --- Botteghe ---
 const STOCK = { zaira: ['pozione', 'pozione2', 'tisana', 'sale', 'grappa', 'bomba', 'giubba', 'veste', 'anello', 'ciondolo', 'sigTerra'], ada: ['pozione', 'pozione2', 'tisana', 'sale', 'grappa', 'bomba', 'ciondolo', 'anello', 'sigFuoco', 'sigTerra'], mina: ['giubba', 'cotta', 'veste'], ada2: ['pozione', 'pozione2', 'pozione3', 'tisana', 'tisana2', 'sale', 'grappa', 'bomba', 'bomba2', 'anello', 'sigFuoco', 'sigTerra'], mina2: ['cotta', 'veste', 'mantello'], goran: ['mantello', 'cotta2', 'veste2', 'corazzaF', 'stivali', 'spilloro'], porto: ['pozione2', 'pozione3', 'tisana2', 'sale', 'grappa', 'bomba2', 'stivali', 'spilloro', 'sigGelo'], vostrad: ['pozione3', 'tisana2', 'sale', 'grappa', 'bomba2', 'pelliccia', 'stivali'], altariva: ['pozione3', 'pozione4', 'tisana2', 'tisana3', 'sale', 'bomba2', 'frac', 'corazzaV', 'mascheraA', 'scarpette'], lume: ['pozione4', 'pozione5', 'tisana3', 'tisana4', 'sale', 'bomba2', 'camice', 'occhialiV'], bivio: ['pozione4', 'pozione5', 'tisana3', 'sale', 'grappa', 'bomba2', 'armatura4', 'mantelloC', 'piumaN'], bianca: ['pozione5', 'pozione6', 'tisana4', 'tisana5', 'sale', 'grappa', 'bomba2', 'mantelloB', 'corazzaT'] };
 const maxWl = () => S.roster.goran ? 8 : 5;
+export const ricavo = k => Math.floor(ITEMS[k].price * .4);
+// Sotto un'armatura o un accessorio, i volti di chi starebbe meglio che con quello che porta adesso
+const aChiServe = k => { const p = ITEMS[k].slot, L = members().filter(id => voto(id, k) > (S.roster[id][p] ? voto(id, S.roster[id][p]) : 0) + .01), v = L.slice(0, 5); return `<p class="serve">${L.length ? 'Migliora:' : 'Avete già di meglio.'}</p>${L.length ? `<div class="serve">${v.map(id => `<img alt="${esc(CHARS[id].name)}" title="${esc(CHARS[id].name)}" class="${S.party.includes(id) ? '' : 'fuori'}" src="${miniatura(id)}">`).join('')}${L.length > 5 ? `<span>+${L.length - 5}</span>` : ''}</div>` : ''}`; };
 export function openShop(g, id) {
   if (auto.on) { auto.shop?.(id, { STOCK, buy, forge }); return Promise.resolve(); }
   return new Promise(res => { const re = f => { const y = main.scrollTop; main.innerHTML = ''; f(); main.scrollTop = y; };
-    const stock = () => { el('p', 'full', `Hai <b>${S.gold}</b> corone.`, main).style.margin = 0; for (const k of STOCK[id]) { const it = ITEMS[k]; const c = el('div', 'card win', `<div class="sp"><h3>${it.name}</h3><p>${it.d}</p><p>${it.price} corone · ne hai ${S.items[k] || 0}</p></div>`, main); btn('Compra', () => { buy(k); re(stock); }, c, 'pri', S.gold < it.price); } };
+    const stock = () => { el('p', 'full', `Hai <b>${S.gold}</b> corone.`, main).style.margin = 0; for (const k of STOCK[id]) { const it = ITEMS[k]; const c = el('div', 'card win', `<div class="sp"><h3>${it.name}</h3><p>${it.d}</p><p>${it.price} corone · ne hai ${S.items[k] || 0}</p>${it.slot ? aChiServe(k) : ''}</div>`, main); btn('Compra', () => { buy(k); re(stock); }, c, 'pri', S.gold < it.price); } };
+    const vendi = () => { const L = Object.keys(S.items).filter(k => ITEMS[k].slot && ITEMS[k].price > 0); el('p', 'full', `Hai <b>${S.gold}</b> corone. ${L.length ? 'Qui trovi solo quello che non indossa nessuno.' : 'Non hai niente da vendere: quello che è indossato non si tocca.'}`, main).style.margin = 0; for (const k of L) { const it = ITEMS[k], c = el('div', 'card win', `<div class="sp"><h3>${it.name} ×${S.items[k]}</h3><p>${it.d}</p>${aChiServe(k)}</div>`, main); btn(`Vendi a ${ricavo(k)}`, () => { S.gold += ricavo(k); give(k, -1); re(vendi); }, c); } };
     const armi = () => { el('p', 'full', `Hai <b>${S.gold}</b> corone. Ogni livello dell'arma aumenta Attacco e Magia.`, main).style.margin = 0; for (const k of members()) { const m = S.roster[k], p = m.wl * 100; const c = el('div', 'card win', who(k, `<p>Arma livello ${m.wl}</p><p>${m.wl >= maxWl() ? (S.roster.goran ? 'Neanche Goran può fare di meglio, per ora.' : 'Mina non può fare di meglio, per ora.') : `Prossimo livello: ${p} corone`}</p>`), main); if (m.wl < maxWl()) btn('Forgia', () => { forge(k); Audio.sfx('hit'); re(armi); }, c, 'pri', S.gold < p); } };
-    shell(['mina', 'mina2', 'goran'].includes(id) ? [['Forgia', armi], ['Armature', stock]] : [['Merci', stock]], res); });
+    shell(['mina', 'mina2', 'goran'].includes(id) ? [['Forgia', armi], ['Armature', stock], ['Vendi', vendi]] : [['Merci', stock], ['Vendi', vendi]], res); });
 }
 function buy(k) { if (S.gold < ITEMS[k].price) return false; S.gold -= ITEMS[k].price; give(k); return true; }
 function forge(k) { const m = S.roster[k], p = m.wl * 100; if (m.wl >= maxWl() || S.gold < p) return false; S.gold -= p; m.wl++; return true; }
