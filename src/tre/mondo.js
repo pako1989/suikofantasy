@@ -66,7 +66,10 @@ const LUOGHI = {
   1: { c: [V3(.13, .2, .4), V3(.4, .52, .78), V3(.62, .74, .95), V3(.05, .07, .13)], k: NEVE },
   neve: { c: [V3(.13, .2, .4), V3(.4, .52, .78), V3(.62, .74, .95), V3(.05, .07, .13)], k: NEVE },
   prato: { c: [V3(.045, .12, .035), V3(.15, .27, .07), V3(.24, .36, .1), V3(.16, .1, .05)], k: ['albero', 'albero2', 'pino', 'albero'] },
-  lastrico: { c: [V3(.1, .09, .12), V3(.2, .17, .2), V3(.27, .23, .25), V3(.05, .05, .07)], k: [] },
+  lastrico: { c: [V3(.1, .09, .12), V3(.2, .17, .2), V3(.27, .23, .25), V3(.05, .05, .07)], k: ['casaA', 'casaA2', 'casaA', 'casaA2'], file: [[-1.2, 5.2, 0], [-4.4, 4.6, 1]] },
+  nuvole: { c: [V3(.07, .1, .26), V3(.36, .4, .62), V3(.6, .62, .8), V3(.07, .1, .26)], k: [], v: .5 },
+  grotta: { c: [V3(.05, .035, .09), V3(.16, .12, .24), V3(.24, .2, .36), V3(.02, .015, .04)], k: [] },
+  mare: { c: [V3(.015, .06, .13), V3(.05, .19, .3), V3(.45, .66, .78), V3(.015, .06, .13)], k: [], v: .1 },
 };
 export const FUORI = { corsa: { value: 0 }, passo: { value: 0 }, luce: { value: new THREE.Color(.42, .46, .6) } };
 export const ACQUA = { t: U.tempo, luce: { value: new THREE.Color(1, 1, 1) }, neb: { value: new THREE.Color() }, nebD: { value: new THREE.Vector2(40, 80) }, lp: { value: Array.from({ length: 6 }, () => new THREE.Vector4()) }, lc: { value: Array.from({ length: 6 }, () => new THREE.Color(0, 0, 0)) } };
@@ -77,7 +80,7 @@ export class Mondo {
   constructor(st) {
     this.st = st; this.g = new THREE.Group(); this.butta = []; const R0 = st.rows, w = st.w, h = st.h, O = ORLO, cl = (v, m) => Math.max(0, Math.min(m - 1, v));
     this.rows = Array.from({ length: h + O * 2 }, (_, y) => Array.from({ length: w + O * 2 }, (_, x) => { const c = R0[cl(y - O, h)][cl(x - O, w)]; return c; }).join('')); const W = w + O * 2, H = h + O * 2; this.W = W; this.H = H; this.at = (x, y) => this.rows[y + O]?.[x + O] ?? '#';
-    if (this.fuori = st.def.fuori) { const Q = this.rows, piano = c => c && c !== '#' && c !== ' ', cinto = (x, y) => { for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) if (y + b - O < h && piano(Q[y + b]?.[x + a])) return 1; }; this.luogo = LUOGHI[this.fuori]; this.rows = Q.map((r, y) => [...r].map((c, x) => !this.luogo ? c === ' ' ? '~' : c : this.fuori !== 1 ? y - O >= h && c !== '#' || c === '#' && !cinto(x, y) ? '~' : c : c !== '#' || piano(Q[y + 1]?.[x]) || piano(Q[y - 1]?.[x]) ? c : '~').join('')); }
+    if (this.fuori = st.def.fuori) { const Q = this.rows, piano = c => c && c !== '#' && c !== ' ', cinto = (x, y) => { for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) if (y + b - O < h && piano(Q[y + b]?.[x + a])) return 1; }; this.luogo = LUOGHI[this.fuori]; this.rows = Q.map((r, y) => [...r].map((c, x) => !this.luogo ? c === ' ' || c === '#' && !cinto(x, y) ? '~' : c : this.fuori !== 1 ? y - O >= h && c !== '#' || c === '#' && !cinto(x, y) ? '~' : c : c !== '#' || piano(Q[y + 1]?.[x]) || piano(Q[y - 1]?.[x]) ? c : '~').join('')); }
     const t = cotto(this.rows, st.def.theme), C = tex(t.C, t.W, t.H, 1), N = tex(t.N, t.W, t.H); this.butta.push(C, N); const pg = new THREE.PlaneGeometry(W, H); pg.rotateX(-Math.PI / 2); pg.translate(w / 2, 0, h / 2); const u = pg.attributes.uv; for (let i = 0; i < u.count; i++) u.setY(i, 1 - u.getY(i));
     const m = vesti(new THREE.MeshLambertMaterial({ map: C, alphaTest: .5 }), { extra: 'suolo', uni: { rilievo: { value: N } }, frag: 'uniform sampler2D rilievo;', norm: 'vec4 rl = texture2D(rilievo, vMapUv); { vec2 q = rl.xy * 2. - 1.; normal = normalize((viewMatrix * vec4(normalize(vec3(q.x * .8, sqrt(max(.1, 1. - dot(q, q))), q.y * .8)), 0.)).xyz); }', em: 'totalEmissiveRadiance += diffuseColor.rgb * texture2D(rilievo, vMapUv).z * 2.;' });
     const s = new THREE.Mesh(pg, m); s.receiveShadow = true; this.g.add(s); this.butta.push(pg, m);
@@ -111,7 +114,7 @@ export class Mondo {
   }
   // Gli abeti che passano fuori dai finestrini, davanti e dietro ai vagoni
   passano(corsa, tx) {
-    const L = [], K = this.luogo.k, H = this.st.h + (this.fuori === 1 ? 2.2 : 3.4); if (K.length) for (const [z, d, n] of [[-1.4, 2.6, 0], [-3.2, 1.9, 1], [-5, 1.6, 2], [H, 4.7, 3], [H + 1.8, 2.8, 4]]) for (let i = Math.floor((tx + corsa - 13) / d); i < (tx + corsa + 13) / d; i++) { const a = hash2(i, n * 31 + 5); if (a > .8) continue; const b = hash2(i + 40, n * 17); L.push({ k: K[b * 3.4 | 0], x: ((i + a * .8) * d - corsa) * 24, y: (z + (b - .5) * 1.3) * 24, ph: i, o: {}, fade: 1, bordo: 1, pw: 0, giu: 1 }); } return L;
+    const L = [], K = this.luogo.k, H = this.st.h + (this.fuori === 1 ? 2.2 : 3.4); if (K.length) for (const [z, d, n] of this.luogo.file || [[-1.4, 2.6, 0], [-3.2, 1.9, 1], [-5, 1.6, 2], [H, 4.7, 3], [H + 1.8, 2.8, 4]]) for (let i = Math.floor((tx + corsa - 13) / d); i < (tx + corsa + 13) / d; i++) { const a = hash2(i, n * 31 + 5); if (a > .8) continue; const b = hash2(i + 40, n * 17); L.push({ k: K[b * 3.4 | 0], x: ((i + a * .8) * d - corsa) * 24, y: (z + (b - .5) * (this.luogo.file ? .4 : 1.3)) * 24, ph: i, o: {}, fade: 1, bordo: 1, pw: 0, giu: 1 }); } return L;
   }
   getta() { this.g.removeFromParent(); this.g.traverse(o => { if (o.geometry) o.geometry.dispose(); }); for (const b of this.butta) b.dispose(); }
 }
