@@ -37,17 +37,37 @@ void main(){ vec3 V = normalize(cameraPosition - p); float ombra = 1.;
  }
  float f = smoothstep(nebD.x, nebD.y, distance(cameraPosition, p)); gl_FragColor = vec4(mix(c, neb, f), 1.); }`.replace(' if (giu > .5) { q2: ; }\n', '');
 // Fuori dai finestrini: neve di notte che scorre, solchi del vento e il chiarore dei vagoni
-const FS_FUORI = `uniform float t, corsa, passo; uniform vec3 luce, neb; uniform vec2 nebD; uniform sampler2D suolo; uniform vec4 area; uniform vec4 lp[6]; uniform vec3 lc[6]; varying vec3 p;
+const FS_FUORI = `uniform float t, corsa, passo; uniform vec3 c1, c2, c3, c4; uniform vec3 luce, neb; uniform vec2 nebD; uniform sampler2D suolo; uniform vec4 area; uniform vec4 lp[6]; uniform vec3 lc[6]; varying vec3 p;
 float h(vec2 q){ return fract(sin(dot(q, vec2(127.1, 311.7))) * 43758.5); }
 float ns(vec2 q){ vec2 i = floor(q), f = fract(q); f = f * f * (3. - 2. * f); return mix(mix(h(i), h(i + vec2(1., 0.)), f.x), mix(h(i + vec2(0., 1.)), h(i + 1.), f.x), f.y); }
 void main(){ vec3 V = normalize(cameraPosition - p);
- for (int i = 1; i < 9; i++) { vec3 s = p + V * (float(i) / 8. * .42 / V.y); vec4 g = texture2D(suolo, (s.xz - area.xy) / area.zw); if (g.a > .5) { float a = float(i) / 8.; gl_FragColor = vec4(mix(vec3(.05, .035, .05), vec3(.34, .22, .08), step(.62, a) * step(a, .8)) * luce * 1.6, 1.); return; } }
+ for (int i = 1; i < 9; i++) { vec3 s = p + V * (float(i) / 8. * .42 / V.y); vec4 g = texture2D(suolo, (s.xz - area.xy) / area.zw); if (g.a > .5) { float a = float(i) / 8.; gl_FragColor = vec4(mix(vec3(.075, .05, .04), vec3(.2, .13, .08), step(.62, a) * step(a, .8)) * luce * 1.6, 1.); return; } }
  vec2 w = floor(p.xz * 24.) / 24., q = vec2(w.x + corsa, w.y); float d = ns(q * vec2(.32, .5)) * .6 + ns(q * vec2(.9, 1.7) + 3.) * .4, cr = ns(q * vec2(.55, 3.2) + d * 2.);
- vec3 c = mix(vec3(.13, .2, .4), vec3(.4, .52, .78), floor(smoothstep(.2, .8, d) * 5. + .5) / 5.); c = mix(c, vec3(.62, .74, .95), step(.8, cr) * .4); c = mix(c, vec3(.05, .07, .13), step(.93, ns(q * 1.9 + 9.)) * .7); c = mix(c, vec3(.75, .84, 1.), step(.985, h(floor(q * 12.))) * .7);
+ vec3 c = mix(c1, c2, floor(smoothstep(.2, .8, d) * 5. + .5) / 5.); c = mix(c, c3, step(.8, cr) * .4); c = mix(c, c4, step(.93, ns(q * 1.9 + 9.)) * .7); c = mix(c, c3 * 1.15, step(.985, h(floor(q * 12.))) * .7);
  float sc = step(.8, ns(vec2(w.x * .35 + corsa * 1.3, floor(w.y * 9.) * 3.1))) * passo; c = mix(c, vec3(.62, .72, .92), sc * .3);
  float o = 0.; for (int i = 0; i < 6; i++) { float a = float(i) * 1.047; o += texture2D(suolo, (p.xz + vec2(cos(a), sin(a)) * .8 - area.xy) / area.zw).a; } c *= 1. - .07 * o; c *= luce;
  for (int i = 0; i < 6; i++) { float l = distance(lp[i].xyz, p), k = 1. - smoothstep(0., lp[i].w * 1.5, l); c += lc[i] * k * k * .16 * (.6 + d); }
  float f = smoothstep(nebD.x, nebD.y, distance(cameraPosition, p)); gl_FragColor = vec4(mix(c, neb, f), 1.); }`;
+// Sotto la torre: un cielo di fili, a più profondità, con qualche perla di luce che li percorre
+const FS_FILI = `uniform float t, rado; uniform vec3 neb; uniform vec2 nebD; uniform sampler2D suolo; uniform vec4 area; varying vec3 p;
+float h(float q){ return fract(sin(q * 127.1) * 43758.5); } float h2(vec2 q){ return fract(sin(dot(q, vec2(127.1, 311.7))) * 43758.5); }
+float ns(vec2 q){ vec2 i = floor(q), f = fract(q); f = f * f * (3. - 2. * f); return mix(mix(h2(i), h2(i + vec2(1., 0.)), f.x), mix(h2(i + vec2(0., 1.)), h2(i + 1.), f.x), f.y); }
+void main(){ vec3 V = normalize(cameraPosition - p);
+ for (int i = 1; i < 9; i++) { vec3 s = p + V * (float(i) / 8. * .42 / V.y); vec4 g = texture2D(suolo, (s.xz - area.xy) / area.zw); if (g.a > .5) { float a = float(i) / 8.; gl_FragColor = vec4(vec3(.2, .17, .24) * (.25 + a * .9), 1.); return; } }
+ vec2 w = floor(p.xz * 24.) / 24., k = V.xz / V.y; vec3 c = mix(vec3(.012, .012, .045), vec3(.045, .025, .095), smoothstep(.3, .8, ns((w - k * 9.) * .16 + t * .02))); c += vec3(.02, .05, .09) * smoothstep(.45, .9, ns((w - k * 7.) * .24 - t * .03));
+ vec2 st = floor((w - k * 12.) * 7.); float hs = h2(st); c += vec3(.8, .85, 1.) * step(.986, hs) * (.3 + .3 * sin(t * 1.4 + hs * 900.));
+ for (int L = 0; L < 4; L++) { float l = float(L), P = 1. + l * 2.3; vec2 q = w - k * P; float sl = (l - 1.5) * .22, X = (q.x + q.y * sl + sin(q.y * .22 + t * .16 + l * 2.) * .5) * (1.15 + l * .35), i = floor(X), a = h(i + l * 57.); if (a < rado) continue; float off = abs(fract(X) - .3 - a * .4), gr = .022 + l * .008;
+  vec3 col = a > .95 ? vec3(.9, .16, .2) : a > .88 ? vec3(.3, .75, .95) : vec3(1., .72, .3); float lu = (1. - l * .2); float fi = step(off, gr), al = exp(-off * 16.) * .09, pe = fract(q.y * .07 + (a - .5) * t * .22 + a * 9.); pe = smoothstep(.93, 1., pe);
+  c += col * lu * (fi * (.22 + pe * 1.5) + al * (1. + pe * 5.)); }
+ float f = smoothstep(nebD.x, nebD.y, distance(cameraPosition, p)); gl_FragColor = vec4(mix(c, neb, f * .8), 1.); }`;
+// Che cosa c'è fuori dai muri: colori del suolo (ombra, luce, creste, sassi) e alberi
+const NEVE = ['pinoN', 'pinoN2', 'pinoN3', 'seccoN'], V3 = (...a) => new THREE.Vector3(...a);
+const LUOGHI = {
+  1: { c: [V3(.13, .2, .4), V3(.4, .52, .78), V3(.62, .74, .95), V3(.05, .07, .13)], k: NEVE },
+  neve: { c: [V3(.13, .2, .4), V3(.4, .52, .78), V3(.62, .74, .95), V3(.05, .07, .13)], k: NEVE },
+  prato: { c: [V3(.045, .12, .035), V3(.15, .27, .07), V3(.24, .36, .1), V3(.16, .1, .05)], k: ['albero', 'albero2', 'pino', 'albero'] },
+  lastrico: { c: [V3(.1, .09, .12), V3(.2, .17, .2), V3(.27, .23, .25), V3(.05, .05, .07)], k: [] },
+};
 export const FUORI = { corsa: { value: 0 }, passo: { value: 0 }, luce: { value: new THREE.Color(.42, .46, .6) } };
 export const ACQUA = { t: U.tempo, luce: { value: new THREE.Color(1, 1, 1) }, neb: { value: new THREE.Color() }, nebD: { value: new THREE.Vector2(40, 80) }, lp: { value: Array.from({ length: 6 }, () => new THREE.Vector4()) }, lc: { value: Array.from({ length: 6 }, () => new THREE.Color(0, 0, 0)) } };
 const tex = (d, w, h, srgb) => { const t = new THREE.DataTexture(new Uint8Array(d.buffer), w, h); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.magFilter = THREE.NearestFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 4; t.needsUpdate = true; return t; };
@@ -57,18 +77,18 @@ export class Mondo {
   constructor(st) {
     this.st = st; this.g = new THREE.Group(); this.butta = []; const R0 = st.rows, w = st.w, h = st.h, O = ORLO, cl = (v, m) => Math.max(0, Math.min(m - 1, v));
     this.rows = Array.from({ length: h + O * 2 }, (_, y) => Array.from({ length: w + O * 2 }, (_, x) => { const c = R0[cl(y - O, h)][cl(x - O, w)]; return c; }).join('')); const W = w + O * 2, H = h + O * 2; this.W = W; this.H = H; this.at = (x, y) => this.rows[y + O]?.[x + O] ?? '#';
-    if (this.fuori = !!st.def.fuori) { const Q = this.rows, piano = c => c && c !== '#' && c !== ' '; this.rows = Q.map((r, y) => [...r].map((c, x) => c !== '#' || piano(Q[y + 1]?.[x]) || piano(Q[y - 1]?.[x]) ? c : '~').join('')); }
+    if (this.fuori = st.def.fuori) { const Q = this.rows, piano = c => c && c !== '#' && c !== ' ', cinto = (x, y) => { for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) if (y + b - O < h && piano(Q[y + b]?.[x + a])) return 1; }; this.luogo = LUOGHI[this.fuori]; this.rows = Q.map((r, y) => [...r].map((c, x) => !this.luogo ? c === ' ' ? '~' : c : this.fuori !== 1 ? y - O >= h && c !== '#' || c === '#' && !cinto(x, y) ? '~' : c : c !== '#' || piano(Q[y + 1]?.[x]) || piano(Q[y - 1]?.[x]) ? c : '~').join('')); }
     const t = cotto(this.rows, st.def.theme), C = tex(t.C, t.W, t.H, 1), N = tex(t.N, t.W, t.H); this.butta.push(C, N); const pg = new THREE.PlaneGeometry(W, H); pg.rotateX(-Math.PI / 2); pg.translate(w / 2, 0, h / 2); const u = pg.attributes.uv; for (let i = 0; i < u.count; i++) u.setY(i, 1 - u.getY(i));
     const m = vesti(new THREE.MeshLambertMaterial({ map: C, alphaTest: .5 }), { extra: 'suolo', uni: { rilievo: { value: N } }, frag: 'uniform sampler2D rilievo;', norm: 'vec4 rl = texture2D(rilievo, vMapUv); { vec2 q = rl.xy * 2. - 1.; normal = normalize((viewMatrix * vec4(normalize(vec3(q.x * .8, sqrt(max(.1, 1. - dot(q, q))), q.y * .8)), 0.)).xyz); }', em: 'totalEmissiveRadiance += diffuseColor.rgb * texture2D(rilievo, vMapUv).z * 2.;' });
     const s = new THREE.Mesh(pg, m); s.receiveShadow = true; this.g.add(s); this.butta.push(pg, m);
-    if (this.rows.some(r => /[~L]/.test(r))) { const a = new THREE.Mesh(pg, new THREE.ShaderMaterial({ uniforms: { ...ACQUA, ...(this.fuori ? FUORI : {}), suolo: { value: C }, area: { value: new THREE.Vector4(-O, -O, W, H) }, giu: { value: 0 } }, vertexShader: VS_ACQUA, fragmentShader: this.fuori ? FS_FUORI : FS_ACQUA })); a.position.y = -.42; this.g.add(a); this.butta.push(a.material); }
+    if (this.rows.some(r => /[~L]/.test(r))) { const a = new THREE.Mesh(pg, new THREE.ShaderMaterial({ uniforms: { ...ACQUA, ...(this.fuori ? FUORI : {}), ...(this.luogo ? Object.fromEntries(this.luogo.c.map((v, i) => ['c' + (i + 1), { value: v }])) : { rado: { value: this.fuori === 'fili' ? .5 : .84 } }), suolo: { value: C }, area: { value: new THREE.Vector4(-O, -O, W, H) }, giu: { value: 0 } }, vertexShader: VS_ACQUA, fragmentShader: this.fuori && !this.luogo ? FS_FILI : this.fuori ? FS_FUORI : FS_ACQUA })); a.position.y = -.42; this.g.add(a); this.butta.push(a.material); }
     this.pareti(); this.fermi = null; this.firma = null;
   }
   alto(x, y) { // altezza della parete in quella casella, 0 se non è parete
     const at = this.at; if (at(x, y) !== '#') return 0; const H = PARETI[this.st.def.theme][2], libero = c => c !== '#' && c !== ' ' && !(this.fuori && c === '~'); let su = 0, giu = 0; for (let k = 1; k <= 4 && !su; k++) if (libero(at(x, y - k))) su = k; for (let k = 1; k <= 3 && !giu; k++) if (libero(at(x, y + k))) giu = k; if (giu && su && su + giu <= 3) return .95; if (su) return Math.min(H, .28 + (su - 1) * .34); return H;
   }
   pareti() {
-    const O = ORLO, { w, h } = this.st, [k, c, , kt, c0] = PARETI[this.st.def.theme], ct = this.fuori ? '#b9c8e6' : c0, B = new Pezzi(), org = k === 'roccia', q = new Map(), alt = (x, y) => { const i = x + ',' + y; if (!q.has(i)) q.set(i, this.alto(x, y)); return q.get(i); }; let qualcosa = 0;
+    const O = ORLO, { w, h } = this.st, [k, c, , kt, c0] = PARETI[this.st.def.theme], ct = this.fuori === 1 || this.fuori === 'neve' ? '#b9c8e6' : this.luogo ? '#6a5040' : c0, B = new Pezzi(), org = k === 'roccia', q = new Map(), alt = (x, y) => { const i = x + ',' + y; if (!q.has(i)) q.set(i, this.alto(x, y)); return q.get(i); }; let qualcosa = 0;
     const jit = (x, y, z) => org ? [x + (noise(x * 1.7, z * 1.7 + y) - .5) * .7, y + (y > .1 ? (noise(x * .9 + 9, z * .9) - .5) * .9 : 0), z + (noise(x * 1.7 + 30, z * 1.7 + y) - .5) * .7] : [x, y, z];
     const G = { lati: [[], []], cima: [[], []] }, quad = (T, a, b, cc, d, uv) => { const P = [a, b, cc, a, cc, d], V = [uv[0], uv[1], uv[2], uv[0], uv[2], uv[3]]; for (let i = 0; i < 6; i++) { T[0].push(...P[i]); T[1].push(...V[i]); } };
     for (let y = -O; y < h + O; y++) for (let x = -O; x < w + O; x++) {
@@ -91,7 +111,7 @@ export class Mondo {
   }
   // Gli abeti che passano fuori dai finestrini, davanti e dietro ai vagoni
   passano(corsa, tx) {
-    const L = []; for (const [z, d, n] of [[-1.4, 2.6, 0], [-3.2, 1.9, 1], [-5, 1.6, 2], [15.2, 4.7, 3], [17, 2.8, 4]]) for (let i = Math.floor((tx + corsa - 13) / d); i < (tx + corsa + 13) / d; i++) { const a = hash2(i, n * 31 + 5); if (a > .8) continue; const b = hash2(i + 40, n * 17); L.push({ k: ['pinoN', 'pinoN2', 'pinoN3', 'seccoN'][b * 3.4 | 0], x: ((i + a * .8) * d - corsa) * 24, y: (z + (b - .5) * 1.3) * 24, ph: i, o: {}, fade: 1, bordo: 1, pw: 0, giu: 1 }); } return L;
+    const L = [], K = this.luogo.k, H = this.st.h + (this.fuori === 1 ? 2.2 : 3.4); if (K.length) for (const [z, d, n] of [[-1.4, 2.6, 0], [-3.2, 1.9, 1], [-5, 1.6, 2], [H, 4.7, 3], [H + 1.8, 2.8, 4]]) for (let i = Math.floor((tx + corsa - 13) / d); i < (tx + corsa + 13) / d; i++) { const a = hash2(i, n * 31 + 5); if (a > .8) continue; const b = hash2(i + 40, n * 17); L.push({ k: K[b * 3.4 | 0], x: ((i + a * .8) * d - corsa) * 24, y: (z + (b - .5) * 1.3) * 24, ph: i, o: {}, fade: 1, bordo: 1, pw: 0, giu: 1 }); } return L;
   }
   getta() { this.g.removeFromParent(); this.g.traverse(o => { if (o.geometry) o.geometry.dispose(); }); for (const b of this.butta) b.dispose(); }
 }

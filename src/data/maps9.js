@@ -11,15 +11,15 @@ Object.assign(MAPS, {
   ponteU: { name: 'Ponteluce', get theme() { return S.flags.verde ? 'terra' : 'neve'; }, env: 'neve', music: 'villaggio', build: paese,
     exits: [chiusa(MAPS.ponteluce.exits[0], 'Il bosco finisce in altri paesi. Il mio è questo.'), chiusa(MAPS.ponteluce.exits[1], 'La miniera è dei minatori. E del buio.')],
     doors: [{ x: 14, y: 7, act: 'locandaU' }, { x: 32.5, y: 12, act: 'torreU' }, { x: 37.6, y: 8, act: 'casaU' }], chests: [['u1', 45.4, 28.8, 'pozione', 3], ['u2', 23, 5, 'guantiU', 1]], foes: [['lupiU1', 34.6, 18.4], ['lupiU2', 38.6, 18.6]], save: [18.4, 11.4] },
-  locandaU: { name: 'Locanda del Ponte Storto', theme: 'interno', env: 'interno', music: 'villaggio', build: () => MAPS.locanda.build(), exits: [{ ...MAPS.locanda.exits[0], to: 'ponteU' }] },
-  casaU: { name: 'La casa vicino al mulino', theme: 'interno', env: 'casaM', music: 'ninna', build: () => MAPS.casaP.build(), exits: [{ ...MAPS.casaP.exits[0], to: 'ponteU' }], save: [13, 9.6] },
-  torreU: { name: 'La torre bianca', theme: 'avorio', env: 'scala', music: 'scala', build: () => {
+  locandaU: { name: 'Locanda del Ponte Storto', fuori: 'prato', theme: 'interno', env: 'interno', music: 'villaggio', build: () => MAPS.locanda.build(), exits: [{ ...MAPS.locanda.exits[0], to: 'ponteU' }] },
+  casaU: { name: 'La casa vicino al mulino', fuori: 'prato', theme: 'interno', env: 'casaM', music: 'ninna', build: () => MAPS.casaP.build(), exits: [{ ...MAPS.casaP.exits[0], to: 'ponteU' }], save: [13, 9.6] },
+  torreU: { name: 'La torre bianca', fuori: 'vuoto', theme: 'avorio', env: 'scala', music: 'scala', build: () => {
     const m = new M(28, 62, ' '), T = 'S'; sala(m, 14, 55, 8.6, 5).rect(13, 59, 3, 3, T).rect(13, 44, 3, 7, T); sala(m, 14, 40, 9, 5); m.rect(4, 39, 4, 2, T); sala(m, 3, 39.5, 3, 2.8).rect(13, 30, 3, 6, T); sala(m, 14, 24, 11.6, 7); sala(m, 14, 8, 8, 4.6).rect(13, 12, 3, 6, T).rect(13, 0, 3, 5, T);
     m.put(['fuso', 8, 54], ['fuso', 20.6, 54], ['rocchetto', 9, 58], ['agoP', 7, 38], ['agoP', 21, 38], ['rocchetto', 20, 43], ['pilastro', 9, 22.4], ['pilastro', 19.4, 22.4], ['pilastroR', 9, 27], ['pilastro', 19.4, 27], ['pilastro', 14, 24.8], ['fuso', 7.4, 8], ['fuso', 20.8, 8]);
     for (const [k, x, y] of [['filoO', 5, 48], ['filoR', 22, 48], ['filoO', 21, 33], ['filoO', 7, 32], ['filoR', 3, 35], ['filoO', 24, 14], ['filoR', 4, 13], ['filoO', 7, 3], ['filoO', 21, 3]]) m.put([k, x, y, { nofoot: 1 }]); if (S.flags.m_scala) m.rect(14, 46, 2, 2, ' '); return m.out(); },
     exits: [{ x: 13, y: 61, w: 3, h: 1, to: 'ponteU', tx: 32.5, ty: 13.8, dir: 'down' }], chests: [['ut1', 2.4, 39.6, 'ditaleU', 1], ['ut2', 20, 57, 'pozione', 2], ['ut3', 24, 24, 'tisana', 2]], save: [9.6, 51.6] },
-  telaioU: { name: 'Il cuore della torre', theme: 'avorio', env: 'telaio', music: 'sogno', build: () => MAPS.telaio.build(), exits: [] },
-  vettaU: { name: 'La cima', theme: 'avorio', env: 'vetta', music: 'sogno', build: () => MAPS.vetta.build(), exits: [] },
+  telaioU: { name: 'Il cuore della torre', fuori: 'fili', theme: 'avorio', env: 'telaio', music: 'sogno', build: () => MAPS.telaio.build(), exits: [] },
+  vettaU: { name: 'La cima', fuori: 'vuoto', theme: 'avorio', env: 'vetta', music: 'sogno', build: () => MAPS.vetta.build(), exits: [] },
 });
 const NEVE = ['pinoN', 'pinoN2', 'pinoN3', 'pinoN', 'seccoN'];
 Object.assign(ARENAS, {
