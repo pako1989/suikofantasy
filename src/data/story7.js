@@ -344,6 +344,7 @@ async function sAcqua(C) {
     nino n| È bagnata.
     zaira n| Sotto.
     nino n| Eh. È da lì che comincia.
+    @pose zaira sit
     | Zaira si siede sul bordo della riva, con i piedi nel vuoto. Non dice niente. Funziona con i gatti.
     nino t| Avevo sei anni. Papà mi ha detto: siediti e non sporgerti. Io mi sono sporto. C'era la luna, sotto. Volevo vedere se era la stessa.
     zaira n| E lo era?
@@ -372,6 +373,7 @@ async function sBotti(C) {
     | Lo chiede sul serio. Guarda Zaira in faccia per avere la risposta.
     zaira n| No.
     pia t| Allora è venuta bene. Peccato. È bruttissima.
+    @pose pia sit
     | Si siede su una cassa di polvere, che è il posto dove si siede di solito.
     pia n| Credono tutti che siano stati i botti. A farmi diventare sorda, dico. Invece è stata una febbre. Avevo sette anni. Una mattina gli uccelli non c'erano più.
     pia n| Il primo Carnevale dopo, papà mi porta in piazza. Fuochi. Io non volevo. Poi ne scoppia uno grosso, e lo sento QUI.
@@ -509,7 +511,7 @@ export async function ingresso(C) {
   } else {
     await palco(C, 'iporta'); C.music('valzer'); await C.fade(0, 800);
     await D(C, `| Il ballo dei creditori. Cento maschere, e sotto ognuna qualcuno che aspetta dei soldi.\nguardiaZ n| Nomi e titoli, prego.`);
-    if (asso('voce')) { await D(C, `| Ortensia fa un passo indietro, dietro una colonna. Dalla colonna esce una voce bassa, che raschia.\n| «Sono con me.»\nguardiaZ s| Direttore! Non sapevo che fosse... Certo. Subito.\n| «E mandi a casa due uomini. Li paghiamo a ore.»\nguardiaZ n| Sissignore!`); set('meno'); }
+    if (asso('voce')) { await D(C, `@passo ortensia guardiaZ -1.5\n| Ortensia fa un passo indietro, dietro una colonna. Dalla colonna esce una voce bassa, che raschia.\n| «Sono con me.»\nguardiaZ s| Direttore! Non sapevo che fosse... Certo. Subito.\n| «E mandi a casa due uomini. Li paghiamo a ore.»\nguardiaZ n| Sissignore!`); set('meno'); }
     else { await D(C, `ortensia n| La Baronessa di Sottoscala, con seguito.\nguardiaZ n| Non è sull'elenco.\nortensia a| Giovanotto. Io sono sull'elenco da prima dell'elenco.`); const r = await C.choose('La guardia sfoglia i fogli. Li sfoglia bene, purtroppo.', ['«È sotto la esse. Di Sottoscala.»', 'Inciampargli addosso', '«Il barone la saluta.»']); await D(C, [`guardiaZ n| Esse... Esse... Sì, c'è un Sottoscala. Ah, no. È il ripostiglio.\n| Troppo tardi. Sono già dentro il ripostiglio. E dal ripostiglio al corridoio.`, `| Zaira si rialza con molte scuse. In mano ha l'elenco, e una matita.\nzaira n| Eccoci qui. In fondo. Vede?\nguardiaZ n| ...L'inchiostro è fresco.\nzaira n| Anche noi, tesoro. Appena arrivati.`, `guardiaZ s| Quale barone?\nortensia c| Ecco. È quello che gli dico sempre anch'io.\n| La guardia ci pensa così a lungo che passano tutti e quattro.`][r]); if (r !== 1) allarme(1); }
   }
   await C.fade(1, 600); set('dentro');
@@ -584,7 +586,8 @@ async function caveau(C) {
   await D(C, [`| Anselmo la guarda come se gli avesse restituito trecentomila corone.\nanselmo n| ...Sì. Sì, signorina.`, `anselmo n| Dopo. Glielo giuro. Dopo.\n| Niente singhiozzo.`, `| Lui regge lo sguardo. È la cosa più difficile che abbia fatto in tutta la sera, e la fa.`][r]);
   if ((S.flags.allarme || 0) >= 3) await D(C, `fermo n| «AVETE FATTO UN PO' DI RUMORE.»\nzaira n| Avevi un cartello anche per questo.\nfermo n| «NE HO CINQUE.»`); else await D(C, `fermo n| «NON VI HA SENTITI NESSUNO.»\nfermo n| «COMPLIMENTI.»`);
   await C.battle('fermoZ1'); C.music('guerra');
-  await D(C, `| Fermo arretra di due passi. Si guarda la manica: c'è un taglio. Piccolo, pulito.
+  await D(C, `@passo fermo zaira -2
+    | Fermo arretra di due passi. Si guarda la manica: c'è un taglio. Piccolo, pulito.
     fermo n| «SUL SERIO?»
     | Fischietti nel corridoio. Tanti.
     pia r| TUTTI GIÙ!

@@ -347,6 +347,7 @@ export async function anno3(C) {
     | Si gira piano, in mezzo alla stanza vuota. Una stanza ferma, con un dentro e un fuori.
     ioneT n| Aren. Dove vado, qui?
     arenG n| Da nessuna parte. È casa.
+    @pose ioneT sit
     | Ci mette un po', a capirlo. Poi si siede per terra, al centro del pavimento, e ci resta fino a che fa buio.`);
   await C.fade(1, 700); S.flags.luce = 'festa'; await palco(C, 'ballo'); C.music('valzer'); await C.fade(0, 1000);
   await D(C, `| Quella notte in paese si balla. Lanterne sul ponte, un violino, metà delle note giuste.
@@ -389,6 +390,7 @@ export async function nascita(C) {
   await palco(C, 'nascita'); C.music('ninna'); await C.fade(0, 1400); await C.wait(500);
   await D(C, `| L'alba. Nives si lava le mani. Brando ha bevuto tutto il brodo da solo, in piedi, fuori dalla porta.
     nivesP f| È una bambina. Sta bene. Stanno bene tutte e due. Siediti prima di cadere.
+    @pose arenP sit
     | Aren si siede. Gliela mettono in braccio, e lui la prende come si prende una campana di vetro.
     ioneP f| ...no, tienila così, con la testa sul braccio.
     arenP f| ...no, tienila così, con la testa sul braccio. Così. Guarda che non si rompe...
@@ -677,7 +679,8 @@ export async function sera(C) {
     ioneP n| Aren. Lo sapevo, sai. Della campanella. Dal primo inverno.
     arenP s| ...Che cosa sapevi?
     ioneP f| Che ogni minuto era mio. Te li ho dati volentieri. ${S.flags.m_passi === 1 ? 'Quello dei passi, soprattutto.' : S.flags.m_ghiaccio === 1 ? 'Quello del ghiaccio, soprattutto.' : 'E sono stati pochi. Sei stato bravo.'}
-    | Arriva al cancello con in braccio un vestito.`, `| Questa volta si siede. Sul terzo gradino, vicino a lei. Non la tocca, per paura di consumarla.
+    | Arriva al cancello con in braccio un vestito.`, `@pose arenP sit
+    | Questa volta si siede. Sul terzo gradino, vicino a lei. Non la tocca, per paura di consumarla.
     ioneP f| Oh. Bravo. Ti sei seduto.
     | Nevica. Dalla porta arriva odore di minestra.
     ioneP n| C'è ancora quel ballo, in elenco.

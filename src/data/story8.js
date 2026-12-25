@@ -155,12 +155,13 @@ export async function partenza(C) {
     aurelio n| Lo sognano tutti. Gli altri lo negano.
     @sfx time ; shake .4 ; wait 700
     | Il fischio attraversa la valle, sbatte contro la montagna e torna indietro. Berta dà la prima palata. L'Ostinata trema, sbuffa, e parte.
+    @corre .5
     emma r| Si muove!
     berta n| È un treno.`);
   await C.fade(1, 900); await C.card('Chilometro ottantuno', 'Quasi mezzanotte', 3200); await palco(C, 'sonno'); C.music('ninna'); await C.fade(0, 1200);
   await D(C, `| Quasi tre ore dopo. Il treno sale piano nel buio. In terza classe dormono tutti, tranne chi fa finta.
     | Emma ha chiuso gli occhi. Solo un momento.
-    @sfx quake ; shake 1 ; wait 600
+    @corre 0 ; sfx quake ; shake 1 ; wait 600
     | Un colpo. Uno stridore lungo, poi più niente. Il silenzio è così forte che sveglia anche il Generale.
     pace s| Siamo arrivati?
     emma s| No. Non qui. Non dovremmo essere fermi.`);
@@ -291,7 +292,7 @@ const CROLLI = {
       emma n| Contessa, questo è il termosifone.
       agataT n| ...Ecco perché fa così freddo.`);
     const r = await C.choose('Due donne, un vestito, un matrimonio.', ['«Chi delle due vuole sposarsi?»', '«Il biglietto l\'ha forato Agata. Vale per lei.»', '«Io non ho visto niente.»']); set('nozze', r);
-    await D(C, [`| Si guardano. Nessuna delle due alza la mano.\nagataT n| È strano. Non me l'aveva mai chiesto nessuno.\nisabo n| Nemmeno a me, ma io ci sono abituata.`, `isabo s| Vale per me? Il posto in prima?\nemma n| Il foro è fatto. Articolo trenta: il titolare è chi lo porge.\n| Agata si siede in poltrona. Prova ad allungare le gambe. Le riescono male, ma è solo la prima volta.`, `isabo n| Con quella divisa addosso, signorina, è la bugia più gentile della serata.\n| Emma si tira giù le maniche.`][r]);
+    await D(C, [`| Si guardano. Nessuna delle due alza la mano.\nagataT n| È strano. Non me l'aveva mai chiesto nessuno.\nisabo n| Nemmeno a me, ma io ci sono abituata.`, `isabo s| Vale per me? Il posto in prima?\nemma n| Il foro è fatto. Articolo trenta: il titolare è chi lo porge.\n@pose agataT sit\n| Agata si siede in poltrona. Prova ad allungare le gambe. Le riescono male, ma è solo la prima volta.`, `isabo n| Con quella divisa addosso, signorina, è la bugia più gentile della serata.\n| Emma si tira giù le maniche.`][r]);
     set('scambio');
   },
   async corradi(C) {
@@ -441,7 +442,7 @@ export async function baule(C) {
   while (g < 2) {
     const r = await C.choose(g ? 'Silenzio. Il baule respira.' : 'Che cosa gli ha chiesto Aurelio?', F2);
     if (r < 3) { await D(C, [`emma n| Per favore, Tino.\ntino n| Anche lui ha detto per favore, quando me l'ha data.`, `emma n| Sta finendo il carbone. Non c'è tempo, capisci?\ntino n| Ecco! Lo dite tutti!`, `| Emma prende il coperchio. Da dentro qualcuno tira più forte. Per avere dieci anni, molto più forte.`][r]); if (n++ < 2 && carbone() > 1) brucia(C, 1); continue; }
-    g++; await D(C, g === 1 ? `| Emma si siede per terra, con la schiena contro il baule. Tira fuori dalla tasca una mentina e la posa sul coperchio.\n| Passa un minuto. Il dottore cammina avanti e indietro. Guarda l'orologio, guarda la porta.` : `| Passa un altro minuto. È lunghissimo. Nevica, il fuoco scoppietta, il Generale si è addormentato.\n@sfx chest\n| Una mano esce, prende la mentina, sparisce.\ntino n| Tu non hai fretta?\nemma n| Ne ho tantissima. Ma sto seduta.`);
+    g++; await D(C, g === 1 ? `@walk emma 66.2 6 50\n@pose emma sit\n| Emma si siede per terra, con la schiena contro il baule. Tira fuori dalla tasca una mentina e la posa sul coperchio.\n| Passa un minuto. Il dottore cammina avanti e indietro. Guarda l'orologio, guarda la porta.` : `| Passa un altro minuto. È lunghissimo. Nevica, il fuoco scoppietta, il Generale si è addormentato.\n@sfx chest\n| Una mano esce, prende la mentina, sparisce.\ntino n| Tu non hai fretta?\nemma n| Ne ho tantissima. Ma sto seduta.`);
   }
   await D(C, `| Il coperchio si alza. Tino la guarda a lungo, come si guarda una somma per vedere se è giusta.
     tino n| Ha detto: «Dalla solo a chi non ha fretta.»
@@ -503,6 +504,7 @@ export async function casello(C) {
     aurelioB n| Con la polvere già ci vogliono un'ora e una miccia. Ma non serve neanche quella. Con quei buchi, al primo treno viene giù da solo.
     aurelioB n| Se aveste trovato la chiave due ore prima, signorina, adesso non sareste qui a chiedermi dei miei capelli.`); impara(C, 'fori');
   await D(C, `@wait 700
+    @pose emma sit
     | Emma si siede. Ha passato la notte a cercare chi aveva fermato il treno. Come se fermarlo fosse il delitto.
     emma t| Volevo farlo ripartire. Ho fatto di tutto.
     aurelioB n| Ha fatto il suo lavoro. Poi si è fermata a guardare una luce. Quello è l'altro lavoro.
@@ -607,7 +609,7 @@ export async function talpa(C) {
   healAll(); await C.battle('talpaT'); C.shake(1); await D(C, `@sfx quake
     | La macchina si ferma. Ma il muso d'acciaio, girando, ha tranciato qualcosa. Una barra spessa come un braccio.
     berta s| I freni di coda.
-    @shake .8 ; wait 500
+    @corre 1.6 ; shake .8 ; wait 500
     | Il treno si muove. Prima un centimetro. Poi un metro. Poi non si contano più.
     emma d| Tutti ai freni a mano! Uno per vagone! Berta, il controvapore!
     pace n| E io?

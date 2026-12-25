@@ -30,7 +30,7 @@ const cassa3 = C => C.prop('bauleT', 67, 5);
 Object.assign(PALCHI8, {
   banchina: P({ map: 'stazioneT', x: 24, y: 12.6, dir: 'right', cam: [25.6, 11], cast: [['aurelio', 27.4, 12.6, 'left'], ['berta', 33, 11.6, 'left']] }),
   cabina: P({ map: T3, x: 84, y: 7, dir: 'right', cam: [85.6, 6], cast: [['aurelio', 86, 6.6, 'left'], ['berta', 88.4, 6.6, 'up']] }),
-  sonno: P({ map: T3, x: 70.4, y: 6.8, dir: 'left', cam: [69, 6], cast: [['pace', 66.4, 5.6, 'down', S1], ['duilio', 62, 5.6, 'down', S1], ['corradi', 74, 7.6, 'up', S1]] }),
+  sonno: P({ map: T3, x: 70.4, y: 6.8, dir: 'left', cam: [69, 6], cast: [['pace', 66.4, 5.6, 'down', S1], ['duilio', 62, 5.6, 'down', S1], ['corradi', 74, 7.6, 'up', S1]], prima: C => { C.W.stage.corre = .8; } }),
   cabina2: P({ map: T3, x: 84, y: 7, dir: 'right', cam: [85.6, 6], cast: [['berta', 87, 6.8, 'left']] }),
   neve: P({ map: 'neveT', x: 18, y: 11.8, dir: 'right', cam: [20, 10.4], cast: [['berta', 16.6, 12, 'right']], prima: C => { C.spawn('lupoB', 28, 11.6, 'left', { cre: 'lupoB', id: 'lupoF', solid: 0 }); } }),
   riunione: P({ map: T3, x: 49, y: 7.2, dir: 'down', cam: [49, 6.6], cast: [['zoppi', 46.4, 6, 'right'], ['pace', 44.8, 7, 'right'], ['corradi', 51.4, 7.2, 'left'], ['duilio', 53.4, 6.4, 'left'], ['isabo', 47, 8, 'right'], ['agataT', 45.6, 8, 'right'], ['berta', 55, 7.4, 'left']] }),
