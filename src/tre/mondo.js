@@ -14,17 +14,29 @@ const PARETI = {
   terra: ['roccia', '#a0805e', 2, 'erba', '#6f9c56'], roccia: ['roccia', '#8d8088', 2.9, 'liscio', '#3a3542'], neve: ['roccia', '#8b93a8', 2.2, 'liscio', '#dbe6f4'], forte: ['pietra', '#a8a4b0', 2.7, 'pietra', '#8d8a98'], rovina: ['blocchi', '#cdc8b8', 3, 'liscio', '#4a5260'], interno: ['muro', '#d8bc92', 2.5, 'liscio', '#2a2024'], citta: ['mattoni', '#cfab92', 2.8, 'liscio', '#6a5a6e'], cella: ['mattoni', '#8a8592', 2.6, 'liscio', '#2c2a36'],
 };
 const VS_ACQUA = 'varying vec3 p; void main(){ vec4 w = modelMatrix * vec4(position, 1.); p = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }';
-const FS_ACQUA = `uniform float t; uniform vec3 luce, neb; uniform vec2 nebD; uniform sampler2D suolo; uniform vec4 area; uniform float giu; varying vec3 p;
+const FS_ACQUA = `uniform float t; uniform vec3 luce, neb; uniform vec2 nebD; uniform sampler2D suolo; uniform vec4 area; uniform float giu; uniform vec4 lp[6]; uniform vec3 lc[6]; varying vec3 p;
 float h(vec2 q){ return fract(sin(dot(q, vec2(127.1, 311.7))) * 43758.5); } vec2 hh(vec2 q){ return vec2(h(q), h(q + 7.7)); }
 float vo(vec2 q){ vec2 i = floor(q), f = fract(q); float a = 9., b = 9.; for (int y = -1; y < 2; y++) for (int x = -1; x < 2; x++) { vec2 g = vec2(x, y), o = .5 + .4 * sin(t * .9 + 6.28 * hh(i + g)); float d = length(g + o - f); if (d < a) { b = a; a = d; } else if (d < b) b = d; } return b - a; }
+float ns(vec2 q){ vec2 i = floor(q), f = fract(q); f = f * f * (3. - 2. * f); return mix(mix(h(i), h(i + vec2(1., 0.)), f.x), mix(h(i + vec2(0., 1.)), h(i + 1.), f.x), f.y); }
+float onda(vec2 q, float n){ return ns(q * vec2(1.25, 3.9) + vec2(n * 1.4 + t * .12, -t * .3)); }
 void main(){ vec3 V = normalize(cameraPosition - p); float ombra = 1.;
  if (giu > .5) { q2: ; }
- vec2 q = giu > .5 ? vec2(p.x * 1.6, p.y * .55 + t * 2.6) : p.xz; q = floor(q * 24.) / 24.; if (giu < .5) q.y -= t * .5;
+ vec2 q = giu > .5 ? vec2(p.x * 1.6, p.y * .55 + t * 2.6) : p.xz; q = floor(q * 24.) / 24.; if (giu < .5) q.y -= floor(t * 7.2) / 24.;
  if (giu < .5) { for (int i = 1; i < 9; i++) { vec3 s = p + V * (float(i) / 8. * ${'.42'} / V.y); vec4 g = texture2D(suolo, (s.xz - area.xy) / area.zw); if (g.a > .5) { vec3 b = vec3(.16, .1, .06) * (.35 + float(i) / 8.) * (.8 + .4 * h(floor(s.xz * vec2(9., 9.)))); float fb = smoothstep(nebD.x, nebD.y, distance(cameraPosition, p)); gl_FragColor = vec4(mix(b * luce, neb, fb), 1.); return; } } float o = texture2D(suolo, (p.xz + vec2(-.3, -.2) - area.xy) / area.zw).a; ombra = 1. - .35 * o; }
- float v = vo(q * vec2(1.5, .95)), w = vo(q * vec2(2.8, 1.7) + 5.), z = .05 * smoothstep(.35, .75, sin(q.x * 1.1 + q.y * .5) * .25 + sin(q.y * .8 - q.x * .6 + t * .2) * .25 + .5) + giu * .06;
- vec3 c = mix(vec3(.015, .09, .2), vec3(.03, .24, .38), smoothstep(.0, .6, w)) + giu * vec3(.1, .22, .3); c = mix(vec3(.5, .86, .95), c, step(z, v)); c *= luce * ombra;
+ vec3 c;
+ if (giu > .5) { float v = vo(q * vec2(1.5, .95)), w = vo(q * vec2(2.8, 1.7) + 5.); c = mix(vec3(.015, .09, .2), vec3(.03, .24, .38), smoothstep(.0, .6, w)) + vec3(.1, .22, .3); c = mix(vec3(.5, .86, .95), c, step(.06, v)) * luce; }
+ else {
+  // fondale più chiaro vicino a riva, onde lunghe e basse, creste sottili, schiuma lungo la sponda
+  float riva = 0., orlo = 0., w0 = ns(p.xz * 1.7 + t * .5); for (int i = 0; i < 6; i++) { float a = float(i) * 1.047; vec2 d = vec2(cos(a), sin(a)); riva += texture2D(suolo, (p.xz + d * 1.15 - area.xy) / area.zw).a; orlo = max(orlo, texture2D(suolo, (p.xz + d * (.1 + .14 * w0) - area.xy) / area.zw).a); }
+  float n = ns(q * vec2(.75, 1.1) + vec2(ns(q * .6 + t * .16) * 1.6, t * .14)), e = onda(q, n), g = 1. - abs(e * 2. - 1.), prof = floor((n * .55 + e * .45 + riva * .07) * 7. + .5) / 7.;
+  c = mix(vec3(.010, .062, .15), vec3(.026, .2, .33), smoothstep(.2, .85, prof)); c = mix(c, vec3(.06, .36, .42), smoothstep(.5, 4.5, riva) * .55);
+  c = mix(c, vec3(.3, .68, .8), step(.93, g) * smoothstep(.46, .6, n) * .75); c = mix(c, vec3(.72, .93, .98), step(.5, orlo) * step(.34, w0) * .7); c *= luce * ombra;
+  // i lumi si specchiano, rotti dalle onde
+  vec3 N = normalize(vec3((onda(q + vec2(.06, 0.), n) - e) * 1.5, 1., (onda(q + vec2(0., .06), n) - e) * 1.9)), R = reflect(-V, N);
+  for (int i = 0; i < 6; i++) { vec3 L = lp[i].xyz - p; float d = length(L), k = 1. - smoothstep(lp[i].w * .6, lp[i].w * 1.7, d); if (k > 0.) c += lc[i] * k * (pow(max(dot(L / d, R), 0.), 48.) * .85 + .035); }
+ }
  float f = smoothstep(nebD.x, nebD.y, distance(cameraPosition, p)); gl_FragColor = vec4(mix(c, neb, f), 1.); }`.replace(' if (giu > .5) { q2: ; }\n', '');
-export const ACQUA = { t: U.tempo, luce: { value: new THREE.Color(1, 1, 1) }, neb: { value: new THREE.Color() }, nebD: { value: new THREE.Vector2(40, 80) } };
+export const ACQUA = { t: U.tempo, luce: { value: new THREE.Color(1, 1, 1) }, neb: { value: new THREE.Color() }, nebD: { value: new THREE.Vector2(40, 80) }, lp: { value: Array.from({ length: 6 }, () => new THREE.Vector4()) }, lc: { value: Array.from({ length: 6 }, () => new THREE.Color(0, 0, 0)) } };
 const tex = (d, w, h, srgb) => { const t = new THREE.DataTexture(new Uint8Array(d.buffer), w, h); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.magFilter = THREE.NearestFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 4; t.needsUpdate = true; return t; };
 // Gli ultimi terreni restano pronti: tornare in una mappa appena lasciata è immediato
 const pronti = new Map(); function cotto(rows, tema) { const k = tema + rows.join(); let t = pronti.get(k); if (t) pronti.delete(k); else { t = bakeTerrain(rows, tema); if (pronti.size > 3) pronti.delete(pronti.keys().next().value); } pronti.set(k, t); return t; }
