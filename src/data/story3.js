@@ -146,6 +146,14 @@ async function vostrad(C) {
     dragoK a| Fuori i documenti, straniera!
     saya n| Non ho documenti. Ho una domanda. Cerco un uomo che cammina senza lasciare impronte.
     dragoK a| Addosso!
+    @zitti ; pose saya wind ; wait 350
+    @pose saya hit ; flip saya 1 ; arco saya 22.1 18.2 4 130 ; sfx slash
+    @pose g1 hurt ; arco saya 22.4 20.4 4 150 ; sfx slash
+    @flip saya 0 ; pose g3 hurt ; arco saya 24.8 20.4 4 170 ; sfx slash
+    @pose g4 hurt ; arco saya 24.9 18.2 4 150 ; sfx slash
+    @pose g2 hurt ; arco saya 23.5 19 0 260 ; shake .25
+    @pose saya -
+    @face saya down ; cosa lanceT 23.6 20.2 ; wait 500 ; sfx door
     | Quattro passi. Non uno di più. Quando la spada torna nel fodero, le guardie hanno ancora le lance in mano. Le punte sono per terra, in fila, dalla più corta alla più lunga.
     dragan s| Io quella la voglio sulla nave.
     zaira s| Io voglio sapere come si fa.`.split('\n').filter(l => dentro('zaira') || !l.trim().startsWith('zaira')).join('\n'));
@@ -286,7 +294,12 @@ async function altariva(C) {
 async function circo(C) {
   await palco(C, 'circo'); C.music('festa');
   await G(C, `amalia n| Al ballo suonerà l'orchestra di corte, ma i numeri li fa il Circo Serafini. Cioè quello che ne resta. Cioè loro due.
+    @tutti up
     | Un tendone rattoppato. In alto, senza rete, un ragazzo vola da un trapezio all'altro. Dall'altra parte, una ragazza identica a lui lo aspetta a testa in giù, con le braccia tese.
+    @zitti ; pose milo - ; arco milo 14.1 9.2 30 640 70
+    @wait 250 ; sfx ok
+    @pose mela - ; arco milo 14.9 9.4 14 520 ; arco mela 13 9.4 14 560
+    @shake .15
     | Lui salta. Per un istante non c'è niente che lo tenga. Poi è già di là, in piedi, e tutti e due fanno l'inchino.
     milo r| Milo...
     mela r| ...e Mela!
@@ -356,20 +369,24 @@ async function ballo(C) {
   await C.emote('aren', '!'); C.spawn('maschera', 14, 12.8, 'down'); await D(C, `| Una donna alta, vestita di blu notte. La maschera le copre tutto il viso. Un guanto gli porge la mano, con il palmo in su, come si offre a un bambino per attraversare la strada.
     maschera n| Un giro, esploratore. Poi mi puoi odiare di nuovo.
     aren s| ...Tu.
-    maschera n| Sorridi. Ci guardano in trecento.`); const q = await C.duel('valzer'); set('valzer', q === 'win'); await C.fade(0, 300);
+    maschera n| Sorridi. Ci guardano in trecento.
+    @valzer aren maschera 14 12.9 ; wait 1800`); const q = await C.duel('valzer'); set('valzer', q === 'win'); await C.fade(0, 300);
   await D(C, q === 'win' ? `maschera f| Hai seguito ogni passo.\naren n| Mi hai insegnato tu a guardare i piedi.\nmaschera n| No. Io ti ho insegnato la spada. Ballare lo sapevi già.` : `maschera n| Il sinistro. Sempre il sinistro.\naren a| Non sono venuto a prendere lezioni.\nmaschera t| No. Lo so. Però balli ancora come una volta. Malissimo.`);
   await D(C, `aren n| Perché sei qui?
     maschera n| Per lo stesso motivo tuo. Aspettare che si faccia vedere. La differenza è che io so cosa succede quando si fa vedere.
     maschera d| Ascoltami bene. Ai dodici rintocchi, non guardare gli specchi. Tieni qualcuno per mano. Qualcuno di cui sei sicuro. E ripeti i nomi.
     aren s| Quali nomi?
     maschera t| Tutti quelli che ti vengono in mente. Quelli che non ti vengono in mente sono già il problema.
+    @fermi aren maschera
     | La musica finisce. Lei gli sistema la sciarpa con due gesti precisi. Ha le mani fredde.
     maschera n| Va' a ballare con lei. Ti sta guardando da tre minuti e non sa dove mettere le mani.`);
-  await C.vanish('maschera'); await D(C, `| Ione ha un vestito che Amalia ha giurato di non rivolere indietro. Conta sottovoce.
+  await C.vanish('maschera'); await C.walk('ione', 15.2, 13.1, 60); C.fermi('aren', 'ione'); await D(C, `| Ione ha un vestito che Amalia ha giurato di non rivolere indietro. Conta sottovoce.
     ione n| Uno, due, tre. Ci siamo. Questo è il pezzo in cui mi pesti il piede.
+    @valzer aren ione 14 12.9
     | Uno, due, tre. Uno, due, tre. Il lampadario gira, o girano loro.
     ${S.flags.ioneInverno === 0 || S.flags.prova3 === 0 ? 'ione r| Niente! Niente piede!' : 'ione s| ...Non l\'hai pestato.'}
     ione f| Aren, da qui in poi non so niente. Non so che faccia farai. È bellissimo. Fai una faccia.
+    @fermi aren ione
     | Lui la fa. Lei ride così forte che una duchessa si volta.`); set('ballo'); C.obj('Aspetta la mezzanotte. Qualcuno ha chiesto di Saya, nella galleria nord'); C.save();
 }
 // ---------------------------------------------------------------- 12. Il maestro di Saya
