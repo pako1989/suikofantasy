@@ -21700,14 +21700,14 @@ async function seraInizio(C) {
 	C.obj("Goditi la festa e parla con i compagni. Poi raggiungi Ione sul ponte");
 	C.save();
 }
-var una$9 = (k) => {
+var una$10 = (k) => {
 	if (!F$6(k)) {
 		set(k);
 		set("chiacchiere", (S.flags.chiacchiere || 0) + 1);
 	}
 };
 async function nivesFesta(C) {
-	una$9("cN");
+	una$10("cN");
 	if (F$6("nivesBallo")) return D$1(C, "nives n| Vai da lei. È sul ponte da un'ora e guarda l'acqua come se dovesse interrogarla.");
 	await D$1(C, `nives n| Quattro giorni, Aren. L'uomo della capitana è arrivato un giorno prima del crollo.\naren n| Magari Berto ha contato male.\nnives n| Magari.\n@sfx violino\n| Suonano un valzer. Lo suonano malissimo.\nnives n| Mia madre diceva che le bugie si vedono dalle mani. La capitana, quando ti ha sistemato la sciarpa, tremava.`);
 	const r = await C.choose("Nives guarda la gente che balla e non dice niente.", ["«Balliamo?»", "«Domani chiediamo spiegazioni.»"]);
@@ -21715,16 +21715,16 @@ async function nivesFesta(C) {
 	await D$1(C, r === 0 ? `nives s| Tu non sai ballare.\naren g| Tu sei un medico. Siamo coperti.\n| Le pesta un piede tre volte. Alla quarta lei ride, e per tutta la canzone nessuno dei due pensa alla guerra.\nnives f| Tre fratture sospette. Il miglior ballo della mia vita. Non dirlo in giro.` : `nives n| Domani. Sì.\nnives t| È una bella parola, domani. La usiamo come se fosse nostra.`);
 }
 async function brandoFesta(C) {
-	una$9("cB");
+	una$10("cB");
 	await turns("brandoS", `brando r| Assaggia! La salsiccia è mia, la griglia è di Gualtiero, il merito è di entrambi ma soprattutto mio.\naren f| Non pensavo di vederti così allegro.\nbrando n| Ho cinquant'anni di guerre... trentotto, va bene, ma pesano. Sai cosa ho imparato? Quando c'è una festa, stai alla festa.\nbrando t| A Varco Grigio facevano una festa, il giorno prima. Io ho pensato: domani è meglio che non mi sveglio qui. E me ne sono andato. Da solo.\nbrando n| Avrei dovuto gridare. È quello il debito, ragazzo. Non le corone.`, `brando f| Un'altra? Bravo. Cresci.`)(C);
 	if (!S.items.stufato) C.give("stufato", 1);
 }
 async function teoFesta(C) {
-	una$9("cT");
+	una$10("cT");
 	await turns("teoS", `teo r| Latta ha ballato con sei persone! Ne ha schiacciate solo due!\naren n| Teo, cosa intendeva quando ha detto «è un ricordo»?\nteo n| Ci sto pensando. L'ecolite che ha nel petto l'ho trovata io, nella miniera. Era già... accesa. Come se fosse stata di qualcuno.\nteo t| E se non l'avessi costruito io? Se avessi solo costruito la scatola?\naren n| Gli hai messo una coperta. Quella non l'ha trovata nella miniera.\nteo f| ...Era fredda la galleria.`, `teo f| Dormirò quando sarò vecchio. Tipo a venti.`)(C);
 }
 async function zairaFesta(C) {
-	una$9("cZ");
+	una$10("cZ");
 	await turns("zairaS", `zaira n| Non ho rubato niente, se è quello che ti chiedi. Stasera è chiuso.\naren n| Non me lo chiedevo.\nzaira n| Male. Io me lo chiederei.\nzaira n| Sai, ho notato una cosa. In piazza ci sono otto stranieri. Ballano male, bevono acqua, e nessuno dà le spalle alla strada.\naren s| Soldati?\nzaira g| Le ladre li riconoscono prima dei medici. Dormi vestito, tesoro.`, `zaira n| Le lanterne sul fiume. Una è mia. Non chiedere per chi.`)(C);
 }
 async function ioneFesta(C) {
@@ -31885,7 +31885,7 @@ Object.assign(STORY.names, {
 	tiratore: "Tiratore",
 	magoimp: "Artigliere"
 });
-var una$8 = {
+var una$9 = {
 	env: STORY.env,
 	music: STORY.music,
 	dress: STORY.dress,
@@ -31894,11 +31894,11 @@ var una$8 = {
 	closed: STORY.closed,
 	shop: STORY.shop
 };
-STORY.env = (m) => m === "rocca" && F$6("serata") && !F$6("piano") ? "roccaN" : una$8.env(m);
-STORY.music = (m) => m === "rocca" && F$6("serata") && !F$6("piano") ? "legame" : una$8.music(m);
+STORY.env = (m) => m === "rocca" && F$6("serata") && !F$6("piano") ? "roccaN" : una$9.env(m);
+STORY.music = (m) => m === "rocca" && F$6("serata") && !F$6("piano") ? "legame" : una$9.music(m);
 STORY.noFoes = (m) => m === "valico" && F$6("battaglia");
 STORY.dress = (m, W) => {
-	una$8.dress(m, W);
+	una$9.dress(m, W);
 	const st = W.stage, P = (...a) => st.addProp(...a);
 	if (m === "rocca") {
 		P("tenda", 13.4, 24.2);
@@ -31970,7 +31970,7 @@ async function allena(C) {
 	await D$1(C, "sergente n| Schiena dritta! Più vicini! Quante volte devo dirlo prima di andare in pensione?");
 }
 STORY.npcs = (m) => {
-	const L = una$8.npcs(m), t = tappa$1(), N = (look, x, y, dir, tk, o = {}) => L.push({
+	const L = una$9.npcs(m), t = tappa$1(), N = (look, x, y, dir, tk, o = {}) => L.push({
 		look,
 		x,
 		y,
@@ -32109,7 +32109,7 @@ STORY.exit = (m, to) => {
 	if (m === "rocca" && tappa$1() === "serata") return back("aren n| Stasera no. Stasera si decide, e si decide insieme.", to === "brina" ? 33 : 21, to === "brina" ? 3 : 29.6, to === "brina" ? "down" : "up");
 	if (m === "brina" && to === "valico" && F$6("fine2")) return back("| Dove c'era il valico adesso c'è un muro bianco, alto come tre case. Il vento ci passa sopra e basta.\naren n| Fino a primavera.", 24, 3, "down");
 	if (m === "portoventa" && to === "varco" && F$6("fosco") && !F$6("evasione")) return back("aren d| Non prima di aver tirato fuori Ottavia.", 4, 20, "right");
-	return una$8.exit(m, to);
+	return una$9.exit(m, to);
 };
 STORY.shop = async (act, C) => {
 	if (act === "palazzo") return turns("palazzo", `| Il Banco di San Corsaro. Sulla porta, in lettere d'oro: «Ogni cosa ha un prezzo. Il primo è entrare.»`, `mercenario n| Avete un appuntamento? No? Allora avete una passeggiata.`)(C);
@@ -32121,7 +32121,7 @@ STORY.shop = async (act, C) => {
 		await C.fade(0, 400);
 		return;
 	}
-	return una$8.shop(act, C);
+	return una$9.shop(act, C);
 };
 Object.assign(STORY.enter, {
 	santuario: () => F$6("fine") && !F$6("cap2") && capitolo2,
@@ -38610,7 +38610,7 @@ Object.assign(ARENAS, {
 // src/data/scene3.js
 var muto$5 = false;
 var zitti = (v) => v === void 0 ? muto$5 : muto$5 = !!v;
-var una$7 = {
+var una$8 = {
 	npcs: STORY.npcs,
 	dress: STORY.dress,
 	shop: STORY.shop,
@@ -39667,7 +39667,7 @@ async function timone(C) {
 	await L[r][1](C);
 }
 STORY.dress = (m, W) => {
-	una$7.dress(m, W);
+	una$8.dress(m, W);
 	const st = W.stage, P = (...a) => st.addProp(...a), act = (p, l, run) => {
 		p.act = {
 			l,
@@ -39694,7 +39694,7 @@ STORY.dress = (m, W) => {
 	if (m === "specchi" && F$6("jun") && !F$6("fine3")) P("tavoloF", 14, 12.4);
 	if (m === "tronoK" && F$6("trono")) st.swap("velo", "velluto1");
 };
-STORY.music = (m) => m === "rocca" && F$6("fine3") ? "legame" : una$7.music(m);
+STORY.music = (m) => m === "rocca" && F$6("fine3") ? "legame" : una$8.music(m);
 var BORDO$2 = {
 	dragan: [
 		7.6,
@@ -39741,7 +39741,7 @@ var DOPO$1 = {
 };
 STORY.npcs = (m) => {
 	if (muto$5) return [];
-	const L = una$7.npcs(m), N = (look, x, y, dir, tk, o = {}) => L.push({
+	const L = una$8.npcs(m), N = (look, x, y, dir, tk, o = {}) => L.push({
 		look,
 		x,
 		y,
@@ -39810,7 +39810,7 @@ STORY.shop = async (act, C) => {
 	if (act === "vohl") return F$6("saya") && !F$6("selene") && dentro("kasimir") ? scena$8("selene", "vostrad", 38.5, 20.4, "down")(C) : D$1(C, dentro("kasimir") && F$6("selene") ? "| Casa Vohl. Al chiodo della parete, adesso, è appesa una lettera. La quattordicesima." : "| Ventidue finestre, una luce sola. Nessuno risponde.");
 	if (act === "teatro") return D$1(C, F$6("amalia") ? "impresario n| Chiuso per successo! Torni quando avremo un'altra principessa." : "| Dalla porta del teatro escono risate, e una corrente d'aria che sa di cipria.");
 	if (act === "circo") return F$6("amalia") && !F$6("milo") ? scena$8("circo", "altariva", 43, 38.4, "down")(C) : D$1(C, F$6("milo") ? "| Il tendone è vuoto. Su un trapezio qualcuno ha appeso un cartello: «Torniamo subito»." : "| Un tendone rattoppato. Da dentro arriva il cigolio regolare di un trapezio.");
-	return una$7.shop(act, C);
+	return una$8.shop(act, C);
 };
 var prima$4 = STORY.enter.rocca;
 Object.assign(STORY.enter, {
@@ -44003,7 +44003,7 @@ for (const k of [
 	};
 }
 // src/data/scene4.js
-var una$6 = {
+var una$7 = {
 	npcs: STORY.npcs,
 	dress: STORY.dress,
 	shop: STORY.shop,
@@ -45045,7 +45045,7 @@ var SCALA = {
 	vetraia: [21.4, 37]
 }, nave$2 = vai("aeronave", 8, 10.4, "right");
 STORY.dress = (m, W) => {
-	una$6.dress(m, W);
+	una$7.dress(m, W);
 	const st = W.stage, P = (...a) => st.addProp(...a), act = (p, l, run) => {
 		p.act = {
 			l,
@@ -45077,7 +45077,7 @@ STORY.dress = (m, W) => {
 		});
 	}
 };
-STORY.music = (m) => m === "rocca" && F$6("lumi") && !F$6("fine4") ? "memoria" : m === "cuore" && F$6("fine4") ? "ninna" : una$6.music(m);
+STORY.music = (m) => m === "rocca" && F$6("lumi") && !F$6("fine4") ? "memoria" : m === "cuore" && F$6("fine4") ? "ninna" : una$7.music(m);
 var DOPO = {
 	sergente: "cento",
 	bimba: "lumi",
@@ -45110,7 +45110,7 @@ var BORDO$1 = {
 };
 STORY.npcs = (m) => {
 	if (zitti()) return [];
-	let L = una$6.npcs(m);
+	let L = una$7.npcs(m);
 	const N = (look, x, y, dir, tk, o = {}) => L.push({
 		look,
 		x,
@@ -45157,7 +45157,7 @@ STORY.npcs = (m) => {
 	});
 };
 STORY.shop = async (act, C) => {
-	if (act !== "studio") return una$6.shop(act, C);
+	if (act !== "studio") return una$7.shop(act, C);
 	if (!F$6("vera")) return scena$7("vera", "studio", 12, 12.4, "down")(C);
 	await vai("studio", 12, 13, "up")(C);
 };
@@ -49128,7 +49128,7 @@ Object.assign(ARENAS, {
 	]))
 });
 // src/data/scene5.js
-var una$5 = {
+var una$6 = {
 	npcs: STORY.npcs,
 	dress: STORY.dress,
 	shop: STORY.shop,
@@ -50260,7 +50260,7 @@ var nave$1 = vai("aeronave", 8, 10.4, "right"), GIU = [
 	"down"
 ];
 STORY.dress = (m, W) => {
-	una$5.dress(m, W);
+	una$6.dress(m, W);
 	const st = W.stage, P = (...a) => st.addProp(...a), act = (p, l, run) => {
 		p.act = {
 			l,
@@ -50285,7 +50285,7 @@ STORY.dress = (m, W) => {
 		[3, 7.4]
 	]) P(F$6("soglia" + i) ? "portaBA" : "portaB", 14.5, y, { id: "soglia" + i });
 };
-STORY.music = (m) => m === "rocca" && F$6("cap5") ? "memoria" : m === "ponteB" && F$6("casa5") && !F$6("vigilia") ? "legame" : una$5.music(m);
+STORY.music = (m) => m === "rocca" && F$6("cap5") ? "memoria" : m === "ponteB" && F$6("casa5") && !F$6("vigilia") ? "legame" : una$6.music(m);
 var POSTI$2 = [
 	[
 		31,
@@ -50428,7 +50428,7 @@ var ECO = {
 ];
 STORY.npcs = (m) => {
 	if (zitti()) return [];
-	let L = una$5.npcs(m);
+	let L = una$6.npcs(m);
 	const N = (look, x, y, dir, tk, o = {}) => L.push({
 		look,
 		x,
@@ -50482,7 +50482,7 @@ STORY.shop = async (act, C) => {
 		if (!F$6("casa5")) return scena$6("casa", "ponteB", 37.6, 9.8, "down")(C);
 		return vai("casaP", 8, 10.4, "up")(C);
 	}
-	if (act !== "torre5") return una$5.shop(act, C);
+	if (act !== "torre5") return una$6.shop(act, C);
 	if (!F$6("bianca")) return D$1(C, "| Una parete bianca, senza una giuntura.");
 	if (!F$6("vigilia")) return leggiPorta(C);
 	const n = await C.choose("La porta è socchiusa. Dentro si sente ticchettare.", [
@@ -53769,26 +53769,97 @@ Object.assign(ARENAS, {
 * @license
 * SPDX-License-Identifier: Apache-2.0
 */
-async function spinoff(W) {
-	addMember("aren", 5);
-	addMember("nives", 5);
-	addMember("zaira", 5);
-	healAll();
-	W.enter("abisso", 18, 18, "up", true);
-	return W.run(async (C) => {
-		C.scene();
-		C.music("boss");
-		await C.fade(0, 1400);
-		await D$1(C, `| Spin-Off Originale: Il Retaggio dei Cento\n| Abisso dei Ricordi - Un piano dimensionale sospeso fuori dal tempo e dallo spazio.
+var qui$5 = () => S.storia === "spinoff";
+var una$5 = {
+	npcs: STORY.npcs,
+	dress: STORY.dress,
+	music: STORY.music,
+	env: STORY.env,
+	noFoes: STORY.noFoes,
+	exit: STORY.exit,
+	shop: STORY.shop
+};
+STORY.npcs = (m) => qui$5() ? [] : una$5.npcs(m);
+STORY.music = (m) => qui$5() ? "boss" : una$5.music?.(m);
+STORY.env = (m) => qui$5() ? "miniera" : una$5.env?.(m);
+STORY.noFoes = (m) => qui$5() ? false : una$5.noFoes(m);
+STORY.exit = (m, to) => qui$5() ? null : una$5.exit?.(m, to);
+STORY.shop = async (act, C) => qui$5() ? D$1(C, "aren| In questo abisso non ci sono botteghe, solo ricordi.") : una$5.shop?.(act, C);
+STORY.dress = (m, W) => {
+	if (!qui$5()) return una$5.dress(m, W);
+	if (m === "abisso") {
+		const st = W.stage;
+		const p = st.prop("falo");
+		if (p) p.act = {
+			l: "Tocca il braciere",
+			run: async (C) => {
+				if (F$6("provaSuperata")) {
+					await D$1(C, "aren| Il braciere è già spento. La prova è completata. Adesso esamina la stele.");
+					return;
+				}
+				await D$1(C, "aren| La fiamma blu risponde al nostro passaggio. Un guardiano dimensionale emerge dall'ombra!\nzaira f| Sapevo che toccare il fuoco portava sempre rogne.");
+				C.music("duello");
+				await C.battle("custode");
+				set("provaSuperata");
+				C.obj("Hai superato la prova! Esamina la stele al centro della sala per completare lo spin-off.");
+				C.save();
+			}
+		};
+		const stele = st.prop("stele");
+		if (stele) stele.act = {
+			l: "Esamina la stele",
+			run: async (C) => {
+				if (!F$6("provaSuperata")) {
+					await D$1(C, "aren| La stele è protetta da un sigillo energetico. Prima bisogna avvicinarsi al braciere e toccarlo per superare la prova.");
+					return;
+				}
+				await D$1(C, `| Le iscrizioni sulla stele si illuminano di luce dorata.
+aren n| «Chi supera l'abisso non cerca tesori, ma il coraggio di scegliere.»
+nives n| Abbiamo superato il Retaggio dei Cento.
+zaira f| E io che speravo in un forziere pieno di corone. Torniamo a casa.`);
+				C.obj("Spin-off completato con successo!");
+				C.save();
+				chiudi("spinoff");
+				await C.card("Il Retaggio dei Cento", "Hai completato con successo la storia spin-off originale!", 4e3);
+				C.theEnd();
+			}
+		};
+	}
+};
+var spinoffStory = {
+	names: {
+		aren: "Aren",
+		nives: "Nives",
+		zaira: "Zaira"
+	},
+	env: () => "miniera",
+	music: () => "boss",
+	noFoes: () => false,
+	intro: async function(W) {
+		addMember("aren", 5);
+		addMember("nives", 5);
+		addMember("zaira", 5);
+		healAll();
+		W.enter("abisso", 18, 18, "up", true);
+		return W.run(async (C) => {
+			C.scene();
+			C.music("boss");
+			await C.fade(0, 1400);
+			await D$1(C, `| Spin-Off Originale: Il Retaggio dei Cento\n| Abisso dei Ricordi - Un piano dimensionale sospeso fuori dal tempo e dallo spazio.
 aren s| Dove siamo finiti? Questa non è la miniera e non è Ponteluce.
 zaira f| Una sala di cristallo fluttuante. Guarda laggiù: le pareti riflettono ricordi che non abbiamo ancora vissuto.
 nives n| O forse ricordi di qualcun altro che ha cercato questo posto prima di noi. Tenete le armi pronte.`);
-		await D$1(C, `| Al centro della sala, un antico braciere si accende di una fiamma bluastra, rivelando una via d'uscita sigillata da antichi enigmi tattici.
-aren d| Il Retaggio dei Cento ci ha scelti. Dobbiamo superare le prove dell'abisso e scoprire cosa custodisce il cuore di questo tempio dimenticato.`);
-		C.obj("Esamina il braciere e supera le prove nell'Abisso dei Ricordi");
-		C.save();
-	});
+			await D$1(C, `| Al centro della sala c'è un antico braciere blu e, più in alto, una stele di pietra luminosa.
+aren d| Il Retaggio dei Cento ci ha scelti. Muoviti verso il braciere al centro della sala, premi "Azione" (o tocca) per selezionare "Tocca il braciere" e sconfiggere il guardiano, poi esamina la stele.`);
+			C.obj("Avvicinati al braciere al centro e seleziona \"Tocca il braciere\"");
+			C.save();
+		});
+	}
+};
+async function spinoff(W) {
+	return spinoffStory.intro(W);
 }
+STORY.spinoff = spinoff;
 // src/data/storie.js
 STORY.spinoff = spinoff;
 var unFinale = () => Object.keys(visti().f || {}).length > 0;
@@ -77485,7 +77556,7 @@ g.quality = () => {
 g.grafica = async () => {
 	if (opts.g3 && !g.m3) try {
 		const { Motore3D } = await __vitePreload(async () => {
-			const { Motore3D } = await import("./motore-DkNIC9ty.js");
+			const { Motore3D } = await import("./motore-BZN0qOuD.js");
 			return { Motore3D };
 		}, []), c = $("#gioco3d");
 		g.m3 = new Motore3D(c, g.atlas, g.r.post);
@@ -77510,7 +77581,7 @@ g.figure = async () => {
 	const A = g.atlas, H = A.sh;
 	if (opts.figure) try {
 		const { animeFrame, ANIME_AX, ANIME_AY, H2 } = await __vitePreload(async () => {
-			const { animeFrame, ANIME_AX, ANIME_AY, H2 } = await import("./anime-DYOnhXhh.js");
+			const { animeFrame, ANIME_AX, ANIME_AY, H2 } = await import("./anime-D0dOAksx.js");
 			return {
 				animeFrame,
 				ANIME_AX,
