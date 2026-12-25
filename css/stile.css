@@ -129,4 +129,5 @@ input[type=range]{width:100%;accent-color:var(--oro);height:32px;touch-action:no
 #hpboss>span:first-child{display:inline-block;padding:1px 10px;border-radius:9px;background:rgba(14,17,40,.78);text-shadow:0 1px 2px #000}
 #hpboss .bar{box-shadow:0 0 0 1px rgba(10,12,26,.7),0 2px 6px rgba(0,0,0,.45)}
 
-@media(max-width:600px){#menu .membro{position:relative;align-items:flex-start}#menu .membro .btn{position:absolute;right:11px;top:11px;padding:8px 12px;font-size:14px}#menu .membro:has(.btn) h3,#menu .membro:has(.btn) .sp>p:first-of-type{padding-right:96px}}
+#menu .membro{position:relative;align-items:flex-start}#menu .membro .btn{position:absolute;right:11px;top:11px;padding:8px 12px;font-size:14px}#menu .membro:has(.btn) h3,#menu .membro:has(.btn) .sp>p:first-of-type{padding-right:96px}
+.card p.serve{opacity:.8;margin-top:5px}div.serve{display:flex;gap:4px;align-items:center;margin-top:4px}.card .serve img{width:30px;height:30px;border-radius:50%;object-position:50% 8%;border:1px solid var(--oro)}.card .serve img.fuori{border-color:rgba(143,111,60,.5);opacity:.6}

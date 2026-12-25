@@ -18,5 +18,9 @@ const { chromium } = require('playwright');
     }
     return [...err];
   });
+  // Bottega: si vende solo quello che non è indossato, a meno del prezzo, e le corone tornano
+  await p.evaluate(async () => { const { S, newGame, give, addMember } = await import('/src/state.js'), { openShop, ricavo } = await import('/src/menu.js'); newGame(); addMember('aren', 1); S.items = {}; S.gold = 100; give('cotta'); S.roster.aren.arm = 'giubba'; window.atteso = 100 + ricavo('cotta'); openShop(window.G.g, 'ada'); });
+  await p.locator('nav button', { hasText: 'Vendi' }).click(); const voci = await p.locator('main .btn').count(); await p.locator('main .btn').first().click();
+  const v = await p.evaluate(() => ({ oro: window.G.S.gold, atteso: window.atteso, zaino: window.G.S.items.cotta || 0, addosso: window.G.S.roster.aren.arm })); if (voci !== 1 || v.oro !== v.atteso || v.oro >= 420 || v.zaino || v.addosso !== 'giubba') err.push('vendita sbagliata ' + JSON.stringify({ voci, ...v }));
   console.log(err.length ? 'PROBLEMI\n' + err.slice(0, 10).join('\n') : 'Tutto a posto'); await b.close(); process.exit(bad || err.length ? 1 : 0);
 })();
