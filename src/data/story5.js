@@ -29,7 +29,9 @@ Object.assign(STORY.names, { telaio: 'Il Telaio', arenU: 'Un uomo', arenP: 'Un u
 async function rintocco(C) {
   await palco(C, 'rintocco'); await C.racconto('dopo4'); await C.card('La centesima campana', 'Capitolo 5 · Il primo giorno di primavera, di nuovo', 3800); C.music('memoria'); C.sfx('bell'); C.post('wave', .5); await C.fade(0, 1200); C.post('wave', 0);
   await D(C, `| L'ultimo rintocco non finisce. Si assottiglia, come un filo, e resta teso sopra le teste di tutti.
-    | Davanti alla stele la cascata è ferma. Poi, con calma, comincia a salire.
+    @cam 34.6 15.4 1500
+    | In fondo alla grotta la cascata è ferma. Poi, con calma, comincia a salire.
+    @indietro 900
     fosco s| La torta. La torta è di nuovo farina.
     bimba n| Il mio quadratino. L'ho fatto stamattina. Non c'è più.
     | Sul muro i quadratini erano ventidue. Adesso sono ventuno. Mentre lei li indica, sono venti.
@@ -39,7 +41,9 @@ async function rintocco(C) {
     latta n| ABITANTI DELLA ROCCA: CINQUANTADUE.
     latta t| UN MINUTO FA ERANO CINQUANTATRÉ. NON RICORDO CHI. MI DISPIACE MOLTO.`);
   await G(C, `| Vera ha l'orecchio contro il pavimento e una scarpa sola.
+    @pose vera sit
     vera c| È sotto. È sotto tutto quanto. Gira. E gira a vuoto.
+    @pose vera -
     ottavia s| A vuoto. Oh, no.
     ottavia c| Il mondo ricominciava con i morti. Erano loro, il filo. E noi, l'altra notte, li abbiamo lasciati andare.
     nives s| Abbiamo fatto una cosa buona!
@@ -47,9 +51,12 @@ async function rintocco(C) {
     vera c| Prende i vivi. Un nome alla volta. Non muoiono. È peggio: non sono mai stati.
     ione t| Lui non l'ha suonata. Ha suonato da sola. Ha fame.`);
   await D(C, `| Dal corridoio in fondo, una voce calma. La porta della cella è aperta, come sempre. Lei è ancora seduta sulla sedia.
-    ilaria n| Guardate a est. Dove c'era Ponteluce.
-    | Dalla bocca della grotta si vede la valle. E in mezzo alla valle, dove tre stagioni fa c'era un ponte storto, c'è una torre bianca. Non è stata costruita. È come se si fosse smesso di nasconderla.
-    aren c| È quella. La sogno da quando sono nato.
+    ilaria n| Guardate a est. Dove c'era Ponteluce.`);
+  await C.fade(1, 500); await palco(C, 'valle'); await C.fade(0, 1100);
+  await D(C, `@> cam 32.5 9.4 5200
+    | Dalla bocca della grotta si vede la valle. E in mezzo alla valle, dove tre stagioni fa c'era un ponte storto, c'è una torre bianca. Non è stata costruita. È come se si fosse smesso di nasconderla.`);
+  await C.fade(1, 500); await palco(C, 'rintocco2'); await C.fade(0, 700);
+  await D(C, `aren c| È quella. La sogno da quando sono nato.
     ilaria n| Ci sono arrivata quattro volte. Da sola. La porta non mi ha mai fatta entrare. Vuole venti nomi.
     | Tutti, uno dopo l'altro, si girano verso la stele. Venti righe. Venti spazi.
     corvo n| Non è un monumento. È una serratura.
@@ -75,18 +82,23 @@ async function bianca(C) {
     | Ponteluce è bruciata. Ponteluce è intatta. La stessa casa ha metà tetto di tegole e metà di cielo, e dalla metà che manca esce fumo di minestra.
     nives s| La fontana. La fontana era lì. È lì. Aren, io sono stata qui con le mani nella cenere.
     brando s| C'è uno che mi saluta.
+    @cam 14.6 11.6 900
     | Un oste trasparente, dietro un bancone trasparente, alza un boccale verso Brando. Collega a collega.
     gualtiero r| ...e allora l'orso dice: io? Io sono qui solo per il miele!...
     | Ride. Poi ricomincia la barzelletta. Poi ride di nuovo.
+    @indietro
     ottavia c| Sono tutte le volte. Tutte insieme. Il tempo non passa più: si è seduto.`);
   await G(C, `dragan n| Io non vorrei allarmare nessuno, ma laggiù ci sono due eserciti.
+    @cam 27 16.4 1100
     | Sul ponte, uno di fronte all'altro, Kharsa e Valmora. Le lance abbassate, le balestre tese. Il tribuno Sarn ha la bocca aperta a metà di un ordine. Livia Corsaro ha una mano alzata. Una freccia è ferma in aria, tra loro, con una goccia di pioggia appoggiata sopra.
     amalia t| Stavano per... Sono arrivati a un passo.
     corvo n| Il ventaglio è a terra. Lei non lo lascia mai cadere. Si stava buttando in mezzo.
     amalia s| ...In mezzo?
     corvo n| Per fermare la freccia o per fermare lui. Da qui non si capisce. Lo trovo consolante.
     oreste t| Allora non era del tutto inutile. Parlare.`);
-  await D(C, `| E dove una volta c'era il mulino, la torre. Bianca, senza una giuntura, senza una finestra. Alta fino a dove il cielo ha smesso di muoversi.
+  await D(C, `@cam 32.5 9.6 1800
+    | E dove una volta c'era il mulino, la torre. Bianca, senza una giuntura, senza una finestra. Alta fino a dove il cielo ha smesso di muoversi.
+    @indietro 1100
     | Ione è rimasta indietro. Si guarda una mano, controluce. Attraverso la mano si vede la torre.
     aren c| Ione.
     ione n| Non fa male.
@@ -100,7 +112,7 @@ async function bianca(C) {
     ione f| Dillo di nuovo.
     aren n| Sei Ione.
     ione f| Ecco. Quando lo dici tu, l'altra voce si abbassa.`);
-  const n = accesi(); await D(C, `| Sulla base della torre ci sono venti righe. Le stesse della stele. Quando la compagnia si avvicina si accendono, una per una.
+  const n = accesi(); await C.fade(1, 500); await palco(C, 'base'); await C.fade(0, 800); await D(C, `| Sulla base della torre ci sono venti righe. Le stesse della stele. Quando la compagnia si avvicina si accendono, una per una.
     aren n| ${VENTI.filter(acceso).map(nome).join('. ')}.
     | ${n >= 20 ? 'Venti. Tutte accese. Dal fondo della pietra arriva uno scatto, come una serratura che sospira.' : `${n} righe su venti. Le altre restano buie.`}`);
   if (n < 20) await D(C, `ione n| Quelli che mancano ci sono. Qui ci sono tutte le volte. In qualche altra volta erano con te.
@@ -110,7 +122,7 @@ async function bianca(C) {
 }
 // ---------------------------------------------------------------- 3. La casa vicino al mulino
 async function casa(C) {
-  const il = dentro('ilaria'); await palco(C, 'casa'); C.music('ninna'); await C.fade(0, 1000);
+  const il = dentro('ilaria'); await palco(C, 'casa'); if (il) C.place('ilaria', 8, 11.4, 'up'); C.music('ninna'); await C.fade(0, 1000);
   await D(C, `| È una casa piccola. Due stanze, un camino, uno spiffero. La tavola è apparecchiata per tre. La minestra fuma ancora. Fuma da milleduecento anni.
     ione s| Conosco questo gradino. Il terzo. Scricchiola.
     @sfx scricchiolio
@@ -119,19 +131,31 @@ async function casa(C) {
     ${il ? `ilaria t| Undici. Da fuori. Non sono mai più entrata.
     | È rimasta sulla porta. La Capitana di Forte Falco non riesce a passare una porta.` : `| Nessuno risponde. Aren si accorge di aver parlato a una persona che ha lasciato alla Rocca.`}
     nives t| Aren. Guarda lo stipite.
+    @> walk nives 13.4 9.4 60
+    @walk aren 11 8.6 60 ; cam 10.6 7 1000
+    @face aren up
     | Sul legno ci sono delle tacche. Una sopra l'altra, con un numero accanto. Tre anni. Quattro. Cinque. Sei.
     | Dopo la sesta, il legno è liscio.`);
-  await D(C, `| Sotto il letto piccolo c'è un disegno. Carboncino e succo di more. Tre persone che si tengono per mano: una con i capelli blu, una con la sciarpa rossa, una in mezzo, piccolissima, con la treccia storta.
+  await D(C, `@walk aren 12.6 8.2 60
+    @walk aren 13.4 5.6 60 ; cam 12.6 5.8 1100
+    @pose aren sit
+    | Sotto il letto piccolo c'è un disegno. Carboncino e succo di more. Tre persone che si tengono per mano: una con i capelli blu, una con la sciarpa rossa, una in mezzo, piccolissima, con la treccia storta.
     | Sopra, un campanile bianco. E una scritta con le lettere tutte di altezza diversa.
     aren n| «Papà va alla torre ad aggiustare la campana.»
     vera s| Alla torre? QUELLA torre?
+    @pose aren -
     aren c| Io... aggiustavo la campana.
+    @walk aren 12.4 8.4 60 ; cam 9.6 7.4 1100
     | Nessuno dice niente. Il cucchiaio, nella minestra, gira da solo. Un giro. Torna indietro. Un giro.`);
   if (il) await D(C, `ione n| Vieni dentro. Si raffredda.
     | Non lo dice alla donna. Lo dice alla sedia più bassa. Poi si volta, e sembra sorpresa anche lei.
+    @walk ilaria 9.4 10 45
+    @walk ilaria 11 8.5 45 ; cam 11 7 1000
+    @face ilaria down ; face aren left
     | Ilaria passa la porta. Guarda la tacca del sei. Si mette contro lo stipite, dritta, con i talloni uniti.
     ilaria n| È ridicolo.
     aren n| Ferma.
+    @walk aren 11.8 8.4 40
     | Aren tira fuori il gesso di Lina. Fa un segno sul legno, sopra la sua testa. È molto più in alto delle altre. Ci scrive accanto un numero, poi ci ripensa, e scrive solo: «Grande.»
     ilaria t| ...
     ilaria t| C'era uno spiffero. Lo aggiustavi ogni autunno. Ogni inverno tornava.
@@ -286,7 +310,9 @@ async function vigilia(C) {
     fosco n| Nessuno, signore.
     brando n| Bene. Perché se qualcuno fa un discorso, io piango, e poi devo picchiare qualcuno.`);
   if (!dentro('ilaria')) {
-    await D(C, `| Dei passi sul ponte. Regolari, militari. La Capitana Ilaria si ferma al bordo della luce. Ha la neve sulle spalle, e un foglio in mano.
+    await D(C, `@> walk ilaria 28.4 18.8 34
+      @cam 29.6 17.4 1300
+      | Dei passi sul ponte. Regolari, militari. La Capitana Ilaria si ferma al bordo della luce. Ha la neve sulle spalle, e un foglio in mano.
       ilaria n| Rapporto. Alla Rocca sono rimasti in trentanove. Il sergente li tiene svegli con le barzellette. Mi ha mandata via. Dice che lo distraggo.
       nives n| Il sergente Holt ha detto questo?
       ilaria n| Ha detto: «Capitana, qui lei non sta proteggendo noi. Si sta nascondendo.»`);
@@ -333,12 +359,13 @@ const RESTA = {
 RESTA.fosco = RESTA.fosco.replace('runaV| \n', '');
 const FORZA = [`brando n| Restare a tenere una porta? E chi lo dice che una porta va tenuta?\n| Brando ci appoggia una spalla. Goran l'altra. Poi Oreste, poi Dragan, poi tutti, uno sull'altro, come si spinge un carro fuori dal fango.\ntelaio s| COSÌ LA ROMPETE.\nbrando a| È L'IDEA!`, `aren n| No. Non uno solo. Neanche questa volta.\ntelaio n| È PIÙ FACILE CON UNO.\nnives n| Lo sappiamo. Lo dicono tutti.\n| Dal soffitto scendono degli aghi, lunghi come lance. Qualcuno, lassù, sta cercando di rammendare il buco che hanno fatto.`, `| Nessuno si fa avanti. Poi si fanno avanti tutti, nello stesso momento, e la porta non sa chi prendere.\ntelaio t| NON SO COME SI FA, CON TUTTI.\naren n| Neanche noi. Stiamo improvvisando.`];
 const SOGLIA = i => async C => {
-  await palco(C, 'soglia' + i); C.music('scala'); await D(C, PEGNI[i].voce); const v = PEGNI[i].chi.filter(dentro);
+  await palco(C, 'soglia' + i); C.music('scala'); await D(C, PEGNI[i].voce); const v = PEGNI[i].chi.filter(dentro), y = [36.4, 22.4, 7.4][i], apri = () => { C.swap('soglia' + (i + 1), 'portaBA'); C.sfx('door'); };
   const r = await C.choose(['La prima porta. Oltre, la scala continua a salire.', 'La seconda porta. I fili, qui, sono spessi come corde.', 'L\'ultima porta. Dietro si sente ticchettare.'][i], ['Forzarla, tutti insieme', 'Lasciare che qualcuno la tenga']);
   if (r === 1 && v.length) {
-    const k = v[await C.choose('Tre persone hanno già fatto un passo avanti.', v.map(q => ({ latta: 'Teo e Latta' })[q] || CHARS[q].name))]; await D(C, RESTA[k]); parte(C, k); C.flash(); C.sfx('time');
-    await D(C, `| La porta si apre senza un rumore. Dall'altra parte sono uno di meno.\nnives c| Eravamo... Aren, eravamo di più. Vero?\n| Lui si volta a guardare la porta. C'è una sagoma, contro la luce. Sa che dovrebbe ricordarne il nome. Lo sa ancora per un minuto.`); C.obj('Continua a salire');
-  } else { await D(C, FORZA[i]); C.shake(.8); C.heal(); await C.battle(['soglia1', 'soglia2', 'soglia3'][i]); await D(C, [`| La porta cede con un sospiro, come una cucitura. Passano tutti. Nessuno resta indietro.\ntelaio n| OH. NON SI ERA MAI APERTA DA QUESTA PARTE.`, `| Gli aghi si fermano. Uno, l'ultimo, oscilla ancora un poco, indeciso.\ntelaio n| SIETE MOLTO OSTINATI. LUI ERA PIÙ TRANQUILLO.`, `| L'ultima porta si apre. Dall'altra parte non c'è una scala. Ci sono altre porte.\ntelaio t| VI AVEVO AVVISATI. QUESTA STANZA È SUA.`][i]); }
+    const k = v[await C.choose('Tre persone hanno già fatto un passo avanti.', v.map(q => ({ latta: 'Teo e Latta' })[q] || CHARS[q].name))]; await C.walk(k, 14.5, y + 1.5, 70); C.face(k, 'down'); await D(C, RESTA[k]); parte(C, k); C.remove(k); if (k === 'latta') C.remove('teo'); C.flash(); C.sfx('time'); apri();
+    C.spawn(k, 16.3, y + 1.7, 'down', { id: 'sagoma', a: .55, still: 1, solid: 0 });
+    await D(C, `| La porta si apre senza un rumore. Dall'altra parte sono uno di meno.\nnives c| Eravamo... Aren, eravamo di più. Vero?\n| Lui si volta a guardare la porta. C'è una sagoma, contro la luce. Sa che dovrebbe ricordarne il nome. Lo sa ancora per un minuto.`); await C.vanish('sagoma'); C.obj('Continua a salire');
+  } else { if (!i) await Promise.all([C.walk('brando', 14, y + 1.4, 80), C.walk('goran', 15.2, y + 1.4, 80)]); await D(C, FORZA[i]); C.shake(.8); C.heal(); await C.battle(['soglia1', 'soglia2', 'soglia3'][i]); apri(); await D(C, [`| La porta cede con un sospiro, come una cucitura. Passano tutti. Nessuno resta indietro.\ntelaio n| OH. NON SI ERA MAI APERTA DA QUESTA PARTE.`, `| Gli aghi si fermano. Uno, l'ultimo, oscilla ancora un poco, indeciso.\ntelaio n| SIETE MOLTO OSTINATI. LUI ERA PIÙ TRANQUILLO.`, `| L'ultima porta si apre. Dall'altra parte non c'è una scala. Ci sono altre porte.\ntelaio t| VI AVEVO AVVISATI. QUESTA STANZA È SUA.`][i]); }
   set('soglia' + (i + 1)); C.heal(); C.save();
 };
 // ---------------------------------------------------------------- 6. Novantanove porte
@@ -346,9 +373,14 @@ async function porte(C) {
   await palco(C, 'porte'); C.music('memoria'); await C.fade(0, 900);
   await G(C, `| Una stanza rotonda. Novantanove porte, tutte uguali, tutte socchiuse. Da ognuna esce una luce diversa.
     vera n| Settantasei, settantasette... Una per mondo. Le ha tenute. Le ha tenute tutte.
+    @cam 10.4 11 1100
     | Dietro la più vicina, un ragazzo con i capelli castani e la divisa rossa di Kharsa riceve una medaglia. Non sembra contento.
     aren s| Sono io.
-    | Dietro la seconda, un ragazzo con la giacca verde di Valmora conta delle monete. Dietro la terza, un contadino guarda il cielo. Hanno tutti la stessa faccia.
+    @cam 15 9.6 900
+    | Dietro la seconda, un ragazzo con la giacca verde di Valmora conta delle monete.
+    @cam 19.8 11 900
+    | Dietro la terza, un contadino guarda il cielo. Hanno tutti la stessa faccia.
+    @indietro
     nives c| Hanno tutti la stessa sciarpa.
     | I tre alzano la testa. Nello stesso istante. E guardano lui.
     arenK c| Un altro.
@@ -373,6 +405,7 @@ async function prima(C) {
     ione f| Allora smetti. Vieni a cena.
     arenP f| Ancora un minuto.
     | Lo dice da dietro una spalla, senza voltarsi. Una cosa che si dice cento volte.
+    @walk ione 10.2 7.4 30
     | Poi la donna con i capelli blu appoggia una mano allo stipite. Si guarda le dita. Attraverso, si vede la neve.
     ione s| ...Oh.`);
   await C.fade(1, 700); await palco(C, 'prima2'); C.post('sepia', .5); C.music('triste'); await C.fade(0, 900);
@@ -381,9 +414,14 @@ async function prima(C) {
     ione f| Aren. Dodici anni. Ho imparato a fare il pane.
     arenP c| No. No, no. La aggiusto. Aggiusto la campana, tu torni dentro solo un momento, e poi...
     ione t| Bada a lei. Fa freddo.
-    | Si spegne come si spegne una candela quando qualcuno passa. Senza rumore. Sul gradino resta un vestito, e un nastro rosso.
+    @sparisci ione
+    @cosa cappotto 37.6 9.8
+    | Si spegne come si spegne una candela quando qualcuno passa. Senza rumore. Sul gradino resta un vestito, e un nastro rosso.`);
+  await C.fade(1, 700); await palco(C, 'prima3'); C.post('sepia', .5); await C.fade(0, 900);
+  await D(C, `@walk arenP 12 9.2 40
     | L'uomo sale le scale della torre. Le sale tutte. Lassù c'è una corda. Lui la conosce da dodici anni. Sa benissimo cosa fa.
     arenP c| Una volta. Una volta sola.
+    @cam 12 14 900
     ilariaB s| Papà?
     | È in fondo alla scala. Ha una sciarpa troppo lunga. Lui non si volta. Ancora un minuto.`);
   C.sfx('bell'); C.flash(); C.post('wave', 2); await C.wait(1200); C.post('wave', 0); C.post('sepia', 0); await C.fade(1, 500); await palco(C, 'porte2'); C.music('sogno'); await C.fade(0, 1000);
@@ -410,7 +448,7 @@ async function prima(C) {
     | Lui le prende la mano. Stringe. Le sue dita si chiudono sull'aria, e su qualcosa di caldo che un attimo prima era una mano.
     ione n| Vado solo a chiederle di aspettare un minuto.
     ione f| Uno vero. Non come i tuoi.
-    | Diventa un filo d'oro. Il filo sale, attraversa il soffitto, e si tende.`); C.flash(); C.sfx('time'); parte(C, 'ione'); await D(C, `| Sulla mano sinistra di Aren il segno smette di brillare. Per la prima volta in vita sua, è solo una mano.
+    | Diventa un filo d'oro. Il filo sale, attraversa il soffitto, e si tende.`); C.flash(); C.sfx('time'); { const e = C.W.get('ione'); if (e) C.prop('filoO', e.x / 24 - .5, e.y / 24); } C.remove('ione'); parte(C, 'ione'); await D(C, `| Sulla mano sinistra di Aren il segno smette di brillare. Per la prima volta in vita sua, è solo una mano.
     aren d| In alto.
     nives n| In alto. Tutti.`); set('porte'); C.heal(); C.obj('Sali in cima alla torre'); C.save();
 }
@@ -436,7 +474,8 @@ async function vetta(C) {
   let e; do { e = await C.duel('campanaro'); if (e === 'lose') { await C.fade(0, 200); await D(C, `campanaro c| Sì. È proprio lì che cadevo anch'io.\nnives a| E noi siamo proprio qui dietro! Alzati!`); } } while (e === 'lose');
   await D(C, `| Le spade si toccano un'ultima volta. Stessa guardia, stesso polso, stessa spinta. Ma uno dei due mette giù il piede sinistro come gli hanno insegnato. L'altro non ha mai avuto nessuno che glielo dicesse.
     campanaro a| No. NO! Non sono arrivato fin qui per perdere contro la parte di me che non sa ancora niente!
-    | Dietro di lui si alzano novantanove ombre. Hanno tutte la sua altezza.`); schiera(C, 'nives', 'ilaria'); C.heal(); await C.battle('campanaro5');
+`); for (let i = 0; i < 13; i++) C.spawn('campanaro', 7.8 + i % 7 * 1.4 + (i > 6 ? .7 : 0), i > 6 ? 5 : 6.2, 'down', { id: 'ombra' + i, a: .4, still: 1 }); C.sfx('time'); C.flash();
+  await D(C, `| Dietro di lui si alzano novantanove ombre. Hanno tutte la sua altezza.`); schiera(C, 'nives', 'ilaria'); C.heal(); await C.battle('campanaro5');
   await palco(C, 'vetta2'); C.music(null); await C.fade(0, 900);
   await D(C, `| La maschera cade. Fa un rumore piccolo, da piatto rotto.
     | Ha i capelli bianchi. Ha la cicatrice sul mento che Aren si è fatto a dodici anni. Ha gli occhi verdi. Sembra un uomo che è stato seduto tutta la notte accanto a un letto, e non si è accorto che è mattina.
@@ -451,11 +490,12 @@ async function vetta(C) {
       ilaria t| Non mi hai cancellata.
       | L'uomo alza gli occhi. Vede una donna in divisa, sui trent'anni, con una cicatrice. La capitana di Forte Falco. L'ha vista novantanove volte, da lontano. Non ha mai voluto sapere come si chiamava di nome.
       ilaria t| Sono rimasta. Il mondo è tornato indietro e io no. Ero in fondo alla scala. Ti ho aspettato fino a sera, e poi ho pensato che avevi da fare.
-      @walk ilaria 13.3 9.7 40 ; cam 12.4 8.6 1200
+      @walk ilaria 13.4 9.6 40 ; cam 12.4 8.6 1200
       arenU s| No. No, tu sei... Vesk. Sei Vesk.
       ilaria t| Vesk era scritto sulla porta di un fienile. Mi serviva un cognome.
       ilaria t| Ho provato a fermarti per novantanove mondi. Ti odiavo, credo. Mi sono esercitata tanto. E adesso sei qui per terra, e hai le mani fredde.
-      @cam 12.4 8.4 1400
+      @walk ilaria 12.1 9.9 40 ; cam 12.2 8.4 1400
+      @face ilaria down
       @pose ilaria sit
       | Si inginocchia. Si scioglie il nastro rosso. Poi si volta e gli dà le spalle, dritta, come una bambina che aspetta.
       ilaria t| È storta. Papà. Me la rifai?`); C.music('memoria'); await D(C, `| Non dice niente. Non può. Ma le mani dell'uomo più vecchio del mondo si alzano, tremano, e cominciano a dividere, incrociare, tirare. Saltano un passaggio.
@@ -470,9 +510,13 @@ async function vetta(C) {
       | Per la prima volta i due Aren si guardano come ci si guarda allo specchio, al mattino, quando non si è dormito.`);
   C.pose('ilaria', null); C.sfx('bell'); C.shake(1.4); C.music(null); await D(C, `| Il rintocco li butta a terra. La corda sale da sola, si tende, e tira.
     arenU d| Non sono io! È lei! Se suona una volta intera, stavolta non ricomincia: si sfila tutto!
+    @pose arenU - ; cam 12.8 7.8 700
+    @walk arenU 13.1 8.2 110
+    @arco arenU 13.1 8.2 4 500 16
     | Si butta sulla corda con tutte e due le mani. La corda lo solleva da terra. Lui non la lascia.
     arenU d| Andate giù! Il cuore è sotto la campana! Ione è lì! La tengo io!
     aren d| Da solo?!
+    @> walk ${il ? 'ilaria' : 'nives'} 14.2 8.6 90
     | L'uomo lo guarda. Poi guarda ${il ? 'la donna con la treccia a metà, che ha già preso la corda accanto a lui' : 'Nives, Brando, tutti quelli che hanno già le mani sulla corda accanto alle sue'}.
     arenU f| ...No. Direi di no.`); set('vetta'); C.heal(); C.obj('Scendi nel cuore del Telaio'); C.save();
 }
@@ -490,7 +534,7 @@ async function cuore(C) {
     | La voce si ferma. Un filo si spezza, da qualche parte. Lei fa un suono piccolo, come chi si punge un dito.
     telaio t| CI PROVO. RICOMINCIO OGNI VOLTA CHE NE PERDO TROPPI. MA NE PERDO SEMPRE. HO CONTATO MALE? DITEMI DOVE HO CONTATO MALE.
     nives t| È un medico. È solo un medico che non sa fermarsi.`);
-  await D(C, `ione c| ...Aren...
+  { const e = C.W.get('ione'); if (e) { e.path = null; e.setDir('down'); } } await D(C, `ione c| ...Aren...
     aren d| Sono qui!
     ione c| ...ha paura. Non vuole. Ma se vi avvicinate si difende. Come Grigio quando ha male a una zampa...
     aren n| Allora facciamo come con Grigio. Prima si tiene fermo. Poi si guarda la zampa.
