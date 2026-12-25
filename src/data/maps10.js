@@ -4,7 +4,7 @@ import '../art/props10.js';
 const MAI = 'mai', NEVE = ['pinoN', 'pinoN2', 'pinoN3', 'pinoN', 'seccoN'];
 const BORDO = (m, x0, x1, su, giu) => { for (let x = x0; x < x1; x += 2) m.put(['murata', x + .5, su], ['murata', x + .5, giu]); return m; };
 Object.assign(MAPS, {
-  osteriaD: { name: 'L\'Ancora Asciutta', theme: 'interno', env: 'interno', music: 'festa', build: () => {
+  osteriaD: { name: 'L\'Ancora Asciutta', fuori: 'lastrico', theme: 'interno', env: 'interno', music: 'festa', build: () => {
     const m = new M(24, 15, '#'); m.rect(1, 4, 22, 10, 'w').rect(9, 8, 5, 3, 'R').rect(11, 14, 3, 1, 'w'); m.put(['bancone', 5, 4.8], ['barile', 1.4, 4.6], ['barile', 1.6, 5.6], ['barile', 8, 4.4], ['stufa', 19.6, 4.4], ['tavolo', 11, 9.2, { id: 'tavolo' }], ['sgabello', 9.4, 9.4], ['sgabello', 12.8, 9.4], ['tavolo', 3.6, 10.4, { id: 'conti' }], ['sgabello', 2, 10.4], ['tavolo', 18.6, 11.4], ['sgabello', 17, 11.4], ['sgabello', 20.4, 11.6], ['lanterna', 14.6, 4.6], ['lanterna', 21.6, 8.4], ['sacchi', 21.4, 4.8], ['cassa', 1.6, 13], ['formaD', 15.6, 6.4, { id: 'forma' }]); return m.out(); },
     exits: [{ x: 11, y: 14, w: 3, h: 1, to: 'naveD', tx: 14, ty: 11, dir: 'left', need: MAI, no: 'Un capitano non esce senza equipaggio. L\'ultima volta sono finito in un\'altra città.' }], chests: [['od1', 22, 13, 'pozione', 2]], save: [15.6, 12] },
   naveD: { name: 'La Malanotte', theme: 'cielo', env: 'salpaD', music: 'malanotte', build: () => {
