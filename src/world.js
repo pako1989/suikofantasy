@@ -87,6 +87,14 @@ export class World {
       presi.push(p); e.a = 1; e.wspd = 70; e.path = [p]; e.done = () => { e.done = null; e.setDir(h.dir); e.flip = h.flip; };
     }
   }
+  // Chi sta proprio davanti a chi parla e lo copre fa un passo di lato
+  scopri(e) {
+    if (!e || e.hidden || e.a < .5) return; for (const q of this.ents) {
+      const dy = q.y - e.y, dx = q.x - e.x; if (q === e || q.hidden || q.dop || q.a < .5 || q.path || q.pose || q.big || q.cre || dy < 1 || dy > 27 || Math.abs(dx) > 13) continue;
+      const v = dx < 0 ? -1 : 1, p = [[v, 0], [-v, 0], [v, 6], [-v, 6], [v * 1.4, 2], [-v * 1.4, 2], [v, 14], [-v, 14]].map(([a, b]) => [e.x + a * 25, q.y + b]).find(([x, y]) => [.5, 1].every(k => this.free(lerp(q.x, x, k), lerp(q.y, y, k), q)) && this.ents.every(o => o === q || o.hidden || o.dop || o.a < .5 || Math.hypot(o.x - x, o.y - y) > 19)); if (!p) continue;
+      const { dir, flip } = q; q.wspd = 64; q.path = [p]; q.done = () => { q.done = null; q.dir = dir; q.flip = flip; };
+    }
+  }
   // Nelle scene chi parla resta sempre visibile: se è fuori dall'inquadratura la camera si sposta quanto basta, e poi torna
   inquadra([x, y], dt) {
     const c = this.cam, e = this.stage.voce, r = this.g.r, k = Math.min(1, dt * 3.2); let ox = 0, oy = 0;
@@ -137,7 +145,7 @@ export class World {
   api() {
     const W = this, E = id => W.get(id); const nm = w => STORY.names[w] || CHARS[w]?.name || w; const fast = () => auto.on;
     const C = {
-      W, S, scene() { ui.bars(true); }, say: (who, text, ex = 'n', o = {}) => { W.doppioni(); const e = W.visto(E(who)); if (e && !e.pose && !fast()) e.talkT = 1; if (e) W.stage.voce = e; if (e?.fol && !e.dop && !fast()) W.affianca(e); return ui.say(o.look || (LOOKS[who] ? who : null), o.name || nm(who), ex, text, o.right ?? ![eroe(), W.hero?.look].includes(who)); }, narr: t => ui.say(null, null, 'n', t), choose: (q, l) => { ui.endSay(); return ui.choose(q, l); }, end: () => ui.endSay(),
+      W, S, scene() { ui.bars(true); }, say: (who, text, ex = 'n', o = {}) => { W.doppioni(); const e = W.visto(E(who)); if (e && !e.pose && !fast()) e.talkT = 1; if (e) W.stage.voce = e; if (e?.fol && !e.dop && !fast()) W.affianca(e); if (!fast()) W.scopri(e); return ui.say(o.look || (LOOKS[who] ? who : null), o.name || nm(who), ex, text, o.right ?? ![eroe(), W.hero?.look].includes(who)); }, narr: t => ui.say(null, null, 'n', t), choose: (q, l) => { ui.endSay(); return ui.choose(q, l); }, end: () => ui.endSay(),
       wait: ms => fast() ? null : wait(ms), walk: (id, x, y, spd) => { const e = W.muovi(E(id)); if (!e) return; if (fast()) { e.x = px(x); e.y = py(y); return; } if (e.fol) { e.a = 1; e.mano = 1; } e.wspd = spd; e.path = [[px(x), py(y)]]; return new Promise(r => { e.done = r; setTimeout(r, 6000); }); }, face: (id, d) => W.visto(E(id))?.setDir(d), pose: (id, p) => { const e = W.visto(E(id)); if (e) { e.pose = p; if (!p) e.anim(0); } }, flip: (id, v) => { const e = E(id); if (e) e.flip = v; }, emote: async (id, s) => { const e = W.visto(E(id)); if (!e || fast()) return; Audio.sfx('ok'); W.emote(e, s); await wait(650); },
       spawn: (look, x, y, dir = 'down', o = {}) => W.muovi(W.add({ look, x, y, dir, ...o })), remove: id => { const e = E(id); if (e) W.ents = W.ents.filter(q => q !== e); }, vanish: async id => { const e = E(id); if (!e) return; e.fadeTo = 0; await C.wait(700); C.remove(id); }, place: (id, x, y, d) => { const e = W.muovi(E(id)); if (e) { e.path = null; e.mano = 1; e.x = px(x); e.y = py(y); if (d) e.setDir(d); e.a = 1; } },
       // dispone il gruppo in formazione visibile

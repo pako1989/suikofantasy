@@ -76,7 +76,7 @@ Reclamo per la vista: cinque.
 Compilazione del presente conto: quattro.
 Debito attuale: corone centocinquantaquattro.
 La direzione ringrazia, e ricorda all'ospite che il pagamento anticipato non dà diritto all'uscita anticipata.` },
-  { id: 'biglietto', cap: 2, map: 'valico', x: 36, y: 17, perso: 'battaglia', t: 'Biglietto in una giubba rossa', n: 'Cucito dentro la fodera, perché non si bagnasse.', txt: `Se mi trovate, mi chiamo Emil Brandt e sono di Vostrad, quartiere delle Fonderie.
+  { id: 'biglietto', cap: 2, map: 'valico', x: 36, y: 19, perso: 'battaglia', t: 'Biglietto in una giubba rossa', n: 'Cucito dentro la fodera, perché non si bagnasse.', txt: `Se mi trovate, mi chiamo Emil Brandt e sono di Vostrad, quartiere delle Fonderie.
 Dall'altra parte, con la giubba verde, c'è mio cugino Dino. È alto, ha le orecchie grandi, e corre male. Se avete lui e non me, ditegli che la canna da pesca è sua.
 Se avete me e non lui, non diteglielo.
 Se non avete nessuno dei due, allora questo biglietto lo butto io, e la canna da pesca ce la giochiamo a carte.` },
