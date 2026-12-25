@@ -10,6 +10,7 @@ import { LOOKS } from './data/looks.js';
 import { Input, axis } from './input.js';
 import { ui, auto, el } from './ui.js';
 import { Audio } from './audio.js';
+import { passo } from './suoni.js';
 import { STORY, D } from './data/story.js';
 import { chatsNow } from './data/chats.js';
 import { racconta } from './quadri.js';
@@ -62,7 +63,7 @@ export class World {
     this.t += dt; const h = this.hero; S.time += dt;
     if (!this.lock) {
       if ((this.tCura = (this.tCura || 0) - dt) <= 0) { this.tCura = .4; this.serveCura(); }
-      const [ax, ay] = axis(), m = Math.hypot(ax, ay); h.mv = m > .1; if (h.mv) { h.face(ax, ay); const v = h.spd * dt; const ox = h.x, oy = h.y; this.move(h, ax * v, ay * v); if (ay < -.4 && h.y === oy) this.accosta(v); if (Math.hypot(h.x - ox, h.y - oy) > .2) this.trail.unshift([h.x, h.y, h.dir, h.flip]); if (this.trail.length > 90) this.trail.pop(); this.dist = (this.dist || 0) + Math.hypot(h.x - ox, h.y - oy); if (this.dist > 26) { this.dist = 0; Audio.sfx('passo'); } this.checkSpots(ay); }
+      const [ax, ay] = axis(), m = Math.hypot(ax, ay); h.mv = m > .1; if (h.mv) { h.face(ax, ay); const v = h.spd * dt; const ox = h.x, oy = h.y; this.move(h, ax * v, ay * v); if (ay < -.4 && h.y === oy) this.accosta(v); if (Math.hypot(h.x - ox, h.y - oy) > .2) this.trail.unshift([h.x, h.y, h.dir, h.flip]); if (this.trail.length > 90) this.trail.pop(); this.dist = (this.dist || 0) + Math.hypot(h.x - ox, h.y - oy); if (this.dist > 26) { this.dist = 0; passo(this.stage, h.x, h.y); } this.checkSpots(ay); }
       for (const e of this.ents) if (e.fol) { const k = this.trail[Math.min(this.trail.length - 1, Math.round(e.fol * .19 / Math.max(dt, .008)))]; if (k && this.trail.length > 6) { let lx = k[2] === 'side' ? 0 : e.fol % 2 ? -15 : 15; if (lx && !this.free(k[0] + lx, k[1], e)) lx = 0; const dx = k[0] + lx - e.x, dy = k[1] - e.y, d = Math.hypot(dx, dy); e.mv = d > 1.2 && h.mv; if (d > .4) { const q = Math.min(1, dt * 11); e.x += dx * q; e.y += dy * q; if (e.mv) { e.dir = k[2]; e.flip = k[3]; } } } const dd = Math.hypot(e.x - h.x, e.y - h.y); e.a = lerp(e.a, dd < 9 ? 0 : 1, .2); }
       for (const e of [...this.ents]) { if (e.foe) this.foeAI(e, dt); else if (e.ronda) { if (!this.lock) ronda(this, e, dt); } else if (e.wander) { e.t -= dt; if (e.t < 0) { e.t = 1 + Math.random() * 3; const a = Math.random() * 6.28; e.w = Math.random() < .5 ? null : [Math.cos(a), Math.sin(a)]; } e.mv = !!e.w; if (e.w) { if (Math.hypot(e.x + e.w[0] * 9 - e.hx, e.y + e.w[1] * 9 - e.hy) > e.wander * T || Math.hypot(h.x - e.x, h.y - e.y) < 26) { e.w = null; } else { e.face(...e.w); if (!this.move(e, e.w[0] * 26 * dt, e.w[1] * 26 * dt)) e.w = null; } } } }
       this.findTarget();
@@ -152,7 +153,7 @@ export class World {
   emote(e, s, ms = 1100) { const d = el('div', 'emo win', s, ui.root), o = { e, d }; this.emos.push(o); setTimeout(() => { d.remove(); this.emos.splice(this.emos.indexOf(o), 1); }, ms); }
   // Scatti e salti: si va dritti al punto in un tempo dato, con un'altezza a parabola e, volendo, una quota di partenza e una di arrivo
   arcoStep(e, dt) { const a = e.arco, k = a.t = Math.min(1, a.t + dt / a.d); e.x = lerp(a.x0, a.x1, k); e.y = lerp(a.y0, a.y1, k); e.z = lerp(a.z0, a.z1, k) + a.h * 4 * k * (1 - k); if (k >= 1) { e.arco = null; a.r(); } }
-  walkStep(e, dt) { const p = e.path[0]; const dx = p[0] - e.x, dy = p[1] - e.y, d = Math.hypot(dx, dy), v = (e.wspd || 74) * dt; if (d <= v) { e.x = p[0]; e.y = p[1]; e.path.shift(); if (!e.path.length) { e.path = null; e.mv = false; e.done?.(); } } else { e.mv = true; e.face(dx, dy); e.x += dx / d * v; e.y += dy / d * v; } }
+  walkStep(e, dt) { const p = e.path[0]; const dx = p[0] - e.x, dy = p[1] - e.y, d = Math.hypot(dx, dy), v = (e.wspd || 74) * dt; if (d <= v) { e.x = p[0]; e.y = p[1]; e.path.shift(); if (!e.path.length) { e.path = null; e.mv = false; e.done?.(); } } else { e.mv = true; e.face(dx, dy); if ((e.pd = (e.pd || 0) + v) > 27) { e.pd = 0; if (!e.z && e.a > .5 && Math.hypot(e.x - this.cam.x, e.y - this.cam.y) < T * 9) passo(this.stage, e.x, e.y, .6); } e.x += dx / d * v; e.y += dy / d * v; } }
   // Esegue una scena: blocca i comandi e mostra le bande nere
   // Dopo una scena il protagonista può trovarsi su un ostacolo: lo sposta nel punto libero più vicino
   unstick() { const h = this.hero; if (this.free(h.x, h.y, h)) return; for (let r = 4; r < 120; r += 4) for (let a = 0; a < 16; a++) { const x = h.x + Math.cos(a * .3927) * r, y = h.y + Math.sin(a * .3927) * r; if (this.free(x, y, h)) { if (r > 12 && auto.on) auto.log?.('SPOSTATO', `${this.map} ${h.x / T | 0},${h.y / T | 0} di ${r}`); h.x = x; h.y = y; return; } } }

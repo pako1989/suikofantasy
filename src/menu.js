@@ -1,4 +1,5 @@
 // Menu di gioco: gruppo, oggetti, equipaggiamento, tecniche, diario, salvataggi, opzioni. E le botteghe.
+import { consiglio, vesti } from './corredo.js';
 import { S, eroe, DIFF, PASTI, stats, skillsOf, xpNext, give, save, opts, saveOpts } from './state.js';
 import { CHARS, ITEMS, SKILLS, ELEM, COMBOS } from './data/chars.js';
 import { ui, el, esc, auto } from './ui.js';
@@ -38,7 +39,8 @@ function volti(rifai) {
 }
 function gruppo(re) {
   const lock = S.flags.gruppoFesta && !S.flags.fuoco; const L = members(); el('p', 'full', lock ? 'Stasera ognuno festeggia per conto suo.' : L.length > 4 ? `Combattono in quattro. ${CHARS[eroe()].name} resta sempre nel gruppo.` : 'I compagni che viaggiano con te.', main).style.margin = 0; const cura = pianoCura(); if (cura) btn(cura.testo, () => { curaGruppo(cura); Audio.sfx('heal'); re(() => gruppo(re)); }, main, 'full pri');
-  for (const id of L) { const c = el('div', 'card win' + (S.party.includes(id) ? '' : ' fuori'), who(id, `<p>${esc(CHARS[id].role)}</p>${bars(id)}<p>Esperienza ${S.roster[id].xp}/${xpNext(S.roster[id].lv)}</p><div class="bar xp"><i style="width:${S.roster[id].xp / xpNext(S.roster[id].lv) * 100}%"></i></div>`), main); if (id !== eroe() && L.length > 4 && !lock) { const on = S.party.includes(id); btn(on ? 'A riposo' : 'Schiera', () => { if (on) S.party = S.party.filter(p => p !== id); else S.party.push(id); re(() => gruppo(re)); }, c, on ? '' : 'pri', !on && S.party.length >= 4); } }
+  meglio(S.party, true, 'Dai a chi combatte il meglio che avete', () => re(() => gruppo(re)));
+  for (const id of L) { const c = el('div', 'card win membro' + (S.party.includes(id) ? '' : ' fuori'), who(id, `<p>${esc(CHARS[id].role)}</p>${bars(id)}<p>Esperienza ${S.roster[id].xp}/${xpNext(S.roster[id].lv)}</p><div class="bar xp"><i style="width:${S.roster[id].xp / xpNext(S.roster[id].lv) * 100}%"></i></div>`), main); if (id !== eroe() && L.length > 4 && !lock) { const on = S.party.includes(id); btn(on ? 'A riposo' : 'Schiera', () => { if (on) S.party = S.party.filter(p => p !== id); else S.party.push(id); re(() => gruppo(re)); }, c, on ? '' : 'pri', !on && S.party.length >= 4); } }
   el('div', 'full row', `<span>Corone: <b>${S.gold}</b></span><span>Tempo di gioco: <b>${orario(S.time)}</b></span>${S.pasto ? `<span>Pasto: <b>${PASTI[S.pasto].n}</b> (${PASTI[S.pasto].d})</span>` : ''}`, main);
 }
 function oggetti(re) {
@@ -53,10 +55,16 @@ function usa(id, re) {
   for (const k of members()) { const c = el('button', 'card win', who(k, bars(k)), main); c.onclick = () => { apply(k); give(id, -1); Audio.sfx('heal'); if (S.items[id]) usa(id, re); else back(); }; }
 }
 const delta = (id, slot, it) => { const m = S.roster[id], a = stats(id), o = m[slot]; m[slot] = it; const b = stats(id); m[slot] = o; return Object.keys(LAB).filter(k => a[k] !== b[k]).map(k => `<span style="color:var(--${b[k] > a[k] ? 'verde' : 'rosso'})">${LAB[k]} ${b[k] > a[k] ? '+' : ''}${b[k] - a[k]}</span>`).join(' · ') || 'Nessuna differenza'; };
-let sel = 'aren';
+let sel = 'aren', fatte = null;
+// Il pulsante appare solo se c'è davvero qualcosa di meglio; dopo, dice che cosa è cambiato
+function meglio(chi, riserve, testo, rifai) {
+  if (fatte) { const c = el('div', 'card win full'); c.innerHTML = `<div class="sp"><h3>Equipaggiamento cambiato</h3>${fatte.map(([id, , k, da]) => `<p><b>${esc(CHARS[id].name)}</b>: ${ITEMS[k].name}${da ? ` (da ${esc(CHARS[da].name)})` : ''}</p>`).join('')}</div>`; main.append(c); fatte = null; return; }
+  if (consiglio(chi, riserve).length) btn(testo, () => { fatte = vesti(chi, riserve); rifai(); }, main, 'full');
+}
 function equip(re) {
   volti(() => re(() => equip(re)));
   const m = S.roster[sel], s = stats(sel); el('div', 'card win', who(sel, `<p>${esc(CHARS[sel].bio)}</p><p>Arma: livello ${m.wl}</p>`), main); el('div', 'card win', `<div class="stat sp">${Object.keys(LAB).map(k => `<span>${LAB[k]} <b>${s[k]}</b></span>`).join('')}<span>Passi <b>${s.mov}</b></span><span>Portata <b>${s.rng}</b></span></div>`, main);
+  meglio([sel], false, 'Indossa il meglio dello zaino', () => re(() => equip(re)));
   const set = (slot, id) => { if (m[slot]) give(m[slot]); m[slot] = id; if (id) give(id, -1); const n = stats(sel); m.pv = Math.min(n.pv, m.pv); m.pe = Math.min(n.pe, m.pe); re(() => equip(re)); };
   for (const [slot, n] of [['arm', 'Armatura'], ['acc', 'Accessorio']]) { const it = m[slot] && ITEMS[m[slot]]; const c = el('div', 'card win full', `<div class="sp"><h3>${n}: ${it ? it.name : 'niente'}</h3>${it ? `<p>${it.d}</p>` : ''}</div>`, main); if (it) btn('Togli', () => set(slot, null), c); const L = Object.keys(S.items).filter(k => ITEMS[k].slot === slot); for (const k of L) { const q = el('div', 'card win', `<div class="sp"><h3>${ITEMS[k].name}</h3><p>${ITEMS[k].d}</p><p>${delta(sel, slot, k)}</p></div>`, main); btn('Indossa', () => set(slot, k), q, 'pri'); } if (!L.length) el('p', 'full', `Nessun altro ${n.toLowerCase()} nello zaino.`.replace('altro armatura', 'altra armatura').replace('Nessun altra', 'Nessun\'altra'), main).style.opacity = .7; }
 }

@@ -39,6 +39,14 @@ export function ambiente(W, quanto, dt) {
   if (t - prima > .45 || t < prima) { prima = t; const V = W && quanto ? ascolta(W) : {}; if (!W || !quanto) verso = {}; for (const k in STRATI) { const v = (V[k] || 0) * quanto * STRATI[k].v; if (v < .002 && !vivi[k]) continue; const s = strato(k); if (Math.abs(s.v - v) > .001) { s.v = v; s.g.gain.cancelScheduledValues(t); s.g.gain.setTargetAtTime(v, t, .5); } if (v) s.zitto = 0; else if (++s.zitto > 12) { s.s.stop(); s.o.stop(); s.g.disconnect(); delete vivi[k]; } } }
   for (const k in voci) { if (!verso[k]) { attesa[k] = undefined; continue; } attesa[k] = (attesa[k] ?? .3 + Math.random() * 2) - dt; if (attesa[k] <= 0) attesa[k] = voci[k](t + .02, verso[k] * quanto); }
 }
+// Il passo cambia col terreno sotto i piedi: [tono, filtro, durata, forza, tonfo]
+const SUOLO = { erba: [1500, 1, .055, .09, 0], terra: [700, .8, .05, .10, 0], legno: [420, 2.2, .045, .20, 150], pietra: [1050, 1.6, .035, .14, 0], neve: [2300, .9, .1, .12, 0], tappeto: [360, .7, .05, .10, 0], ferro: [1750, 6, .06, .24, 0], vetro: [3200, 7, .07, .18, 0] };
+const sotto = (c, tema) => c === 'n' ? 'neve' : c === 'R' ? 'tappeto' : 'wb'.includes(c) ? 'legno' : tema === 'cielo' ? 'legno' : tema === 'ferro' ? 'ferro' : tema === 'vetro' ? 'vetro' : 'rqkmuiS:'.includes(c) || /marmo|cella|avorio/.test(tema) ? 'pietra' : /roccia|rovina|interno/.test(tema) || ',s^'.includes(c) ? 'terra' : tema === 'neve' ? 'neve' : 'erba';
+let ultimo = 0; export const suolo = (st, x, y) => sotto(st.rows[y / T | 0]?.[x / T | 0] || '.', st.def.theme);
+export function passo(st, x, y, v = 1) {
+  if (!ac || !uscita || ac.state !== 'running') return; const t = ac.currentTime + .005; if (t - ultimo < .11) return; ultimo = t; const [f, q, d, g, b] = SUOLO[suolo(st, x, y)], r = .88 + Math.random() * .24;
+  hiss(t, d, g * v, f * r, uscita, 'bandpass', q); hiss(t + d * .7, d * .8, g * v * .45, f * r * 1.25, uscita, 'bandpass', q); if (b) tom(t, .032 * v, uscita, b * r);
+}
 // I suoni che il racconto nomina
 const scoppio = (t, d, n, f, v, B) => { for (let i = 0; i < n; i++) { const k = Math.random() ** 1.3; hiss(t + k * d, .02 + Math.random() * .03, v * (1 - k * .7) * (.4 + Math.random() * .6), f * (.7 + Math.random() * .7), B, 'bandpass', 1.1); } };
 const trillo = (f, a, d, v, B, vib = 0) => { const g = ac.createGain(); g.gain.setValueAtTime(.0001, a); g.gain.linearRampToValueAtTime(v, a + .03); g.gain.setValueAtTime(v, a + d - .06); g.gain.linearRampToValueAtTime(.0001, a + d); g.connect(B); const o = osc('triangle', f, a, d + .02, g); if (vib) { const l = ac.createOscillator(), h = ac.createGain(); l.frequency.value = vib; h.gain.value = f * .05; l.connect(h).connect(o.frequency); l.start(a); l.stop(a + d); } return o; };
