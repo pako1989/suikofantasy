@@ -48,11 +48,12 @@ async function disgelo(C) {
     sergente n| Ventuno giorni di turno, allora. Poi mi annoierò. Non vedo l'ora di annoiarmi.
     fosco n| Il primo giorno di primavera farò una torta. La signorina Runa ha promesso di non portare cavoli.
     runa n| Ho promesso di non portarne uno. Ne porterò due.`);
-  await D(C, `| Milo è seduto sotto la stele. Tiene la pietra tra le mani a coppa, come si tiene un uccellino. La crepa ieri era lunga un'unghia. Oggi ne sono due.
+  C.pose('milo', 'sit'); C.cam(21, 11, 900); await D(C, `| Milo è seduto sotto la stele. Tiene la pietra tra le mani a coppa, come si tiene un uccellino. La crepa ieri era lunga un'unghia. Oggi ne sono due.
     milo n| Se la tengo al caldo va meglio. Se non la guardo va meglio. Se non dormo va meglio.
     mela n| Milo. Vai a dormire.
     milo n| Lo vedi? Sta meglio.
     | Lei ride. Per un momento attraverso la risata si legge la scritta sulla pietra dietro.
+    @pose milo -
     nives t| Aren. Io cucio persone. Non so cucire il vetro. Mi serve qualcuno che ne capisca più di me, e non credevo che avrei mai detto questa frase.`);
   await C.emote('aren', '!'); C.sfx('door'); await D(C, `corvo n| Allora sono in orario. Mi capita, quando sono pagato.
     | È seduto su una trave, dove un momento fa non c'era. Mantello nero, maschera col becco. Sotto di lui, Grigio dorme beato.
@@ -217,11 +218,13 @@ async function pozzo(C) {
     ione t| Con questa, cento.`);
   await G(C, `brando t| Quindi io sono già morto. Novantanove volte.
     ione t| Una volta sei morto vecchio. Avevi una locanda. Te lo volevo dire da tanto.
+    @pose brando sit
     | Brando si siede sul gradino. Pensa. Poi, contro ogni previsione, si mette a ridere piano.
     brando f| Una locanda. Era buona, la minestra?
     ione f| Era salata.
     ${cel() ? 'celeste c| Io li conto da sempre. Pensavo di essere solo una vecchia che sbaglia i conti. È un sollievo terribile, aver ragione.' : 'aren t| Nonna Celeste. Le tacche sul medaglione. A gruppi di nove. Lei lo sapeva.'}
     aren n| La torre. La campana. L'uomo con la maschera. «Sei cresciuto poco, questa volta.»
+    @pose brando -
     aren t| Non è lui che comincia la guerra. È lui che la fa ricominciare.
     ottavia d| E ogni volta che la fa ricominciare, sotto c'è più vetro. E col vetro si combatte meglio. È un cerchio perfetto. Io odio i cerchi perfetti.`);
   await D(C, `| Mela si è fermata davanti a uno strato sottile, ad altezza d'uomo. Dentro, piccola come una nocciola, c'è una pietra verde. Pulsa. Quella al collo di Milo le risponde.
@@ -266,10 +269,12 @@ async function lumi(C) {
   await palco(C, 'lumi'); C.music('memoria');
   await D(C, `| Hanno raccontato tutto. Ci è voluta una notte. Adesso trecento occhi guardano le lanterne, e le lanterne fanno quello che hanno sempre fatto: luce.`.replace('trecento', F('aperta') ? 'settecento' : 'cento'));
   await G(C, `bimba t| La mia lanterna quadrata. Dentro c'è qualcuno?
+    @passo vera bimba 1.1 ; pose vera sit
     | Nives apre la bocca. È Vera a inginocchiarsi, con gli occhiali storti.
     vera n| Sì. Ho controllato. È un signore che faceva il pescatore. È molto contento della forma.
     bimba s| Davvero?
     vera n| Io non so dire le bugie. È un difetto documentato.
+    @pose vera -
     sergente n| Allora. Mancano sedici giorni alla primavera. Di notte fa meno nove. Abbiamo legna per quattro giorni e pietre per quaranta. Qualcuno deve dirlo, quindi lo dico io: cosa facciamo?`);
   await D(C, `vera n| Le pietre che vogliono, non si consumano. Bisogna chiedere. Una per una. Ma ne risponde una su dieci. Le altre hanno paura, o dormono, o non parlano la nostra lingua.
     latta n| CHIEDO LA PAROLA.
@@ -404,7 +409,7 @@ async function veglia(C) {
   await palco(C, 'veglia'); C.music('legame'); await C.fade(0, 900);
   await D(C, `| Un fuoco di legna vera, che scoppietta e puzza e fa fumo. Nessuno si lamenta. Oltre la palude, centinaia di fuochi uguali. Rossi da una parte, verdi dall'altra. Da qui sembrano tutti gialli.`);
   const L = Object.keys(VEGLIE).filter(dentro); for (let i = 0; i < 2; i++) { const r = await C.choose(i ? 'C\'è tempo per un\'altra persona, prima di dormire.' : 'La notte prima. Con chi ti siedi?', L.map(k => VEGLIE[k][0])); const k = L.splice(r, 1)[0]; set('veglia_' + k); await D(C, VEGLIE[k][1]); }
-  await D(C, `| Quando il fuoco è basso resta sveglia solo Ione. È seduta con le ginocchia contro il petto, e la foresta le luccica nei capelli.
+  await C.fade(1, 500); for (const e of C.W.ents) if (!e.hidden && !e.pose && !e.cre) C.pose(e.id, 'sit'); C.place('ione', 27.8, 34.4, 'left'); C.pose('ione', 'sit'); C.pose('aren', 'sit'); await C.cam(26, 34, 0); await C.fade(0, 600); await D(C, `| Quando il fuoco è basso resta sveglia solo Ione. È seduta con le ginocchia contro il petto, e la foresta le luccica nei capelli.
     ione n| Aren. Brando ha sentito la sua voce. Anche Nives, oggi, da un ramo. Anche tu, credo. Hai fatto quella faccia.
     aren n| Dicevo una cosa stupida su una galleria.
     ione n| Io ho ascoltato tutto il giorno. Tutti gli alberi. C'è Lina. C'è la signora del banco dei formaggi. C'è un cane.
@@ -501,7 +506,7 @@ async function figlia(C) {
     ilaria c| Ti ho trovato orfano in tutti i mondi. E in tutti ti ho dato un letto, una spada e quella sciarpa, e ti ho detto di guardare dove metti il piede sinistro. È una cosa molto stupida, insegnare a camminare a proprio padre.
     | Brando si volta dall'altra parte. Oreste si toglie l'elmo. Dragan non ha nemmeno una bugia.
     ilaria t| Adesso lo sai. E adesso, come sempre, farai qualcosa di gentile. E io ti perderò.`);
-  C.music('memoria'); await D(C, `@passo ione ilaria 9
+  C.music('memoria'); await D(C, `@passo ione ilaria 9 ; pose ione sit
     | È Ione a muoversi. Attraversa la radura, si inginocchia nel vetro, e resta a guardare la donna in blu, che ha dieci anni più di lei. Forse mille.
     ione n| Hai la treccia storta.
     ilaria s| ...Cosa?
@@ -514,11 +519,12 @@ async function figlia(C) {
   await G(C, `nives t| Io non la perdono. Voglio che si sappia. Io i nomi di quei quarantuno me li ricordo.
     ilaria n| Anch'io. Tutti.
     nives t| ...Lo so. È questo che mi fa più rabbia.
+    @passo nives ilaria 1.2 ; pose nives sit
     | Nives prende una benda. Poi si inginocchia, e comincia dalla spalla.`); C.shake(1); await coro(C);
 }
 // ---------------------------------------------------------------- 12. Il Coro
 async function coro(C) {
-  C.music(null); C.sfx('quake'); await D(C, `| Il vetro, sotto di loro, canta. Non una voce. Tutte.
+  C.pose('ione', null); C.pose('nives', null); C.music(null); C.sfx('quake'); await D(C, `| Il vetro, sotto di loro, canta. Non una voce. Tutte.
     vera a| Le pietre rotte! Quelle del cannone! Sono state chiamate tutte insieme, e non c'è nessuno a rispondere! Stanno... si stanno prendendo per mano!
     | Schegge e foglie si alzano da terra e girano intorno al grande albero. Diventano un braccio. Dieci. Un volto fatto di volti.
     coro t| ...ANCORA... ...ANCORA UNA VOLTA... ...FATECI RICOMINCIARE...

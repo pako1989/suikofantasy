@@ -214,6 +214,7 @@ async function selene(C) {
   await D(C, `selene d| Vi dirò io una cosa, adesso. L'Imperatore ripete le frasi. Ho confrontato i verbali: undici frasi, sempre quelle, da dieci settimane. La stessa pausa. Lo stesso colpo di tosse.
     selene n| Io do la caccia ai bugiardi per mestiere. Quella tenda mente. E io non posso aprirla, perché per legge non posso sospettarne.
     aren n| Noi sì.
+    @pose selene -
     selene n| Voi sì. La porta dei fuochisti, a mezzanotte. La guardia sarò io.`); set('selene', 'dentro'); await unisci(C, 'selene'); C.obj('A mezzanotte entra a palazzo dalla porta dei fuochisti'); C.save();
 }
 // ---------------------------------------------------------------- 7. La sala del trono
@@ -502,6 +503,7 @@ async function specchi(C) {
 async function oblio(C) {
   await palco(C, 'oblio'); C.music('ninna'); await C.fade(0, 900);
   await D(C, `| Pezzi di specchio dappertutto. Non riflettono più niente. Solo il soffitto, com'è giusto.
+    @cam 8.6 14.4 1200
     | Mela è seduta su una cassa, un po' trasparente ai bordi. La pietra al collo di Milo ha una crepa.
     milo t| Quanto dura?
     mela n| Non lo so. Quanto dura il resto della gente?
