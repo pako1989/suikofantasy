@@ -1,0 +1,6 @@
+{
+  "name": "Suikofantasy: Il Centesimo Rintocco",
+  "description": "Gioco di ruolo a turni in italiano, in stile JRPG classico. Esplora villaggi, boschi e miniere, recluta compagni e combatti con tecniche e combo.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

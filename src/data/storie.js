@@ -5,14 +5,18 @@ import { ui } from '../ui.js';
 import { visti, scrivi } from './finali.js';
 import { wait } from '../util.js';
 import { STORY } from './story.js';
+import { spinoff } from './story11.js';
+STORY.spinoff = spinoff;
+
 export const unFinale = () => Object.keys(visti().f || {}).length > 0;
 // id: anche il prefisso dei salvataggi e la funzione d'avvio in STORY. items e gold: con che cosa si comincia
 export const STORIE = [
+  { id: 'spinoff', nome: 'Il Retaggio dei Cento', eroe: 'aren', aperta: () => true, d: 'Campagna tattica laterale con Aren, Nives e Brando in una missione segreta tra le rovine.', items: { pozione: 4, tisana: 2 }, gold: 15 },
   { id: 'zaira', nome: 'Il colpo di Zaira', eroe: 'zaira', aperta: () => true, d: 'Un furto, quattro complici, un piano perfetto. Si può giocare anche senza conoscere il gioco: non anticipa nulla.', items: { pozione: 3, tisana: 1 }, gold: 12 },
   { id: 'nord', nome: 'L\'ultimo treno per il Nord', eroe: 'emma', aperta: () => true, d: 'Un treno fermo nella neve, una notte sola, e tutti i passeggeri che dicono bugie. Si può giocare anche senza conoscere il gioco: non anticipa nulla.', items: { pozione: 3, tisana: 2 }, gold: 9 },
   { id: 'rotta', nome: 'Rotta Malanotte', eroe: 'dragan', aperta: () => true, d: 'Una nave rattoppata, una tempesta che ha un nome, e un capitano che non racconta mai due volte la stessa storia. La rotta la scegli tu. Si può giocare anche senza conoscere il gioco: non anticipa nulla.', items: { pozione: 4, tisana: 2 }, gold: 8 },
   { id: 'capitana', nome: 'La Capitana', eroe: 'ilaria', aperta: unFinale, d: 'Quello che la storia principale non racconta. Da leggere dopo.', items: {}, gold: 0 },
-  { id: 'primo', nome: 'Il primo rintocco', eroe: 'arenG', aperta: unFinale, d: 'La storia che viene prima di tutte le altre. Da leggere dopo.', items: { pozione: 4, tisana: 2 }, gold: 12 },
+  { id: 'primo', nome: 'Il primo rintocco', eroe: 'arenG', aperta: unFinale, d: 'La storia che viene prima di tutte le altre. Da leggere بعد.', items: { pozione: 4, tisana: 2 }, gold: 12 },
 ];
 export const storia = id => STORIE.find(s => s.id === id);
 export const finita = id => !!visti()[id];
