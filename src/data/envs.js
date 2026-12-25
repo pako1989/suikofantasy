@@ -14,6 +14,8 @@ export const ENVS = {
   alba: { amb: [.42, .42, .6], sun: [.72, .5, .46], shadow: .34, rays: [1, .7, .55, .3], fog: [.7, .55, .6, .25], parts: 'polline', bloom: .85 },
   sogno: { amb: [.5, .5, .62], sun: [.3, .3, .4], fog: [.8, .82, 1, .4], parts: 'eco', sepia: .35, bloom: 1.3, vig: 1.1 },
   neve: { amb: [.38, .44, .58], sun: [.46, .45, .5], clouds: .6, shadow: .26, rays: [.7, .8, 1, .1], fog: [.6, .68, .85, .1], parts: 'neve', grade: [1, 1, 1.03], bloom: .5 },
+  // Selva di Brina: la neve non cade, resta sospesa a mezz'aria
+  brinaS: { amb: [.38, .44, .58], sun: [.46, .45, .5], clouds: .6, shadow: .26, rays: [.7, .8, 1, .1], fog: [.6, .68, .85, .1], parts: 'sospesa', grade: [1, 1, 1.03], bloom: .5 },
   // L'ultimo treno per il Nord: notte di neve, vagoni illuminati, alba sul ponte
   neveT: { amb: [.24, .3, .48], sun: [.2, .26, .42], clouds: .5, shadow: .22, rays: [.6, .75, 1, .08], fog: [.3, .38, .58, .16], parts: 'neve', grade: [.98, 1, 1.05], bloom: .9, vig: 1 },
   trenoT: { amb: [.38, .32, .36], sun: [.14, .1, .08], parts: 'polvere', bloom: .85, vig: 1 },

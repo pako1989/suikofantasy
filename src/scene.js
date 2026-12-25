@@ -50,13 +50,13 @@ export class Stage {
   }
   flame(x, y, s, t, ph) { const r = this.r; for (let i = 0; i < 6; i++) { const k = ((t * 1.5 + i / 6 + ph) % 1), w = Math.sin(t * 5 + i * 2 + ph) * 2.5 * s * k; r.fx(x + w + (i % 3 - 1) * 2.4 * s, y - k * 20 * s, (8 - k * 6) * s, [1, .5 - k * .32, .12], (1 - k) * .55); } }
   particles(t) {
-    const r = this.r, kind = this.env.parts; if (!kind) return; const W = r.vw + 40, H = r.vh + 40, N = { foglie: 16, polline: 34, lucciole: 30, brace: 60, polvere: 30, eco: 40, neve: 90, bufera: 100, pioggia: 150 }[kind], S0 = this.seed; const n = Math.round(N * Math.min(1.6, W * H / 90000));
+    const r = this.r, kind = this.env.parts; if (!kind) return; const W = r.vw + 40, H = r.vh + 40, N = { foglie: 16, polline: 34, lucciole: 30, brace: 60, polvere: 30, eco: 40, neve: 90, sospesa: 90, bufera: 100, pioggia: 150 }[kind], S0 = this.seed; const n = Math.round(N * Math.min(1.6, W * H / 90000));
     while (this.motes.length < n) this.motes.push([S0() * W, S0() * H, S0() * TAU, .5 + S0()]); const wrap = (v, m) => ((v % m) + m) % m;
     for (const [a, b, ph, s] of this.motes) {
       let x = a, y = b, sz = 2.4, c = [1, 1, .8], al = .5; const w = Math.sin(t * s + ph);
       if (kind === 'foglie') { x += t * 14 * s + w * 10; y += t * 11 * s; sz = 2.6; c = [.95, .75, .35]; al = .5; } if (kind === 'polline') { x += t * 5 * s + w * 8; y += -t * 3 * s + Math.cos(t * .7 + ph) * 6; al = .3 + w * .25; c = [1, .95, .65]; } if (kind === 'lucciole') { x += Math.sin(t * .5 * s + ph) * 26; y += Math.cos(t * .4 * s + ph * 2) * 18; al = Math.max(0, Math.sin(t * 1.3 * s + ph * 3)) * .85; c = [.75, 1, .4]; sz = 4.5; }
       if (kind === 'brace') { x += Math.sin(t * s + ph) * 14 + t * 10; y -= t * 32 * s; c = [1, .45, .12]; sz = 2.6 * s + 1; al = .85; } if (kind === 'polvere') { x += t * 3 * s; y += w * 9 - t * 2; c = [.8, .8, 1]; al = .18 + w * .1; } if (kind === 'eco') { y -= t * 8 * s; x += w * 7; c = s > 1 ? [.7, .5, 1] : [.4, 1, .9]; al = .3 + w * .28; sz = 2.8; }
-      if (kind === 'neve') { x += t * 9 * s + w * 9; y += t * 30 * s; sz = 1.3 + s * 1.1; c = [.95, .98, 1]; al = .62; } if (kind === 'bufera') { const f = ph > 5; x += t * (f ? 22 : 74) * s; y += f ? -t * 26 * s : t * 38 * s; sz = 1.4 + s; c = f ? [1, .45, .15] : [.95, .97, 1]; al = f ? .8 : .6; }
+      if (kind === 'sospesa') { x += Math.sin(t * .35 + ph) * 8; y += Math.sin(t * .5 + ph * 3) * 6; sz = 1.6 + s * 1.2; c = [.9, .96, 1]; al = .5 + Math.sin(t * 1.1 + ph * 5) * .3; } if (kind === 'neve') { x += t * 9 * s + w * 9; y += t * 30 * s; sz = 1.3 + s * 1.1; c = [.95, .98, 1]; al = .62; } if (kind === 'bufera') { const f = ph > 5; x += t * (f ? 22 : 74) * s; y += f ? -t * 26 * s : t * 38 * s; sz = 1.4 + s; c = f ? [1, .45, .15] : [.95, .97, 1]; al = f ? .8 : .6; }
       if (kind === 'pioggia') { x -= t * 130 * s; y += t * 330 * s; const X = r.cx - 20 + wrap(x - r.cx, W), Y = r.cy - 20 + wrap(y - r.cy, H); for (let i = 0; i < 4; i++) r.fx(X + i * 1.3, Y - i * 3.2, 1.8, [.7, .82, 1], .5 - i * .1); continue; }
       r.fx(r.cx - 20 + wrap(x - r.cx, W), r.cy - 20 + wrap(y - r.cy, H), sz, c, Math.max(0, al));
     }
