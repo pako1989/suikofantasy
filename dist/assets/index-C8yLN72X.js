@@ -21700,14 +21700,14 @@ async function seraInizio(C) {
 	C.obj("Goditi la festa e parla con i compagni. Poi raggiungi Ione sul ponte");
 	C.save();
 }
-var una$10 = (k) => {
+var una$11 = (k) => {
 	if (!F$6(k)) {
 		set(k);
 		set("chiacchiere", (S.flags.chiacchiere || 0) + 1);
 	}
 };
 async function nivesFesta(C) {
-	una$10("cN");
+	una$11("cN");
 	if (F$6("nivesBallo")) return D$1(C, "nives n| Vai da lei. È sul ponte da un'ora e guarda l'acqua come se dovesse interrogarla.");
 	await D$1(C, `nives n| Quattro giorni, Aren. L'uomo della capitana è arrivato un giorno prima del crollo.\naren n| Magari Berto ha contato male.\nnives n| Magari.\n@sfx violino\n| Suonano un valzer. Lo suonano malissimo.\nnives n| Mia madre diceva che le bugie si vedono dalle mani. La capitana, quando ti ha sistemato la sciarpa, tremava.`);
 	const r = await C.choose("Nives guarda la gente che balla e non dice niente.", ["«Balliamo?»", "«Domani chiediamo spiegazioni.»"]);
@@ -21715,16 +21715,16 @@ async function nivesFesta(C) {
 	await D$1(C, r === 0 ? `nives s| Tu non sai ballare.\naren g| Tu sei un medico. Siamo coperti.\n| Le pesta un piede tre volte. Alla quarta lei ride, e per tutta la canzone nessuno dei due pensa alla guerra.\nnives f| Tre fratture sospette. Il miglior ballo della mia vita. Non dirlo in giro.` : `nives n| Domani. Sì.\nnives t| È una bella parola, domani. La usiamo come se fosse nostra.`);
 }
 async function brandoFesta(C) {
-	una$10("cB");
+	una$11("cB");
 	await turns("brandoS", `brando r| Assaggia! La salsiccia è mia, la griglia è di Gualtiero, il merito è di entrambi ma soprattutto mio.\naren f| Non pensavo di vederti così allegro.\nbrando n| Ho cinquant'anni di guerre... trentotto, va bene, ma pesano. Sai cosa ho imparato? Quando c'è una festa, stai alla festa.\nbrando t| A Varco Grigio facevano una festa, il giorno prima. Io ho pensato: domani è meglio che non mi sveglio qui. E me ne sono andato. Da solo.\nbrando n| Avrei dovuto gridare. È quello il debito, ragazzo. Non le corone.`, `brando f| Un'altra? Bravo. Cresci.`)(C);
 	if (!S.items.stufato) C.give("stufato", 1);
 }
 async function teoFesta(C) {
-	una$10("cT");
+	una$11("cT");
 	await turns("teoS", `teo r| Latta ha ballato con sei persone! Ne ha schiacciate solo due!\naren n| Teo, cosa intendeva quando ha detto «è un ricordo»?\nteo n| Ci sto pensando. L'ecolite che ha nel petto l'ho trovata io, nella miniera. Era già... accesa. Come se fosse stata di qualcuno.\nteo t| E se non l'avessi costruito io? Se avessi solo costruito la scatola?\naren n| Gli hai messo una coperta. Quella non l'ha trovata nella miniera.\nteo f| ...Era fredda la galleria.`, `teo f| Dormirò quando sarò vecchio. Tipo a venti.`)(C);
 }
 async function zairaFesta(C) {
-	una$10("cZ");
+	una$11("cZ");
 	await turns("zairaS", `zaira n| Non ho rubato niente, se è quello che ti chiedi. Stasera è chiuso.\naren n| Non me lo chiedevo.\nzaira n| Male. Io me lo chiederei.\nzaira n| Sai, ho notato una cosa. In piazza ci sono otto stranieri. Ballano male, bevono acqua, e nessuno dà le spalle alla strada.\naren s| Soldati?\nzaira g| Le ladre li riconoscono prima dei medici. Dormi vestito, tesoro.`, `zaira n| Le lanterne sul fiume. Una è mia. Non chiedere per chi.`)(C);
 }
 async function ioneFesta(C) {
@@ -31885,7 +31885,7 @@ Object.assign(STORY.names, {
 	tiratore: "Tiratore",
 	magoimp: "Artigliere"
 });
-var una$9 = {
+var una$10 = {
 	env: STORY.env,
 	music: STORY.music,
 	dress: STORY.dress,
@@ -31894,11 +31894,11 @@ var una$9 = {
 	closed: STORY.closed,
 	shop: STORY.shop
 };
-STORY.env = (m) => m === "rocca" && F$6("serata") && !F$6("piano") ? "roccaN" : una$9.env(m);
-STORY.music = (m) => m === "rocca" && F$6("serata") && !F$6("piano") ? "legame" : una$9.music(m);
+STORY.env = (m) => m === "rocca" && F$6("serata") && !F$6("piano") ? "roccaN" : una$10.env(m);
+STORY.music = (m) => m === "rocca" && F$6("serata") && !F$6("piano") ? "legame" : una$10.music(m);
 STORY.noFoes = (m) => m === "valico" && F$6("battaglia");
 STORY.dress = (m, W) => {
-	una$9.dress(m, W);
+	una$10.dress(m, W);
 	const st = W.stage, P = (...a) => st.addProp(...a);
 	if (m === "rocca") {
 		P("tenda", 13.4, 24.2);
@@ -31970,7 +31970,7 @@ async function allena(C) {
 	await D$1(C, "sergente n| Schiena dritta! Più vicini! Quante volte devo dirlo prima di andare in pensione?");
 }
 STORY.npcs = (m) => {
-	const L = una$9.npcs(m), t = tappa$1(), N = (look, x, y, dir, tk, o = {}) => L.push({
+	const L = una$10.npcs(m), t = tappa$1(), N = (look, x, y, dir, tk, o = {}) => L.push({
 		look,
 		x,
 		y,
@@ -32109,7 +32109,7 @@ STORY.exit = (m, to) => {
 	if (m === "rocca" && tappa$1() === "serata") return back("aren n| Stasera no. Stasera si decide, e si decide insieme.", to === "brina" ? 33 : 21, to === "brina" ? 3 : 29.6, to === "brina" ? "down" : "up");
 	if (m === "brina" && to === "valico" && F$6("fine2")) return back("| Dove c'era il valico adesso c'è un muro bianco, alto come tre case. Il vento ci passa sopra e basta.\naren n| Fino a primavera.", 24, 3, "down");
 	if (m === "portoventa" && to === "varco" && F$6("fosco") && !F$6("evasione")) return back("aren d| Non prima di aver tirato fuori Ottavia.", 4, 20, "right");
-	return una$9.exit(m, to);
+	return una$10.exit(m, to);
 };
 STORY.shop = async (act, C) => {
 	if (act === "palazzo") return turns("palazzo", `| Il Banco di San Corsaro. Sulla porta, in lettere d'oro: «Ogni cosa ha un prezzo. Il primo è entrare.»`, `mercenario n| Avete un appuntamento? No? Allora avete una passeggiata.`)(C);
@@ -32121,7 +32121,7 @@ STORY.shop = async (act, C) => {
 		await C.fade(0, 400);
 		return;
 	}
-	return una$9.shop(act, C);
+	return una$10.shop(act, C);
 };
 Object.assign(STORY.enter, {
 	santuario: () => F$6("fine") && !F$6("cap2") && capitolo2,
@@ -38610,7 +38610,7 @@ Object.assign(ARENAS, {
 // src/data/scene3.js
 var muto$5 = false;
 var zitti = (v) => v === void 0 ? muto$5 : muto$5 = !!v;
-var una$8 = {
+var una$9 = {
 	npcs: STORY.npcs,
 	dress: STORY.dress,
 	shop: STORY.shop,
@@ -39667,7 +39667,7 @@ async function timone(C) {
 	await L[r][1](C);
 }
 STORY.dress = (m, W) => {
-	una$8.dress(m, W);
+	una$9.dress(m, W);
 	const st = W.stage, P = (...a) => st.addProp(...a), act = (p, l, run) => {
 		p.act = {
 			l,
@@ -39694,7 +39694,7 @@ STORY.dress = (m, W) => {
 	if (m === "specchi" && F$6("jun") && !F$6("fine3")) P("tavoloF", 14, 12.4);
 	if (m === "tronoK" && F$6("trono")) st.swap("velo", "velluto1");
 };
-STORY.music = (m) => m === "rocca" && F$6("fine3") ? "legame" : una$8.music(m);
+STORY.music = (m) => m === "rocca" && F$6("fine3") ? "legame" : una$9.music(m);
 var BORDO$2 = {
 	dragan: [
 		7.6,
@@ -39741,7 +39741,7 @@ var DOPO$1 = {
 };
 STORY.npcs = (m) => {
 	if (muto$5) return [];
-	const L = una$8.npcs(m), N = (look, x, y, dir, tk, o = {}) => L.push({
+	const L = una$9.npcs(m), N = (look, x, y, dir, tk, o = {}) => L.push({
 		look,
 		x,
 		y,
@@ -39810,7 +39810,7 @@ STORY.shop = async (act, C) => {
 	if (act === "vohl") return F$6("saya") && !F$6("selene") && dentro("kasimir") ? scena$8("selene", "vostrad", 38.5, 20.4, "down")(C) : D$1(C, dentro("kasimir") && F$6("selene") ? "| Casa Vohl. Al chiodo della parete, adesso, è appesa una lettera. La quattordicesima." : "| Ventidue finestre, una luce sola. Nessuno risponde.");
 	if (act === "teatro") return D$1(C, F$6("amalia") ? "impresario n| Chiuso per successo! Torni quando avremo un'altra principessa." : "| Dalla porta del teatro escono risate, e una corrente d'aria che sa di cipria.");
 	if (act === "circo") return F$6("amalia") && !F$6("milo") ? scena$8("circo", "altariva", 43, 38.4, "down")(C) : D$1(C, F$6("milo") ? "| Il tendone è vuoto. Su un trapezio qualcuno ha appeso un cartello: «Torniamo subito»." : "| Un tendone rattoppato. Da dentro arriva il cigolio regolare di un trapezio.");
-	return una$8.shop(act, C);
+	return una$9.shop(act, C);
 };
 var prima$4 = STORY.enter.rocca;
 Object.assign(STORY.enter, {
@@ -44003,7 +44003,7 @@ for (const k of [
 	};
 }
 // src/data/scene4.js
-var una$7 = {
+var una$8 = {
 	npcs: STORY.npcs,
 	dress: STORY.dress,
 	shop: STORY.shop,
@@ -45045,7 +45045,7 @@ var SCALA = {
 	vetraia: [21.4, 37]
 }, nave$2 = vai("aeronave", 8, 10.4, "right");
 STORY.dress = (m, W) => {
-	una$7.dress(m, W);
+	una$8.dress(m, W);
 	const st = W.stage, P = (...a) => st.addProp(...a), act = (p, l, run) => {
 		p.act = {
 			l,
@@ -45077,7 +45077,7 @@ STORY.dress = (m, W) => {
 		});
 	}
 };
-STORY.music = (m) => m === "rocca" && F$6("lumi") && !F$6("fine4") ? "memoria" : m === "cuore" && F$6("fine4") ? "ninna" : una$7.music(m);
+STORY.music = (m) => m === "rocca" && F$6("lumi") && !F$6("fine4") ? "memoria" : m === "cuore" && F$6("fine4") ? "ninna" : una$8.music(m);
 var DOPO = {
 	sergente: "cento",
 	bimba: "lumi",
@@ -45110,7 +45110,7 @@ var BORDO$1 = {
 };
 STORY.npcs = (m) => {
 	if (zitti()) return [];
-	let L = una$7.npcs(m);
+	let L = una$8.npcs(m);
 	const N = (look, x, y, dir, tk, o = {}) => L.push({
 		look,
 		x,
@@ -45157,7 +45157,7 @@ STORY.npcs = (m) => {
 	});
 };
 STORY.shop = async (act, C) => {
-	if (act !== "studio") return una$7.shop(act, C);
+	if (act !== "studio") return una$8.shop(act, C);
 	if (!F$6("vera")) return scena$7("vera", "studio", 12, 12.4, "down")(C);
 	await vai("studio", 12, 13, "up")(C);
 };
@@ -49128,7 +49128,7 @@ Object.assign(ARENAS, {
 	]))
 });
 // src/data/scene5.js
-var una$6 = {
+var una$7 = {
 	npcs: STORY.npcs,
 	dress: STORY.dress,
 	shop: STORY.shop,
@@ -50260,7 +50260,7 @@ var nave$1 = vai("aeronave", 8, 10.4, "right"), GIU = [
 	"down"
 ];
 STORY.dress = (m, W) => {
-	una$6.dress(m, W);
+	una$7.dress(m, W);
 	const st = W.stage, P = (...a) => st.addProp(...a), act = (p, l, run) => {
 		p.act = {
 			l,
@@ -50285,7 +50285,7 @@ STORY.dress = (m, W) => {
 		[3, 7.4]
 	]) P(F$6("soglia" + i) ? "portaBA" : "portaB", 14.5, y, { id: "soglia" + i });
 };
-STORY.music = (m) => m === "rocca" && F$6("cap5") ? "memoria" : m === "ponteB" && F$6("casa5") && !F$6("vigilia") ? "legame" : una$6.music(m);
+STORY.music = (m) => m === "rocca" && F$6("cap5") ? "memoria" : m === "ponteB" && F$6("casa5") && !F$6("vigilia") ? "legame" : una$7.music(m);
 var POSTI$2 = [
 	[
 		31,
@@ -50428,7 +50428,7 @@ var ECO = {
 ];
 STORY.npcs = (m) => {
 	if (zitti()) return [];
-	let L = una$6.npcs(m);
+	let L = una$7.npcs(m);
 	const N = (look, x, y, dir, tk, o = {}) => L.push({
 		look,
 		x,
@@ -50482,7 +50482,7 @@ STORY.shop = async (act, C) => {
 		if (!F$6("casa5")) return scena$6("casa", "ponteB", 37.6, 9.8, "down")(C);
 		return vai("casaP", 8, 10.4, "up")(C);
 	}
-	if (act !== "torre5") return una$6.shop(act, C);
+	if (act !== "torre5") return una$7.shop(act, C);
 	if (!F$6("bianca")) return D$1(C, "| Una parete bianca, senza una giuntura.");
 	if (!F$6("vigilia")) return leggiPorta(C);
 	const n = await C.choose("La porta è socchiusa. Dentro si sente ticchettare.", [
@@ -53769,8 +53769,8 @@ Object.assign(ARENAS, {
 * @license
 * SPDX-License-Identifier: Apache-2.0
 */
-var qui$5 = () => S.storia === "spinoff";
-var una$5 = {
+var qui$6 = () => S.storia === "spinoff";
+var una$6 = {
 	npcs: STORY.npcs,
 	dress: STORY.dress,
 	music: STORY.music,
@@ -53779,14 +53779,14 @@ var una$5 = {
 	exit: STORY.exit,
 	shop: STORY.shop
 };
-STORY.npcs = (m) => qui$5() ? [] : una$5.npcs(m);
-STORY.music = (m) => qui$5() ? F$6("atto2") ? "duello" : "boss" : una$5.music?.(m);
-STORY.env = (m) => qui$5() ? "miniera" : una$5.env?.(m);
-STORY.noFoes = (m) => qui$5() ? false : una$5.noFoes(m);
-STORY.exit = (m, to) => qui$5() ? null : una$5.exit?.(m, to);
-STORY.shop = async (act, C) => qui$5() ? D$1(C, "aren| In questo abisso non ci sono botteghe, solo segreti.") : una$5.shop?.(act, C);
+STORY.npcs = (m) => qui$6() ? [] : una$6.npcs(m);
+STORY.music = (m) => qui$6() ? F$6("atto2") ? "duello" : "boss" : una$6.music?.(m);
+STORY.env = (m) => qui$6() ? "miniera" : una$6.env?.(m);
+STORY.noFoes = (m) => qui$6() ? false : una$6.noFoes(m);
+STORY.exit = (m, to) => qui$6() ? null : una$6.exit?.(m, to);
+STORY.shop = async (act, C) => qui$6() ? D$1(C, "aren| In questo abisso non ci sono botteghe, solo segreti.") : una$6.shop?.(act, C);
 STORY.dress = (m, W) => {
-	if (!qui$5()) return una$5.dress(m, W);
+	if (!qui$6()) return una$6.dress(m, W);
 	if (m === "abisso") {
 		const st = W.stage;
 		const p = st.prop("falo");
@@ -53889,10 +53889,116 @@ aren d| Il Retaggio dei Cento ha inizio. Avvicinati al braciere al centro, selez
 	});
 }
 STORY.spinoff = spinoff;
+// src/data/story12.js
+/**
+* @license
+* SPDX-License-Identifier: Apache-2.0
+*/
+var qui$5 = () => S.storia === "aquile";
+var una$5 = {
+	npcs: STORY.npcs,
+	dress: STORY.dress,
+	music: STORY.music,
+	env: STORY.env,
+	noFoes: STORY.noFoes,
+	exit: STORY.exit,
+	shop: STORY.shop
+};
+STORY.npcs = (m) => qui$5() ? [] : una$5.npcs(m);
+STORY.music = (m) => qui$5() ? F$6("tradimento") ? "boss" : "duello" : una$5.music?.(m);
+STORY.env = (m) => qui$5() ? "sera" : una$5.env?.(m);
+STORY.noFoes = (m) => qui$5() ? false : una$5.noFoes(m);
+STORY.exit = (m, to) => qui$5() ? null : una$5.exit?.(m, to);
+STORY.shop = async (act, C) => qui$5() ? D$1(C, "aren| In questo avamposto non si vende nulla, si combatte.") : una$5.shop?.(act, C);
+STORY.dress = (m, W) => {
+	if (!qui$5()) return una$5.dress(m, W);
+	if (m === "forte") {
+		const p = W.stage.prop("falo");
+		if (p) p.act = {
+			l: "Incontra il contatto",
+			run: async (C) => {
+				if (!F$6("incontroFatto")) {
+					set("incontroFatto");
+					await D$1(C, `| Al chiarore del fuoco nell'avamposto imperiale avanzato, un ufficiale con la divisa strappata attende Aren. È Kasimir, disertore della Terza Lancia.
+kasimir n| Aren. Sapevo che avresti risposto al messaggio. L'Impero sta marciando su Ponteluce, ma c'è di peggio.
+aren s| Peggio di un'invasione?
+kasimir d| Qualcuno ai piani alti sta sabotando la resistenza dall'interno. Un nostro comandante superiore è un doppio agente al servizio di Kharsa.`);
+					const r = await C.choose("«Chi è il traditore all'interno del nostro comando?»", [
+						"«Il sergente Holt»",
+						"«La capitana Ilaria»",
+						"«Nessuno dei due: è una trappola»"
+					]);
+					set("sceltaTraditore", r);
+					await D$1(C, [
+						`kasimir n| Holt ha consegnato i piani della rotta ieri notte.\naren a| Non ci credo. Holt combatte per questa terra da trent'anni!\nkasimir n| I trent'anni migliori per comprare un traditore.`,
+						`kasimir n| Ilaria... nessuno sospetterebbe mai di lei.\naren a| Stai delirando! Ilaria ha cresciuto tutti noi!\nkasimir n| E proprio per questo sapeva dove colpire senza fare rumore.`,
+						`kasimir n| Esatto. Non è Holt e non è Ilaria. È una trappola tesa per metterci l'uno contro l'altro.\naren n| Allora chi è stato?\nkasimir n| Voltati e guarda chi è arrivato dietro di noi.`
+					][r]);
+					await D$1(C, `| Dalle ombre della tenda spunta un ufficiale con il sigillo imperiale nascosto nella manica!
+ufficiale | «Avete scoperto troppo. Nessuno lascerà questo forte vivo!»
+aren d| All'armi! Il doppiogioco finisce qui!`);
+					C.music("boss");
+					await C.battle("custode");
+					set("tradimento");
+					C.obj("Hai sventato l'agguato! Esamina il comando imperiale al centro per concludere la rivolta.");
+					C.save();
+					return;
+				}
+				if (F$6("tradimento") && !F$6("fineAquile")) {
+					set("fineAquile");
+					await D$1(C, `| Con l'ufficiale traditore sconfitto e i documenti recuperati, la ribellione imperiale ottiene la sua prima vera vittoria.
+kasimir n| Ottimo lavoro, esploratore. La rete di spie è spezzata.
+aren n| L'Impero penserà due volte prima di mandarci contro i suoi cani.
+zaira g| E adesso che abbiamo salvato il mondo, possiamo passare alla cassa?
+nives f| Sempre la solita, Zaira.`);
+					C.obj("Campagna L'Ombra delle Aquile completata!");
+					C.save();
+					chiudi("aquile");
+					await C.card("L'Ombra delle Aquile", "Hai sventato il complotto e guidato la ribellione imperiale!", 5e3);
+					C.theEnd();
+				}
+			}
+		};
+	}
+};
+async function aquile(W) {
+	addMember("aren", 6);
+	addMember("nives", 6);
+	addMember("zaira", 6);
+	healAll();
+	W.enter("forte", 17.5, 20, "up", true);
+	return W.run(async (C) => {
+		C.scene();
+		C.music("duello");
+		await C.fade(0, 1400);
+		await D$1(C, `| Nuova Storia: L'Ombra delle Aquile\n| Avamposto Imperiale Avanzato, seconda vigilia della guerra.
+aren s| L'ordine imperiale ci bracca, ma qui nel forte abbandonato abbiamo un contatto segreto.
+nives n| Si mormora che alcuni ufficiali stiano disertando per unirsi alla nostra causa.
+zaira f| O che stiano preparando una splendida imboscata. Scommetto sulle seconde.`);
+		await D$1(C, `| Al centro dell'avamposto c'è un falò acceso. Il contatto segreto vi attende lì vicino.
+aren d| Troviamo il disertore, scopriamo chi è il doppio agente e impediamo il tradimento prima che sia troppo tardi.`);
+		C.obj("Avvicinati al falò al centro del forte e seleziona \"Incontra il contatto\"");
+		C.save();
+	});
+}
+STORY.aquile = aquile;
 // src/data/storie.js
 STORY.spinoff = spinoff;
+STORY.aquile = aquile;
 var unFinale = () => Object.keys(visti().f || {}).length > 0;
 var STORIE = [
+	{
+		id: "aquile",
+		nome: "L'Ombra delle Aquile",
+		eroe: "aren",
+		aperta: () => true,
+		d: "Ribellione imperiale, disertori e un complotto con doppi giochi all'interno del comando.",
+		items: {
+			pozione: 4,
+			tisana: 2
+		},
+		gold: 20
+	},
 	{
 		id: "spinoff",
 		nome: "Il Retaggio dei Cento",
@@ -53955,7 +54061,7 @@ var STORIE = [
 		nome: "Il primo rintocco",
 		eroe: "arenG",
 		aperta: unFinale,
-		d: "La storia che viene prima di tutte le altre. Da leggere بعد.",
+		d: "La storia che viene prima di tutte le altre. Da leggere dopo.",
 		items: {
 			pozione: 4,
 			tisana: 2
@@ -77585,7 +77691,7 @@ g.quality = () => {
 g.grafica = async () => {
 	if (opts.g3 && !g.m3) try {
 		const { Motore3D } = await __vitePreload(async () => {
-			const { Motore3D } = await import("./motore-CsNZXTOl.js");
+			const { Motore3D } = await import("./motore-C2cQ31zK.js");
 			return { Motore3D };
 		}, []), c = $("#gioco3d");
 		g.m3 = new Motore3D(c, g.atlas, g.r.post);
@@ -77610,7 +77716,7 @@ g.figure = async () => {
 	const A = g.atlas, H = A.sh;
 	if (opts.figure) try {
 		const { animeFrame, ANIME_AX, ANIME_AY, H2 } = await __vitePreload(async () => {
-			const { animeFrame, ANIME_AX, ANIME_AY, H2 } = await import("./anime-DeZ-EfXT.js");
+			const { animeFrame, ANIME_AX, ANIME_AY, H2 } = await import("./anime-C_L0N6BM.js");
 			return {
 				animeFrame,
 				ANIME_AX,

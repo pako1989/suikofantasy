@@ -1,20 +1,20 @@
-# Suikofantasy Spin-Off: Il Retaggio dei Cento - Implementation Plan
+# Suikofantasy Story: L'Ombra delle Aquile - Implementation Plan
 
-An independent tactical side-story campaign mode starring familiar heroes from Suikofantasy in a brand-new questline, accessible directly from the title screen alongside the main game.
+A thrilling new story campaign focusing on an imperial rebellion and a deep conspiracy where trusted allies turn out to be double agents, starring Aren, imperial defectors, and rogue bandits.
 
 ## User Preferences
-- **Gameplay Style**: Tactical side-story campaign focusing on specific characters.
-- **Characters**: Familiar heroes from the main game with new quests and dialogues.
+- **Theme/Plot Twist**: Secret rebellion within the Empire with trusted allies turning out to be double agents.
+- **Characters**: Aren teaming up with mysterious imperial defectors and rogue bandits.
 
 ## Proposed Architecture & Changes
 
-### 1. New Spin-Off Data & Story Scripts (`src/data/spinoff.js`)
-- Define dedicated map data, enemy encounters (`FIGHTS`), and dialogue trees (`CHATS`) for the spin-off campaign.
-- Feature familiar heroes in a self-contained narrative ("Il Retaggio dei Cento") exploring ancient ruins outside the main timeline.
+### 1. New Story Module (`src/data/story12.js`)
+- Implement the narrative campaign "L'Ombra delle Aquile".
+- Feature tactical missions, dialogue choices with imperial defectors and rogue bandits, and the dramatic double agent plot twist.
 
-### 2. Title Screen Integration (`src/main.js` & `src/menu.js`)
-- Add a "Spin-Off" button on the title screen alongside "Nuova partita" and "Continua".
-- Launch the spin-off campaign with pre-configured veteran heroes and unique scenario goals.
+### 2. Registration in Stories (`src/data/storie.js`)
+- Add `aquile` story to `STORIE` array so it appears in the "Altre storie" menu on the title screen.
+- Link `STORY.aquile` to the new campaign module.
 
 ### 3. Verification
-- Compile and test the game to ensure seamless navigation between the main game and the new spin-off campaign mode.
+- Compile and test the game to ensure seamless navigation and gameplay flow for the new story.
