@@ -53708,9 +53708,48 @@ Object.assign(ARENAS, {
 		10.8
 	]), NEVE$3, "n")
 });
+// src/data/story11.js
+/**
+* @license
+* SPDX-License-Identifier: Apache-2.0
+*/
+async function spinoff(W) {
+	addMember("aren", 3);
+	addMember("nives", 3);
+	addMember("brando", 3);
+	healAll();
+	W.enter("forte", 12, 20, "down", true);
+	return W.run(async (C) => {
+		C.scene();
+		C.music("forte");
+		await C.fade(0, 1200);
+		await D$1(C, `| Forte Falco, prime ore dell'alba. Il vento porta odore di neve e di ferro vecchio.
+aren n| Nives, Brando. Siete sicuri che la capitana abbia detto proprio oggi?
+nives f| Ha detto "se non partite adesso, vi mando Holt a svegliarvi con la tromba".
+brando r| Ho scelto la tromba. Fino a cinque minuti fa. Adesso voto per il bosco.`);
+		await D$1(C, `| Davanti a loro c'è il sentiero che scende verso le antiche rovine dimenticate dalla Compagnia.
+aren d| Il Retaggio dei Cento. Dicono che laggiù nessuno sia mai tornato a mani vuote. O a mani intere.
+nives n| Cominciamo bene. Muoviamoci, prima che il sergente ci ripensi.`);
+		C.obj("Raggiungi le rovine nascoste oltre il Forte Falco");
+		C.save();
+	});
+}
 // src/data/storie.js
+STORY.spinoff = spinoff;
 var unFinale = () => Object.keys(visti().f || {}).length > 0;
 var STORIE = [
+	{
+		id: "spinoff",
+		nome: "Il Retaggio dei Cento",
+		eroe: "aren",
+		aperta: () => true,
+		d: "Campagna tattica laterale con Aren, Nives e Brando in una missione segreta tra le rovine.",
+		items: {
+			pozione: 4,
+			tisana: 2
+		},
+		gold: 15
+	},
 	{
 		id: "zaira",
 		nome: "Il colpo di Zaira",
@@ -53761,7 +53800,7 @@ var STORIE = [
 		nome: "Il primo rintocco",
 		eroe: "arenG",
 		aperta: unFinale,
-		d: "La storia che viene prima di tutte le altre. Da leggere dopo.",
+		d: "La storia che viene prima di tutte le altre. Da leggere بعد.",
 		items: {
 			pozione: 4,
 			tisana: 2
@@ -77391,7 +77430,7 @@ g.quality = () => {
 g.grafica = async () => {
 	if (opts.g3 && !g.m3) try {
 		const { Motore3D } = await __vitePreload(async () => {
-			const { Motore3D } = await import("./motore-D5SIhexE.js");
+			const { Motore3D } = await import("./motore-M0dR3ewM.js");
 			return { Motore3D };
 		}, []), c = $("#gioco3d");
 		g.m3 = new Motore3D(c, g.atlas, g.r.post);
@@ -77416,7 +77455,7 @@ g.figure = async () => {
 	const A = g.atlas, H = A.sh;
 	if (opts.figure) try {
 		const { animeFrame, ANIME_AX, ANIME_AY, H2 } = await __vitePreload(async () => {
-			const { animeFrame, ANIME_AX, ANIME_AY, H2 } = await import("./anime-yYxVGMI8.js");
+			const { animeFrame, ANIME_AX, ANIME_AY, H2 } = await import("./anime-VgUFWPeQ.js");
 			return {
 				animeFrame,
 				ANIME_AX,
