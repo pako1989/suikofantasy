@@ -53780,11 +53780,11 @@ var una$5 = {
 	shop: STORY.shop
 };
 STORY.npcs = (m) => qui$5() ? [] : una$5.npcs(m);
-STORY.music = (m) => qui$5() ? "boss" : una$5.music?.(m);
+STORY.music = (m) => qui$5() ? F$6("atto2") ? "duello" : "boss" : una$5.music?.(m);
 STORY.env = (m) => qui$5() ? "miniera" : una$5.env?.(m);
 STORY.noFoes = (m) => qui$5() ? false : una$5.noFoes(m);
 STORY.exit = (m, to) => qui$5() ? null : una$5.exit?.(m, to);
-STORY.shop = async (act, C) => qui$5() ? D$1(C, "aren| In questo abisso non ci sono botteghe, solo ricordi.") : una$5.shop?.(act, C);
+STORY.shop = async (act, C) => qui$5() ? D$1(C, "aren| In questo abisso non ci sono botteghe, solo segreti.") : una$5.shop?.(act, C);
 STORY.dress = (m, W) => {
 	if (!qui$5()) return una$5.dress(m, W);
 	if (m === "abisso") {
@@ -53793,16 +53793,20 @@ STORY.dress = (m, W) => {
 		if (p) p.act = {
 			l: "Tocca il braciere",
 			run: async (C) => {
-				if (F$6("provaSuperata")) {
-					await D$1(C, "aren| Il braciere è già spento. La prova è completata. Adesso esamina la stele.");
+				if (!F$6("provaSuperata")) {
+					await D$1(C, "aren| La fiamma blu risponde al nostro passaggio. Un guardiano dimensionale emerge dall'ombra!\nzaira f| Sapevo che toccare il fuoco portava sempre rogne.");
+					C.music("duello");
+					await C.battle("custode");
+					set("provaSuperata");
+					C.obj("Hai superato la prima prova! Ora esamina la stele di pietra per svelare l'Atto II.");
+					C.save();
 					return;
 				}
-				await D$1(C, "aren| La fiamma blu risponde al nostro passaggio. Un guardiano dimensionale emerge dall'ombra!\nzaira f| Sapevo che toccare il fuoco portava sempre rogne.");
-				C.music("duello");
-				await C.battle("custode");
-				set("provaSuperata");
-				C.obj("Hai superato la prova! Esamina la stele al centro della sala per completare lo spin-off.");
-				C.save();
+				if (!F$6("atto2Fatto")) {
+					await D$1(C, "aren| Il braciere pulsa di nuovo, ma stavolta le fiamme diventano bianche. La prova non è finita.");
+					return;
+				}
+				await D$1(C, "aren| Il braciere è ormai freddo. La via finale è aperta.");
 			}
 		};
 		const stele = st.prop("stele");
@@ -53810,54 +53814,79 @@ STORY.dress = (m, W) => {
 			l: "Esamina la stele",
 			run: async (C) => {
 				if (!F$6("provaSuperata")) {
-					await D$1(C, "aren| La stele è protetta da un sigillo energetico. Prima bisogna avvicinarsi al braciere e toccarlo per superare la prova.");
+					await D$1(C, "aren| La stele è protetta da un sigillo. Prima bisogna toccare il braciere e sconfiggere il primo guardiano.");
 					return;
 				}
-				await D$1(C, `| Le iscrizioni sulla stele si illuminano di luce dorata.
-aren n| «Chi supera l'abisso non cerca tesori, ma il coraggio di scegliere.»
-nives n| Abbiamo superato il Retaggio dei Cento.
-zaira f| E io che speravo in un forziere pieno di corone. Torniamo a casa.`);
-				C.obj("Spin-off completato con successo!");
+				if (!F$6("atto2Fatto")) {
+					set("atto2Fatto");
+					set("atto2");
+					C.music("boss");
+					await D$1(C, `| Appena Aren tocca la stele, la pietra si spacca in due rivelando un passaggio segreto e una voce che rimbomba nell'abisso.
+??? | «Avete superato la forma, ma conoscete la sostanza?»
+zaira s| Chi ha parlato? Non c'era nessuno qui un secondo fa!
+nives n| Guardate le pareti di cristallo... i nostri riflessi si stanno staccando dalle pareti!
+aren d| Non sono riflessi. Siamo noi... o meglio, quello che temiamo di diventare.`);
+					const r = await C.choose("«Cosa cercate davvero in questo abisso?»", [
+						"«Risposte sul nostro passato»",
+						"«Il potere per cambiare il destino»",
+						"«Solo una via d'uscita»"
+					]);
+					set("sceltaAtto2", r);
+					await D$1(C, [
+						`aren n| Cerchiamo risposte. Chi siamo prima di essere soldati o ladri?\n??? | Le risposte pesano più delle spade.`,
+						`aren d| Vogliamo il potere per non perdere più nessuno.\nzaira t| ...Parla per te, soldatino. Io voglio solo la mia parte di corone.`,
+						`nives n| Solo una via d'uscita. A volte sopravvivere è già abbastanza.\n??? | La via d'uscita richiede un pedaggio.`
+					][r]);
+					await D$1(C, `| Dai cristalli emergono copie oscure del gruppo pronte a scontrarsi con loro!
+nives a| Preparatevi! Vogliono testare la nostra determinazione fino in fondo!`);
+					await C.battle("agguato");
+					await D$1(C, `| Dopo lo scontro feroce, le ombre si dissolvono in polvere di stelle. Al loro posto, sul piedistallo centrale, compare un antico medaglione con cento tacche incise.
+aren n| Il Retaggio dei Cento... Cento vite, cento prove, cento scelte.\nzaira f| E io che pensavo fosse solo una leggenda per non far dormire i bambini.`);
+					C.obj("Tocca nuovamente il braciere e la stele per affrontare il Guardiano Finale");
+					C.save();
+					return;
+				}
+				await C.fade(1, 600);
+				C.music("boss");
+				await C.fade(0, 800);
+				await D$1(C, `| Il soffitto dell'abisso si apre, mostrando un cielo di stelle cadenti. Un'ultima figura imponente si erge a guardia della soglia finale.
+guardiano | «Avete camminato nell'abisso e avete guardato nelle vostre ombre. Siete degni di ereditare il Retaggio.»
+aren n| Chi sei tu in realtà?
+guardiano | Sono l'eco di chi ha suonato la centesima campana prima di te.
+nives d| Allora faremo in modo che questa sia la campana giusta.`);
+				await C.battle("custode");
+				await D$1(C, `| Il guardiano si dissolve con un inchino rispettoso. L'abisso comincia a risplendere di luce calda e dorata.
+aren n| È finita.
+zaira g| E abbiamo fatto tutto questo senza nemmeno un contratto firmato. Voglio il rimborso spese.
+nives f| Andiamo a casa, ragazzi. Abbiamo un mondo da rimettere in sesto.`);
+				C.obj("Spin-off completato: Il Retaggio dei Cento");
 				C.save();
 				chiudi("spinoff");
-				await C.card("Il Retaggio dei Cento", "Hai completato con successo la storia spin-off originale!", 4e3);
+				await C.card("Il Retaggio dei Cento", "Hai completato la campagna spin-off estesa con tutti i colpi di scena!", 5e3);
 				C.theEnd();
 			}
 		};
 	}
 };
-var spinoffStory = {
-	names: {
-		aren: "Aren",
-		nives: "Nives",
-		zaira: "Zaira"
-	},
-	env: () => "miniera",
-	music: () => "boss",
-	noFoes: () => false,
-	intro: async function(W) {
-		addMember("aren", 5);
-		addMember("nives", 5);
-		addMember("zaira", 5);
-		healAll();
-		W.enter("abisso", 18, 18, "up", true);
-		return W.run(async (C) => {
-			C.scene();
-			C.music("boss");
-			await C.fade(0, 1400);
-			await D$1(C, `| Spin-Off Originale: Il Retaggio dei Cento\n| Abisso dei Ricordi - Un piano dimensionale sospeso fuori dal tempo e dallo spazio.
+async function spinoff(W) {
+	addMember("aren", 5);
+	addMember("nives", 5);
+	addMember("zaira", 5);
+	healAll();
+	W.enter("abisso", 18, 18, "up", true);
+	return W.run(async (C) => {
+		C.scene();
+		C.music("boss");
+		await C.fade(0, 1400);
+		await D$1(C, `| Spin-Off Esteso: Il Retaggio dei Cento (Atto I)\n| Abisso dei Ricordi - Un piano dimensionale sospeso fuori dal tempo e dallo spazio.
 aren s| Dove siamo finiti? Questa non è la miniera e non è Ponteluce.
 zaira f| Una sala di cristallo fluttuante. Guarda laggiù: le pareti riflettono ricordi che non abbiamo ancora vissuto.
 nives n| O forse ricordi di qualcun altro che ha cercato questo posto prima di noi. Tenete le armi pronte.`);
-			await D$1(C, `| Al centro della sala c'è un antico braciere blu e, più in alto, una stele di pietra luminosa.
-aren d| Il Retaggio dei Cento ci ha scelti. Muoviti verso il braciere al centro della sala, premi "Azione" (o tocca) per selezionare "Tocca il braciere" e sconfiggere il guardiano, poi esamina la stele.`);
-			C.obj("Avvicinati al braciere al centro e seleziona \"Tocca il braciere\"");
-			C.save();
-		});
-	}
-};
-async function spinoff(W) {
-	return spinoffStory.intro(W);
+		await D$1(C, `| Al centro della sala c'è un antico braciere blu e, più in alto, una stele di pietra luminosa.
+aren d| Il Retaggio dei Cento ha inizio. Avvicinati al braciere al centro, seleziona "Tocca il braciere" per sconfiggere il primo guardiano, poi esamina la stele per svelare i colpi di scena dell'Atto II.`);
+		C.obj("1. Tocca il braciere al centro della sala\n2. Esamina la stele per proseguire");
+		C.save();
+	});
 }
 STORY.spinoff = spinoff;
 // src/data/storie.js
@@ -77556,7 +77585,7 @@ g.quality = () => {
 g.grafica = async () => {
 	if (opts.g3 && !g.m3) try {
 		const { Motore3D } = await __vitePreload(async () => {
-			const { Motore3D } = await import("./motore-BZN0qOuD.js");
+			const { Motore3D } = await import("./motore-CsNZXTOl.js");
 			return { Motore3D };
 		}, []), c = $("#gioco3d");
 		g.m3 = new Motore3D(c, g.atlas, g.r.post);
@@ -77581,7 +77610,7 @@ g.figure = async () => {
 	const A = g.atlas, H = A.sh;
 	if (opts.figure) try {
 		const { animeFrame, ANIME_AX, ANIME_AY, H2 } = await __vitePreload(async () => {
-			const { animeFrame, ANIME_AX, ANIME_AY, H2 } = await import("./anime-D0dOAksx.js");
+			const { animeFrame, ANIME_AX, ANIME_AY, H2 } = await import("./anime-DeZ-EfXT.js");
 			return {
 				animeFrame,
 				ANIME_AX,
