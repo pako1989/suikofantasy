@@ -396,6 +396,7 @@ const S_ = {
       tommaso n| Domani! Domani lo aggiusto! Ma lei si sieda!
       agata n| Non accetta mai. Guarda che divisa. Quella si stira da sola.
       ilaria n| ...Mi siedo.
+      @pose ilaria sit
       | Tommaso taglia il pane. Lo taglia storto: da una parte una fetta da gigante, dall'altra un'ostia. Agata gli prende il coltello e raddrizza.
       tommaso r| Dodici anni! Dodici anni che mi corregge il pane!
       agata r| E dodici anni che lo tagli come un ponte!

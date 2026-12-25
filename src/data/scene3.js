@@ -1,6 +1,7 @@
 // Capitolo 3: dove e quando succedono le scene di story3.js. Qui stanno posizioni, inneschi, abitanti e viaggi.
 import { S } from '../state.js';
 import { T } from '../util.js';
+import { CHARS } from './chars.js';
 import { STORY, D, F, turns, talk, dentro } from './story.js';
 import { PALCHI, SCENE3, GENTE3 } from './story3.js';
 import './maps3.js';
@@ -12,7 +13,7 @@ const fuori = k => dentro(k) && !S.party.includes(k);
 // Un palco: mappa, posto del gruppo, comparse, compagni non in squadra, inquadratura. buio: la dissolvenza la fa la scena
 export const palco = o => async C => {
   await C.fade(1, 350); C.goto(o.map, o.x, o.y, o.dir || 'up'); C.scene(); C.W.ents = C.W.ents.filter(e => !e.foe); C.W.stage.props = C.W.stage.props.filter(p => !/salva|forziere|foglio|cesta/.test(p.k)); if (o.soli) { C.W.hero.hidden = true; for (const e of C.W.ents) if (e.fol) e.hidden = true; } else C.group(o.x, o.y, o.dir || 'up');
-  for (const [l, x, y, d, q] of o.cast || []) C.spawn(l, x, y, d, q); for (const [k, x, y, d] of o.altri || []) if (fuori(k)) C.spawn(k, x, y, d, { compagno: 1 }); if (C.W.get('mela')) for (const e of C.W.ents) if (e.id === 'milo') e.look = 'miloS'; o.prima?.(C);
+  for (const [l, x, y, d, q] of o.cast || []) C.spawn(l, x, y, d, S.storia && CHARS[l] ? { compagno: 1, ...q } : q); for (const [k, x, y, d] of o.altri || []) if (fuori(k)) C.spawn(k, x, y, d, { compagno: 1 }); if (C.W.get('mela')) for (const e of C.W.ents) if (e.id === 'milo') e.look = 'miloS'; o.prima?.(C); { const q = [[o.x, o.y], ...(o.cast || []).map(c => [c[1], c[2]])], [cx, cy] = o.cam || [o.x, o.y - 1.5], v = q.filter(c => Math.abs(c[0] - cx) < 5 && Math.abs(c[1] - cy) < 5); if (v.length) C.W.sgombra(cx, Math.max(...v.map(c => c[1])) + .2, 5.6, 5.5); }
   await C.cam(...(o.cam || [o.x, o.y - 1.5]), 0); if (o.env) C.env(o.env); if (!o.buio) await C.fade(0, 500);
 };
 // Coppie che girano a tempo di valzer attorno a un punto

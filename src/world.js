@@ -130,14 +130,16 @@ export class World {
   tap(x, y) { if (this.lock) { ui.adv?.(); return; } if (this.tg) this.ok(); }
   async openChest(p, id, it, n) { S.chests[id] = 1; p.k = 'forziere1'; p.act = null; Audio.sfx('chest'); give(it, n); ui.toast(`Hai trovato: <b>${ITEMS[it].name}</b>${n > 1 ? ' ×' + n : ''}`); await wait(auto.on ? 0 : 350); }
   savePoint() { healAll(); S.x = this.hero.x / T - .5; S.y = this.hero.y / T - .8; S.dir = 'down'; Audio.sfx('save'); const ok = save('1', 'auto'); ui.toast(ok ? 'Gruppo ristorato. Partita salvata.' : 'Gruppo ristorato. Questo browser non permette di salvare: usa Menu, Salva, Esporta.'); }
+  // Toglie gli alberi che starebbero davanti a una scena raccolta attorno a (x, y), in caselle. Restituisce la funzione che li rimette
+  sgombra(x, y, w = 4.6, h = 5.5) { const st = this.stage, via = st.props.filter(p => /^(albero|pino|secco|autunno|rosa)/.test(p.k) && p.o.nofoot && !p.act && Math.abs(p.x / T - .5 - x) < w && p.y / T - y > .4 && p.y / T - y < h); if (!via.length) return () => {}; st.props = st.props.filter(p => !via.includes(p)); return () => { st.props.push(...via); st.props.sort((a, b) => a.y - b.y); }; }
   // Le conversazioni del riposo: il protagonista e chi parla si siedono attorno al cristallo. Restituisce la funzione che rimette tutti dov'erano
   siediti(chi) {
     const h = this.hero, q = this.stage.props.find(p => p.k === 'salvataggio' && Math.hypot(p.x - h.x, p.y - h.y) < T * 4), X = q ? q.x : h.x, Y = q ? q.y : h.y, prima = new Map(), nuovi = [], presi = [];
     const posti = [[-1.35, .35], [1.35, .35], [-2.5, .8], [2.5, .8], [-1.2, 1.5], [1.2, 1.5], [-2.4, -.5], [2.4, -.5], [0, 1.9], ...Array.from({ length: 48 }, (_, i) => [Math.cos(i * .785 + .4) * (1.2 + (i >> 3) * .5), Math.sin(i * .785 + .4) * (1.2 + (i >> 3) * .5)])].map(([a, b]) => [X + a * T, Y + b * T]);
     const siede = e => { if (!prima.has(e) && !nuovi.includes(e)) prima.set(e, { x: e.x, y: e.y, dir: e.dir, flip: e.flip, a: e.a, pose: e.pose, hidden: e.hidden, path: e.path }); const p = posti.find(p => presi.every(q => Math.hypot(q[0] - p[0], q[1] - p[1]) > T * .9) && this.free(p[0], p[1], e)) || [h.x, h.y + 2]; presi.push(p); Object.assign(e, { x: p[0], y: p[1], dir: 'down', flip: false, a: 1, hidden: false, pose: 'sit', path: null, mv: false, mano: 1 }); };
     const gente = (chi.includes('latta') && !chi.includes('teo') ? [...chi, 'teo'] : chi).filter(id => id !== eroe()).map(id => { let e = this.get(id); if (!e) { e = this.C.spawn(id, 0, 0, 'down', { id }); nuovi.push(e); } return e; });
-    for (const e of this.ents) if (e.fol && !gente.includes(e)) { prima.set(e, { hidden: e.hidden }); e.hidden = true; } const ho = [h.x, h.y]; siede(h); for (const e of gente) siede(e); this.cam.t = [X, Y + T * .4]; this.cam.pan = null; this.cam.x = X; this.cam.y = Y + T * .4;
-    return () => { for (const [e, v] of prima) Object.assign(e, v); for (const e of nuovi) this.C.remove(e.id); h.pose = null; [h.x, h.y] = ho; this.trail = []; this.cam.t = null; this.stage.voce = null; this.snap(); };
+    for (const e of this.ents) if (e.fol && !gente.includes(e)) { prima.set(e, { hidden: e.hidden }); e.hidden = true; } const ho = [h.x, h.y]; siede(h); for (const e of gente) siede(e); const rimetti = this.sgombra(X / T - .5, Y / T); this.cam.t = [X, Y + T * .4]; this.cam.pan = null; this.cam.x = X; this.cam.y = Y + T * .4;
+    return () => { rimetti(); for (const [e, v] of prima) Object.assign(e, v); for (const e of nuovi) this.C.remove(e.id); h.pose = null; [h.x, h.y] = ho; this.trail = []; this.cam.t = null; this.stage.voce = null; this.snap(); };
   }
   // Riposo al cristallo: cura, salva e, se ci sono, propone le conversazioni facoltative
   async camp(C) {

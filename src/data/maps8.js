@@ -12,7 +12,7 @@ Object.assign(MAPS, {
   stazioneT: { name: 'Stazione di Valfredda', theme: 'neve', env: 'neveT', music: 'brina', build: () => stazione(1),
     exits: [], doors: [{ x: 26, y: 9, act: 'sali', l: 'Sali' }], chests: [['mt1', 40.4, 14.6, 'pozione', 2]], save: [12.6, 14.6] },
   stazioneT2: { name: 'Stazione di Valfredda', theme: 'neve', env: 'albaT', music: 'villaggio', build: () => stazione(0), exits: [] },
-  trenoT: { name: 'L\'ultimo treno', theme: 'interno', env: 'trenoT', music: 'lume', build: () => {
+  trenoT: { name: 'L\'ultimo treno', theme: 'interno', env: 'trenoT', fuori: 1, music: 'lume', build: () => {
     const m = new M(93, 13, '#'); for (const [a, b] of Object.values(VAGONI)) m.rect(a, 4, b - a + 1, 6, 'w'); for (const x of [18, 38, 58, 78]) m.rect(x, 6, 2, 2, 'b'); m.rect(20, 6, 18, 2, 'R').rect(41, 5, 16, 4, 'k').rect(80, 4, 11, 6, 'b').rect(84, 10, 3, 2, 'b');
     m.put(...F(5, 12, 23, 28, 33, 43, 48, 53, 63, 68, 73));
     m.put(['casseT', 3.6, 4.6, { id: 'casse' }], ['casseT', 8, 4.6], ['bauleT', 13.4, 4.6, { id: 'baule' }], ['cassa', 16, 4.4], ['cassa', 3, 9], ['barile', 7, 9], ['bauleT', 10.6, 9], ['lanterna', 16.6, 8.6], ['orologioT', 8.6, 3.2, { nofoot: 1 }]);
