@@ -53714,23 +53714,22 @@ Object.assign(ARENAS, {
 * SPDX-License-Identifier: Apache-2.0
 */
 async function spinoff(W) {
-	addMember("aren", 3);
-	addMember("nives", 3);
-	addMember("brando", 3);
+	addMember("aren", 4);
+	addMember("nives", 4);
+	addMember("brando", 4);
 	healAll();
-	W.enter("forte", 12, 20, "down", true);
+	W.enter("rovine", 18, 28, "up", true);
 	return W.run(async (C) => {
 		C.scene();
-		C.music("forte");
-		await C.fade(0, 1200);
-		await D$1(C, `| Forte Falco, prime ore dell'alba. Il vento porta odore di neve e di ferro vecchio.
-aren n| Nives, Brando. Siete sicuri che la capitana abbia detto proprio oggi?
-nives f| Ha detto "se non partite adesso, vi mando Holt a svegliarvi con la tromba".
-brando r| Ho scelto la tromba. Fino a cinque minuti fa. Adesso voto per il bosco.`);
-		await D$1(C, `| Davanti a loro c'è il sentiero che scende verso le antiche rovine dimenticate dalla Compagnia.
-aren d| Il Retaggio dei Cento. Dicono che laggiù nessuno sia mai tornato a mani vuote. O a mani intere.
-nives n| Cominciamo bene. Muoviamoci, prima che il sergente ci ripensi.`);
-		C.obj("Raggiungi le rovine nascoste oltre il Forte Falco");
+		C.music("rovine");
+		await C.fade(0, 1400);
+		await D$1(C, `| Spin-Off: Il Retaggio dei Cento\n| Oltre il confine delle mappe conosciute, nelle profondità delle Rovine Senza Nome.
+aren n| Nessuna traccia di sentiero. Solo pietra antica e questo strano ronzio nell'aria.
+nives f| Più che un ronzio, sembra che la pietra stia contando i nostri passi.
+brando r| L'importante è che conti anche le uscite. Se ci perdiamo, io mi fermo a cucinare le radici.`);
+		await D$1(C, `| Sulla parete di fronte, tre antichi piedistalli brillano di una luce fioca, mentre la porta principale è sigillata da meccanismi sconosciuti.
+aren d| Il Retaggio dei Cento ci attende. Dobbiamo attivare i tre sigilli ed esplorare il santuario prima che la guarnigione imperiale si accorga della nostra presenza.`);
+		C.obj("Esamina i piedistalli nelle rovine e apri il portale segreto");
 		C.save();
 	});
 }
@@ -77430,7 +77429,7 @@ g.quality = () => {
 g.grafica = async () => {
 	if (opts.g3 && !g.m3) try {
 		const { Motore3D } = await __vitePreload(async () => {
-			const { Motore3D } = await import("./motore-M0dR3ewM.js");
+			const { Motore3D } = await import("./motore-1q7BeI0w.js");
 			return { Motore3D };
 		}, []), c = $("#gioco3d");
 		g.m3 = new Motore3D(c, g.atlas, g.r.post);
@@ -77455,7 +77454,7 @@ g.figure = async () => {
 	const A = g.atlas, H = A.sh;
 	if (opts.figure) try {
 		const { animeFrame, ANIME_AX, ANIME_AY, H2 } = await __vitePreload(async () => {
-			const { animeFrame, ANIME_AX, ANIME_AY, H2 } = await import("./anime-VgUFWPeQ.js");
+			const { animeFrame, ANIME_AX, ANIME_AY, H2 } = await import("./anime-CzwPoKnV.js");
 			return {
 				animeFrame,
 				ANIME_AX,
