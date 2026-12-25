@@ -219,9 +219,9 @@ async function kasimirArrivo(C) {
 }
 // --- Festa delle lanterne ---
 async function seraInizio(C) {
-  set('seraVista'); C.scene(); C.music('festa'); C.cam(25, 17.4, 0); C.group(14, 16, 'down'); const i = C.W.get('ione'), gia = C.W.ents.filter(e => !e.fol && !e.ospite && !e.hidden && (S.party.includes(e.look) || e.look === 'teo')); if (i) i.hidden = true; for (const e of gia) e.hidden = true; const tmp = C.spawn('ione', 12.6, 16, 'down', { id: 'ioneT' }); void tmp; await C.fade(0, 900); await C.cam(14, 16.6, 4200);
+  set('seraVista'); C.scene(); C.music('festa'); C.cam(25, 17.4, 0); C.group(14, 16, 'down'); const i = C.W.get('ione'), gia = C.W.ents.filter(e => e !== C.W.hero && !e.fol && !e.ospite && !e.hidden && (S.party.includes(e.look) || e.look === 'teo')); if (i) i.hidden = true; for (const e of gia) e.hidden = true; const tmp = C.spawn('ione', 12.6, 16, 'down', { id: 'ioneT' }); void tmp; await C.fade(0, 900); await C.cam(14, 16.6, 4200);
   await D(C, `minatore r| Eccoli! Il ragazzo è salvo! E stasera è la Festa delle Lanterne! Se qualcuno lavora lo denuncio!\nbrando f| Vedi, è per questo che si combatte. Per le salsicce.\n@face ioneT right\nione n| Quante luci.\naren n| Ti piacciono?\nione f| Non lo so ancora. Di solito non arrivo fino a qui.\nnives n| Resti con noi finché non sappiamo chi sei. E mangi. In quest'ordine, o al contrario.`, { ione: {} });
-  C.remove('ioneT'); if (i) i.hidden = false; await C.join('ione', Math.max(5, S.roster.aren.lv)); S.party = S.party.filter(p => p === 'aren'); set('gruppoFesta'); C.W.followers(); for (const e of gia) if (e !== C.W.hero) e.hidden = false; for (const id of Object.keys(S.roster)) if (id !== 'aren' && S.party.length < 1) S.party.push(id); C.heal(); C.obj('Goditi la festa e parla con i compagni. Poi raggiungi Ione sul ponte'); C.save();
+  C.remove('ioneT'); if (i) i.hidden = false; await C.join('ione', Math.max(5, S.roster.aren.lv)); S.party = S.party.filter(p => p === 'aren'); set('gruppoFesta'); C.W.followers(); for (const e of gia) e.hidden = false; for (const id of Object.keys(S.roster)) if (id !== 'aren' && S.party.length < 1) S.party.push(id); C.heal(); C.obj('Goditi la festa e parla con i compagni. Poi raggiungi Ione sul ponte'); C.save();
 }
 const una = (k) => { if (!F(k)) { set(k); set('chiacchiere', (S.flags.chiacchiere || 0) + 1); } };
 async function nivesFesta(C) {

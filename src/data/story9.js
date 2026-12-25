@@ -247,8 +247,10 @@ export const DOMANDE = {
     donna f| Mio figlio. Ha undici giorni.
     ioneT s| Lo ha fatto lei?
     donna r| Con un certo aiuto.
+    @pose ioneT sit
     | Ione si china. Il bambino le afferra un dito e non lo molla. Lei resta piegata così per un quarto d'ora, per educazione.
-    ioneT c| Aren. Mi tiene.`,
+    ioneT c| Aren. Mi tiene.
+    @wait 500 ; pose ioneT -`,
   minatore: `ioneT n| Che cosa cerca, sotto?
     minatore n| Ferro. Rame. Ogni tanto il pranzo, se mi cade.
     ioneT n| E sopra che cosa cerca?
@@ -277,6 +279,7 @@ export async function pane(C) {
     | Ione si tira giù le maniche. Si soffia sulle dita.
     nivesU n| Hai freddo? È maggio.
     ioneT n| Un pochino. Passa.`, resta: `@walk arenG 8 9.6 70 ; sfx door
+    @pose ioneT sit
     | La trova seduta sul terzo gradino della locanda. Non piange. Sta provando a capire che cosa le fa male.
     arenG t| Scusa. Ridevo del pane.
     ioneT n| Il pane l'ho fatto io.
@@ -613,7 +616,10 @@ export async function alba(C) {
     arenP n| Come ti chiami?
     fanteV n| Non mi ricordo.
     ioneP c| ...
-    | Ione si è appoggiata al muro. Nessuno l'ha colpita. Si guarda le mani, poi le nasconde.`, resta: `| Lo trascinano dietro le case, sotto i dardi di due eserciti. Nives lavora in ginocchio, con le forbici fra i denti.
+    | Ione si è appoggiata al muro. Nessuno l'ha colpita. Si guarda le mani, poi le nasconde.`, resta: `| Lo trascinano dietro le case, sotto i dardi di due eserciti.
+    @passo nivesP recluta 9 90
+    @pose nivesP sit
+    | Nives lavora in ginocchio, con le forbici fra i denti.
     nivesP n| La gamba la tiene. Come ti chiami?
     fanteV c| Non... non mi ricordo.
     nivesP n| Te lo ricorderai. Stringi questa. È la mano di un cuoco, puoi stringere forte.` });
