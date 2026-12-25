@@ -155,7 +155,7 @@ async function vostrad(C) {
     | Il segno sulla mano di Aren pulsa, una volta sola.
     saya n| Il maestro diceva: «La spada è una domanda.» Non mi ha mai detto quale. Vorrei saperlo. È scomodo combattere così.`);
   const r = await C.choose('Saya ti guarda negli occhi, senza battere le palpebre, per un tempo quasi scortese.', ['«Anch\'io sento una campana. La sogno.»', '«E se il tuo maestro non volesse essere trovato?»', '«La domanda magari è: hai mangiato?»']); set('sayaScelta', r);
-  await D(C, [`| Lei fa un passo indietro. Non per paura. Per guardarlo meglio.\nsaya s| Allora andiamo nella stessa direzione. È raro. Di solito le direzioni sono molte.`, `saya n| Ci ho pensato. Allora lo trovo, mi inchino e me ne vado.\nsaya t| Ma prima finisco il riso con lui. L'ha lasciato a metà.`, `| Saya riflette. Riflette davvero.\nsaya n| No. Da due giorni.\nsaya f| È una domanda molto buona. Forse è quella.`][r]);
+  await D(C, [`@passo saya aren -1\n| Lei fa un passo indietro. Non per paura. Per guardarlo meglio.\nsaya s| Allora andiamo nella stessa direzione. È raro. Di solito le direzioni sono molte.`, `saya n| Ci ho pensato. Allora lo trovo, mi inchino e me ne vado.\nsaya t| Ma prima finisco il riso con lui. L'ha lasciato a metà.`, `| Saya riflette. Riflette davvero.\nsaya n| No. Da due giorni.\nsaya f| È una domanda molto buona. Forse è quella.`][r]);
   C.sfx('incontro'); await D(C, `dragoK a| Rinforzi! La straniera e quegli altri! In nome dell'Inquisizione!
     saya n| Vi chiedo scusa in anticipo.
     aren g| A noi o a loro?
@@ -278,9 +278,9 @@ async function altariva(C) {
     amalia c| È un'ottima parte. È quella che faccio da ventidue anni.`);
   const r = await C.choose('Amalia si guarda allo specchio, con metà trucco addosso e metà no.', ['«Allora questa volta cambi il finale.»', '«Venga con noi. Da attrice, non da principessa.»', '«Lei cosa vorrebbe dire, davvero, quella sera?»']); set('amaliaScelta', r);
   await D(C, [`amalia n| Il pubblico odia quando si cambia il finale.\naren n| Il pubblico di solito sono loro.\namalia r| Ah! Questa la rubo.`, `amalia s| ...Sa che nessuno mi aveva mai scritturata? Il teatro l'ho comprato.\namalia f| Accetto. Voglio il nome in piccolo.`, `| È una domanda semplice. Lei apre la bocca, pronta, e non le viene nessuna battuta.\namalia t| Non lo so. Che imbarazzo. Me lo sta chiedendo e non lo so.\namalia d| Mi dia tempo fino al ballo.`][r]);
-  C.sfx('door'); await D(C, `valletto n| Altezza. La signora Corsaro è preoccupata per la vostra salute. Abbiamo una carrozza. È molto confortevole. Si chiude da fuori.
+  C.sfx('door'); C.spawn('valletto', 29.6, 11, 'up', { solid: 0 }); await C.walk('valletto', 28.8, 8.6, 62); C.face('valletto', 'left'); C.face('amalia', 'right'); await D(C, `valletto n| Altezza. La signora Corsaro è preoccupata per la vostra salute. Abbiamo una carrozza. È molto confortevole. Si chiude da fuori.
     amalia n| Ecco, vedete? I dialoghi della vita vera sono scritti malissimo.
-    amalia d| Bastiano! Luci!`); set('amalia'); await unisci(C, 'amalia'); await C.battle('teatro1'); await D(C, `impresario r| Magnifico! Il combattimento sembrava vero! Lo teniamo?`); C.obj('Trova chi si esibirà al Palazzo dei Cento Specchi'); C.save();
+    amalia d| Bastiano! Luci!`); set('amalia'); await unisci(C, 'amalia'); C.remove('valletto'); await C.battle('teatro1'); C.spawn('impresario', 29.6, 11, 'up', { solid: 0 }); await C.fade(0, 400); await C.walk('impresario', 28.8, 8.4, 70); C.face('impresario', 'left'); await D(C, `impresario r| Magnifico! Il combattimento sembrava vero! Lo teniamo?`); C.obj('Trova chi si esibirà al Palazzo dei Cento Specchi'); C.save();
 }
 // ---------------------------------------------------------------- 9. Milo e Mela
 async function circo(C) {
@@ -397,11 +397,12 @@ async function maestro(C) {
     nives t| Sapeva che stava dimenticando. Ha provato a tenerne almeno uno.
     jun n| È il suo? È un bel nome. L'ho letto ogni mattina. Non sapevo più di chi fosse, ma mi faceva alzare.`);
   const r = await C.choose('Saya tiene la lista con tutte e due le mani.', ['«Chi gli ha fatto questo la pagherà.»', '«Lui ha insegnato a te. Adesso tocca a te.»']); set('junScelta', r);
-  await D(C, r === 0 ? `saya n| Lei è arrabbiato al posto mio. È gentile.\nsaya d| Ma prima mi serve una scodella di riso.` : `| Saya resta immobile. Poi, lentamente, si siede sul pavimento di fronte al vecchio, con la schiena dritta.\nsaya n| Buonasera. Mi chiamo Saya. Domani mattina le insegno a stare in piedi. È facile. La terra non scappa.\njun f| Mi piace. L'ha inventata lei?\nsaya t| No. Me l'ha detta una persona bravissima.`);
+  await D(C, r === 0 ? `saya n| Lei è arrabbiato al posto mio. È gentile.\nsaya d| Ma prima mi serve una scodella di riso.` : `@passo saya jun 1.5\n@pose saya sit\n| Saya resta immobile. Poi, lentamente, si siede sul pavimento di fronte al vecchio, con la schiena dritta.\nsaya n| Buonasera. Mi chiamo Saya. Domani mattina le insegno a stare in piedi. È facile. La terra non scappa.\njun f| Mi piace. L'ha inventata lei?\nsaya t| No. Me l'ha detta una persona bravissima.`);
   await D(C, `jun n| Signorina Saya. L'uomo che mi ha messo qui... dietro questa porta tiene uno specchio. Uno solo. Tutti gli altri mostrano qualcosa. Quello no.
     jun c| Mi ha detto: «Quello è per quando avrò finito.»
     | Dietro la porta, in una stanza vuota, c'è una cornice alta due volte un uomo. Dentro, niente. Neanche la stanza. Sul bordo, incise a mano, ci sono delle tacche a gruppi di nove.
     aren s| Le ho già viste. Sul medaglione di Celeste.
+    @pose saya -
     | Undici rintocchi e mezzo. Manca poco.`); set('jun'); C.give('listaJ'); C.obj('È quasi mezzanotte: torna nel salone degli specchi'); C.save();
 }
 // ---------------------------------------------------------------- 13. Mezzanotte
@@ -524,6 +525,7 @@ async function ninna(C) {
     nives n| Si sieda.
     ilaria n| Non serve.
     nives a| Ho detto: si sieda. Io la odio. Ma quella scheggia era per lui. L'ho vista mettersi in mezzo. Quindi si siede.
+    @pose ilaria sit
     | Ilaria si siede. Nives lavora senza dolcezza e senza sbagliare un punto.
     aren n| Tu te lo ricordi. L'uomo con la maschera.
     ilaria n| Io mi ricordo tutto. È il mio problema.
@@ -540,7 +542,8 @@ async function ninna(C) {
     ilaria t| Me la cantava mia madre.
     ione f| È bella. È strano, però.
     ione n| L'ho inventata io. L'altra notte, sulla nave. Non l'ho ancora fatta sentire a nessuno.`);
-  C.music(null); await C.wait(1200); await D(C, `| Ilaria si alza. Prende la maschera rotta. Il suo viso è quello di chi ha appena lasciato cadere una cosa portata in braccio per tutta la vita.
+  C.music(null); await C.wait(1200); await D(C, `@pose ilaria -
+    | Ilaria si alza. Prende la maschera rotta. Il suo viso è quello di chi ha appena lasciato cadere una cosa portata in braccio per tutta la vita.
     aren s| Capitana?
     ilaria c| Stringi la sciarpa, Aren.
     | Una barca, un remo, il buio. Quando Aren si volta, Ione sta ancora fissando il punto dove c'era la capitana. Canticchia piano, come per controllare qualcosa.`); await C.fade(1, 1200); await finale3(C);
