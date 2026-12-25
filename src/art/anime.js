@@ -2,7 +2,7 @@
 // Le misure sono in mezzi pixel d'arte: H2 = 2 punti per ogni pixel del mondo. Le schede aspetto sono le stesse degli altri sprite.
 import { Pix } from './pixel.js';
 import { ramp } from '../util.js';
-import { weapon, siedi } from './characters.js';
+import { weapon, siedi, coperta } from './characters.js';
 const W = 144, H = 128, CX = 72, FY = 118;
 export const H2 = 2, ANIME_AX = CX, ANIME_AY = FY;
 // Le armi sono quelle di sempre, ingrandite z volte attorno all'impugnatura
@@ -79,6 +79,7 @@ export function disegnaAnime(L, dir, pose = {}) {
   if (side) { const f = AP ? A2(AP[0]) : m ? [l * 8, lung - 2.4] : [-1, lung], ax = tx - 2.4; if (act === 'front') arma(p, L.weapon, ax + f[0] + 2, sh + f[1] + 1.4, pose.w, L.wcol, 1.9); braccio(ax, f[0], f[1], .04, -1); pads(ax, 1); }
   else for (const s of [-1, 1]) { const f = AP ? A2(AP[s < 0 ? 0 : 1]) : [m ? (l * s > 0 ? -.6 : 2) : 2.2, lung - (l * s > 0 ? 3.4 : 0)], x = tx + s * (bw + .3); braccio(x, f[0] * s, f[1], s > 0 ? -.12 : 0, s); pads(x, s); }
   // --- collo, colletto, sciarpa
+  if (pose.spento) coperta(p, tx, spalla - 1, terra - 3, 2);
   if (L.robot) { robot(p, hx + (pose.spento ? 2 : 0), hy + (pose.spento ? 8 : 2), dir, L, pose.spento); p.outline(.3, .8); return p; }
   p.cap(hx - (side ? 1.6 : 0), hy + 10, tx + (side ? .6 : 0), spalla + 1, fem ? 2.5 : 3.1, skin, { b: -.32 });
   if (L.cape) { p.poly([[tx - bw + 1, spalla + 3], [tx - 5, spalla - 3.6], [tx + 5, spalla - 3.6], [tx + bw - 1, spalla + 3], [tx + 4, spalla + 3], [cx, spalla + (up ? 4 : -1)], [tx - 4, spalla + 3]], L.cape, { bulge: .5, b: .05 }); if (!up && !L.mask) p.ell(cx - (side ? 0 : 4), spalla + 1.6, 1.3, 1.3, '#f0c860'); }
