@@ -361,7 +361,7 @@ const S_ = {
       aren n| L'ho spostato!
       ilaria n| L'altro.
       aren g| Ah. Ne ho due. Mi confondo.`);
-    const r = await C.choose('Aren si siede nella neve, senza fiato. «Lei da chi ha imparato?»', ['«Da uno che cadeva sempre.»', '«Da sola.»', '«Sei tu che imparerai da me.»']);
+    C.pose('aren', 'sit'); const r = await C.choose('Aren si siede nella neve, senza fiato. «Lei da chi ha imparato?»', ['«Da uno che cadeva sempre.»', '«Da sola.»', '«Sei tu che imparerai da me.»']);
     await D(C, [`aren n| E perché cadeva?\nilaria n| Metteva il piede sinistro un dito troppo avanti.\naren r| Allora era un cretino come me!\nilaria f| ...Preciso.`, `aren t| Dev'essere stato brutto.\nilaria n| Ci si abitua.\naren n| No. Non credo. Credo che ci si metta uno sopra, come con i buchi nei muri.`, `aren s| Be'... sì. È quello che stiamo facendo.\nilaria c| Sì. Scusa. Mi era venuto al contrario.`][r]);
     await D(C, `aren n| Capitana, posso chiederle una cosa? Lei che sa tutto. Come si fa a fare il padre?
       | La spada le scivola di mano. Finisce nella neve senza rumore.
@@ -371,7 +371,9 @@ const S_ = {
       ilaria n| Si aggiustano gli spifferi. Si mette la sciarpa a qualcun altro, quando fa freddo, e si dice che è per farla riposare. Si sbaglia il nome delle stelle. Si torna per cena.
       aren n| Tutto qui?
       ilaria t| È moltissimo, Aren.
-      | Lui annuisce, serio, come quando prende appunti. Poi si alza, e il piede sinistro è al posto giusto.`); ricordo(C, 'piede'); C.give('spillaF');
+      | Lui annuisce, serio, come quando prende appunti.
+      @pose aren -
+      | Poi si alza, e il piede sinistro è al posto giusto.`); ricordo(C, 'piede'); C.give('spillaF');
   },
   async lina(C) {
     await D(C, `| Ponteluce, il muretto del pozzo. Lina sta disegnando quadratini. Pico li colora con una rapa.
@@ -785,7 +787,9 @@ export async function forte2(C) {
     ilaria n| Ci sei andato vicino.
     arenS n| Quanto vicino?
     ilaria n| Un dito.
-    | Lui si guarda il piede sinistro. Lo sposta. Poi inciampa nella sciarpa e finisce seduto, e ride così forte che dalle cucine si affaccia qualcuno.
+    | Lui si guarda il piede sinistro. Lo sposta. Poi inciampa nella sciarpa.
+    @pose arenS sit ; shake .2 ; emote cuoco !
+    | Finisce seduto, e ride così forte che dalle cucine si affaccia qualcuno.
     | È stupido, insegnare a camminare a proprio padre. È la cosa che le viene meglio.`);
   set('lezione'); await C.fade(1, 1400); await decisione(C);
 }

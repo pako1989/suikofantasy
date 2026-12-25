@@ -84,10 +84,12 @@ export const SALUTI = {
   },
   async duilio(C) {
     await D(C, `emma n| Biglietto, prego.
+      @pose duilio - ; emote duilio !
       | Il soldato salta in piedi e batte la testa contro il portabagagli.
       duilio s| Signorsì! Cioè, signora! Cioè... ecco.
       emma n| Cima Brina. Rientra al reparto?
       duilio n| Sì. Finita la licenza. Non vedo l'ora.
+      @pose duilio sit
       | Lo dice guardando la porta. È seduto nell'unico posto rivolto all'indietro.
       emma n| Se vuole, di là ci sono sedili nel senso di marcia.
       duilio n| Sto bene così. Mi piace vedere da dove vengo.`); prendi(C, 'duilio');
@@ -251,6 +253,7 @@ const CROLLI = {
     await D(C, `emma n| È una bella giacca. A quadri.
       duilio s| ...
       emma n| Il cartellino dice Valfredda, ieri. Al reparto le danno la divisa. Perché ha comprato una giacca?
+      @pose duilio sit
       | Il soldato si siede. Diciannove anni, e si siede come uno di settanta.
       duilio t| A ottobre, al confine, di notte, si è mossa un'ombra. Io ho una mira eccellente. Me l'hanno sempre detto tutti: Ferri, tu hai una mira eccellente.
       duilio t| Era un ragazzo con un sacco di zucchero. Contrabbando. Di zucchero.
@@ -288,6 +291,8 @@ const CROLLI = {
       agataT n| Anch'io. Per questo ho girato la valvola.
       emma s| Quale valvola?
       agataT f| Quella rossa, sotto il finestrino. Alle undici e mezza. Per fermare il treno.
+      @pose emma sit ; wait 700
+      @pose emma -
       | Emma si china, guarda, si rialza.
       emma n| Contessa, questo è il termosifone.
       agataT n| ...Ecco perché fa così freddo.`);

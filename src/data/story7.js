@@ -49,7 +49,7 @@ export async function scrigno(C) {
     | Dentro lo scrigno c'è un biglietto. «Vuoto dal dodici marzo. Mi scuso per il disturbo. A. Bragadin, conte.»
     zaira s| ...Come, scusi?
     conteZ n| C'è scritto qualcosa anche dietro.
-    @emote zaira ! ; face zaira right
+    @arriva conteZ 30.4 9.6 left ; pose conteZ sit ; emote zaira ! ; face zaira right ; cam 29.2 8.6 900
     | In un angolo c'è un vecchio seduto per terra, con il cappotto addosso. Non è seduto per terra per umiltà. È che non ci sono sedie.
     conteZ n| La prego, si accomodi. È un modo di dire.
     zaira n| Il conte è lei.
@@ -607,7 +607,7 @@ async function caveau(C) {
 
 // ================================================================ 5. Sull'acqua
 async function barca(C) {
-  await C.wait(900); await palco(C, 'barca'); C.music('triste'); await C.fade(0, 1600);
+  await C.wait(900); await palco(C, 'barca'); C.pose('zaira', 'sit'); C.music('triste'); await C.fade(0, 1600);
   await D(C, `| Le tre di notte. Una gondola in mezzo al canale grande, senza lanterne. Il magazzino delle maschere brucia, laggiù. L'hanno trovato in dieci minuti.
     | Per un pezzo si sente solo il remo.
     ortensia n| Nino.
@@ -651,13 +651,14 @@ async function barca(C) {
     nino n| ...E i barconi. Ogni notte, dal Monte al molo.
     anselmo n| All'alba i carri vanno in mare, a bruciare. Lo sanno tutti. Nessuno conta le barche che tornano.
     ortensia n| Solo che non bruciano. Girano dietro il faro e se ne vanno a farsi vendere altrove.
+    @pose zaira - ; shake .3
     | Zaira si alza in piedi. La gondola protesta. Nino chiude gli occhi.
     zaira n| Quando esce il primo carro?
     pia n| Fra tre ore.`);
   await pane(C);
 }
 async function pane(C) {
-  C.music('ninna'); await D(C, `| Anselmo fruga nella borsa. È rimasto un pane solo, bagnato da una parte. Tira fuori il righello, poi guarda Zaira.
+  C.music('ninna'); C.pose('zaira', 'sit'); await D(C, `| Anselmo fruga nella borsa. È rimasto un pane solo, bagnato da una parte. Tira fuori il righello, poi guarda Zaira.
     anselmo n| Prima ci dica cosa c'è, là dentro, di suo.
     zaira n| Niente. Io non impegno niente.
     anselmo n| L'ho vista leggere quel cartellino.`);
@@ -844,7 +845,7 @@ async function strada(C) {
   await C.fade(1, 1800); await C.card('Qualche settimana dopo', 'Ponteluce, giorno di fiera', 3800); await piazza(C);
 }
 async function piazza(C) {
-  await palco(C, 'piazza'); C.music('villaggio'); await C.fade(0, 1400);
+  await palco(C, 'piazza'); C.pose('zaira', 'sit'); C.music('villaggio'); await C.fade(0, 1400);
   await D(C, `| Un paese piccolo, un ponte, una locanda storta. Un buon posto per starci fino a mercoledì.
     bimbo n| Zia, il pane?
     zaira n| Non chiamarmi zia. E aspetta. Si aspetta che ci siano tutti.
@@ -855,7 +856,9 @@ async function piazza(C) {
     @wait 600
     | Nessun singhiozzo. È questo il problema, con lei.
     bimbo n| E domani?
-    | Domani il pane costa dodici corone. In tasca ne ha tre. Zaira si alza, si sgranchisce le dita, guarda la piazza come si guarda una vetrina.
+    | Domani il pane costa dodici corone. In tasca ne ha tre.
+    @pose zaira -
+    | Zaira si alza, si sgranchisce le dita, guarda la piazza come si guarda una vetrina.
     zaira n| Domani si trova. Il pane si trova sempre.
     @cam 25 19 2600 ; walk aren 23.6 18.4 34 ; walk contadino 21.6 17.8 34 ; walk donna 22.4 19 34
     | Dal ponte sta arrivando della gente. Un carrettiere, due comari, un soldatino con una sciarpa rossa, la faccia da bravo ragazzo e la borsa chiusa male.

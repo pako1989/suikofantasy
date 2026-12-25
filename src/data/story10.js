@@ -132,7 +132,7 @@ export const RADUNO = {
       tarcisio c| Lo saprà lui.`); set('r_tarcisio');
   },
   async nanni(C) {
-    await D(C, `| Il fuochista dorme seduto, con la faccia verso la stufa.
+    C.pose('nanni', 'sit'); await D(C, `| Il fuochista dorme seduto, con la faccia verso la stufa.
       dragan n| Nanni! NANNI!... No, aspetta. Io non grido.
       | Il capitano batte due volte le nocche sulla ghisa. Il vecchio apre gli occhi di colpo.
       nanni n| Questa stufa ha il tiraggio sporco.
@@ -141,6 +141,7 @@ export const RADUNO = {
       | Nanni non sente niente e nessuno, dallo scoppio di una caldaia. Però le stufe le sente. Dice che la gente parla meno chiaro.
       | Il capitano disegna una nave nella cenere. Poi una nuvola. Poi ci ripensa, e fa la nuvola molto più grande.
       nanni n| Ah. La signora.
+      @pose nanni -
       | Si alza, si infila i guanti, e dà una pacca alla stufa, come a un cane che resta a casa.`); set('r_nanni');
   },
 };
@@ -251,6 +252,7 @@ export async function zefira(C) {
     zefira n| Mi hai mandato un piccione dipinto. Cantava bene, però.
     dragan n| Ho bisogno di tela e di pece, Zefira. E ho otto corone.
     zefira n| Le corone le ho già. Mi mancano le storie. Qui sopra ci conosciamo tutti, e le abbiamo sentite tutte.
+    @pose zefira -
     | Si alza. La gente per terra si dà di gomito.
     zefira d| Una gara, come una volta. Chi racconta meglio vince. Se vinci, ti riparo la nave. Se perdi, mi tieni il mercato per un anno.
     bice n| Capitano, no.
@@ -341,8 +343,10 @@ async function notte(C) {
     bice d| Sotto la chiglia! Si sono attaccate sotto la chiglia!`);
   await C.battle('notteD'); C.music('lama');
   await D(C, `@sfx smash ; shake 1.1 ; wait 300
+    @pose gegio sit
     | Un colpo secco. Gegio finisce seduto per terra, con un pezzo di timone in mano.
     gegio s| Capitano. Si è rotto un raggio.
+    @pose gegio -
     bice n| Quello di sinistra. Quello che tiene.
     nanni n| La sinistra si è spenta.
     @wait 400
@@ -689,6 +693,7 @@ async function conto(C) {
     gegio d| No, capitano. ${passato('relitto') ? 'L\'ho già sentita, questa. L\'ho letta in un diario.' : 'Ci sposiamo domenica prossima. O quella dopo. Siamo in sei e scendiamo in sei.'}
     tarcisio n| Io senza cucina non vado da nessuna parte.
     nanni n| Eh.
+    @pose nanni sit
     | Nanni non ha sentito niente. Ha guardato le facce, e si è seduto davanti alla stufa di destra.
     livia d| Ci sarà un altro modo. Ci pensiamo tutti insieme. C'è sempre un altro modo.
     bice n| Undici anni che la seguo, capitano. Se vuole che scenda, me lo deve ordinare. E lei non sa come si fa.
