@@ -12,7 +12,7 @@ export const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 export const ui = {
   root, hud: null, adv: null, busy: false, log: [], vicini: [],
   init() {
-    const h = this.hud = el('div', '#hud', '', root); this.pad = el('div', '#pad', '<i></i>', h); this.ob = el('div', '#ob win', '', h); this.bmenu = el('button', '#bmenu win', '<svg viewBox="0 0 24 24" fill="none" stroke="#e8c477" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>', h); this.bmenu.setAttribute('aria-label', 'Menu'); this.act = el('button', '#act win', 'Azione', h); this.hint = el('div', '#hint win hide', '', h); this.toasts = el('div', '#toasts', '', root); h.classList.add('hide');
+    const h = this.hud = el('div', '#hud', '', root); this.pad = el('div', '#pad', '<i></i>', h); this.ob = el('div', '#ob win', '', h); this.bmenu = el('button', '#bmenu win', '<svg viewBox="0 0 24 24" fill="none" stroke="#e8c477" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>', h); this.bmenu.setAttribute('aria-label', 'Menu'); this.bcura = el('button', '#bcura win hide', '<svg viewBox="0 0 24 24" fill="#ff8f8a" stroke="#ffd9c4" stroke-width="1.4"><path d="M12 20.5S3.5 15.4 3.5 9.3A4.6 4.6 0 0 1 12 6.8a4.6 4.6 0 0 1 8.5 2.5c0 6.1-8.5 11.2-8.5 11.2z"/></svg><span>Cura</span>', h); this.act = el('button', '#act win', 'Azione', h); this.hint = el('div', '#hint win hide', '', h); this.toasts = el('div', '#toasts', '', root); h.classList.add('hide');
   },
   showHud(v) { this.hud.classList.toggle('hide', !v); }, bars(v) { root.classList.toggle('bars', v); },
   objective(t) { this.ob.innerHTML = t ? `<b>Obiettivo</b>${esc(t)}` : ''; this.ob.classList.toggle('hide', !t); },

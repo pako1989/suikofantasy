@@ -34,6 +34,8 @@ export function siedi(p, L, x, y, f, u, r, panca) {
   }
   if (L.apron) p.poly([[x - 4 * u, y - 2 * u], [x + 4 * u, y - 2 * u], [x + 5.4 * u, f - 3 * u], [x, f - 1.8 * u], [x - 5.4 * u, f - 3 * u]], L.apron, { bulge: .45 });
 }
+// La coperta a quadri sulle spalle dell'automa spento
+export const coperta = (p, x, y, f, u) => { const q = (X, Y) => (Math.floor(X / (3 * u)) % 2 ? -.2 : 0) + (Math.floor(Y / (3 * u)) % 2 ? -.2 : .08); for (const s of [-1, 1]) p.poly([[x + s * 1 * u, y], [x + s * 6 * u, y], [x + s * 10.5 * u, y + 4 * u], [x + s * 11.4 * u, f - 1.6 * u], [x + s * 6.4 * u, f - .6 * u], [x + s * 4.6 * u, y + 5 * u]], '#b04a44', { bulge: .5, b: .05, k: q }); };
 const scuro = c => ramp(c)[1], chiaro = c => ramp(c)[3];
 export function drawChar(L, dir, pose = {}) {
   const p = new Pix(W, H); const { l = 0, b = 0, act } = pose;
@@ -106,6 +108,7 @@ export function drawChar(L, dir, pose = {}) {
   if (!L.robot) p.cap(hx - (side ? .6 : 0), hy + 5, tx, ty - 6, 1.9, skin, { b: -.4 });
   if (L.cape) { p.poly([[tx - bw + .6, ty - 5], [tx - 3.4, ty - 7.8], [tx + 3.4, ty - 7.8], [tx + bw - .6, ty - 5], [tx + (side ? 1 : 3), ty - 4.4], [tx, ty - (up ? 4 : 6)], [tx - 3, ty - 4.4]], L.cape, { bulge: .5, b: .06 }); if (giu && !L.mask) p.dots([[tx - 4, ty - 5], [tx + 3, ty - 5]], '#f0c860'); }
   else if (!L.scarf && !L.robe) { const c = L.collo || (L.shirt && !up ? L.shirt : coat); p.poly([[tx - 3.6, ty - 5], [tx - 3, ty - 7.8], [tx + 3, ty - 7.8], [tx + 3.6, ty - 5]], c, { bulge: .6, b: .08 }); if (giu && !L.collo) p.dots([[tx - 1, ty - 7], [tx, ty - 7]], scuro(skin)); }
+  if (pose.spento) coperta(p, tx, ty - 7, FY - 2, 1);
   if (L.robot) { robotHead(p, hx + (pose.spento ? 1 : 0), hy + (pose.spento ? 3 : 0), dir, L, pose.spento); p.outline(); return p; }
   if (L.scarf) { const m = Math.abs(l); if (!giu) { p.cap(tx - 3.4, ty - 6, tx - 8 - m, ty - 5 + l, 1.6, L.scarf, { r2: 1.8 }); p.cap(tx - 8 - m, ty - 5 + l, tx - 12 - m * 1.6, ty - 2 - l, 1.7, L.scarf, { r2: 1, b: -.1 }); } else { p.cap(tx + 3, ty - 5, tx + 4 + l * .6, ty - .4, 1.7, L.scarf); p.cap(tx + 4 + l * .6, ty - .4, tx + 3.4 + l, ty + 3.6, 1.7, L.scarf, { r2: 1.4, b: -.08 }); p.dots([[tx + 2, ty + 4], [tx + 4, ty + 4]], ramp(L.scarf)[3]); } p.ell(tx, ty - 6.4, 5.4, 2.6, L.scarf); for (let i = -3; i <= 3; i++) p.dot(tx + i, ty - 6 + (Math.abs(i) < 2 ? 1 : 0), scuro(L.scarf)); }
   // testa: fronte tonda e mento affusolato, di lato naso e mascella
