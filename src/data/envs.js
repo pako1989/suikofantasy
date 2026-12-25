@@ -4,6 +4,7 @@ export const ENVS = {
   mattina: { amb: [.52, .5, .62], sun: [.86, .62, .42], clouds: .35, shadow: .36, rays: [1, .8, .5, .22], parts: 'polline', grade: [1.05, 1, .94], bloom: .7 },
   foresta: { amb: [.34, .43, .5], sun: [.7, .68, .42], clouds: .85, shadow: .3, rays: [.95, .95, .6, .34], fog: [.45, .6, .62, .2], parts: 'polline', grade: [.98, 1.02, .97], bloom: .8 },
   tramonto: { amb: [.46, .36, .5], sun: [.95, .5, .26], clouds: .3, shadow: .4, rays: [1, .55, .3, .22], parts: 'foglie', grade: [1.06, .97, .94], bloom: .8 },
+  piovaP: { amb: [.4, .42, .54], sun: [.36, .38, .46], clouds: .9, shadow: .16, fog: [.4, .46, .56, .2], parts: 'pioggia', grade: [.97, 1, 1.05], bloom: .8 },
   notte: { amb: [.24, .28, .52], sun: [.16, .22, .42], shadow: .18, fog: [.1, .14, .3, .2], parts: 'lucciole', grade: [.95, .98, 1.1], bloom: 1.15 },
   festa: { amb: [.3, .27, .5], sun: [.16, .18, .36], shadow: .15, parts: 'lucciole', grade: [1.04, .98, 1.04], bloom: 1.2 },
   fuoco: { amb: [.3, .17, .22], sun: [.3, .14, .1], shadow: .1, fog: [.34, .13, .08, .4], parts: 'brace', grade: [1.1, .95, .9], bloom: 1.25 },
