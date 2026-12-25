@@ -182,10 +182,12 @@ async function voci(C) {
     oreste t| ...
     oreste t| Undici monete. E un cavallo.
     leandro n| ...il cavallo te lo rendo a primavera. Lo giuro. Tu, intanto, smettila di stare sull'attenti...
+    @pose oreste sit
     | Ser Oreste di Valdombra, dopo quarant'anni, si mette a sedere.
     oreste t| Lo sapevo, io. Lo sapevo che c'eri.`);
   const r = await C.choose('Oreste è seduto con la schiena contro l\'albero. Gli altri non sanno se avvicinarsi.', ['Sedersi accanto a lui, in silenzio', '«Il nome, adesso, sulla lapide si può scrivere.»', 'Presentarsi all\'albero']); set('leandroScelta', r);
-  await D(C, [`| Aren si siede. Dopo un po' si siede anche Brando. Poi Nives. Poi tutti. L'albero racconta una barzelletta sconcia su un vescovo. È molto lunga. Nessuno si alza prima della fine.`, `oreste f| Sì. In grande. Lui lo vorrebbe in grande.\ngoran n| Lo incido io.\noreste n| Potete farlo un po' storto? Si arrabbierebbe tantissimo.`, `aren n| Aren Solvane, signore. Piacere.\n| Un momento di vento. Poi, dall'albero:\nleandro r| ...piacere mio, chiunque siate. Tenetemelo d'occhio. Non mangia le verdure...\noreste s| ...Non è vero!`][r]);
+  await D(C, [`@pose aren sit\n| Aren si siede. Dopo un po' si siede anche Brando. Poi Nives. Poi tutti.\n@pose brando sit ; pose nives sit\n| L'albero racconta una barzelletta sconcia su un vescovo. È molto lunga. Nessuno si alza prima della fine.`, `oreste f| Sì. In grande. Lui lo vorrebbe in grande.\ngoran n| Lo incido io.\noreste n| Potete farlo un po' storto? Si arrabbierebbe tantissimo.`, `aren n| Aren Solvane, signore. Piacere.\n| Un momento di vento. Poi, dall'albero:\nleandro r| ...piacere mio, chiunque siate. Tenetemelo d'occhio. Non mangia le verdure...\noreste s| ...Non è vero!`][r]);
+  for (const k of ['aren', 'brando', 'nives', 'oreste']) C.pose(k, null);
   C.post('wave', 0); await D(C, `latta t| AREN. TRONCO CENTRALE, SOTTO LA RADICE. C'È UN POZZO.
     vera n| Gli strati. Ma certo. Se scendiamo possiamo contarli. Come gli anelli di un albero.
     ione c| Non contateli.
@@ -289,7 +291,7 @@ async function lumi(C) {
   await D(C, r ? `aren n| Fino a primavera. Per i bambini. A ognuna, prima di accenderla, si dice grazie e si chiede il nome. Li scriviamo.\naren t| Non è giusto. Lo so. È quello che riesco a portare.\nsergente n| Un registro?\naren n| Uno grosso.\n| Quella notte alla Rocca fa caldo. Nessuno dorme bene.` : `aren n| Si spengono. Chi vuole restare acceso resta. Agli altri diciamo buonanotte.\n| Le lanterne si spengono una alla volta. Qualcuno, spegnendo la sua, sussurra qualcosa. Alla fine ne restano accese undici. Una è quadrata.\nbimba f| Il pescatore ha detto sì.\n| Quella notte alla Rocca fa meno nove. Si dorme tutti nella stessa stanza, come i lupi.`);
   const contro = chi.filter(k => PRO[k] !== l), via = contro.filter(k => !sentiti.includes(k)), resta = contro.filter(k => sentiti.includes(k)); set('restati', resta);
   if (resta.length) await D(C, `| ${resta.map(k => CHARS[k].name).join(', ')}: la decisione è l'opposto di quello che ${resta.length > 1 ? 'volevano' : 'voleva'}. ${resta.length > 1 ? 'Restano' : 'Resta'} lo stesso. Aren ${resta.length > 1 ? 'li' : resta[0] === 'saya' || resta[0] === 'runa' || resta[0] === 'ottavia' ? 'la' : 'lo'} aveva ascoltat${resta.length > 1 ? 'i' : resta[0] === 'saya' || resta[0] === 'runa' || resta[0] === 'ottavia' ? 'a' : 'o'}, prima.`);
-  if (via.length) { await D(C, `| La mattina dopo, ${via.length > 1 ? 'dei fagotti sono pronti' : 'un fagotto è pronto'} vicino all'ingresso.`); for (const k of via) await D(C, VIA[k]); parte(C, via); await C.narr(`${via.map(k => CHARS[k].name).join(', ')} ${via.length > 1 ? 'lasciano' : 'lascia'} la Rocca. Il livello e l'equipaggiamento restano come sono.`); await D(C, `aren t| Holt. Li cancelli dal registro?\nsergente n| No. Scrivo «in giro».`); }
+  if (via.length) { await D(C, `| La mattina dopo, ${via.length > 1 ? 'dei fagotti sono pronti' : 'un fagotto è pronto'} vicino all'ingresso.`); for (const k of via) await D(C, VIA[k]); parte(C, via); await C.narr(`${via.map(k => CHARS[k].name).join(', ').replace(/, ([^,]+)$/, ' e $1')} ${via.length > 1 ? 'lasciano' : 'lascia'} la Rocca. Il livello e l'equipaggiamento restano come sono.`); await D(C, `aren t| Holt. Li cancelli dal registro?\nsergente n| No. Scrivo «in giro».`); }
   await D(C, `| E sul tavolo, dove un attimo fa non c'era niente, c'è una piuma nera. Sotto la piuma, un biglietto.
     aren n| «Sarn e Livia si incontrano domani alla Vetraia. Hanno la mappa. Tutti e due. Portate la dottoressa. C.»
     brando g| E chi gliel'ha data, la mappa?`); set('lumi'); C.obj('Raggiungi la Vetraia: Sarn e Livia sono già là'); C.save();
@@ -416,8 +418,13 @@ async function veglia(C) {
 }
 // ---------------------------------------------------------------- 10. In mezzo a due eserciti
 const RITORNO = {
-  goran: 'goran n| Le porte sono finite. Le ho portate.\n| Dietro di lui, sei carri carichi di quercia e ferro. Li pianta in terra uno accanto all\'altro. È un muro. È anche una porta.', ottavia: 'ottavia d| I bambini stanno bene, il latte è caldo, ho dormito due ore e ho un piano! Avete già cominciato senza piano? Naturalmente avete cominciato senza piano!', fosco: 'fosco n| Mi scuso per il ritardo. Il più piccolo non voleva il latte con la pelle.\n| Si sfila il grembiule. Lo piega. Estrae due coltelli.\nfosco n| Dunque. Chi stava sparando ai miei commensali?',
+  goran: ['goran n| Le porte sono finite. Le ho portate.', '| Dietro di lui, sei carri carichi di quercia e ferro. Li pianta in terra uno accanto all\'altro. È un muro. È anche una porta.'], ottavia: 'ottavia d| I bambini stanno bene, il latte è caldo, ho dormito due ore e ho un piano! Avete già cominciato senza piano? Naturalmente avete cominciato senza piano!', fosco: 'fosco n| Mi scuso per il ritardo. Il più piccolo non voleva il latte con la pelle.\n| Si sfila il grembiule. Lo piega. Estrae due coltelli.\nfosco n| Dunque. Chi stava sparando ai miei commensali?',
   runa: '| Un ululato. Poi due. Poi tutta la Selva.\nruna d| Il branco non lascia i suoi. Me ne sono andata e il branco sembrava sbagliato. Eravate voi, il pezzo che mancava. Grigio dice: finalmente.', saya: 'saya n| Avevo chiesto scusa troppo presto. Riprendo la scusa.\naren s| Si può?\nsaya d| Non lo so. È la prima volta. In guardia.', milo: 'milo d| Ho sbattuto la porta! Era bellissima! Poi non sapevo dove andare!\nmela f| Gli ho detto: fuori ci sono solo altri posti senza di loro.',
+};
+// Chi era partito rientra dal sentiero alle spalle della linea, uno alla volta
+const rientra = async (C, k, i) => {
+  const [x, y] = [[24.4, 30], [27.7, 30], [22.6, 30.6], [29.5, 30.6], [21, 31.4], [31.1, 31.4]][i % 6]; C.spawn(k, 26 + (x - 26) * .3, 26.6, 'down', { solid: 0 }); C.cam(26, 30.4, 700); await C.walk(k, x, y, 84); C.face(k, 'down');
+  if (k !== 'goran') return D(C, RITORNO[k]); const [porte, muro] = RITORNO.goran; await D(C, porte); for (const q of [26, 23, 29, 20, 32]) { C.prop('porteQ', q, 36.6); C.shake(.3); C.sfx('smash'); await C.wait(170); } await D(C, muro);
 };
 async function fronte(C) {
   await palco(C, 'fronte'); C.music('guerra'); await C.fade(0, 700); const via = Object.keys(S.flags.via || {});
@@ -428,7 +435,7 @@ async function fronte(C) {
     dragan n| Figliolo, te lo dico da esperto di pessime idee: questa è la migliore che abbia mai visto.
     oreste d| Ser Oreste di Valdombra! E Leandro di Valdombra! Dietro di me, e non sto parlando a voi!`);
   await ancora(C, 'vetraia', `sergente a| In piedi! In piedi, Rocca! Hanno spostato i carri, non noi! Si ricomincia!`);
-  if (via.length) { C.sfx('incontro'); await D(C, `| La linea regge. Poi si piega. Poi, quando sta per rompersi, da dietro arriva un rumore.`); for (const k of via) await D(C, RITORNO[k]); torna(C); await D(C, `sergente f| Lo sapevo che faceva bene a scrivere «in giro».\n| ${via.map(k => CHARS[k].name).join(', ')} ${via.length > 1 ? 'tornano' : 'torna'} con voi.`); }
+  if (via.length) { C.sfx('incontro'); await D(C, `| La linea regge. Poi si piega. Poi, quando sta per rompersi, da dietro arriva un rumore.`); for (const e of C.W.ents) if (e.compagno || e.fol || e.hero || e.id === 'sergente') e.setDir('up'); for (const [i, k] of via.entries()) await rientra(C, k, i); torna(C); await D(C, `sergente f| Lo sapevo che faceva bene a scrivere «in giro».\n| ${via.map(k => CHARS[k].name).join(', ').replace(/, ([^,]+)$/, ' e $1')} ${via.length > 1 ? 'tornano' : 'torna'} con voi.`); }
   else await G(C, `| La linea si piega. Non si rompe. Nessuno, della Rocca, ha fatto un passo indietro. Neanche quelli che non erano d'accordo.\nottavia n| Per la cronaca, continuo a pensare che tu abbia torto.\naren n| Lo so.\nottavia f| E continuo a stare qui. È irritante.`);
   set('tornati'); C.heal(); await D(C, `| Poi qualcuno, nella nebbia, perde la testa. Un cannone spara. Non si saprà mai di che colore fosse.
     | La palla entra nella foresta. E cento alberi si rompono tutti insieme.`); C.shake(1.4); C.flash(); C.sfx('smash'); C.music(null); await C.wait(900);
@@ -494,7 +501,8 @@ async function figlia(C) {
     ilaria c| Ti ho trovato orfano in tutti i mondi. E in tutti ti ho dato un letto, una spada e quella sciarpa, e ti ho detto di guardare dove metti il piede sinistro. È una cosa molto stupida, insegnare a camminare a proprio padre.
     | Brando si volta dall'altra parte. Oreste si toglie l'elmo. Dragan non ha nemmeno una bugia.
     ilaria t| Adesso lo sai. E adesso, come sempre, farai qualcosa di gentile. E io ti perderò.`);
-  C.music('memoria'); await D(C, `| È Ione a muoversi. Attraversa la radura, si inginocchia nel vetro, e resta a guardare la donna in blu, che ha dieci anni più di lei. Forse mille.
+  C.music('memoria'); await D(C, `@passo ione ilaria 9
+    | È Ione a muoversi. Attraversa la radura, si inginocchia nel vetro, e resta a guardare la donna in blu, che ha dieci anni più di lei. Forse mille.
     ione n| Hai la treccia storta.
     ilaria s| ...Cosa?
     ione n| Qui. Hai saltato un passaggio.

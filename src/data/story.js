@@ -6,7 +6,13 @@ import { T } from '../util.js';
 export const F = k => !!S.flags[k], set = (k, v = true) => { S.flags[k] = v; };
 // Righe di regia dentro i dialoghi: "@comando dati ; comando dati". Partono insieme e il dialogo le aspetta; con "@>" prosegue subito.
 const REGIA = {
-  cam: (C, x, y, ms) => C.cam(+x, +y, +(ms || 900)), indietro: (C, ms) => C.camBack(+(ms || 700)), emote: (C, id, s) => C.emote(id, s), walk: (C, id, x, y, v) => C.walk(id, +x, +y, +(v || 55)), face: (C, id, d) => C.face(id, d), pose: (C, id, p) => C.pose(id, p === '-' ? null : p), wait: (C, ms) => C.wait(+ms), music: (C, n) => C.music(n), sfx: (C, n) => C.sfx(n), shake: (C, v) => C.shake(+v), flash: C => C.flash(), via: (C, id) => C.remove(id), sparisci: (C, id) => C.vanish(id), arriva: (C, look, x, y, d, id) => { C.spawn(look, +x, +y, d, { id: id || look }); }, onda: (C, v) => C.post('wave', +v)
+  cam: (C, x, y, ms) => C.cam(+x, +y, +(ms || 900)), indietro: (C, ms) => C.camBack(+(ms || 700)), emote: (C, id, s) => C.emote(id, s), walk: (C, id, x, y, v) => C.walk(id, +x, +y, +(v || 55)), face: (C, id, d) => C.face(id, d), passo: (C, id, altro, q, v) => passo(C, id, altro, +q, +(v || 45)), pose: (C, id, p) => C.pose(id, p === '-' ? null : p), wait: (C, ms) => C.wait(+ms), music: (C, n) => C.music(n), sfx: (C, n) => C.sfx(n), shake: (C, v) => C.shake(+v), flash: C => C.flash(), via: (C, id) => C.remove(id), sparisci: (C, id) => C.vanish(id), arriva: (C, look, x, y, d, id) => { C.spawn(look, +x, +y, d, { id: id || look }); }, onda: (C, v) => C.post('wave', +v)
+};
+// "passo chi verso quanto": un gesto detto dal racconto, in caselle, verso qualcuno o lontano da lui (quanto negativo). Si ferma prima degli ostacoli e a un braccio di distanza, poi torna a guardarlo
+const passo = async (C, id, altro, q, v) => {
+  const W = C.W, e = W.get(id), o = W.get(altro); if (!e || !o || e.hidden || !e.a) return; const dx = o.x - e.x, dy = o.y - e.y, d = Math.hypot(dx, dy) || 1, max = Math.min(Math.abs(q) * T, q > 0 ? d - T * 1.2 : 1e9), s = Math.sign(q); let k = 0;
+  while (k + 4 <= max && W.free(e.x + dx / d * s * (k + 4), e.y + dy / d * s * (k + 4), e)) k += 4; if (k < 4) return;
+  e.pose = null; await C.walk(id, (e.x + dx / d * s * k) / T - .5, (e.y + dy / d * s * k - 20) / T, v); e.face(o.x - e.x, o.y - e.y);
 };
 const regia = (C, l) => { const via = l[1] === '>', P = l.slice(via ? 2 : 1).split(';').map(c => { const [k, ...a] = c.trim().split(/\s+/); return REGIA[k](C, ...a); }); return via ? null : Promise.all(P); };
 // Capitoli 1 e 2: chi è in scena si gira verso chi parla
