@@ -10449,6 +10449,62 @@ var MAPS = {
 			return m.out();
 		},
 		exits: []
+	},
+	abisso: {
+		name: "Abisso dei Ricordi",
+		theme: "roccia",
+		env: "miniera",
+		music: "boss",
+		build: () => {
+			const m = new M(36, 36, "#");
+			const f = "f";
+			m.rect(8, 8, 20, 20, f).rect(12, 4, 12, 6, f).rect(12, 26, 12, 6, f).rect(4, 14, 6, 8, f).rect(26, 14, 6, 8, f);
+			m.put([
+				"cristallo",
+				10,
+				10
+			], [
+				"cristalloV",
+				26,
+				10
+			], [
+				"cristalloA",
+				10,
+				26
+			], [
+				"cristallo",
+				26,
+				26
+			], [
+				"stele",
+				18,
+				6
+			], [
+				"falo",
+				18,
+				18,
+				{ id: "falo" }
+			], [
+				"pilastro",
+				14,
+				14
+			], [
+				"pilastro",
+				22,
+				14
+			], [
+				"pilastro",
+				14,
+				22
+			], [
+				"pilastro",
+				22,
+				22
+			]);
+			return m.out();
+		},
+		exits: [],
+		save: [18, 18]
 	}
 };
 var arena = (theme, env, base, deco, wood, ground) => ({
@@ -53714,22 +53770,22 @@ Object.assign(ARENAS, {
 * SPDX-License-Identifier: Apache-2.0
 */
 async function spinoff(W) {
-	addMember("aren", 4);
-	addMember("nives", 4);
-	addMember("brando", 4);
+	addMember("aren", 5);
+	addMember("nives", 5);
+	addMember("zaira", 5);
 	healAll();
-	W.enter("rovine", 18, 28, "up", true);
+	W.enter("abisso", 18, 18, "up", true);
 	return W.run(async (C) => {
 		C.scene();
-		C.music("rovine");
+		C.music("boss");
 		await C.fade(0, 1400);
-		await D$1(C, `| Spin-Off: Il Retaggio dei Cento\n| Oltre il confine delle mappe conosciute, nelle profondità delle Rovine Senza Nome.
-aren n| Nessuna traccia di sentiero. Solo pietra antica e questo strano ronzio nell'aria.
-nives f| Più che un ronzio, sembra che la pietra stia contando i nostri passi.
-brando r| L'importante è che conti anche le uscite. Se ci perdiamo, io mi fermo a cucinare le radici.`);
-		await D$1(C, `| Sulla parete di fronte, tre antichi piedistalli brillano di una luce fioca, mentre la porta principale è sigillata da meccanismi sconosciuti.
-aren d| Il Retaggio dei Cento ci attende. Dobbiamo attivare i tre sigilli ed esplorare il santuario prima che la guarnigione imperiale si accorga della nostra presenza.`);
-		C.obj("Esamina i piedistalli nelle rovine e apri il portale segreto");
+		await D$1(C, `| Spin-Off Originale: Il Retaggio dei Cento\n| Abisso dei Ricordi - Un piano dimensionale sospeso fuori dal tempo e dallo spazio.
+aren s| Dove siamo finiti? Questa non è la miniera e non è Ponteluce.
+zaira f| Una sala di cristallo fluttuante. Guarda laggiù: le pareti riflettono ricordi che non abbiamo ancora vissuto.
+nives n| O forse ricordi di qualcun altro che ha cercato questo posto prima di noi. Tenete le armi pronte.`);
+		await D$1(C, `| Al centro della sala, un antico braciere si accende di una fiamma bluastra, rivelando una via d'uscita sigillata da antichi enigmi tattici.
+aren d| Il Retaggio dei Cento ci ha scelti. Dobbiamo superare le prove dell'abisso e scoprire cosa custodisce il cuore di questo tempio dimenticato.`);
+		C.obj("Esamina il braciere e supera le prove nell'Abisso dei Ricordi");
 		C.save();
 	});
 }
@@ -77429,7 +77485,7 @@ g.quality = () => {
 g.grafica = async () => {
 	if (opts.g3 && !g.m3) try {
 		const { Motore3D } = await __vitePreload(async () => {
-			const { Motore3D } = await import("./motore-1q7BeI0w.js");
+			const { Motore3D } = await import("./motore-DkNIC9ty.js");
 			return { Motore3D };
 		}, []), c = $("#gioco3d");
 		g.m3 = new Motore3D(c, g.atlas, g.r.post);
@@ -77454,7 +77510,7 @@ g.figure = async () => {
 	const A = g.atlas, H = A.sh;
 	if (opts.figure) try {
 		const { animeFrame, ANIME_AX, ANIME_AY, H2 } = await __vitePreload(async () => {
-			const { animeFrame, ANIME_AX, ANIME_AY, H2 } = await import("./anime-CzwPoKnV.js");
+			const { animeFrame, ANIME_AX, ANIME_AY, H2 } = await import("./anime-DYOnhXhh.js");
 			return {
 				animeFrame,
 				ANIME_AX,
