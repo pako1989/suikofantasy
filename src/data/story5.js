@@ -247,6 +247,7 @@ const VEGLIE = {
   kasimir: ['Kasimir, di guardia dove non serve', `kasimir n| Il nemico è immobile. Il mio turno, di conseguenza, è molto tranquillo.
     aren n| Potresti sederti.
     kasimir n| Potrei. Mio padre dice che un Vohl seduto è una sedia sprecata.
+    @pose kasimir sit
     | Dopo un momento, con grande prudenza, si siede.
     kasimir s| ...È comodo.
     kasimir t| Una notte, al castello, Selene ha avuto paura del temporale. Si è messa a dormire davanti alla mia porta. Fuori. Per non svegliarmi. L'ho trovata al mattino, col mio mantello addosso. Non ricordavo di averglielo messo.
@@ -266,7 +267,9 @@ const VEGLIE = {
   ilaria: ['Ilaria, sulla soglia della casa', `ilaria n| Ho fatto un piano. Tre varianti, due ritirate. Poi mi sono accorta che non contava nessun caduto. È la prima volta che mi viene un piano così.
     aren n| È sbagliato?
     ilaria n| Non lo so. Non ho dati.
+    @pose ilaria sit
     | Si siede sul gradino. Dopo un po' si siede anche lui.
+    @pose aren sit
     ilaria t| Perché non te l'ho detto prima, chi è l'uomo con la maschera. Vuoi chiedermelo da stamattina.
     aren c| Sì.
     ilaria t| Te l'ho detto. In altri mondi. E ogni volta, da quando lo sapevi, ci mettevi meno a diventarlo.
@@ -322,7 +325,7 @@ const RESTA = {
   dragan: `dragan n| Vi racconterò di quella volta che ho tenuto su una torre con una mano sola.\naren n| Dragan. È vera?\ndragan t| Tra un minuto sì.`,
   fosco: `fosco n| Con permesso. Aprire e chiudere le porte rientra nelle mie mansioni.\nrunaV| \nfosco f| Lasciate il mio posto apparecchiato, signorino. Anche se non vi ricorderete per chi.`,
   saya: `saya n| Scusi. Posso?\n| Si mette sulla soglia, con i piedi alla distanza giusta. Il tallone, questa volta, è perfetto.\nsaya t| Se domani il maestro chiede il mio nome, per favore, glielo dica lei.`,
-  latta: `latta n| UN'UNITÀ PORTANTE È PROGETTATA PER PORTARE.\nteo a| No! Nemmeno per sogno! Allora resto anch'io!\nlatta t| LO AVEVO PREVISTO. NEL CALCOLO SIAMO SEMPRE DUE.\n| Il ragazzo si siede ai piedi dell'automa e tira fuori un cacciavite, come se fosse una sera qualunque.`,
+  latta: `latta n| UN'UNITÀ PORTANTE È PROGETTATA PER PORTARE.\nteo a| No! Nemmeno per sogno! Allora resto anch'io!\nlatta t| LO AVEVO PREVISTO. NEL CALCOLO SIAMO SEMPRE DUE.\n@pose teo sit\n| Il ragazzo si siede ai piedi dell'automa e tira fuori un cacciavite, come se fosse una sera qualunque.`,
   ottavia: `ottavia n| Resto io. È la mossa giusta. L'ho guardata da tutti i lati.\naren d| Avevi detto che non si sacrificano i pezzi!\nottavia t| Infatti non mi stai sacrificando. Mi sto muovendo da sola. È tutta un'altra partita.`,
   corvo: `corvo n| Una soglia. Né di qua né di là. Ci sono cresciuto.\n| Si toglie la maschera e la porge ad Aren.\ncorvoS f| La tenga lei. Se torno a prenderla, vuol dire che me ne sono ricordato.`,
 };
@@ -443,12 +446,16 @@ async function vetta(C) {
     arenU c| Non te l'ho mai scritto, sul sasso. Avrei dovuto. È nata dopo il punto in cui ricomincia. Quando ho suonato, io... ho pensato: rinascerà. Rifacciamo tutto uguale, e rinasce. Ma voi due non avete mai più avuto il tempo.
     arenU c| L'ho cancellata io. Con questa mano. Lo capisci, adesso? Non posso smettere. Se smetto, l'ho fatto per niente.`);
   if (il) { await D(C, `| Qualcuno, in fondo alla scala, si toglie un guanto. Poi l'altro.
+      @walk ilaria 14.6 9.4 62
       ilaria t| Non mi hai cancellata.
       | L'uomo alza gli occhi. Vede una donna in divisa, sui trent'anni, con una cicatrice. La capitana di Forte Falco. L'ha vista novantanove volte, da lontano. Non ha mai voluto sapere come si chiamava di nome.
       ilaria t| Sono rimasta. Il mondo è tornato indietro e io no. Ero in fondo alla scala. Ti ho aspettato fino a sera, e poi ho pensato che avevi da fare.
+      @walk ilaria 13.3 9.7 40 ; cam 12.4 8.6 1200
       arenU s| No. No, tu sei... Vesk. Sei Vesk.
       ilaria t| Vesk era scritto sulla porta di un fienile. Mi serviva un cognome.
       ilaria t| Ho provato a fermarti per novantanove mondi. Ti odiavo, credo. Mi sono esercitata tanto. E adesso sei qui per terra, e hai le mani fredde.
+      @cam 12.4 8.4 1400
+      @pose ilaria sit
       | Si inginocchia. Si scioglie il nastro rosso. Poi si volta e gli dà le spalle, dritta, come una bambina che aspetta.
       ilaria t| È storta. Papà. Me la rifai?`); C.music('memoria'); await D(C, `| Non dice niente. Non può. Ma le mani dell'uomo più vecchio del mondo si alzano, tremano, e cominciano a dividere, incrociare, tirare. Saltano un passaggio.
       | Verrà storta anche questa. È da lui che ha imparato.`); }
@@ -460,7 +467,7 @@ async function vetta(C) {
       aren t| Era qui sotto, ieri sera. Le ho detto di tornare indietro.
       arenU t| Anch'io. Anch'io le ho detto così.
       | Per la prima volta i due Aren si guardano come ci si guarda allo specchio, al mattino, quando non si è dormito.`);
-  C.sfx('bell'); C.shake(1.4); C.music(null); await D(C, `| Il rintocco li butta a terra. La corda sale da sola, si tende, e tira.
+  C.pose('ilaria', null); C.sfx('bell'); C.shake(1.4); C.music(null); await D(C, `| Il rintocco li butta a terra. La corda sale da sola, si tende, e tira.
     arenU d| Non sono io! È lei! Se suona una volta intera, stavolta non ricomincia: si sfila tutto!
     | Si butta sulla corda con tutte e due le mani. La corda lo solleva da terra. Lui non la lascia.
     arenU d| Andate giù! Il cuore è sotto la campana! Ione è lì! La tengo io!
