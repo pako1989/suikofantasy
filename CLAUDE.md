@@ -47,7 +47,7 @@ node test/zaira.cjs vere        # «vere» combatte davvero; anche capitana, nor
 | `src/data/story13.js`, `scene13.js`, `chars13.js`, `looks13.js`, `maps13.js` | Il Crepuscolo delle Corone |
 | `src/data/story14.js`, `scene14.js`, `chars14.js`, `looks14.js`, `maps14.js` | Sette giorni a Borgo Sale (id `borgo`, prova `test/borgo.cjs`) |
 | `src/data/story15.js`, `scene15.js`, `chars15.js`, `looks15.js`, `maps15.js` | Il torneo delle lame spuntate (id `torneo`, prova `test/torneo.cjs`) |
-| `src/data/story12.js` | L'Ombra delle Aquile (da sostituire) |
+| `src/data/story16.js`, `scene16.js`, `chars16.js`, `looks16.js`, `maps16.js`, `src/art/props16.js` | Il mostro di Nives (id `mostro`, prova `test/mostro.cjs`) |
 | `src/data/storie.js` | elenco, sblocco, avvio e chiusura delle storie a parte |
 | `src/data/` (il resto) | personaggi, mappe, aspetti, musiche, diario, finali |
 | `ritratti/`, `quadri/`, `audio/` | immagini e musica |
@@ -85,13 +85,8 @@ Trovati nella 0.22.27 e corretti nella 0.22.28:
 - Nella 0.23.0: Il Crepuscolo delle Corone riscritto da zero (id `corone`; il vecchio `expansion` non c'è più, e i suoi salvataggi non compaiono). Ambientato in un impero diverso da quello della trama principale. Prova: `test/corone.cjs`, anche con `vere`. Otto ritratti nuovi, solo volto base.
 - Nella 0.25.0: Sette giorni a Borgo Sale prende il posto de Il giuramento spezzato, eliminato (i suoi salvataggi non compaiono più). Otto ritratti nuovi, solo volto base.
 - Nella 0.26.0: Il torneo delle lame spuntate prende il posto de Il Retaggio dei Cento, eliminato (i suoi salvataggi non compaiono più). Quattordici ritratti nuovi, solo volto base.
+- Nella 0.27.0: Il mostro di Nives prende il posto de L'Ombra delle Aquile, eliminata: non restano storie che anticipano la trama principale. `test/brevi.cjs` è diventata `test/altre.cjs` (menu «Altre storie» e opzione dei ritratti).
 
-Ancora aperti:
-
-| Gravità | Storia | Problema |
-|---|---|---|
-| Alta | L'Ombra delle Aquile | Anticipa la trama principale |
-| Media | L'Ombra delle Aquile | Contraddice il capitolo 1: sarà sostituita da una storia nuova (vedi `ROADMAP.md`) |
-| Media | L'Ombra delle Aquile | Dal forte si esce nel bosco della storia principale |
+Nessun problema aperto fra quelli dell'analisi.
 
 Da controllare ancora: prova a mano su un telefono vero (fluidità, tocco), modalità anime per tutte le figure, ritmo degli scontri giocati da una persona, lettura completa di `scene*.js` e dei file grafici.

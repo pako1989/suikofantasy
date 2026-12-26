@@ -10,6 +10,7 @@ import { BALLE, SOSTE, SCAFO, CASSE, scafo, casse, passato, detta } from './data
 import { FOGLI, foglio, quantiFogli, BASTANO } from './data/story13.js';
 import { LETTERE, CARTOLINE, SAPERE, GIORNI, so, oggi, giorno, sett, fatte, cartolina, quante, BASTANO as CART } from './data/story14.js';
 import { TIFO, tifa, tifo, BASTA } from './data/story15.js';
+import { APPUNTI, nota, note, BASTANO as ANNO } from './data/story16.js';
 import { CHARS } from './data/chars.js';
 const voci = L => L.map(([t, d]) => `<p><b>${esc(t)}</b><br>${esc(d)}</p>`).join('');
 const PAGINE = {
@@ -45,6 +46,9 @@ const PAGINE = {
   },
   torneo(carta) {
     if (tifo()) carta('Il tifo', `<div class="gessi" aria-hidden="true">${Object.keys(TIFO).map((_, i) => `<i class="${i < tifo() ? 'fatto' : ''}"></i>`).join('')}</div>` + voci(Object.keys(TIFO).filter(tifa).map(k => TIFO[k])) + `<p style="opacity:.7">${tifo() >= BASTA ? 'Gli spalti sono con voi. Quando conterà, si sentirà.' : 'Il pubblico si conquista anche fuori dall\'arena. Forse un giorno servirà.'}</p>`);
+  },
+  mostro(carta) {
+    if (note()) carta(`Appunti: ${note()} su ${Object.keys(APPUNTI).length}`, voci(Object.keys(APPUNTI).filter(nota).map(k => APPUNTI[k])) + `<p style="opacity:.7">${note() >= ANNO ? 'C\'è tutto. Manca solo il coraggio di scriverlo.' : 'Guardare, chiedere, annotare. Chi li raccoglie tutti e non sbaglia diagnosi, alla fine, avrà una scelta in più.'}</p>`);
   },
   primo(carta) {
     if (S.flags.campanella) carta('La campanella', `<p>«La piccola, un minuto. La grande, un giro.»</p><p>${minuti() ? `Minuti ripresi: ${minuti()}` : 'Il battaglio è incastrato.'}</p>`);

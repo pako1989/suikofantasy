@@ -4,14 +4,13 @@ Senza spoiler. Una versione alla volta, piccola e provata. Criterio: il gioco de
 
 ## Prossime versioni, in ordine
 
-1. **Il mostro di Nives** (scelta dall'autore): la sua prima missione da guaritrice; non deve anticipare la trama. Prende il posto de L'Ombra delle Aquile, che si elimina.
-2. **La banda dei fantasmi** (scelta dall'autore): cacciatori di spiriti sempre al verde, un caso alla volta. Pensata per ricevere altri casi in seguito.
-3. **Ladri di ricordi** (scelta dall'autore): una squadra entra nei sogni delle persone per restituire quello che hanno dimenticato.
-4. **Case nelle altre città** della storia principale: due o tre per città, ognuna con un motivo per entrarci.
-5. **Pulizia** di mappe, testi e prove rimasti dalle storie eliminate.
-6. **Espressioni dei ritratti** che hanno solo il volto base.
-7. **Ritmo degli scontri**: durata, difficoltà e ricompense, con partite simulate prima e dopo ogni modifica.
-8. **Pulizia dei file inutilizzati**, dopo aver verificato come viene pubblicato il sito.
+1. **La banda dei fantasmi** (scelta dall'autore): cacciatori di spiriti sempre al verde, un caso alla volta. Pensata per ricevere altri casi in seguito.
+2. **Ladri di ricordi** (scelta dall'autore): una squadra entra nei sogni delle persone per restituire quello che hanno dimenticato.
+3. **Case nelle altre città** della storia principale: due o tre per città, ognuna con un motivo per entrarci.
+4. **Pulizia** di mappe, testi e prove rimasti dalle storie eliminate.
+5. **Espressioni dei ritratti** che hanno solo il volto base.
+6. **Ritmo degli scontri**: durata, difficoltà e ricompense, con partite simulate prima e dopo ogni modifica.
+7. **Pulizia dei file inutilizzati**, dopo aver verificato come viene pubblicato il sito.
 
 ## Da decidere con l'autore
 
@@ -29,3 +28,4 @@ Scegliere la prima voce aperta, farla, giocarla e guardarla su schermo da telefo
 - 0.24.0: cinque edifici di Ponteluce visitabili, un'abitante nuova e una piccola missione facoltativa.
 - 0.25.0: Sette giorni a Borgo Sale, al posto de Il giuramento spezzato.
 - 0.26.0: Il torneo delle lame spuntate, al posto de Il Retaggio dei Cento.
+- 0.27.0: Il mostro di Nives, al posto de L'Ombra delle Aquile.
