@@ -61,24 +61,25 @@ Residui che il gioco non usa: `src/App.tsx`, `src/main.tsx`, `src/index.css`, `s
 
 PNG trasparenti **720×840**, nome `<id>.png` e `<id>_<umore>.png` (`sorriso`, `triste`, `sorpreso`, `arrabbiato`, `chiusi`), poi `python3 tools/ritratti.py <cartella>`, che li salva a 600×700. Stile: busto di tre quarti rivolto a destra, linee pulite, ombre nette. Se un ritratto manca, il gioco usa da solo quello classico.
 
-## Risultati dell'analisi (0.22.27, 26 dicembre 2026)
+## Risultati dell'analisi (26 dicembre 2026)
 
-Prove: 28 esecuzioni, tutte passate. Nessuna copre le quattro storie deboli, giocate a parte con uno script.
+Trovati nella 0.22.27 e corretti nella 0.22.28:
 
-| Gravità | Storia | Problema | Stato |
-|---|---|---|---|
-| Bloccante | Il giuramento spezzato | L'azione alla fucina non compare e l'uscita resta chiusa: gli oggetti `cassa`, `fucina`, `cristallino` non hanno `id` | confermato |
-| Bloccante | Il Retaggio dei Cento | Dopo il primo scontro la stele non risponde: non ha `id` | confermato |
-| Bloccante | Il Crepuscolo delle Corone | Si comincia al livello 1 e lo scontro finale è fuori portata: 0 vittorie su 60 simulazioni a ogni difficoltà, ancora 0 su 60 al livello 2 a difficoltà normale | confermato col pilota automatico |
-| Alta | Il Crepuscolo delle Corone | Manca `chiudi('expansion')`: mai segnata come completata | confermato |
-| Alta | L'Ombra delle Aquile | Aperta a tutti, ma anticipa la trama principale; in misura minore anche Il Retaggio dei Cento | confermato |
-| Media | Il giuramento spezzato | Contraddice il capitolo 1 su più punti | confermato |
-| Media | L'Ombra delle Aquile | Contraddice il capitolo 1; dal forte si esce nel bosco della storia principale | contraddizione confermata; uscita letta nel codice |
-| Bassa | Il Crepuscolo delle Corone | Mancano i ritratti anime di Aethel, Vespera, Caspian (compaiono quelli classici); la scelta iniziale non cambia nulla | confermato |
-| Bassa | Il giuramento spezzato | Il forte non cambia nome: il controllo avviene al caricamento | confermato |
-| Bassa | Il Retaggio dei Cento | La descrizione cita Brando, ma nel gruppo c'è Zaira; braciere e punto di riposo sono sulla stessa casella e il riposo non si raggiunge | confermato |
-| Bassa | tutte e quattro | Sono in cima ad «Altre storie», prima di quelle curate | confermato |
+- Il giuramento spezzato e Il Retaggio dei Cento non si potevano finire (oggetti senza `id`).
+- Il Crepuscolo delle Corone: scontro finale fuori portata al livello 1 (ora si parte dall'8) e storia mai segnata come completata.
+- Livello di partenza portato a 7 anche in Il Retaggio dei Cento e L'Ombra delle Aquile, che usano lo stesso scontro.
+- «Altre storie»: prima quelle curate; L'Ombra delle Aquile è `nascosta`, salvo per chi l'ha già cominciata, perché anticipa la trama principale.
+- Il forte cambia nome solo durante Il giuramento spezzato; nel Retaggio il punto di riposo si raggiunge e la descrizione cita il gruppo giusto.
+- Ritratti anime attivi da subito; chi aveva opzioni salvate ci passa una volta sola (`opts.anime`), poi vale la sua scelta.
+- Nuova prova `test/brevi.cjs` per le quattro storie brevi.
 
-Le due storie bloccate e L'Ombra delle Aquile hanno circa 200-400 parole ciascuna.
+Ancora aperti:
+
+| Gravità | Storia | Problema |
+|---|---|---|
+| Alta | L'Ombra delle Aquile, in misura minore Il Retaggio dei Cento | Anticipano la trama principale |
+| Media | Il giuramento spezzato, L'Ombra delle Aquile | Contraddicono il capitolo 1: vanno riscritte |
+| Media | L'Ombra delle Aquile | Dal forte si esce nel bosco della storia principale |
+| Bassa | Il Crepuscolo delle Corone | Mancano i ritratti anime di Aethel, Vespera, Caspian (compaiono quelli classici); la scelta iniziale non cambia nulla |
 
 Da controllare ancora: prova a mano su un telefono vero (fluidità, tocco), modalità anime per tutte le figure, ritmo degli scontri giocati da una persona, lettura completa di `scene*.js` e dei file grafici.

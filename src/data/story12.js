@@ -81,9 +81,9 @@ nives f| Sempre la solita, Zaira.`);
 };
 
 export async function aquile(W) {
-  addMember('aren', 6);
-  addMember('nives', 6);
-  addMember('zaira', 6);
+  addMember('aren', 7);
+  addMember('nives', 7);
+  addMember('zaira', 7);
   healAll();
   W.enter('forte', 17.5, 20, 'up', true);
   return W.run(async C => {

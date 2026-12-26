@@ -120,9 +120,9 @@ nives f| Andiamo a casa, ragazzi. Abbiamo un mondo da rimettere in sesto.`);
 };
 
 export async function spinoff(W) {
-  addMember('aren', 5);
-  addMember('nives', 5);
-  addMember('zaira', 5);
+  addMember('aren', 7);
+  addMember('nives', 7);
+  addMember('zaira', 7);
   healAll();
   W.enter('abisso', 18, 18, 'up', true);
   return W.run(async C => {
