@@ -97,6 +97,7 @@ Trovati nella 0.22.27 e corretti nella 0.22.28:
 - Nella 0.33.0: scontri con un obiettivo. In `FIGHTS` si aggiunge `meta: { k: 'resisti' | 'proteggi' | 'ferma', titolo, spiega, ... }` (regole in `battle-core.js`, riquadro `#meta` in `battle.js`; esempi `allenaR`, `allenaP`, `allenaF` in `chars2.js`); `cresce: 1` porta i nemici al livello del gruppo. Un nemico può avere un quarto dato con le sue differenze, per esempio `scappa: 1`. Prova `test/obiettivi.cjs`.
 - Nella 0.34.0: la pesca (`src/data/pesca.js` luoghi e prede, `src/pesca.js` schermo e regole, `S.pesci` misure migliori, che passano alla Nuova partita +). Le prede si pagano solo la prima volta. Nelle prove `auto.pesca` decide l'esito. Prova `test/pesca.cjs`.
 - Nella 0.35.0: obiettivi anche in `rondaE`, `lupiY` e `soffittaR`. `meta.perso` è il messaggio di chi fallisce con il gruppo ancora in piedi.
+- Nella 0.36.0: particolari a terra (`src/art/particolari.js`: erba, fiori, sassi, muschio, pozzanghere, crepe, foglie). Si dipingono dentro il terreno quando la mappa si prepara, quindi non pesano mentre si gioca e non bloccano il passo; valgono in 2D, in 3D, nelle arene e nella mappa del Diario. Per aggiungerne uno: disegno in `DISEGNI`, frequenza in `DOVE`. Arredi e luci in più ad Altariva, Vostrad, Portoventa e alla Rocca.
 
 Nessun problema aperto fra quelli dell'analisi.
 
