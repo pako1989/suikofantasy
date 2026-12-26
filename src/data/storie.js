@@ -8,11 +8,9 @@ import { STORY } from './story.js';
 import { spinoff } from './story11.js';
 import { aquile } from './story12.js';
 import { brando } from './story_brando.js';
-import { startExpansion as expansion } from './expansion.js';
 STORY.spinoff = spinoff;
 STORY.aquile = aquile;
 STORY.brando = brando;
-STORY.expansion = expansion;
 
 export const unFinale = () => Object.keys(visti().f || {}).length > 0;
 // nascosta: non compare in «Altre storie», salvo per chi l'ha già cominciata.
@@ -21,9 +19,9 @@ export const STORIE = [
   { id: 'zaira', nome: 'Il colpo di Zaira', eroe: 'zaira', aperta: () => true, d: 'Un furto, quattro complici, un piano perfetto. Si può giocare anche senza conoscere il gioco: non anticipa nulla.', items: { pozione: 3, tisana: 1 }, gold: 12 },
   { id: 'nord', nome: 'L\'ultimo treno per il Nord', eroe: 'emma', aperta: () => true, d: 'Un treno fermo nella neve, una notte sola, e tutti i passeggeri che dicono bugie. Si può giocare anche senza conoscere il gioco: non anticipa nulla.', items: { pozione: 3, tisana: 2 }, gold: 9 },
   { id: 'rotta', nome: 'Rotta Malanotte', eroe: 'dragan', aperta: () => true, d: 'Una nave rattoppata, una tempesta che ha un nome, e un capitano che non racconta mai due volte la stessa storia. La rotta la scegli tu. Si può giocare anche senza conoscere il gioco: non anticipa nulla.', items: { pozione: 4, tisana: 2 }, gold: 8 },
+  { id: 'corone', nome: 'Il Crepuscolo delle Corone', eroe: 'aethel', aperta: () => true, d: 'L\'ultima notte di un impero. Tutti scappano dalla capitale; uno solo ci entra, per leggere un elenco prima che lo brucino. Si può giocare anche senza conoscere il gioco: non anticipa nulla.', items: { pozione: 4, tisana: 2 }, gold: 11 },
   { id: 'capitana', nome: 'La Capitana', eroe: 'ilaria', aperta: unFinale, d: 'Quello che la storia principale non racconta. Da leggere dopo.', items: {}, gold: 0 },
   { id: 'primo', nome: 'Il primo rintocco', eroe: 'arenG', aperta: unFinale, d: 'La storia che viene prima di tutte le altre. Da leggere dopo.', items: { pozione: 4, tisana: 2 }, gold: 12 },
-  { id: 'expansion', nome: 'Il Crepuscolo delle Corone', eroe: 'aethel', aperta: () => true, d: 'Un impero in rovina, cospirazioni politiche, nuovi personaggi e colpi di scena nei segreti della capitale.', items: { pozione: 3, tisana: 2 }, gold: 500 },
   { id: 'brando', nome: 'Il giuramento spezzato', eroe: 'brando', aperta: () => true, d: 'I giorni di Brando come disertore imperiale, la rottura della spada e la fuga tra i ghiacci del confine.', items: { pozione: 3, tisana: 2 }, gold: 15 },
   { id: 'spinoff', nome: 'Il Retaggio dei Cento', eroe: 'aren', aperta: () => true, d: 'Campagna tattica laterale con Aren, Nives e Zaira in una missione segreta tra le rovine.', items: { pozione: 4, tisana: 2 }, gold: 15 },
   { id: 'aquile', nome: 'L\'Ombra delle Aquile', eroe: 'aren', nascosta: true, aperta: () => true, d: 'Ribellione imperiale, disertori e un complotto con doppi giochi all\'interno del comando.', items: { pozione: 4, tisana: 2 }, gold: 20 },

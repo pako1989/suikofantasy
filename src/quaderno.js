@@ -7,6 +7,7 @@ import { ASSI, asso, BANDA } from './data/story7.js';
 import { FATTI, BIGLIETTI, sa, carbone } from './data/story8.js';
 import { MOMENTI, minuti } from './data/story9.js';
 import { BALLE, SOSTE, SCAFO, CASSE, scafo, casse, passato, detta } from './data/story10.js';
+import { FOGLI, foglio, quantiFogli, BASTANO } from './data/story13.js';
 import { CHARS } from './data/chars.js';
 const voci = L => L.map(([t, d]) => `<p><b>${esc(t)}</b><br>${esc(d)}</p>`).join('');
 const PAGINE = {
@@ -30,6 +31,9 @@ const PAGINE = {
     if (S.flags.salpa) carta('La Malanotte', `<p><b>Scafo</b>: ${scafo()} su ${SCAFO}</p>${tacche(scafo(), SCAFO)}<p><b>Casse di medicine</b>: ${casse()} su ${CASSE}</p>${tacche(casse(), CASSE)}`);
     const R = Object.keys(SOSTE).filter(passato); if (R.length) carta('La rotta', voci(R.map(k => [SOSTE[k].t, SOSTE[k].d])));
     const B = Object.keys(BALLE).filter(k => detta(k) !== undefined); if (B.length) carta('Registro di bordo', B.map(k => `<p><b>${esc(BALLE[k].t)}</b><br><b style="color:var(--oro)">Com'è andata</b> ${esc(BALLE[k].vero)}<br><b style="color:var(--oro)">Come la racconterà</b> ${esc(BALLE[k].v[detta(k)][1])}</p>`).join(''));
+  },
+  corone(carta) {
+    if (quantiFogli()) carta(`Fogli depennati: ${quantiFogli()} su ${Object.keys(FOGLI).length}`, voci(Object.keys(FOGLI).filter(foglio).map(k => FOGLI[k])) + `<p style="opacity:.7">Carta da pacchi, a sentire la Cancelleria. ${quantiFogli() >= BASTANO ? 'Quando sarà ora di decidere, peseranno.' : 'Ce ne sono altri in giro, dove uno userebbe della buona carta. Forse quando conta serviranno.'}</p>`);
   },
   primo(carta) {
     if (S.flags.campanella) carta('La campanella', `<p>«La piccola, un minuto. La grande, un giro.»</p><p>${minuti() ? `Minuti ripresi: ${minuti()}` : 'Il battaglio è incastrato.'}</p>`);

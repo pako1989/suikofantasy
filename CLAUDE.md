@@ -6,11 +6,14 @@ JRPG in italiano che gira nel browser, pensato prima di tutto per il telefono. Q
 
 - Partire sempre da `main` aggiornato (0.22.27 o successiva).
 - Una pull request verso `main` per ogni versione, dopo aver eseguito le prove.
+- Le pull request le unisce Claude su `main` quando tutte le prove passano (autorizzato dall'autore il 26 dicembre 2026). Se una prova fallisce, non si unisce. Dopo ogni unione, un breve riassunto in chat.
 - Con l'autore si parla in italiano e **senza spoiler**: le idee di trama si descrivono in modo generico. Vale anche per pull request, commit e questo file.
 - Ritratti anime: se non si possono generare, si dà un prompt per ogni volto; le immagini le manda l'autore.
 - A ogni uscita aggiornare la versione in `src/version.js`, `package.json` e `sw.js`.
 - `src/data/ritratti.js` lo scrive `tools/ritratti.py`: non modificarlo a mano.
 - Le storie aperte a tutti dal titolo non devono anticipare la trama principale.
+
+Le prossime cose da fare sono in `ROADMAP.md`.
 
 ## Avvio e prove
 
@@ -40,7 +43,8 @@ node test/zaira.cjs vere        # «vere» combatte davvero; anche capitana, nor
 | `src/gl.js`, `src/tre/`, `src/art/` | grafica 2D (WebGL2), 3D (three.js), disegni e ritratti classici |
 | `src/data/story.js`, `story2`-`story5` | storia principale, capitoli 1-5 |
 | `src/data/story6`-`story10`, `scene6`-`scene10` | La Capitana, Il colpo di Zaira, L'ultimo treno per il Nord, Il primo rintocco, Rotta Malanotte |
-| `src/data/expansion.js`, `story_brando.js`, `story11.js`, `story12.js` | Il Crepuscolo delle Corone, Il giuramento spezzato, Il Retaggio dei Cento, L'Ombra delle Aquile |
+| `src/data/story13.js`, `scene13.js`, `chars13.js`, `looks13.js`, `maps13.js` | Il Crepuscolo delle Corone |
+| `src/data/story_brando.js`, `story11.js`, `story12.js` | Il giuramento spezzato, Il Retaggio dei Cento, L'Ombra delle Aquile |
 | `src/data/storie.js` | elenco, sblocco, avvio e chiusura delle storie a parte |
 | `src/data/` (il resto) | personaggi, mappe, aspetti, musiche, diario, finali |
 | `ritratti/`, `quadri/`, `audio/` | immagini e musica |
@@ -72,9 +76,10 @@ Trovati nella 0.22.27 e corretti nella 0.22.28:
 - Il forte cambia nome solo durante Il giuramento spezzato; nel Retaggio il punto di riposo si raggiunge e la descrizione cita il gruppo giusto.
 - Ritratti anime attivi da subito; chi aveva opzioni salvate ci passa una volta sola (`opts.anime`), poi vale la sua scelta.
 - Nella 0.22.29: ritratti anime di Aethel, Vespera (con le espressioni) e Caspian (solo volto base), composti da parti di ritratti già presenti.
-- Nuova prova `test/brevi.cjs` per le quattro storie brevi.
+- Nuova prova `test/brevi.cjs` per le storie brevi (ora tre).
 
 - Nella 0.22.30: opzione «Vicina» per la visuale delle battaglie in verticale (`opts.vicina`, spenta all'inizio), con il pulsante +/− nello scontro e il trascinamento per guardare intorno.
+- Nella 0.23.0: Il Crepuscolo delle Corone riscritto da zero (id `corone`; il vecchio `expansion` non c'è più, e i suoi salvataggi non compaiono). Ambientato in un impero diverso da quello della trama principale. Prova: `test/corone.cjs`, anche con `vere`. Otto ritratti nuovi, solo volto base.
 
 Ancora aperti:
 
@@ -83,6 +88,5 @@ Ancora aperti:
 | Alta | L'Ombra delle Aquile, in misura minore Il Retaggio dei Cento | Anticipano la trama principale |
 | Media | Il giuramento spezzato, L'Ombra delle Aquile | Contraddicono il capitolo 1: vanno riscritte |
 | Media | L'Ombra delle Aquile | Dal forte si esce nel bosco della storia principale |
-| Bassa | Il Crepuscolo delle Corone | La scelta iniziale non cambia nulla |
 
 Da controllare ancora: prova a mano su un telefono vero (fluidità, tocco), modalità anime per tutte le figure, ritmo degli scontri giocati da una persona, lettura completa di `scene*.js` e dei file grafici.
