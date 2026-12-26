@@ -3,7 +3,12 @@
 import { S, addMember, healAll } from '../state.js';
 import { STORY, D, F, set, turns, dentro } from './story.js';
 import { CHARS, SKILLS } from './chars.js';
+import { LOOKS } from './looks.js';
 import { MAPS, M } from './maps.js';
+
+LOOKS.aethel = { skin: '#f0c09a', hair: '#7b4a2c', style: 'spiky', eye: '#3f9c8c', coat: '#2f5f8f', weapon: 'spada' };
+LOOKS.vespera = { skin: '#f8d6ba', hair: '#8fb8e8', style: 'long', eye: '#a05ad8', coat: '#4a2342', robe: '#3a1c36', weapon: 'bastone', fem: 1 };
+LOOKS.caspian = { skin: '#c98d62', hair: '#3a2a26', style: 'short', eye: '#6a4a2a', coat: '#8a4b2e', weapon: 'martello' };
 
 export const EXP_CHARS = {
   aethel: { name: 'Aethel', full: 'Aethelgard', role: 'Cavaliere Esiliato', st: { pv: [135, 17], pe: [45, 5], atk: [25, 3.4], dif: [16, 2.2], mag: [10, 1.3], res: [13, 1.8], vel: [13, .7] }, mov: 4, rng: 1, sk: [['fendente', 1], ['affondo', 2]], ris: 'vohl', bio: 'Ha servito tre imperatori e visto crollare due troni. Non crede più ai giuramenti.' },
