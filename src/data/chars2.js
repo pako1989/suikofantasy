@@ -55,7 +55,7 @@ Object.assign(ENEMIES, {
   esattore: { name: 'Esattore Cardo', look: 'gabelliere', boss: 1, lv: 12, pv: 1450, atk: 50, dif: 28, mag: 54, res: 30, vel: 16, mov: 3, rng: 4, magA: 1, xp: 420, gold: 400, sk: [['sigillo', .35], ['mora', .45]], weak: 'fuoco', drop: ['stivali', 1] },
   lanciere2: { name: 'Lanciere d\'Inverno', look: 'imperiale', lv: 12, pv: 320, atk: 70, dif: 33, mag: 16, res: 22, vel: 15, mov: 4, rng: 2, xp: 132, gold: 72, sk: [['fendin', .35]], weak: 'fuoco', drop: ['pozione2', .35], carica: 1, nota: 'Più rincorsa prende, più forte colpisce.' },
   incendiario2: { name: 'Artigliere', look: 'magoimp', lv: 12, pv: 240, atk: 24, dif: 24, mag: 68, res: 34, vel: 13, mov: 3, rng: 4, magA: 1, xp: 138, gold: 78, sk: [['palla', .6]], weak: 'acqua', drop: ['tisana2', .25] },
-  mietitore: { name: 'Mietitore', spr: 'mietitore', boss: 1, big: 1, lv: 14, pv: 3720, atk: 78, dif: 34, mag: 67, res: 26, vel: 15, mov: 2, rng: 2, xp: 900, gold: 700, sk: [['raccolto', .38], ['falciata', .5], ['pressione', .12]], weak: 'acqua', drop: ['pozione3', 1] },
+  mietitore: { name: 'Mietitore', spr: 'mietitore', boss: 1, big: 1, lv: 14, pv: 3150, atk: 78, dif: 34, mag: 67, res: 26, vel: 17, mov: 2, rng: 2, xp: 900, gold: 700, sk: [['raccolto', .38], ['falciata', .5], ['pressione', .12]], weak: 'acqua', drop: ['pozione3', 1] },
 });
 ENEMIES.guardiano.big = 1;
 Object.assign(FIGHTS, {

@@ -88,6 +88,7 @@ Trovati nella 0.22.27 e corretti nella 0.22.28:
 - Nella 0.26.0: Il torneo delle lame spuntate prende il posto de Il Retaggio dei Cento, eliminato (i suoi salvataggi non compaiono più). Quattordici ritratti nuovi, solo volto base.
 - Nella 0.27.0: Il mostro di Nives prende il posto de L'Ombra delle Aquile, eliminata: non restano storie che anticipano la trama principale. `test/brevi.cjs` è diventata `test/altre.cjs` (menu «Altre storie» e opzione dei ritratti).
 - Nella 0.28.0: La banda dei fantasmi, storia nuova a casi, con indizi, bacheca e registro di cassa nel Quaderno.
+- Nella 0.29.0: pulsante «Auto» negli scontri (`opts.auto`; non usa oggetti, si ferma se qualcuno è in pericolo, contro i capi parte spento), corone in più per i meriti (`meriti()` in `battle-core.js`), capi dei capitoli 4 e 5 più brevi e più pericolosi. Misure con `node tools/misure.cjs [0|1|2]`, prova `test/auto.cjs`.
 
 Nessun problema aperto fra quelli dell'analisi.
 
