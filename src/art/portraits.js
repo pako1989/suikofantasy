@@ -61,7 +61,7 @@ const HAIR = {
 };
 HAIR.longwild = { ...HAIR.long, back: [...HAIR.long.back, [-44, 100, -96, 96, -114, 142, 22], [44, 100, 98, 100, 114, 150, 22], [-46, 140, -106, 170, -122, 236, 20], [46, 140, 106, 174, 122, 244, 20]], front: [...HAIR.long.front, [-18, 62, -44, 34, -74, 30, 17], [16, 62, 40, 32, 70, 30, 17], [0, 60, 6, 30, -8, 12, 15]] };
 export function drawPortrait(name, ex = 'n', cv = document.createElement('canvas'), scale = 1) {
-  const L = LOOKS[name]; cv.width = W * scale; cv.height = H * scale; const g = cv.getContext('2d'); g.scale(scale, scale); const p = new Pen(g), E = EX[ex] || EX.n;
+  const L = LOOKS[name] || { skin: '#f0c09a', hair: '#7b4a2c', style: 'spiky', eye: '#3f9c8c', coat: '#2f5f8f', weapon: 'spada' }; cv.width = W * scale; cv.height = H * scale; const g = cv.getContext('2d'); g.scale(scale, scale); const p = new Pen(g), E = EX[ex] || EX.n;
   if (L.robot) { robot(p, L, ex); finish(g); return cv; }
   const fem = L.fem, kid = L.child && !L.old, soft = fem || kid, big = (L.wide || 1) > 1.12; g.translate(0, kid ? 34 : 0);
   const hw = kid ? 65 : big ? 65 : 61, chin = kid ? 218 : fem ? 229 : big ? 238 : 234, hc = L.hair, sk = ramp(L.skin), st = L.style, HS = HAIR[st], r = rng(hashStr(name)); void r;
