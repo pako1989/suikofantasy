@@ -41,7 +41,7 @@ export class World {
   segnaDiario() {
     ui.bmenu.classList.toggle('novo', !S.storia && novita(tutte()) > 0); if (S.storia) return;
     // Le voci nuove sul mondo si annunciano per nome, una volta sola; quelle che c'erano già caricando la partita no
-    const m = mondo(), pr = this.annunciate?.di === S.partita ? this.annunciate.voci : null, n = pr ? m.filter(v => !pr.has(v.k)) : []; this.annunciate = { di: S.partita, voci: new Set(m.map(v => v.k)) };
+    const m = mondo(), pr = this.annunciate && this.annunciate.di === S.partita ? this.annunciate.voci : null, n = pr ? m.filter(v => !pr.has(v.k)) : []; this.annunciate = { di: S.partita, voci: new Set(m.map(v => v.k)) };
     if (n.length && !auto.on) ui.toast(`Nel Diario: <b>${n.slice(0, 2).map(v => v.nome).join('</b> e <b>')}</b>${n.length > 2 ? ` e altre ${n.length - 2}` : ''}`);
   }
   add(n) { const L = LOOKS[n.look]; const e = new Ent({ ...n, look: n.look, id: n.id || n.look }); e.setDir(n.dir || 'down'); e.eco = n.a > 0 && n.a < 1; if (n.cre) { e.cre = n.cre; } void L; this.ents.push(e); return e; }
