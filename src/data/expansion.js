@@ -22,7 +22,7 @@ export const EXP_MAPS = {
     const m = new M(40, 30, '.');
     m.rect(0, 0, 40, 3, '#').rect(0, 27, 40, 3, '#').rect(0, 0, 3, 30, '#').rect(37, 0, 3, 30, '#');
     m.path([[20, 27], [20, 15], [18, 3], [30, 10]], 4, ',');
-    m.put(['comando', 20, 8], ['statua', 20, 14], ['lampione', 12, 12], ['lampione', 28, 12], ['cassa', 5, 5], ['cassa', 34, 5], ['portale0', 20, 3, { id: 'portaCatacombe' }]);
+    m.put(['comando', 20, 8], ['statua', 20, 14], ['lampione', 12, 12], ['lampione', 28, 12], ['cassa', 5, 5, { id: 'archivio' }], ['cassa', 34, 5], ['portale0', 20, 3, { id: 'portaCatacombe' }]);
     return m.out();
   }, exits: [{ x: 18, y: 2, w: 4, h: 1, to: 'catacombe', tx: 18, ty: 32, dir: 'up' }], save: [20, 16] },
   catacombe: { name: 'Catacombe del Tradimento', theme: 'roccia', env: 'miniera', music: 'cella', build: () => {
@@ -34,7 +34,7 @@ export const EXP_MAPS = {
   trono: { name: 'Il Trono di Cenere', theme: 'rovina', env: 'fuoco', music: 'boss', build: () => {
     const m = new M(30, 30, '#');
     m.rect(8, 8, 14, 14, 'r').path([[15, 28], [15, 15]], 4, '.');
-    m.put(['pilastroR', 10, 10], ['pilastroR', 20, 10], ['stele', 15, 8], ['falo', 15, 20, { id: 'falo' }]);
+    m.put(['pilastroR', 10, 10], ['pilastroR', 20, 10], ['stele', 15, 8, { id: 'steleCorone' }], ['falo', 15, 20, { id: 'falo' }]);
     return m.out();
   }, exits: [], save: [15, 20] }
 };
@@ -42,35 +42,92 @@ Object.assign(MAPS, EXP_MAPS);
 
 const una = { dress: STORY.dress };
 STORY.dress = (m, W) => {
-  if (S.storia !== 'expansion') return una.dress?.(m, W);
+  una.dress?.(m, W);
+  if (S.storia !== 'expansion') return;
+
+  const st = W.stage;
+  if (m === 'capitale') {
+    const p = st.prop('archivio');
+    if (p && !F('archivioLetto')) p.act = {
+      l: 'Esamina i registri',
+      run: async C => {
+        set('archivioLetto');
+        await D(C, `aethel n| Registri delle tasse, ordini militari... e pagamenti a nomi che non compaiono in nessun registro imperiale.
+          vespera s| Sono i contratti del Cancelliere. Qualcuno li ha nascosti prima della caduta.
+          aethel d| Se vogliamo accusarlo, ci servono le prove complete. Cerchiamole nelle catacombe.`);
+        C.obj('Esplora le Catacombe del Tradimento');
+        C.save();
+      }
+    };
+  }
+
   if (m === 'catacombe') {
-    const st = W.stage;
     const p = st.prop('prove');
-    if (p && !F('trovateProve')) {
-      p.act = {
-        l: 'Ispeziona i documenti',
-        run: async C => {
-          set('trovateProve');
-          C.give('pozione', 2);
-          await D(C, `| Aethel apre la cassa nascosta tra le macerie. All'interno ci sono registri sigillati con il sigillo imperiale.
-            vespera n| Guardate questi nomi. Il Cancelliere non stava solo tassando le province: le stava vendendo a compagnie mercenarie straniere!
-            aethel t| Abbiamo le prove. Ora dobbiamo raggiungere Il Trono di Cenere e affrontarlo.`);
-          C.obj('Raggiungi Il Trono di Cenere per affrontare il Cancelliere');
-          C.save();
+    if (p && !F('trovateProve')) p.act = {
+      l: 'Ispeziona i documenti',
+      run: async C => {
+        set('trovateProve');
+        C.give('pozione', 2);
+        await D(C, `| Aethel apre la cassa nascosta tra le macerie. All'interno ci sono registri sigillati con il sigillo imperiale.
+          vespera n| Guardate questi nomi. Il Cancelliere non stava solo tassando le province: le stava vendendo a compagnie mercenarie straniere!
+          aethel t| Abbiamo le prove. Ora dobbiamo raggiungere Il Trono di Cenere e affrontarlo.
+          | Un uomo emerge dal passaggio laterale, appoggiandosi a un martello scheggiato.
+          caspian n| Se cercate il Cancelliere, vengo con voi. Ho un conto in sospeso con lui.`);
+        await C.join('caspian', 1);
+        C.obj('Raggiungi Il Trono di Cenere');
+        C.save();
+      }
+    };
+  }
+
+  if (m === 'trono') {
+    const p = st.prop('steleCorone');
+    if (p && !F('custodeSconfitto')) p.act = {
+      l: 'Esamina la stele',
+      run: async C => {
+        if (!F('trovateProve')) {
+          await D(C, 'vespera n| La stele reagisce ai documenti. Senza le prove, il sigillo non si apre.');
+          C.obj('Trova i documenti nelle Catacombe del Tradimento');
+          return;
         }
-      };
-    }
+        await D(C, `aethel d| Cancelliere! Le tue firme sono qui. Il popolo saprà cosa hai fatto.
+          | Il pavimento trema. Dal cuore del trono si solleva il Custode della Soglia.`);
+        const esito = await C.battle('custode');
+        if (esito !== 'win') return;
+        set('custodeSconfitto');
+        await D(C, 'vespera s| Il nucleo è scoperto. Possiamo distruggerlo... oppure usarlo per convocare le province.');
+        const finale = await C.choose('Che ne sarà del Cuore Imperiale?', [
+          'Distruggere il Cuore e porre fine al potere dell’Impero.',
+          'Consegnare le prove alle province e fondare un consiglio.'
+        ]);
+        set('finaleCorone', finale === 0 ? 'cuore' : 'consiglio');
+        if (finale === 0) {
+          await D(C, 'aethel d| Nessun trono vale il prezzo della libertà. Che finisca qui.');
+          await C.card('Il Crepuscolo delle Corone', 'Finale: Cenere e Libertà', 5000);
+        } else {
+          await D(C, 'aethel d| Nessun altro imperatore. Da oggi le province decideranno insieme.');
+          await C.card('Il Crepuscolo delle Corone', 'Finale: Il Patto delle Province', 5000);
+        }
+        C.save();
+        C.theEnd();
+      }
+    };
   }
 };
 
 export async function startExpansion(W) {
+  S.storia = 'expansion';
   S.mode = 'world';
-  S.party = ['aethel'];
-  S.roster = {
-    aethel: { lv: 1, pv: 135, pe: 45, xp: 0, wlv: 1, eq: { arma: 'spada', armatura: 'giubba' } }
-  };
+  S.party = [];
+  S.roster = {};
+  S.flags = {};
+  S.foes = {};
+  S.chests = {};
+  S.met = {};
   S.items = { pozione: 3, tisana: 2 };
   S.gold = 500;
+  addMember('aethel', 1);
+  addMember('vespera', 1);
   healAll();
   W.enter('capitale', 20, 15, 'up', true);
 
@@ -100,10 +157,6 @@ export async function startExpansion(W) {
       await D(C, `aethel t| La nostra spada non ha mai servito i tiranni.
         vespera s| Preparate le lame. La capitale brucerà prima di piegarsi.`);
     }
-
-    // Aggiungi Vespera al gruppo
-    S.roster.vespera = { lv: 1, pv: 90, pe: 110, xp: 0, wlv: 1, eq: { arma: 'bastone', armatura: 'tunica' } };
-    S.party.push('vespera');
 
     await C.card('Atto I', 'La Notte dei Mandatari', 3000);
     C.obj('Esplora le Catacombe del Tradimento a nord della capitale');
