@@ -8,13 +8,14 @@ import { LOOKS } from './looks.js';
 import { ui } from '../ui.js';
 import { Audio } from '../audio.js';
 export const stato = id => S.flags['i_' + id] || 0;
-const corso = id => stato(id) === 1, fatto = id => stato(id) === 2;
+export const corso = id => stato(id) === 1, fatto = id => stato(id) === 2;
 const LANE = { l_brina: 'Selva di Brina, al campo abbandonato', l_varco: 'Varco Grigio, fra le lapidi', l_porto: 'Portoventa, alle bancarelle' }, lane = () => Object.keys(LANE).filter(F).length;
 const INDIZI = { f_dama: 'Stivali pesanti, e asciutti.', f_bimbo: 'I fiori erano appesi al chiodo più alto.', f_nane: 'Un odore di olio per lame.', f_merc: 'Il mercenario dice di essere allergico ai fiori. Lo dice tenendo la porta aperta con il gomito.' }, indizi = () => Object.keys(INDIZI).filter(F).length;
 export const INCARICHI = [
   { id: 'gatto', t: 'Il gatto Priore', cap: 1, dove: 'Ponteluce', premio: 'tisane e qualche corona', aperto: () => !F('cap5') && F('villaggioVisto') && !F('sera') && !F('fuoco'), ora: () => S.flags.gattoN > 2 ? 'Priore ha restituito il gomitolo: riportalo a Nonna Zita, a casa di Ugo.' : ['Il gatto di Nonna Zita ha rubato un gomitolo rosso. L\'ultima volta era vicino al pozzo.', 'Priore è scappato verso il mulino.', 'Priore è andato dalle parti del fieno, a sud-est.'][S.flags.gattoN || 0], poi: 'Il gomitolo è tornato nella coperta. Il gatto pure, ma solo per dormirci sopra.' },
   { id: 'lana', t: 'Un giro in più', cap: 2, dove: 'Rocca Sommersa', premio: 'una sciarpa fatta a mano', aperto: () => F('consiglio1') && !F('cap3'), ora: () => lane() === 3 ? 'I tre gomitoli ci sono: tornare da Nonna Zita, alla Rocca.' : `La coperta di Nonna Zita copre undici persone, e alla Rocca sono di più. Serve lana da tre posti: ${Object.entries(LANE).map(([k, v]) => F(k) ? `${v} (trovata)` : v).join('; ')}.`, poi: 'La coperta ha un giro in più. Adesso ci stanno tutti, anche chi diceva di non avere freddo.' },
   { id: 'fiori', t: 'Fiori senza biglietto', cap: 3, dove: 'Altariva', premio: 'una spilla', aperto: () => F('amalia') && !F('cap4'), ora: () => `Ogni notte qualcuno lascia fiori di Tilde alla porta del teatro, senza biglietto. ${Object.keys(INDIZI).filter(F).map(k => INDIZI[k]).join(' ') || 'Bisogna chiedere in piazza chi ha visto qualcosa.'}${indizi() >= 3 ? ' Forse basta: si può tornare da Tilde.' : ''}`, poi: () => F('f_detto') ? 'Il mercenario ha firmato un biglietto. Con il nome sbagliato, dall\'emozione.' : 'Il segreto è rimasto un segreto. I fiori, da allora, hanno un nastro in più.' },
+  { id: 'pacco', t: 'Un pacco senza bolli', cap: 3, dove: 'Vostrad', premio: 'un ombrellino di latta', aperto: () => F('saya') && !F('cap4'), ora: () => F('p_dato') ? 'Mirta ha aperto il pacco e ha mandato una risposta. Riportala a Ottokar, a Vostrad.' : 'Ottokar, giocattolaio di Vostrad, ha un pacco per la nipote. La posta non passa il confine. Mirta abita ad Altariva, a ovest, di qua dal canale largo.', poi: 'Un carillon ad Altariva, una chiave a Vostrad. Per sentirlo devono stare nella stessa stanza, e adesso hanno un motivo per aspettare.' },
 ];
 const voce = id => INCARICHI.find(q => q.id === id);
 // Quello che mostra il Diario: in corso, conclusi, rimasti in sospeso, e dove c'è ancora qualcuno che chiede una mano
@@ -23,13 +24,13 @@ export const testo = q => { const f = fatto(q.id) ? q.poi : q.aperto() ? q.ora :
 const accetta = (C, id) => { S.flags['i_' + id] = 1; Audio.sfx('ok'); ui.toast(`Nuovo incarico: <b>${voce(id).t}</b>. Lo trovi nel Diario`); C.save(); };
 const chiudi = (C, id) => { S.flags['i_' + id] = 2; Audio.sfx('join'); ui.toast(`Incarico concluso: <b>${voce(id).t}</b>`); C.save(); };
 // Chi affida un incarico: prima lo chiede, poi ascolta come va, e dopo torna a dire le sue cose di sempre
-const affida = (id, chiede, si, no, attesa, pronto, fine, sempre) => async C => {
+export const affida = (id, chiede, si, no, attesa, pronto, fine, sempre) => async C => {
   if (fatto(id) || !voce(id).aperto()) return sempre(C); C.scene();
   if (!stato(id)) { await D(C, chiede); if (await C.choose('Accettare l\'incarico?', ['Volentieri', 'Adesso no'])) return D(C, no); await D(C, si); accetta(C, id); return rifai(C); }
   if (!pronto()) return D(C, attesa()); if (await fine(C) === false) return; chiudi(C, id); rifai(C);
 };
 // Dopo un cambiamento gli abitanti e le cose da toccare si aggiornano senza uscire dalla mappa
-const rifai = C => { const W = C.W; W.ents = W.ents.filter(e => !['priore', 'lanaia'].includes(e.id)); W.sync(); for (const n of STORY.npcs(W.map)) { const e = W.ents.find(q => !q.fol && q.id === (n.id || n.look)); if (e) { e.talk = n.talk; e.segno = n.segno; } } veste(W.map, W); };
+export const rifai = C => { const W = C.W; W.ents = W.ents.filter(e => !['priore', 'lanaia'].includes(e.id)); W.sync(); for (const n of STORY.npcs(W.map)) { const e = W.ents.find(q => !q.fol && q.id === (n.id || n.look)); if (e) { e.talk = n.talk; e.segno = n.segno; } } veste(W.map, W); };
 
 LOOKS.tilde = { ...LOOKS.donna, hair: '#e2bc62', style: 'braid', hat: 'paglia', coat: '#8a6ab0', scarf: '#f09ab8', skirt: '#5a4478', eye: '#4a9a6a' };
 LOOKS.norma = { ...LOOKS.donna, hair: '#8a8f9c', style: 'bun', coat: '#3f6a9a', skirt: '#2f4a6a', trim: '#e8dcc0' };
