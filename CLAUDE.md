@@ -43,6 +43,7 @@ node test/zaira.cjs vere        # «vere» combatte davvero; anche capitana, nor
 | `src/gl.js`, `src/tre/`, `src/art/` | grafica 2D (WebGL2), 3D (three.js), disegni e ritratti classici |
 | `src/data/story.js`, `story2`-`story5` | storia principale, capitoli 1-5 |
 | `src/data/case.js` | case visitabili della storia principale (prova: `test/case.cjs`) |
+| `src/data/case2.js` | case visitabili di Portoventa, Vostrad e Altariva (prova: `test/case2.cjs`). Per aggiungerne una: voce in `CASE2`, mappa, `GENTE`, `VESTE`, e la voce in `DOVE` di `diario.js` |
 | `src/data/bestiario.js` | bestiario del Diario (prova: `test/bestiario.cjs`). Un nemico nuovo della storia principale va aggiunto qui, altrimenti la prova fallisce |
 | `src/data/incarichi.js` | incarichi facoltativi della storia principale (prova: `test/incarichi.cjs`). Per aggiungerne uno: voce in `INCARICHI`, chi lo affida, inneschi |
 | `src/data/story6`-`story10`, `scene6`-`scene10` | La Capitana, Il colpo di Zaira, L'ultimo treno per il Nord, Il primo rintocco, Rotta Malanotte |
@@ -100,6 +101,8 @@ Trovati nella 0.22.27 e corretti nella 0.22.28:
 - Nella 0.35.0: obiettivi anche in `rondaE`, `lupiY` e `soffittaR`. `meta.perso` è il messaggio di chi fallisce con il gruppo ancora in piedi.
 - Nella 0.36.0: particolari a terra (`src/art/particolari.js`: erba, fiori, sassi, muschio, pozzanghere, crepe, foglie). Si dipingono dentro il terreno quando la mappa si prepara, quindi non pesano mentre si gioca e non bloccano il passo; valgono in 2D, in 3D, nelle arene e nella mappa del Diario. Per aggiungerne uno: disegno in `DISEGNI`, frequenza in `DOVE`. Arredi e luci in più ad Altariva, Vostrad, Portoventa e alla Rocca.
 - Nella 0.37.0: Ladri di ricordi, storia nuova. Mappe e arene fluttuanti: con `fuori: 'mare'` o `'nuvole'` anche le caselle vuote (spazio) dentro la mappa mostrano mare o nuvole. Cappello `corona` per gli aspetti. Nove ritratti nuovi, tre con le espressioni.
+- Nella 0.38.0: sei case visitabili (due a Portoventa, due a Vostrad, due ad Altariva) e un quarto incarico. Otto ritratti nuovi, solo volto base. Gli identificativi di `LOOKS` e `STORY.names` sono unici per tutto il gioco: prima di sceglierne uno, cercarlo.
+- La prova `test/pesca.cjs` misura tempi reali: va eseguita da sola, non insieme ad altre.
 
 Nessun problema aperto fra quelli dell'analisi.
 

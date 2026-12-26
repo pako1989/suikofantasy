@@ -33,6 +33,7 @@ import './data/cartelli.js';
 import './data/osserva.js';
 import './data/case.js';
 import './data/incarichi.js';
+import './data/case2.js';
 import './data/pesca.js';
 import './data/pagine.js';
 import './data/scene6.js';
