@@ -42,9 +42,15 @@ export const ui = {
   },
   endSay() { document.getElementById('dia')?.remove(); this.adv = null; },
   // o.menu: domanda dei menu, che non fa parte del racconto e non finisce in Rileggi
+  // Chi scorre in fretta i dialoghi non deve rispondere per sbaglio: le risposte si attivano dopo un attimo senza tocchi né tasti
+  calma(s) {
+    const B = [...s.querySelectorAll('button')], ms = 450; let t; s.classList.add('attesa'); for (const b of B) b.disabled = true;
+    const via = () => { removeEventListener('keydown', di, true); s.removeEventListener('pointerdown', di); s.classList.remove('attesa'); for (const b of B) b.disabled = false; if (matchMedia('(hover:hover)').matches) B[0]?.focus(); }, di = e => { if (!s.isConnected) { clearTimeout(t); removeEventListener('keydown', di, true); return; } if (e.type === 'keydown' && ['Enter', 'Space'].includes(e.code)) e.preventDefault(); clearTimeout(t); t = setTimeout(via, ms); };
+    addEventListener('keydown', di, true); s.addEventListener('pointerdown', di); t = setTimeout(via, ms);
+  },
   choose(q, list, o = {}) {
     if (auto.on) { const i = auto.pick(q, list); auto.log?.('SCELTA', list[i]); return Promise.resolve(i); }
-    return new Promise(res => { const s = el('div', '#scelte', q ? `<p>${esc(q)}</p>` : '', root); list.forEach((t, i) => { const b = el('button', 'win', esc(t), s); b.onclick = () => { Audio.sfx('ok'); s.remove(); if (list.length > 1 && !o.menu) this.log.push(['»', t]); res(i); }; if (!i && matchMedia('(hover:hover)').matches) b.focus(); }); if (q && this.log.length && !o.menu) this.tastoRileggi(s); });
+    return new Promise(res => { const s = el('div', '#scelte', q ? `<p>${esc(q)}</p>` : '', root); list.forEach((t, i) => { const b = el('button', 'win', esc(t), s); b.onclick = () => { Audio.sfx('ok'); s.remove(); if (list.length > 1 && !o.menu) this.log.push(['»', t]); res(i); }; if (!i && matchMedia('(hover:hover)').matches) b.focus(); }); if (!o.menu) this.calma(s); if (q && this.log.length && !o.menu) this.tastoRileggi(s); });
   },
   // Il voto: le pietre si girano una alla volta. list: [{ look, name, v: 'apri' | 'chiudi' }]
   async vote(list) {
