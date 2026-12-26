@@ -2,7 +2,7 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  */
-// Prequel di Brando: Il giuramento spezzato (Storia secondaria unica e articolata)
+// Prequel di Brando: Il giuramento spezzato (Storia secondaria con esplorazione estesa)
 import { S, addMember, healAll } from '../state.js';
 import { D, F, set } from './story.js';
 import { ui } from '../ui.js';
@@ -13,56 +13,112 @@ const qui = () => S.storia === 'brando';
 const una = { npcs: STORY.npcs, dress: STORY.dress, music: STORY.music, env: STORY.env, noFoes: STORY.noFoes, exit: STORY.exit, shop: STORY.shop };
 
 STORY.npcs = m => qui() ? [] : una.npcs(m);
-STORY.music = m => qui() ? (F('battagliaBrando') ? 'boss' : 'brina') : una.music?.(m);
-STORY.env = m => qui() ? 'neve' : una.env?.(m);
+STORY.music = m => qui() ? (F('battagliaBrando') ? 'boss' : m === 'forte' ? 'forte' : 'brina') : una.music?.(m);
+STORY.env = m => qui() ? (m === 'forte' ? 'mattina' : 'neve') : una.env?.(m);
 STORY.noFoes = m => qui() ? false : una.noFoes(m);
-STORY.exit = (m, to) => qui() ? null : una.exit?.(m, to);
-STORY.shop = async (act, C) => qui() ? D(C, 'brando| Qui sul Passo dei Sospiri ulula solo il vento.') : una.shop?.(act, C);
+STORY.exit = (m, to) => {
+  if (!qui()) return una.exit?.(m, to);
+  if (m === 'forte') {
+    if (!F('brandoDeserto')) return 'Prima di lasciare il forte, devi spezzare la spada sull\'incudine!';
+    return 'passo';
+  }
+  return null;
+};
+STORY.shop = async (act, C) => qui() ? D(C, 'brando| Qui nessuno vende nulla. O si obbedisce o si fugge.') : una.shop?.(act, C);
 
 STORY.dress = (m, W) => {
   if (!qui()) return una.dress(m, W);
-  if (m === 'passo') {
+  if (m === 'forte') {
     const st = W.stage;
-    const p = st.prop('falo');
-    if (p) {
-      p.act = {
-        l: 'Incontra i disertori e affronta l\'inseguimento',
+    // Cassa di provviste nel forte
+    const p1 = st.prop('cassa');
+    if (p1 && !F('cassaBrando')) {
+      p1.act = {
+        l: 'Ispeziona',
         run: async C => {
-          if (!F('brandoAtto1')) {
-            set('brandoAtto1');
-            await D(C, `| Passo dei Sospiri, crepacci di Brina. Il freddo taglia il respiro.
-nives t| Brando, i feriti del villaggio non sopravvivranno un altro giorno se l'Impero confisca le loro provviste.
-brando a| Lo so, Nives. Il Comandante Vane non ha pietà per nessuno, nemmeno per chi indossa il camice bianco della sanità militare.
-nives d| Ecco perché ho preso la mia borsa chirurgica e ho strappato i gradi dalla spalla. Io non curo chi affama la mia terra. Vengo con te.`);
+          set('cassaBrando');
+          C.give('pozione', 2);
+          C.give('tisana', 1);
+          await D(C, 'brando| Razioni di emergenza e unguenti. Ci serviranno quando l\'Impero si accorgerà della nostra assenza.');
+          C.obj('Esplora il forte, parla con Nives e vai all\'incudine per spezzare la tua spada');
+        }
+      };
+    }
+    // Incudine / Fucina per disertare
+    const p2 = st.prop('fucina') || st.prop('barile');
+    if (p2) {
+      p2.act = {
+        l: 'Spezza la spada',
+        run: async C => {
+          if (!F('brandoDeserto')) {
+            set('brandoDeserto');
+            await D(C, `| Il cortile del Forte Imperiale di Confine. La neve cade silenziosa.
+nives t| Brando, Vane ha appena ordinato la requisizione delle ultime coperte dei minatori. Hanno bambini che tremano nelle tende.
+brando a| Ho servito questo impero per dieci anni credendo proteggesse la pace. Ma questo è solo saccheggio.
+nives d| Io ho già preparato la borsa medica. Se parti tu, vengo anch'io. Un medico non fa lo scudo a un tiranno.`);
 
-            const r = await C.choose('«Perché rischiare la corte marziale con me, Nives?»', [
-              '«Perché un medico non serve un tiranno»',
-              '«Perché detesti gli ordini di Vane quanto me»',
-              '«Perché qualcuno deve badare alla tua testa calda»'
+            const r = await C.choose('«Come rispondi all\'ordine di Vane?»', [
+              '«Spezzo la mia spada sull\'incudine»',
+              '«Sfido il Comandante a duello nel cortile»',
+              '«Prendiamo le provviste e fuggiamo in silenzio»'
             ]);
-            set('sceltaNives', r);
+            set('sceltaBrando', r);
 
             await D(C, [
-              `nives f| Esatto. La mia giura di salvare vite, non di spezzarle.`,
-              `nives r| Oh, Vane mi detesta quasi quanto detesta te. È un ottimo motivo.`,
-              `nives t| Questa è decisamente la motivazione più vera. Qualcuno deve pur medicarti quando fai il eroe.`
+              `| Brando estrae la lama d'ordinanza e la sbatte con furia sull'incudine, riducendola in pezzi.\nbrando d| Il mio giuramento all'Impero finisce qui.`,
+              `| Brando punta i frammenti della lama spezzata contro il petto del guardiano.\nbrando d| Se Vane vuole processarmi, dovrà venirmi a cercare tra i ghiacci.`,
+              `| Brando si volta di spalle, aprendosi la via d'uscita con la lama spezzata.\nbrando d| Non sacrificherò mai più innocenti per la loro gloria.`
             ][r]);
 
-            await D(C, `| Dalla tempesta di neve sbucano i segugi imperiali e la pattuglia d'assalto guidata da Vane in persona!
-vane a| Traditori! Vi cacceremo fin sotto il ghiaccio!
-brando f| Nives, preparati. Qui non ci sono ordini da rispettare, solo la nostra libertà.`);
+            await D(C, `| Dalle torri suona l'allarme generale! Il cancello nord si è sbloccato.
+brando f| Nives, muoviamoci! Attraversiamo il Passo dei Sospiri prima che mandino i segugi.`);
+
+            C.obj('Lascia il forte attraverso il cancello nord e avventurati nel Passo dei Sospiri');
+            C.save();
+          }
+        }
+      };
+    }
+  }
+
+  if (m === 'passo') {
+    const st = W.stage;
+    // Carro abbandonato nel passo
+    const c = st.prop('cristallino');
+    if (c && !F('carroPasso')) {
+      c.act = {
+        l: 'Ispeziona',
+        run: async C => {
+          set('carroPasso');
+          C.give('bomba', 1);
+          await D(C, 'nives| Un vecchio carico abbandonato dai contrabbandieri. C\'è un\'ecolite instabile. Potrebbe tornarci utile se ci attaccano.');
+          C.obj('Prosegui lungo il passo innevato fino al falò al centro');
+        }
+      };
+    }
+
+    // Falò finale con l'imboscata
+    const f = st.prop('falo');
+    if (f) {
+      f.act = {
+        l: 'Accampati al falò',
+        run: async C => {
+          if (!F('battagliaBrando')) {
+            set('battagliaBrando');
+            await D(C, `| Il fuoco del bivacco illumina i crepacci di ghiaccio. Nives si scalda le mani.
+nives s| Sento rumore di passi sulla crosta di neve. Non siamo soli.
+brando d| Vane ha mandato i suoi segugi migliori. Preparati a combattere.`);
 
             C.music('boss');
             await C.battle('fuoco2');
-            set('battagliaBrando');
-            C.obj('Hai respinto la pattuglia imperiale! Parla con Nives vicino al fuoco per concludere il prequel.');
+            C.obj('Hai sconfitto i segugi imperiali! Parla di nuovo al falò per completare la storia.');
             C.save();
             return;
           }
 
           if (F('battagliaBrando') && !F('fineBrando')) {
             set('fineBrando');
-            await D(C, `| Con la pattuglia imperiale respinta nei crepacci, il fuoco del bivacco riscalda la notte gelida.
+            await D(C, `| Con la pattuglia imperiale respinta nei crepacci, la tempesta comincia a placarsi.
 nives n| Hanno esaurito le scorte. Per un pezzo non ci inseguiranno.
 brando f| Ottimo lavoro, dottoressa. La nostra diserzione è ufficiale.
 nives s| E adesso dove andiamo?
@@ -85,15 +141,15 @@ export async function brando(W) {
   addMember('brando', 8);
   addMember('nives', 8);
   healAll();
-  W.enter('passo', 20, 16, 'up', true);
+  W.enter('forte', 17.5, 20, 'up', true);
   return W.run(async C => {
     C.scene();
-    C.music('brina');
+    C.music('forte');
     await C.fade(0, 1400);
     
-    await D(C, `| Prequel: Il giuramento spezzato (La storia di Brando e Nives)\n| Passo dei Sospiri, altipiani di Brina.
-brando n| Abbiamo lasciato alle spalle il Forte Imperiale. La neve copre le nostre tracce, ma l'Impero non si fermerà.
-nives n| Lasciali pure venire. Abbiamo un conto in sospeso con la tirannia.`);
-    C.obj('Avvicinati al falò al centro del passo ed esaminalo per parlare con Nives');
+    await D(C, `| Prequel: Il giuramento spezzato (La storia di Brando e Nives)\n| Forte Imperiale di Confine, prima dell'alba.
+brando n| Nives, hai sentito gli ultimi ordini del comando? Vogliono affamare il villaggio minerario.
+nives n| Io ho giurato di curare la gente, non di fare la guardia agli aguzzini. Se tu rompi la tua spada, io arruolo me stessa con te.`);
+    C.obj('Esplora il forte, raccogli le provviste dalla cassa e vai alla fucina per spezzare la tua spada');
   });
 }
