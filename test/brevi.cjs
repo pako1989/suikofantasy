@@ -1,4 +1,4 @@
-// Prova delle storie brevi (Il Retaggio dei Cento, L'Ombra delle Aquile): dall'inizio alla fine con scelte diverse e scontri veri.
+// Prova delle storie brevi (L'Ombra delle Aquile): dall'inizio alla fine con scelte diverse e scontri veri.
 // Uso: python3 -m http.server 8123 & node test/brevi.cjs
 const { chromium } = require('playwright');
 (async () => {
@@ -17,7 +17,6 @@ const { chromium } = require('playwright');
     const usa = async l => { const e = W.stage.props.find(q => q.act?.l === l); if (!e) { err.add(`${S.storia}: niente da toccare «${l}» in ${W.map}`); return; } if (!mira(W, e)) err.add(`${S.storia}: Azione non prende «${l}» in ${W.map}`); await W.run(e.act.run); };
     const esci = async to => { const x = MAPS[W.map].exits.find(q => q.to === to), h = W.map; if (!passa(x.x, x.y, x.w)) err.add(`${S.storia}: non si arriva all'uscita ${to} da ${h}`); const alt = STORY.exit?.(h, to); if (!alt && x.need && !S.flags[x.need]) err.add(`${S.storia}: uscita ${to} chiusa`); if (alt) await W.run(alt); else W.enter(to, x.tx, x.ty, x.dir, true); };
     const GIRO = {
-      spinoff: async () => { await usa('Riposa'); await usa('Tocca il braciere'); await usa('Esamina la stele'); await usa('Tocca il braciere'); await usa('Esamina la stele'); },
       aquile: async () => { await usa('Incontra il contatto'); await usa('Incontra il contatto'); },
     };
     // Nel menu: prima le storie curate, e quella nascosta non si vede finché non è già cominciata

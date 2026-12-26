@@ -5,9 +5,7 @@ import { ui } from '../ui.js';
 import { visti, scrivi } from './finali.js';
 import { wait } from '../util.js';
 import { STORY } from './story.js';
-import { spinoff } from './story11.js';
 import { aquile } from './story12.js';
-STORY.spinoff = spinoff;
 STORY.aquile = aquile;
 
 export const unFinale = () => Object.keys(visti().f || {}).length > 0;
@@ -19,9 +17,9 @@ export const STORIE = [
   { id: 'rotta', nome: 'Rotta Malanotte', eroe: 'dragan', aperta: () => true, d: 'Una nave rattoppata, una tempesta che ha un nome, e un capitano che non racconta mai due volte la stessa storia. La rotta la scegli tu. Si può giocare anche senza conoscere il gioco: non anticipa nulla.', items: { pozione: 4, tisana: 2 }, gold: 8 },
   { id: 'corone', nome: 'Il Crepuscolo delle Corone', eroe: 'aethel', aperta: () => true, d: 'L\'ultima notte di un impero. Tutti scappano dalla capitale; uno solo ci entra, per leggere un elenco prima che lo brucino. Si può giocare anche senza conoscere il gioco: non anticipa nulla.', items: { pozione: 4, tisana: 2 }, gold: 11 },
   { id: 'borgo', nome: 'Sette giorni a Borgo Sale', eroe: 'tore', aperta: () => true, d: 'Un postino supplente, sei lettere in ritardo e un paese dove nessuno si parla. La settimana finisce male, e poi ricomincia. Si può giocare anche senza conoscere il gioco: non anticipa nulla.', items: { pozione: 4, tisana: 2 }, gold: 7 },
+  { id: 'torneo', nome: 'Il torneo delle lame spuntate', eroe: 'bruna', aperta: () => true, d: 'Un\'arrotina, un eterno perdente e un pastore che ha paura della folla finiscono per sbaglio nel torneo più famoso del regno. Si può giocare anche senza conoscere il gioco: non anticipa nulla.', items: { pozione: 4, tisana: 2 }, gold: 9 },
   { id: 'capitana', nome: 'La Capitana', eroe: 'ilaria', aperta: unFinale, d: 'Quello che la storia principale non racconta. Da leggere dopo.', items: {}, gold: 0 },
   { id: 'primo', nome: 'Il primo rintocco', eroe: 'arenG', aperta: unFinale, d: 'La storia che viene prima di tutte le altre. Da leggere dopo.', items: { pozione: 4, tisana: 2 }, gold: 12 },
-  { id: 'spinoff', nome: 'Il Retaggio dei Cento', eroe: 'aren', aperta: () => true, d: 'Campagna tattica laterale con Aren, Nives e Zaira in una missione segreta tra le rovine.', items: { pozione: 4, tisana: 2 }, gold: 15 },
   { id: 'aquile', nome: 'L\'Ombra delle Aquile', eroe: 'aren', nascosta: true, aperta: () => true, d: 'Ribellione imperiale, disertori e un complotto con doppi giochi all\'interno del comando.', items: { pozione: 4, tisana: 2 }, gold: 20 },
 ];
 export const storia = id => STORIE.find(s => s.id === id);
