@@ -10505,6 +10505,45 @@ var MAPS = {
 		},
 		exits: [],
 		save: [18, 18]
+	},
+	passo: {
+		name: "Passo dei Sospiri",
+		theme: "roccia",
+		env: "neve",
+		music: "brina",
+		build: () => {
+			const m = new M(40, 30, "~");
+			m.rect(4, 4, 32, 22, ".").rect(12, 10, 16, 10, "f");
+			m.put([
+				"cristallo",
+				6,
+				6
+			], [
+				"cristalloV",
+				32,
+				6
+			], [
+				"cristallino",
+				20,
+				14
+			], [
+				"falo",
+				20,
+				15,
+				{ id: "falo" }
+			], [
+				"torcia",
+				8,
+				12
+			], [
+				"torcia",
+				30,
+				12
+			]);
+			return m.out();
+		},
+		exits: [],
+		save: [20, 16]
 	}
 };
 var arena = (theme, env, base, deco, wood, ground) => ({
@@ -53998,59 +54037,57 @@ var una$5 = {
 	shop: STORY.shop
 };
 STORY.npcs = (m) => qui$5() ? [] : una$5.npcs(m);
-STORY.music = (m) => qui$5() ? F$6("battagliaBrando") ? "boss" : "duello" : una$5.music?.(m);
+STORY.music = (m) => qui$5() ? F$6("battagliaBrando") ? "boss" : "brina" : una$5.music?.(m);
 STORY.env = (m) => qui$5() ? "neve" : una$5.env?.(m);
 STORY.noFoes = (m) => qui$5() ? false : una$5.noFoes(m);
 STORY.exit = (m, to) => qui$5() ? null : una$5.exit?.(m, to);
-STORY.shop = async (act, C) => qui$5() ? D$1(C, "brando| Qui non ci sono mercanti, solo lame e freddo.") : una$5.shop?.(act, C);
+STORY.shop = async (act, C) => qui$5() ? D$1(C, "brando| Qui sul Passo dei Sospiri ulula solo il vento.") : una$5.shop?.(act, C);
 STORY.dress = (m, W) => {
 	if (!qui$5()) return una$5.dress(m, W);
-	if (m === "forte") {
-		const st = W.stage;
-		const p = st.prop("fabbro") || st.prop("sergente");
+	if (m === "passo") {
+		const p = W.stage.prop("falo");
 		if (p) p.act = {
-			l: "Affronta il comando imperiale",
+			l: "Incontra i disertori e affronta l'inseguimento",
 			run: async (C) => {
 				if (!F$6("brandoAtto1")) {
 					set("brandoAtto1");
-					await D$1(C, `| Forte Imperiale di Ghiaccio, cinque anni prima. La neve sferza le mura.
-vane a| Capitano Brando! Il governatore ha ordinato di confiscare le ultime riserve dei minatori, anche se questo significa lasciarli morire di stenti. Eseguite subito!
-brando a| Non lo farò. Quei minatori hanno già dato tutto ciò che avevano all'Impero. Questo non è un ordine, è un crimine.
-vane r| State mettendo in discussione l'autorità imperiale? Riflettete bene sulle conseguenze, Capitano.
-brando d| Ho riflettuto abbastanza.`);
-					const r = await C.choose("«Come rispondi all'ordine di Vane?»", [
-						"«Spezzo la mia spada qui e ora»",
-						"«Sfido il Comandante a duello davanti ai soldati»",
-						"«Fuggo in silenzio per salvare i minatori»"
+					await D$1(C, `| Passo dei Sospiri, crepacci di Brina. Il freddo taglia il respiro.
+nives t| Brando, i feriti del villaggio non sopravvivranno un altro giorno se l'Impero confisca le loro provviste.
+brando a| Lo so, Nives. Il Comandante Vane non ha pietà per nessuno, nemmeno per chi indossa il camice bianco della sanità militare.
+nives d| Ecco perché ho preso la mia borsa chirurgica e ho strappato i gradi dalla spalla. Io non curo chi affama la mia terra. Vengo con te.`);
+					const r = await C.choose("«Perché rischiare la corte marziale con me, Nives?»", [
+						"«Perché un medico non serve un tiranno»",
+						"«Perché detesti gli ordini di Vane quanto me»",
+						"«Perché qualcuno deve badare alla tua testa calda»"
 					]);
-					set("sceltaBrando", r);
+					set("sceltaNives", r);
 					await D$1(C, [
-						`| Brando estrae la lama d'ordinanza e la batte con forza sull'incudine, spezzandola in due pezzi.\nbrando d| Il mio giuramento all'Impero muore oggi.`,
-						`| Brando punta i frammenti della lama spezzata contro il petto di Vane.\nbrando d| Se volete processarmi, Comandante, venite a prendermi.`,
-						`| Brando si volta di spalle, sguainando l'arma spezzata per aprirsi la via d'uscita.\nbrando d| Non sacrificherò mai più innocenti per la vostra gloria.`
+						`nives f| Esatto. La mia giura di salvare vite, non di spezzarle.`,
+						`nives r| Oh, Vane mi detesta quasi quanto detesta te. È un ottimo motivo.`,
+						`nives t| Questa è decisamente la motivazione più vera. Qualcuno deve pur medicarti quando fai il eroe.`
 					][r]);
-					await D$1(C, `| Dalle torri suona l'allarme! Le guardie imperiali circondano il cortile!
-vane a| Traditore! Uccidetelo sul posto!`);
+					await D$1(C, `| Dalla tempesta di neve sbucano i segugi imperiali e la pattuglia d'assalto guidata da Vane in persona!
+vane a| Traditori! Vi cacceremo fin sotto il ghiaccio!
+brando f| Nives, preparati. Qui non ci sono ordini da rispettare, solo la nostra libertà.`);
 					C.music("boss");
-					await C.battle("fuoco1");
+					await C.battle("fuoco2");
 					set("battagliaBrando");
-					C.obj("Hai spezzato la spada! Ora fuggi verso il Passo Ghiacciato prima che arrivino i rinforzi.");
+					C.obj("Hai respinto la pattuglia imperiale! Parla con Nives vicino al fuoco per concludere il prequel.");
 					C.save();
 					return;
 				}
 				if (F$6("battagliaBrando") && !F$6("fineBrando")) {
 					set("fineBrando");
-					await D$1(C, `| Dopo aver superato il blocco imperiale, Brando raggiunge il valico innevato.
-kasimir n| Capitano! Ho visto cosa avete fatto al forte. Non potevo restare con loro.
-brando f| Kasimir? Anche tu hai disertato?
-kasimir d| Ho visto troppe famiglie cacciate nella neve. Se dobbiamo cadere, cadiamo dalla parte giusta.
-brando n| Allora marciamo verso sud. C'è un villaggio di nome Ponteluce che accoglie chi non ha più una bandiera.
-nives f| E noi vi daremo una mano a medicare le ferite lungo la strada.
-| Brando sorride, stringendo l'elsa della sua nuova lama improvvisata. Il passato è cenere, ma la strada è aperta.`);
+					await D$1(C, `| Con la pattuglia imperiale respinta nei crepacci, il fuoco del bivacco riscalda la notte gelida.
+nives n| Hanno esaurito le scorte. Per un pezzo non ci inseguiranno.
+brando f| Ottimo lavoro, dottoressa. La nostra diserzione è ufficiale.
+nives s| E adesso dove andiamo?
+brando n| Verso sud. Ho sentito parlare di un rifugio sicuro, un villaggio dove nessuno bussa alle porte con le armi spianate: Ponteluce.
+nives r| Spero almeno che abbiano del buon tè caldo. Per il resto, ti seguo.`);
 					C.obj("Prequel di Brando: Il giuramento spezzato completato!");
 					C.save();
 					chiudi("brando");
-					await C.card("Il giuramento spezzato", "Hai rinnegato l'Impero e scelto la via della libertà!", 5e3);
+					await C.card("Il giuramento spezzato", "Hai rinnegato l'Impero insieme a Nives e scelto la via della libertà!", 5e3);
 					C.theEnd();
 				}
 			}
@@ -54059,19 +54096,18 @@ nives f| E noi vi daremo una mano a medicare le ferite lungo la strada.
 };
 async function brando$1(W) {
 	addMember("brando", 8);
-	addMember("nives", 7);
+	addMember("nives", 8);
 	healAll();
-	W.enter("forte", 27.5, 20, "left", true);
+	W.enter("passo", 20, 16, "up", true);
 	return W.run(async (C) => {
 		C.scene();
-		C.music("duello");
+		C.music("brina");
 		await C.fade(0, 1400);
-		await D$1(C, `| Prequel: Il giuramento spezzato (La storia di Brando)\n| Inverno rigido al Forte Imperiale di Confine.
-brando n| Dieci anni con questa divisa addosso. Dieci anni a credere che servisse a proteggere la gente.\ncaserma f| Ma gli ordini sono cambiati. E Brando non è più disposto a obbedire.`);
-		await D$1(C, `| Il Comandante Vane attende nel cortile centrale del forte. L'ora della scelta è arrivata.\nbrando d| È tempo di spezzare il passato e marciare verso la luce.`);
+		await D$1(C, `| Prequel: Il giuramento spezzato (La storia di Brando e Nives)\n| Passo dei Sospiri, altipiani di Brina.
+brando n| Abbiamo lasciato alle spalle il Forte Imperiale. La neve copre le nostre tracce, ma l'Impero non si fermerà.
+nives n| Lasciali pure venire. Abbiamo un conto in sospeso con la tirannia.`);
 	});
 }
-STORY.brando = brando$1;
 // src/data/storie.js
 STORY.spinoff = spinoff;
 STORY.aquile = aquile;
@@ -77794,7 +77830,7 @@ g.quality = () => {
 g.grafica = async () => {
 	if (opts.g3 && !g.m3) try {
 		const { Motore3D } = await __vitePreload(async () => {
-			const { Motore3D } = await import("./motore-BGEV3uoB.js");
+			const { Motore3D } = await import("./motore-BYrZHCVG.js");
 			return { Motore3D };
 		}, []), c = $("#gioco3d");
 		g.m3 = new Motore3D(c, g.atlas, g.r.post);
@@ -77819,7 +77855,7 @@ g.figure = async () => {
 	const A = g.atlas, H = A.sh;
 	if (opts.figure) try {
 		const { animeFrame, ANIME_AX, ANIME_AY, H2 } = await __vitePreload(async () => {
-			const { animeFrame, ANIME_AX, ANIME_AY, H2 } = await import("./anime-BwYAShoK.js");
+			const { animeFrame, ANIME_AX, ANIME_AY, H2 } = await import("./anime-BgSZqIjH.js");
 			return {
 				animeFrame,
 				ANIME_AX,

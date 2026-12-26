@@ -42,6 +42,7 @@ export const MAPS = {
     m.put(['cristallo', 10, 10], ['cristalloV', 26, 10], ['cristalloA', 10, 26], ['cristallo', 26, 26], ['stele', 18, 6], ['falo', 18, 18, { id: 'falo' }], ['pilastro', 14, 14], ['pilastro', 22, 14], ['pilastro', 14, 22], ['pilastro', 22, 22]);
     return m.out();
   }, exits: [], save: [18, 18] },
+  passo: { name: 'Passo dei Sospiri', theme: 'roccia', env: 'neve', music: 'brina', build: () => { const m = new M(40, 30, '~'); m.rect(4, 4, 32, 22, '.').rect(12, 10, 16, 10, 'f'); m.put(['cristallo', 6, 6], ['cristalloV', 32, 6], ['cristallino', 20, 14], ['falo', 20, 15, { id: 'falo' }], ['torcia', 8, 12], ['torcia', 30, 12]); return m.out(); }, exits: [], save: [20, 16] },
 };
 // Campi di battaglia: griglia 8x6 al centro di una mappa 16x14
 export const arena = (theme, env, base, deco, wood, ground) => ({ theme, env, fuori: wood ? undefined : { interno: /T$/.test(env) ? 1 : 'lastrico', avorio: /telaio/.test(env) ? 'fili' : 'vuoto', roccia: 'grotta', rovina: 'prato', marmo: /specchi/.test(env) ? 'vuoto' : 'lastrico' }[theme] || 'lastrico', build: () => { const m = new M(16, 14, base); wood ? m.rect(0, 0, 16, 3, 'T').rect(0, 11, 16, 3, 'T').rect(0, 0, 2, 14, 'T').rect(14, 0, 2, 14, 'T') : m.rect(0, 0, 16, 3, '#').rect(0, 0, 1, 14, '#').rect(15, 0, 1, 14, '#').rect(0, 13, 16, 1, '#'); deco(m); if (wood) m.forest(wood, 3, .62, ground); return m.out(); } });
