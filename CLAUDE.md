@@ -42,6 +42,7 @@ node test/zaira.cjs vere        # «vere» combatte davvero; anche capitana, nor
 | `src/ui.js`, `menu.js`, `diario.js`, `quaderno.js`, `salvataggi.js` | interfaccia |
 | `src/gl.js`, `src/tre/`, `src/art/` | grafica 2D (WebGL2), 3D (three.js), disegni e ritratti classici |
 | `src/data/story.js`, `story2`-`story5` | storia principale, capitoli 1-5 |
+| `src/data/case.js` | case visitabili della storia principale (prova: `test/case.cjs`) |
 | `src/data/story6`-`story10`, `scene6`-`scene10` | La Capitana, Il colpo di Zaira, L'ultimo treno per il Nord, Il primo rintocco, Rotta Malanotte |
 | `src/data/story13.js`, `scene13.js`, `chars13.js`, `looks13.js`, `maps13.js` | Il Crepuscolo delle Corone |
 | `src/data/story_brando.js`, `story11.js`, `story12.js` | Il giuramento spezzato, Il Retaggio dei Cento, L'Ombra delle Aquile |
@@ -86,7 +87,7 @@ Ancora aperti:
 | Gravità | Storia | Problema |
 |---|---|---|
 | Alta | L'Ombra delle Aquile, in misura minore Il Retaggio dei Cento | Anticipano la trama principale |
-| Media | Il giuramento spezzato, L'Ombra delle Aquile | Contraddicono il capitolo 1: vanno riscritte |
+| Media | Il giuramento spezzato, L'Ombra delle Aquile | Contraddicono il capitolo 1: saranno sostituite da storie nuove (vedi `ROADMAP.md`) |
 | Media | L'Ombra delle Aquile | Dal forte si esce nel bosco della storia principale |
 
 Da controllare ancora: prova a mano su un telefono vero (fluidità, tocco), modalità anime per tutte le figure, ritmo degli scontri giocati da una persona, lettura completa di `scene*.js` e dei file grafici.

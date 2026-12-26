@@ -31,6 +31,7 @@ import './art/props7.js';
 import './art/props8.js';
 import './data/cartelli.js';
 import './data/osserva.js';
+import './data/case.js';
 import './data/pagine.js';
 import './data/scene6.js';
 import './data/scene7.js';
