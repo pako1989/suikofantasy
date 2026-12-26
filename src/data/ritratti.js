@@ -1,5 +1,6 @@
 // Ritratti anime disponibili in ritratti/, con i loro umori. Lo scrive tools/ritratti.py: non modificare a mano.
 export const ANIME = {
+  aethel: ['arrabbiato', 'chiusi', 'sorpreso', 'sorriso', 'triste'],
   agata: [],
   agataT: [],
   amalia: ['arrabbiato', 'chiusi', 'sorpreso', 'sorriso', 'triste'],
@@ -32,6 +33,7 @@ export const ANIME = {
   capV: [],
   carceriere: [],
   carmela: [],
+  caspian: [],
   celeste: ['sorpreso', 'sorriso', 'triste'],
   ciambellano: [],
   clelia: [],
@@ -130,6 +132,7 @@ export const ANIME = {
   vanni: [],
   vedova: [],
   vera: ['arrabbiato', 'chiusi', 'sorpreso', 'sorriso', 'triste'],
+  vespera: ['arrabbiato', 'chiusi', 'sorpreso', 'sorriso', 'triste'],
   vetroso: [],
   zaira: ['arrabbiato', 'chiusi', 'sorpreso', 'sorriso', 'triste'],
   zefira: [],
