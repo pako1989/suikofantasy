@@ -95,6 +95,7 @@ Trovati nella 0.22.27 e corretti nella 0.22.28:
 - Nella 0.31.0: scheda Bestiario (`S.bestie`: nemici battuti, contati solo nella storia principale; passa alla Nuova partita +) e avviso «Nel Diario: …» per le voci nuove sul mondo.
 - Nella 0.32.0: la difficoltà cresce con il livello del gruppo (`DIFF` e `salita()` in `state.js`; `forza` dei nemici in `battle-core.js`). Nelle storie a parte Normale non cambia e Difficile sale poco; `clemente` addolcisce un singolo scontro a Difficile. Misure per difficoltà: `node tools/misure.cjs 0 1,2`. Prova `test/difficolta.cjs`. Indicazione dell'autore: capi anche lunghi ma impegnativi, Difficile più duro anche negli scontri comuni.
 - Nella 0.33.0: scontri con un obiettivo. In `FIGHTS` si aggiunge `meta: { k: 'resisti' | 'proteggi' | 'ferma', titolo, spiega, ... }` (regole in `battle-core.js`, riquadro `#meta` in `battle.js`; esempi `allenaR`, `allenaP`, `allenaF` in `chars2.js`); `cresce: 1` porta i nemici al livello del gruppo. Un nemico può avere un quarto dato con le sue differenze, per esempio `scappa: 1`. Prova `test/obiettivi.cjs`.
+- Nella 0.34.0: la pesca (`src/data/pesca.js` luoghi e prede, `src/pesca.js` schermo e regole, `S.pesci` misure migliori, che passano alla Nuova partita +). Le prede si pagano solo la prima volta. Nelle prove `auto.pesca` decide l'esito. Prova `test/pesca.cjs`.
 
 Nessun problema aperto fra quelli dell'analisi.
 
