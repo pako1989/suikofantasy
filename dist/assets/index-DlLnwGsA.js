@@ -54036,7 +54036,21 @@ var una$5 = {
 	exit: STORY.exit,
 	shop: STORY.shop
 };
-STORY.npcs = (m) => qui$5() ? [] : una$5.npcs(m);
+STORY.npcs = (m) => {
+	if (!qui$5()) return una$5.npcs(m);
+	if (m === "forte") return [{
+		look: "nives",
+		x: 16.5,
+		y: 19,
+		dir: "up",
+		id: "nivesForte",
+		talk: async (C) => {
+			if (!F$6("brandoDeserto")) await D$1(C, `nives f| Brando, ho preparato la borsa medica. Quando sei pronto, vai alla fucina a est per spezzare la tua spada e abbandonare l'Impero.`);
+			else await D$1(C, `nives n| Il cancello sud è aperto. Andiamo verso il Passo dei Sospiri prima che arrivino i rinforzi.`);
+		}
+	}];
+	return una$5.npcs(m);
+};
 STORY.music = (m) => qui$5() ? F$6("battagliaBrando") ? "boss" : m === "forte" ? "forte" : "brina" : una$5.music?.(m);
 STORY.env = (m) => qui$5() ? m === "forte" ? "mattina" : "neve" : una$5.env?.(m);
 STORY.noFoes = (m) => qui$5() ? false : una$5.noFoes(m);
@@ -54044,7 +54058,7 @@ STORY.exit = (m, to) => {
 	if (!qui$5()) return una$5.exit?.(m, to);
 	if (m === "forte") {
 		if (!F$6("brandoDeserto")) return async (C) => {
-			await D$1(C, "brando| Prima di lasciare il forte, devo spezzare la spada sull'incudine.");
+			await D$1(C, "brando| Prima di lasciare il forte, devo andare alla fucina a est per spezzare la mia spada.");
 		};
 		return async (C) => {
 			await C.fade(1, 260);
@@ -54067,10 +54081,10 @@ STORY.dress = (m, W) => {
 				C.give("pozione", 2);
 				C.give("tisana", 1);
 				await D$1(C, "brando| Razioni di emergenza e unguenti. Ci serviranno quando l'Impero si accorgerà della nostra assenza.");
-				C.obj("Esplora il forte, parla con Nives e vai all'incudine per spezzare la tua spada");
+				C.obj("Parla con Nives o vai alla fucina a est per spezzare la tua spada");
 			}
 		};
-		const p2 = st.prop("fucina") || st.prop("barile");
+		const p2 = st.prop("fucina");
 		if (p2) p2.act = {
 			l: "Spezza la spada",
 			run: async (C) => {
@@ -54087,13 +54101,13 @@ nives d| Io ho già preparato la borsa medica. Se parti tu, vengo anch'io. Un me
 					]);
 					set("sceltaBrando", r);
 					await D$1(C, [
-						`| Brando estrae la lama d'ordinanza e la sbatte con furia sull'incudine, riducendola in pezzi.\nbrando d| Il mio giuramento all'Impero finisce qui.`,
+						`| Brando estrae la lama d'ordinanza e la sbatte con furia sull'incudine della fucina, riducendola in pezzi.\nbrando d| Il mio giuramento all'Impero finisce qui.`,
 						`| Brando punta i frammenti della lama spezzata contro il petto del guardiano.\nbrando d| Se Vane vuole processarmi, dovrà venirmi a cercare tra i ghiacci.`,
 						`| Brando si volta di spalle, aprendosi la via d'uscita con la lama spezzata.\nbrando d| Non sacrificherò mai più innocenti per la loro gloria.`
 					][r]);
-					await D$1(C, `| Dalle torri suona l'allarme generale! Il cancello nord si è sbloccato.
+					await D$1(C, `| Dalle torri suona l'allarme generale! Il cancello sud è aperto.
 brando f| Nives, muoviamoci! Attraversiamo il Passo dei Sospiri prima che mandino i segugi.`);
-					C.obj("Lascia il forte attraverso il cancello nord e avventurati nel Passo dei Sospiri");
+					C.obj("Lascia il forte dirigendoti verso il basso (cancello sud) per raggiungere il Passo dei Sospiri");
 					C.save();
 				}
 			}
@@ -54156,7 +54170,7 @@ async function brando$1(W) {
 		await D$1(C, `| Prequel: Il giuramento spezzato (La storia di Brando e Nives)\n| Forte Imperiale di Confine, prima dell'alba.
 brando n| Nives, hai sentito gli ultimi ordini del comando? Vogliono affamare il villaggio minerario.
 nives n| Io ho giurato di curare la gente, non di fare la guardia agli aguzzini. Se tu rompi la tua spada, io arruolo me stessa con te.`);
-		C.obj("Esplora il forte, raccogli le provviste dalla cassa e vai alla fucina per spezzare la tua spada");
+		C.obj("Esplora il forte, parla con Nives e vai alla fucina a est per spezzare la tua spada");
 	});
 }
 // src/data/storie.js
@@ -77881,7 +77895,7 @@ g.quality = () => {
 g.grafica = async () => {
 	if (opts.g3 && !g.m3) try {
 		const { Motore3D } = await __vitePreload(async () => {
-			const { Motore3D } = await import("./motore-DDw7aZNU.js");
+			const { Motore3D } = await import("./motore-DeR-gEc_.js");
 			return { Motore3D };
 		}, []), c = $("#gioco3d");
 		g.m3 = new Motore3D(c, g.atlas, g.r.post);
@@ -77906,7 +77920,7 @@ g.figure = async () => {
 	const A = g.atlas, H = A.sh;
 	if (opts.figure) try {
 		const { animeFrame, ANIME_AX, ANIME_AY, H2 } = await __vitePreload(async () => {
-			const { animeFrame, ANIME_AX, ANIME_AY, H2 } = await import("./anime-BIjRzYTf.js");
+			const { animeFrame, ANIME_AX, ANIME_AY, H2 } = await import("./anime-0dZgUSk6.js");
 			return {
 				animeFrame,
 				ANIME_AX,

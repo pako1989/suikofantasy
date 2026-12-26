@@ -2,7 +2,7 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  */
-// Prequel di Brando: Il giuramento spezzato (Storia secondaria con esplorazione estesa)
+// Prequel di Brando: Il giuramento spezzato (Storia secondaria con esplorazione estesa e interazioni multiple)
 import { S, addMember, healAll } from '../state.js';
 import { D, F, set } from './story.js';
 import { ui } from '../ui.js';
@@ -12,14 +12,29 @@ import { STORY } from './story.js';
 const qui = () => S.storia === 'brando';
 const una = { npcs: STORY.npcs, dress: STORY.dress, music: STORY.music, env: STORY.env, noFoes: STORY.noFoes, exit: STORY.exit, shop: STORY.shop };
 
-STORY.npcs = m => qui() ? [] : una.npcs(m);
+STORY.npcs = m => {
+  if (!qui()) return una.npcs(m);
+  if (m === 'forte') {
+    return [
+      { look: 'nives', x: 16.5, y: 19, dir: 'up', id: 'nivesForte', talk: async C => {
+        if (!F('brandoDeserto')) {
+          await D(C, `nives f| Brando, ho preparato la borsa medica. Quando sei pronto, vai alla fucina a est per spezzare la tua spada e abbandonare l'Impero.`);
+        } else {
+          await D(C, `nives n| Il cancello sud è aperto. Andiamo verso il Passo dei Sospiri prima che arrivino i rinforzi.`);
+        }
+      }}
+    ];
+  }
+  return una.npcs(m);
+};
+
 STORY.music = m => qui() ? (F('battagliaBrando') ? 'boss' : m === 'forte' ? 'forte' : 'brina') : una.music?.(m);
 STORY.env = m => qui() ? (m === 'forte' ? 'mattina' : 'neve') : una.env?.(m);
 STORY.noFoes = m => qui() ? false : una.noFoes(m);
 STORY.exit = (m, to) => {
   if (!qui()) return una.exit?.(m, to);
   if (m === 'forte') {
-    if (!F('brandoDeserto')) return async C => { await D(C, 'brando| Prima di lasciare il forte, devo spezzare la spada sull\'incudine.'); };
+    if (!F('brandoDeserto')) return async C => { await D(C, 'brando| Prima di lasciare il forte, devo andare alla fucina a est per spezzare la mia spada.'); };
     return async C => { await C.fade(1, 260); C.W.enter('passo', 20, 16, 'up'); await C.fade(0, 300); };
   }
   return null;
@@ -40,12 +55,12 @@ STORY.dress = (m, W) => {
           C.give('pozione', 2);
           C.give('tisana', 1);
           await D(C, 'brando| Razioni di emergenza e unguenti. Ci serviranno quando l\'Impero si accorgerà della nostra assenza.');
-          C.obj('Esplora il forte, parla con Nives e vai all\'incudine per spezzare la tua spada');
+          C.obj('Parla con Nives o vai alla fucina a est per spezzare la tua spada');
         }
       };
     }
-    // Incudine / Fucina per disertare
-    const p2 = st.prop('fucina') || st.prop('barile');
+    // Fucina / Incudine per disertare
+    const p2 = st.prop('fucina');
     if (p2) {
       p2.act = {
         l: 'Spezza la spada',
@@ -65,15 +80,15 @@ nives d| Io ho già preparato la borsa medica. Se parti tu, vengo anch'io. Un me
             set('sceltaBrando', r);
 
             await D(C, [
-              `| Brando estrae la lama d'ordinanza e la sbatte con furia sull'incudine, riducendola in pezzi.\nbrando d| Il mio giuramento all'Impero finisce qui.`,
+              `| Brando estrae la lama d'ordinanza e la sbatte con furia sull'incudine della fucina, riducendola in pezzi.\nbrando d| Il mio giuramento all'Impero finisce qui.`,
               `| Brando punta i frammenti della lama spezzata contro il petto del guardiano.\nbrando d| Se Vane vuole processarmi, dovrà venirmi a cercare tra i ghiacci.`,
               `| Brando si volta di spalle, aprendosi la via d'uscita con la lama spezzata.\nbrando d| Non sacrificherò mai più innocenti per la loro gloria.`
             ][r]);
 
-            await D(C, `| Dalle torri suona l'allarme generale! Il cancello nord si è sbloccato.
+            await D(C, `| Dalle torri suona l'allarme generale! Il cancello sud è aperto.
 brando f| Nives, muoviamoci! Attraversiamo il Passo dei Sospiri prima che mandino i segugi.`);
 
-            C.obj('Lascia il forte attraverso il cancello nord e avventurati nel Passo dei Sospiri');
+            C.obj('Lascia il forte dirigendoti verso il basso (cancello sud) per raggiungere il Passo dei Sospiri');
             C.save();
           }
         }
@@ -150,6 +165,6 @@ export async function brando(W) {
     await D(C, `| Prequel: Il giuramento spezzato (La storia di Brando e Nives)\n| Forte Imperiale di Confine, prima dell'alba.
 brando n| Nives, hai sentito gli ultimi ordini del comando? Vogliono affamare il villaggio minerario.
 nives n| Io ho giurato di curare la gente, non di fare la guardia agli aguzzini. Se tu rompi la tua spada, io arruolo me stessa con te.`);
-    C.obj('Esplora il forte, raccogli le provviste dalla cassa e vai alla fucina per spezzare la tua spada');
+    C.obj('Esplora il forte, parla con Nives e vai alla fucina a est per spezzare la tua spada');
   });
 }
