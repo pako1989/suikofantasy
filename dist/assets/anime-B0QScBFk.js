@@ -1,4 +1,4 @@
-import { a as siedi, i as coperta, o as weapon, p as ramp, s as Pix } from "./index-DlLnwGsA.js";
+import { a as siedi, i as coperta, o as weapon, p as ramp, s as Pix } from "./index-B8Wytnib.js";
 // src/art/anime.js
 var W = 144, H = 128, CX = 72, FY = 118;
 var H2 = 2, ANIME_AX = CX, ANIME_AY = FY;

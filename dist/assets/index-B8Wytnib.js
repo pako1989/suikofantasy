@@ -54027,6 +54027,7 @@ STORY.aquile = aquile;
 * SPDX-License-Identifier: Apache-2.0
 */
 var qui$5 = () => S.storia === "brando";
+if (qui$5()) MAPS.forte.name = "Forte Imperiale di Confine";
 var una$5 = {
 	npcs: STORY.npcs,
 	dress: STORY.dress,
@@ -77895,7 +77896,7 @@ g.quality = () => {
 g.grafica = async () => {
 	if (opts.g3 && !g.m3) try {
 		const { Motore3D } = await __vitePreload(async () => {
-			const { Motore3D } = await import("./motore-DeR-gEc_.js");
+			const { Motore3D } = await import("./motore-BWiASPol.js");
 			return { Motore3D };
 		}, []), c = $("#gioco3d");
 		g.m3 = new Motore3D(c, g.atlas, g.r.post);
@@ -77920,7 +77921,7 @@ g.figure = async () => {
 	const A = g.atlas, H = A.sh;
 	if (opts.figure) try {
 		const { animeFrame, ANIME_AX, ANIME_AY, H2 } = await __vitePreload(async () => {
-			const { animeFrame, ANIME_AX, ANIME_AY, H2 } = await import("./anime-0dZgUSk6.js");
+			const { animeFrame, ANIME_AX, ANIME_AY, H2 } = await import("./anime-B0QScBFk.js");
 			return {
 				animeFrame,
 				ANIME_AX,
