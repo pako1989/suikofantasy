@@ -53982,11 +53982,68 @@ aren d| Troviamo il disertore, scopriamo chi è il doppio agente e impediamo il 
 	});
 }
 STORY.aquile = aquile;
+// src/data/story_brando.js
+var STORY_BRANDO = { async intro(C) {
+	C.scene();
+	C.env("neve");
+	C.music("brina");
+	await C.fade(1, 0);
+	S.roster = { brando: {
+		lv: 4,
+		pv: 140,
+		pe: 35,
+		ps: 0,
+		atk: 22,
+		dif: 18,
+		mag: 10,
+		res: 12,
+		vel: 14,
+		wl: 2,
+		arm: "cotta",
+		acc: "anello",
+		peO: 35
+	} };
+	S.party = ["brando"];
+	S.gold = 150;
+	S.items = {
+		pozione: 3,
+		tisana: 2
+	};
+	await C.fade(0, 800);
+	await D$1(C, `| Forte Imperiale di Ghiaccio, cinque anni prima. La neve cade fitta sulle torri di guardia.
+brando n| Il rapporto è chiaro. I minatori non hanno nascosto i cristalli; la vena si è esaurita. Non c'è nulla da confiscare.
+vane a| Capitano Brando, la vostra empatia per questi montanari comincia a somigliare a tradimento. L'ordine del Governatore è tassativo: chi non produce, paga col ferro.
+brando a| Io ho giurato di difendere i confini dell'Impero, non di massacrare chi cerca il pane nella pietra gelida.
+vane r| Ordine esecutivo: bruciate il villaggio inferiore. Se il Capitano Brando esita, consideratelo disertore.
+| Brando guarda la sua spada imperiale. Poi, con un secco colpo contro l'incudine del cortile, la spezza in due.
+brando d| Il mio giuramento finisce qui.`);
+	await C.battle("imperial_guard_intro", {
+		quick: 1,
+		noretry: true
+	});
+	await D$1(C, `| Brando si fa largo tra le guardie attonite, aprendosi la via d'uscita tra i ghiacci del passo.
+brando f| Se devo essere un traditore, sarò il peggiore che l'Impero abbia mai cacciato.
+| Fugge nella tormenta, diretto verso sud, dove le leggende parlano di un rifugio chiamato Ponteluce.`);
+	C.theEnd();
+} };
 // src/data/storie.js
 STORY.spinoff = spinoff;
 STORY.aquile = aquile;
+STORY.brando = STORY_BRANDO.intro;
 var unFinale = () => Object.keys(visti().f || {}).length > 0;
 var STORIE = [
+	{
+		id: "brando",
+		nome: "Il giuramento spezzato",
+		eroe: "brando",
+		aperta: () => true,
+		d: "I giorni di Brando come disertore imperiale, la rottura della spada e la fuga tra i ghiacci del confine.",
+		items: {
+			pozione: 3,
+			tisana: 2
+		},
+		gold: 15
+	},
 	{
 		id: "aquile",
 		nome: "L'Ombra delle Aquile",
@@ -77691,7 +77748,7 @@ g.quality = () => {
 g.grafica = async () => {
 	if (opts.g3 && !g.m3) try {
 		const { Motore3D } = await __vitePreload(async () => {
-			const { Motore3D } = await import("./motore-CF1OWb9V.js");
+			const { Motore3D } = await import("./motore-BWjMv_FA.js");
 			return { Motore3D };
 		}, []), c = $("#gioco3d");
 		g.m3 = new Motore3D(c, g.atlas, g.r.post);
@@ -77716,7 +77773,7 @@ g.figure = async () => {
 	const A = g.atlas, H = A.sh;
 	if (opts.figure) try {
 		const { animeFrame, ANIME_AX, ANIME_AY, H2 } = await __vitePreload(async () => {
-			const { animeFrame, ANIME_AX, ANIME_AY, H2 } = await import("./anime-CzQu_Rlj.js");
+			const { animeFrame, ANIME_AX, ANIME_AY, H2 } = await import("./anime-Vl1YnfE6.js");
 			return {
 				animeFrame,
 				ANIME_AX,
