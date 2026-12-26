@@ -8,13 +8,16 @@ import { STORY } from './story.js';
 import { spinoff } from './story11.js';
 import { aquile } from './story12.js';
 import { brando } from './story_brando.js';
+import { startExpansion as expansion } from './expansion.js';
 STORY.spinoff = spinoff;
 STORY.aquile = aquile;
 STORY.brando = brando;
+STORY.expansion = expansion;
 
 export const unFinale = () => Object.keys(visti().f || {}).length > 0;
 // id: anche il prefisso dei salvataggi e la funzione d'avvio in STORY. items e gold: con che cosa si comincia
 export const STORIE = [
+  { id: 'expansion', nome: 'Il Crepuscolo delle Corone', eroe: 'aethel', aperta: () => true, d: 'Un impero in rovina, cospirazioni politiche, nuovi personaggi e colpi di scena nei segreti della capitale.', items: { pozione: 3, tisana: 2 }, gold: 500 },
   { id: 'brando', nome: 'Il giuramento spezzato', eroe: 'brando', aperta: () => true, d: 'I giorni di Brando come disertore imperiale, la rottura della spada e la fuga tra i ghiacci del confine.', items: { pozione: 3, tisana: 2 }, gold: 15 },
   { id: 'aquile', nome: 'L\'Ombra delle Aquile', eroe: 'aren', aperta: () => true, d: 'Ribellione imperiale, disertori e un complotto con doppi giochi all\'interno del comando.', items: { pozione: 4, tisana: 2 }, gold: 20 },
   { id: 'spinoff', nome: 'Il Retaggio dei Cento', eroe: 'aren', aperta: () => true, d: 'Campagna tattica laterale con Aren, Nives e Brando in una missione segreta tra le rovine.', items: { pozione: 4, tisana: 2 }, gold: 15 },
