@@ -8,6 +8,7 @@ import { FATTI, BIGLIETTI, sa, carbone } from './data/story8.js';
 import { MOMENTI, minuti } from './data/story9.js';
 import { BALLE, SOSTE, SCAFO, CASSE, scafo, casse, passato, detta } from './data/story10.js';
 import { FOGLI, foglio, quantiFogli, BASTANO } from './data/story13.js';
+import { LETTERE, CARTOLINE, SAPERE, GIORNI, so, oggi, giorno, sett, fatte, cartolina, quante, BASTANO as CART } from './data/story14.js';
 import { CHARS } from './data/chars.js';
 const voci = L => L.map(([t, d]) => `<p><b>${esc(t)}</b><br>${esc(d)}</p>`).join('');
 const PAGINE = {
@@ -34,6 +35,12 @@ const PAGINE = {
   },
   corone(carta) {
     if (quantiFogli()) carta(`Fogli depennati: ${quantiFogli()} su ${Object.keys(FOGLI).length}`, voci(Object.keys(FOGLI).filter(foglio).map(k => FOGLI[k])) + `<p style="opacity:.7">Carta da pacchi, a sentire la Cancelleria. ${quantiFogli() >= BASTANO ? 'Quando sarà ora di decidere, peseranno.' : 'Ce ne sono altri in giro, dove uno userebbe della buona carta. Forse quando conta serviranno.'}</p>`);
+  },
+  borgo(carta) {
+    if (!S.flags.visto) return; carta(GIORNI[giorno()], `<div class="gessi" aria-hidden="true">${Array.from({ length: 7 }, (_, i) => `<i class="${i < giorno() ? 'fatto' : ''}"></i>`).join('')}</div><p style="opacity:.7">Ogni lettera prende una giornata.${sett() > 1 ? ' La settimana ricomincia; quello che sai resta.' : ''}</p>`);
+    carta(`Lettere consegnate: ${fatte()} su ${Object.keys(LETTERE).length}`, Object.keys(LETTERE).map(k => `<p><b>${oggi(k) ? '✓' : '·'}</b> ${esc(LETTERE[k])}</p>`).join('') + '<p>· Nome illeggibile</p>');
+    const L = Object.keys(SAPERE).filter(so); if (L.length) carta('Taccuino', voci(L.map(k => SAPERE[k])));
+    if (quante()) carta(`Cartoline: ${quante()} su ${Object.keys(CARTOLINE).length}`, voci(Object.keys(CARTOLINE).filter(cartolina).map(k => CARTOLINE[k])) + `<p style="opacity:.7">${quante() >= CART ? 'Forse meritano una risposta.' : 'Dina ne ha lasciate altre, in giro per il paese.'}</p>`);
   },
   primo(carta) {
     if (S.flags.campanella) carta('La campanella', `<p>«La piccola, un minuto. La grande, un giro.»</p><p>${minuti() ? `Minuti ripresi: ${minuti()}` : 'Il battaglio è incastrato.'}</p>`);
