@@ -7,10 +7,10 @@ import { wait } from '../util.js';
 import { STORY } from './story.js';
 import { spinoff } from './story11.js';
 import { aquile } from './story12.js';
-import { STORY_BRANDO } from './story_brando.js';
+import { brando } from './story_brando.js';
 STORY.spinoff = spinoff;
 STORY.aquile = aquile;
-STORY.brando = STORY_BRANDO.intro;
+STORY.brando = brando;
 
 export const unFinale = () => Object.keys(visti().f || {}).length > 0;
 // id: anche il prefisso dei salvataggi e la funzione d'avvio in STORY. items e gold: con che cosa si comincia

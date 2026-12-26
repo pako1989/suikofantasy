@@ -21700,14 +21700,14 @@ async function seraInizio(C) {
 	C.obj("Goditi la festa e parla con i compagni. Poi raggiungi Ione sul ponte");
 	C.save();
 }
-var una$11 = (k) => {
+var una$12 = (k) => {
 	if (!F$6(k)) {
 		set(k);
 		set("chiacchiere", (S.flags.chiacchiere || 0) + 1);
 	}
 };
 async function nivesFesta(C) {
-	una$11("cN");
+	una$12("cN");
 	if (F$6("nivesBallo")) return D$1(C, "nives n| Vai da lei. È sul ponte da un'ora e guarda l'acqua come se dovesse interrogarla.");
 	await D$1(C, `nives n| Quattro giorni, Aren. L'uomo della capitana è arrivato un giorno prima del crollo.\naren n| Magari Berto ha contato male.\nnives n| Magari.\n@sfx violino\n| Suonano un valzer. Lo suonano malissimo.\nnives n| Mia madre diceva che le bugie si vedono dalle mani. La capitana, quando ti ha sistemato la sciarpa, tremava.`);
 	const r = await C.choose("Nives guarda la gente che balla e non dice niente.", ["«Balliamo?»", "«Domani chiediamo spiegazioni.»"]);
@@ -21715,16 +21715,16 @@ async function nivesFesta(C) {
 	await D$1(C, r === 0 ? `nives s| Tu non sai ballare.\naren g| Tu sei un medico. Siamo coperti.\n| Le pesta un piede tre volte. Alla quarta lei ride, e per tutta la canzone nessuno dei due pensa alla guerra.\nnives f| Tre fratture sospette. Il miglior ballo della mia vita. Non dirlo in giro.` : `nives n| Domani. Sì.\nnives t| È una bella parola, domani. La usiamo come se fosse nostra.`);
 }
 async function brandoFesta(C) {
-	una$11("cB");
+	una$12("cB");
 	await turns("brandoS", `brando r| Assaggia! La salsiccia è mia, la griglia è di Gualtiero, il merito è di entrambi ma soprattutto mio.\naren f| Non pensavo di vederti così allegro.\nbrando n| Ho cinquant'anni di guerre... trentotto, va bene, ma pesano. Sai cosa ho imparato? Quando c'è una festa, stai alla festa.\nbrando t| A Varco Grigio facevano una festa, il giorno prima. Io ho pensato: domani è meglio che non mi sveglio qui. E me ne sono andato. Da solo.\nbrando n| Avrei dovuto gridare. È quello il debito, ragazzo. Non le corone.`, `brando f| Un'altra? Bravo. Cresci.`)(C);
 	if (!S.items.stufato) C.give("stufato", 1);
 }
 async function teoFesta(C) {
-	una$11("cT");
+	una$12("cT");
 	await turns("teoS", `teo r| Latta ha ballato con sei persone! Ne ha schiacciate solo due!\naren n| Teo, cosa intendeva quando ha detto «è un ricordo»?\nteo n| Ci sto pensando. L'ecolite che ha nel petto l'ho trovata io, nella miniera. Era già... accesa. Come se fosse stata di qualcuno.\nteo t| E se non l'avessi costruito io? Se avessi solo costruito la scatola?\naren n| Gli hai messo una coperta. Quella non l'ha trovata nella miniera.\nteo f| ...Era fredda la galleria.`, `teo f| Dormirò quando sarò vecchio. Tipo a venti.`)(C);
 }
 async function zairaFesta(C) {
-	una$11("cZ");
+	una$12("cZ");
 	await turns("zairaS", `zaira n| Non ho rubato niente, se è quello che ti chiedi. Stasera è chiuso.\naren n| Non me lo chiedevo.\nzaira n| Male. Io me lo chiederei.\nzaira n| Sai, ho notato una cosa. In piazza ci sono otto stranieri. Ballano male, bevono acqua, e nessuno dà le spalle alla strada.\naren s| Soldati?\nzaira g| Le ladre li riconoscono prima dei medici. Dormi vestito, tesoro.`, `zaira n| Le lanterne sul fiume. Una è mia. Non chiedere per chi.`)(C);
 }
 async function ioneFesta(C) {
@@ -31885,7 +31885,7 @@ Object.assign(STORY.names, {
 	tiratore: "Tiratore",
 	magoimp: "Artigliere"
 });
-var una$10 = {
+var una$11 = {
 	env: STORY.env,
 	music: STORY.music,
 	dress: STORY.dress,
@@ -31894,11 +31894,11 @@ var una$10 = {
 	closed: STORY.closed,
 	shop: STORY.shop
 };
-STORY.env = (m) => m === "rocca" && F$6("serata") && !F$6("piano") ? "roccaN" : una$10.env(m);
-STORY.music = (m) => m === "rocca" && F$6("serata") && !F$6("piano") ? "legame" : una$10.music(m);
+STORY.env = (m) => m === "rocca" && F$6("serata") && !F$6("piano") ? "roccaN" : una$11.env(m);
+STORY.music = (m) => m === "rocca" && F$6("serata") && !F$6("piano") ? "legame" : una$11.music(m);
 STORY.noFoes = (m) => m === "valico" && F$6("battaglia");
 STORY.dress = (m, W) => {
-	una$10.dress(m, W);
+	una$11.dress(m, W);
 	const st = W.stage, P = (...a) => st.addProp(...a);
 	if (m === "rocca") {
 		P("tenda", 13.4, 24.2);
@@ -31970,7 +31970,7 @@ async function allena(C) {
 	await D$1(C, "sergente n| Schiena dritta! Più vicini! Quante volte devo dirlo prima di andare in pensione?");
 }
 STORY.npcs = (m) => {
-	const L = una$10.npcs(m), t = tappa$1(), N = (look, x, y, dir, tk, o = {}) => L.push({
+	const L = una$11.npcs(m), t = tappa$1(), N = (look, x, y, dir, tk, o = {}) => L.push({
 		look,
 		x,
 		y,
@@ -32109,7 +32109,7 @@ STORY.exit = (m, to) => {
 	if (m === "rocca" && tappa$1() === "serata") return back("aren n| Stasera no. Stasera si decide, e si decide insieme.", to === "brina" ? 33 : 21, to === "brina" ? 3 : 29.6, to === "brina" ? "down" : "up");
 	if (m === "brina" && to === "valico" && F$6("fine2")) return back("| Dove c'era il valico adesso c'è un muro bianco, alto come tre case. Il vento ci passa sopra e basta.\naren n| Fino a primavera.", 24, 3, "down");
 	if (m === "portoventa" && to === "varco" && F$6("fosco") && !F$6("evasione")) return back("aren d| Non prima di aver tirato fuori Ottavia.", 4, 20, "right");
-	return una$10.exit(m, to);
+	return una$11.exit(m, to);
 };
 STORY.shop = async (act, C) => {
 	if (act === "palazzo") return turns("palazzo", `| Il Banco di San Corsaro. Sulla porta, in lettere d'oro: «Ogni cosa ha un prezzo. Il primo è entrare.»`, `mercenario n| Avete un appuntamento? No? Allora avete una passeggiata.`)(C);
@@ -32121,7 +32121,7 @@ STORY.shop = async (act, C) => {
 		await C.fade(0, 400);
 		return;
 	}
-	return una$10.shop(act, C);
+	return una$11.shop(act, C);
 };
 Object.assign(STORY.enter, {
 	santuario: () => F$6("fine") && !F$6("cap2") && capitolo2,
@@ -38610,7 +38610,7 @@ Object.assign(ARENAS, {
 // src/data/scene3.js
 var muto$5 = false;
 var zitti = (v) => v === void 0 ? muto$5 : muto$5 = !!v;
-var una$9 = {
+var una$10 = {
 	npcs: STORY.npcs,
 	dress: STORY.dress,
 	shop: STORY.shop,
@@ -39667,7 +39667,7 @@ async function timone(C) {
 	await L[r][1](C);
 }
 STORY.dress = (m, W) => {
-	una$9.dress(m, W);
+	una$10.dress(m, W);
 	const st = W.stage, P = (...a) => st.addProp(...a), act = (p, l, run) => {
 		p.act = {
 			l,
@@ -39694,7 +39694,7 @@ STORY.dress = (m, W) => {
 	if (m === "specchi" && F$6("jun") && !F$6("fine3")) P("tavoloF", 14, 12.4);
 	if (m === "tronoK" && F$6("trono")) st.swap("velo", "velluto1");
 };
-STORY.music = (m) => m === "rocca" && F$6("fine3") ? "legame" : una$9.music(m);
+STORY.music = (m) => m === "rocca" && F$6("fine3") ? "legame" : una$10.music(m);
 var BORDO$2 = {
 	dragan: [
 		7.6,
@@ -39741,7 +39741,7 @@ var DOPO$1 = {
 };
 STORY.npcs = (m) => {
 	if (muto$5) return [];
-	const L = una$9.npcs(m), N = (look, x, y, dir, tk, o = {}) => L.push({
+	const L = una$10.npcs(m), N = (look, x, y, dir, tk, o = {}) => L.push({
 		look,
 		x,
 		y,
@@ -39810,7 +39810,7 @@ STORY.shop = async (act, C) => {
 	if (act === "vohl") return F$6("saya") && !F$6("selene") && dentro("kasimir") ? scena$8("selene", "vostrad", 38.5, 20.4, "down")(C) : D$1(C, dentro("kasimir") && F$6("selene") ? "| Casa Vohl. Al chiodo della parete, adesso, è appesa una lettera. La quattordicesima." : "| Ventidue finestre, una luce sola. Nessuno risponde.");
 	if (act === "teatro") return D$1(C, F$6("amalia") ? "impresario n| Chiuso per successo! Torni quando avremo un'altra principessa." : "| Dalla porta del teatro escono risate, e una corrente d'aria che sa di cipria.");
 	if (act === "circo") return F$6("amalia") && !F$6("milo") ? scena$8("circo", "altariva", 43, 38.4, "down")(C) : D$1(C, F$6("milo") ? "| Il tendone è vuoto. Su un trapezio qualcuno ha appeso un cartello: «Torniamo subito»." : "| Un tendone rattoppato. Da dentro arriva il cigolio regolare di un trapezio.");
-	return una$9.shop(act, C);
+	return una$10.shop(act, C);
 };
 var prima$4 = STORY.enter.rocca;
 Object.assign(STORY.enter, {
@@ -44003,7 +44003,7 @@ for (const k of [
 	};
 }
 // src/data/scene4.js
-var una$8 = {
+var una$9 = {
 	npcs: STORY.npcs,
 	dress: STORY.dress,
 	shop: STORY.shop,
@@ -45045,7 +45045,7 @@ var SCALA = {
 	vetraia: [21.4, 37]
 }, nave$2 = vai("aeronave", 8, 10.4, "right");
 STORY.dress = (m, W) => {
-	una$8.dress(m, W);
+	una$9.dress(m, W);
 	const st = W.stage, P = (...a) => st.addProp(...a), act = (p, l, run) => {
 		p.act = {
 			l,
@@ -45077,7 +45077,7 @@ STORY.dress = (m, W) => {
 		});
 	}
 };
-STORY.music = (m) => m === "rocca" && F$6("lumi") && !F$6("fine4") ? "memoria" : m === "cuore" && F$6("fine4") ? "ninna" : una$8.music(m);
+STORY.music = (m) => m === "rocca" && F$6("lumi") && !F$6("fine4") ? "memoria" : m === "cuore" && F$6("fine4") ? "ninna" : una$9.music(m);
 var DOPO = {
 	sergente: "cento",
 	bimba: "lumi",
@@ -45110,7 +45110,7 @@ var BORDO$1 = {
 };
 STORY.npcs = (m) => {
 	if (zitti()) return [];
-	let L = una$8.npcs(m);
+	let L = una$9.npcs(m);
 	const N = (look, x, y, dir, tk, o = {}) => L.push({
 		look,
 		x,
@@ -45157,7 +45157,7 @@ STORY.npcs = (m) => {
 	});
 };
 STORY.shop = async (act, C) => {
-	if (act !== "studio") return una$8.shop(act, C);
+	if (act !== "studio") return una$9.shop(act, C);
 	if (!F$6("vera")) return scena$7("vera", "studio", 12, 12.4, "down")(C);
 	await vai("studio", 12, 13, "up")(C);
 };
@@ -49128,7 +49128,7 @@ Object.assign(ARENAS, {
 	]))
 });
 // src/data/scene5.js
-var una$7 = {
+var una$8 = {
 	npcs: STORY.npcs,
 	dress: STORY.dress,
 	shop: STORY.shop,
@@ -50260,7 +50260,7 @@ var nave$1 = vai("aeronave", 8, 10.4, "right"), GIU = [
 	"down"
 ];
 STORY.dress = (m, W) => {
-	una$7.dress(m, W);
+	una$8.dress(m, W);
 	const st = W.stage, P = (...a) => st.addProp(...a), act = (p, l, run) => {
 		p.act = {
 			l,
@@ -50285,7 +50285,7 @@ STORY.dress = (m, W) => {
 		[3, 7.4]
 	]) P(F$6("soglia" + i) ? "portaBA" : "portaB", 14.5, y, { id: "soglia" + i });
 };
-STORY.music = (m) => m === "rocca" && F$6("cap5") ? "memoria" : m === "ponteB" && F$6("casa5") && !F$6("vigilia") ? "legame" : una$7.music(m);
+STORY.music = (m) => m === "rocca" && F$6("cap5") ? "memoria" : m === "ponteB" && F$6("casa5") && !F$6("vigilia") ? "legame" : una$8.music(m);
 var POSTI$2 = [
 	[
 		31,
@@ -50428,7 +50428,7 @@ var ECO = {
 ];
 STORY.npcs = (m) => {
 	if (zitti()) return [];
-	let L = una$7.npcs(m);
+	let L = una$8.npcs(m);
 	const N = (look, x, y, dir, tk, o = {}) => L.push({
 		look,
 		x,
@@ -50482,7 +50482,7 @@ STORY.shop = async (act, C) => {
 		if (!F$6("casa5")) return scena$6("casa", "ponteB", 37.6, 9.8, "down")(C);
 		return vai("casaP", 8, 10.4, "up")(C);
 	}
-	if (act !== "torre5") return una$7.shop(act, C);
+	if (act !== "torre5") return una$8.shop(act, C);
 	if (!F$6("bianca")) return D$1(C, "| Una parete bianca, senza una giuntura.");
 	if (!F$6("vigilia")) return leggiPorta(C);
 	const n = await C.choose("La porta è socchiusa. Dentro si sente ticchettare.", [
@@ -53769,8 +53769,8 @@ Object.assign(ARENAS, {
 * @license
 * SPDX-License-Identifier: Apache-2.0
 */
-var qui$6 = () => S.storia === "spinoff";
-var una$6 = {
+var qui$7 = () => S.storia === "spinoff";
+var una$7 = {
 	npcs: STORY.npcs,
 	dress: STORY.dress,
 	music: STORY.music,
@@ -53779,14 +53779,14 @@ var una$6 = {
 	exit: STORY.exit,
 	shop: STORY.shop
 };
-STORY.npcs = (m) => qui$6() ? [] : una$6.npcs(m);
-STORY.music = (m) => qui$6() ? F$6("atto2") ? "duello" : "boss" : una$6.music?.(m);
-STORY.env = (m) => qui$6() ? "miniera" : una$6.env?.(m);
-STORY.noFoes = (m) => qui$6() ? false : una$6.noFoes(m);
-STORY.exit = (m, to) => qui$6() ? null : una$6.exit?.(m, to);
-STORY.shop = async (act, C) => qui$6() ? D$1(C, "aren| In questo abisso non ci sono botteghe, solo segreti.") : una$6.shop?.(act, C);
+STORY.npcs = (m) => qui$7() ? [] : una$7.npcs(m);
+STORY.music = (m) => qui$7() ? F$6("atto2") ? "duello" : "boss" : una$7.music?.(m);
+STORY.env = (m) => qui$7() ? "miniera" : una$7.env?.(m);
+STORY.noFoes = (m) => qui$7() ? false : una$7.noFoes(m);
+STORY.exit = (m, to) => qui$7() ? null : una$7.exit?.(m, to);
+STORY.shop = async (act, C) => qui$7() ? D$1(C, "aren| In questo abisso non ci sono botteghe, solo segreti.") : una$7.shop?.(act, C);
 STORY.dress = (m, W) => {
-	if (!qui$6()) return una$6.dress(m, W);
+	if (!qui$7()) return una$7.dress(m, W);
 	if (m === "abisso") {
 		const st = W.stage;
 		const p = st.prop("falo");
@@ -53894,8 +53894,8 @@ STORY.spinoff = spinoff;
 * @license
 * SPDX-License-Identifier: Apache-2.0
 */
-var qui$5 = () => S.storia === "aquile";
-var una$5 = {
+var qui$6 = () => S.storia === "aquile";
+var una$6 = {
 	npcs: STORY.npcs,
 	dress: STORY.dress,
 	music: STORY.music,
@@ -53904,14 +53904,14 @@ var una$5 = {
 	exit: STORY.exit,
 	shop: STORY.shop
 };
-STORY.npcs = (m) => qui$5() ? [] : una$5.npcs(m);
-STORY.music = (m) => qui$5() ? F$6("tradimento") ? "boss" : "duello" : una$5.music?.(m);
-STORY.env = (m) => qui$5() ? "tramonto" : una$5.env?.(m);
-STORY.noFoes = (m) => qui$5() ? false : una$5.noFoes(m);
-STORY.exit = (m, to) => qui$5() ? null : una$5.exit?.(m, to);
-STORY.shop = async (act, C) => qui$5() ? D$1(C, "aren| In questo avamposto non si vende nulla, si combatte.") : una$5.shop?.(act, C);
+STORY.npcs = (m) => qui$6() ? [] : una$6.npcs(m);
+STORY.music = (m) => qui$6() ? F$6("tradimento") ? "boss" : "duello" : una$6.music?.(m);
+STORY.env = (m) => qui$6() ? "tramonto" : una$6.env?.(m);
+STORY.noFoes = (m) => qui$6() ? false : una$6.noFoes(m);
+STORY.exit = (m, to) => qui$6() ? null : una$6.exit?.(m, to);
+STORY.shop = async (act, C) => qui$6() ? D$1(C, "aren| In questo avamposto non si vende nulla, si combatte.") : una$6.shop?.(act, C);
 STORY.dress = (m, W) => {
-	if (!qui$5()) return una$5.dress(m, W);
+	if (!qui$6()) return una$6.dress(m, W);
 	if (m === "forte") {
 		const p = W.stage.prop("falo");
 		if (p) p.act = {
@@ -53983,53 +53983,99 @@ aren d| Troviamo il disertore, scopriamo chi è il doppio agente e impediamo il 
 }
 STORY.aquile = aquile;
 // src/data/story_brando.js
-var STORY_BRANDO = { async intro(C) {
-	C.scene();
-	C.env("neve");
-	C.music("brina");
-	await C.fade(1, 0);
-	S.roster = { brando: {
-		lv: 4,
-		pv: 140,
-		pe: 35,
-		ps: 0,
-		atk: 22,
-		dif: 18,
-		mag: 10,
-		res: 12,
-		vel: 14,
-		wl: 2,
-		arm: "cotta",
-		acc: "anello",
-		peO: 35
-	} };
-	S.party = ["brando"];
-	S.gold = 150;
-	S.items = {
-		pozione: 3,
-		tisana: 2
-	};
-	await C.fade(0, 800);
-	await D$1(C, `| Forte Imperiale di Ghiaccio, cinque anni prima. La neve cade fitta sulle torri di guardia.
-brando n| Il rapporto è chiaro. I minatori non hanno nascosto i cristalli; la vena si è esaurita. Non c'è nulla da confiscare.
-vane a| Capitano Brando, la vostra empatia per questi montanari comincia a somigliare a tradimento. L'ordine del Governatore è tassativo: chi non produce, paga col ferro.
-brando a| Io ho giurato di difendere i confini dell'Impero, non di massacrare chi cerca il pane nella pietra gelida.
-vane r| Ordine esecutivo: bruciate il villaggio inferiore. Se il Capitano Brando esita, consideratelo disertore.
-| Brando guarda la sua spada imperiale. Poi, con un secco colpo contro l'incudine del cortile, la spezza in due.
-brando d| Il mio giuramento finisce qui.`);
-	await C.battle("imperial_guard_intro", {
-		quick: 1,
-		noretry: true
+/**
+* @license
+* SPDX-License-Identifier: Apache-2.0
+*/
+var qui$5 = () => S.storia === "brando";
+var una$5 = {
+	npcs: STORY.npcs,
+	dress: STORY.dress,
+	music: STORY.music,
+	env: STORY.env,
+	noFoes: STORY.noFoes,
+	exit: STORY.exit,
+	shop: STORY.shop
+};
+STORY.npcs = (m) => qui$5() ? [] : una$5.npcs(m);
+STORY.music = (m) => qui$5() ? F$6("battagliaBrando") ? "boss" : "duello" : una$5.music?.(m);
+STORY.env = (m) => qui$5() ? "neve" : una$5.env?.(m);
+STORY.noFoes = (m) => qui$5() ? false : una$5.noFoes(m);
+STORY.exit = (m, to) => qui$5() ? null : una$5.exit?.(m, to);
+STORY.shop = async (act, C) => qui$5() ? D$1(C, "brando| Qui non ci sono mercanti, solo lame e freddo.") : una$5.shop?.(act, C);
+STORY.dress = (m, W) => {
+	if (!qui$5()) return una$5.dress(m, W);
+	if (m === "forte") {
+		const st = W.stage;
+		const p = st.prop("fabbro") || st.prop("sergente");
+		if (p) p.act = {
+			l: "Affronta il comando imperiale",
+			run: async (C) => {
+				if (!F$6("brandoAtto1")) {
+					set("brandoAtto1");
+					await D$1(C, `| Forte Imperiale di Ghiaccio, cinque anni prima. La neve sferza le mura.
+vane a| Capitano Brando! Il governatore ha ordinato di confiscare le ultime riserve dei minatori, anche se questo significa lasciarli morire di stenti. Eseguite subito!
+brando a| Non lo farò. Quei minatori hanno già dato tutto ciò che avevano all'Impero. Questo non è un ordine, è un crimine.
+vane r| State mettendo in discussione l'autorità imperiale? Riflettete bene sulle conseguenze, Capitano.
+brando d| Ho riflettuto abbastanza.`);
+					const r = await C.choose("«Come rispondi all'ordine di Vane?»", [
+						"«Spezzo la mia spada qui e ora»",
+						"«Sfido il Comandante a duello davanti ai soldati»",
+						"«Fuggo in silenzio per salvare i minatori»"
+					]);
+					set("sceltaBrando", r);
+					await D$1(C, [
+						`| Brando estrae la lama d'ordinanza e la batte con forza sull'incudine, spezzandola in due pezzi.\nbrando d| Il mio giuramento all'Impero muore oggi.`,
+						`| Brando punta i frammenti della lama spezzata contro il petto di Vane.\nbrando d| Se volete processarmi, Comandante, venite a prendermi.`,
+						`| Brando si volta di spalle, sguainando l'arma spezzata per aprirsi la via d'uscita.\nbrando d| Non sacrificherò mai più innocenti per la vostra gloria.`
+					][r]);
+					await D$1(C, `| Dalle torri suona l'allarme! Le guardie imperiali circondano il cortile!
+vane a| Traditore! Uccidetelo sul posto!`);
+					C.music("boss");
+					await C.battle("fuoco1");
+					set("battagliaBrando");
+					C.obj("Hai spezzato la spada! Ora fuggi verso il Passo Ghiacciato prima che arrivino i rinforzi.");
+					C.save();
+					return;
+				}
+				if (F$6("battagliaBrando") && !F$6("fineBrando")) {
+					set("fineBrando");
+					await D$1(C, `| Dopo aver superato il blocco imperiale, Brando raggiunge il valico innevato.
+kasimir n| Capitano! Ho visto cosa avete fatto al forte. Non potevo restare con loro.
+brando f| Kasimir? Anche tu hai disertato?
+kasimir d| Ho visto troppe famiglie cacciate nella neve. Se dobbiamo cadere, cadiamo dalla parte giusta.
+brando n| Allora marciamo verso sud. C'è un villaggio di nome Ponteluce che accoglie chi non ha più una bandiera.
+nives f| E noi vi daremo una mano a medicare le ferite lungo la strada.
+| Brando sorride, stringendo l'elsa della sua nuova lama improvvisata. Il passato è cenere, ma la strada è aperta.`);
+					C.obj("Prequel di Brando: Il giuramento spezzato completato!");
+					C.save();
+					chiudi("brando");
+					await C.card("Il giuramento spezzato", "Hai rinnegato l'Impero e scelto la via della libertà!", 5e3);
+					C.theEnd();
+				}
+			}
+		};
+	}
+};
+async function brando$1(W) {
+	addMember("brando", 8);
+	addMember("nives", 7);
+	healAll();
+	W.enter("forte", 27.5, 20, "left", true);
+	return W.run(async (C) => {
+		C.scene();
+		C.music("duello");
+		await C.fade(0, 1400);
+		await D$1(C, `| Prequel: Il giuramento spezzato (La storia di Brando)\n| Inverno rigido al Forte Imperiale di Confine.
+brando n| Dieci anni con questa divisa addosso. Dieci anni a credere che servisse a proteggere la gente.\ncaserma f| Ma gli ordini sono cambiati. E Brando non è più disposto a obbedire.`);
+		await D$1(C, `| Il Comandante Vane attende nel cortile centrale del forte. L'ora della scelta è arrivata.\nbrando d| È tempo di spezzare il passato e marciare verso la luce.`);
 	});
-	await D$1(C, `| Brando si fa largo tra le guardie attonite, aprendosi la via d'uscita tra i ghiacci del passo.
-brando f| Se devo essere un traditore, sarò il peggiore che l'Impero abbia mai cacciato.
-| Fugge nella tormenta, diretto verso sud, dove le leggende parlano di un rifugio chiamato Ponteluce.`);
-	C.theEnd();
-} };
+}
+STORY.brando = brando$1;
 // src/data/storie.js
 STORY.spinoff = spinoff;
 STORY.aquile = aquile;
-STORY.brando = STORY_BRANDO.intro;
+STORY.brando = brando$1;
 var unFinale = () => Object.keys(visti().f || {}).length > 0;
 var STORIE = [
 	{
@@ -77748,7 +77794,7 @@ g.quality = () => {
 g.grafica = async () => {
 	if (opts.g3 && !g.m3) try {
 		const { Motore3D } = await __vitePreload(async () => {
-			const { Motore3D } = await import("./motore-BWjMv_FA.js");
+			const { Motore3D } = await import("./motore-BGEV3uoB.js");
 			return { Motore3D };
 		}, []), c = $("#gioco3d");
 		g.m3 = new Motore3D(c, g.atlas, g.r.post);
@@ -77773,7 +77819,7 @@ g.figure = async () => {
 	const A = g.atlas, H = A.sh;
 	if (opts.figure) try {
 		const { animeFrame, ANIME_AX, ANIME_AY, H2 } = await __vitePreload(async () => {
-			const { animeFrame, ANIME_AX, ANIME_AY, H2 } = await import("./anime-Vl1YnfE6.js");
+			const { animeFrame, ANIME_AX, ANIME_AY, H2 } = await import("./anime-BwYAShoK.js");
 			return {
 				animeFrame,
 				ANIME_AX,
