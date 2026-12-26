@@ -4,8 +4,8 @@ Senza spoiler. Una versione alla volta, piccola e provata. Criterio: il gioco de
 
 ## Prossime versioni, in ordine
 
-1. **Case nelle altre città** della storia principale: due o tre per città, ognuna con un motivo per entrarci.
-2. **Tre storie nuove al posto di quelle deboli** (deciso dall'autore il 26 dicembre 2026): Il giuramento spezzato, Il Retaggio dei Cento e L'Ombra delle Aquile non si riscrivono, si eliminano. Una storia per versione, inventata da zero, con personaggi e luoghi propri; ognuna, quando è pronta, prende il posto di una vecchia. In attesa: l'autore sceglie le idee.
+1. **Tre storie nuove al posto di quelle deboli** (deciso dall'autore il 26 dicembre 2026): Il giuramento spezzato, Il Retaggio dei Cento e L'Ombra delle Aquile non si riscrivono, si eliminano. Una storia per versione, inventata da zero, con personaggi e luoghi propri; ognuna, quando è pronta, prende il posto di una vecchia. Scelte dall'autore, in quest'ordine: **Sette giorni a Borgo Sale** (un postino rivive la stessa settimana e conosce sempre meglio il paese), **Il torneo delle lame spuntate** (una squadra di scartati nel torneo più famoso del regno), **Il mostro di Nives** (la sua prima missione da guaritrice; non deve anticipare la trama).
+2. **Case nelle altre città** della storia principale: due o tre per città, ognuna con un motivo per entrarci.
 3. **Pulizia** di mappe, testi e prove rimasti dalle storie eliminate.
 4. **Espressioni dei ritratti** che hanno solo il volto base.
 5. **Ritmo degli scontri**: durata, difficoltà e ricompense, con partite simulate prima e dopo ogni modifica.
