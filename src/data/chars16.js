@@ -38,7 +38,7 @@ Object.assign(ENEMIES, {
   rocY: E({ name: 'Rocco Tagliamacchie', look: 'roccoY', boss: 1, lv: 8, pv: 1060, atk: 39, dif: 20, mag: 22, res: 16, vel: 12, xp: 260, gold: 0, sk: [['scureY', .34], ['reteY', .28]], weak: 'acqua', nota: 'Vende pelli. Non chiede mai di chi erano.' }),
 });
 Object.assign(FIGHTS, {
-  lupiY: { arena: 'valleY', lieve: .85, foes: [['lupoY', 6, 1], ['lupoY', 7, 3], ['lupoY', 6, 5]], noflee: 1 },
+  lupiY: { arena: 'valleY', lieve: .85, foes: [['lupoY', 6, 1], ['lupoY', 7, 3], ['lupoY', 6, 5]], noflee: 1, meta: { k: 'resisti', titolo: 'Tieni la strada', turni: 11, almeno: 3, arrivi: [['lupoY', 8, 1], ['lupoY', 8, 4]], spiega: 'Il cervo ha bisogno di tempo per tornare nel bosco. Non serve battere tutti i lupi: ne arrivano altri. Basta che <b>qualcuno resti in piedi</b> fino alla fine del conto.' } },
   bosY1: { arena: 'boscoY', foes: [['lupoY', 6, 2], ['fungoY', 7, 4]] }, bosY2: { arena: 'boscoY', foes: [['fungoY', 6, 2], ['fungoY', 7, 4]] },
   cervoY: { arena: 'tanaY', foes: [['cerY', 6, 3]], music: 'boss', noflee: 1, fasi: [{ at: .55, sfx: 'quake', dice: [['cencia', 'Bartolomeo! Sono IO!'], ['nivesG', 'Rallenta. Guardate, rallenta. Ancora un poco.']] }] },
   roccoY: { arena: 'valleY', foes: [['rocY', 6, 3], ['lupaY', 7, 1], ['lupaY', 7, 5]], music: 'duello', noflee: 1, fasi: [

@@ -83,7 +83,7 @@ g.battle = async (id, o = {}) => {
   for (;;) {
     if (!o.quick) await g.fade(1, 260); const b = g.battleV = new Battle(g, id, o); g.mode = 'battle'; Input.on = false; ui.showHud(false); ui.bars(false); const r = await b.start(); 
     if (r === 'lose' && !o.noretry) {
-      await g.fade(1, 500); const easy = (S.diff ?? 1) > 0, L = ['Riprova lo scontro', 'Torna al titolo']; if (easy) L.push(`Riprova in modalità ${DIFF[S.diff - 1 || 0].n}`); const n = auto.on ? 0 : await ui.choose('Il gruppo è caduto.', L); if (n === 2) S.diff = (S.diff ?? 1) - 1; auto.lose?.(id); if (n === 1) { location.reload(); return new Promise(() => {}); } const [ro, it, go] = JSON.parse(snap); S.roster = ro; S.items = it; S.gold = go; healAll(); continue;
+      await g.fade(1, 500); const easy = (S.diff ?? 1) > 0, L = ['Riprova lo scontro', 'Torna al titolo']; if (easy) L.push(`Riprova in modalità ${DIFF[S.diff - 1 || 0].n}`); const n = auto.on ? 0 : await ui.choose(b.core.squadra().length && b.core.meta?.perso || 'Il gruppo è caduto.', L); if (n === 2) S.diff = (S.diff ?? 1) - 1; auto.lose?.(id); if (n === 1) { location.reload(); return new Promise(() => {}); } const [ro, it, go] = JSON.parse(snap); S.roster = ro; S.items = it; S.gold = go; healAll(); continue;
     }
     g.mode = 'world'; g.battleV = null; await g.fade(1, 200); if (!o.story) await g.fade(0, 280); return r;
   }
