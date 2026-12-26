@@ -67,7 +67,7 @@ Object.assign(FIGHTS, {
   torreU0: { arena: 'torreU', foes: [['spolaU', 6, 2], ['spolaU', 7, 4]], noflee: 1 },
   torreU1: { arena: 'torreU', foes: [['custodeB', 6, 2], ['spolaU', 7, 4]], noflee: 1 },
   torreU2: { arena: 'torreU', foes: [['custodeB', 6, 3], ['agoU', 8, 2]], noflee: 1 },
-  custodeU: { arena: 'telaioU', foes: [['custodeU', 7, 2], ['spolaU', 6, 0], ['spolaU', 6, 5]], music: 'boss', noflee: 1, fasi: [
+  custodeU: { arena: 'telaioU', clemente: .92, foes: [['custodeU', 7, 2], ['spolaU', 6, 0], ['spolaU', 6, 5]], music: 'boss', noflee: 1, fasi: [
     { at: .68, sfx: 'bell', dice: [['vuoto', 'LA SPOLA TORNA. LA SPOLA TORNA SEMPRE.'], ['brandoU', 'Ragazza! Se vuoi restare, dillo adesso, che io sono pagato a ore!'], ['ioneT', '...No. Non voglio.']], buff: 'scudo' },
     { at: .34, sfx: 'quake', dice: [['vuoto', 'FUORI FA FREDDO.'], ['arenG', 'Lo so. Esistono i cappotti.']], sk: [['chiusuraU', .34], ['passoU', .4], ['richiamoU', .3]], buff: 'furia', foes: [['agoU', 8, 4]] }] },
   lupiU1: { arena: 'mulinoU', foes: [['lupoU', 6, 1], ['lupoU', 6, 4]] },
@@ -75,7 +75,7 @@ Object.assign(FIGHTS, {
   cervoU: { arena: 'mulinoU', foes: [['cervoU', 6, 3], ['lupoU', 7, 1], ['lupoU', 7, 5]], noflee: 1 },
   guerraU1: { arena: 'guerraU', foes: [['fanteRU', 5, 2], ['fanteVU', 5, 4], ['tiroRU', 8, 1]], noflee: 1 },
   guerraU2: { arena: 'guerraU', foes: [['fanteVU', 5, 1], ['fanteRU', 5, 5], ['tiroVU', 8, 2], ['tiroRU', 8, 4]], noflee: 1 },
-  capitaniU: { arena: 'guerraU', foes: [['capRU', 6, 1], ['capVU', 6, 5]], music: 'boss', noflee: 1, fasi: [
+  capitaniU: { arena: 'guerraU', clemente: .86, foes: [['capRU', 6, 1], ['capVU', 6, 5]], music: 'boss', noflee: 1, fasi: [
     { at: .6, sfx: 'smash', dice: [['capR', 'Questo ponte è rosso da quando esiste!'], ['capV', 'Mio nonno lo ha costruito verde!'], ['brandoP', 'È di legno! È MARRONE!']], buff: 'furia' },
     { at: .3, sfx: 'quake', dice: [['ioneP', 'Smettetela. Avete svegliato la bambina.'], ['nivesP', 'Quando ha quel tono, io fossi in voi smetterei.']], foes: [['fanteRU', 8, 2], ['fanteVU', 8, 4]] }] },
 });

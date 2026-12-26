@@ -172,6 +172,8 @@ export async function incontro(C) {
     @shake .8 ; music lama
     vuoto n| LA SPOLA NON ESCE. LA SPOLA TORNA.
     brandoU n| Ecco. Adesso ragioniamo.`);
+  // Chi ha evitato gli scontri della torre arriva comunque pronto
+  for (const k of S.party) S.roster[k].lv = Math.max(5, S.roster[k].lv);
   healAll(); await C.battle('custodeU'); await palco(C, 'uscita'); C.music('memoria'); await C.fade(0, 900);
   await D(C, `| Il custode si siede, come fanno i vecchi, e diventa pietra. La macchina fa ancora un giro. Mezzo giro. Poi più niente.
     ioneT s| Che cos'è questo?

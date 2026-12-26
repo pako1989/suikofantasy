@@ -93,6 +93,7 @@ Trovati nella 0.22.27 e corretti nella 0.22.28:
 - Nella 0.29.0: pulsante «Auto» negli scontri (`opts.auto`; non usa oggetti, si ferma se qualcuno è in pericolo, contro i capi parte spento), corone in più per i meriti (`meriti()` in `battle-core.js`), capi dei capitoli 4 e 5 più brevi e più pericolosi. Misure con `node tools/misure.cjs [0|1|2]`, prova `test/auto.cjs`.
 - Nella 0.30.0: tre incarichi facoltativi (`S.flags['i_<id>']`: 1 accettato, 2 concluso), elenco nella scheda Storia del Diario, richiamo «!» sopra persone e oggetti con `segno`. Un ritratto nuovo.
 - Nella 0.31.0: scheda Bestiario (`S.bestie`: nemici battuti, contati solo nella storia principale; passa alla Nuova partita +) e avviso «Nel Diario: …» per le voci nuove sul mondo.
+- Nella 0.32.0: la difficoltà cresce con il livello del gruppo (`DIFF` e `salita()` in `state.js`; `forza` dei nemici in `battle-core.js`). Nelle storie a parte Normale non cambia e Difficile sale poco; `clemente` addolcisce un singolo scontro a Difficile. Misure per difficoltà: `node tools/misure.cjs 0 1,2`. Prova `test/difficolta.cjs`. Indicazione dell'autore: capi anche lunghi ma impegnativi, Difficile più duro anche negli scontri comuni.
 
 Nessun problema aperto fra quelli dell'analisi.
 

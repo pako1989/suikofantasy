@@ -54,6 +54,9 @@ export function riprendi(k, d = peek(k), sempre) { if (!d) return false; if (sem
 function leggiOpts() { try { const o = JSON.parse(store.get(KEY('opzioni')) || '{}'); if (!o.anime) { o.ritratti = 1; o.anime = 1; } return o; } catch { return {}; } }
 export const opts = Object.assign({ mus: .7, sfx: .8, txt: 1, shake: 1, q: 3, anim: 1, g3: 1, ritratti: 1, figure: 0, quadri: 1, vel: 1, intenti: 1, vicina: 0 }, leggiOpts());
 // Difficoltà scelta per questa partita: moltiplica i PV dei nemici e i danni che fanno. I salvataggi precedenti valgono Normale.
-export const DIFF = [{ n: 'Storia', pv: .75, dmg: .55, d: 'Scontri leggeri, per chi vuole godersi il racconto.' }, { n: 'Normale', pv: 1, dmg: 1, d: 'La sfida pensata per il gioco.' }, { n: 'Difficile', pv: 1.2, dmg: 1.12, d: 'Nemici resistenti e colpi pesanti: posizioni e combo contano.' }];
+// Con il crescere del gruppo (salita: 0 fino al livello 5, 1 al 18, 1,5 dal 24) i nemici diventano anche più forti (forte), più svelti (vel) e i capi ancora di più (capi). gd: tacche di guardia in più.
+// Le storie a parte hanno la loro misura: lì Normale resta com'è, Difficile cresce poco anche per loro (altrove: il massimo della salita).
+export const DIFF = [{ n: 'Storia', pv: .75, dmg: .55, d: 'Scontri leggeri, per chi vuole godersi il racconto.' }, { n: 'Normale', pv: 1, dmg: 1, forte: .4, capi: .38, vel: .1, gd: 0, d: 'La sfida pensata per il gioco: i capi chiedono attenzione.' }, { n: 'Difficile', pv: 1.2, dmg: 1.12, forte: .6, capi: .52, vel: .16, gd: 1, altrove: .35, d: 'Nemici più forti e più svelti, capi molto impegnativi: posizioni, guardie e combo contano.' }];
 export const diff = () => DIFF[S.diff ?? 1] || DIFF[1];
+export const salita = d => { const tetto = S.storia ? d.altrove || 0 : 1.5; if (!tetto || !S.party.length) return 0; const L = S.party.reduce((a, k) => a + S.roster[k].lv, 0) / S.party.length; return Math.max(0, Math.min(tetto, (L - 5) / 13)); };
 export const saveOpts = () => store.set(KEY('opzioni'), JSON.stringify(opts));
