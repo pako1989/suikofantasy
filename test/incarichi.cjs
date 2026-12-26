@@ -1,0 +1,51 @@
+// Prova degli incarichi facoltativi della storia principale: si accettano, si raggiungono, finiscono nei modi previsti, pagano una volta sola e si chiudono quando la storia va avanti.
+// Uso: python3 -m http.server 8123 & node test/incarichi.cjs
+const { chromium } = require('playwright');
+(async () => {
+  const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), p = await b.newPage({ viewport: { width: 412, height: 860 } });
+  let bad = 0; p.on('pageerror', e => { bad++; console.log('ERRORE', e.stack); }); p.on('console', m => { if (m.type() === 'error') { bad++; console.log('ERRORE', m.text()); } });
+  await p.goto('http://localhost:8123/#prova'); await p.waitForFunction('window.ok', null, { timeout: 60000 });
+  const out = await p.evaluate(async () => {
+    const { mira } = await import('/test/mira.js'), { g, S, auto, T } = window.G, W = g.world, st = await import('/src/state.js'), { INCARICHI, elenco, testo } = await import('/src/data/incarichi.js'), { diario } = await import('/src/diario.js'), { ANIME } = await import('/src/data/ritratti.js');
+    const err = new Set(), res = [], dette = new Set(); let parole = 0, sceglie = () => 0, vince = 'win'; auto.on = true; auto.err = e => err.add('scena: ' + e.stack.split('\n').slice(0, 3).join(' '));
+    auto.pick = (q, l) => { const r = sceglie(q, l); return typeof r === 'number' ? r : 0; };
+    auto.log = (n, t) => { if (n === 'SPOSTATO') { err.add('spostato ' + t); return; } if (!dette.has(t)) { dette.add(t); parole += t.split(/\s+/).length; } if (/undefined|NaN|\[object|—/.test(n + t)) err.add('testo: ' + t); };
+    const vera = g.battle; g.battle = async () => vince;
+    const nuova = (...f) => { st.newGame(); S.gold = 100; for (const k of ['aren', 'nives', 'brando']) st.addMember(k, 6); for (const k of ['missione', 'partenza', 'boscoVisto', 'brando', 'villaggioVisto', 'furto', ...f]) S.flags[k] = true; g.mode = 'world'; W.lock = 0; };
+    const vai = (m, x, y) => { W.lock = 0; W.enter(m, x, y, 'down', true); W.lock = 0; W.hero.x = x * T + 12; W.hero.y = y * T + 19; const l = auto.log; auto.log = null; W.unstick(); auto.log = l; };
+    const chi = id => W.ents.find(e => !e.fol && (e.id === id || e.look === id)), usa = async (e, n) => { if (!e) { err.add('manca ' + n); return; } if (!mira(W, e)) err.add(`Azione non prende ${n} in ${W.map}`); await W.run(e.talk || e.act.run); };
+    const cosa = k => W.stage.props.find(q => q.k === k && q.segno), stato = id => S.flags['i_' + id] || 0, attesa = (id, n) => { if (stato(id) !== n) err.add(`${id}: stato ${stato(id)}, atteso ${n}`); };
+    const pagina = () => { const d = document.createElement('div'); document.body.append(d); diario(d, g); const t = d.textContent; d.remove(); return t; };
+    const CASA = ['casaUgo', 7, 8.5], ROCCA = ['rocca', 21, 21], PIAZZA = ['altariva', 26.5, 24.5];
+    // 1. Il gatto: rifiutato, poi accettato, poi preso solo nel modo giusto
+    nuova(); vai(...CASA); if (!elenco().nuovi.some(q => q.id === 'gatto') || !/qualcuno cerchi una mano/.test(pagina())) err.add('il Diario non accenna al gatto');
+    if (!chi('zita').segno) err.add('manca il segno su Zita'); sceglie = () => 1; await usa(chi('zita'), 'Zita'); attesa('gatto', 0); sceglie = () => 0; await usa(chi('zita'), 'Zita'); attesa('gatto', 1); if (chi('zita').segno) err.add('segno rimasto su Zita'); await usa(chi('zita'), 'Zita'); attesa('gatto', 1);
+    vai('ponteluce', 18.4, 18.6); for (let i = 0; i < 2; i++) { await usa(chi('priore'), 'Priore ' + i); if (S.flags.gattoN !== i + 1) err.add('gatto fermo a ' + S.flags.gattoN); if (!chi('priore')) err.add('gatto sparito'); }
+    for (const r of [0, 2]) { sceglie = () => r; await usa(chi('priore'), 'Priore nel fieno'); if (S.flags.gattoN !== 2) err.add('gatto preso nel modo sbagliato'); } sceglie = () => 1; await usa(chi('priore'), 'Priore nel fieno'); if (S.flags.gattoN !== 3 || chi('priore')) err.add('gatto non preso');
+    vai(...CASA); let oro = S.gold; await usa(chi('zita'), 'Zita'); attesa('gatto', 2); if (S.gold !== oro + 12) err.add('premio del gatto'); await usa(chi('priore'), 'Priore a casa'); oro = S.gold; for (let i = 0; i < 4; i++) await usa(chi('zita'), 'Zita'); if (S.gold !== oro) err.add('gatto pagato due volte'); if (!/Concluso[^]*Priore/.test(pagina())) err.add('il Diario non segna il gatto concluso'); res.push('Il gatto Priore: concluso');
+    // La finestra si chiude: la sera l'incarico resta in sospeso e il gatto non c'è
+    nuova(); sceglie = () => 0; vai(...CASA); await usa(chi('zita'), 'Zita'); S.flags.teo = S.flags.sera = true; vai('ponteluce', 18.4, 18.6); if (chi('priore')) err.add('gatto anche di sera'); if (!elenco().persi.length || !/In sospeso/.test(pagina())) err.add('il gatto non risulta in sospeso');
+    // 2. La lana: tutti e due i modi per ogni matassa, e lo scontro perso o lasciato non la regala
+    for (const v of [0, 1]) {
+      nuova('sera', 'fuoco', 'fine', 'cap2', 'consiglio1'); st.give('pozione', 2); vai(...ROCCA); sceglie = () => 0; await usa(chi('zita'), 'Zita alla Rocca'); attesa('lana', 1); sceglie = () => v;
+      vai('brina', 24, 36); if (!v) { vince = 'flee'; await usa(cosa('cassa'), 'cassa'); if (S.flags.l_brina) err.add('lana presa scappando'); vince = 'win'; } const u = S.items.pozione; await usa(cosa('cassa'), 'cassa'); if (!S.flags.l_brina || cosa('cassa')) err.add('lana della Selva'); if (v && S.items.pozione !== u - 1) err.add('unguento non usato');
+      vai('varco', 20, 20.4); await usa(cosa('lapide'), 'lapide'); if (!S.flags.l_varco) err.add('lana del Varco');
+      vai('portoventa', 26, 24); oro = S.gold; await usa(chi('lanaia'), 'lanaiola'); if (S.gold !== oro - 20 * v) err.add('prezzo della lana'); if (chi('lanaia')) err.add('lanaiola rimasta');
+      vai(...ROCCA); await usa(chi('zita'), 'Zita alla Rocca'); attesa('lana', 2); if (S.items.sciarpaZ !== 1) err.add('sciarpa'); await usa(chi('zita'), 'Zita alla Rocca'); if (S.items.sciarpaZ !== 1) err.add('due sciarpe'); res.push(`Un giro in più: concluso (${v ? 'con garbo' : 'con decisione'})`);
+    }
+    // Lo scontro vero: si vince, la lana arriva e lo schermo non resta nero
+    nuova('sera', 'fuoco', 'fine', 'cap2', 'consiglio1'); S.flags.i_lana = 1; for (const k in S.roster) S.roster[k].lv = Math.max(S.roster[k].lv, 6); vai('brina', 24, 36); g.battle = vera; sceglie = () => 0; await usa(cosa('cassa'), 'cassa'); if (!S.flags.l_brina) err.add('scontro vero senza lana'); if (g.r.post.fade[3] > .01) err.add('schermo nero dopo lo scontro'); if (g.mode !== 'world') err.add('modo ' + g.mode); g.battle = async () => vince; res.push('Scontro vero alla Selva: vinto, schermo a posto');
+    S.flags.cap3 = true; S.flags.i_lana = 1; if (elenco().persi.length !== 1) err.add('lana non in sospeso al capitolo 3');
+    // 3. I fiori: le accuse sbagliate non chiudono, i due esiti sì
+    for (const v of [0, 1]) {
+      nuova('sera', 'fuoco', 'fine', 'cap2', 'consiglio1', 'cap3', 'volo', 'trono', 'amalia'); vai(...PIAZZA); sceglie = () => 0; await usa(chi('tilde'), 'Tilde'); attesa('fiori', 1); await usa(chi('tilde'), 'Tilde'); attesa('fiori', 1);
+      for (const k of ['dama', 'gondoliere', 'mercenario', 'bimbo']) { if (!chi(k)?.segno) err.add('manca il segno su ' + k); await usa(chi(k), k); if (chi(k)?.segno) err.add('segno rimasto su ' + k); await usa(chi(k), k); }
+      for (const r of [0, 1, 3, 4]) { sceglie = () => r; await usa(chi('tilde'), 'Tilde'); attesa('fiori', 1); } sceglie = q => /Chi lascia/.test(q) ? 2 : v; await usa(chi('tilde'), 'Tilde'); attesa('fiori', 2); if (S.items.spillaT !== 1 || !!S.flags.f_detto !== !v) err.add('esito dei fiori'); oro = S.gold; await usa(chi('tilde'), 'Tilde'); if (S.gold !== oro) err.add('fiori pagati due volte'); res.push('Fiori senza biglietto: concluso (' + (v ? 'segreto' : 'firmato') + ')');
+    }
+    if (!ANIME.tilde) err.add('ritratto di Tilde');
+    // Una storia a parte non vede gli incarichi; una partita appena cominciata neppure
+    st.newGame(); if (elenco().nuovi.length || /Incarichi/.test(pagina())) err.add('incarichi a inizio partita'); for (const q of INCARICHI) for (const s of [0, 1, 2]) { S.flags['i_' + q.id] = s; if (/undefined|NaN|—/.test(testo(q))) err.add('Diario ' + q.id); }
+    return { res, err: [...err], parole };
+  }).catch(e => ({ res: [], err: [e.stack] }));
+  console.log(out.res.join('\n')); console.log(`Parole diverse lette: ${out.parole}`); console.log(out.err.length ? 'PROBLEMI\n' + out.err.join('\n') : 'Nessun problema'); await b.close(); process.exit(bad || out.err.length ? 1 : 0);
+})();

@@ -171,6 +171,7 @@ export const ANIME = {
   tarcisio: [],
   teclaE: [],
   teo: ['arrabbiato', 'chiusi', 'sorpreso', 'sorriso', 'triste'],
+  tilde: [],
   tino: [],
   tiratore: [],
   tobiaE: [],
