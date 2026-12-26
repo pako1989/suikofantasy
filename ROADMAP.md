@@ -4,12 +4,11 @@ Senza spoiler. Una versione alla volta, piccola e provata. Criterio: il gioco de
 
 ## Prossime versioni, in ordine
 
-1. **Ladri di ricordi** (scelta dall'autore): una squadra entra nei sogni delle persone per restituire quello che hanno dimenticato.
-2. **Case nelle altre città** della storia principale: due o tre per città, ognuna con un motivo per entrarci, magari un incarico nuovo.
-3. **Libri da sfogliare**: qualche libro illustrato da trovare in case e biblioteche, su usanze e popoli. Niente che contraddica o anticipi la trama. (Seconda parte degli approfondimenti chiesti dall'autore.)
-4. **Pulizia** di mappe, testi e prove rimasti dalle storie eliminate.
-5. **Espressioni dei ritratti** che hanno solo il volto base.
-6. **Pulizia dei file inutilizzati**, dopo aver verificato come viene pubblicato il sito.
+1. **Case nelle altre città** della storia principale: due o tre per città, ognuna con un motivo per entrarci, magari un incarico nuovo.
+2. **Libri da sfogliare**: qualche libro illustrato da trovare in case e biblioteche, su usanze e popoli. Niente che contraddica o anticipi la trama. (Seconda parte degli approfondimenti chiesti dall'autore.)
+3. **Pulizia** di mappe, testi e prove rimasti dalle storie eliminate.
+4. **Espressioni dei ritratti** che hanno solo il volto base.
+5. **Pulizia dei file inutilizzati**, dopo aver verificato come viene pubblicato il sito.
 
 Per i punti chiesti dall'autore si prende spunto dai JRPG più noti (incarichi in bacheca, voci del diario da completare, scontri con obiettivi), adattando le idee al gioco senza copiarle.
 
@@ -39,3 +38,4 @@ Scegliere la prima voce aperta, farla, giocarla e guardarla su schermo da telefo
 - 0.34.0: la pesca, in tre luoghi della storia principale. Dodici prede, segnate nel Bestiario.
 - 0.35.0: tre scontri delle storie a parte hanno un obiettivo (resistere, proteggere, fermare).
 - 0.36.0: grafica. Particolari a terra in tutto il gioco, arredi e luci nelle città più vuote (chiesto dall'autore).
+- 0.37.0: Ladri di ricordi, storia nuova (scelta dall'autore).
