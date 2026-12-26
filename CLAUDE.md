@@ -48,6 +48,7 @@ node test/zaira.cjs vere        # «vere» combatte davvero; anche capitana, nor
 | `src/data/story14.js`, `scene14.js`, `chars14.js`, `looks14.js`, `maps14.js` | Sette giorni a Borgo Sale (id `borgo`, prova `test/borgo.cjs`) |
 | `src/data/story15.js`, `scene15.js`, `chars15.js`, `looks15.js`, `maps15.js` | Il torneo delle lame spuntate (id `torneo`, prova `test/torneo.cjs`) |
 | `src/data/story16.js`, `scene16.js`, `chars16.js`, `looks16.js`, `maps16.js`, `src/art/props16.js` | Il mostro di Nives (id `mostro`, prova `test/mostro.cjs`) |
+| `src/data/story17.js`, `scene17.js`, `chars17.js`, `looks17.js`, `maps17.js`, `src/art/props17.js` | La banda dei fantasmi (id `fantasmi`, prova `test/fantasmi.cjs`). A casi: per aggiungerne uno, voce in `CASI`, scena e inneschi |
 | `src/data/storie.js` | elenco, sblocco, avvio e chiusura delle storie a parte |
 | `src/data/` (il resto) | personaggi, mappe, aspetti, musiche, diario, finali |
 | `ritratti/`, `quadri/`, `audio/` | immagini e musica |
@@ -86,6 +87,7 @@ Trovati nella 0.22.27 e corretti nella 0.22.28:
 - Nella 0.25.0: Sette giorni a Borgo Sale prende il posto de Il giuramento spezzato, eliminato (i suoi salvataggi non compaiono più). Otto ritratti nuovi, solo volto base.
 - Nella 0.26.0: Il torneo delle lame spuntate prende il posto de Il Retaggio dei Cento, eliminato (i suoi salvataggi non compaiono più). Quattordici ritratti nuovi, solo volto base.
 - Nella 0.27.0: Il mostro di Nives prende il posto de L'Ombra delle Aquile, eliminata: non restano storie che anticipano la trama principale. `test/brevi.cjs` è diventata `test/altre.cjs` (menu «Altre storie» e opzione dei ritratti).
+- Nella 0.28.0: La banda dei fantasmi, storia nuova a casi, con indizi, bacheca e registro di cassa nel Quaderno.
 
 Nessun problema aperto fra quelli dell'analisi.
 
