@@ -137,3 +137,8 @@ input[type=range]{width:100%;accent-color:var(--oro);height:32px;touch-action:no
 .richiamo{position:absolute;transform:translate(-50%,-100%);width:20px;height:20px;border-radius:50%;background:#e8c477;color:#2a1a0a;font:700 14px/20px system-ui;text-align:center;box-shadow:0 1px 5px #000a;pointer-events:none!important;animation:richiamo 1.4s ease-in-out infinite}
 @keyframes richiamo{50%{margin-top:-5px}}
 .incarico{border-left:3px solid var(--oro);padding:4px 0 4px 10px;margin:9px 0}.incarico small{display:block;opacity:.75}.incarico p{margin:3px 0 0}.incarico.ok{border-color:#7fb08a}.incarico.no{border-color:#777;opacity:.7}
+/* bestiario */
+.facce canvas.bestia,.scheda canvas.bestia{display:block;width:100%;height:92px;object-fit:contain;padding:8px;box-sizing:border-box;border-radius:7px;background:linear-gradient(#3a4272,#1c2142);image-rendering:pixelated}.scheda canvas.grande{width:min(210px,32vw);height:auto;aspect-ratio:9/11}
+.ignota{padding:7px 5px 8px;text-align:center;opacity:.4;border:1px dashed rgba(143,111,60,.7);border-radius:9px;font:14px/1.2 var(--serif)}.ignota .senza{display:block}
+.dati{padding:6px 16px}.dati div{display:flex;gap:12px;padding:8px 0;border-top:1px solid rgba(143,111,60,.35)}.dati div:first-child{border:0}.dati small{flex:0 0 118px;opacity:.75;font-size:13.5px}.dati span{flex:1}
+@media(max-width:520px){.scheda canvas.grande{width:112px}}

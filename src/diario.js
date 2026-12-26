@@ -9,9 +9,11 @@ import { persone, mondo, nuova, leggi, novita, tutte, GRUPPI, CAPITOLI_MONDO } f
 import { PAGINE, trovata, mancanti, foglio } from './data/pagine.js';
 import { mappe } from './mappe.js';
 import { RACCONTI } from './data/racconti.js';
-import { racconta, anteprima } from './quadri.js';
+import { racconta, anteprima, sprite } from './quadri.js';
 import { vale } from './data/diario.js';
 import { elenco, testo } from './data/incarichi.js';
+import { BESTIE, capitoli, bestie } from './data/bestiario.js';
+import { ELEM, SKILLS, ITEMS } from './data/chars.js';
 let sez = 0; const stato = {};
 const SEGNO = { imperatore: '♛', telaio: '✳', bertoN: '' };
 const ritratto = (v, cl = '') => v.look && v.look !== 'vuoto' ? `<img class="${cl}" alt="" data-r="${v.look}">` : `<i class="senza ${cl}">${SEGNO[v.id] || '?'}</i>`;
@@ -22,10 +24,10 @@ function pigri(box) {
 }
 export function diario(main, g) {
   const vuota = () => { main.innerHTML = ''; main.scrollTop = 0; }, tasto = (h, cl, f, p) => { const b = el('button', cl, h, p); b.onclick = () => { Audio.sfx('ok'); f(); }; return b; };
-  const tab = () => { const r = el('div', 'full schede', '', main), n = [0, novita(persone()), novita(mondo()), 0, 0]; ['Storia', 'Personaggi', 'Il mondo', 'Mappe', 'Lettere'].forEach((t, i) => tasto(t + (n[i] ? `<sup>${n[i]}</sup>` : ''), i === sez ? 'on' : '', () => { sez = i; stato.luogo = null; mostra(); }, r)); };
+  const tab = () => { const r = el('div', 'full schede', '', main), n = [0, novita(persone()), novita(mondo()), novita(bestie()), 0, 0]; ['Storia', 'Personaggi', 'Il mondo', 'Bestiario', 'Mappe', 'Lettere'].forEach((t, i) => tasto(t + (n[i] ? `<sup>${n[i]}</sup>` : ''), i === sez ? 'on' : '', () => { sez = i; stato.luogo = null; mostra(); }, r)); };
   // Il punto sul Diario si spegne appena non resta niente da leggere; con molte novità si possono segnare tutte insieme
   const punto = () => { if (!novita(tutte())) document.querySelector('#menu nav sup')?.remove(); }, lette = L => { if (novita(L) > 4) tasto('Segna tutto come letto', 'btn lette', () => { L.forEach(leggi); punto(); mostra(); }, main); };
-  const mostra = () => { vuota(); tab(); [storia, gente, luoghi, () => mappe(main, g, { tasto, mostra, stato }), pagine][sez](); };
+  const mostra = () => { vuota(); tab(); [storia, gente, luoghi, bestiario, () => mappe(main, g, { tasto, mostra, stato }), pagine][sez](); };
   // Una voce aperta: si torna all'elenco nel punto in cui si era, e si può passare alla vicina
   const apri = (L, i, disegna) => { const y = main.scrollTop, vai = j => { vuota(); const r = el('div', 'full naviga', '', main); tasto('‹ Indietro', 'btn', () => { mostra(); main.scrollTop = y; }, r); const g = el('span', '', '', r); const a = tasto('‹', 'btn', () => vai(j - 1), g), b = tasto('›', 'btn', () => vai(j + 1), g); a.disabled = !j; b.disabled = j === L.length - 1; a.setAttribute('aria-label', 'Precedente'); b.setAttribute('aria-label', 'Successiva'); disegna(L[j]); punto(); }; vai(i); };
   const righe = (v, prima) => v.righe.map((t, i) => `<p${i >= prima && prima ? ' class="nuova"' : ''}>${esc(t)}</p>`).join('');
@@ -51,6 +53,19 @@ export function diario(main, g) {
   function luoghi() {
     const L = CAPITOLI_MONDO.flatMap(g => mondo().filter(p => p.gruppo === g)); el('p', 'full nota', 'Quello che Aren ha imparato finora. Un luogo compare dopo averlo visto.', main); lette(L);
     for (const g of CAPITOLI_MONDO) { const Q = L.filter(p => p.gruppo === g); if (!Q.length) continue; const c = el('div', 'full', `<h4>${g}</h4>`, main), r = el('div', 'voci', '', c); for (const p of Q) tasto(`<span>${esc(p.nome)}</span>${nuova(p) ? '<sup>nuovo</sup>' : ''}`, 'win', () => apri(L, L.indexOf(p), v => { const prima = S.letto?.[v.k] || 0; leggi(v); el('div', 'win full scheda', `<div class="sp"><small>${esc(v.gruppo)}</small><h3>${esc(v.nome)}</h3>${righe(v, prima)}</div>`, main); }), r); }
+  }
+  // Il bestiario: chi si è già battuto ha la figura e le note, gli altri sono solo un posto vuoto
+  const figura = (v, cl = '') => v.e.spr ? `<canvas class="bestia ${cl}" data-c="${v.e.spr}"></canvas>` : ritratto({ id: v.id, look: v.e.look }, cl);
+  const disegna = box => box.querySelectorAll('canvas[data-c]').forEach(c => { const s = sprite(c.dataset.c + ':idle'); if (!s) return; c.width = s.width; c.height = s.height; c.getContext('2d').drawImage(s, 0, 0); });
+  function bestiario() {
+    const L = bestie(), piene = L.filter(v => !v.manca).length; el('p', 'full nota', `Chi ci ha sbarrato la strada, secondo Aren. Voci aperte: <b>${L.length} di ${BESTIE.length}</b>, complete ${piene}. Incontrandoli più volte le note si allungano.`, main); lette(L);
+    for (const g of capitoli()) { const c = el('div', 'full', `<h4>Capitolo ${g.n}</h4>`, main), r = el('div', 'facce', '', c); for (const v of g.voci) if (v.q) tasto(`${figura(v)}<span>${esc(v.e.name)}</span>${nuova(v) ? '<sup>nuovo</sup>' : ''}`, 'win', () => apri(L, L.findIndex(q => q.id === v.id), bestia), r); else el('div', 'ignota', '<i class="senza">?</i><span>· · ·</span>', r); }
+    disegna(main); pigri(main);
+  }
+  function bestia(v) {
+    const prima = S.letto?.[v.k] || 0, e = v.e; leggi(v); const riga = (t, x) => `<div><small>${t}</small><span>${x}</span></div>`, tutto = !v.manca;
+    const c = el('div', 'win full scheda', `${figura(v, 'grande')}<div class="sp"><small>Capitolo ${v.cap}${e.boss ? ' · Capo' : ''}</small><h3>${esc(e.name)}</h3>${righe(v, prima)}</div>`, main), i = c.querySelector('img'); if (i) i.src = portraitURL(e.look); disegna(c);
+    el('div', 'win full dati', `${riga('Punto debole', e.weak ? `<b style="color:${ELEM[e.weak][1]}">${ELEM[e.weak][0]}</b>` : 'Nessuno')}${riga('Battuti', v.q)}${tutto ? `${riga('Che cosa sa fare', e.sk.map(([k]) => esc(SKILLS[k].name)).join(', '))}${e.nota ? riga('Abitudini', esc(e.nota)) : ''}${e.drop ? riga('Può lasciare', esc(ITEMS[e.drop[0]].name)) : ''}` : riga('Il resto', `Da scoprire: ne ${v.manca === 1 ? 'manca ancora uno' : `mancano ancora ${v.manca}`}.`)}`, main);
   }
   function pagine() {
     const L = PAGINE.filter(p => trovata(p.id)), M = mancanti(), F = S.flags, cap = F.cap5 ? 5 : F.cap4 ? 4 : F.cap3 ? 3 : F.cap2 ? 2 : 1;

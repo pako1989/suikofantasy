@@ -43,6 +43,7 @@ node test/zaira.cjs vere        # «vere» combatte davvero; anche capitana, nor
 | `src/gl.js`, `src/tre/`, `src/art/` | grafica 2D (WebGL2), 3D (three.js), disegni e ritratti classici |
 | `src/data/story.js`, `story2`-`story5` | storia principale, capitoli 1-5 |
 | `src/data/case.js` | case visitabili della storia principale (prova: `test/case.cjs`) |
+| `src/data/bestiario.js` | bestiario del Diario (prova: `test/bestiario.cjs`). Un nemico nuovo della storia principale va aggiunto qui, altrimenti la prova fallisce |
 | `src/data/incarichi.js` | incarichi facoltativi della storia principale (prova: `test/incarichi.cjs`). Per aggiungerne uno: voce in `INCARICHI`, chi lo affida, inneschi |
 | `src/data/story6`-`story10`, `scene6`-`scene10` | La Capitana, Il colpo di Zaira, L'ultimo treno per il Nord, Il primo rintocco, Rotta Malanotte |
 | `src/data/story13.js`, `scene13.js`, `chars13.js`, `looks13.js`, `maps13.js` | Il Crepuscolo delle Corone |
@@ -91,6 +92,7 @@ Trovati nella 0.22.27 e corretti nella 0.22.28:
 - Nella 0.28.0: La banda dei fantasmi, storia nuova a casi, con indizi, bacheca e registro di cassa nel Quaderno.
 - Nella 0.29.0: pulsante «Auto» negli scontri (`opts.auto`; non usa oggetti, si ferma se qualcuno è in pericolo, contro i capi parte spento), corone in più per i meriti (`meriti()` in `battle-core.js`), capi dei capitoli 4 e 5 più brevi e più pericolosi. Misure con `node tools/misure.cjs [0|1|2]`, prova `test/auto.cjs`.
 - Nella 0.30.0: tre incarichi facoltativi (`S.flags['i_<id>']`: 1 accettato, 2 concluso), elenco nella scheda Storia del Diario, richiamo «!» sopra persone e oggetti con `segno`. Un ritratto nuovo.
+- Nella 0.31.0: scheda Bestiario (`S.bestie`: nemici battuti, contati solo nella storia principale; passa alla Nuova partita +) e avviso «Nel Diario: …» per le voci nuove sul mondo.
 
 Nessun problema aperto fra quelli dell'analisi.
 

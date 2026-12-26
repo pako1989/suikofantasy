@@ -17,7 +17,7 @@ import { racconta } from './quadri.js';
 import { segnaMappa } from './data/mappe.js';
 import { ronda, lanterna } from './ronda.js';
 import { pianoCura, curaGruppo } from './cura.js';
-import { preparaDiario, novita, tutte } from './data/diario.js';
+import { preparaDiario, novita, tutte, mondo } from './data/diario.js';
 export const LOOK_OF = { latta: 'latta' };
 const px = v => v * T + T / 2, py = v => v * T + 20;
 class Ent {
@@ -38,7 +38,12 @@ export class World {
     const en = STORY.enter[map]?.(); if (en && !quiet) this.run(en);
   }
   // Un punto sul tasto del menu avvisa quando nel Diario c'è qualcosa di nuovo
-  segnaDiario() { ui.bmenu.classList.toggle('novo', !S.storia && novita(tutte()) > 0); }
+  segnaDiario() {
+    ui.bmenu.classList.toggle('novo', !S.storia && novita(tutte()) > 0); if (S.storia) return;
+    // Le voci nuove sul mondo si annunciano per nome, una volta sola; quelle che c'erano già caricando la partita no
+    const m = mondo(), pr = this.annunciate?.di === S.partita ? this.annunciate.voci : null, n = pr ? m.filter(v => !pr.has(v.k)) : []; this.annunciate = { di: S.partita, voci: new Set(m.map(v => v.k)) };
+    if (n.length && !auto.on) ui.toast(`Nel Diario: <b>${n.slice(0, 2).map(v => v.nome).join('</b> e <b>')}</b>${n.length > 2 ? ` e altre ${n.length - 2}` : ''}`);
+  }
   add(n) { const L = LOOKS[n.look]; const e = new Ent({ ...n, look: n.look, id: n.id || n.look }); e.setDir(n.dir || 'down'); e.eco = n.a > 0 && n.a < 1; if (n.cre) { e.cre = n.cre; } void L; this.ents.push(e); return e; }
   sync() { for (const n of STORY.npcs(this.map)) if (!this.ents.some(e => !e.fol && e.id === (n.id || n.look))) this.add(n); }
   followers() { const prima = this.ents; this.ents = this.ents.filter(e => !e.fol); S.party.slice(1).forEach((id, i) => { const e = new Ent({ look: id, id, x: 0, y: 0, spd: 104, solid: 0, fol: i + 1 }); e.x = this.hero.x; e.y = this.hero.y; e.dir = this.hero.dir; e.a = 0; const v = prima.find(q => q.fol && q.id === id && q.a > .5); if (v) Object.assign(e, { x: v.x, y: v.y, dir: v.dir, flip: v.flip, a: 1 }); this.ents.push(e); });
