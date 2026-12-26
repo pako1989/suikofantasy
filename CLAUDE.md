@@ -74,6 +74,8 @@ Trovati nella 0.22.27 e corretti nella 0.22.28:
 - Nella 0.22.29: ritratti anime di Aethel, Vespera (con le espressioni) e Caspian (solo volto base), composti da parti di ritratti già presenti.
 - Nuova prova `test/brevi.cjs` per le quattro storie brevi.
 
+- Nella 0.22.30: opzione «Vicina» per la visuale delle battaglie in verticale (`opts.vicina`, spenta all'inizio), con il pulsante +/− nello scontro e il trascinamento per guardare intorno.
+
 Ancora aperti:
 
 | Gravità | Storia | Problema |
