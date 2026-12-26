@@ -4,14 +4,12 @@ Senza spoiler. Una versione alla volta, piccola e provata. Criterio: il gioco de
 
 ## Prossime versioni, in ordine
 
-1. **Case di Ponteluce.** Aprire la bottega, la fucina e due o tre case: stanze piccole, chi ci abita, cose da leggere, qualche oggetto. Gli interni seguono i momenti della storia. Non anticipano nulla e non sono obbligatori.
-2. **Case nelle altre città** della storia principale: due o tre per città, ognuna con un motivo per entrarci.
-3. **Il giuramento spezzato**, riscritto da zero: oggi contraddice il capitolo 1.
-4. **Il Retaggio dei Cento e L'Ombra delle Aquile.** Anticipano la trama principale: riscriverle, oppure mostrarle solo dopo un finale.
-5. **Espressioni dei ritratti** che hanno solo il volto base.
-6. **Ritmo degli scontri**: durata, difficoltà e ricompense, con partite simulate prima e dopo ogni modifica.
-7. **Una storia nuova**, breve e leggera, ambientata in un luogo già amato del gioco.
-8. **Pulizia dei file inutilizzati**, dopo aver verificato come viene pubblicato il sito.
+1. **Case nelle altre città** della storia principale: due o tre per città, ognuna con un motivo per entrarci.
+2. **Tre storie nuove al posto di quelle deboli** (deciso dall'autore il 26 dicembre 2026): Il giuramento spezzato, Il Retaggio dei Cento e L'Ombra delle Aquile non si riscrivono, si eliminano. Una storia per versione, inventata da zero, con personaggi e luoghi propri; ognuna, quando è pronta, prende il posto di una vecchia. In attesa: l'autore sceglie le idee.
+3. **Pulizia** di mappe, testi e prove rimasti dalle storie eliminate.
+4. **Espressioni dei ritratti** che hanno solo il volto base.
+5. **Ritmo degli scontri**: durata, difficoltà e ricompense, con partite simulate prima e dopo ogni modifica.
+6. **Pulizia dei file inutilizzati**, dopo aver verificato come viene pubblicato il sito.
 
 ## Da decidere con l'autore
 
@@ -26,3 +24,4 @@ Scegliere la prima voce aperta, farla, giocarla e guardarla su schermo da telefo
 ## Fatto
 
 - 0.23.0: Il Crepuscolo delle Corone riscritto da zero.
+- 0.24.0: cinque edifici di Ponteluce visitabili, un'abitante nuova e una piccola missione facoltativa.

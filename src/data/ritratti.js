@@ -144,5 +144,6 @@ export const ANIME = {
   vetroso: [],
   zaira: ['arrabbiato', 'chiusi', 'sorpreso', 'sorriso', 'triste'],
   zefira: [],
+  zita: [],
   zoppi: [],
 };
