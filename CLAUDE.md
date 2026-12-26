@@ -51,6 +51,7 @@ node test/zaira.cjs vere        # «vere» combatte davvero; anche capitana, nor
 | `src/data/story15.js`, `scene15.js`, `chars15.js`, `looks15.js`, `maps15.js` | Il torneo delle lame spuntate (id `torneo`, prova `test/torneo.cjs`) |
 | `src/data/story16.js`, `scene16.js`, `chars16.js`, `looks16.js`, `maps16.js`, `src/art/props16.js` | Il mostro di Nives (id `mostro`, prova `test/mostro.cjs`) |
 | `src/data/story17.js`, `scene17.js`, `chars17.js`, `looks17.js`, `maps17.js`, `src/art/props17.js` | La banda dei fantasmi (id `fantasmi`, prova `test/fantasmi.cjs`). A casi: per aggiungerne uno, voce in `CASI`, scena e inneschi |
+| `src/data/story18.js`, `scene18.js`, `chars18.js`, `looks18.js`, `maps18.js`, `src/art/props18.js`, `src/coreo18.js` | Ladri di ricordi (id `ricordi`, prova `test/ricordi.cjs`). Per ogni sogno: tracce (`TRACCE`), serratura (`SERRE`), sonno di chi dorme |
 | `src/data/storie.js` | elenco, sblocco, avvio e chiusura delle storie a parte |
 | `src/data/` (il resto) | personaggi, mappe, aspetti, musiche, diario, finali |
 | `ritratti/`, `quadri/`, `audio/` | immagini e musica |
@@ -98,6 +99,7 @@ Trovati nella 0.22.27 e corretti nella 0.22.28:
 - Nella 0.34.0: la pesca (`src/data/pesca.js` luoghi e prede, `src/pesca.js` schermo e regole, `S.pesci` misure migliori, che passano alla Nuova partita +). Le prede si pagano solo la prima volta. Nelle prove `auto.pesca` decide l'esito. Prova `test/pesca.cjs`.
 - Nella 0.35.0: obiettivi anche in `rondaE`, `lupiY` e `soffittaR`. `meta.perso` è il messaggio di chi fallisce con il gruppo ancora in piedi.
 - Nella 0.36.0: particolari a terra (`src/art/particolari.js`: erba, fiori, sassi, muschio, pozzanghere, crepe, foglie). Si dipingono dentro il terreno quando la mappa si prepara, quindi non pesano mentre si gioca e non bloccano il passo; valgono in 2D, in 3D, nelle arene e nella mappa del Diario. Per aggiungerne uno: disegno in `DISEGNI`, frequenza in `DOVE`. Arredi e luci in più ad Altariva, Vostrad, Portoventa e alla Rocca.
+- Nella 0.37.0: Ladri di ricordi, storia nuova. Mappe e arene fluttuanti: con `fuori: 'mare'` o `'nuvole'` anche le caselle vuote (spazio) dentro la mappa mostrano mare o nuvole. Cappello `corona` per gli aspetti. Nove ritratti nuovi, tre con le espressioni.
 
 Nessun problema aperto fra quelli dell'analisi.
 

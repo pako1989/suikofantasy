@@ -12,6 +12,7 @@ import { LETTERE, CARTOLINE, SAPERE, GIORNI, so, oggi, giorno, sett, fatte, cart
 import { TIFO, tifa, tifo, BASTA } from './data/story15.js';
 import { APPUNTI, nota, note, BASTANO as ANNO } from './data/story16.js';
 import { CASI, cassa, saldo, chiuso, favore, indizio } from './data/story17.js';
+import { SOGNI, TRACCE, SERRE, SONNO, sonno, traccia, quante as trovate, reso, giro } from './data/story18.js';
 import { CHARS } from './data/chars.js';
 const voci = L => L.map(([t, d]) => `<p><b>${esc(t)}</b><br>${esc(d)}</p>`).join('');
 const PAGINE = {
@@ -55,6 +56,10 @@ const PAGINE = {
     if (!cassa().length) return; const L = Object.keys(CASI).filter(k => chiuso(k) || S.flags.caso === k);
     if (L.length) carta(`Casi: ${L.filter(chiuso).length} su ${Object.keys(CASI).length}`, voci(L.map(k => [CASI[k].t, chiuso(k) ? favore(k) ? 'Chiuso. Dall\'altra parte sono contenti.' : 'Chiuso. In qualche modo.' : Object.entries(CASI[k].indizi).filter(([i]) => indizio(i)).map(([, v]) => v[1]).join(' ') || `${CASI[k].d} Nessun indizio, per ora.`])));
     carta(`Cassa: ${saldo()} corone`, voci(cassa().map(([t, n]) => [t, `${n > 0 ? '+' : ''}${n}`])) + '<p style="opacity:.7">Il registro è tenuto benissimo. Chi trova tutti gli indizi di un caso ha una scelta in più.</p>');
+  },
+  ricordi(carta) {
+    const k = S.flags.lavoro; if (S.party.includes('quinto')) carta(`Sonno: ${sonno()} su ${SONNO}`, `<div class="gessi" aria-hidden="true">${Array.from({ length: SONNO }, (_, i) => `<i class="${i < sonno() ? 'fatto' : ''}"></i>`).join('')}</div><p style="opacity:.7">Ogni risposta sbagliata alla serratura disturba chi dorme. Al cuscino Osmano può cantare.</p>`);
+    for (const q of Object.keys(SOGNI).filter(q => reso(q) || k === q)) carta(`${esc(SOGNI[q].t)}: ${trovate(q)} tracce su ${Object.keys(TRACCE[q]).length}`, voci(Object.keys(TRACCE[q]).filter(t => traccia(q, t)).map(t => TRACCE[q][t])) + `<p style="opacity:.7">${reso(q) ? reso(q) === 2 ? 'Ricordo restituito, nel modo giusto.' : 'Ricordo restituito.' : `Serratura: ${giro(q)} giri su ${SERRE[q].length}. Chi trova tutte le tracce ha una scelta in più.`}</p>`);
   },
   primo(carta) {
     if (S.flags.campanella) carta('La campanella', `<p>«La piccola, un minuto. La grande, un giro.»</p><p>${minuti() ? `Minuti ripresi: ${minuti()}` : 'Il battaglio è incastrato.'}</p>`);
