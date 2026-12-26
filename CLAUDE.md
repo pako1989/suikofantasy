@@ -71,6 +71,7 @@ Trovati nella 0.22.27 e corretti nella 0.22.28:
 - «Altre storie»: prima quelle curate; L'Ombra delle Aquile è `nascosta`, salvo per chi l'ha già cominciata, perché anticipa la trama principale.
 - Il forte cambia nome solo durante Il giuramento spezzato; nel Retaggio il punto di riposo si raggiunge e la descrizione cita il gruppo giusto.
 - Ritratti anime attivi da subito; chi aveva opzioni salvate ci passa una volta sola (`opts.anime`), poi vale la sua scelta.
+- Nella 0.22.29: ritratti anime di Aethel, Vespera (con le espressioni) e Caspian (solo volto base), composti da parti di ritratti già presenti.
 - Nuova prova `test/brevi.cjs` per le quattro storie brevi.
 
 Ancora aperti:
@@ -80,6 +81,6 @@ Ancora aperti:
 | Alta | L'Ombra delle Aquile, in misura minore Il Retaggio dei Cento | Anticipano la trama principale |
 | Media | Il giuramento spezzato, L'Ombra delle Aquile | Contraddicono il capitolo 1: vanno riscritte |
 | Media | L'Ombra delle Aquile | Dal forte si esce nel bosco della storia principale |
-| Bassa | Il Crepuscolo delle Corone | Mancano i ritratti anime di Aethel, Vespera, Caspian (compaiono quelli classici); la scelta iniziale non cambia nulla |
+| Bassa | Il Crepuscolo delle Corone | La scelta iniziale non cambia nulla |
 
 Da controllare ancora: prova a mano su un telefono vero (fluidità, tocco), modalità anime per tutte le figure, ritmo degli scontri giocati da una persona, lettura completa di `scene*.js` e dei file grafici.
