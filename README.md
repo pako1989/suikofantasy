@@ -17,6 +17,7 @@ Grafica, musica ed effetti sono originali. La grafica e gli effetti sonori vengo
 - **Intenzioni:** sopra ogni nemico c'è chi vuole colpire. In Opzioni si possono vedere anche i danni e i nomi delle mosse, oppure nascondere tutto. Se il bersaglio si allontana troppo o cade, il nemico cambia idea.
 - **Guardia:** le tacche ai piedi di un nemico. Le tecniche e le arti ne tolgono una, i colpi normali solo se sono critici; il punto debole, le combo e le Risonanze una in più. Il colore dice il punto debole. Quando finiscono il nemico perde il turno, le arti che prepara si interrompono e subisce più danni finché non si riprende.
 - **Velocità:** il pulsante ×1 in alto a destra raddoppia la velocità delle battaglie. Si cambia anche in Opzioni.
+- **Auto:** il pulsante sotto la visuale fa combattere il gruppo da solo. Non usa gli oggetti, si ferma se qualcuno è in pericolo e contro i capi parte spento.
 - **PE e PS:** le arti consumano PE e partono dopo una breve preparazione. Le tecniche consumano PS, che si caricano colpendo e venendo colpiti. A 100 PS si sblocca la Risonanza.
 - **Combo:** due compagni vicini con 30 PS a testa possono attaccare insieme.
 - **Duelli:** ascolta la frase dell'avversario, che tradisce la prossima mossa.

@@ -42,8 +42,8 @@ Object.assign(ENEMIES, {
   cervoV: { name: 'Cervo di Vetro', spr: 'cervoV', lv: 21, pv: 640, atk: 112, dif: 44, mag: 56, res: 40, vel: 18, mov: 5, rng: 1, xp: 310, gold: 0, sk: [['incorna', .45]], weak: 'terra', drop: ['pozione4', .25] },
   ecoV: { name: 'Eco che Cerca', spr: 'eco', fly: 1, lv: 21, pv: 430, atk: 49, dif: 32, mag: 105, res: 54, vel: 19, mov: 3, rng: 4, magA: 1, xp: 300, gold: 0, sk: [['richiamoV', .4], ['benda', .2]], weak: 'tempo', drop: ['tisana3', .25] },
   vetroso: { name: 'Quasi Qualcuno', look: 'vetroso', lv: 22, pv: 560, atk: 112, dif: 40, mag: 99, res: 44, vel: 20, mov: 4, rng: 2, xp: 330, gold: 0, sk: [['scheggia', .35], ['richiamoV', .2]], weak: 'fuoco', drop: ['tisana3', .2] },
-  ilaria4: { name: 'Capitana Ilaria', look: 'ilaria', boss: 1, lv: 23, pv: 5000, atk: 104, dif: 50, mag: 90, res: 48, vel: 22, mov: 5, rng: 2, xp: 2200, gold: 0, sk: [['rogo', .24], ['margine', .34], ['ultimalezione', .4]], weak: 'tempo' },
-  coro: { name: 'Il Coro di Vetro', spr: 'coro', boss: 1, big: 1, lv: 24, pv: 5600, atk: 104, dif: 48, mag: 96, res: 46, vel: 18, mov: 2, rng: 2, xp: 3000, gold: 0, sk: [['ancoraV', .34], ['ninnav', .32], ['mani', .5]], weak: 'terra', drop: ['foglia4', 1] },
+  ilaria4: { name: 'Capitana Ilaria', look: 'ilaria', boss: 1, gd: 10, lv: 23, pv: 4200, atk: 112, dif: 50, mag: 97, res: 48, vel: 29, mov: 5, rng: 2, xp: 2200, gold: 0, sk: [['rogo', .24], ['margine', .34], ['ultimalezione', .4]], weak: 'tempo' },
+  coro: { name: 'Il Coro di Vetro', spr: 'coro', boss: 1, gd: 11, big: 1, lv: 24, pv: 4300, atk: 114, dif: 48, mag: 106, res: 46, vel: 26, mov: 2, rng: 2, xp: 3000, gold: 0, sk: [['ancoraV', .34], ['ninnav', .32], ['mani', .5]], weak: 'terra', drop: ['foglia4', 1] },
 });
 Object.assign(FIGHTS, {
   lume1: { arena: 'lume', foes: [['commissario', 7, 2], ['reclutaK', 5, 1], ['reclutaV', 7, 4]], noflee: 1 }, lume2: { arena: 'lume', foes: [['reclutaK', 5, 2], ['reclutaV', 7, 1], ['reclutaV', 7, 4]] }, bivio1: { arena: 'bivio', foes: [['reclutaK', 5, 1], ['reclutaK', 5, 4], ['commissario', 7, 3]] },
