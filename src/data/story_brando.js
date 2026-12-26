@@ -94,5 +94,6 @@ export async function brando(W) {
     await D(C, `| Prequel: Il giuramento spezzato (La storia di Brando e Nives)\n| Passo dei Sospiri, altipiani di Brina.
 brando n| Abbiamo lasciato alle spalle il Forte Imperiale. La neve copre le nostre tracce, ma l'Impero non si fermerà.
 nives n| Lasciali pure venire. Abbiamo un conto in sospeso con la tirannia.`);
+    C.obj('Avvicinati al falò al centro del passo ed esaminalo per parlare con Nives');
   });
 }

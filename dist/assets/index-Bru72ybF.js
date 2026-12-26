@@ -54106,6 +54106,7 @@ async function brando$1(W) {
 		await D$1(C, `| Prequel: Il giuramento spezzato (La storia di Brando e Nives)\n| Passo dei Sospiri, altipiani di Brina.
 brando n| Abbiamo lasciato alle spalle il Forte Imperiale. La neve copre le nostre tracce, ma l'Impero non si fermerà.
 nives n| Lasciali pure venire. Abbiamo un conto in sospeso con la tirannia.`);
+		C.obj("Avvicinati al falò al centro del passo ed esaminalo per parlare con Nives");
 	});
 }
 // src/data/storie.js
@@ -77830,7 +77831,7 @@ g.quality = () => {
 g.grafica = async () => {
 	if (opts.g3 && !g.m3) try {
 		const { Motore3D } = await __vitePreload(async () => {
-			const { Motore3D } = await import("./motore-BYrZHCVG.js");
+			const { Motore3D } = await import("./motore-IMmBAbXH.js");
 			return { Motore3D };
 		}, []), c = $("#gioco3d");
 		g.m3 = new Motore3D(c, g.atlas, g.r.post);
@@ -77855,7 +77856,7 @@ g.figure = async () => {
 	const A = g.atlas, H = A.sh;
 	if (opts.figure) try {
 		const { animeFrame, ANIME_AX, ANIME_AY, H2 } = await __vitePreload(async () => {
-			const { animeFrame, ANIME_AX, ANIME_AY, H2 } = await import("./anime-BgSZqIjH.js");
+			const { animeFrame, ANIME_AX, ANIME_AY, H2 } = await import("./anime-roNn2zN8.js");
 			return {
 				animeFrame,
 				ANIME_AX,
