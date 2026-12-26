@@ -5,6 +5,7 @@ import { STORY, D, F, set, turns, dentro } from './story.js';
 import { CHARS, SKILLS } from './chars.js';
 import { LOOKS } from './looks.js';
 import { MAPS, M } from './maps.js';
+import { chiudi } from './storie.js';
 
 LOOKS.aethel = { skin: '#f0c09a', hair: '#7b4a2c', style: 'spiky', eye: '#3f9c8c', coat: '#2f5f8f', weapon: 'spada' };
 LOOKS.vespera = { skin: '#f8d6ba', hair: '#8fb8e8', style: 'long', eye: '#a05ad8', coat: '#4a2342', robe: '#3a1c36', weapon: 'bastone', fem: 1 };
@@ -73,7 +74,7 @@ STORY.dress = (m, W) => {
           aethel t| Abbiamo le prove. Ora dobbiamo raggiungere Il Trono di Cenere e affrontarlo.
           | Un uomo emerge dal passaggio laterale, appoggiandosi a un martello scheggiato.
           caspian n| Se cercate il Cancelliere, vengo con voi. Ho un conto in sospeso con lui.`);
-        await C.join('caspian', 1);
+        await C.join('caspian', 8);
         C.obj('Raggiungi Il Trono di Cenere');
         C.save();
       }
@@ -108,6 +109,7 @@ STORY.dress = (m, W) => {
           await D(C, 'aethel d| Nessun altro imperatore. Da oggi le province decideranno insieme.');
           await C.card('Il Crepuscolo delle Corone', 'Finale: Il Patto delle Province', 5000);
         }
+        chiudi('expansion');
         C.save();
         C.theEnd();
       }
@@ -126,8 +128,8 @@ export async function startExpansion(W) {
   S.met = {};
   S.items = { pozione: 3, tisana: 2 };
   S.gold = 500;
-  addMember('aethel', 1);
-  addMember('vespera', 1);
+  addMember('aethel', 8);
+  addMember('vespera', 8);
   healAll();
   W.enter('capitale', 20, 15, 'up', true);
 

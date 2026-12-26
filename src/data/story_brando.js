@@ -11,7 +11,9 @@ import { STORY } from './story.js';
 import { MAPS } from './maps.js';
 
 const qui = () => S.storia === 'brando';
-if (qui()) MAPS.forte.name = 'Forte Imperiale di Confine';
+// Il nome cambia solo mentre si gioca questa storia
+const forte = MAPS.forte.name;
+Object.defineProperty(MAPS.forte, 'name', { enumerable: true, get: () => qui() ? 'Forte Imperiale di Confine' : forte });
 const una = { npcs: STORY.npcs, dress: STORY.dress, music: STORY.music, env: STORY.env, noFoes: STORY.noFoes, exit: STORY.exit, shop: STORY.shop };
 
 STORY.npcs = m => {
