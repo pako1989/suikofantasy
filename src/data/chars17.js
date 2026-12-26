@@ -36,7 +36,7 @@ Object.assign(ENEMIES, {
 });
 Object.assign(FIGHTS, {
   pianoR: { arena: 'casaR', lieve: .85, foes: [['ranR', 6, 1], ['ranR', 7, 3], ['ranR', 6, 5]], noflee: 1 },
-  soffittaR: { arena: 'soffittaR', lieve: .9, foes: [['ranR', 6, 1], ['ranR', 6, 5], ['vecR', 7, 3]], noflee: 1 },
+  soffittaR: { arena: 'soffittaR', lieve: .9, foes: [['ranR', 6, 1], ['ranR', 6, 5], ['vecR', 7, 3]], noflee: 1, meta: { k: 'proteggi', titolo: 'Proteggi Giannetto', chi: 'giannettoR', nome: 'Giannetto', x: 0, y: 1, pv: .75, perso: 'Giannetto non ce l\'ha fatta a restare in piedi.', spiega: 'I rancori vogliono anche il bambino, e <b>non deve cadere</b>. Chi si difende accanto a lui lo ripara. Le cure funzionano anche su di lui.' } },
   cimiteroR: { arena: 'cimiteroR', lieve: .85, foes: [['vecR', 6, 3], ['ranR', 7, 1], ['ranR', 7, 5]], noflee: 1 },
   contoR: { arena: 'cantinaR', foes: [['contoR', 6, 3]], music: 'boss', noflee: 1, fasi: [
     { at: .66, sfx: 'smash', dice: [['nilde', 'Preso?'], ['ademaro', 'Quasi. Un po\' più a sinistra.'], ['pellegrino', 'La sua sinistra o la nostra?']], foes: [['ranR', 8, 1]] },

@@ -4,14 +4,13 @@ Senza spoiler. Una versione alla volta, piccola e provata. Criterio: il gioco de
 
 ## Prossime versioni, in ordine
 
-1. **Varianti di gioco**, terza parte (chiesto dall'autore): gli scontri con un obiettivo (regole pronte dalla 0.33.0) anche in incarichi e storie a parte.
-2. **Grafica** (chiesto dall'autore): luci, atmosfere e particolari delle mappe più povere, senza perdere fluidità sul telefono.
-3. **Ladri di ricordi** (scelta dall'autore): una squadra entra nei sogni delle persone per restituire quello che hanno dimenticato.
-4. **Case nelle altre città** della storia principale: due o tre per città, ognuna con un motivo per entrarci, magari un incarico nuovo.
-5. **Libri da sfogliare**: qualche libro illustrato da trovare in case e biblioteche, su usanze e popoli. Niente che contraddica o anticipi la trama. (Seconda parte degli approfondimenti chiesti dall'autore.)
-6. **Pulizia** di mappe, testi e prove rimasti dalle storie eliminate.
-7. **Espressioni dei ritratti** che hanno solo il volto base.
-8. **Pulizia dei file inutilizzati**, dopo aver verificato come viene pubblicato il sito.
+1. **Grafica** (chiesto dall'autore): luci, atmosfere e particolari delle mappe più povere, senza perdere fluidità sul telefono.
+2. **Ladri di ricordi** (scelta dall'autore): una squadra entra nei sogni delle persone per restituire quello che hanno dimenticato.
+3. **Case nelle altre città** della storia principale: due o tre per città, ognuna con un motivo per entrarci, magari un incarico nuovo.
+4. **Libri da sfogliare**: qualche libro illustrato da trovare in case e biblioteche, su usanze e popoli. Niente che contraddica o anticipi la trama. (Seconda parte degli approfondimenti chiesti dall'autore.)
+5. **Pulizia** di mappe, testi e prove rimasti dalle storie eliminate.
+6. **Espressioni dei ritratti** che hanno solo il volto base.
+7. **Pulizia dei file inutilizzati**, dopo aver verificato come viene pubblicato il sito.
 
 Per i punti chiesti dall'autore si prende spunto dai JRPG più noti (incarichi in bacheca, voci del diario da completare, scontri con obiettivi), adattando le idee al gioco senza copiarle.
 
@@ -39,3 +38,4 @@ Scegliere la prima voce aperta, farla, giocarla e guardarla su schermo da telefo
 - 0.32.0: difficoltà. Normale cresce di più con l'avanzare della storia, Difficile è davvero difficile, capi più impegnativi (chiesto dall'autore).
 - 0.33.0: scontri con un obiettivo (resistere, proteggere, fermare chi scappa), in tre allenamenti facoltativi del forte.
 - 0.34.0: la pesca, in tre luoghi della storia principale. Dodici prede, segnate nel Bestiario.
+- 0.35.0: tre scontri delle storie a parte hanno un obiettivo (resistere, proteggere, fermare).

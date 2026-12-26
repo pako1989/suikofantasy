@@ -45,7 +45,7 @@ const FASI = [
   { at: .33, sfx: 'quake', dice: [['marE', 'Un bambino! Una vita sola, in cambio di tutte le nostre!'], ['vespera', 'La sua, Maresciallo. In cambio della sua.'], ['aethel', 'Tenete la porta. Non passa.']], sk: [['ritirataE', .35], ['caricaE', .3], ['medagliaE', .25]] }];
 Object.assign(FIGHTS, {
   stradaE: { arena: 'colleE', foes: [['predE', 6, 2], ['predE', 7, 4]], noflee: 1 },
-  rondaE: { arena: 'archivioE', foes: [['guaE', 6, 2], ['fuoE', 7, 4]], noflee: 1 },
+  rondaE: { arena: 'archivioE', foes: [['guaE', 5, 1], ['fuoE', 6, 4, { scappa: 1, sk: [], mov: 2 }]], noflee: 1, meta: { k: 'ferma', titolo: 'Ferma l\'addetto', turni: 7, perso: 'L\'addetto è arrivato alla campana.', spiega: 'L\'addetto alle fiamme vuole <b>dare l\'allarme</b>. Conta solo lui: va fermato prima che finiscano i vostri turni.' } },
   cisE1: { arena: 'cisternaE', foes: [['ratE', 6, 1], ['ratE', 6, 4]] }, cisE2: { arena: 'cisternaE', foes: [['angE', 6, 3], ['ratE', 7, 1]] },
   sbarroE: { arena: 'cisternaE', foes: [['guaE', 5, 1], ['fuoE', 7, 3], ['guaE', 5, 5]], noflee: 1 },
   // Con l'invito del Cancelliere il Maresciallo si è preparato; con l'aiuto del borgo ha un uomo in meno
