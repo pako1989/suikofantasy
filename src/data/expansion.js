@@ -21,16 +21,16 @@ export const EXP_MAPS = {
   capitale: { name: 'Capitale Imperiale in Rovina', theme: 'marmo', env: 'tramonto', music: 'rocca', build: () => {
     const m = new M(40, 30, '.');
     m.rect(0, 0, 40, 3, '#').rect(0, 27, 40, 3, '#').rect(0, 0, 3, 30, '#').rect(37, 0, 3, 30, '#');
-    m.path([[20, 27], [20, 15], [10, 10], [30, 10]], 4, ',');
-    m.put(['comando', 20, 8], ['statua', 20, 14], ['lampione', 12, 12], ['lampione', 28, 12], ['cassa', 5, 5], ['cassa', 34, 5]);
+    m.path([[20, 27], [20, 15], [18, 3], [30, 10]], 4, ',');
+    m.put(['comando', 20, 8], ['statua', 20, 14], ['lampione', 12, 12], ['lampione', 28, 12], ['cassa', 5, 5], ['cassa', 34, 5], ['portale0', 20, 3, { id: 'portaCatacombe' }]);
     return m.out();
-  }, exits: [], save: [20, 16] },
+  }, exits: [{ x: 18, y: 2, w: 4, h: 1, to: 'catacombe', tx: 18, ty: 32, dir: 'up' }], save: [20, 16] },
   catacombe: { name: 'Catacombe del Tradimento', theme: 'roccia', env: 'miniera', music: 'cella', build: () => {
     const m = new M(36, 36, '#');
     m.path([[18, 34], [18, 18], [10, 10], [26, 10]], 4, 'f');
-    m.put(['cristallo', 12, 12], ['cristalloV', 24, 12], ['falo', 18, 18, { id: 'falo' }], ['macerie', 15, 22]);
+    m.put(['cristallo', 12, 12], ['cristalloV', 24, 12], ['falo', 18, 18, { id: 'falo' }], ['macerie', 15, 22], ['cassa', 18, 10, { id: 'prove' }]);
     return m.out();
-  }, exits: [], save: [18, 18] },
+  }, exits: [{ x: 16, y: 35, w: 4, h: 1, to: 'capitale', tx: 20, ty: 5, dir: 'down' }, { x: 26, y: 8, w: 3, h: 1, to: 'trono', tx: 15, ty: 27, dir: 'up', need: 'trovateProve', no: 'Prima devo trovare i documenti compromettenti nelle catacombe.' }], save: [18, 18], foes: [['mina1', 14, 14], ['mina2', 22, 14]] },
   trono: { name: 'Il Trono di Cenere', theme: 'rovina', env: 'fuoco', music: 'boss', build: () => {
     const m = new M(30, 30, '#');
     m.rect(8, 8, 14, 14, 'r').path([[15, 28], [15, 15]], 4, '.');
@@ -39,6 +39,29 @@ export const EXP_MAPS = {
   }, exits: [], save: [15, 20] }
 };
 Object.assign(MAPS, EXP_MAPS);
+
+const una = { dress: STORY.dress };
+STORY.dress = (m, W) => {
+  if (S.storia !== 'expansion') return una.dress?.(m, W);
+  if (m === 'catacombe') {
+    const st = W.stage;
+    const p = st.prop('prove');
+    if (p && !F('trovateProve')) {
+      p.act = {
+        l: 'Ispeziona i documenti',
+        run: async C => {
+          set('trovateProve');
+          C.give('pozione', 2);
+          await D(C, `| Aethel apre la cassa nascosta tra le macerie. All'interno ci sono registri sigillati con il sigillo imperiale.
+            vespera n| Guardate questi nomi. Il Cancelliere non stava solo tassando le province: le stava vendendo a compagnie mercenarie straniere!
+            aethel t| Abbiamo le prove. Ora dobbiamo raggiungere Il Trono di Cenere e affrontarlo.`);
+          C.obj('Raggiungi Il Trono di Cenere per affrontare il Cancelliere');
+          C.save();
+        }
+      };
+    }
+  }
+};
 
 export async function startExpansion(W) {
   S.mode = 'world';
@@ -83,7 +106,7 @@ export async function startExpansion(W) {
     S.party.push('vespera');
 
     await C.card('Atto I', 'La Notte dei Mandatari', 3000);
-    C.obj('Esplora le Catacombe del Tradimento e trova le prove contro il Cancelliere');
+    C.obj('Esplora le Catacombe del Tradimento a nord della capitale');
     C.save();
   });
 }
