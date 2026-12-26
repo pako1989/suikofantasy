@@ -23,7 +23,7 @@ export class Battle {
     this.ents = this.core.units.map(u => u.v); this.dom();
   }
   vista(u) { const v = u.v = { u, look: u.look, sp: null, fr: 'idle', flip: !!u.side, a: 1, fl: 0, z: 0, blob: u.big ? 96 : 26, an: Math.random() * 6 }; v.x = cx(u); v.y = cy(u); v.x0 = v.x; if (u.spr) v.cre = u.spr; v.fly = u.fly; v.x += u.side ? 90 : -90; v.in = 1; if (u.gdMax && this.root) this.insegna(u); return v; }
-  dom() { this.root = el('div', '#bat', '', ui.root); this.dT = el('div', '#turni', '', this.root); this.dS = el('div', '#squad', '', this.root); this.dC = el('div', '#cmd hide', '', this.root); this.dL = el('div', '#lista win hide', '', this.root); this.dI = el('div', '#info win hide', '', this.root); if (this.core.units.some(u => u.boss)) { this.root.className = 'boss'; this.dB = el('div', '#hpboss', '', this.root); this.dT.style.paddingBottom = '14px'; } for (const u of this.core.units) if (u.side && !this.f.tut) this.insegna(u);
+  dom() { this.root = el('div', '#bat', '', ui.root); this.dT = el('div', '#turni', '', this.root); this.dS = el('div', '#squad', '', this.root); this.dC = el('div', '#cmd hide', '', this.root); this.dL = el('div', '#lista win hide', '', this.root); this.dI = el('div', '#info win hide', '', this.root); if (this.core.units.some(u => u.boss)) { this.root.className = 'boss'; this.dB = el('div', '#hpboss', '', this.root); this.dT.style.paddingBottom = '14px'; } if (this.core.meta) { this.root.classList.add('conmeta'); this.dM = el('div', '#meta win', '', this.root); } for (const u of this.core.units) if (u.side && !this.f.tut) this.insegna(u);
     this.dV = el('button', '#vel win', '', this.root); const v = () => { this.dV.textContent = '×' + (opts.vel || 1); this.dV.setAttribute('aria-label', opts.vel === 2 ? 'Velocità doppia' : 'Velocità normale'); }; v(); this.dV.onclick = () => { opts.vel = opts.vel === 2 ? 1 : 2; saveOpts(); v(); Audio.sfx('ok'); };
     this.dZ = el('button', '#vista win', '', this.root); const z = () => { this.dZ.textContent = opts.vicina ? '−' : '+'; this.dZ.setAttribute('aria-label', opts.vicina ? 'Visuale su tutta la griglia' : 'Visuale vicina'); }; z(); this.dZ.onclick = () => { opts.vicina = opts.vicina ? 0 : 1; this.pan = 0; saveOpts(); z(); Audio.sfx('ok'); };
     // Auto: il gruppo combatte da solo, senza usare oggetti. Contro i capi parte sempre spento
@@ -43,7 +43,7 @@ export class Battle {
   insegna(u) { if (!u.v.ins) { u.v.ins = el('div', 'ins hide', '<div class="int hide"></div><div class="gd"></div>', this.root); this.root.prepend(u.v.ins); } }
   intento(u) {
     // opts.intenti: 1 mostra solo chi verrà colpito, 2 anche danni e nomi delle mosse, 0 niente
-    const tutto = opts.intenti === 2; if (u.rotta) return '<b>Senza guardia</b>'; if (!opts.intenti) return ''; if (u.casting) return `<b>${tutto ? esc(u.casting.sk.name) : 'Prepara un\'arte'}</b>`; const p = u.piano; if (!p) return ''; if (!tutto) return p.target && p.target.side !== u.side && p.k !== 'move' ? `<b>→</b><img alt="${esc(p.target.name)}" src="${this.icon(p.target)}">` : '<b>?</b>'; if (p.k === 'move') return '<b>Si avvicina</b>'; const sk = p.k === 'sk' && SKILLS[p.id], n = this.core.previsto(u);
+    const tutto = opts.intenti === 2; if (u.rotta) return '<b>Senza guardia</b>'; if (!opts.intenti) return ''; if (u.casting) return `<b>${tutto ? esc(u.casting.sk.name) : 'Prepara un\'arte'}</b>`; const p = u.piano; if (!p) return ''; if (!tutto) return p.target && p.target.side !== u.side && p.k !== 'move' ? `<b>→</b><img alt="${esc(p.target.name)}" src="${this.icon(p.target)}">` : '<b>?</b>'; if (p.k === 'move') return `<b>${u.scappa ? 'Scappa' : 'Si avvicina'}</b>`; const sk = p.k === 'sk' && SKILLS[p.id], n = this.core.previsto(u);
     if (n) return `<img alt="${esc(p.target.name)}" src="${this.icon(p.target)}"><b>${n}</b>${sk && (sk.area || sk.target === 'foes') ? '<i>area</i>' : ''}`; return `<b>${esc(sk.name)}</b>`;
   }
   insegne() {
@@ -51,11 +51,16 @@ export class Battle {
       const g = u.gdMax ? `${u.weak}|${u.gd}|${u.gdMax}` : ''; if (e.g !== g) { e.g = g; e.lastChild.style.color = u.weak ? ELEM[u.weak][1] : '#cfd6ee'; e.lastChild.innerHTML = Array.from({ length: u.gdMax }, (_, i) => `<i${i < u.gd ? '' : ' class="no"'}></i>`).join(''); } }
   }
   icon(u) { return u.look ? portraitURL(u.look) : this.g.creIcon(u.spr); }
-  schede(cur) { this.dS.innerHTML = this.core.units.filter(u => !u.side).map(u => `<div class="u win ${u === cur ? 'on' : ''} ${u.pv <= 0 ? 'ko' : ''}"><b>${esc(u.name)}</b><div class="n"><span>PV</span><span>${u.pv}/${u.maxPv}</span></div><div class="bar ${u.pv < u.maxPv * .3 ? 'bad' : ''}"><i style="width:${u.pv / u.maxPv * 100}%"></i></div><div class="n"><span>PE ${u.pe}</span><span>PS ${u.ps}</span></div><div class="bar pe"><i style="width:${u.pe / u.maxPe * 100}%"></i></div><div class="bar ps"><i style="width:${u.ps}%"></i></div></div>`).join(''); }
+  schede(cur) { this.dS.innerHTML = this.core.units.filter(u => !u.side && !u.fermo).map(u => `<div class="u win ${u === cur ? 'on' : ''} ${u.pv <= 0 ? 'ko' : ''}"><b>${esc(u.name)}</b><div class="n"><span>PV</span><span>${u.pv}/${u.maxPv}</span></div><div class="bar ${u.pv < u.maxPv * .3 ? 'bad' : ''}"><i style="width:${u.pv / u.maxPv * 100}%"></i></div><div class="n"><span>PE ${u.pe}</span><span>PS ${u.ps}</span></div><div class="bar pe"><i style="width:${u.pe / u.maxPe * 100}%"></i></div><div class="bar ps"><i style="width:${u.ps}%"></i></div></div>`).join(''); }
+  // L'obiettivo dello scontro, sempre in vista: che cosa fare e quanto manca
+  segnaMeta() {
+    if (!this.dM) return; const c = this.core, m = c.meta, n = c.restano, p = c.units.find(u => u.fermo), t = n === 1 ? '1 turno' : `${n} turni`;
+    this.dM.classList.toggle('poco', m.k === 'ferma' ? n <= 3 : !!p && p.pv < p.maxPv * .35); this.dM.innerHTML = `<b>${esc(m.titolo)}</b> ${p ? `<span>PV ${p.pv}/${p.maxPv}</span><div class="bar"><i style="width:${p.pv / p.maxPv * 100}%"></i></div>` : `<span>${m.k === 'ferma' ? n ? `scappa fra ${t}` : 'scappato' : n ? `ancora ${t}` : 'fatto'}</span>`}`;
+  }
   refresh() {
     if (!this.f.tut) this.core.intenti(); this.insegne(); const q = this.core.queue(innerWidth < 400 ? 7 : innerWidth < 520 ? 8 : 10); const cur = this.cur; const L = cur ? [{ u: cur, bonus: this.core.turnBonus }, ...q] : q;
     this.dT.innerHTML = L.slice(0, innerWidth < 400 ? 7 : innerWidth < 520 ? 8 : 10).map(e => { const m = / ([A-F])$/.exec(e.u.name); return `<div class="${e.u.side ? 'foe' : ''}"><img alt="${esc(e.u.name)}" src="${this.icon(e.u)}">${m ? `<span>${m[1]}</span>` : ''}${e.cast ? '<em class="cst">arte</em>' : e.bonus ? `<em>${{ crit: 'Critico', cura: 'Cura', spirito: 'Spirito' }[e.bonus]}</em>` : ''}</div>`; }).join('');
-    this.schede(cur);
+    this.schede(cur); this.segnaMeta();
     if (this.dB) { const b = this.core.units.find(u => u.boss); this.dB.innerHTML = `<span>${esc(b.name)}</span> <span class="int${this.dB.h ? '' : ' hide'}">${this.dB.h || ''}</span><div class="bar bad"><i style="width:${b.pv / b.maxPv * 100}%"></i></div>`; }
   }
   info(t) { this.dI.classList.toggle('hide', !t); if (t) this.dI.innerHTML = t; }
@@ -67,11 +72,11 @@ export class Battle {
     this.root.remove(); this.stage.free(); return st;
   }
   // Dopo una vittoria chi era a terra si rialza con un quarto dei PV
-  sync(vinto) { for (const u of this.core.units) if (!u.side) { const m = S.roster[u.id]; m.pv = u.pv <= 0 && vinto ? Math.ceil(u.maxPv / 4) : Math.max(1, u.pv); m.pe = u.pe; m.ps = Math.min(100, u.ps); } }
+  sync(vinto) { for (const u of this.core.units) if (!u.side && !u.fermo) { const m = S.roster[u.id]; m.pv = u.pv <= 0 && vinto ? Math.ceil(u.maxPv / 4) : Math.max(1, u.pv); m.pe = u.pe; m.ps = Math.min(100, u.ps); } }
   async win() {
-    Audio.music('vittoria'); for (const u of this.core.alive(0)) u.v.win = 1; await this.w(700); let xp = 0, g = 0, lv = 0; const dr = {}; for (const u of this.core.units) if (u.side) { const e = ENEMIES[u.kind]; xp += u.xp; g += e.gold; lv = Math.max(lv, u.lv); if (e.drop && Math.random() < e.drop[1]) dr[e.drop[0]] = (dr[e.drop[0]] || 0) + 1; }
+    Audio.music('vittoria'); for (const u of this.core.alive(0)) u.v.win = 1; await this.w(700); let xp = 0, g = 0, lv = 0; const dr = {}; for (const u of this.core.units) if (u.side && (!this.core.meta || u.pv <= 0)) { const e = ENEMIES[u.kind]; xp += u.xp; g += e.gold; lv = Math.max(lv, u.lv); if (e.drop && Math.random() < e.drop[1]) dr[e.drop[0]] = (dr[e.drop[0]] || 0) + 1; }
     const me = g ? this.core.meriti() : [], premio = me.length ? Math.max(1, Math.round(g * .1 * me.length)) : 0;
-    const ups = gainXp(xp, lv), note = battuti(this.core.units.filter(u => u.side).map(u => u.kind)); S.gold += g + premio; for (const k in dr) give(k, dr[k]); if (auto.on) return; if (ups.length) Audio.sfx('level'); const cura = pianoCura();
+    const ups = gainXp(xp, lv), note = battuti(this.core.units.filter(u => u.side && (!this.core.meta || u.pv <= 0)).map(u => u.kind)); S.gold += g + premio; for (const k in dr) give(k, dr[k]); if (auto.on) return; if (ups.length) Audio.sfx('level'); const cura = pianoCura();
     await new Promise(res => { const e = el('div', '#esito', `<div class="win"><h2>Vittoria</h2><p>Esperienza <b>+${xp}</b> · Corone <b>+${g}</b></p>${premio ? `<p><small>Ben fatto: ${me.join(', ')} <b>+${premio}</b></small></p>` : ''}${Object.keys(dr).map(k => `<p>Ottenuto: ${ITEMS[k].name}${dr[k] > 1 ? ' ×' + dr[k] : ''}</p>`).join('')}${note.length ? `<p><small>Nel Bestiario: <b>${note.map(k => ENEMIES[k].name).join(', ')}</b></small></p>` : ''}${ups.map(u => `<p style="color:var(--oro)">${esc(this.core.units.find(q => q.id === u.id)?.name || u.id)} sale al livello ${u.to}${u.sk.length ? '<br><small>Impara: ' + u.sk.join(', ') + '</small>' : ''}</p>`).join('')}<div class="row" style="justify-content:center;margin-top:14px;flex-wrap:wrap">${cura ? `<button class="btn cura">${cura.testo}</button>` : ''}<button class="btn pri">Continua</button></div></div>`, this.root); const go = () => { Input.onOk = this.g.okFn; e.remove(); res(); }; setTimeout(() => { e.querySelector('.pri').onclick = go; const c = e.querySelector('.cura'); if (c) c.onclick = q => { q.stopPropagation(); curaGruppo(cura); for (const u of this.core.units) if (cura.pv[u.id]) u.pv = Math.max(u.pv, cura.pv[u.id]); this.schede(); Audio.sfx('heal'); c.textContent = 'Gruppo curato'; c.disabled = true; }; e.onclick = go; Input.onOk = go; }, 450); });
     await this.g.fade(1, 260);
   }
@@ -79,6 +84,7 @@ export class Battle {
   async presenta() {
     if (!this.f.tut && !S.flags.nota_intenti && !auto.on) { S.flags.nota_intenti = 1; await this.parla([...(opts.intenti ? [[null, 'Sopra ogni nemico vedi <b>chi vuole colpire</b>. Puoi difenderti, spostarti o fermarlo prima. In Opzioni scegli se vedere di più o niente.']] : []), [null, 'Le tacche ai suoi piedi sono la <b>guardia</b>. Le tecniche e le arti ne tolgono una, il punto debole una in più. Il colore delle tacche dice qual è.'], [null, 'Quando finiscono, la guardia <b>si spezza</b>: il nemico perde il turno, le arti che prepara si interrompono e subisce più danni finché non si riprende.']]); }
     else if (!this.f.tut && !S.flags.nota_auto && !auto.on) { S.flags.nota_auto = 1; await this.parla([[null, 'Con il pulsante <b>Auto</b> il gruppo combatte da solo, senza usare i tuoi oggetti. Puoi fermarlo quando vuoi. Contro i capi parte spento.']]); }
+    const m = this.core.meta; if (m && !S.flags['nota_meta_' + m.k]) { S.flags['nota_meta_' + m.k] = 1; await this.parla([[null, m.spiega]]); }
     for (const k of new Set(this.core.units.filter(u => u.side && u.nota).map(u => u.kind))) { const f = 'nota_' + k; if (S.flags[f]) continue; S.flags[f] = 1; await this.parla([[null, `<b>${esc(ENEMIES[k].name)}</b>. ${ENEMIES[k].nota}`]]); } }
   // Battute durante lo scontro: parla solo chi è presente. Un tocco passa oltre
   async parla(L) {
