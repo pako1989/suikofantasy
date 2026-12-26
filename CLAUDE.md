@@ -71,7 +71,7 @@ Trovati nella 0.22.27 e corretti nella 0.22.28:
 - «Altre storie»: prima quelle curate; L'Ombra delle Aquile è `nascosta`, salvo per chi l'ha già cominciata, perché anticipa la trama principale.
 - Il forte cambia nome solo durante Il giuramento spezzato; nel Retaggio il punto di riposo si raggiunge e la descrizione cita il gruppo giusto.
 - Ritratti anime attivi da subito; chi aveva opzioni salvate ci passa una volta sola (`opts.anime`), poi vale la sua scelta.
-- Ritratti anime di Aethel, Vespera (con le espressioni) e Caspian (solo volto base), composti da parti di ritratti già presenti.
+- Nella 0.22.29: ritratti anime di Aethel, Vespera (con le espressioni) e Caspian (solo volto base), composti da parti di ritratti già presenti.
 - Nuova prova `test/brevi.cjs` per le quattro storie brevi.
 
 Ancora aperti:
