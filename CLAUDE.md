@@ -45,7 +45,8 @@ node test/zaira.cjs vere        # «vere» combatte davvero; anche capitana, nor
 | `src/data/case.js` | case visitabili della storia principale (prova: `test/case.cjs`) |
 | `src/data/story6`-`story10`, `scene6`-`scene10` | La Capitana, Il colpo di Zaira, L'ultimo treno per il Nord, Il primo rintocco, Rotta Malanotte |
 | `src/data/story13.js`, `scene13.js`, `chars13.js`, `looks13.js`, `maps13.js` | Il Crepuscolo delle Corone |
-| `src/data/story_brando.js`, `story11.js`, `story12.js` | Il giuramento spezzato, Il Retaggio dei Cento, L'Ombra delle Aquile |
+| `src/data/story14.js`, `scene14.js`, `chars14.js`, `looks14.js`, `maps14.js` | Sette giorni a Borgo Sale (id `borgo`, prova `test/borgo.cjs`) |
+| `src/data/story11.js`, `story12.js` | Il Retaggio dei Cento, L'Ombra delle Aquile (da sostituire) |
 | `src/data/storie.js` | elenco, sblocco, avvio e chiusura delle storie a parte |
 | `src/data/` (il resto) | personaggi, mappe, aspetti, musiche, diario, finali |
 | `ritratti/`, `quadri/`, `audio/` | immagini e musica |
@@ -81,13 +82,14 @@ Trovati nella 0.22.27 e corretti nella 0.22.28:
 
 - Nella 0.22.30: opzione «Vicina» per la visuale delle battaglie in verticale (`opts.vicina`, spenta all'inizio), con il pulsante +/− nello scontro e il trascinamento per guardare intorno.
 - Nella 0.23.0: Il Crepuscolo delle Corone riscritto da zero (id `corone`; il vecchio `expansion` non c'è più, e i suoi salvataggi non compaiono). Ambientato in un impero diverso da quello della trama principale. Prova: `test/corone.cjs`, anche con `vere`. Otto ritratti nuovi, solo volto base.
+- Nella 0.25.0: Sette giorni a Borgo Sale prende il posto de Il giuramento spezzato, eliminato (i suoi salvataggi non compaiono più). Otto ritratti nuovi, solo volto base.
 
 Ancora aperti:
 
 | Gravità | Storia | Problema |
 |---|---|---|
 | Alta | L'Ombra delle Aquile, in misura minore Il Retaggio dei Cento | Anticipano la trama principale |
-| Media | Il giuramento spezzato, L'Ombra delle Aquile | Contraddicono il capitolo 1: saranno sostituite da storie nuove (vedi `ROADMAP.md`) |
+| Media | L'Ombra delle Aquile | Contraddice il capitolo 1: sarà sostituita da una storia nuova (vedi `ROADMAP.md`) |
 | Media | L'Ombra delle Aquile | Dal forte si esce nel bosco della storia principale |
 
 Da controllare ancora: prova a mano su un telefono vero (fluidità, tocco), modalità anime per tutte le figure, ritmo degli scontri giocati da una persona, lettura completa di `scene*.js` e dei file grafici.
