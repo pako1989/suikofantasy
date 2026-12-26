@@ -36,3 +36,4 @@ Scegliere la prima voce aperta, farla, giocarla e guardarla su schermo da telefo
 - 0.29.0: scontri. Pulsante Auto, premi per chi combatte bene, capi finali più brevi e più pericolosi.
 - 0.30.0: tre incarichi facoltativi nella storia principale, con un richiamo sopra chi li affida e un elenco nel Diario.
 - 0.31.0: Bestiario nel Diario, che si riempie combattendo, e avviso con il nome quando si apre una voce sul mondo.
+- 0.32.0: difficoltà. Normale cresce di più con l'avanzare della storia, Difficile è davvero difficile, capi più impegnativi (chiesto dall'autore).
