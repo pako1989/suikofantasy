@@ -4,7 +4,7 @@ import { Stage } from './scene.js';
 import { MAPS } from './data/maps.js';
 import './data/maps2.js';
 import './data/chars2.js';
-import { S, save, healAll, give, addMember, stats } from './state.js';
+import { S, save, healAll, give, addMember, stats, posto } from './state.js';
 import { ITEMS, CHARS, COMBOS } from './data/chars.js';
 import { LOOKS } from './data/looks.js';
 import { Input, axis } from './input.js';
@@ -52,8 +52,9 @@ export class World {
   }
   focus() { const r = this.g.r, W = this.stage.w * T, H = this.stage.h * T; const f = (v, s, m) => m <= s ? m / 2 : clamp(v, s / 2, m - s / 2); return [f(this.hero.x, r.vw, W), f(this.hero.y - 16, r.vh, H)]; }
   snap() { const f = this.focus(); this.cam.x = f[0]; this.cam.y = f[1]; }
-  foeAI(e, dt) { const h = this.hero, dx = h.x - e.x, dy = h.y - e.y, d = Math.hypot(dx, dy); if ((this.grace || 0) > this.t) { e.a = .5; e.mv = false; return; } e.a = 1; const see = d < 92; if (see && !e.saw) { e.saw = 1; this.emote(e, '!', 600); } if (!see && d > 140) e.saw = 0; let vx = 0, vy = 0; if (e.saw && Math.hypot(e.x - e.hx, e.y - e.hy) < 150) { vx = dx / d * 72; vy = dy / d * 72; } else { e.t -= dt; if (e.t < 0) { e.t = 1 + Math.random() * 2; const a = Math.random() * 6.28; e.w = Math.random() < .4 ? null : Math.hypot(e.x - e.hx, e.y - e.hy) > 50 ? Math.atan2(e.hy - e.y, e.hx - e.x) : a; } if (e.w != null) { vx = Math.cos(e.w) * 28; vy = Math.sin(e.w) * 28; } } e.mv = !!(vx || vy); if (e.mv) { if (Math.abs(vx) > 6) e.flip = vx < 0; if (!e.cre) e.face(vx, vy); this.move(e, vx * dt, vy * dt); } if (d < 20) this.meet(e); }
-  async meet(e) { if (this.lock) return; this.lock++; ui.showHud(false); const back = e.saw === 0; Audio.sfx('incontro'); const r = await this.g.battle(e.foe, { back }); if (r === 'win') { S.foes[e.key] = 1; this.ents = this.ents.filter(x => x !== e); } this.grace = this.t + 2.5; this.lock--; if (r !== 'lose') { ui.showHud(true); Audio.music(STORY.music?.(this.map) || MAPS[this.map].music); } }
+  // I nemici vedono solo davanti e di lato: chi arriva alle spalle senza farsi notare li coglie di sorpresa
+  foeAI(e, dt) { const h = this.hero, dx = h.x - e.x, dy = h.y - e.y, d = Math.hypot(dx, dy); if ((this.grace || 0) > this.t) { e.a = .5; e.mv = false; return; } e.a = 1; const fx = e.cre || e.dir === 'side' ? (e.flip ? -1 : 1) : 0, fy = fx ? 0 : e.dir === 'up' ? -1 : 1, see = d < 92 && (!!e.saw || dx * fx + dy * fy > -d * .2); if (see && !e.saw) { e.saw = 1; this.emote(e, '!', 600); } if (!see && d > 140) e.saw = 0; let vx = 0, vy = 0; if (e.saw && Math.hypot(e.x - e.hx, e.y - e.hy) < 150) { vx = dx / d * 72; vy = dy / d * 72; } else { e.t -= dt; if (e.t < 0) { e.t = 1 + Math.random() * 2; const a = Math.random() * 6.28; e.w = Math.random() < .4 ? null : Math.hypot(e.x - e.hx, e.y - e.hy) > 50 ? Math.atan2(e.hy - e.y, e.hx - e.x) : a; } if (e.w != null) { vx = Math.cos(e.w) * 28; vy = Math.sin(e.w) * 28; } } e.mv = !!(vx || vy); if (e.mv) { if (Math.abs(vx) > 6) e.flip = vx < 0; if (!e.cre) e.face(vx, vy); this.move(e, vx * dt, vy * dt); } if (d < 20) this.meet(e); }
+  async meet(e) { if (this.lock) return; this.lock++; ui.showHud(false); const back = !e.saw; Audio.sfx('incontro'); const r = await this.g.battle(e.foe, { back }); if (r === 'win') { S.foes[e.key] = 1; this.ents = this.ents.filter(x => x !== e); } this.grace = this.t + 2.5; this.lock--; if (r !== 'lose') { ui.showHud(true); Audio.music(STORY.music?.(this.map) || MAPS[this.map].music); } }
   checkSpots(ay) {
     const h = this.hero, tx = h.x / T, ty = h.y / T, d = MAPS[this.map];
     const inR = r => tx >= r.x && tx < r.x + r.w && ty >= r.y && ty < r.y + r.h; const hit = (d.exits || []).find(inR);
@@ -67,7 +68,7 @@ export class World {
   ok() { if (this.lock) { ui.adv?.(); return; } const t = this.tg; if (!t) return; if (t.k) { this.run(async C => t.act.run(C)); return; } this.run(async C => { const od = [t.dir, t.flip]; if (!t.still) t.face(this.hero.x - t.x, this.hero.y - t.y); this.hero.face(t.x - this.hero.x, t.y - this.hero.y); await t.talk(C, t); if (!t.still && this.ents.includes(t)) [t.dir, t.flip] = od; }); }
   tap(x, y) { if (this.lock) { ui.adv?.(); return; } if (this.tg) this.ok(); }
   async openChest(p, id, it, n) { S.chests[id] = 1; p.k = 'forziere1'; p.act = null; Audio.sfx('chest'); give(it, n); ui.toast(`Hai trovato: <b>${ITEMS[it].name}</b>${n > 1 ? ' ×' + n : ''}`); await wait(auto.on ? 0 : 350); }
-  savePoint() { healAll(); S.x = this.hero.x / T - .5; S.y = this.hero.y / T - .8; S.dir = 'down'; Audio.sfx('save'); const ok = save('1') && save('auto'); ui.toast(ok ? 'Gruppo ristorato. Partita salvata.' : 'Gruppo ristorato. Questo browser non permette di salvare: usa Menu, Opzioni, Esporta.'); }
+  savePoint() { healAll(); S.x = this.hero.x / T - .5; S.y = this.hero.y / T - .8; S.dir = 'down'; Audio.sfx('save'); const ok = save(posto()) && save('auto'); ui.toast(ok ? 'Gruppo ristorato. Partita salvata.' : 'Gruppo ristorato. Questo browser non permette di salvare: usa Menu, Opzioni, Esporta.'); }
   // Riposo al cristallo: cura, salva e, se ci sono, propone le conversazioni facoltative
   async camp(C) {
     this.savePoint(); for (;;) { const L = chatsNow().slice(0, 3); if (!L.length) return; ui.endSay(); const n = await ui.choose('Il gruppo riprende fiato. Con chi ti siedi?', [...L.map(c => c.t), 'Ripartiamo']); const c = L[n]; if (!c) return;

@@ -19,7 +19,9 @@ Grafica, musica ed effetti sono originali. La grafica e gli effetti sonori vengo
 - **Rileggi:** durante i dialoghi il pulsante Rileggi mostra le ultime battute.
 - **Mappa delle scelte:** nel Diario ricorda le decisioni prese. Quelle non ancora viste restano nascoste.
 - **Nuova partita +:** compare nella schermata del titolo dopo il primo finale. Si riparte con livelli, armi, corone e oggetti, e i nemici crescono di conseguenza.
-- **Salvataggi:** il gioco salva da solo a ogni cambio di zona. I cristalli dorati curano il gruppo e salvano. Da Menu, Opzioni puoi esportare il salvataggio.
+- **Sorpresa:** i nemici vedono davanti e di lato. Se li raggiungi alle spalle senza farti notare, partono in ritardo.
+- **Scontri più svelti:** il comando Automatico fa combattere il gruppo da solo, senza consumare oggetti. In Opzioni puoi raddoppiare la velocità.
+- **Salvataggi:** il gioco salva da solo a ogni cambio di zona. I cristalli dorati curano il gruppo e salvano. I posti per i salvataggi a mano sono tre. Da Menu, Opzioni puoi esportare il salvataggio.
 
 ## Avvio in locale
 

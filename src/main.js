@@ -26,7 +26,7 @@ import './data/chats5.js';
 import './art/props5.js';
 import './data/scene5.js';
 import { nuovaPiu, prologoPiu } from './data/plus.js';
-import { S, newGame, addMember, load, peek, save, opts, healAll, DIFF } from './state.js';
+import { S, newGame, addMember, load, peek, save, opts, healAll, DIFF, POSTI, postoLibero, descrivi } from './state.js';
 import { Input, initInput } from './input.js';
 import { ui, el, auto } from './ui.js';
 import { Audio } from './audio.js';
@@ -61,17 +61,17 @@ g.shop = (id) => openShop(g, id);
 g.theEnd = () => { auto.end?.(); if (auto.on) return; location.reload(); };
 // --- comandi ---
 g.okFn = () => { if (g.mode === 'world' && !menuOpen()) g.world.ok(); };
-g.menuFn = async () => { if (g.mode !== 'world') return; if (menuOpen()) { openMenu.close?.(); return; } if (g.world.lock) return; g.world.lock++; ui.showHud(false); await openMenu(g); g.world.lock--; ui.showHud(true); };
+g.menuFn = async () => { if (g.mode !== 'world' || document.getElementById('scelte')) return; if (menuOpen()) { openMenu.close?.(); return; } if (g.world.lock) return; g.world.lock++; ui.showHud(false); await openMenu(g); g.world.lock--; ui.showHud(true); };
 // --- titolo ---
 function title() {
   g.mode = 'title'; g.titleS = new Stage(g.r, g.atlas, MAPS.ponteluce); g.titleS.setEnv('tramonto'); Audio.music('titolo'); g.r.post.fade[3] = 1; g.fade(0, 1400);
   const t = el('div', '#titolo', '<div class="logo"><small>Suikofantasy</small>Il Centesimo Rintocco</div>', ui.root), m = el('div', 'm', '', t); el('footer', '', `Tutti e cinque i capitoli · Con le cuffie è meglio<span class="ver">Versione ${VERSION} · ${DATE}</span>`, t);
-  const a = peek('auto'), s = peek('1'); const B = (n, f) => { const b = el('button', 'win', n, m); b.onclick = () => { Audio.sfx('ok'); f(); }; };
+  const a = peek('auto'), s = POSTI.filter(peek); const B = (n, f) => { const b = el('button', 'win', n, m); b.onclick = () => { Audio.sfx('ok'); f(); }; };
   const go = async f => { m.style.pointerEvents = 'none'; await g.fade(1, 600); t.remove(); g.titleS.free(); g.titleS = null; g.mode = 'world'; f(); };
-  const resume = slot => go(async () => { load(slot); g.world.enter(S.map, S.x, S.y, S.dir); if (!g.world.lock) ui.showHud(true); g.fade(0, 500); });
-  if (a) B('Continua', () => resume('auto')); B('Nuova partita', async () => { if (a && await ui.choose('Iniziare da capo? Il salvataggio automatico verrà sostituito.', ['Annulla', 'Inizia da capo']) === 0) return; go(() => begin()); }); if (nuovaPiu()) B('Nuova partita +', async () => { if (await ui.choose('Si ricomincia dall\'inizio con livelli, armi, corone e oggetti dell\'ultima partita finita. Anche i nemici saranno più forti.' + (a ? ' Il salvataggio automatico verrà sostituito.' : ''), ['Annulla', 'Ricomincia']) === 0) return; go(() => begin(1)); }); if (s) B('Carica', () => resume('1')); B('Opzioni', () => { const o = el('div', '#menu', '', ui.root); o.style.zIndex = 80; const n = el('nav', '', '<span style="flex:1"></span>', o); const x = el('button', 'x', 'Chiudi', n); const q = el('main', '', '', o); opzioni(g, q); x.onclick = () => o.remove(); });
+  const resume = slot => go(async () => { load(slot); if (POSTI.includes(slot)) S.slot = slot; g.world.enter(S.map, S.x, S.y, S.dir); if (!g.world.lock) ui.showHud(true); g.fade(0, 500); });
+  if (a) B('Continua', () => resume('auto')); B('Nuova partita', async () => { if (a && await ui.choose('Iniziare da capo? Il salvataggio automatico verrà sostituito.', ['Annulla', 'Inizia da capo']) === 0) return; go(() => begin()); }); if (nuovaPiu()) B('Nuova partita +', async () => { if (await ui.choose('Si ricomincia dall\'inizio con livelli, armi, corone e oggetti dell\'ultima partita finita. Anche i nemici saranno più forti.' + (a ? ' Il salvataggio automatico verrà sostituito.' : ''), ['Annulla', 'Ricomincia']) === 0) return; go(() => begin(1)); }); if (s.length) B('Carica', async () => { const n = await ui.choose('Quale partita vuoi riprendere?', [...s.map(p => descrivi(p, MAPS)), 'Annulla']); if (s[n]) resume(s[n]); }); B('Opzioni', () => { const o = el('div', '#menu', '', ui.root); o.style.zIndex = 80; const n = el('nav', '', '<span style="flex:1"></span>', o); const x = el('button', 'x', 'Chiudi', n); const q = el('main', '', '', o); opzioni(g, q); x.onclick = () => o.remove(); });
 }
-async function begin(piu) { g.mode = 'world'; ui.log.length = 0; newGame(); if (piu) nuovaPiu(1); await wait(0); S.diff = await ui.choose('Scegli la difficoltà. Potrai cambiarla quando vuoi dal menu, alla voce Opzioni.', DIFF.map(d => `${d.n}. ${d.d}`)); addMember('aren', 1); g.world.enter('torre', 12, 15, 'up', true); return g.world.run(piu ? async C => { await prologoPiu(C); await STORY.intro(C); } : STORY.intro); }
+async function begin(piu) { g.mode = 'world'; ui.log.length = 0; newGame(); S.slot = postoLibero(); if (piu) nuovaPiu(1); await wait(0); S.diff = await ui.choose('Scegli la difficoltà. Potrai cambiarla quando vuoi dal menu, alla voce Opzioni.', DIFF.map(d => `${d.n}. ${d.d}`)); addMember('aren', 1); g.world.enter('torre', 12, 15, 'up', true); return g.world.run(piu ? async C => { await prologoPiu(C); await STORY.intro(C); } : STORY.intro); }
 g.begin = begin;
 // --- ciclo ---
 let last = 0, slow = 0, seen = 0;

@@ -27,8 +27,15 @@ export { store };
 const KEY = n => 'suikofantasy.' + n;
 export function save(slot = 'auto') { S.when = Date.now(); const d = JSON.stringify(S), old = store.get(KEY(slot)); if (old) store.set(KEY(slot) + '.bak', old); return store.set(KEY(slot), d); }
 export function peek(slot) { for (const k of [KEY(slot), KEY(slot) + '.bak']) { try { const d = JSON.parse(store.get(k)); if (d && d.v && d.v <= VERSION && d.roster && d.map) return d; } catch { /* prova la copia */ } } return null; }
+// Tre posti per i salvataggi a mano. Una partita ricorda il suo; i salvataggi vecchi stanno nel primo.
+export const POSTI = ['1', '2', '3'];
+export const posto = () => POSTI.includes(S.slot) ? S.slot : '1';
+export const postoLibero = () => POSTI.find(p => !peek(p)) || '1';
+export function descrivi(slot, MAPS) { const d = peek(slot); if (!d) return `Posto ${slot}: vuoto`; const t = d.time || 0; return `Posto ${slot}: ${MAPS[d.map]?.name || 'In viaggio'} · liv. ${d.roster.aren?.lv || 1} · ${Math.floor(t / 3600)} h ${String(Math.floor(t / 60) % 60).padStart(2, '0')} min`; }
 export function load(slot) { const d = peek(slot); if (!d) return false; for (const k in S) delete S[k]; Object.assign(S, d); return true; }
-export const opts = Object.assign({ mus: .7, sfx: .8, txt: 1, shake: 1, q: 3, anim: 1, g3: 1 }, JSON.parse(store.get(KEY('opzioni')) || '{}'));
+// Un file di opzioni rovinato non deve impedire l'avvio
+function leggiOpts() { try { return JSON.parse(store.get(KEY('opzioni')) || '{}'); } catch { return {}; } }
+export const opts = Object.assign({ mus: .7, sfx: .8, txt: 1, shake: 1, q: 3, anim: 1, g3: 1, vel: 1 }, leggiOpts());
 // Difficoltà scelta per questa partita: moltiplica i PV dei nemici e i danni che fanno. I salvataggi precedenti valgono Normale.
 export const DIFF = [{ n: 'Storia', pv: .75, dmg: .55, d: 'Scontri leggeri, per chi vuole godersi il racconto.' }, { n: 'Normale', pv: 1, dmg: 1, d: 'La sfida pensata per il gioco.' }, { n: 'Difficile', pv: 1.2, dmg: 1.12, d: 'Nemici resistenti e colpi pesanti: posizioni e combo contano.' }];
 export const diff = () => DIFF[S.diff ?? 1] || DIFF[1];

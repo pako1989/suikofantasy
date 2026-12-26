@@ -1,10 +1,11 @@
 // Menu di gioco: gruppo, oggetti, equipaggiamento, diario, opzioni. E le botteghe.
-import { S, DIFF, PASTI, stats, skillsOf, xpNext, give, save, opts, saveOpts, peek } from './state.js';
+import { S, DIFF, PASTI, stats, skillsOf, xpNext, give, save, opts, saveOpts, peek, POSTI, posto, descrivi } from './state.js';
 import { CHARS, ITEMS, SKILLS, ELEM, COMBOS } from './data/chars.js';
 import { ui, el, esc, auto } from './ui.js';
 import { portraitURL } from './art/portraits.js';
 import { Audio } from './audio.js';
 import { STORY } from './data/story.js';
+import { MAPS } from './data/maps.js';
 import { mappaScelte } from './data/scelte.js';
 const LAB = { pv: 'PV', pe: 'PE', atk: 'Attacco', dif: 'Difesa', mag: 'Magia', res: 'Resistenza', vel: 'Velocità' };
 const members = () => [...S.party, ...Object.keys(S.roster).filter(k => !S.party.includes(k))];
@@ -16,12 +17,12 @@ let root = null, main = null;
 function shell(tabs, onClose) {
   root = el('div', '#menu', '', ui.root); const nav = el('nav', '', '', root); main = el('main', '', '', root); const bs = [];
   tabs.forEach(([t, f], i) => { const b = el('button', '', t, nav); bs.push(b); b.onclick = () => { bs.forEach(x => x.classList.toggle('on', x === b)); main.innerHTML = ''; main.scrollTop = 0; f(); if (i >= 0) Audio.sfx('ok'); }; });
-  const x = el('button', 'x', 'Chiudi', nav); x.onclick = () => { root.remove(); root = null; Audio.sfx('no'); onClose(); }; bs[0].onclick(); return { close: () => x.onclick(), tab: i => bs[i].onclick() };
+  const x = el('button', 'x', 'Chiudi', nav); x.onclick = () => { root.remove(); root = null; Audio.sfx('no'); onClose(); }; openMenu.close = () => x.onclick(); bs[0].onclick(); return { close: () => x.onclick(), tab: i => bs[i].onclick() };
 }
 export const menuOpen = () => !!root;
 export function openMenu(g) {
-  return new Promise(res => { let api; const done = () => { g.world.followers(); res(); }; const re = f => { main.innerHTML = ''; f(); };
-    api = shell([['Gruppo', () => gruppo(re)], ['Oggetti', () => oggetti(re)], ['Equipaggia', () => equip(re)], ['Tecniche', tecniche], ['Diario', diario], ['Opzioni', () => opzioni(g)]], done); openMenu.close = () => api.close(); });
+  return new Promise(res => { const done = () => { g.world.followers(); res(); }; const re = f => { main.innerHTML = ''; f(); };
+    shell([['Gruppo', () => gruppo(re)], ['Oggetti', () => oggetti(re)], ['Equipaggia', () => equip(re)], ['Tecniche', tecniche], ['Diario', diario], ['Opzioni', () => opzioni(g)]], done); });
 }
 function gruppo(re) {
   const lock = S.flags.gruppoFesta && !S.flags.fuoco; const L = members(); el('p', 'full', lock ? 'Stasera ognuno festeggia per conto suo.' : L.length > 4 ? 'Combattono in quattro. Aren resta sempre nel gruppo.' : 'I compagni che viaggiano con te.', main).style.margin = 0;
@@ -52,19 +53,19 @@ function tecniche() {
 }
 function diario() {
   el('div', 'card win full', `<div class="sp"><h3>Obiettivo</h3><p>${esc(S.obj || 'Nessuno')}</p></div>`, main);
-  el('div', 'card win full', `<div class="sp"><h3>Compagni incontrati</h3><div class="stelle">${Array.from({ length: 20 }, (_, i) => { const id = Object.keys(S.roster)[i]; return `<div class="${id ? '' : 'no'}">${id ? esc(CHARS[id].full) : '· · ·'}</div>`; }).join('')}</div></div>`, main);
+  el('div', 'card win full', `<div class="sp"><h3>Compagni incontrati</h3><div class="stelle">${Array.from({ length: Math.max(20, Object.keys(S.roster).length) }, (_, i) => { const id = Object.keys(S.roster)[i]; return `<div class="${id ? '' : 'no'}">${id ? esc(CHARS[id].full) : '· · ·'}</div>`; }).join('')}</div></div>`, main);
   el('div', 'card win full', `<div class="sp"><h3>Mappa delle scelte</h3>${mappaScelte(esc)}</div>`, main);
   el('div', 'card win full', `<div class="sp"><h3>Ultime battute</h3>${ui.log.slice(-40).map(([n, t]) => n === '»' ? `<p><i>Hai scelto: ${esc(t)}</i></p>` : `<p>${n ? `<b style="color:var(--oro)">${esc(n)}</b> ` : ''}${n ? esc(t) : `<i>${esc(t)}</i>`}</p>`).join('') || '<p>Ancora niente.</p>'}</div>`, main);
 }
 export function opzioni(g, box = main) {
   const c = el('div', 'card win full', '', box), s = el('div', 'sp', '', c); const sl = (t, k, f) => { const l = el('label', '', `${t}<input type="range" min="0" max="1" step="0.05" value="${opts[k]}" aria-label="${t}">`, s); l.lastChild.oninput = e => { opts[k] = +e.target.value; saveOpts(); f?.(); }; }; sl('Musica', 'mus', () => Audio.vol()); sl('Effetti', 'sfx', () => Audio.vol());
   const pick = (t, k, L, f) => { el('p', '', t, s); const r = el('div', 'row', '', s); const B = L.map(([n, v]) => { const b = btn(n, () => { opts[k] = v; saveOpts(); f?.(); B.forEach(([q, w]) => q.classList.toggle('pri', w === v)); }, r, opts[k] === v ? 'pri' : ''); return [b, v]; }); };
-  pick('Velocità del testo', 'txt', [['Lenta', 0], ['Normale', 1], ['Veloce', 2], ['Subito', 3]]); pick('Scosse dello schermo', 'shake', [['Sì', 1], ['Ridotte', .4], ['No', 0]], () => g.shakeK = opts.shake); pick('Colpi finali e combo', 'anim', [['Animazioni complete', 1], ['Brevi', 0]]); pick('Grafica', 'g3', [['3D', 1], ['2D', 0]], () => g.grafica()); pick('Qualità grafica', 'q', [['Leggera', 1], ['Media', 2], ['Alta', 3]], () => { g.autoK = 3; g.quality(); });
+  pick('Velocità del testo', 'txt', [['Lenta', 0], ['Normale', 1], ['Veloce', 2], ['Subito', 3]]); pick('Scosse dello schermo', 'shake', [['Sì', 1], ['Ridotte', .4], ['No', 0]], () => g.shakeK = opts.shake); pick('Colpi finali e combo', 'anim', [['Animazioni complete', 1], ['Brevi', 0]]); pick('Velocità degli scontri', 'vel', [['Normale', 1], ['Rapida', 2]]); pick('Grafica', 'g3', [['3D', 1], ['2D', 0]], () => g.grafica()); pick('Qualità grafica', 'q', [['Leggera', 1], ['Media', 2], ['Alta', 3]], () => { g.autoK = 3; g.quality(); });
   if (S.map && g.mode !== 'title') { el('p', '', 'Difficoltà di questa partita', s); const r = el('div', 'row', '', s), n = el('p', '', '', s); const B = DIFF.map((d, i) => btn(d.n, () => { S.diff = i; upd(); }, r)); const upd = () => { B.forEach((b, i) => b.classList.toggle('pri', i === (S.diff ?? 1))); n.textContent = DIFF[S.diff ?? 1].d; }; upd(); }
   const r = el('div', 'row', '', s); r.style.marginTop = '14px'; if (document.documentElement.requestFullscreen) btn('Schermo intero', () => { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); }, r);
   if (S.map && g.mode !== 'title' && self === top) btn('Esporta salvataggio', () => { g.keep(); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: 'application/json' })); a.download = 'suikofantasy-salvataggio.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }, r);
   btn('Importa salvataggio', () => { const f = document.createElement('input'); f.type = 'file'; f.accept = '.json,application/json'; f.onchange = async () => { try { const d = JSON.parse(await f.files[0].text()); if (!d.v || !d.roster || !d.map) throw 0; localStorage.setItem('suikofantasy.1', JSON.stringify(d)); localStorage.setItem('suikofantasy.auto', JSON.stringify(d)); location.reload(); } catch { ui.toast('Questo file non è un salvataggio valido.'); } }; f.click(); }, r);
-  if (g.mode !== 'title') { btn('Salva', () => { g.keep(); ui.toast(save('1') ? 'Partita salvata.' : 'Questo browser non permette di salvare. Usa Esporta.'); }, r, 'pri'); btn('Torna al titolo', async () => { const n = await ui.choose('Tornare al titolo? I progressi dopo l\'ultimo salvataggio si perdono.', ['Resta', 'Torna al titolo']); if (n === 1) location.reload(); }, r); }
+  if (g.mode !== 'title') { btn('Salva', async () => { const n = await ui.choose('Dove vuoi salvare?', [...POSTI.map(p => descrivi(p, MAPS) + (p === posto() ? ' (questa partita)' : '')), 'Annulla']); if (!POSTI[n]) return; g.keep(); S.slot = POSTI[n]; ui.toast(save(S.slot) ? 'Partita salvata.' : 'Questo browser non permette di salvare. Usa Esporta.'); }, r, 'pri'); btn('Torna al titolo', async () => { const n = await ui.choose('Tornare al titolo? I progressi dopo l\'ultimo salvataggio si perdono.', ['Resta', 'Torna al titolo']); if (n === 1) location.reload(); }, r); }
   void peek;
 }
 // --- Botteghe ---
