@@ -11,6 +11,7 @@ import { FOGLI, foglio, quantiFogli, BASTANO } from './data/story13.js';
 import { LETTERE, CARTOLINE, SAPERE, GIORNI, so, oggi, giorno, sett, fatte, cartolina, quante, BASTANO as CART } from './data/story14.js';
 import { TIFO, tifa, tifo, BASTA } from './data/story15.js';
 import { APPUNTI, nota, note, BASTANO as ANNO } from './data/story16.js';
+import { CASI, cassa, saldo, chiuso, favore, indizio } from './data/story17.js';
 import { CHARS } from './data/chars.js';
 const voci = L => L.map(([t, d]) => `<p><b>${esc(t)}</b><br>${esc(d)}</p>`).join('');
 const PAGINE = {
@@ -49,6 +50,11 @@ const PAGINE = {
   },
   mostro(carta) {
     if (note()) carta(`Appunti: ${note()} su ${Object.keys(APPUNTI).length}`, voci(Object.keys(APPUNTI).filter(nota).map(k => APPUNTI[k])) + `<p style="opacity:.7">${note() >= ANNO ? 'C\'è tutto. Manca solo il coraggio di scriverlo.' : 'Guardare, chiedere, annotare. Chi li raccoglie tutti e non sbaglia diagnosi, alla fine, avrà una scelta in più.'}</p>`);
+  },
+  fantasmi(carta) {
+    if (!cassa().length) return; const L = Object.keys(CASI).filter(k => chiuso(k) || S.flags.caso === k);
+    if (L.length) carta(`Casi: ${L.filter(chiuso).length} su ${Object.keys(CASI).length}`, voci(L.map(k => [CASI[k].t, chiuso(k) ? favore(k) ? 'Chiuso. Dall\'altra parte sono contenti.' : 'Chiuso. In qualche modo.' : Object.entries(CASI[k].indizi).filter(([i]) => indizio(i)).map(([, v]) => v[1]).join(' ') || `${CASI[k].d} Nessun indizio, per ora.`])));
+    carta(`Cassa: ${saldo()} corone`, voci(cassa().map(([t, n]) => [t, `${n > 0 ? '+' : ''}${n}`])) + '<p style="opacity:.7">Il registro è tenuto benissimo. Chi trova tutti gli indizi di un caso ha una scelta in più.</p>');
   },
   primo(carta) {
     if (S.flags.campanella) carta('La campanella', `<p>«La piccola, un minuto. La grande, un giro.»</p><p>${minuti() ? `Minuti ripresi: ${minuti()}` : 'Il battaglio è incastrato.'}</p>`);
