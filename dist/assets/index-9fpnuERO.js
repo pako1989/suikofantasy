@@ -54043,8 +54043,14 @@ STORY.noFoes = (m) => qui$5() ? false : una$5.noFoes(m);
 STORY.exit = (m, to) => {
 	if (!qui$5()) return una$5.exit?.(m, to);
 	if (m === "forte") {
-		if (!F$6("brandoDeserto")) return "Prima di lasciare il forte, devi spezzare la spada sull'incudine!";
-		return "passo";
+		if (!F$6("brandoDeserto")) return async (C) => {
+			await D$1(C, "brando| Prima di lasciare il forte, devo spezzare la spada sull'incudine.");
+		};
+		return async (C) => {
+			await C.fade(1, 260);
+			C.W.enter("passo", 20, 16, "up");
+			await C.fade(0, 300);
+		};
 	}
 	return null;
 };
@@ -77875,7 +77881,7 @@ g.quality = () => {
 g.grafica = async () => {
 	if (opts.g3 && !g.m3) try {
 		const { Motore3D } = await __vitePreload(async () => {
-			const { Motore3D } = await import("./motore-BmxI8QGY.js");
+			const { Motore3D } = await import("./motore-DDw7aZNU.js");
 			return { Motore3D };
 		}, []), c = $("#gioco3d");
 		g.m3 = new Motore3D(c, g.atlas, g.r.post);
@@ -77900,7 +77906,7 @@ g.figure = async () => {
 	const A = g.atlas, H = A.sh;
 	if (opts.figure) try {
 		const { animeFrame, ANIME_AX, ANIME_AY, H2 } = await __vitePreload(async () => {
-			const { animeFrame, ANIME_AX, ANIME_AY, H2 } = await import("./anime-n1JDlmt1.js");
+			const { animeFrame, ANIME_AX, ANIME_AY, H2 } = await import("./anime-BIjRzYTf.js");
 			return {
 				animeFrame,
 				ANIME_AX,

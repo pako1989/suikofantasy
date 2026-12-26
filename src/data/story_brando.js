@@ -19,8 +19,8 @@ STORY.noFoes = m => qui() ? false : una.noFoes(m);
 STORY.exit = (m, to) => {
   if (!qui()) return una.exit?.(m, to);
   if (m === 'forte') {
-    if (!F('brandoDeserto')) return 'Prima di lasciare il forte, devi spezzare la spada sull\'incudine!';
-    return 'passo';
+    if (!F('brandoDeserto')) return async C => { await D(C, 'brando| Prima di lasciare il forte, devo spezzare la spada sull\'incudine.'); };
+    return async C => { await C.fade(1, 260); C.W.enter('passo', 20, 16, 'up'); await C.fade(0, 300); };
   }
   return null;
 };
