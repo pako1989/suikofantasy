@@ -52,7 +52,7 @@ export function riprendi(k, d = peek(k), sempre) { if (!d) return false; if (sem
 // Opzioni salvate male non devono impedire l'avvio
 // Dalla 0.22.28 i ritratti partono in stile anime: chi aveva opzioni salvate prima ci passa una volta sola, poi vale la sua scelta
 function leggiOpts() { try { const o = JSON.parse(store.get(KEY('opzioni')) || '{}'); if (!o.anime) { o.ritratti = 1; o.anime = 1; } return o; } catch { return {}; } }
-export const opts = Object.assign({ mus: .7, sfx: .8, txt: 1, shake: 1, q: 3, anim: 1, g3: 1, ritratti: 1, figure: 0, quadri: 1, vel: 1, intenti: 1 }, leggiOpts());
+export const opts = Object.assign({ mus: .7, sfx: .8, txt: 1, shake: 1, q: 3, anim: 1, g3: 1, ritratti: 1, figure: 0, quadri: 1, vel: 1, intenti: 1, vicina: 0 }, leggiOpts());
 // Difficoltà scelta per questa partita: moltiplica i PV dei nemici e i danni che fanno. I salvataggi precedenti valgono Normale.
 export const DIFF = [{ n: 'Storia', pv: .75, dmg: .55, d: 'Scontri leggeri, per chi vuole godersi il racconto.' }, { n: 'Normale', pv: 1, dmg: 1, d: 'La sfida pensata per il gioco.' }, { n: 'Difficile', pv: 1.2, dmg: 1.12, d: 'Nemici resistenti e colpi pesanti: posizioni e combo contano.' }];
 export const diff = () => DIFF[S.diff ?? 1] || DIFF[1];
