@@ -5,11 +5,8 @@ import { ui } from '../ui.js';
 import { visti, scrivi } from './finali.js';
 import { wait } from '../util.js';
 import { STORY } from './story.js';
-import { aquile } from './story12.js';
-STORY.aquile = aquile;
 
 export const unFinale = () => Object.keys(visti().f || {}).length > 0;
-// nascosta: non compare in «Altre storie», salvo per chi l'ha già cominciata.
 // id: anche il prefisso dei salvataggi e la funzione d'avvio in STORY. items e gold: con che cosa si comincia
 export const STORIE = [
   { id: 'zaira', nome: 'Il colpo di Zaira', eroe: 'zaira', aperta: () => true, d: 'Un furto, quattro complici, un piano perfetto. Si può giocare anche senza conoscere il gioco: non anticipa nulla.', items: { pozione: 3, tisana: 1 }, gold: 12 },
@@ -18,9 +15,9 @@ export const STORIE = [
   { id: 'corone', nome: 'Il Crepuscolo delle Corone', eroe: 'aethel', aperta: () => true, d: 'L\'ultima notte di un impero. Tutti scappano dalla capitale; uno solo ci entra, per leggere un elenco prima che lo brucino. Si può giocare anche senza conoscere il gioco: non anticipa nulla.', items: { pozione: 4, tisana: 2 }, gold: 11 },
   { id: 'borgo', nome: 'Sette giorni a Borgo Sale', eroe: 'tore', aperta: () => true, d: 'Un postino supplente, sei lettere in ritardo e un paese dove nessuno si parla. La settimana finisce male, e poi ricomincia. Si può giocare anche senza conoscere il gioco: non anticipa nulla.', items: { pozione: 4, tisana: 2 }, gold: 7 },
   { id: 'torneo', nome: 'Il torneo delle lame spuntate', eroe: 'bruna', aperta: () => true, d: 'Un\'arrotina, un eterno perdente e un pastore che ha paura della folla finiscono per sbaglio nel torneo più famoso del regno. Si può giocare anche senza conoscere il gioco: non anticipa nulla.', items: { pozione: 4, tisana: 2 }, gold: 9 },
+  { id: 'mostro', nome: 'Il mostro di Nives', eroe: 'nivesG', aperta: () => true, d: 'Doveva solo consegnare delle bende. Un paese malato, un mostro che urla di notte, e una ragazza di sedici anni che dice di essere un medico. Viene prima della storia principale e non ne anticipa la trama.', items: { pozione: 4, tisana: 2 }, gold: 6 },
   { id: 'capitana', nome: 'La Capitana', eroe: 'ilaria', aperta: unFinale, d: 'Quello che la storia principale non racconta. Da leggere dopo.', items: {}, gold: 0 },
   { id: 'primo', nome: 'Il primo rintocco', eroe: 'arenG', aperta: unFinale, d: 'La storia che viene prima di tutte le altre. Da leggere dopo.', items: { pozione: 4, tisana: 2 }, gold: 12 },
-  { id: 'aquile', nome: 'L\'Ombra delle Aquile', eroe: 'aren', nascosta: true, aperta: () => true, d: 'Ribellione imperiale, disertori e un complotto con doppi giochi all\'interno del comando.', items: { pozione: 4, tisana: 2 }, gold: 20 },
 ];
 export const storia = id => STORIE.find(s => s.id === id);
 export const finita = id => !!visti()[id];
