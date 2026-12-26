@@ -36,7 +36,18 @@ async function stele(C) {
   if (F('fine2')) return D(C, `| In fondo, sotto il muschio grattato via, la riga che non è accesa.\n| «Ilaria.»\naren c| Buonanotte, capitana.`);
   await turns('stele', `| Sotto, quasi coperte dal muschio, le altre parole. Quelle storte. Aren non ha bisogno di rileggerle.`, `aren n| Chi ti ha scritto, sasso?\n| Il sasso, con molta educazione, non risponde.`)(C);
 }
-async function allena(C) { const r = await C.choose('Holt e i suoi si prestano volentieri a farsi battere. O a battervi.', ['Allenamento', 'Un\'altra volta']); if (r) return; await C.battle('allena', { noretry: 1 }); C.heal(); await C.fade(0, 300); await D(C, 'sergente n| Schiena dritta! Più vicini! Quante volte devo dirlo prima di andare in pensione?'); }
+// Allenamenti: quello libero e tre esercizi con un obiettivo. La prima volta che riescono, Holt paga da bere (in oggetti)
+const ESERCIZI = [
+  ['allena', 'Allenamento libero'],
+  ['allenaR', 'Resistere', 'sergente n| Immaginate un ponte. Voi siete il ponte. Loro vogliono passare, e hanno amici.', 'sergente f| Ancora in piedi. Brutti da vedere, ma in piedi. Va bene così: la guerra non dà voti alla postura.', 'sergente n| Il ponte è crollato. Capita. Rifacciamolo più vicini e con meno orgoglio.', 'pozione2', 2],
+  ['allenaP', 'Proteggere un ferito', 'sergente c| Io faccio il ferito. Ahi. Procedete.', 'sergente f| Neanche un graffio. Quasi mi dispiace: stavo riposando benissimo.', 'sergente n| Sono morto. Lo dico senza rancore. La prossima volta mettetevi davanti, che dietro ci sto già io.', 'tisana2', 2],
+  ['allenaF', 'Fermare un corriere', 'sergente n| Quello ha un messaggio in tasca. È la lista della spesa, ma fate finta che sia importante.', 'sergente f| Preso. Rape, corda, sapone. Informazioni di prima qualità.', 'sergente n| Scappato. Adesso il nemico sa che ci serve il sapone. Rincorretelo meno e tagliategli la strada.', 'pozione2', 2]];
+async function allena(C) {
+  const r = await C.choose('Holt e i suoi si prestano volentieri a farsi battere. O a battervi.', [...ESERCIZI.map(([id, n]) => n + (F('e_' + id) ? ' ✓' : '')), 'Un\'altra volta']), e = ESERCIZI[r]; if (!e) return; const [id, , prima, bene, male, premio, n] = e;
+  if (prima) await D(C, prima); const esito = await C.battle(id, { noretry: 1 }); C.heal(); await C.fade(0, 300);
+  if (!prima) return D(C, 'sergente n| Schiena dritta! Più vicini! Quante volte devo dirlo prima di andare in pensione?'); if (esito === 'flee') return D(C, 'sergente n| Ritirata ordinata. Quasi ordinata. Uno ha lasciato qui un guanto.');
+  await D(C, esito === 'win' ? bene : male); if (esito === 'win' && !F('e_' + id)) { set('e_' + id); C.give(premio, n); }
+}
 
 STORY.npcs = m => {
   const L = una.npcs(m), t = tappa(), N = (look, x, y, dir, tk, o = {}) => L.push({ look, x, y, dir, talk: typeof tk === 'string' ? talk(tk) : tk, ...o });

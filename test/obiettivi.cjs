@@ -1,0 +1,32 @@
+// Prova degli scontri con un obiettivo (allenamenti facoltativi del forte): regole, percentuali di riuscita, schermo da telefono, premio dato una volta sola.
+// Uso: python3 -m http.server 8123 & node test/obiettivi.cjs [cartella per le schermate]
+const { chromium } = require('playwright');
+(async () => {
+  const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), dir = process.argv[2]; let bad = 0; const ko = t => { bad++; console.log('ERRORE', t); };
+  const p = await b.newPage(); p.on('pageerror', e => ko(e.stack)); await p.goto('http://localhost:8123/#prova'); await p.waitForFunction('window.ok', null, { timeout: 60000 });
+  const out = await p.evaluate(async () => {
+    const { S, auto } = window.G, st = await import('/src/state.js'), { Core } = await import('/src/battle-core.js'), err = [], res = [], no = (c, t) => { if (!c) err.push(t); };
+    const nuova = (lv, d = 1) => { st.newGame(); S.diff = d; for (const k of ['aren', 'nives', 'brando', 'runa']) st.addMember(k, lv); S.items = { pozione2: 4 }; st.healAll(); };
+    const gioca = id => { const c = new Core(id); let n = 0; while (!c.status() && n++ < 600) { c.intenti(); const q = c.next(); if (q.u.fermo) err.push('chi è protetto non deve avere turni'); if (q.cast) { c.resolveCast(q.cast); continue; } c.startTurn(q.u); c.exec(q.u, c.ai(q.u)); } if (n > 599) err.push(id + ' non finisce'); return c; };
+    for (const id of ['allenaR', 'allenaP', 'allenaF']) for (const [lv, d] of [[12, 1], [12, 2], [24, 1], [24, 2]]) { let w = 0; for (let i = 0; i < 24; i++) { nuova(lv, d); w += gioca(id).status() === 'win'; } res.push(`${id} livello ${lv} ${st.DIFF[d].n}: ${w}/24`); if (w < 3) err.push(`${id} è un muro al livello ${lv}, ${st.DIFF[d].n}`); }
+    // Regole, una per una
+    nuova(12); let c = new Core('allenaR'); no(c.restano === 16, 'conto iniziale'); for (const u of c.alive(1)) u.pv = 0; const a = c.squadra()[0]; const ev = c.exec(a, { k: 'def' }); no(c.alive(1).length === 3 && ev.some(e => e.t === 'arriva') && !c.status(), 'i rinforzi non arrivano'); no(c.restano === 15, 'il conto non scende'); c.fatti = 16; no(c.status() === 'win', 'resistere non fa vincere');
+    c = new Core('allenaP'); const h = c.units.find(u => u.fermo), m = c.alive(1)[0]; const [n1] = c.dmg(m, h, { pow: 1, basic: 1 }); c.squadra().find(u => c.d(u, h) <= 1).def = true; const [n2] = c.dmg(m, h, { pow: 1, basic: 1 }); no(n2 < n1, 'difendersi accanto non ripara'); h.pv = 0; no(c.status() === 'lose', 'se cade il protetto si perde');
+    c = new Core('allenaF'); const f = c.alive(1).find(u => u.scappa); no(c.decidi(f).k === 'move', 'il corriere combatte'); c.fatti = 14; no(c.status() === 'lose', 'il corriere non scappa'); f.pv = 0; no(c.status() === 'win', 'battere il corriere non basta');
+    // Dalla storia: premio una volta sola, il gruppo resta com'era
+    nuova(20); const { STORY } = window.G; auto.on = true; const g = window.G.g; for (const k of ['cap2', 'consiglio1', 'evasione', 'partenza', 'missione']) S.flags[k] = true; g.mode = 'world'; g.world.enter('rocca', 14.4, 22, 'up', true); const q = g.world.stage.props.find(q => q.k === 'mappa'); no(q?.act, 'mappa senza allenamento'); let L; const C = Object.create(g.world.C); C.choose = async (t, l) => (L = l, 3); C.give = (id, n) => { S.items.premio = (S.items.premio || 0) + n; };
+    for (let i = 0; i < 12 && !S.flags.e_allenaF; i++) await q.act.run(C); no(S.flags.e_allenaF && S.items.premio === 2, 'premio non dato'); await q.act.run(C); no(S.items.premio === 2, 'premio dato due volte'); no(L.some(t => t.includes('✓')), 'manca il segno di fatto'); no(!S.roster.protetto && S.party.every(k => S.roster[k].pv > 0), 'gruppo rovinato');
+    return { err, res };
+  }).catch(e => ({ err: [e.stack], res: [] })); out.res.forEach(r => console.log(r)); out.err.forEach(ko); await p.close();
+  await Promise.all([['allenaR', 412, 860], ['allenaP', 412, 860], ['allenaF', 412, 860], ['allenaP', 860, 412]].map(async ([id, w, h], i) => {
+    const p = await b.newPage({ viewport: { width: w, height: h }, hasTouch: true, isMobile: true }); p.on('pageerror', e => ko(e.stack));
+    await p.route('**/src/main.js*', async r => { const q = await r.fetch(); await r.fulfill({ response: q, body: (await q.text()).replace("if (location.hash !== '#prova') { title(); requestAnimationFrame", "{ if (location.hash !== '#prova') title(); requestAnimationFrame") }); });
+    await p.addInitScript(() => localStorage.setItem('suikofantasy.opzioni', JSON.stringify({ g3: 0, q: 1, vel: 2, anim: 0, auto: 0 }))); await p.goto('http://localhost:8123/#prova'); await p.waitForFunction('window.ok', null, { timeout: 60000 });
+    await p.evaluate(async id => { const { g, S } = window.G, st = await import('/src/state.js'); st.newGame(); for (const k of ['aren', 'nives', 'brando', 'runa']) st.addMember(k, 14); st.healAll(); for (const k of ['intenti', 'auto', 'mercenario', 'tiratore', 'meta_resisti', 'meta_proteggi', 'meta_ferma']) S.flags['nota_' + k] = 1; g.mode = 'world'; g.world.enter('ponteluce', 22, 18, 'down', true); g.battle(id, { noretry: 1 }).then(r => window.esito = r); }, id);
+    await p.waitForFunction(() => window.G.g.battleV?.onTap, null, { timeout: 40000 }); await p.waitForTimeout(700); if (dir) await p.screenshot({ path: `${dir}/ob${i}.png` });
+    const s = await p.evaluate(() => { const r = q => document.querySelector(q).getBoundingClientRect(), a = r('#meta'), n = r('#info'), t = r('#turni'), A = r('#auto'), V = r('#vista'), su = (a, b) => b.width && a.right > b.left && a.left < b.right && a.bottom > b.top && a.top < b.bottom; return { testo: document.querySelector('#meta').innerText, schede: document.querySelectorAll('#squad .u').length, ok: a.left >= 0 && a.right <= innerWidth && a.top >= t.bottom - 6 && ![[a, n], [a, A], [n, A], [n, V], [a, V]].some(q => su(...q)) }; });
+    console.log(id, w, JSON.stringify(s)); if (!s.ok || s.schede !== 4) ko('schermo ' + id + ' ' + w);
+    await p.tap('#auto'); await p.waitForFunction(() => { const B = window.G.g.battleV; if (B?.dA && !B.auto && B.onTap) B.dA.click(); return window.esito || document.querySelector('#esito .pri'); }, null, { timeout: 60000, polling: 300 }).catch(() => ko(id + ' non finisce con Auto')); if (dir) await p.screenshot({ path: `${dir}/fine${i}.png` }); await p.close();
+  }));
+  console.log(bad ? bad + ' errori' : 'Tutto a posto'); await b.close(); process.exit(bad ? 1 : 0);
+})();
