@@ -13,6 +13,7 @@ import { racconta, anteprima, sprite } from './quadri.js';
 import { vale } from './data/diario.js';
 import { elenco, testo } from './data/incarichi.js';
 import { BESTIE, capitoli, bestie } from './data/bestiario.js';
+import { PESCI, LUOGHI, presi } from './data/pesca.js';
 import { ELEM, SKILLS, ITEMS } from './data/chars.js';
 let sez = 0; const stato = {};
 const SEGNO = { imperatore: '♛', telaio: '✳', bertoN: '' };
@@ -60,6 +61,7 @@ export function diario(main, g) {
   function bestiario() {
     const L = bestie(), piene = L.filter(v => !v.manca).length; el('p', 'full nota', `Chi ci ha sbarrato la strada, secondo Aren. Voci aperte: <b>${L.length} di ${BESTIE.length}</b>, complete ${piene}. Incontrandoli più volte le note si allungano.`, main); lette(L);
     for (const g of capitoli()) { const c = el('div', 'full', `<h4>Capitolo ${g.n}</h4>`, main), r = el('div', 'facce', '', c); for (const v of g.voci) if (v.q) tasto(`${figura(v)}<span>${esc(v.e.name)}</span>${nuova(v) ? '<sup>nuovo</sup>' : ''}`, 'win', () => apri(L, L.findIndex(q => q.id === v.id), bestia), r); else el('div', 'ignota', '<i class="senza">?</i><span>· · ·</span>', r); }
+    if (presi()) el('div', 'card win full', `<div class="sp"><h3>Pescati</h3><p>Prese diverse: <b>${presi()} di ${PESCI.length}</b></p>${Object.entries(LUOGHI).filter(([k]) => presi(k)).map(([k, L]) => `<h4>${esc(L.nome)}</h4>${PESCI.filter(q => q.luogo === k).map(q => S.pesci[q.id] ? `<div class="incarico ok"><small>Misura migliore: ${S.pesci[q.id]} cm</small><b>${esc(q.n)}</b><p>${esc(q.d)}</p></div>` : '<div class="incarico no"><b>· · ·</b><p>Da pescare.</p></div>').join('')}`).join('')}</div>`, main);
     disegna(main); pigri(main);
   }
   function bestia(v) {

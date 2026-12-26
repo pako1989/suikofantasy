@@ -4,7 +4,7 @@ Senza spoiler. Una versione alla volta, piccola e provata. Criterio: il gioco de
 
 ## Prossime versioni, in ordine
 
-1. **Varianti di gioco**, seconda parte (chiesto dall'autore): piccole prove fuori dagli scontri; obiettivi diversi (regole pronte dalla 0.33.0) anche in incarichi e storie a parte. Sempre facoltative o dentro le storie a parte.
+1. **Varianti di gioco**, terza parte (chiesto dall'autore): gli scontri con un obiettivo (regole pronte dalla 0.33.0) anche in incarichi e storie a parte.
 2. **Grafica** (chiesto dall'autore): luci, atmosfere e particolari delle mappe più povere, senza perdere fluidità sul telefono.
 3. **Ladri di ricordi** (scelta dall'autore): una squadra entra nei sogni delle persone per restituire quello che hanno dimenticato.
 4. **Case nelle altre città** della storia principale: due o tre per città, ognuna con un motivo per entrarci, magari un incarico nuovo.
@@ -38,3 +38,4 @@ Scegliere la prima voce aperta, farla, giocarla e guardarla su schermo da telefo
 - 0.31.0: Bestiario nel Diario, che si riempie combattendo, e avviso con il nome quando si apre una voce sul mondo.
 - 0.32.0: difficoltà. Normale cresce di più con l'avanzare della storia, Difficile è davvero difficile, capi più impegnativi (chiesto dall'autore).
 - 0.33.0: scontri con un obiettivo (resistere, proteggere, fermare chi scappa), in tre allenamenti facoltativi del forte.
+- 0.34.0: la pesca, in tre luoghi della storia principale. Dodici prede, segnate nel Bestiario.
