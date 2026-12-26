@@ -9,6 +9,7 @@ import { MOMENTI, minuti } from './data/story9.js';
 import { BALLE, SOSTE, SCAFO, CASSE, scafo, casse, passato, detta } from './data/story10.js';
 import { FOGLI, foglio, quantiFogli, BASTANO } from './data/story13.js';
 import { LETTERE, CARTOLINE, SAPERE, GIORNI, so, oggi, giorno, sett, fatte, cartolina, quante, BASTANO as CART } from './data/story14.js';
+import { TIFO, tifa, tifo, BASTA } from './data/story15.js';
 import { CHARS } from './data/chars.js';
 const voci = L => L.map(([t, d]) => `<p><b>${esc(t)}</b><br>${esc(d)}</p>`).join('');
 const PAGINE = {
@@ -41,6 +42,9 @@ const PAGINE = {
     carta(`Lettere consegnate: ${fatte()} su ${Object.keys(LETTERE).length}`, Object.keys(LETTERE).map(k => `<p><b>${oggi(k) ? '✓' : '·'}</b> ${esc(LETTERE[k])}</p>`).join('') + '<p>· Nome illeggibile</p>');
     const L = Object.keys(SAPERE).filter(so); if (L.length) carta('Taccuino', voci(L.map(k => SAPERE[k])));
     if (quante()) carta(`Cartoline: ${quante()} su ${Object.keys(CARTOLINE).length}`, voci(Object.keys(CARTOLINE).filter(cartolina).map(k => CARTOLINE[k])) + `<p style="opacity:.7">${quante() >= CART ? 'Forse meritano una risposta.' : 'Dina ne ha lasciate altre, in giro per il paese.'}</p>`);
+  },
+  torneo(carta) {
+    if (tifo()) carta('Il tifo', `<div class="gessi" aria-hidden="true">${Object.keys(TIFO).map((_, i) => `<i class="${i < tifo() ? 'fatto' : ''}"></i>`).join('')}</div>` + voci(Object.keys(TIFO).filter(tifa).map(k => TIFO[k])) + `<p style="opacity:.7">${tifo() >= BASTA ? 'Gli spalti sono con voi. Quando conterà, si sentirà.' : 'Il pubblico si conquista anche fuori dall\'arena. Forse un giorno servirà.'}</p>`);
   },
   primo(carta) {
     if (S.flags.campanella) carta('La campanella', `<p>«La piccola, un minuto. La grande, un giro.»</p><p>${minuti() ? `Minuti ripresi: ${minuti()}` : 'Il battaglio è incastrato.'}</p>`);
