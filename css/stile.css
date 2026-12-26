@@ -133,3 +133,7 @@ input[type=range]{width:100%;accent-color:var(--oro);height:32px;touch-action:no
 
 #menu .membro{position:relative;align-items:flex-start}#menu .membro .btn{position:absolute;right:11px;top:11px;padding:8px 12px;font-size:14px}#menu .membro:has(.btn) h3,#menu .membro:has(.btn) .sp>p:first-of-type{padding-right:96px}
 .card p.serve{opacity:.8;margin-top:5px}div.serve{display:flex;gap:4px;align-items:center;margin-top:4px}.card .serve img{width:30px;height:30px;border-radius:50%;object-position:50% 8%;border:1px solid var(--oro)}.card .serve img.fuori{border-color:rgba(143,111,60,.5);opacity:.6}
+/* incarichi */
+.richiamo{position:absolute;transform:translate(-50%,-100%);width:20px;height:20px;border-radius:50%;background:#e8c477;color:#2a1a0a;font:700 14px/20px system-ui;text-align:center;box-shadow:0 1px 5px #000a;pointer-events:none!important;animation:richiamo 1.4s ease-in-out infinite}
+@keyframes richiamo{50%{margin-top:-5px}}
+.incarico{border-left:3px solid var(--oro);padding:4px 0 4px 10px;margin:9px 0}.incarico small{display:block;opacity:.75}.incarico p{margin:3px 0 0}.incarico.ok{border-color:#7fb08a}.incarico.no{border-color:#777;opacity:.7}

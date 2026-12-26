@@ -4,15 +4,14 @@ Senza spoiler. Una versione alla volta, piccola e provata. Criterio: il gioco de
 
 ## Prossime versioni, in ordine
 
-1. **Missioni secondarie** (chiesto dall'autore): incarichi brevi e facoltativi nelle città della storia principale, con un elenco per seguirli. Alcune insieme alle case nuove.
-2. **Diario e approfondimenti del mondo** (chiesto dall'autore): voci su luoghi, usanze e popoli che si aprono esplorando, libri e lettere da trovare, modi diversi di mostrarle. Niente che contraddica o anticipi la trama.
-3. **Varianti di gioco** (chiesto dall'autore): scontri con obiettivi diversi, piccole prove fuori dagli scontri. Sempre facoltative o dentro le storie a parte.
-4. **Grafica** (chiesto dall'autore): luci, atmosfere e particolari delle mappe più povere, senza perdere fluidità sul telefono.
-5. **Ladri di ricordi** (scelta dall'autore): una squadra entra nei sogni delle persone per restituire quello che hanno dimenticato.
-6. **Case nelle altre città** della storia principale: due o tre per città, ognuna con un motivo per entrarci.
-7. **Pulizia** di mappe, testi e prove rimasti dalle storie eliminate.
-8. **Espressioni dei ritratti** che hanno solo il volto base.
-9. **Pulizia dei file inutilizzati**, dopo aver verificato come viene pubblicato il sito.
+1. **Diario e approfondimenti del mondo** (chiesto dall'autore): voci su luoghi, usanze e popoli che si aprono esplorando, libri e lettere da trovare, modi diversi di mostrarle. Niente che contraddica o anticipi la trama.
+2. **Varianti di gioco** (chiesto dall'autore): scontri con obiettivi diversi, piccole prove fuori dagli scontri. Sempre facoltative o dentro le storie a parte.
+3. **Grafica** (chiesto dall'autore): luci, atmosfere e particolari delle mappe più povere, senza perdere fluidità sul telefono.
+4. **Ladri di ricordi** (scelta dall'autore): una squadra entra nei sogni delle persone per restituire quello che hanno dimenticato.
+5. **Case nelle altre città** della storia principale: due o tre per città, ognuna con un motivo per entrarci, magari un incarico nuovo.
+6. **Pulizia** di mappe, testi e prove rimasti dalle storie eliminate.
+7. **Espressioni dei ritratti** che hanno solo il volto base.
+8. **Pulizia dei file inutilizzati**, dopo aver verificato come viene pubblicato il sito.
 
 Per i punti chiesti dall'autore si prende spunto dai JRPG più noti (incarichi in bacheca, voci del diario da completare, scontri con obiettivi), adattando le idee al gioco senza copiarle.
 
@@ -35,3 +34,4 @@ Scegliere la prima voce aperta, farla, giocarla e guardarla su schermo da telefo
 - 0.27.0: Il mostro di Nives, al posto de L'Ombra delle Aquile.
 - 0.28.0: La banda dei fantasmi, storia nuova a casi.
 - 0.29.0: scontri. Pulsante Auto, premi per chi combatte bene, capi finali più brevi e più pericolosi.
+- 0.30.0: tre incarichi facoltativi nella storia principale, con un richiamo sopra chi li affida e un elenco nel Diario.
