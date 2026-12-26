@@ -1,5 +1,6 @@
 // Cuoce il terreno di una mappa in una sola immagine, con bordi organici e rilievo.
 import { T, ramp, noise, fbm, hash2, clamp } from '../util.js';
+import { particolari } from './particolari.js';
 const STRUCT = new Set(['#', ' ', 'w', 'b', 'r', 'R', 'S', 'q', 'k', 'u']);
 export const BLOCK = new Set(['#', ' ', '~', 'L', 'c']);
 const THEMES = {
@@ -52,6 +53,7 @@ export function bakeTerrain(rows, theme = 'terra', tones = {}) {
     if (!wallish(c) && c !== ' ') { if (wallish(at(tx, ty - 1)) && fy < 11) k *= .58 + fy / 11 * .42; if (wallish(at(tx - 1, ty)) && fx < 6) k *= .74 + fx / 6 * .26; if (wallish(at(tx + 1, ty)) && fx > 17) k *= .74 + (T - fx) / 7 * .26; }
     C[i * 4] = col[0] * k; C[i * 4 + 1] = col[1] * k; C[i * 4 + 2] = col[2] * k; C[i * 4 + 3] = a; Z[i] = z; E[i] = em * 255;
   }
+  particolari(rows, theme, { W, H, C, Z, E });
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x, zx = Z[i] - Z[i + (x < W - 1 ? 1 : 0)], zy = Z[i] - Z[i + (y < H - 1 ? W : 0)]; let nx = clamp(-(-zx) * .26, -.8, .8), ny = clamp(zy * .26, -.8, .8); const wall = rows[y / T | 0][x / T | 0] === '#'; if (wall) { ny += .32; } N[i * 4] = 128 + nx * 120; N[i * 4 + 1] = 128 + clamp(ny, -1, 1) * 120; N[i * 4 + 2] = E[i]; N[i * 4 + 3] = C[i * 4 + 3]; }
   // alpha premoltiplicato gestito nello shader: qui i pixel d'acqua restano trasparenti
   return { w, h, W, H, C, N };
