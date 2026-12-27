@@ -6,6 +6,7 @@ import { palco } from './scene3.js';
 import './looks20.js';
 import './chars20.js';
 import './maps20.js';
+import '../coreo20.js';
 import * as R from './story20.js';
 import { CARTELLI } from './cartelli.js';
 import { OSSERVA } from './osserva.js';
