@@ -295,3 +295,9 @@ Prima: 100 partite per misura. Dopo: 80. L'oscillazione è di qualche punto, qui
 **Che cosa si è fatto**: due momenti della storia principale, uno del capitolo 4 e uno del 5, visti da chi era lì accanto; circa 700-800 parole ciascuno. Ultima apertura anime e un ritratto. Nessuna battuta esistente è cambiata.
 
 **Limite**: ritmo e leggibilità non provati da una persona su un telefono vero.
+
+## 0.90.0: gente per strada
+
+**Che cosa si è fatto**: passanti che camminano in quattro luoghi della storia principale e tredici scenette fra due di loro, coi fumetti, che cambiano con la storia. Non bloccano il passo e non fermano il gioco. Prova nuova `test/folla.cjs`: posti raggiungibili, nessun doppione, nessuno dentro i muri, ogni battuta sentita una volta sola, aggiornamento più lungo sotto i 10 millesimi sulla macchina di prova.
+
+**Limiti**: non cambiano con l'ora, perché le città hanno una luce sola. Fluidità non misurata su un telefono vero.

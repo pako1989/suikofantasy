@@ -88,7 +88,8 @@ Scegliere la prima voce aperta, farla, giocarla e guardarla su schermo da telefo
 - 0.87.0: Carta bianca, storia nuova d'avventura con la mappa da disegnare; apertura anime de Il paese che dimentica.
 - 0.88.0: nove volti di Carta bianca, aperture anime di Carta bianca e di Pronto, chi parla?.
 - 0.89.0: due scene riviste nuove (capitoli 4 e 5), ultima apertura anime.
-- Poi, in quest'ordine: città più vive secondo l'ora e la storia; scontri più spettacolari contro i capi; storia nuova di guerra e famiglia; storia nuova malinconica; lettere fra compagni.
+- 0.90.0: gente per strada, passanti e scenette in quattro luoghi.
+- Poi, in quest'ordine: scontri più spettacolari contro i capi; storia nuova di guerra e famiglia; storia nuova malinconica; lettere fra compagni.
 
 ## Piano dell'autore (27 dicembre 2026)
 
