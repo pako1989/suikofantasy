@@ -36,6 +36,7 @@ import './data/incarichi.js';
 import './data/case2.js';
 import './data/pesca.js';
 import './data/pagine.js';
+import './data/libri.js';
 import './data/scene6.js';
 import './data/scene7.js';
 import './data/scene8.js';
