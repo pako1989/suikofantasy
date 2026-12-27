@@ -3,7 +3,7 @@ import { VERSION, DATE } from './version.js';
 import { novitaVersioni, daLeggere, tuttoLetto } from './novita.js';
 import { avvia, nuova, aggiorna } from './rete.js';
 import { Renderer } from './gl.js';
-import { buildAtlas } from './assets.js';
+import { buildAtlas, creatura } from './assets.js';
 import { charFrame, CHAR_AX, CHAR_AY } from './art/characters.js';
 import { Stage } from './scene.js';
 import { World } from './world.js';
@@ -109,13 +109,13 @@ g.grafica = async () => {
 };
 // Personaggi classici o in stile anime: si disegnano man mano che compaiono
 g.figure = async () => {
-  const A = g.atlas, H = A.sh, classici = n => { const [k, f] = n.split(':'), L = f && LOOKS[k], p = L && charFrame(L, f); return p ? { p, ax: CHAR_AX, ay: CHAR_AY, k: 1 } : null; }; if (opts.figure) try { const { animeFrame, ANIME_AX, ANIME_AY, H2 } = await import('./art/anime.js'); A.seconda(n => { const [k, f] = n.split(':'), L = f && LOOKS[k]; return L ? { p: animeFrame(L, f), ax: ANIME_AX, ay: ANIME_AY, k: H2 } : null; }); } catch (e) { console.error(e); opts.figure = 0; } if (!opts.figure) A.seconda(classici);
+  const A = g.atlas, H = A.sh, classici = n => { const [k, f] = n.split(':'), L = f && LOOKS[k], p = L && charFrame(L, f); return p ? { p, ax: CHAR_AX, ay: CHAR_AY, k: 1 } : creatura(n); }; if (opts.figure) try { const { animeFrame, ANIME_AX, ANIME_AY, H2 } = await import('./art/anime.js'); A.seconda(n => { const [k, f] = n.split(':'), L = f && LOOKS[k]; return L ? { p: animeFrame(L, f), ax: ANIME_AX, ay: ANIME_AY, k: H2 } : creatura(n); }); } catch (e) { console.error(e); opts.figure = 0; } if (!opts.figure) A.seconda(classici);
   A.sali = (x, y, w, h) => g.r.m3 ? g.m3.parteTrama(x, y, w, h) : g.r.parteTex(A.tex, x, y, w, h, A.s, A.c, A.n); if (A.sh !== H) { g.r.freeTex(A.tex); A.tex = g.r.makeTex(A.s, A.sh, A.c, A.n); g.m3?.rifaiTrame(); }
 };
 g.fade = (v, ms = 400) => { const f = g.r.post.fade, a = f[3]; if (!ms || auto.on) { f[3] = v; return Promise.resolve(); } return new Promise(res => { g.fd?.res(); g.fd = { a, v, t: 0, d: ms / 1000, res }; }); };
 g.flash = (v = .8) => { const t = performance.now(); if (t - (g.lampoT || -1e4) < 350) return; g.lampoT = t; g.r.post.flash = Math.max(g.r.post.flash || 0, v * opts.lampi); }; // mai più di tre lampi al secondo
 g.foeSprite = f => { const e = ENEMIES[FIGHTS[f].foes[0][0]]; return e.spr ? { cre: e.spr, fly: e.fly } : { look: e.look }; };
-g.creIcon = k => { if (g.icons[k]) return g.icons[k]; const e = g.atlas.get(k + ':idle'), c = document.createElement('canvas'), n = Math.max(e.w, e.h); c.width = c.height = n; const x = c.getContext('2d'), im = x.createImageData(e.w, e.h), A = g.atlas; for (let y = 0; y < e.h; y++) im.data.set(A.c.subarray(((e.y + y) * A.s + e.x) * 4, ((e.y + y) * A.s + e.x + e.w) * 4), y * e.w * 4); x.putImageData(im, (n - e.w) >> 1, (n - e.h) >> 1); return g.icons[k] = c.toDataURL(); };
+g.creIcon = k => { if (g.icons[k]) return g.icons[k]; const e = g.atlas.vivo(k + ':idle'), c = document.createElement('canvas'), n = Math.max(e.w, e.h); c.width = c.height = n; const x = c.getContext('2d'), im = x.createImageData(e.w, e.h), A = g.atlas; for (let y = 0; y < e.h; y++) im.data.set(A.c.subarray(((e.y + y) * A.s + e.x) * 4, ((e.y + y) * A.s + e.x + e.w) * 4), y * e.w * 4); x.putImageData(im, (n - e.w) >> 1, (n - e.h) >> 1); return g.icons[k] = c.toDataURL(); };
 g.keep = () => { const h = g.world.hero; S.x = h.x / T - .5; S.y = h.y / T - .8; S.dir = h.dir === 'side' ? h.flip ? 'left' : 'right' : h.dir; };
 // Salvataggio automatico sul posto, quando si è liberi di muoversi: dopo ogni azione, dopo gli scontri e quando l'app passa in secondo piano
 g.fissa = () => { if (auto.on || g.mode !== 'world' || !g.world.hero || g.world.lock && !g.inMenu) return; g.keep(); save('auto'); };

@@ -52,7 +52,7 @@ const siedi = async C => {
 };
 const T = k => C => D(C, COSE37[k]()), NOTE = { posto: ['Siediti', siedi], lavatrice: ['Guarda', favore('cacciavite')], pozza: ['Guarda', T('pozza')], registro: ['Leggi', T('registro')], pressa: ['Guarda', T('pressa')], piatto: ['Guarda', T('piatto')], scatola: ['Guarda', favore('scatola')], teloLt: ['Guarda', favore('telo')], cuccia: ['Guarda', T('piatto')] };
 const una = { npcs: STORY.npcs, dress: STORY.dress, music: STORY.music, env: STORY.env, noFoes: STORY.noFoes, exit: STORY.exit };
-STORY.npcs = m => qui() ? muto ? [] : [{ look: 'genoLt', x: 21, y: 13.4, dir: 'left', talk: R.geno }] : una.npcs(m);
+STORY.npcs = m => qui() ? muto ? [] : [{ look: 'genoLt', x: 22.2, y: 13.2, dir: 'left', talk: R.geno }] : una.npcs(m);
 STORY.music = m => qui() ? 'ninna' : una.music?.(m); STORY.env = m => qui() ? null : una.env?.(m); STORY.noFoes = m => qui() ? muto : una.noFoes(m); STORY.exit = (m, to) => qui() ? null : una.exit?.(m, to);
 STORY.dress = (m, W) => {
   if (qui() && !muto) { if (fattoLt('telo')) telo(W); for (const [id, [l, run]] of Object.entries(NOTE)) { const p = W.stage.prop(id); if (p) p.act = { l, run }; } }

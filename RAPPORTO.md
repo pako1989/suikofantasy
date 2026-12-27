@@ -367,3 +367,10 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Dodici schemi nuovi, cercati da un programma e risolti dai risolutori del gioco: il numero minimo di mosse o di specchi scritto a schermo è calcolato, non stimato.
 - Corretta la scritta degli specchi quando le pietre sono tre.
 - Se piacciano e se siano della difficoltà giusta può dirlo solo chi li gioca.
+
+## 0.98.0: Trenta sere
+
+- Storia breve, circa 2600 parole a partita (le altre storie arrivano a 6000-8000): è voluto, ma è la più corta fra quelle nuove.
+- Capo misurato in automatico, 40 partite: vinto sempre a Normale; a Difficile 48%, oppure 80% per chi ha tenuto il ricordo che serve.
+- Due ritratti e l'apertura sono provvisori.
+- Dal primo salvataggio alla fine ce n'è uno solo a metà: chi chiude prima ricomincia dalle prime sere.
