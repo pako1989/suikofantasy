@@ -27,7 +27,7 @@ const { chromium } = require('playwright'), foto = process.argv[2] === 'foto' &&
     await p.evaluate(async () => {
       const { g, S } = window.G, st = await import('/src/state.js'), { ITEMS } = await import('/src/data/chars.js'), { VENTI } = await import('/src/data/story5.js'), { BESTIE } = await import('/src/data/bestiario.js'), { LIBRI } = await import('/src/data/libri.js'), { PESCI } = await import('/src/data/pesca.js'), ids = L => Array.isArray(L) ? L.map(v => v.id) : Object.keys(L);
       st.newGame(); for (const k of ['aren', ...VENTI]) if (!S.roster[k]) st.addMember(k, 24); S.party = ['aren', 'nives', 'brando', 'latta']; for (const k in ITEMS) S.items[k] = 3; for (let i = 1; i <= 5; i++) S.flags['cap' + i] = S.flags['fine' + i] = 1;
-      S.bestie = Object.fromEntries(ids(BESTIE).map(k => [k, 5])); S.libri = ids(LIBRI); S.pesci = Object.fromEntries(ids(PESCI).map(k => [k, 42])); S.gold = 99999; S.obj = 'Un obiettivo piuttosto lungo, che va a capo e continua ancora un poco'; g.mode = 'world'; g.world.enter('rocca', 21, 19, 'down', true); (await import('/src/menu.js')).openMenu(g);
+      S.bestie = Object.fromEntries(ids(BESTIE).map(k => [k, 5])); S.libri = ids(LIBRI); S.flags.po = { t: ['l1', 'l2', 'l3', 'l4'], r: ['l1'], a: {} }; S.pesci = Object.fromEntries(ids(PESCI).map(k => [k, 42])); S.gold = 99999; S.obj = 'Un obiettivo piuttosto lungo, che va a capo e continua ancora un poco'; g.mode = 'world'; g.world.enter('rocca', 21, 19, 'down', true); (await import('/src/menu.js')).openMenu(g);
     });
     for (let i = 0; i < 7; i++) {
       const t = await tocca('#menu nav button', i); await vedi(t); const s = i === 4 ? 6 : 0;

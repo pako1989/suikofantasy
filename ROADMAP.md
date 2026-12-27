@@ -79,8 +79,8 @@ Scegliere la prima voce aperta, farla, giocarla e guardarla su schermo da telefo
 2. Incarichi che lasciano traccia. Fatto (0.68.0).
 3. Legami che crescono viaggiando: combo, scontri fianco a fianco, conversazioni; amicizie, rivalità, riconciliazioni. Fatto (0.69.0).
 4. Obiettivi tattici in alcuni scontri della storia principale. Fatto (0.69.0).
-5. Il filo sentimentale: può sbocciare secondo le scelte.
-6. Un mistero facoltativo sparso nel mondo, con aiuti graduali.
+5. Il filo sentimentale: può sbocciare secondo le scelte. Fatto (0.70.0).
+6. Un mistero facoltativo sparso nel mondo, con aiuti graduali. Fatto (0.70.0).
 7. Rimandi e camei fra le storie, aperture illustrate per le altre storie.
 8. «Due fratelli, due bandiere»: storia nuova, con campo di battaglia largo.
 

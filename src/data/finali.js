@@ -98,7 +98,7 @@ async function silenzio(C) {
     @fermi aren ione
     ione t| Era il destro.
     aren t| Era il destro.
-    ione f| Me lo tengo.
+    ione f| Me lo tengo.${S.flags.amore ? '\n    ione t| E anche quell\'altra cosa, quella del ponte. Quella la tengo più stretta.\n    aren t| Ti amo.\n    ione f| L\'ho detto prima io.' : ''}
     @pose aren cast
     | Aren chiude gli occhi. Poi chiude la mano. Il filo fa un suono piccolo, come una corda di violino a casa di qualcun altro.`);
   C.filo(); C.flash(); C.sfx('smash'); C.music(null); C.vanish('ione'); await C.wait(1200); C.pose('aren', null); await D(C, `| E poi, per la prima volta da milleduecento anni, silenzio.`); await C.fade(1, 1600); torna(C); C.heal(); await palco(C, 'dopoSilenzio'); C.music('triste'); await C.fade(0, 1600);
@@ -238,7 +238,7 @@ async function venti(C) {
     ione t| Quando ci incontriamo... io come faccio a sapere che sei tu?
     aren f| Ti pesto un piede.
     ione f| Il destro.
-    aren f| Il destro.
+    aren f| Il destro.${S.flags.amore ? '\n    ione t| E se mi scordo anche che ti amo?\n    aren f| Allora me lo ridici. Di nuovo per prima.' : ''}
     @passo ione aren 1
     | Lei gli stringe la sciarpa. Due giri. Poi nessuno dei due si ricorda più perché sta piangendo.`); C.post('wave', .8); await C.fade(1, 2200); C.post('wave', 0); C.heal();
   await palco(C, 'epilogoV'); C.music('villaggio'); await C.fade(0, 1600); await D(C, `| Primavera. Ponteluce ha un ponte nuovo. È storto. Nessuno si ricorda chi ha insistito, ma erano in molti.
@@ -266,7 +266,7 @@ async function venti(C) {
     | Nessuno dei due si sposta. Dietro, un carro aspetta. Il carrettiere, chissà perché, non dice niente.
     ione n| Ci conosciamo?
     aren n| Ancora no.
-    ione f| È strano. Mi sembra che tu sia in ritardo.`);
+    ione f| È strano. Mi sembra che tu sia in ritardo.${S.flags.amore ? '\n    | Lui si accorge che le sta ancora tenendo la mano. Lei se n\'era accorta prima. Non la toglie nessuno dei due.' : ''}`);
   await D(C, `@> walk ilaria 23.8 17.3 66
     | Una donna in divisa blu attraversa il ponte con il passo di chi ha un posto dove andare. Ha la treccia storta. Passa accanto ai due ragazzi. Fa altri tre passi. Si ferma.
     @walk ilaria 23.8 17.3 66
