@@ -53,3 +53,17 @@ Un resoconto per ogni fase del piano del 27 dicembre 2026. Senza spoiler.
 **Salvataggi**: compatibili. Nelle partite vecchie valgono le scelte già registrate.
 
 **Limiti**: «Il mondo dopo» non sa ancora di questo sentimento.
+
+## Fase 7: aperture illustrate, rimandi e camei (0.71.0)
+
+**Fatto**
+- Quindici aperture: un quadro animato e poche righe prima del titolo di ogni storia che si apre dal menu. Si salta con un tocco. Il seguito e le due storie da leggere dopo restano com'erano.
+- Quattordici oggetti che parlano di un'altra storia e tre persone di passaggio. Facoltativi, senza premi e senza anticipazioni.
+
+**Problema trovato e risolto**: nei quadri a pixel (quelli che si vedono se le illustrazioni sono spente o non arrivano) le persone mancavano dalla 0.44.0. Ora ci sono, anche in stile anime, e la prova lo controlla.
+
+**File**: `src/data/aperture.js`, `src/data/camei.js` (nuovi), `src/quadri.js`, `src/data/storie.js`, `src/main.js`.
+
+**Prove**: `test/aperture.cjs` (tutte le figure di tutti i quadri nei due orientamenti, ogni rimando raggiunto a piedi, avvio vero dal titolo).
+
+**Salvataggi**: nessun dato nuovo.

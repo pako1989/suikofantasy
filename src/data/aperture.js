@@ -1,0 +1,130 @@
+// Le aperture illustrate delle altre storie: un quadro e poche righe, prima del titolo. Si aggiungono a RACCONTI e SCENE; il nome è 'a_' più quello della storia.
+// Non anticipano la storia che aprono, né quella principale. Stesse regole di racconti.js: strati dal più lontano, `vivo` li anima.
+import { noise, rng } from '../util.js';
+import { RACCONTI, SCENE } from './racconti.js';
+const cose = (q, L, o) => { for (const [n, x, y, s, f] of L) q.metti('o:' + n, q.cx + x, q.O + y, { s, f, ...o }); };
+const chi = (q, L, o = {}) => { for (const [n, x, y, fr = 'down0', f] of L) q.metti(n + ':' + fr, q.cx + x, q.O + y, { f, ...o }); };
+const acqua = (q, y0, a, b, k = .56) => { const x = q.x; for (let y = Math.round(q.O + y0); y < q.H; y++) for (let X = 0; X < q.W; X++) { x.fillStyle = noise(X / 16, y / 2.4) > k ? b : a; x.fillRect(X, y, 1, 1); } };
+const parete = (q, a, b, c) => { const x = q.x; q.riq(0, 0, q.W, q.O, a); for (let X = 0; X < q.W; X += 22) { x.fillStyle = b; x.fillRect(X, 0, 11, q.O); } q.riq(0, q.O - 26, q.W, 26, c).riq(0, q.O - 27, q.W, 1, b); };
+const tetti = (q, seme, base, alto, col, luce, n = 30) => { const r = rng(seme); for (let X = -6; X < q.W + 10;) { const w = 14 + r() * 16, h = base + r() * alto; q.riq(X, q.O - h, w, h + 30, col); for (let i = 0; i < w / 2; i++) q.riq(X + i - 1, q.O - h - i * .7, w - i * 2 + 2, 1, col); if (r() > .5) q.riq(X + w * .7, q.O - h - 11, 3, 12, col); X += w - 1; } q.luci(0, q.O - base, q.W, base, n, luce, seme); };
+const A = (id, t, musica, scena, ...righe) => { RACCONTI['a_' + id] = { t, se: 'mai', musica, quadri: [['a_' + id, ...righe]] }; SCENE['a_' + id] = scena; };
+
+A('zaira', 'Il colpo di Zaira', 'lama', { strati: [
+  [.05, q => q.cielo([0, '#120a2e'], [.6, '#3a1f5e'], [1, '#a8527a']).stelle(90).disco(q.cx + 44, q.O * .26, 15, '#fbeac0')],
+  [.3, q => tetti(q, 7, 40, 34, '#2a1a4c', '#ffcf70', 40)],
+  [.6, q => tetti(q, 12, 16, 26, '#1c1238', '#ffb85a', 26)],
+  [.95, q => { q.riq(0, q.O + 6, q.W, q.H, '#140c28').riq(0, q.O + 5, q.W, 2, '#5a3c7a'); for (let i = 0; i * 12 < q.W; i++) q.riq(i * 12, q.O + 10 + (i % 2) * 5, 10, 4, '#221540'); chi(q, [['zaira', -18, 8, 'side1']], { s: 1.15 }); cose(q, [['lampioneV', 78, 40, 1.1]], { t: '#140c28', k: .4 }); }],
+], vivo: { 1: (v, t) => { for (let i = 0; i < 7; i++) { const k = (t * .09 + i / 7) % 1, a = i * 2.4; v.riq(v.cx - 70 + i * 22 + Math.cos(a) * k * 16, v.O - 92 - k * 22 + k * k * 30, 2, 2, ['#ffd070', '#ff7aa0', '#8ad0ff'][i % 3], 1 - k); } }, 3: (v, t) => v.part('luce', 18, t, '#ffd890', { y0: v.O - 60, y1: v.O }) } },
+'Ad Altariva, per Carnevale, si balla sei notti di fila. I tetti restano vuoti.', 'È una città molto educata. Le porte si chiudono piano, i debiti si chiamano ospiti, e i ladri entrano dalla finestra per non disturbare.');
+
+A('nord', 'L\'ultimo treno per il Nord', 'brina', { strati: [
+  [.05, q => q.cielo([0, '#0a1230'], [.6, '#24386a'], [1, '#6a86b0']).stelle(70)],
+  [.25, q => q.monti(5, 40, 60, 42, '#3a5080', '#dfeafa', 9)],
+  [.55, q => { q.colli(9, 6, 14, 30, '#8ea6cc', '#eaf2fc', 3); cose(q, [['pinoN', -92, 4, .6], ['pinoN2', -70, 2, .5], ['pinoN', 88, 4, .65], ['pinoN3', 66, 0, .45]], { t: '#32487a', k: .45 }); }],
+  [.9, q => { q.terra('#b4c6e2', '#dce8f7'); q.riq(0, q.O + 24, q.W, 3, '#4a4658').riq(0, q.O + 23, q.W, 1, '#c8d0e0'); for (let i = 0; i * 9 < q.W; i++) q.riq(i * 9, q.O + 26, 5, 3, '#5a4a4a'); cose(q, [['locoT', 52, 26, .62], ['vagoneT', -26, 26, .62]]); chi(q, [['emma', -4, 58, 'up0']], { s: 1.1 }); }],
+], vivo: { 3: (v, t) => { v.fumo(v.cx + 66, v.O - 18, t, '#d8dcea', 80, 1.1); v.alone(v.cx - 26, v.O + 8, 40, '#ffc060', .35); v.part('neve', 150, t, '#ffffff'); } } },
+'La linea del Nord ha molti chilometri di binari e un solo treno. D\'inverno è l\'unica cosa scura in tutto quel bianco.', 'Chi lo prende l\'ultima notte dell\'anno ha sempre un motivo. Di solito non è quello che dice.');
+
+A('rotta', 'Rotta Malanotte', 'malanotte', { strati: [
+  [.05, q => q.cielo([0, '#1a1440'], [.5, '#5a3a78'], [.85, '#d87a70'], [1, '#ffc890']).stelle(50, '#fff', .4).disco(q.cx - 46, q.O - 34, 16, '#ffe6b0').alone(q.cx - 46, q.O - 34, 80, '#ffb070', .45)],
+  [.3, q => q.nubi(4, q.O * .55, q.O, '#c8788a', .42, .8)],
+  [.6, q => { cose(q, [q.W > q.H ? ['naveM', 18, -10, .55] : ['naveM', 18, -22, .8]]); q.nubi(9, q.O - 26, q.O + 50, '#7a5a92', .4, .95); }],
+  [1, q => q.nubi(15, q.O + 24, q.H, '#3a2c5e', .3, 1)],
+], vivo: { 2: (v, t) => v.part('luce', 26, t, '#ffe0a8', { y0: v.O - 90, y1: v.O }) } },
+'Sopra le nuvole il tempo è sempre bello. Il problema è arrivarci. E poi scendere.', 'Di quelle rotte non esistono carte sicure. Esistono i racconti dei capitani, che è peggio, ma almeno si beve qualcosa.');
+
+A('corone', 'Il Crepuscolo delle Corone', 'triste', { strati: [
+  [.05, q => q.cielo([0, '#26122c'], [.45, '#6e2a3c'], [.8, '#c85a3c'], [1, '#f0a860']).nubi(5, 4, q.O * .55, '#8a3a48', .5, .7)],
+  [.25, q => { q.colli(6, 18, 10, 40, '#5a2438'); for (const [x, h, w] of [[-34, 74, 9], [0, 98, 12], [34, 70, 9]]) { q.riq(q.cx + x - w / 2, q.O - h, w, h, '#4a1c34'); for (let i = 0; i < w; i++) q.riq(q.cx + x - w / 2 + i / 2, q.O - h - i, w - i, 1, '#4a1c34'); q.riq(q.cx + x - 1, q.O - h + 12, 2, 4, '#ffd080'); } tetti(q, 21, 12, 24, '#4a1c34', '#ffc070', 16); }],
+  [.6, q => { q.colli(2, 2, 8, 30, '#381428', '#8a3a3c'); for (let i = 0; i < 9; i++) q.metti('o:carrello', q.cx - 104 + i * 25, q.O + 4 + (i % 2) * 2, { s: .5, f: 1, t: '#2a0e20', k: .75 }); }],
+  [1, q => { q.terra('#33182a', '#42203a'); cose(q, [['stendardoB', -80, 34, 1], ['macerie', 84, 40, 1]], { t: '#2a0e20', k: .5 }); chi(q, [['aethel', 2, 48, 'up0']], { s: 1.15 }); }],
+], vivo: { 1: (v, t) => { v.fumo(v.cx - 60, v.O - 34, t, '#3a1c30', 80, 1.2); v.fumo(v.cx + 62, v.O - 30, t + 7, '#3a1c30', 90); }, 3: (v, t) => v.part('brace', 34, t, '#ffb070', { a: .7 }) } },
+'Solenza ha avuto nove imperatori con lo stesso nome, e tre corone. Una per le feste, una per i lutti, e una che nessuno ha mai visto portare.', 'Un impero non finisce con una battaglia. Finisce quando la gente, uscendo, si porta via anche le maniglie.');
+
+A('borgo', 'Sette giorni a Borgo Sale', 'porto', { strati: [
+  [.05, q => q.cielo([0, '#6aa8cc'], [.6, '#a8d4e0'], [1, '#f6ecd4']).nubi(8, 8, q.O * .5, '#ffffff', .54, .8)],
+  [.3, q => { acqua(q, -10, '#5a9ab8', '#8cc4d4'); q.riq(0, q.O - 11, q.W, 1, '#d8f0f0'); }],
+  [.55, q => { q.colli(4, -8, 9, 40, '#c8b890', '#e8dcb8', 2); cose(q, [['casa', -86, 2, .5], ['casa2', -58, 0, .42], ['casa3', 88, 2, .5], ['casa', 62, -1, .4]]); }],
+  [.9, q => { for (let y = 8; y < q.H - q.O; y += 13) for (let X = -((y * 7) % 34); X < q.W; X += 36) q.riq(X, q.O + y, 33, 11, (X + y) % 3 ? '#cfe4e6' : '#f2ece0').riq(X, q.O + y, 33, 1, '#ffffff', .7); q.riq(0, q.O + 4, q.W, 4, '#b09a70'); chi(q, [['tore', -8, 44, 'side1']], { s: 1.1 }); for (const [x, y] of [[-62, 40], [50, 34], [76, 62]]) for (let i = 0; i < 12; i++) q.riq(q.cx + x - i, q.O + y - 12 + i, i * 2, 1, '#ffffff'); }],
+], vivo: { 1: (v, t) => { for (let i = 0; i < 4; i++) { const X = v.cx - 90 + ((t * 9 + i * 57) % 190), Y = v.O - 78 + Math.sin(t + i * 2) * 7 + i * 6, a = Math.sin(t * 6 + i) > 0 ? 1 : 0; v.riq(X - 3, Y - a, 3, 1, '#ffffff'); v.riq(X, Y, 1, 1, '#ffffff'); v.riq(X + 1, Y - a, 3, 1, '#ffffff'); } } } },
+'A Borgo Sale vivono sessanta persone. Fanno il sale, che serve a conservare le cose. Le conservano tutte, specialmente i torti.', 'Per andare d\'accordo hanno trovato un sistema: non parlarsi. Funziona da anni. Lo dice il silenzio.');
+
+A('torneo', 'Il torneo delle lame spuntate', 'festa', { strati: [
+  [.05, q => q.cielo([0, '#3f8ac8'], [.7, '#a4d2ec'], [1, '#fdf0cc']).nubi(3, 6, q.O * .45, '#ffffff', .55, .8)],
+  [.25, q => q.monti(8, 24, 32, 40, '#7aa08a', '#a8c8a0', 3)],
+  [.5, q => { const x = q.x; for (let X = 0; X < q.W; X++) { const d = (X - q.cx) / 92, h = Math.sqrt(Math.max(0, 1 - d * d)) * 20 + 32; if (Math.abs(d) < 1) { x.fillStyle = '#c8a878'; x.fillRect(X, q.O - h, 1, h + 8); x.fillStyle = '#e8cc9c'; x.fillRect(X, q.O - h, 1, 3); if (X % 11 < 5) { x.fillStyle = '#6a4a3c'; x.fillRect(X, q.O - h * .55, 1, 12); } } } for (let i = -3; i <= 3; i++) { const X = q.cx + i * 26, h = Math.sqrt(1 - (i * 26 / 92) ** 2) * 20 + 32; q.riq(X, q.O - h - 18, 1, 18, '#5a4038').riq(X + 1, q.O - h - 18, 9, 6, ['#d8483c', '#f0c040', '#3c70c0'][(i + 3) % 3]); } }],
+  [.9, q => { q.terra('#7aa050', '#94b862'); cose(q, [['tendaR', -78, 16, .9], ['tenda', 80, 18, .9, 1], ['bancarella', -40, 26, .8]]); chi(q, [['dodo', 40, 42, 'side0', 1], ['osvaldo', 22, 36, 'down0'], ['bruna', -2, 46, 'up0']]); }],
+], vivo: { 3: (v, t) => { for (let i = 0; i < 22; i++) v.riq((i * 37 + t * 9 + Math.sin(t + i) * 8) % v.W, (i * 53 + t * 16) % v.H, 2, 2, ['#e85a4a', '#ffd04a', '#5a9ae0', '#ffffff'][i % 4], .85); } } },
+'Una volta, a Montelama, il torneo si faceva con le lame affilate. Vinceva sempre il becchino.', 'Poi qualcuno propose di spuntarle. Fu l\'idea migliore del secolo. Non si sa di chi: non ha mai vinto.');
+
+A('mostro', 'Il mostro di Nives', 'villaggio', { strati: [
+  [.05, q => q.cielo([0, '#1c2a44'], [.6, '#3c5a6c'], [1, '#8aa494']).stelle(30)],
+  [.25, q => q.monti(11, 56, 66, 38, '#2c4454', '#5a7a80', 3)],
+  [.55, q => { q.colli(5, 10, 30, 26, '#1e3438', '#34524c'); const r = rng(8); for (let i = 0; i < 26; i++) q.metti('o:pino', r() * q.W, q.O - 4 + r() * 10, { s: .4 + r() * .3, t: '#142628', k: .7 }); }],
+  [.9, q => { q.terra('#2c4030', '#3a5240'); cose(q, [['casa', -66, 18, .95], ['casa2', 68, 16, .9], ['staccionata', 24, 34, .9], ['pozzo', -22, 26, .8]], { t: '#1c2c34', k: .38 }); q.riq(q.cx - 74, q.O + 2, 4, 5, '#ffd080'); chi(q, [['nivesG', 6, 56, 'up0']], { s: 1.15 }); }],
+], vivo: { 2: (v, t) => { const a = (t * .35) % 1 > .12 ? .9 : 0; v.riq(v.cx + 18, v.O - 26, 2, 2, '#ffd860', a); v.riq(v.cx + 27, v.O - 26, 2, 2, '#ffd860', a); }, 3: (v, t) => { v.alone(v.cx - 72, v.O + 4, 24, '#ffb050', .35); v.part('neve', 34, t * .35, '#b8ccc8', { a: .4 }); } } },
+'In montagna, quando succede una cosa brutta, si cerca un mostro. È più comodo che cercare una causa: il mostro, almeno, ha una tana.', 'Per le cause ci vuole un medico. Il più vicino, a Valcupa, sta a due giorni di mulo. E il mulo non ha fretta.');
+
+A('fantasmi', 'La banda dei fantasmi', 'teatro', { strati: [
+  [.05, q => q.cielo([0, '#1a1c30'], [.6, '#3c3a54'], [1, '#7a6a78']).disco(q.cx - 40, q.O * .24, 12, '#e8e4cc').nubi(7, 4, q.O * .7, '#2c2c44', .48, .8)],
+  [.3, q => tetti(q, 31, 44, 40, '#2c2a42', '#ffc060', 22)],
+  [.6, q => tetti(q, 17, 14, 30, '#201e34', '#ffd080', 20)],
+  [.95, q => { q.riq(0, q.O + 4, q.W, q.H, '#2a2838'); for (let y = 0; y < 14; y++) for (let i = 0; i * 14 < q.W + 14; i++) q.riq(i * 14 - (y % 2) * 7, q.O + 6 + y * 9, 12, 7, (i * 5 + y * 3) % 4 ? '#34324a' : '#3c3a54'); cose(q, [['lampione', 58, 30, 1.1], ['bachecaR', -74, 26, .9]]); chi(q, [['nilde', -6, 40, 'side1'], ['ademaro', -30, 42, 'side0']], { s: 1.05 }); }],
+], vivo: { 1: (v, t) => { v.fumo(v.cx + 40, v.O - 82, t, '#6a6680', 60); v.fumo(v.cx - 56, v.O - 78, t + 5, '#6a6680', 60); }, 2: (v, t) => { for (const [x, y, s] of [[-58, -30, 0], [18, -46, 2], [82, -26, 4]]) { const Y = v.O + y + Math.sin(t * .8 + s) * 5, a = .3 + Math.sin(t * .6 + s) * .18; v.alone(v.cx + x, Y, 16, '#a8e0ff', a); v.riq(v.cx + x - 3, Y - 6, 7, 11, '#d8f4ff', a); v.riq(v.cx + x - 2, Y - 3, 1, 2, '#203040', a * 2); v.riq(v.cx + x + 2, Y - 3, 1, 2, '#203040', a * 2); } }, 3: (v, t) => v.alone(v.cx + 58, v.O - 16, 36 + Math.sin(t * 8), '#ffc060', .45) } },
+'A Fumogrigio ci sono più camini che persone. E, a sentire le portinaie, più inquilini che contratti.', 'Quelli in più non pagano l\'affitto, non sporcano e non fanno rumore prima di mezzanotte. In molti palazzi sono i preferiti.');
+
+A('ricordi', 'Ladri di ricordi', 'ninna', { corsa: 20, strati: [
+  [.04, q => q.cielo([0, '#141238'], [.55, '#3c3478'], [1, '#c090b8']).stelle(150, '#fff', .9)],
+  [.2, q => { q.disco(q.cx + 30, q.O * .34, 24, '#fff0c8').disco(q.cx + 40, q.O * .3, 21, '#2c2866'); }],
+  [.55, q => { q.nubi(4, q.O - 40, q.O + 40, '#a890d0', .4, .9); cose(q, [['cuscinoW', -66, -46, .9], ['tazzaW', 74, -30, .9], ['portaW', -14, -8, 1], ['svegliaW', 50, -66, .8]]); }],
+  [.9, q => { q.nubi(12, q.O + 6, q.H, '#7a68b4', .3, .95); cose(q, [['lettoW', 24, 40, 1.1]]); chi(q, [['tilla', -28, 44, 'up0']], { s: 1.1 }); }],
+], vivo: { 1: (v, t) => v.alone(v.cx + 24, v.O * .36, 44 + Math.sin(t) * 3, '#ffe8b0', .4), 3: (v, t) => v.part('luce', 50, t, '#fff0d0') } },
+'A Lungosonno si va a letto presto. Alle nove le finestre sono buie, e per strada si sente russare tutta la via, a tempo.', 'I sogni, quando uno dorme bene, hanno la porta accostata. Per educazione nessuno ci entra. Quasi nessuno.');
+
+A('giallo', 'Consegnare a mezzanotte', 'memoria', { strati: [
+  [.05, q => q.cielo([0, '#0c1030'], [.6, '#28285c'], [1, '#5a4a7a']).stelle(120).disco(q.cx - 50, q.O * .22, 11, '#f4ecd0')],
+  [.3, q => q.nubi(6, q.O - 34, q.O + 30, '#4a4478', .42, .9)],
+  [.6, q => { q.profilo(X => Math.max(-40, 34 - Math.abs(X - 14) * .55 - noise(X / 6, 3) * 8), '#1c1a38', '#3c3a68'); const X = q.cx + 14, Y = q.O - 32; q.riq(X - 30, Y - 30, 60, 32, '#2c2850').riq(X - 33, Y - 33, 66, 4, '#4a4478').riq(X - 8, Y - 50, 16, 22, '#2c2850'); for (let i = 0; i < 10; i++) q.riq(X - 10 + i, Y - 51 - i, 20 - i * 2, 1, '#4a4478'); for (let i = 0; i < 6; i++) q.riq(X - 25 + i * 9, Y - 20, 4, 8, i === 2 ? '#141230' : '#ffd070'); q.disco(X, Y - 40, 5, '#fff0c0').riq(X, Y - 44, 1, 4, '#402c50').riq(X, Y - 41, 3, 1, '#402c50'); }],
+  [1, q => { q.nubi(15, q.O + 16, q.H, '#2c2a54', .28, 1); cose(q, [['alianteGi', -52, -28, .75]]); }],
+], vivo: { 2: (v, t) => { v.alone(v.cx + 14, v.O - 52, 60, '#ffc870', .3); if ((t % 9) < .16) v.riq(0, 0, v.W, v.H, '#c8d0ff', .3); }, 3: (v, t) => v.part('luce', 14, t, '#ffe8b0', { y0: v.O - 60, y1: v.O }) } },
+'La posta aerea ha tre regole. Non si legge. Non si perde. Non ci si ferma a cena.', 'Le prime due le rispettano tutti.');
+
+A('posta', 'Posta d\'inverno', 'brina', { strati: [
+  [.05, q => q.cielo([0, '#8a9cc4'], [.6, '#c4cee4'], [1, '#f6e4d8'])],
+  [.2, q => q.monti(9, 70, 84, 46, '#8fa4cc', '#ffffff', 14)],
+  [.5, q => { q.colli(3, 22, 36, 34, '#b4c4e2', '#f6faff', 5); const x = q.x; for (let i = 0; i < 60; i++) { const k = i / 60; x.fillStyle = '#8898bc'; x.fillRect(q.cx + Math.sin(k * 11) * (42 - k * 34), q.O + 10 - k * 62, 3 - k * 2, 1); } cose(q, [['capanna', 52, -8, .4], ['pinoN', -78, 4, .55], ['pinoN2', -58, 0, .45]]); }],
+  [.95, q => { q.terra('#ccd8ec', '#e8f0fa'); cose(q, [['cartello', -46, 26, 1], ['pinoN', 96, 24, 1.1], ['ometto', 54, 40, .9]]); chi(q, [['lidiaPo', -6, 52, 'up0'], ['ferminoPo', 16, 50, 'up0']], { s: 1.1 }); }],
+], vivo: { 3: (v, t) => v.part('neve', 80, t * .7, '#ffffff') } },
+'Una lettera, da Fondovalle al passo, ci mette due giorni. Se nevica, quattro. Se si perde, non si sa: nessuno è mai tornato a dirlo.', 'Per questo le lettere perse non sono in ritardo. Sono ancora in viaggio.');
+
+A('recita', 'La regina ha tre battute', 'teatro', { corsa: 22, strati: [
+  [.1, q => { q.cielo([0, '#1a1030'], [1, '#5a3060']).stelle(40); q.riq(0, q.O - 8, q.W, 40, '#2a1838'); }],
+  [.4, q => cose(q, [['torreSp', -40, 4, 1], ['lunaSp', 40, -52, 1], ['abetoSp', 62, 4, 1], ['abetoSp', 84, 6, .9]])],
+  [.7, q => { q.riq(0, q.O + 2, q.W, q.H, '#6a4430'); for (let i = 0; i * 11 < q.W; i++) q.riq(i * 11, q.O + 2, 1, q.H, '#4e3022'); q.alone(q.cx, q.O + 14, 70, '#ffe0a0', .55); cose(q, [['tronoSp', 6, 12, 1]]); chi(q, [['ginepraR', -20, 30, 'down0']], { s: 1.15 }); }],
+  [1.2, q => { const x = q.x; for (let X = 0; X < q.W; X++) { const d = Math.abs(X - q.cx) - 62, p = Math.sin(X * .55) * .5 + .5, h = d > 0 ? q.O + 34 : 20 + Math.cos((X - q.cx) / 9) * 5; x.fillStyle = p > .66 ? '#b03048' : p > .33 ? '#8a2038' : '#641428'; x.fillRect(X, 0, 1, h); x.fillStyle = '#e0b050'; x.fillRect(X, h, 1, 3); } q.riq(0, q.H - 30, q.W, 30, '#140a18'); for (let i = 0; i * 19 < q.W; i++) q.disco(6 + i * 19, q.H - 32 + (i % 3) * 2, 7, '#140a18'); }],
+], vivo: { 2: (v, t) => { v.alone(v.cx - 14, v.O + 16, 60 + Math.sin(t * 7) * 2, '#ffe0a0', .3); v.part('luce', 22, t, '#fff0c8', { y0: 20, y1: v.O }); } } },
+'La Compagnia Bracci ha recitato in ogni piazza del regno. In molte è stata pregata di farlo in un\'altra.', 'Dietro ogni regina c\'è qualcuno che tiene su la torre con la spalla. Di solito non fa l\'inchino, perché la torre cadrebbe.');
+
+A('coperto', 'Un coperto in più', 'ninna', { strati: [
+  [.05, q => q.cielo([0, '#101834'], [.6, '#2c3a58'], [1, '#7a6a6a']).stelle(90).disco(q.cx + 50, q.O * .2, 9, '#f6e8c4')],
+  [.25, q => q.monti(6, 44, 50, 34, '#24304c', '#3c4a68', 2)],
+  [.55, q => { q.colli(8, 12, 20, 30, '#1c2636', '#2c3a48'); const r = rng(14); for (let i = 0; i < 18; i++) q.metti('o:albero', r() * q.W, q.O + r() * 8, { s: .5 + r() * .3, t: '#3a2420', k: .6 }); }],
+  [.95, q => { q.terra('#2c2a2c', '#3c342e'); q.alone(q.cx, q.O + 6, 84, '#ffb050', .5); cose(q, [['casa', 0, 14, 1.5]], { t: '#2a2030', k: .15 }); q.riq(q.cx - 22, q.O - 10, 8, 8, '#ffd880').riq(q.cx + 14, q.O - 10, 8, 8, '#ffd880'); cose(q, [['lumeCu', -44, 26, 1], ['cartello', 50, 28, 1]]); chi(q, [['tessaCu', 6, 56, 'up0']], { s: 1.1 }); }],
+], vivo: { 3: (v, t) => { v.fumo(v.cx + 16, v.O - 66, t, '#c8c0c8', 70); v.alone(v.cx, v.O, 60 + Math.sin(t * 6) * 2, '#ffb050', .25); for (let i = 0; i < 14; i++) v.riq((i * 41 + t * 7 + Math.sin(t + i) * 9) % v.W, (i * 67 + t * 12) % v.H, 2, 1, ['#d8803c', '#b8502c', '#e0b050'][i % 3], .8); } } },
+'Passo Tardivo si chiama così perché ci si arriva sempre quando è già buio. Anche partendo la mattina.', 'C\'è una sola finestra accesa. Chi l\'ha vista di notte racconta che si mangiava benissimo. Poi si gratta un orecchio, e cambia discorso.');
+
+A('testimone', 'La testimone non ricorda niente', 'festa', { strati: [
+  [.05, q => q.cielo([0, '#2c2a5c'], [.5, '#8a5a8c'], [.85, '#f0a088'], [1, '#ffdca8']).stelle(26, '#fff', .3)],
+  [.25, q => q.monti(13, 34, 44, 44, '#6a5488', '#b88aa0', 2)],
+  [.5, q => { acqua(q, -8, '#7a6a98', '#d89c98'); q.riq(0, q.O - 9, q.W, 1, '#ffe4c0'); cose(q, [['barcaTe', 66, 4, .6]]); }],
+  [.9, q => { q.terra('#9a8a7c', '#b0a08c'); cose(q, [['campanileTe', -56, 16, q.W > q.H ? .7 : .9], ['arcoTe', 34, 22, .95], ['tavolataTe', 58, 46, .8], ['capraFTe', -20, 44, 1]]); for (let i = 0; i < 16; i++) { const X = q.cx - 50 + i * 9, Y = q.O - 40 + Math.sin(i / 15 * Math.PI) * 12; q.riq(X, Y, 9, 1, '#6a4a5a').riq(X + 3, Y + 1, 3, 4, ['#f06a6a', '#ffe080', '#ffffff', '#80b0e0'][i % 4]); } }],
+], vivo: { 3: (v, t) => { for (let i = 0; i < 20; i++) v.riq((i * 31 + Math.sin(t * .8 + i) * 12 + v.W) % v.W, (((i * 47 - t * 13) % v.H) + v.H) % v.H, 2, 2, i % 2 ? '#ffd8e0' : '#ffffff', .85); } } },
+'A Calamora i matrimoni durano due giorni. Il primo si festeggia. Il secondo si ricostruisce che cosa è successo il primo.', 'Di solito basta chiedere a Dalia.');
+
+A('carovana', 'La carovana', 'mietitore', { strati: [
+  [.05, q => q.cielo([0, '#3c7cb0'], [.5, '#a8c8c4'], [.85, '#fbdc9c'], [1, '#ffb870']).disco(q.cx + 36, q.O * .5, 17, '#fff4d0').alone(q.cx + 36, q.O * .5, 80, '#ffe0a0', .4)],
+  [.25, q => { q.colli(7, 14, 22, 60, '#d89a5c', '#f4c482', 2); cose(q, [['relittoCv', -58, -6, .55]], { t: '#a86a48', k: .5 }); }],
+  [.55, q => { q.colli(2, 0, 16, 46, '#c88448', '#f0b870', 2); cose(q, [['ancoraCv', 74, 2, .8], ['boaCv', -84, 6, .7]], { t: '#7a4a38', k: .35 }); }],
+  [.95, q => { q.terra('#d09050', '#e4ac68'); q.colli(9, -14, 8, 40, '#d89a58', '#f8cc8c', 2); cose(q, [['tendaCv', 14, 30, 1.1], ['otriCv', 46, 38, .9], ['conchigliaCv', -62, 50, 1]]); chi(q, [['ambraCv', -20, 48, 'side1']], { s: 1.1 }); }],
+], vivo: { 3: (v, t) => { for (let i = 0; i < 40; i++) v.riq((i * 29 + t * (22 + i % 7 * 5)) % v.W, v.O - 6 + (i * 17) % (v.H - v.O), 3, 1, '#ffe4b4', .5); } } },
+'Quando il mare se n\'è andato, a Ultimacqua hanno lasciato il molo dov\'era. Non si sa mai.', 'Ogni tanto qualcuno ci va, la sera, e si siede sul bordo con i piedi nel vuoto. Dice che si sente ancora l\'odore.');

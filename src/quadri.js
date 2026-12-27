@@ -10,9 +10,9 @@ export const atlante = a => { A = a; };
 const tela = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
 // Uno sprite dell'atlante come tela, eventualmente tinto: tinta 'colore', forza 0-1
 export function sprite(n, tinta, k = 1) {
-  const id = n + (tinta ? tinta + k : ''); if (foto.has(id)) return foto.get(id); const e = A.get(n); if (!e) return null;
-  const c = tela(e.w, e.h), x = c.getContext('2d'), im = x.createImageData(e.w, e.h); for (let y = 0; y < e.h; y++) im.data.set(A.c.subarray(((e.y + y) * A.s + e.x) * 4, ((e.y + y) * A.s + e.x + e.w) * 4), y * e.w * 4); x.putImageData(im, 0, 0);
-  if (tinta) { x.globalCompositeOperation = 'source-atop'; x.globalAlpha = k; x.fillStyle = tinta; x.fillRect(0, 0, e.w, e.h); } c.ax = e.ax; c.ay = e.ay; foto.set(id, c); return c;
+  const id = n + (tinta ? tinta + k : ''); if (foto.has(id)) return foto.get(id); const e = A.vivo(n); if (!e) return null; // le persone si disegnano quando servono; in stile anime hanno più punti di un pixel (`c.k`)
+  const w = e.tw || e.w, h = e.th || e.h, c = tela(w, h), x = c.getContext('2d'), im = x.createImageData(w, h); for (let y = 0; y < h; y++) im.data.set(A.c.subarray(((e.y + y) * A.s + e.x) * 4, ((e.y + y) * A.s + e.x + w) * 4), y * w * 4); x.putImageData(im, 0, 0);
+  if (tinta) { x.globalCompositeOperation = 'source-atop'; x.globalAlpha = k; x.fillStyle = tinta; x.fillRect(0, 0, w, h); } c.k = w / e.w; c.ax = e.ax; c.ay = e.ay; foto.set(id, c); return c;
 }
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map(v => v / 16 - .47);
 // Pennello di uno strato: W e H sono quelle della tela, O è la riga di terra, cx il centro
@@ -35,7 +35,7 @@ class Pennello {
   colli(seme, base, amp, passo, col, col2, cresta) { return this.profilo(X => base + amp * noise(X / passo + seme, seme) + 1.5 * noise(X / 5, seme), col, col2, cresta); }
   terra(col, col2, seme = 1) { const { W, H, O, x } = this, a = hex(col), b = hex(col2); for (let y = O; y < H; y++) for (let X = 0; X < W; X++) { const v = noise(X / 11 + seme, y / 4) * .7 + hash2(X, y) * .3, k = 1 - (y - O) / (H - O) * .45; x.fillStyle = css((v > .52 ? b : a).map(q => q * k)); x.fillRect(X, y, 1, 1); } return this; }
   // Sprite con i piedi in (X, Y). o: s scala, t tinta, k forza, f specchiato, a trasparenza
-  metti(n, X, Y, o = {}) { const c = sprite(n, o.t, o.k ?? 1); if (!c) return this; const x = this.x, s = o.s || 1; x.save(); x.globalAlpha = o.a ?? 1; x.translate(Math.round(X), Math.round(Y)); if (o.f) x.scale(-1, 1); x.imageSmoothingEnabled = s !== 1; x.drawImage(c, Math.round(-c.ax * s), Math.round(-c.ay * s), Math.round(c.width * s), Math.round(c.height * s)); x.restore(); return this; }
+  metti(n, X, Y, o = {}) { const c = sprite(n, o.t, o.k ?? 1); if (!c) return this; const x = this.x, s = o.s || 1, w = c.width / c.k, h = c.height / c.k; x.save(); x.globalAlpha = o.a ?? 1; x.translate(Math.round(X), Math.round(Y)); if (o.f) x.scale(-1, 1); x.imageSmoothingEnabled = s !== 1 || c.k !== 1; x.imageSmoothingQuality = 'high'; x.drawImage(c, Math.round(-c.ax * s), Math.round(-c.ay * s), Math.round(w * s), Math.round(h * s)); x.restore(); return this; }
   riq(X, Y, w, h, col, a = 1) { this.x.globalAlpha = a; this.x.fillStyle = col; this.x.fillRect(Math.round(X), Math.round(Y), Math.round(w), Math.round(h)); this.x.globalAlpha = 1; return this; }
   // Finestrelle accese sparse in un rettangolo
   luci(X, Y, w, h, n, col, seme = 1) { const r = rng(seme); for (let i = 0; i < n; i++) this.riq(X + r() * w, Y + r() * h, 1 + (r() > .6), 1 + (r() > .4), col, .6 + r() * .4); return this; }

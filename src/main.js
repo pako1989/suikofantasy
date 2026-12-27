@@ -73,6 +73,7 @@ import './data/scene28.js';
 import './data/scene29.js';
 import { inRicordo, esci, allaccia } from './occhi.js';
 import { inizio } from './data/storie.js';
+import './data/camei.js'; // dopo tutte le storie: aggiunge ai loro abitanti
 import { nuovaPiu, prologoPiu } from './data/plus.js';
 import { S, newGame, addMember, load, peek, save, opts, saveOpts, riprendi, conserva, healAll, DIFF } from './state.js';
 import { Input, initInput } from './input.js';
