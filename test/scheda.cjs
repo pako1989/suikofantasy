@@ -1,0 +1,39 @@
+// Prova della scheda di chi combatte e della barra del menu in basso. Tiene premuto davvero, su tre misure di schermo.
+// Uso: python3 -m http.server 8123 & node test/scheda.cjs [cartella per le schermate]
+const { chromium } = require('playwright');
+(async () => {
+  const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), err = [], dir = process.argv[2];
+  await Promise.all([[412, 860], [320, 568], [780, 360]].map(async ([w, h]) => {
+    const nome = `${w}x${h}`, no = t => err.push(`${nome}: ${t}`), p = await b.newPage({ viewport: { width: w, height: h }, hasTouch: true, isMobile: true }); p.on('pageerror', e => no(e.stack));
+    const foto = n => dir && p.screenshot({ path: `${dir}/${nome}_${n}.png` });
+    await p.route('**/src/main.js*', async r => { const q = await r.fetch(), t = await q.text(), n = t.replace("if (location.hash !== '#prova') { title(); requestAnimationFrame", "{ if (location.hash !== '#prova') title(); requestAnimationFrame"); if (n === t) no('ciclo di gioco non trovato in main.js'); await r.fulfill({ response: q, body: n }); });
+    await p.addInitScript(() => localStorage.setItem('suikofantasy.opzioni', JSON.stringify({ g3: 0, q: 1, vel: 2, anim: 0, auto: 0 }))); await p.goto('http://localhost:8123/#prova'); await p.waitForFunction('window.ok', null, { timeout: 60000 });
+    await p.evaluate(async () => { const { g, S } = window.G, st = await import('/src/state.js'); st.newGame(); for (const k of ['aren', 'nives', 'brando', 'latta']) st.addMember(k, 14); st.healAll(); S.items = { pozione: 5, sale: 2 }; S.flags.nota_intenti = S.flags.nota_auto = S.flags.nota_scheda = 1; g.mode = 'world'; g.world.enter('ponteluce', 22, 18, 'down', true); });
+    await p.waitForFunction(() => { const c = document.querySelector('#carica'); return !c || getComputedStyle(c).display === 'none' || +getComputedStyle(c).opacity === 0; }, null, { timeout: 30000 }); await p.waitForTimeout(900);
+    // Il menu: in verticale la barra è in basso, ogni pulsante ha la sua icona ed è largo abbastanza per il dito
+    await p.evaluate(async () => { (await import('/src/menu.js')).openMenu(window.G.g); }); await p.waitForTimeout(200); await foto('menu');
+    const m = await p.evaluate(() => { const r = q => document.querySelector(q).getBoundingClientRect(), n = r('#menu nav'), k = r('#menu main'), B = [...document.querySelectorAll('#menu nav button')]; return { sotto: n.top >= k.bottom - 1, fondo: innerHeight - n.bottom, n: B.length, senza: B.filter(x => !x.querySelector('svg')).length, piccoli: B.filter(x => { const q = x.getBoundingClientRect(); return q.width < 44 || q.height < 44; }).length }; });
+    if (h > w && (!m.sotto || m.fondo > 24)) no('la barra del menu non è in basso'); if (h < w && m.sotto) no('in orizzontale la barra non è in alto'); if (m.n !== 8 || m.senza || m.piccoli) no('barra: ' + JSON.stringify(m));
+    await p.locator('#menu nav button', { hasText: 'Oggetti' }).tap(); if (!await p.locator('#menu main', { hasText: 'Unguento' }).count()) no('la barra non cambia scheda'); await p.locator('#menu nav .x').tap(); if (await p.locator('#menu').count()) no('il menu non si chiude');
+    // Lo scontro
+    await p.evaluate(() => { window.G.g.battle('agguato', { story: 1 }); }); const mio = () => p.waitForFunction(() => window.G.g.battleV?.onTap, null, { timeout: 40000 }); await mio();
+    const c = await p.context().newCDPSession(p), premi = async (x, y, ms, dx = 0) => { await c.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] }); if (dx) await c.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x + dx, y }] }); await p.waitForTimeout(ms); await c.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await p.waitForTimeout(150); };
+    const dove = () => p.evaluate(() => { const B = window.G.g.battleV, L = B.core.alive(1).map(u => { const s = B.g.r.toScreen(u.v.x, u.v.y, 12); return { x: s[0], y: s[1], nome: u.name }; }); return L.find(q => document.elementFromPoint(q.x, q.y)?.id === 'gioco') || null; });
+    const aperta = () => p.locator('#scheda').count(), testo = () => p.locator('#scheda').innerText(), stato = () => p.evaluate(() => { const B = window.G.g.battleV; return JSON.stringify([B.core.turn, B.core.units.map(u => [u.pv, u.x, u.y]), !!B.onTap]); });
+    await p.waitForTimeout(700); const q = await dove(); if (!q) no('nessun nemico raggiungibile con il dito'); else {
+      const prima = await stato(); await premi(q.x, q.y, 650); if (!await aperta()) no('tenere premuto non apre la scheda'); else { const t = await testo(); if (!t.includes(q.nome)) no(`scheda di un altro: ${t.slice(0, 40)} invece di ${q.nome}`); if (!/Punto debole/.test(t)) no('manca il punto debole'); await foto('nemico'); await p.locator('#scheda .btn', { hasText: '›' }).tap(); if ((await testo()).includes(q.nome)) no('il pulsante › non cambia scheda'); await p.locator('#scheda .pri').tap(); if (await aperta()) no('non si chiude'); }
+      if (await stato() !== prima) no('guardare la scheda ha cambiato lo scontro'); await premi(q.x, q.y, 700, 40); if (await aperta()) no('si apre anche trascinando');
+    }
+    // Dal volto nell'ordine dei turni, poi con la tastiera
+    await p.locator('#turni .foe').first().tap(); if (!await aperta()) no('il volto in alto non apre la scheda'); await p.waitForTimeout(400); await p.touchscreen.tap(3, 3); if (await aperta()) no('toccando fuori non si chiude'); await p.keyboard.press('KeyI'); if (!await aperta()) no('il tasto I non apre'); await p.keyboard.press('Escape'); if (await aperta()) no('Esc non chiude');
+    // Le mosse: nascoste finché non le usa, poi segnate, tutte con la voce del bestiario completa
+    const r = await p.evaluate(async () => { const { S, g } = window.G, B = g.battleV, m = await import('/src/scheda.js'), { SKILLS } = await import('/src/data/chars.js'), { soglia } = await import('/src/data/bestiario.js'), o = []; S.mosse = {}; S.bestie = {};
+      const u = B.core.alive(1).find(q => (q.sk || []).length) || { ...B.core.alive(1)[0], sk: [['fiatella', 1]] }, k = u.sk[0][0]; if (!SKILLS[k]) return ['mossa inesistente ' + k]; if (m.conosce(u).note.length) o.push('conosce mosse mai viste'); if (m.corpo(u, B).includes(SKILLS[k].name)) o.push('la scheda svela una mossa mai vista'); m.vista(u, SKILLS[k]); m.vista(u, { pow: 1, basic: 1 }); if (S.mosse[u.kind]?.join() !== k) o.push('mossa non segnata'); if (!m.corpo(u, B).includes(SKILLS[k].name)) o.push('mossa vista ma non scritta'); S.mosse = {}; S.bestie = { [u.kind]: soglia(u.kind) }; if (m.conosce(u).mancano) o.push('bestiario completo ma mosse nascoste');
+      Object.assign(u.st, { dot: 2, furia: 3, scudo: 1, lento: 2 }); const t = m.corpo(u, B); if (!/2 turni/.test(t) || !/1 turno</.test(t)) o.push('stati: ' + t.slice(0, 200)); return o; }); r.forEach(no);
+    await p.keyboard.press('KeyI'); await p.waitForTimeout(150); await foto('stati'); const g = await p.evaluate(() => { const r = document.querySelector('#scheda .win').getBoundingClientRect(), L = [...document.querySelectorAll('#scheda *')].filter(e => { const q = e.getBoundingClientRect(); return q.width && (q.right > innerWidth + 1 || q.left < -1); }).length; return r.top < 0 || r.bottom > innerHeight + 1 || L; }); if (g) no('la scheda esce dallo schermo'); await p.keyboard.press('Escape');
+    // La scheda di un capo e quella dei compagni
+    await p.evaluate(async () => { const B = window.G.g.battleV; (await import('/src/scheda.js')).scheda(B, B.core.alive(0)[1]); }); if (!/PE/.test(await testo())) no('compagno senza PE'); await foto('compagno'); await p.locator('#scheda .pri').tap();
+    console.log(`${nome}: fatto`); await p.close();
+  }));
+  console.log(err.length ? 'PROBLEMI\n' + err.join('\n') : 'Tutto a posto'); await b.close(); process.exit(err.length ? 1 : 0);
+})();

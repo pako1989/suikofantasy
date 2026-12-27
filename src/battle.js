@@ -5,6 +5,7 @@ import { Stage } from './scene.js';
 import { ARENAS } from './data/maps.js';
 import { Core, GW, GH, dist } from './battle-core.js';
 import { SKILLS, ITEMS, ELEM, ENEMIES } from './data/chars.js';
+import { scheda, vista } from './scheda.js';
 import { S, opts, gainXp, give, save, saveOpts } from './state.js';
 import { ui, el, auto, esc } from './ui.js';
 import { portraitURL } from './art/portraits.js';
@@ -60,7 +61,7 @@ export class Battle {
   }
   refresh() {
     if (!this.f.tut) this.core.intenti(); this.insegne(); const q = this.core.queue(innerWidth < 400 ? 7 : innerWidth < 520 ? 8 : 10); const cur = this.cur; const L = cur ? [{ u: cur, bonus: this.core.turnBonus }, ...q] : q;
-    this.dT.innerHTML = L.slice(0, innerWidth < 400 ? 7 : innerWidth < 520 ? 8 : 10).map(e => { const m = / ([A-F])$/.exec(e.u.name); return `<div class="${e.u.side ? 'foe' : ''}"><img alt="${esc(e.u.name)}" src="${this.icon(e.u)}">${m ? `<span>${m[1]}</span>` : ''}${e.cast ? '<em class="cst">arte</em>' : e.bonus ? `<em>${{ crit: 'Critico', cura: 'Cura', spirito: 'Spirito' }[e.bonus]}</em>` : ''}</div>`; }).join('');
+    this.dT.innerHTML = L.slice(0, innerWidth < 400 ? 7 : innerWidth < 520 ? 8 : 10).map(e => { const m = / ([A-F])$/.exec(e.u.name); return `<div class="${e.u.side ? 'foe' : ''}"><img alt="${esc(e.u.name)}" src="${this.icon(e.u)}">${m ? `<span>${m[1]}</span>` : ''}${e.cast ? '<em class="cst">arte</em>' : e.bonus ? `<em>${{ crit: 'Critico', cura: 'Cura', spirito: 'Spirito' }[e.bonus]}</em>` : ''}</div>`; }).join(''); [...this.dT.children].forEach((d, i) => d.onclick = () => scheda(this, L[i].u));
     this.schede(cur); this.segnaMeta();
     if (this.dB) { const b = this.core.units.find(u => u.boss); this.dB.innerHTML = `<span>${esc(b.name)}</span> <span class="int${this.dB.h ? '' : ' hide'}">${this.dB.h || ''}</span><div class="bar bad"><i style="width:${b.pv / b.maxPv * 100}%"></i></div>`; }
   }
@@ -86,6 +87,7 @@ export class Battle {
   async presenta() {
     if (!this.f.tut && !S.flags.nota_intenti && !auto.on) { S.flags.nota_intenti = 1; await this.parla([...(opts.intenti ? [[null, 'Sopra ogni nemico vedi <b>chi vuole colpire</b>. Puoi difenderti, spostarti o fermarlo prima. In Opzioni scegli se vedere di più o niente.']] : []), [null, 'Le tacche ai suoi piedi sono la <b>guardia</b>. Le tecniche e le arti ne tolgono una, il punto debole una in più. Il colore delle tacche dice qual è.'], [null, 'Quando finiscono, la guardia <b>si spezza</b>: il nemico perde il turno, le arti che prepara si interrompono e subisce più danni finché non si riprende.']]); }
     else if (!this.f.tut && !S.flags.nota_auto && !auto.on) { S.flags.nota_auto = 1; await this.parla([[null, 'Con il pulsante <b>Auto</b> il gruppo combatte da solo, senza usare i tuoi oggetti. Puoi fermarlo quando vuoi. Contro i capi parte spento.']]); }
+    else if (!this.f.tut && !S.flags.nota_scheda && !auto.on) { S.flags.nota_scheda = 1; await this.parla([[null, 'Tieni premuto su qualcuno, o tocca il suo volto in alto, per aprire la sua <b>scheda</b>: punto debole, guardia e mosse già viste.']]); }
     const m = this.core.meta; if (m && !S.flags['nota_meta_' + m.k]) { S.flags['nota_meta_' + m.k] = 1; await this.parla([[null, m.spiega]]); }
     for (const k of new Set(this.core.units.filter(u => u.side && u.nota).map(u => u.kind))) { const f = 'nota_' + k; if (S.flags[f]) continue; S.flags[f] = 1; await this.parla([[null, `<b>${esc(ENEMIES[k].name)}</b>. ${ENEMIES[k].nota}`]]); } }
   // Battute durante lo scontro: parla solo chi è presente. Un tocco passa oltre
@@ -118,6 +120,10 @@ export class Battle {
     Input.onMenu = () => this.back?.(); Input.onOk = () => sel && fire(); Audio.sfx('ok'); root(); this.insegne(); return p;
   }
   tap(px, py) { const [x, y] = this.g.r.toWorld(px, py); let gx = Math.floor(x / T - OX), gy = Math.floor(y / T - OY); if (!this.core) return; const near = this.core.units.filter(u => u.pv > 0).map(u => ({ u, d: this.lontano(u, px, py) })).sort((a, b) => a.d - b.d)[0]; const inCell = this.core.units.some(u => u.pv > 0 && this.core.d(u, { x: gx, y: gy }) === 0); if (!inCell && near && near.d < 15 && near.u.side) { gx = near.u.x; gy = near.u.y; } if (gx < 0 || gy < 0 || gx >= GW || gy >= GH) { return; } this.onTap?.(gx, gy); }
+  // Chi c'è sotto il dito: serve a chi tiene premuto per vedere la scheda
+  sotto(px, py) { const [x, y] = this.g.r.toWorld(px, py), q = { x: Math.floor(x / T - OX), y: Math.floor(y / T - OY) }, L = this.core.units.filter(u => u.pv > 0 && !u.v?.in), v = L.map(u => ({ u, d: this.lontano(u, px, py) })).sort((a, b) => a.d - b.d)[0]; return L.find(u => this.core.d(u, q) === 0) || (v && v.d < 18 ? v.u : null); }
+  tieni(px, py) { return !!this.onTap && scheda(this, this.sotto(px, py)); }
+  guarda() { if (this.dSch) this.dSch.chiudi(); else scheda(this, this.mark?.v || this.core.alive(1)[0]); }
   lontano(u, px, py) { const r = this.g.r, s = r.toScreen(u.v.x, u.v.y, 18); return Math.hypot(s[0] - px, s[1] - py) / r.zoom; }
   // --- animazioni ---
   // Coreografia completa solo se esiste e se le opzioni la vogliono
@@ -132,7 +138,7 @@ export class Battle {
   async play(evs) {
     for (const u of this.core.units) if (!u.v) this.vista(u);
     for (const e of evs) {
-      const v = e.u?.v;
+      const v = e.u?.v; if ((e.t === 'act' || e.t === 'cast') && e.sk) vista(e.u, e.sk);
       if (e.t === 'move') { await this.walk(e.u, e.path); }
       else if (e.t === 'act' && e.big && this.full(RIS[e.sk.id])) { await this.cry([e.u.look], e.sk.name); this.foc = { x: e.cell.x, y: e.cell.y }; this.zoomT = 1; this.dimT = .3; v.ret = [cx(e.u), cy(e.u)]; if (e.cell.x !== e.u.x) v.flip = e.cell.x < e.u.x; await RIS[e.sk.id](this, e.u, (OX + e.cell.x + (e.v?.big ? 1 : .5)) * T, cy(e.v || {}, e.cell.y)); }
       else if (e.t === 'act') { if (e.big) await this.cry([e.u.look], e.sk.name); else if (e.sk.name) { this.info(`<b>${e.sk.name}</b>`); } if (e.cell && e.cell.x !== e.u.x) v.flip = e.cell.x < e.u.x; this.zoomT = 1; this.foc = e.cell; if (e.go || e.sk.kind === 'arte') { v.pose = 'cast'; Audio.sfx('cast'); this.fx.rise(v.x, v.y, ELEMC[e.sk.el] || [.8, .8, 1], 10, 10, .5); await this.w(380); } else if (e.sk.target) { v.pose = 'cast'; await this.w(260); } else { v.pose = 'wind'; await this.w(190); const s = v.flip ? -1 : 1, x0 = v.x; await this.tween(.09, k => v.x = x0 + s * 9 * k); v.pose = 'hit'; v.back = x0; } }
