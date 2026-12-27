@@ -4,7 +4,7 @@ import { S } from '../state.js';
 import { D, F, set } from './story.js';
 import { ui } from '../ui.js';
 import { CHATS } from './chats.js';
-import { chiudi } from './storie.js';
+import { chiudi, storia } from './storie.js';
 
 export const PALCHI15 = {};
 const palco = (C, id) => PALCHI15[id](C);
@@ -393,7 +393,7 @@ async function desiderio(C) {
     | Fulgenzio sta riordinando il banco delle iscrizioni. Trova un modulo. «Bruna Tacchi. Mestiere: lame. Quanti siete: ...»
     | Cancella qualcosa. Riscrive meglio.
     banditoreJ f| «In tre.»`);
-  await C.card('Il torneo delle lame spuntate', ['Finale: Una settimana', 'Finale: Senza inciampare', 'Finale: I posti in piedi'][r], 4600); chiudi('torneo'); set('finita'); S.obj = ''; C.save(); await C.fade(1, 900); C.theEnd();
+  await C.card('Il torneo delle lame spuntate', `Finale: ${storia('torneo').fini[r]}`, 4600); chiudi('torneo', r); set('finita'); S.obj = ''; C.save(); await C.fade(1, 900); C.theEnd();
 }
 
 // ================================================================ Dialoghi al riposo

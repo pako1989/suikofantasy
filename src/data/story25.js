@@ -4,7 +4,7 @@ import { S, addMember, healAll } from '../state.js';
 import { D, F, set, turns } from './story.js';
 import { ui } from '../ui.js';
 import { CHATS } from './chats.js';
-import { chiudi } from './storie.js';
+import { chiudi, storia } from './storie.js';
 import { viaggio } from '../viaggio.js';
 
 export const PALCHI25 = {};
@@ -534,7 +534,7 @@ async function epilogo(C, n, r) {
     ferminoPo n| La domenica non c'è posta.
     @wait 800
     lidiaPo f| Non si sa mai.`);
-  C.music(null); C.sfx('door'); await C.wait(1000); await C.fade(1, 1500); await C.card('Posta d\'inverno', `Fine: ${['Venerdì a pranzo', 'Quando è pronto', 'Tre colpi'][r]}. Lettere in tempo: ${n + 1} su 6`, 5200); chiudi('posta'); set('finita'); S.obj = ''; C.save(); C.theEnd();
+  C.music(null); C.sfx('door'); await C.wait(1000); await C.fade(1, 1500); await C.card('Posta d\'inverno', `Fine: ${storia('posta').fini[r]}. Lettere in tempo: ${n + 1} su 6`, 5200); chiudi('posta', r); set('finita'); S.obj = ''; C.save(); C.theEnd();
 }
 
 // ================================================================ Chi si incontra, dopo

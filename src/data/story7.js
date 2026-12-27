@@ -866,7 +866,7 @@ async function piazza(C) {
     @cam 25 19 2600 ; walk aren 23.6 18.4 34 ; walk contadino 21.6 17.8 34 ; walk donna 22.4 19 34
     | Dal ponte sta arrivando della gente. Un carrettiere, due comari, un soldatino con una sciarpa rossa, la faccia da bravo ragazzo e la borsa chiusa male.
     zaira g| Oh, tesoro.`);
-  C.music('titolo'); await C.wait(700); await C.fade(1, 2400); chiudi('zaira'); set('finita'); S.obj = ''; C.save();
+  C.music('titolo'); await C.wait(700); await C.fade(1, 2400); chiudi('zaira', !(S.flags.allarme || 0)); set('finita'); S.obj = ''; C.save();
   await C.card('Il colpo di Zaira', (S.flags.allarme || 0) ? 'Fine' : 'Fine. E nessuno vi ha sentiti entrare', 4600); await C.card('Di quello che successe dopo in quella piazza', 'racconta «Suikofantasy: Il Centesimo Rintocco»', 5200); C.theEnd();
 }
 

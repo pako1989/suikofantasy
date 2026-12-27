@@ -78,7 +78,7 @@ Il gioco non usa `src/App.tsx`, `src/main.tsx`, `src/index.css`, `vite.config.ts
 - Battute: `chi umore| testo`; senza nome è il narratore. Umori: `n` neutro, `f` felice, `r` ride, `a` arrabbiato, `t` triste, `s` sorpreso, `d` deciso, `c` occhi chiusi, `g` ghigno.
 - Regia: righe `@comando dati ; comando dati` (elenco in `REGIA`, `src/data/story.js`).
 - `stage.prop(id)` cerca per **id**, non per tipo di oggetto. Un oggetto senza `id` non si trova e la sua azione non compare, senza alcun errore.
-- Alla fine servono `chiudi('<id>')`, `C.save()` e `C.theEnd()`.
+- Alla fine servono `chiudi('<id>', finale)`, `C.save()` e `C.theEnd()`.
 - Una storia nuova va aggiunta a `STORIE` e deve avere una prova come `test/zaira.cjs`: dall'inizio alla fine, con scelte diverse e scontri veri.
 - Riferimento per qualità di scrittura e regia: le storie 6-10 (circa 6000-8000 parole ciascuna).
 
@@ -134,6 +134,7 @@ Trovati nella 0.22.27 e corretti nella 0.22.28:
 - Nella 0.49.0: Il mondo dopo, capitolo 5, fine del seguito. Chi gioca riempie la mappa e può cancellare e rifare; il risultato apre o chiude una delle scelte finali. Durante le scene il gruppo è il solo protagonista e gli altri li mette il palco (`scena()` in `scene24.js`); per gli scontri con squadre fisse `squadra()`, poi torna il gruppo scelto dal menu. La scelta finale si ricorda in `visti().seguito.c5`. Nove volti nuovi composti da ritratti già presenti, due con le espressioni.
 - Nella 0.49.1: forzieri, oggetti e persone coperti da alberi o case si scoprono quando ci si avvicina (`scoperta()` in `world.js` sceglie `Stage.vicina`; 2D e 3D aprono il varco, lo stesso di chi parla). Prova `test/coperti.cjs`. Nuovo strumento `tools/occhio.cjs`: agganciato a una prova, segnala chi parla da dentro un muro o sopra un altro. Spostate sei persone finite nell'acqua o su altre.
 - Nella 0.50.0: Posta d'inverno, storia nuova con la carta del viaggio: quattro giorni, otto ore di luce e dieci di calore; non c'è sconfitta, se il tempo finisce si prosegue e il finale cambia. Undici volti nuovi composti da ritratti già presenti, cinque con le espressioni. In uno scontro con squadra ridotta si usa una voce a parte (`colpoDuePo`). Nelle prove gli oggetti di `stage.props` hanno l'id in `p.o.id`, non in `p.id`.
+- Nella 0.50.1: «Altre storie» mostra i finali già visti di ogni storia (`fini` in `STORIE`, tre titoli) o l'impresa di chi ha un finale solo (`impresa`). Alla fine di una storia: `chiudi('<id>', numero del finale)`, e il titolo si prende da `storia('<id>').fini[n]`. Prova: `test/altre.cjs`.
 - Il sito è pubblicato con GitHub Pages e l'autore usa l'app installata sul telefono: `sw.js` e `manifest` contano. L'autore ha chiesto di proseguire in autonomia, senza domande (27 dicembre 2026).
 - La prova `test/pesca.cjs` misura tempi reali: va eseguita da sola, non insieme ad altre.
 
