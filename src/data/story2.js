@@ -75,8 +75,8 @@ STORY.npcs = m => {
   if (m === 'cella') {
     if (!F('ottavia')) N('ottavia', 19, 6.2, 'up', ottaviaTalk, { still: 1 });
     N('carceriere', 19, 15.4, 'down', guardia, F('grata') ? { pose: 'hurt' } : {});
-    if (!F('kasimir') && F('fine')) N('kasimir', 28.4, 16.4, 'left', kasimirCella, F('kasimirCella') ? { hidden: 1 } : {}); else N('anziano', 28.4, 16.4, 'left', turns('stampatore', `anziano n| Sono dentro per una virgola. Ho stampato «la Lega non deve, pagare» invece di «la Lega non deve pagare».\nanziano g| L'ho fatto apposta.`, `anziano n| La signora di sopra? Gioca a scacchi con sé stessa da quattro mesi. E bara, dice.`), { name: 'Tipografo' });
-    N('contadino', 32.4, 16.4, 'down', `contadino t| Avevo un debito di trenta corone. Qui il letto costa due corone al giorno. Capisci come funziona?`, { id: 'deb' });
+    if (!F('kasimir') && F('fine')) N('kasimir', 28.4, 16.4, 'left', kasimirCella, F('kasimirCella') ? { hidden: 1 } : {}); else N('stampatoreC', 28.4, 16.4, 'left', turns('stampatore', `stampatoreC n| Sono dentro per una virgola. Ho stampato «la Lega non deve, pagare» invece di «la Lega non deve pagare».\nstampatoreC g| L'ho fatto apposta.`, `stampatoreC n| La signora di sopra? Gioca a scacchi con sé stessa da quattro mesi. E bara, dice.`), { name: 'Tipografo' });
+    N('debitoreC', 32.4, 16.4, 'down', `debitoreC t| Avevo un debito di trenta corone. Qui il letto costa due corone al giorno. Capisci come funziona?`, { id: 'deb' });
   }
   if (m === 'valico' && !F('battaglia')) N('soldatessa', 25.4, 31, 'up', turns('petraV', `soldatessa n| Il corno del sergente suona tra poco. Se vuoi prendere fiato o cambiare squadra, il momento è questo.`, `soldatessa n| Hai visto quanta neve non c'è? Lassù la terra è nuda. È quella cosa a mangiarsela.`));
   return L.map(n => { if (!n.talk) delete n.talk; return n; });
@@ -183,9 +183,9 @@ async function ritorno(C) {
 // --- Portoventa ---
 function portoNpc(N) {
   const f = F('evasione');
-  N('mercante', 22, 25.4, 'down', async C => { await turns('portoM', `mercante n| Merce fresca, prezzi freschi. Il sorriso è a parte.`, `mercante n| Siete ancora vivi? Ottimo. I clienti vivi tornano.`)(C); await C.shop('porto'); }, { verb: 'Compra', id: 'banco', name: 'Bottegaia', look: 'donna' });
+  N('bottegaiaP', 22, 25.4, 'down', async C => { await turns('portoM', `bottegaiaP n| Merce fresca, prezzi freschi. Il sorriso è a parte.`, `bottegaiaP n| Siete ancora vivi? Ottimo. I clienti vivi tornano.`)(C); await C.shop('porto'); }, { verb: 'Compra', id: 'banco', name: 'Bottegaia' });
   N('banchiera', 28.4, 12.4, 'left', turns('dama0', `banchiera n| Guardate dove mettete i piedi. Quel lastrico è ipotecato.`, `banchiera n| La guerra? Una spesa. Il problema delle spese è quando qualcuno le chiama investimenti.`), { name: 'Signora in viola' });
-  N('dama', 47, 19.6, 'down', dama); N('gondoliere', 12.6, 23, 'right', nane); N('bimbo', 24, 21.8, 'right', turns('portoB', `bimbo n| Vendo informazioni! Una corona!\naren n| Che informazioni?\nbimbo g| Una è che chi mi dà una corona è scemo.`, `bimbo n| Il cuoco della prigione compra sempre il rosmarino migliore. Per dei carcerati! Mia mamma dice che è matto. O innamorato.`), { id: 'strillo', name: 'Strillone' });
+  N('dama', 47, 19.6, 'down', dama); N('gondoliere', 12.6, 23, 'right', nane); N('strilloP', 24, 21.8, 'right', turns('portoB', `strilloP n| Vendo informazioni! Una corona!\naren n| Che informazioni?\nstrilloP g| Una è che chi mi dà una corona è scemo.`, `strilloP n| Il cuoco della prigione compra sempre il rosmarino migliore. Per dei carcerati! Mia mamma dice che è matto. O innamorato.`), { id: 'strillo', name: 'Strillone' });
   N('mercenario', 42.6, 16.6, 'left', turns('portoG' + f, f ? `mercenario n| Cerchiamo sei persone e un lupo. Avete visto sei persone e un lupo?\naren n| Che genere di lupo?\nmercenario n| ...Circolare.` : `mercenario n| La Casa del Debito non è un posto da visitare. È un posto in cui si finisce.`));
   if (S.flags.foscoVisto && !F('fosco')) N('fosco', 28, 23.2, 'left', foscoTalk);
   if (F('zairaPersa') && !dentro('zaira')) N('zaira', 9.4, 25.6, 'right', zairaTorna, { pose: 'sit' });

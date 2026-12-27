@@ -60,7 +60,7 @@ const prendi = k => async C => { C.scene(); if (await lana[k](C) === false) retu
 // ---------------------------------------------------------------- 3. Fiori senza biglietto
 const TESTIMONI = {
   dama: ['f_dama', `dama n| Fiori? Li ho sentiti arrivare, stanotte. Stivali. Pesanti. E asciutti, caro: il marmo bagnato fa un rumore molto più volgare.`],
-  bimbo: ['f_bimbo', `bimbo n| Li ho visti, i fiori! Erano appesi al chiodo più alto, sopra il manifesto. Io non ci arrivo neanche saltando. Ho provato. Per scienza.`],
+  strilloA: ['f_bimbo', `strilloA n| Li ho visti, i fiori! Erano appesi al chiodo più alto, sopra il manifesto. Io non ci arrivo neanche saltando. Ho provato. Per scienza.`],
   gondoliere: ['f_nane', `gondoliere n| Io la notte ho i piedi a mollo, siora fioraia lo sa. Però dal ponte è passato uno che odorava di olio. Non quello per l'insalata. Quello per le lame.`],
   mercenario: ['f_merc', `mercenario s| Fiori? Quali fiori? Io sono allergico.\n| Dice così, e intanto tiene la porta del magazzino aperta con il gomito. Dentro, in un elmo pieno d'acqua, c'è un mazzo di anemoni.\nmercenario n| Quello è... un elmo.`],
 };

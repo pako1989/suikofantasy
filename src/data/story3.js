@@ -608,14 +608,14 @@ export const GENTE3 = {
     vedova: turns('vedova3', `vedova n| Tre ore di fila. Ho fatto amicizia con quella davanti. Se finisce prima il calore, almeno ho lei.`, `vedova n| La mia bambina dice che la pietra di stasera ride. Le ho detto di non ascoltarla troppo.`),
     fuochista: turns('fuoch3', `fuochista n| Sette ciminiere. Ogni volta che ne spengo una, suono la campanella. È usanza. Sto finendo la campanella.`, `fuochista t| Mio nonno scavava ecoliti a cento metri. Mio padre a trecento. Io a novecento non ho trovato niente. Dove finisce la roba, quando la bruci?`),
     imperiale: turns('ruben3', `imperiale n| Ero alla Terza Lancia. Tutti dicono che il tenente ci ha traditi. A me ha dato i suoi guanti, prima di Ponteluce. Fa freddo, qui, per un traditore senza guanti.`, `imperiale f| Se lo vedete: Ruben sta bene. Lui capirà. No, non quel Ruben. L'altro.`),
-    anziano: turns('vecchioK', `anziano n| Quando finisce la guerra? Giovanotto, a Vostrad è una domanda da bambini. Gli adulti chiedono: quando finisce questa.`, `anziano n| Hanno tolto il ritratto del giovane Vohl. Di notte qualcuno ha disegnato lo stesso naso sul muro, col gesso.`),
+    vecchioV: turns('vecchioK', `vecchioV n| Quando finisce la guerra? Giovanotto, a Vostrad è una domanda da bambini. Gli adulti chiedono: quando finisce questa.`, `vecchioV n| Hanno tolto il ritratto del giovane Vohl. Di notte qualcuno ha disegnato lo stesso naso sul muro, col gesso.`),
   },
   altariva: {
     dama: turns('elvira3', `dama f| Caro! Quello della zuppa! Mio marito ha finalmente un'opinione. È sbagliata, ma siamo tutti molto fieri.`, `dama n| Al ballo mi metto il vaso in testa. Se chiedono, è moda di Kharsa.`),
     gondoliere: turns('nane3', `gondoliere n| Mio cugino rema ad Altariva. Anzi, mio cugino sono io. È una questione di tasse.`, `gondoliere r| Oé! Quale barca ha fatto il viaggio migliore? Questa volta la risposta è cambiata!`),
     impresario: turns('bast3', `impresario n| La mia prima attrice se n'è andata con sei spadaccini. In trent'anni di teatro, è il motivo più dignitoso.`, `impresario n| Il critico ha scritto: «Finalmente un finale credibile.» Era il posto vuoto.`),
     mercenario: turns('sold3', `mercenario n| Ero al valico. Non so con chi ce l'avessi. Mi hanno dato una giubba verde e ho gridato quello che gridavano gli altri.`, `mercenario n| La tregua? Mia madre ha già rimesso il mio piatto a tavola. Speriamo non porti sfortuna.`),
-    bimbo: turns('strillo3', `bimbo n| Notizie fresche! La principessa è scomparsa! La principessa recita! La principessa è inutile! Un soldo l'una, tre per due!`, `bimbo n| Una signora vestita di blu mi ha dato una moneta d'oro per non dire che l'ho vista. Ops.`),
+    strilloA: turns('strillo3', `strilloA n| Notizie fresche! La principessa è scomparsa! La principessa recita! La principessa è inutile! Un soldo l'una, tre per due!`, `strilloA n| Una signora vestita di blu mi ha dato una moneta d'oro per non dire che l'ho vista. Ops.`),
   },
   rocca: {
     sergente: turns('holt3', `sergente n| Una nave volante. Ho chiesto un turno di guardia sul tetto e il capitano mi ha risposto con una canzone. La canzone aveva undici strofe. Nessuna per bambini.`, `sergente n| Quando scrivi il nome di uno sul registro, Solvane, diventa tuo. È per questo che ho comprato un registro più grosso.`),

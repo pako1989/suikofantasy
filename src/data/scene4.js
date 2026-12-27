@@ -56,7 +56,7 @@ STORY.npcs = m => {
   if (m === 'aeronave') for (const k in BORDO) if (fuori(k)) N(k, BORDO[k][0], BORDO[k][1], BORDO[k][2], turns(k + 'A', ...BORDO[k].slice(3)), { id: k + 'A' });
   if (m === 'studio' && F('vera')) N('assistente', 9, 9.4, 'down', GENTE4.lume.assistente);
   if (m === 'lume' && F('vera')) { N('recluta', 15.6, 10.6, 'right', GENTE4.lume.recluta); N('assistente', 24.4, 11, 'left', async C => { await turns('scorte4', `assistente n| Vendo le scorte dell'osservatorio. La dottoressa ha ordinato il triplo di tutto, tre volte.`)(C); await C.shop('lume'); }, { verb: 'Compra', id: 'scorte', name: 'Assistente' }); }
-  if (m === 'bivio') { if (F('oreste')) N('pastora', 31, 14, 'left', GENTE4.bivio.pastora); N('donna', 12, 14.4, 'right', GENTE4.bivio.donna); N('contadino', 14.6, 21.4, 'down', async C => { await GENTE4.bivio.contadino(C); await C.shop('bivio'); }, { verb: 'Compra', id: 'carrettiere', name: 'Carrettiere' }); }
+  if (m === 'bivio') { if (F('oreste')) N('pastora', 31, 14, 'left', GENTE4.bivio.pastora); N('viandanteB', 12, 14.4, 'right', GENTE4.bivio.viandanteB); N('carrettiereB', 14.6, 21.4, 'down', async C => { await GENTE4.bivio.carrettiereB(C); await C.shop('bivio'); }, { verb: 'Compra', id: 'carrettiere', name: 'Carrettiere' }); }
   return L.map(n => { if (!n.talk) delete n.talk; return n; });
 };
 STORY.shop = async (act, C) => {

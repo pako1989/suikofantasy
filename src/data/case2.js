@@ -107,7 +107,7 @@ STORY.dress = (m, W) => { una.dress(m, W); if (!S.storia) VESTE[m]?.((id, l, run
 const GENTE = {
   casaMeta(N) { if (pace()) { N('bortolo', 6, 7.4, 'right', turns('bortoloP', `bortolo f| Abbiamo deciso: il tappeto lo mettiamo in mezzo. Adesso litighiamo sul colore.`)); N('marina', 10, 7.4, 'left', turns('marinaP', `marina f| La finestra l'ho chiusa. Entrava uno spiffero da sei anni.`)); } else { N('bortolo', 6, 5.6, 'left', fratello); N('marina', 11, 5.8, 'right', sorella); } },
   casaAcqua(N) { N('momi', 9.6, 6.6, 'left', momi); },
-  casaStufa(N) { N('hilde', 9.6, 5.8, 'left', hilde); N('otti', 6.6, 8.4, 'up', otti, F('c_storia') ? {} : { segno: 1 }); N('contadino', 13, 6.4, 'left', turns('lom', `contadino n| Mia moglie dorme nel turno di giorno, io in quello di notte. Ci salutiamo sulla porta del letto.`), { id: 'lom', name: 'Signor Lom' }); },
+  casaStufa(N) { N('hilde', 9.6, 5.8, 'left', hilde); N('otti', 6.6, 8.4, 'up', otti, F('c_storia') ? {} : { segno: 1 }); N('lomK', 13, 6.4, 'left', turns('lom', `lomK n| Mia moglie dorme nel turno di giorno, io in quello di notte. Ci salutiamo sulla porta del letto.`), { id: 'lom', name: 'Signor Lom' }); },
   casaGiochi(N) { N('ottokar', 11.4, 6.2, 'left', nonno, { segno: APERTE.vostrad() && !stato('pacco') || corso('pacco') && F('p_dato') }); },
   casaMirta(N) { N('mirta', 8.4, 6.4, 'left', mirta, { segno: corso('pacco') && !F('p_dato') }); },
   casaBuca(N) { N('delfina', 5.4, 6, 'right', delfina); },

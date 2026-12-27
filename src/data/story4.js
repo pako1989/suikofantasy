@@ -627,7 +627,7 @@ export const GENTE4 = {
   },
   bivio: {
     pastora: turns('past4', `pastora n| Quarant'anni che gli porto il formaggio. Se quel Leandro esisteva davvero, devo delle scuse a un matto e a un morto.`, `pastora f| C'è un cavallo legato al pero. Non è mio. Non l'ha portato nessuno. Mangia di gusto.`),
-    contadino: turns('contB4', `contadino n| Da una parte passano i carri rossi, dall'altra i verdi. Chiedono tutti la stessa cosa: la strada per la Vetraia. Li mando tutti dal mio vicino. Mi sta antipatico.`),
-    donna: turns('donnaB4', `donna n| Andate alla foresta che parla? Mia sorella ci è entrata, da ragazza. È uscita e ha detto solo: «Mi hanno chiesto come sto.»`),
+    carrettiereB: turns('contB4', `carrettiereB n| Da una parte passano i carri rossi, dall'altra i verdi. Chiedono tutti la stessa cosa: la strada per la Vetraia. Li mando tutti dal mio vicino. Mi sta antipatico.`),
+    viandanteB: turns('donnaB4', `viandanteB n| Andate alla foresta che parla? Mia sorella ci è entrata, da ragazza. È uscita e ha detto solo: «Mi hanno chiesto come sto.»`),
   },
 };

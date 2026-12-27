@@ -45,6 +45,7 @@ node test/zaira.cjs vere        # «vere» combatte davvero; anche capitana, nor
 | `src/data/case.js` | case visitabili della storia principale (prova: `test/case.cjs`) |
 | `src/data/case2.js` | case visitabili di Portoventa, Vostrad e Altariva (prova: `test/case2.cjs`). Per aggiungerne una: voce in `CASE2`, mappa, `GENTE`, `VESTE`, e la voce in `DOVE` di `diario.js` |
 | `src/data/bestiario.js` | bestiario del Diario (prova: `test/bestiario.cjs`). Un nemico nuovo della storia principale va aggiunto qui, altrimenti la prova fallisce |
+| `src/data/passanti.js` | gente di città con figura, nome e volto propri (prova: `test/passanti.cjs`). Le figure degli abitanti di Ponteluce valgono solo per loro: per una persona nuova, aspetto nuovo |
 | `src/data/libri.js`, `src/libro.js` | libri illustrati e lettore a tutto schermo (prova: `test/libri.cjs`). Per aggiungerne uno: voce in `LIBRI`, con i disegni in SVG a due inchiostri |
 | `src/data/incarichi.js` | incarichi facoltativi della storia principale (prova: `test/incarichi.cjs`). Per aggiungerne uno: voce in `INCARICHI`, chi lo affida, inneschi |
 | `src/data/story6`-`story10`, `scene6`-`scene10` | La Capitana, Il colpo di Zaira, L'ultimo treno per il Nord, Il primo rintocco, Rotta Malanotte |
@@ -105,6 +106,7 @@ Trovati nella 0.22.27 e corretti nella 0.22.28:
 - Nella 0.38.0: sei case visitabili (due a Portoventa, due a Vostrad, due ad Altariva) e un quarto incarico. Otto ritratti nuovi, solo volto base. Gli identificativi di `LOOKS` e `STORY.names` sono unici per tutto il gioco: prima di sceglierne uno, cercarlo.
 - Nella 0.39.0: cinque libri illustrati (`S.libri`: letti, passano alla Nuova partita +), quattro nelle case e uno allo scaffale della Rocca, che raccoglie anche quelli dei luoghi non più raggiungibili (`perso`). Si rileggono dalla scheda Lettere.
 - Nella 0.40.0: tolti i resti delle storie eliminate (due mappe, `spinoff.js`, nomi, aspetti e uno scontro). Messi in gioco quattro oggetti e un nemico già scritti ma mai raggiungibili (Il primo rintocco, Il Crepuscolo delle Corone, Sette giorni a Borgo Sale). Nuova prova `test/orfani.cjs`: segnala mappe, nemici, scontri, oggetti, abilità, aspetti, arredi e file che nessuno usa.
+- Nella 0.41.0: tredici persone della storia principale che usavano figura e volto di un abitante di Ponteluce (segnalato dall'autore) ora sono distinte, con battute invariate. Tredici ritratti nuovi, solo volto base; rifatto quello di `bortolo`. Indicazione dell'autore: espressioni dei ritratti solo dove servono.
 - La prova `test/pesca.cjs` misura tempi reali: va eseguita da sola, non insieme ad altre.
 
 Nessun problema aperto fra quelli dell'analisi.

@@ -39,7 +39,7 @@ const { chromium } = require('playwright');
     // 3. I fiori: le accuse sbagliate non chiudono, i due esiti sì
     for (const v of [0, 1]) {
       nuova('sera', 'fuoco', 'fine', 'cap2', 'consiglio1', 'cap3', 'volo', 'trono', 'amalia'); vai(...PIAZZA); sceglie = () => 0; await usa(chi('tilde'), 'Tilde'); attesa('fiori', 1); await usa(chi('tilde'), 'Tilde'); attesa('fiori', 1);
-      for (const k of ['dama', 'gondoliere', 'mercenario', 'bimbo']) { if (!chi(k)?.segno) err.add('manca il segno su ' + k); await usa(chi(k), k); if (chi(k)?.segno) err.add('segno rimasto su ' + k); await usa(chi(k), k); }
+      for (const k of ['dama', 'gondoliere', 'mercenario', 'strilloA']) { if (!chi(k)?.segno) err.add('manca il segno su ' + k); await usa(chi(k), k); if (chi(k)?.segno) err.add('segno rimasto su ' + k); await usa(chi(k), k); }
       for (const r of [0, 1, 3, 4]) { sceglie = () => r; await usa(chi('tilde'), 'Tilde'); attesa('fiori', 1); } sceglie = q => /Chi lascia/.test(q) ? 2 : v; await usa(chi('tilde'), 'Tilde'); attesa('fiori', 2); if (S.items.spillaT !== 1 || !!S.flags.f_detto !== !v) err.add('esito dei fiori'); oro = S.gold; await usa(chi('tilde'), 'Tilde'); if (S.gold !== oro) err.add('fiori pagati due volte'); res.push('Fiori senza biglietto: concluso (' + (v ? 'segreto' : 'firmato') + ')');
     }
     if (!ANIME.tilde) err.add('ritratto di Tilde');
