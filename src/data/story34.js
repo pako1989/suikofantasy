@@ -241,7 +241,7 @@ export async function secondoGiorno(C) {
     | Marzia se la stringe al petto. È la prima cosa che abbia mai fatto che non sia la copia di un'altra.
     marziaCb a| Questa no.`);
   await C.battle(a ? 'sestiliaCb' : 'sestiliaFangoCb');
-  await D(C, `sestiliaCb n| Un momento. Il cappello.
+  await palco(C, 'gola2'); await C.fade(0, 700); await D(C, `sestiliaCb n| Un momento. Il cappello.
     | Si rimette il cappello. Poi, dietro di loro, vede qualcosa, e il monocolo le cade.
     @sfx bell ; wait 500
     ubaldoCb n| Avete finito? Perché di sotto si mangia, e a Oria non piace chi arriva tardi.

@@ -273,3 +273,11 @@ Prima: 100 partite per misura. Dopo: 80. L'oscillazione è di qualche punto, qui
 **Salvataggi**: compatibili.
 
 **Trovato dalla prova `partita 1`**: ad Altariva una persona che passeggia poteva fermarsi addosso a un'altra e impedire di parlarle. Spostata di qualche passo. Controllate allo stesso modo le altre città della storia principale: era l'unico caso.
+
+## 0.87.0: Carta bianca
+
+**Che cosa si è fatto**: storia nuova d'avventura, con la mappa disegnata da chi gioca. Tre finali, circa 3900 parole per partita, nove luoghi facoltativi di cui se ne vedono da quattro a sei. Un'apertura anime.
+
+**Misure**, 40 partite in automatico, vittorie a Normale e Difficile: primo capo 100% e circa 65-70%, capo finale 93-95% e 50-68% secondo la strada scelta. Il primo capo è stato poi inasprito di poco a Difficile in una delle due versioni.
+
+**Limiti**: volti classici finché non arrivano quelli dell'autore; apertura a pixel provvisoria; non provata su un telefono vero.

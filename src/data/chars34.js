@@ -42,8 +42,8 @@ const NEBBIA = { arena: 'vettaCb', noflee: 1, music: 'boss', fasi: [
 Object.assign(FIGHTS, {
   nebbieCb: { arena: 'boscoCb', foes: [['nebbiaCb', 5, 1], ['nebbiaCb', 6, 3], ['nebbiaCb', 5, 5]], noflee: 1 },
   paludeCb: { arena: 'paludeCb', foes: [['nebbiaCb', 5, 0], ['nebbiaCb', 6, 2], ['nebbiaCb', 6, 4], ['nebbiaCb', 5, 6]], noflee: 1 },
-  sestiliaCb: { ...DAMA, clemente: 1.34, foes: [['sestiliaCb', 5, 3], ['portaCb', 4, 1], ['portaCb', 4, 5]] },
-  sestiliaFangoCb: { ...DAMA, clemente: 1.42, foes: [['sestiliaCb', 5, 3], ['portaCb', 4, 5]] },
-  biancaCb: { ...NEBBIA, clemente: 1, foes: [['biancaCb', 5, 2], ['nebbiaCb', 4, 6]] },
-  biancaPianoCb: { ...NEBBIA, clemente: 1, foes: [['biancaCb', 5, 2]] },
+  sestiliaCb: { ...DAMA, clemente: 1.16, foes: [['sestiliaCb', 5, 3], ['portaCb', 4, 1], ['portaCb', 4, 5]] },
+  sestiliaFangoCb: { ...DAMA, clemente: 1.2, foes: [['sestiliaCb', 5, 3], ['portaCb', 4, 5]] },
+  biancaCb: { ...NEBBIA, lieve: .94, clemente: .87, foes: [['biancaCb', 5, 2], ['nebbiaCb', 4, 6]] },
+  biancaPianoCb: { ...NEBBIA, clemente: .9, foes: [['biancaCb', 5, 2]] },
 });
