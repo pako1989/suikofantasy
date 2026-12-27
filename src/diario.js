@@ -7,6 +7,8 @@ import { miniatura, portraitURL } from './art/portraits.js';
 import { mappaScelte } from './data/scelte.js';
 import { persone, mondo, nuova, leggi, novita, tutte, GRUPPI, CAPITOLI_MONDO } from './data/diario.js';
 import { PAGINE, trovata, mancanti, foglio } from './data/pagine.js';
+import { LIBRI, letto, letti } from './data/libri.js';
+import { sfoglia } from './libro.js';
 import { mappe } from './mappe.js';
 import { RACCONTI } from './data/racconti.js';
 import { racconta, anteprima, sprite } from './quadri.js';
@@ -72,6 +74,7 @@ export function diario(main, g) {
   function pagine() {
     const L = PAGINE.filter(p => trovata(p.id)), M = mancanti(), F = S.flags, cap = F.cap5 ? 5 : F.cap4 ? 4 : F.cap3 ? 3 : F.cap2 ? 2 : 1;
     el('div', 'full nota', `<p>Fogli che la gente ha perso, nascosto o lasciato lì apposta. Trovati: <b>${L.length} di ${PAGINE.length}</b>.</p>${M.length ? `<p>Fra i posti che conosci manca ancora qualcosa a: ${M.map(([n, q]) => esc(n) + (q > 1 ? ` (${q})` : '')).join(' · ')}.</p>` : ''}`, main);
+    if (letti().length) { const r = el('div', 'voci', '', el('div', 'full', `<h4>Libri: ${letti().length} di ${LIBRI.length}</h4>`, main)); for (const b of LIBRI) if (letto(b.id)) tasto(`<span>${esc(b.t)}<small>${esc(b.di)}</small></span>`, 'win libro', () => sfoglia(b), r).style.setProperty('--ink', b.c); else el('div', 'vuoto', '· · ·', r); }
     for (let k = 1; k <= 5; k++) { const Q = PAGINE.filter(p => p.cap === k); if (k > cap && !Q.some(p => trovata(p.id))) continue; const c = el('div', 'full', `<h4>Capitolo ${k}</h4>`, main), r = el('div', 'voci', '', c); for (const p of Q) if (trovata(p.id)) tasto(`<span>${esc(p.t)}</span>`, 'win', () => apri(L, L.indexOf(p), q => el('div', 'carta full', foglio(q), main)), r); else el('div', 'vuoto', '· · ·', r); }
   }
   mostra();
