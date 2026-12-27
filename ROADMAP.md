@@ -4,7 +4,7 @@ Senza spoiler. Una versione alla volta, piccola e provata. Criterio: il gioco de
 
 ## Prossime versioni, in ordine
 
-1. **Aperture anime** delle altre storie: illustrazioni dipinte al posto dei quadri a pixel (in preparazione).
+1. **Aperture anime** delle altre storie: illustrazioni dipinte al posto dei quadri a pixel. Cinque fatte, le altre a piccoli gruppi.
 2. **Una storia nuova** fra mistero e malinconia, poi una d'avventura allegra.
 3. **Ritratto anime** di `maestroGi`, quando l'autore lo manda.
 4. **Giro di rifinitura**: cercare difetti che le prove non vedono. Fatti i menu, le botteghe e gli elenchi; restano le schermate dentro le storie.

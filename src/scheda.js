@@ -6,7 +6,7 @@ import { quanti, soglia, BESTIE } from './data/bestiario.js';
 import { el, esc } from './ui.js';
 import { Audio } from './audio.js';
 import { Input } from './input.js';
-const STATI = { furia: ['Attacco più forte', 1], scudo: ['Difesa più forte', 1], dot: ['Perde PV a ogni turno', 0], lento: ['Rallentato', 0] };
+const STATI = { furia: ['Attacco più forte', 1], scudo: ['Difesa più forte', 1], dot: ['Perde PV a ogni turno', 0], lento: ['Rallentato', 0], muto: ['Ha dimenticato una mossa', 0] };
 const nome = id => SKILLS[id]?.name;
 // Segna una mossa usata da un nemico. sk è la tecnica com'è in SKILLS
 export function vista(u, sk) {
