@@ -3,6 +3,7 @@
 import { S } from './state.js';
 import { SKILLS, ELEM, ENEMIES } from './data/chars.js';
 import { COPPIE } from './data/coppie.js';
+import { DETTO } from './data/ruoli.js';
 import { quanti, soglia, BESTIE } from './data/bestiario.js';
 import { el, esc } from './ui.js';
 import { Audio } from './audio.js';
@@ -26,6 +27,7 @@ export function corpo(u, B) {
   if (!u.side) { if (u.maxPe) R += riga('PE', `${u.pe}/${u.maxPe}`) + riga('PS', `${u.ps}/100`); }
   else {
     if (u.weak) { const chi = c.alive(0).map(q => [q, (q.sk || []).find(k => SKILLS[k]?.el === u.weak && SKILLS[k].pow)]).filter(q => q[1]); R += riga('Punto debole', `<b style="color:${ELEM[u.weak][1]}">${ELEM[u.weak][0]}</b>${chi.length ? `<small>${chi.map(([q, k]) => `${esc(q.name)}: ${nome(k)}`).join('<br>')}</small>` : ''}`); } else R += riga('Punto debole', 'Nessuno');
+    { const r = c.parte(u); if (r) R += riga('Per i suoi', `${DETTO[r.k][0]}<small>${DETTO[r.k][1]}</small>`); if (u.copre && u.copre.pv > 0) R += riga('Coperto da', esc(u.copre.name)); }
     { const d = !S.storia && COPPIE.find(q => q.di.includes(u.kind) && c.alive(1).some(v => v !== u && v.kind === (q.di[0] === u.kind ? q.di[1] : q.di[0]))); if (d && !c.duo && !u.boss) R += riga('In due', `${esc(d.name)}<small>La prepara con ${esc(ENEMIES[d.di[0] === u.kind ? d.di[1] : d.di[0]].name)}: si ferma spezzando la guardia o abbattendo uno dei due.</small>`); }
     if (u.gdMax) R += riga('Guardia', u.rotta ? 'Spezzata: subisce più danni' : `<span class="gd" style="color:${u.weak ? ELEM[u.weak][1] : '#cfd6ee'}">${tacca.repeat(u.gd)}${tacca.replace('tacca', 'tacca no').repeat(Math.max(0, u.gdMax - u.gd))}</span>`);
     const { note, mancano } = conosce(u); R += riga('Mosse', `${note.map(k => `${esc(nome(k))}${SKILLS[k].el ? ` <em style="color:${ELEM[SKILLS[k].el][1]}">${ELEM[SKILLS[k].el][0]}</em>` : ''}`).join('<br>')}${mancano ? `<small>${note.length ? mancano === 1 ? 'Un\'altra ancora da vedere.' : `Altre ${mancano} ancora da vedere.` : 'Non ne ha ancora usate.'}</small>` : note.length ? '' : 'Solo colpi normali'}`);

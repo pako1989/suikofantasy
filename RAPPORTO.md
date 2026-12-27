@@ -354,3 +354,10 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Prova nuova `test/filmato.cjs`: una scena per volta, nomi e titolo dentro lo schermo, «Salta», una volta sola, immagine mancante, durata (48 secondi nella prova, 44 previsti: il computer delle prove è lento).
 - Dal colletto e dalla manica di una figura sono state ricolorate le croci rosse, che sono un simbolo protetto.
 - Da verificare su un telefono vero: fluidità e sincronia con la musica.
+
+## 0.96.0: nemici che si aiutano
+
+- Prima solo quattro nemici su 203 sapevano curare un compagno, e due lo riparavano. Ora venti nemici comuni della storia principale hanno un ruolo.
+- Prima versione scartata: chi incitava perdeva un turno e lo scontro diventava più facile (a Difficile, in uno, dal 22% al 60% di vittorie). Reso svelto e rimisurato, 80 partite per scontro con e senza: nessuno spostamento costante, con oscillazioni di 10-20 punti a Difficile dovute al caso.
+- Le squadre misurate non hanno equipaggiamento: i numeri servono a confrontare, non dicono quanto si vince giocando.
+- La prova nuova ha trovato un difetto, corretto: due nemici che annunciavano insieme superavano il limite di due volte.
