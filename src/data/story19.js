@@ -554,13 +554,13 @@ aren n| Per i clienti che non pagano?
 brando n| Per il prosciutto. Taglia fine.
 aren f| ...
 brando n| Mi manca il venerdì. Il venerdì, con la spada, pagavano.` },
-  { id: 'xSpalle', storia: 'dopo1', t: 'Quattordici chili', who: ['brando'], if: () => F('mattina') && !F('nives1'), txt: `brando n| Dorme. Mi sbava nell'orecchio.
+  { id: 'xSpalle', storia: 'dopo1', t: 'Quattordici chili', who: ['brando'], bond: 'maglio', if: () => F('mattina') && !F('nives1'), txt: `brando n| Dorme. Mi sbava nell'orecchio.
 aren n| Pesa?
 brando n| Quattordici chili e due etti.
 | Fa qualche passo. Se la sistema meglio, piano, per non svegliarla.
 brando t| Aren. In un altro posto ero suo zio. Secondo te ero bravo?
 aren n| Ti ha riconosciuto dalle spalle.` },
-  { id: 'xMolo', storia: 'dopo1', t: 'Quello che si butta', who: ['brando'], if: () => F('nives1') && !F('steccata'), txt: `brando n| Una gabbia. Un tamburo. Uno scendiletto. Tutta roba buona.
+  { id: 'xMolo', storia: 'dopo1', t: 'Quello che si butta', who: ['brando'], bond: 'maglio', if: () => F('nives1') && !F('steccata'), txt: `brando n| Una gabbia. Un tamburo. Uno scendiletto. Tutta roba buona.
 aren n| Era di qualcuno.
 brando n| È questo che non mi piace. Quando trovo una cosa persa, di solito, c'è uno che la cerca.` },
 );
