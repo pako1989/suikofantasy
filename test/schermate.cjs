@@ -1,0 +1,50 @@
+// Prova delle schermate: menu, Diario, botteghe, Quaderno di ogni storia, elenchi degli scontri e titolo, su tre misure di schermo.
+// Cerca testi tagliati o fuori dal bordo, immagini rotte, pulsanti troppo bassi, parole come «undefined». Con «foto <cartella>» salva le immagini.
+// Uso: python3 -m http.server 8123 & node test/schermate.cjs
+const { chromium } = require('playwright'), foto = process.argv[2] === 'foto' && process.argv[3];
+(async () => {
+  const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), tutti = []; let viste = 0;
+  await Promise.all([[360, 640], [412, 860], [844, 390]].map(async ([w, h]) => {
+    const n = `${w}x${h}`, p = await b.newPage({ viewport: { width: w, height: h } }), out = new Set(); let qui = 'avvio', num = 0;
+    p.on('pageerror', e => out.add(`${qui}: ${e.message}`)); await p.goto('http://localhost:8123/#prova'); await p.waitForFunction('window.ok', null, { timeout: 60000 });
+    const occhio = () => { window.guasti = () => {
+      const L = new Set();
+      for (const e of document.querySelectorAll('#menu *, #titolo *, #battaglia *, #libro *, .win, button')) {
+        const r = e.getBoundingClientRect(), c = getComputedStyle(e); if (!r.width || !r.height || c.visibility === 'hidden' || c.display === 'inline' && e.tagName !== 'IMG') continue;
+        const t = (e.textContent || '').trim().slice(0, 40), chi = `${e.tagName.toLowerCase()}${typeof e.className === 'string' && e.className ? '.' + e.className.trim().replace(/ +/g, '.') : ''} «${t}»`; let scorre = 0;
+        for (let s = e.parentElement; s; s = s.parentElement) if (s.tagName !== 'MAIN' && /auto|scroll/.test(getComputedStyle(s).overflowX) && s.scrollWidth > s.clientWidth + 2) scorre = 1;
+        if (!scorre && (r.right > innerWidth + 1 || r.left < -1)) L.add(`fuori dallo schermo: ${chi}`);
+        if (e.clientWidth && !e.matches('.logo') && !e.querySelector('input[type=range]') && !(e instanceof SVGElement) && !/auto|scroll/.test(c.overflowX) && e.scrollWidth > e.clientWidth + 2) L.add(`testo che non ci sta: ${chi} ${e.scrollWidth} in ${e.clientWidth}`);
+        if (e.tagName === 'IMG' && e.getAttribute('src') && e.complete && !e.naturalWidth) L.add(`immagine rotta: ${e.src.slice(0, 90)}`);
+        if (e.tagName === 'BUTTON' && r.height < 32) L.add(`pulsante basso: ${chi} ${Math.round(r.height)}`);
+        if (/undefined|NaN|\[object/.test(t)) L.add(`parola sbagliata: ${chi}`);
+      } return [...L]; }; };
+    await p.evaluate(occhio);
+    const vedi = async d => { qui = d; await p.waitForTimeout(90); num++; for (const g of await p.evaluate(() => window.guasti())) out.add(`${d}: ${g}`); if (foto) await p.screenshot({ path: `${foto}/${n}_${String(num).padStart(2, '0')}.png` }); };
+    const tocca = (sel, i) => p.evaluate(([s, i]) => { const e = document.querySelectorAll(s)[i]; if (!e) return ''; e.click(); return e.textContent.slice(0, 20); }, [sel, i]);
+    const chiudi = () => p.evaluate(async () => (await import('/src/menu.js')).chiudiMenu());
+    // Una partita piena: tutti i compagni, tutti gli oggetti, tutte le voci
+    await p.evaluate(async () => {
+      const { g, S } = window.G, st = await import('/src/state.js'), { ITEMS } = await import('/src/data/chars.js'), { VENTI } = await import('/src/data/story5.js'), { BESTIE } = await import('/src/data/bestiario.js'), { LIBRI } = await import('/src/data/libri.js'), { PESCI } = await import('/src/data/pesca.js'), ids = L => Array.isArray(L) ? L.map(v => v.id) : Object.keys(L);
+      st.newGame(); for (const k of ['aren', ...VENTI]) if (!S.roster[k]) st.addMember(k, 24); S.party = ['aren', 'nives', 'brando', 'latta']; for (const k in ITEMS) S.items[k] = 3; for (let i = 1; i <= 5; i++) S.flags['cap' + i] = S.flags['fine' + i] = 1;
+      S.bestie = Object.fromEntries(ids(BESTIE).map(k => [k, 5])); S.libri = ids(LIBRI); S.pesci = Object.fromEntries(ids(PESCI).map(k => [k, 42])); S.gold = 99999; S.obj = 'Un obiettivo piuttosto lungo, che va a capo e continua ancora un poco'; g.mode = 'world'; g.world.enter('rocca', 21, 19, 'down', true); (await import('/src/menu.js')).openMenu(g);
+    });
+    for (let i = 0; i < 7; i++) {
+      const t = await tocca('#menu nav button', i); await vedi(t); const s = i === 4 ? 6 : 0;
+      for (let j = 0; j < s; j++) { const u = await tocca('#menu main .schede button', j); await vedi(`${t}, ${u}`); const k = await p.evaluate(() => { const B = [...document.querySelectorAll('#menu main button')].filter(b => !b.closest('.schede') && !b.closest('.racconti') && !/letto/.test(b.textContent)), q = B[Math.min(2, B.length - 1)]; if (!q) return ''; q.click(); return q.textContent.slice(0, 20); }); if (k) { await vedi(`${t}, ${u}, ${k}`); await p.evaluate(() => { document.querySelector('#libro')?.remove(); }); await tocca('#menu nav button', i); } }
+    } await chiudi();
+    for (const s of ['zaira', 'goran']) { await p.evaluate(async s => { (await import('/src/menu.js')).openShop(window.G.g, s); }, s); const k = await p.evaluate(() => document.querySelectorAll('#menu nav button').length - 1); for (let i = 0; i < k; i++) await vedi(`bottega ${s}, ${await tocca('#menu nav button', i)}`); await chiudi(); }
+    for (const s of await p.evaluate(async () => (await import('/src/data/storie.js')).STORIE.map(s => s.id))) { await p.evaluate(async s => { const { g, S } = window.G; S.storia = s; S.flags = {}; (await import('/src/menu.js')).openMenu(g); }, s); await tocca('#menu nav button', 4); await vedi(`Quaderno di ${s}`); await chiudi(); }
+    // Gli elenchi di uno scontro, per chi ha più mosse
+    await p.evaluate(async () => { const { g, S, auto } = window.G, st = await import('/src/state.js'); delete S.storia; S.flags = {}; auto.on = false; st.healAll(); g.battle(Object.keys((await import('/src/data/chars.js')).FIGHTS)[0], { story: 1 }); window.passo = setInterval(() => g.tick(.05, false), 16); }); qui = 'scontro';
+    try {
+      await p.waitForFunction(() => [...document.querySelectorAll('button')].some(q => q.textContent === 'Arti' && q.offsetParent), null, { timeout: 45000 }); await vedi('scontro');
+      for (const v of ['Arti', 'Tecniche', 'Oggetti']) { const c = await p.evaluate(v => { const q = [...document.querySelectorAll('button')].find(q => q.offsetParent && q.textContent === v && !q.disabled); q?.click(); return !!q; }, v); if (!c) continue; await vedi(`scontro, ${v}`); await p.evaluate(() => [...document.querySelectorAll('button')].find(q => q.offsetParent && /Indietro|Annulla/.test(q.textContent))?.click()); await p.waitForTimeout(60); }
+    } catch (e) { out.add('scontro: ' + e.message.split('\n')[0]); }
+    // Il titolo e le sue schermate
+    await p.goto('http://localhost:8123/?titolo'); await p.waitForFunction('window.ok', null, { timeout: 60000 }); await p.evaluate(occhio); await p.waitForSelector('#titolo'); await vedi('titolo');
+    for (const v of ['Altre storie', 'Opzioni']) { await p.evaluate(v => [...document.querySelectorAll('#titolo button')].find(q => q.textContent.startsWith(v)).click(), v); await vedi(`titolo, ${v}`); await p.evaluate(() => document.querySelector('#menu nav .x').click()); }
+    viste += num; for (const x of out) tutti.push(`${n} ${x}`); await p.close();
+  }));
+  console.log(`${viste} schermate`); console.log(tutti.length ? 'PROBLEMI\n' + tutti.slice(0, 60).join('\n') : 'Nessun problema'); await b.close(); process.exit(tutti.length ? 1 : 0);
+})();

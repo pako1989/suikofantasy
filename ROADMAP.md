@@ -6,7 +6,7 @@ Senza spoiler. Una versione alla volta, piccola e provata. Criterio: il gioco de
 
 1. **Il mondo dopo**, seguito della storia principale scelto dall'autore: un capitolo per versione, ognuno giocabile da solo. Ogni capitolo ha una novità nella struttura, almeno un colpo di scena e un finale in sospeso. Pubblicati i primi tre; tocca al quarto.
 2. **Ritratto anime** di `maestroGi`, quando l'autore lo manda.
-3. **Giro di rifinitura**: cercare difetti che le prove non vedono (menu, elenchi, schermate poco usate).
+3. **Giro di rifinitura**: cercare difetti che le prove non vedono. Fatti i menu, le botteghe e gli elenchi; restano le schermate dentro le storie.
 
 Per i punti chiesti dall'autore si prende spunto dai JRPG più noti (incarichi in bacheca, voci del diario da completare, scontri con obiettivi), adattando le idee al gioco senza copiarle.
 
@@ -47,3 +47,4 @@ Scegliere la prima voce aperta, farla, giocarla e guardarla su schermo da telefo
 - 0.45.1: app installata. Si apre senza rete già dopo la prima visita, gli aggiornamenti non perdono più immagini e musiche, e dalle Opzioni si può scaricare tutto. I file che il gioco non usa restano: servono ad AI Studio.
 - 0.46.0: Consegnare a mezzanotte, storia nuova a indagine, con quattro ritratti dell'autore. Corretto l'elenco Arti di quattro personaggi.
 - 0.47.0: Il mondo dopo, capitolo 3, con testimonianze da giocare e l'ultimo ritratto mandato dall'autore.
+- 0.47.1: schermate rifinite sui telefoni stretti, con una prova che le controlla tutte.
