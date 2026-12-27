@@ -26,6 +26,7 @@ export const Audio = {
     if (!once) { n.loop = true; n.loopStart = LEAD; n.loopEnd = LEAD + length(id); } n.start(t, once ? 0 : LEAD); src = { n, g }; if (id !== 'titolo') { load('battaglia'); load('vittoria'); }
   },
   get current() { return cur || wanted; },
+  get sveglia() { return ac?.state === 'running'; }, prepara(id) { return ac ? load(id) : Promise.resolve(); },
   voice(who) { if (!ac || opts.sfx < .02) return; let h = 0; for (const c of who || '') h = (h * 31 + c.charCodeAt(0)) % 97; const t = ac.currentTime, g = ac.createGain(); pluck(g, t, .05, .02, .006); g.connect(bus.sfx); osc(h % 2 ? 'triangle' : 'sine', 210 + h * 3.4 + Math.random() * 50, t, .12, g); },
   // Una nota fischiata: onda liscia, un filo di fiato e un leggero tremolio
   nota(f) { if (!ac) return; const t = ac.currentTime + .005, g = ac.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(.3, t + .04); g.gain.setTargetAtTime(.0001, t + .3, .07); g.connect(bus.sfx); const o = osc('sine', f, t, .7, g), v = ac.createOscillator(), q = ac.createGain(); o.frequency.setValueAtTime(f * .94, t); o.frequency.exponentialRampToValueAtTime(f, t + .06); v.frequency.value = 5.5; q.gain.value = f * .008; v.connect(q).connect(o.frequency); v.start(t); v.stop(t + .75); hiss(t, .1, .03, f * 2, bus.sfx, 'bandpass', 3); },

@@ -339,3 +339,18 @@ Storia nuova (circa 6000 parole lette in una partita completa), tre notti, tre f
 ## 0.94.1: i volti di Forte Zero
 
 Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di uno), copertina ricavata dall'apertura. Nessuna regola cambiata. Non provato su un telefono vero.
+
+## 0.95.0: colpi in due
+
+- Diciotto coppie di nemici comuni, solo nella storia principale. Prova nuova `test/coppie.cjs`: si preparano, si fermano in sei modi, chi si sposta non è colpito.
+- Prima versione scartata: con una preparazione lunga gli scontri a Difficile diventavano più facili (per esempio dall'8% al 35% in uno di essi).
+- Misura finale, 60 partite per scontro, 22 scontri, con e senza: nessuno spostamento costante. Le squadre della misura non hanno equipaggiamento, quindi le percentuali valgono solo per il confronto.
+- In alcuni scontri brevi (miniera, rovine) il colpo in due si vede di rado, perché finiscono prima.
+- Non provato su un telefono vero.
+- La prova degli scontri ha trovato un difetto: chi annunciava un colpo in due poteva cambiare bersaglio. Corretto.
+
+### Filmato d'apertura
+
+- Prova nuova `test/filmato.cjs`: una scena per volta, nomi e titolo dentro lo schermo, «Salta», una volta sola, immagine mancante, durata (48 secondi nella prova, 44 previsti: il computer delle prove è lento).
+- Dal colletto e dalla manica di una figura sono state ricolorate le croci rosse, che sono un simbolo protetto.
+- Da verificare su un telefono vero: fluidità e sincronia con la musica.
