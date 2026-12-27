@@ -17,6 +17,7 @@ import { COPPIE, arrivata, mancata, coppie } from './data/story19.js';
 import { COSE, dove, NOMI, saputo } from './data/story20.js';
 import { PROVE, prova, SERATA, detto } from './data/story21.js';
 import { TESTI, detta as resa, LETTI } from './data/story22.js';
+import { INDIZI, meta1 } from './data/story23.js';
 import { CHARS } from './data/chars.js';
 const voci = L => L.map(([t, d]) => `<p><b>${esc(t)}</b><br>${esc(d)}</p>`).join('');
 const PAGINE = {
@@ -77,6 +78,11 @@ const PAGINE = {
   dopo3(carta) {
     const K = Object.keys(TESTI).filter(resa); if (S.flags.febbre && S.eroe === 'nives') carta('La notte dei quattro letti', voci(LETTI.map((l, i) => [l.chi, `Febbre: ${S.flags.febbre[i]} su 5`])));
     if (K.length) carta(`Il verbale: ${K.length} testimonianze su ${Object.keys(TESTI).length}`, voci(K.map(k => [TESTI[k].t, `${resa(k) === 1 ? 'Com\'è andata.' : 'Com\'era meglio.'} ${resa(k) === 1 ? TESTI[k].vero : TESTI[k].bello}`])) + '<p style="opacity:.7">Chi fa vedere tutti e tre i ricordi come sono andati avrà una risposta in più, alla fine.</p>');
+  },
+  dopo4(carta) {
+    if (!S.flags.mareVisto) return; carta('Da due altezze', '<p>Il pulsante «Giù» fa vedere la stanza da bambini, «Su» da grandi. Gli ostacoli cambiano, il punto in cui si sta no.</p>');
+    const K = Object.keys(INDIZI).filter(k => meta1(k, 'g') || meta1(k, 'b')), q = (k, v) => meta1(k, v) ? esc(INDIZI[k][v]) : '<span style="opacity:.6">Ancora da guardare.</span>';
+    carta(`Indizi completi: ${K.filter(k => meta1(k, 'g') && meta1(k, 'b')).length} su ${Object.keys(INDIZI).length}`, K.map(k => `<p><b>${esc(INDIZI[k].t)}</b><br><b style="color:var(--oro)">In piedi.</b> ${q(k, 'g')}<br><b style="color:var(--oro)">In ginocchio.</b> ${q(k, 'b')}</p>`).join('') + '<p style="opacity:.7">Ogni indizio va guardato da tutte e due le altezze. Chi li completa avrà una risposta in più, alla fine.</p>');
   },
   giallo(carta) {
     if (!S.flags.indagine) return; const L = Object.keys(PROVE).filter(prova);
