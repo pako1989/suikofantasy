@@ -37,6 +37,7 @@ export const ANIME = {
   bereniceW: [],
   berta: ['arrabbiato', 'chiusi', 'sorpreso', 'sorriso', 'triste'],
   bettaY: [],
+  bettina: [],
   bice: ['arrabbiato', 'chiusi', 'sorpreso', 'sorriso', 'triste'],
   bimba: ['sorpreso', 'sorriso', 'triste'],
   bimbo: [],

@@ -43,6 +43,18 @@ const { chromium } = require('playwright');
       for (const r of [0, 1, 3, 4]) { sceglie = () => r; await usa(chi('tilde'), 'Tilde'); attesa('fiori', 1); } sceglie = q => /Chi lascia/.test(q) ? 2 : v; await usa(chi('tilde'), 'Tilde'); attesa('fiori', 2); if (S.items.spillaT !== 1 || !!S.flags.f_detto !== !v) err.add('esito dei fiori'); oro = S.gold; await usa(chi('tilde'), 'Tilde'); if (S.gold !== oro) err.add('fiori pagati due volte'); res.push('Fiori senza biglietto: concluso (' + (v ? 'segreto' : 'firmato') + ')');
     }
     if (!ANIME.tilde) err.add('ritratto di Tilde');
+    // Il fischio di Momolo: chi smette non impara, il merlo arriva solo dopo il racconto, due modi di finire; durante la fuga nessuno è in giro
+    if (!ANIME.bettina) err.add('ritratto di Bettina');
+    for (const v of [0, 1]) {
+      const CANALE = ['portoventa', 12.6, 26]; let esito = 0, sentite = 0; auto.melodia = f => { if (f.length < 4 || f.some(n => !(n >= 0 && n < 5))) err.add('frase sbagliata'); sentite++; return esito; };
+      nuova('sera', 'fuoco', 'fine', 'cap2', 'consiglio1', 'portoVisto'); vai(...CANALE); sceglie = () => 1; await usa(chi('bettina'), 'Bettina'); attesa('fischio', 0); sceglie = () => 0; await usa(chi('bettina'), 'Bettina'); attesa('fischio', 1); await usa(chi('bettina'), 'Bettina'); if (chi('merloB') || chi('bettina').segno) err.add('merlo o segno troppo presto');
+      S.flags.foscoVisto = true; vai(...CANALE); if (chi('gondoliere').segno) err.add('Nane: la trama viene prima'); S.flags.vino = true; vai(...CANALE);
+      for (const [k, f] of [['gondoliere', 'b_pasta'], ['strillo', 'b_luce']]) { if (!chi(k).segno) err.add('manca il segno su ' + k); esito = null; await usa(chi(k), k); if (S.flags[f]) err.add('frase imparata smettendo: ' + k); esito = 0; await usa(chi(k), k); if (!S.flags[f] || chi(k).segno) err.add('frase di ' + k); await usa(chi(k), k); if (/undefined|—/.test(testo(INCARICHI.find(q => q.id === 'fischio')))) err.add('Diario del fischio'); }
+      if (chi('merloB')) err.add('merlo prima del racconto'); if (!chi('bettina').segno) err.add('segno per il racconto'); await usa(chi('bettina'), 'Bettina racconta'); attesa('fischio', 1); await usa(chi('bettina'), 'Bettina'); esito = null; await usa(chi('merloB'), 'merlo'); if (S.flags.b_merlo) err.add('merlo imparato smettendo'); esito = 0; await usa(chi('merloB'), 'merlo'); if (!S.flags.b_merlo || chi('merloB')) err.add('merlo');
+      S.flags.fosco = true; vai(...CANALE); if (chi('bettina')) err.add('Bettina durante la fuga'); S.flags.evasione = true; vai(...CANALE);
+      sceglie = () => v; esito = null; await usa(chi('bettina'), 'Bettina'); attesa('fischio', 1); esito = v; oro = S.gold; await usa(chi('bettina'), 'Bettina'); attesa('fischio', 2); if (S.gold !== oro + (v ? 90 : 130) || S.items.fischiettoM !== 1 || !!S.flags.b_tutti !== !v) err.add('esito del fischio'); await usa(chi('bettina'), 'Bettina'); await usa(chi('merloB'), 'merlo a casa'); await usa(chi('strillo'), 'strillone'); if (S.items.fischiettoM !== 1) err.add('due fischietti'); if (sentite < 10) err.add('ascolti ' + sentite);
+      S.flags.cap4 = true; vai(...CANALE); if (chi('bettina')) err.add('Bettina fuori tempo'); delete auto.melodia; res.push(`Il fischio di Momolo: concluso (${v ? 'segreto' : 'piazza'})`);
+    }
     // 4. Le tre assenti: i modi sbagliati non bastano, scappare non regala la Badessa, e dopo le pecore pascolano al Bivio
     const C3 = ['sera', 'fuoco', 'fine', 'cap2', 'consiglio1', 'ritorno', 'evasione', 'fine2', 'cap3', 'dragan', 'volo', 'saya', 'trono', 'amalia', 'jun', 'fine3', 'cap4', 'vera', 'oreste'], BIVIO = ['bivio', 30, 16.4];
     if (!ANIME.remigioB) err.add('ritratto di Remigio');
