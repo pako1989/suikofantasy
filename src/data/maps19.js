@@ -4,7 +4,7 @@ import { M, MAPS, ARENAS, arena } from './maps.js';
 import '../art/props19.js';
 // Ponteluce un anno dopo: il ponte ricostruito fa una curva che nessuno ha voluto togliere. Nel mondo di Dora è dritto
 const STORTO = { 23: 0, 24: -1, 25: -1, 26: 0, 27: 1, 28: 1 };
-const paese = (dritto, extra = []) => {
+export const paese = (dritto, extra = []) => {
   const o = MAPS.ponteluce.build(), R = o.rows.map(r => [...r]), due = !dritto && S.flags.dueponti;
   if (!dritto) for (const x in STORTO) { for (let y = 15; y < 22; y++) R[y][x] = '~'; for (let y = 17; y < 20; y++) R[y + STORTO[x]][x] = 'b'; }
   if (due) for (let x = 22; x < 32; x++) for (let y = 22; y < 25; y++) R[y][x] = 'b';
@@ -14,7 +14,7 @@ const paese = (dritto, extra = []) => {
   for (const q of [...o.wood]) { const [x, y] = q.split(',').map(Number); if (x > 28 && x < 34 && y > 24) o.wood.delete(q); }
   o.rows = R.map(r => r.join('')); o.props.push(...extra); return o;
 };
-const stanza = (name, w, h, mus, to, a, metti, env = 'interno') => ({ name, fuori: 'prato', theme: 'interno', env, music: mus, build: () => { const c = (w - 3) / 2 | 0; return new M(w, h, '#').rect(1, 3, w - 2, h - 4, 'w').rect(c, h - 1, 3, 1, 'w').put(...metti).out(); }, exits: [{ x: (w - 3) / 2 | 0, y: h - 1, w: 3, h: 1, to, tx: a[0], ty: a[1], dir: 'down' }] });
+export const stanza = (name, w, h, mus, to, a, metti, env = 'interno') => ({ name, fuori: 'prato', theme: 'interno', env, music: mus, build: () => { const c = (w - 3) / 2 | 0; return new M(w, h, '#').rect(1, 3, w - 2, h - 4, 'w').rect(c, h - 1, 3, 1, 'w').put(...metti).out(); }, exits: [{ x: (w - 3) / 2 | 0, y: h - 1, w: 3, h: 1, to, tx: a[0], ty: a[1], dir: 'down' }] });
 Object.assign(MAPS, {
   ponteX: { name: 'Ponteluce, un anno dopo', theme: 'terra', env: 'giorno', music: 'villaggio', build: () => paese(0, [['insegnaB', 17.6, 8.8], ['casa2', 19.6, 30], ['manifesto', 17.2, 13.6, { id: 'locandinaX' }], ['scarpaX', 21.6, 22.2, { id: 'scarpaX' }], ['cestinoX', 34.2, 21.6, { id: 'cestinoX' }]]),
     exits: [{ x: 30, y: 35, w: 3, h: 1, to: 'ansaX', tx: 13.5, ty: 1.8, dir: 'down' }], doors: [{ x: 14, y: 7, to: 'locandaX', tx: 11, ty: 10.6, dir: 'up' }, { x: 6, y: 12, act: 'bottegaX' }, { x: 6.4, y: 26, act: 'fucinaX' }, { x: 19.6, y: 30, act: 'casa23' }], chests: [['xp1', 45.4, 28.8, 'pozione3', 3], ['xp2', 23, 5, 'tisana3', 2]], save: [18.4, 11.4] },

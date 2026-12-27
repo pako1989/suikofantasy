@@ -8,6 +8,9 @@ import { Audio } from './audio.js';
 export const auto = { on: false, pick: () => 0 }; // usato dalle prove automatiche
 const root = document.getElementById('ui');
 export const el = (tag, cls = '', html = '', parent) => { const e = document.createElement(tag); if (cls) { if (cls[0] === '#') { const [i, ...c] = cls.slice(1).split(' '); e.id = i; if (c.length) e.className = c.join(' '); } else e.className = cls; } if (html) e.innerHTML = html; parent?.append(e); return e; };
+// *parola* nei testi è corsivo: qui si separano le lettere dai segni
+const corsivo = t => { const em = []; let s = '', i = 0; for (const m of String(t).matchAll(/\*([^*\n]+)\*/g)) { s += t.slice(i, m.index); em.push([s.length, s.length + m[1].length]); s += m[1]; i = m.index + m[0].length; } return [s + String(t).slice(i), em]; };
+const scrivi = (n, s, em, a, b) => { if (!em.length) { n.textContent = s.slice(a, b); return; } n.textContent = ''; let i = a; for (const [x, y] of [...em, [b, b]]) { if (x > i) n.append(s.slice(i, Math.min(x, b))); const p = Math.max(x, a), q = Math.min(y, b); if (q > p) { const e = document.createElement('em'); e.textContent = s.slice(p, q); n.append(e); } i = Math.max(i, Math.min(y, b)); if (x >= b) break; } };
 export const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 export const ui = {
   root, hud: null, adv: null, busy: false, log: [], vicini: [],
@@ -19,16 +22,17 @@ export const ui = {
   toast(t) { if (this.toasts.children.length > 3) this.toasts.firstChild.remove(); const e = el('div', 'toast win', t, this.toasts); setTimeout(() => e.remove(), 2800); },
   area(name, sub) { document.getElementById('zona')?.remove(); if (!name) return; const e = el('div', '#zona', (sub ? `<small>${esc(sub)}</small>` : '') + esc(name) + '<i></i>', root); setTimeout(() => e.remove(), 3400); },
   async say(who, name, ex, text, right) {
+    let em; [text, em] = corsivo(text);
     if (who && who !== eroe()) this.vicini = [who, ...this.vicini.filter(k => k !== who)].slice(0, 8);
     this.log.push([name, text]); if (this.log.length > 80) this.log.shift();
     if (auto.on) { auto.log?.(name, text); return; }
     let d = document.getElementById('dia'); if (!d) d = el('div', '#dia', '', root); d.className = (who || name ? '' : 'narr') + (right ? ' dx' : '');
     const pic = who && LOOKS[who] ? portraitURL(who, ex) : null; d.innerHTML = `<div class="box win">${pic ? `<img class="rit" alt="" src="${pic}">` : ''}${name ? `<div class="nome win">${esc(name)}</div>` : ''}<span class="tx"></span><span class="av hide">▼</span></div>`; this.tastoRileggi(d.firstChild);
     const tx = d.querySelector('.tx'), av = d.querySelector('.av'); let done = false, i = 0, last = 0; const speed = [26, 50, 110, 1e6][opts.txt];
-    const all = el('span'); all.style.visibility = 'hidden'; all.textContent = text; const shown = el('span'); tx.append(shown, all);
+    const all = el('span'); all.style.visibility = 'hidden'; scrivi(all, text, em, 0, text.length); const shown = el('span'); tx.append(shown, all);
     await new Promise(res => {
-      let raf; const fin = () => { i = text.length; shown.textContent = text; all.textContent = ''; done = true; av.classList.remove('hide'); };
-      const step = t => { if (done) return; if (!last) last = t; const n = Math.floor((t - last) * speed / 1000); if (n > 0) { last = t; const o = i; i = Math.min(text.length, i + n); shown.textContent = text.slice(0, i); all.textContent = text.slice(i); if (Math.floor(o / 3) !== Math.floor(i / 3)) Audio.voice(who || name); } if (i >= text.length) fin(); else raf = requestAnimationFrame(step); };
+      let raf; const fin = () => { i = text.length; scrivi(shown, text, em, 0, i); all.textContent = ''; done = true; av.classList.remove('hide'); };
+      const step = t => { if (done) return; if (!last) last = t; const n = Math.floor((t - last) * speed / 1000); if (n > 0) { last = t; const o = i; i = Math.min(text.length, i + n); scrivi(shown, text, em, 0, i); scrivi(all, text, em, i, text.length); if (Math.floor(o / 3) !== Math.floor(i / 3)) Audio.voice(who || name); } if (i >= text.length) fin(); else raf = requestAnimationFrame(step); };
       raf = requestAnimationFrame(step); this.adv = () => { if (this.rilegge) return; if (!done) { cancelAnimationFrame(raf); fin(); } else { this.adv = null; res(); } }; d.onpointerdown = e => { e.preventDefault(); this.adv?.(); };
     });
   },
