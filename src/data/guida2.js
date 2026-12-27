@@ -48,6 +48,7 @@ export const GUIDE = {
   carovana: [[/poi vai da Zia/, m => [m, 'zia']], ['Riprendi fiato', ['lampadaCv', 'lampadaCv']]],
   smemora: [['Raggiungi Uma sulla riva', ['lagoOb', 'umaOb']], ['Entra nella casa grande', ['sottovoceOb', 'scuolaS']]],
   trasloco: [['Guarda che cosa è rimasto a bordo', ['bordoTc', 'bruciatore']], ['Guarda che cosa è caduto a Mulinello', ['mulinelloTc', 'mulinoS']], ['Trova l\'erba da pallone', ['monteTc', 'erba']], ['Bussa alla porta della casetta', ['pratoTc', 'casetta']]],
+  centralino: [['Chiedi in paese della linea 27', ['altaLz', 'palo27']], ['Torna alla centrale quando', ['paeseLz', 'centraleS']], ['Sali alla casa in alto', ['altaLz', 'portaR']], ['Torna alla centrale per', ['paeseLz', 'centraleS']]],
   fratelli: [['Raggiungi Guado', ['guadoFb', 5, 18]], ['Entra a Guado', ['guadoFb', 'campanaFb']], [/^Parla con Zelinda: il passo/, ['macinaFb', 'zelindaFb']], ['Raggiungi la zattera', ['guadoFb', 'campanaFb']], [/^Leggi l'indice/, () => ['notteFb', S.eroe === 'martinoFb' ? 'astaS' : 'astaD']], ['Gira la ruota', () => ['notteFb', S.eroe === 'martinoFb' ? 'ruotaS' : 'ruotaD']], ['Tieni la corda', ['cordaFb', 'paloFb']]],
   testimone: [[/^(Vai all'orologio|Ogni cosa è al suo posto|È tutto pronto)/, ['rivaTe', 'orologioTe']], ['Sveglia la sposa', ['rivaTe', 'torreTe']]],
 };

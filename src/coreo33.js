@@ -1,0 +1,19 @@
+// Coreografie di «Pronto, chi parla?». Stesse regole di coreo.js.
+import { Audio } from './audio.js';
+import { RIS, COMBO, mattoni } from './coreo.js';
+const { dash, charge, quake } = mattoni;
+const nemici = B => B.core.units.filter(q => q.side && q.pv > 0), amici = B => B.core.units.filter(q => !q.side && !q.fermo && q.pv > 0);
+const ORO = [1, .84, .45], AZZ = [.5, .86, 1], LEGNO = [.6, .4, .24], BIANCO = [1, 1, .95], FUOCO = [1, .55, .2], POLV = [.86, .8, .7];
+// Un filo che pende fra due punti, con la luce che lo percorre
+const filo = (B, x0, y0, x1, y1, c = ORO, d = .8) => B.fx.add(d, k => { const n = 22, a = Math.min(1, k * 5, (1 - k) * 5); for (let i = 0; i <= n; i++) { const s = i / n, y = y0 + (y1 - y0) * s + Math.sin(s * 3.14) * 16, l = Math.abs(s - k * 1.3) < .09; B.g.r.fx(x0 + (x1 - x0) * s, y, l ? 6.5 : 2.6, l ? BIANCO : c, a); } }, 0, { base: Math.max(y0, y1) + 70 });
+const palo = (B, x, y, d = .5) => B.fx.add(d, k => { const h = (1 - k * k) * 170; for (let j = 0; j < 9; j++) B.g.r.fx(x, y - 4 - j * 6 - h, 5, LEGNO, 1); for (const s of [-12, -6, 6, 12]) B.g.r.fx(x + s, y - 50 - h, 4, s % 12 ? LEGNO : AZZ, 1); }, 0, { base: y + 70 });
+Object.assign(RIS, {
+  async tutteLz(B, u) { const v = u.v, L = nemici(B); await charge(B, v, ORO, .45); v.pose = 'cast'; for (const q of L) { filo(B, v.x, v.y - 26, q.v.x, q.v.y - 20, ORO, 1.1); Audio.sfx('slash'); await B.w(110); } for (let i = 0; i < 3; i++) { Audio.sfx('bell'); for (const q of L) B.fx.ring(q.v.x, q.v.y - 16, i % 2 ? AZZ : ORO, 20 + i * 12, .4); quake(B, .4 + i * .3); await B.w(190); } B.g.flash(); quake(B, 2); for (const q of L) B.fx.burst(q.v.x, q.v.y - 14, ORO, 30, 130, .8, 6, 40); await B.w(420); },
+  async ventisetteLz(B, u, x, y) { const v = u.v; await charge(B, v, LEGNO, .4); v.pose = 'atk'; for (const [a, b] of [[-30, 4], [28, -8], [-10, 14], [14, 10]]) { palo(B, x + a, y + b, .4); await B.w(210); Audio.sfx('knock'); B.fx.burst(x + a, y + b, POLV, 18, 90, .6, 6, 30); quake(B, .8); } palo(B, x, y, .55); await B.w(540); Audio.sfx('smash'); B.g.flash(); quake(B, 2.3); B.fx.burst(x, y - 8, POLV, 60, 170, .9, 8, 30); B.fx.ring(x, y, AZZ, 64, .6); await B.w(420); },
+  async treLz(B, u, x, y) { const v = u.v; await charge(B, v, FUOCO, .4); for (let i = 0; i < 3; i++) { Audio.sfx('bell'); B.fx.ring(v.x, v.y - 24, ORO, 16 + i * 9, .35); await B.w(i < 2 ? 260 : 120); } await dash(B, v, x - 24, y, .13, FUOCO); v.pose = 'atk'; Audio.sfx('smash'); Audio.sfx('fire'); B.g.flash(); quake(B, 2); B.fx.burst(x, y - 14, FUOCO, 60, 160, .8, 7, 60); B.fx.burst(x, y - 14, POLV, 30, 90, 1, 8, 20); await B.w(420); },
+});
+Object.assign(COMBO, {
+  async filoLz(B, a, b, x, y) { b.pose = 'cast'; a.pose = 'cast'; filo(B, a.x, a.y - 24, b.x, b.y - 30, ORO, .9); Audio.sfx('slash'); await B.w(420); filo(B, b.x, b.y - 30, x, y - 18, AZZ, .9); Audio.sfx('cast'); await B.w(620); Audio.sfx('crit'); Audio.sfx('bell'); B.g.flash(); quake(B, 2); B.fx.burst(x, y - 12, AZZ, 60, 170, .8, 6, 50); B.fx.ring(x, y, ORO, 60, .6); await B.w(400); },
+  async paneLz(B, a, b) { a.pose = 'cast'; b.pose = 'cast'; Audio.sfx('bell'); B.fx.ring(a.x, a.y - 22, ORO, 24, .5); await B.w(320); for (const q of amici(B)) { filo(B, b.x, b.y - 24, q.v.x, q.v.y - 18, POLV, .7); Audio.sfx('heal'); B.fx.gather(q.v.x, q.v.y - 16, ORO, 24, 44, .7); await B.w(170); } Audio.sfx('buff'); await B.w(380); },
+  async monteLz(B, a, b, x, y) { await dash(B, a, x - 30, y, .15, LEGNO); a.pose = 'cast'; B.fx.add(1.1, k => { for (let j = 0; j < 9; j++) for (let i = -1; i < 2; i++) B.g.r.fx(x - 14 + i * 6, y - 4 - j * 6, 5.4, i ? LEGNO : AZZ, Math.min(1, k * 5, (1 - k) * 5)); }, 0, { base: y + 70 }); Audio.sfx('knock'); await B.w(420); await dash(B, b, x - 44, y + 6, .14, FUOCO); b.pose = 'atk'; Audio.sfx('smash'); Audio.sfx('crit'); B.g.flash(); quake(B, 2.4); B.fx.burst(x + 6, y - 12, POLV, 60, 180, .8, 8, 30); await B.w(420); },
+});

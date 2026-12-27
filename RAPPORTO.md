@@ -231,3 +231,23 @@ Prima: 100 partite per misura. Dopo: 80. L'oscillazione è di qualche punto, qui
 **Limiti**: lo strumento passa solo per le strade che le prove percorrono, con due serie di scelte per storia.
 
 **Salvataggi**: compatibili.
+
+## 0.84.0: Pronto, chi parla?
+
+**Che cosa si è fatto**
+
+- Storia nuova di mistero, circa 5.400 parole scritte, di cui 2.900-3.500 lette in una partita: le telefonate non ascoltate non si leggono. Tre finali.
+- Schermo nuovo: il centralino. Funziona col tocco e con la tastiera, e si legge su tutte le misure provate.
+
+**Capi, in automatico, 80 partite per misura**
+
+| Scontro | Storia | Normale | Difficile |
+|---|---|---|---|
+| Primo capo | 100% | 100% | 54% |
+| Ultimo capo | 100% | 95% | 43% |
+
+**Corretto prima dell'uscita**: chiudendo il gioco durante un turno si poteva restare in una stanza senza uscite. Ora non si salva a metà turno, la stanza ha una porta e la prova lo controlla.
+
+**Limiti**: apertura a pixel, in attesa di quella anime. Il ritmo va ancora provato da una persona.
+
+**Salvataggi**: compatibili.
