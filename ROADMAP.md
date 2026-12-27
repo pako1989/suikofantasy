@@ -60,3 +60,4 @@ Scegliere la prima voce aperta, farla, giocarla e guardarla su schermo da telefo
 - 0.55.0: un secondo incarico facoltativo nel capitolo 5, con un gioco d'osservazione su disegni a pastello.
 - 0.56.0: la guida: toccando l'obiettivo, per pochi secondi delle luci mostrano la strada fino al posto giusto, anche fra una mappa e l'altra. Solo a richiesta, nella storia principale.
 - 0.57.0: una storia nuova, una trattoria di montagna da mandare avanti: si cucina davvero, si riempie la dispensa in giro per il paese e si scrive in un registro chi è chi. Tre finali.
+- 0.58.0: la guida con le luci anche nelle storie a parte, tranne dove cercare è il gioco; corretto un obiettivo che poteva bloccarsi nell'ultimo capitolo del seguito.
