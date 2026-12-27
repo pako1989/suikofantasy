@@ -103,7 +103,7 @@ g.figure = async () => {
   A.sali = (x, y, w, h) => g.r.m3 ? g.m3.parteTrama(x, y, w, h) : g.r.parteTex(A.tex, x, y, w, h, A.s, A.c, A.n); if (A.sh !== H) { g.r.freeTex(A.tex); A.tex = g.r.makeTex(A.s, A.sh, A.c, A.n); g.m3?.rifaiTrame(); }
 };
 g.fade = (v, ms = 400) => { const f = g.r.post.fade, a = f[3]; if (!ms || auto.on) { f[3] = v; return Promise.resolve(); } return new Promise(res => { g.fd?.res(); g.fd = { a, v, t: 0, d: ms / 1000, res }; }); };
-g.flash = (v = .8) => { g.r.post.flash = Math.max(g.r.post.flash || 0, v * (opts.shake ? 1 : .3)); };
+g.flash = (v = .8) => { const t = performance.now(); if (t - (g.lampoT || -1e4) < 350) return; g.lampoT = t; g.r.post.flash = Math.max(g.r.post.flash || 0, v * opts.lampi); }; // mai più di tre lampi al secondo
 g.foeSprite = f => { const e = ENEMIES[FIGHTS[f].foes[0][0]]; return e.spr ? { cre: e.spr, fly: e.fly } : { look: e.look }; };
 g.creIcon = k => { if (g.icons[k]) return g.icons[k]; const e = g.atlas.get(k + ':idle'), c = document.createElement('canvas'), n = Math.max(e.w, e.h); c.width = c.height = n; const x = c.getContext('2d'), im = x.createImageData(e.w, e.h), A = g.atlas; for (let y = 0; y < e.h; y++) im.data.set(A.c.subarray(((e.y + y) * A.s + e.x) * 4, ((e.y + y) * A.s + e.x + e.w) * 4), y * e.w * 4); x.putImageData(im, (n - e.w) >> 1, (n - e.h) >> 1); return g.icons[k] = c.toDataURL(); };
 g.keep = () => { const h = g.world.hero; S.x = h.x / T - .5; S.y = h.y / T - .8; S.dir = h.dir === 'side' ? h.flip ? 'left' : 'right' : h.dir; };

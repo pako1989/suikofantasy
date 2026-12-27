@@ -36,11 +36,13 @@ export function vesti(m, { apri, extra, uni = {}, vert = '', vmain = '', frag = 
       .replace('#include <opaque_fragment>', 'if (uNubi > 0.) { vec2 cn = vMondo.xz / 7. + uT * vec2(.05, .02); outgoingLight *= 1. - uNubi * .42 * (1. - smoothstep(.36, .62, nn(cn) * .6 + nn(cn * 2.1 + 7.) * .4)); }\n' + fine + '\n#include <opaque_fragment>');
   }; m.customProgramCacheKey = () => (extra || '') + (apri ? 'a' : '') + frag.length + norm.length + em.length + fine.length + vmain.length; return m;
 }
+// Ombra di contatto: pareti, case e arredi si scuriscono verso terra, così non sembrano appoggiati. Le facce rivolte in alto no
+const PIEDE = 'outgoingLight *= 1. - .42 * (1. - smoothstep(0., .75, vMondo.y)) * (1. - max(0., dot(normal, (viewMatrix * vec4(0., 1., 0., 0.)).xyz)));';
 const mats = new Map();
 // tipo: una trama, oppure 'vetro' (finestre), 'luce' (sempre accesa), 'gemma' (cristalli)
 export function materiale(k) {
   let m = mats.get(k); if (m) return m;
-  if (TRAME[k]) m = vesti(new THREE.MeshLambertMaterial({ map: trama(k), vertexColors: true }), { apri: 1, extra: 'trama' });
+  if (TRAME[k]) m = vesti(new THREE.MeshLambertMaterial({ map: trama(k), vertexColors: true }), { apri: 1, extra: 'trama', fine: PIEDE });
   else m = vesti(new THREE.MeshLambertMaterial({ vertexColors: true }), { apri: 1, extra: k, em: { vetro: 'totalEmissiveRadiance += diffuseColor.rgb * mix(.35, 1.9, uNotte);', luce: 'totalEmissiveRadiance += diffuseColor.rgb * 2.6;', gemma: 'totalEmissiveRadiance += diffuseColor.rgb * (.55 + .12 * sin(uT * 1.4 + vMondo.x));' }[k] });
   m.userData.senzaOmbra = k === 'luce'; mats.set(k, m); return m;
 }
