@@ -81,7 +81,7 @@ Scegliere la prima voce aperta, farla, giocarla e guardarla su schermo da telefo
 4. Obiettivi tattici in alcuni scontri della storia principale. Fatto (0.69.0).
 5. Il filo sentimentale: può sbocciare secondo le scelte. Fatto (0.70.0).
 6. Un mistero facoltativo sparso nel mondo, con aiuti graduali. Fatto (0.70.0).
-7. Rimandi e camei fra le storie, aperture illustrate per le altre storie.
+7. Rimandi e camei fra le storie, aperture illustrate per le altre storie. Fatto (0.71.0).
 8. «Due fratelli, due bandiere»: storia nuova, con campo di battaglia largo.
 
 Il resoconto di ogni fase è in `RAPPORTO.md`.
