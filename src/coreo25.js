@@ -1,0 +1,18 @@
+// Coreografie di «Posta d'inverno». Stesse regole di coreo.js.
+import { Audio } from './audio.js';
+import { RIS, COMBO, mattoni } from './coreo.js';
+const { dash, leap, charge, quake } = mattoni;
+const nemici = B => B.core.units.filter(q => q.side && q.pv > 0), amici = B => B.core.units.filter(q => !q.side && !q.fermo && q.pv > 0);
+const CARTA = [1, .95, .8], ORO = [1, .8, .4], FUOCO = [1, .55, .25], NEVE = [.8, .93, 1], SALE = [.95, .95, 1];
+// Una busta: un rettangolo di luce con il lembo, che vola lungo un arco
+const busta = (B, x0, y0, x, y, d = .5, alt = 60, c = CARTA) => B.fx.add(d, k => { const X = x0 + (x - x0) * k, Y = y0 + (y - y0) * k - Math.sin(k * 3.14) * alt, a = k * 12; for (let i = -2; i <= 2; i++) for (let j = -1; j <= 1; j++) B.g.r.fx(X + i * 3.4 * Math.cos(a) - j * 3 * Math.sin(a), Y + i * 3.4 * Math.sin(a) + j * 3 * Math.cos(a), 3.4, i || j ? c : [.85, .25, .2], 1); }, 0, { base: y + 20 });
+Object.assign(RIS, {
+  async tornaPo(B, u) { const v = u.v, L = nemici(B); await charge(B, v, CARTA, .45); v.pose = 'cast'; Audio.sfx('wind'); for (let i = 0; i < 16; i++) { const q = L[i % L.length]; if (!q) break; busta(B, v.x, v.y - 20, q.v.x + (i % 5 - 2) * 8, q.v.y - 14, .5, 40 + i * 6); if (i % 4 === 0) Audio.sfx('slash'); await B.w(60); } await B.w(320); Audio.sfx('crit'); B.g.flash(); quake(B, 1.4); for (const q of L) { B.fx.burst(q.v.x, q.v.y - 12, CARTA, 40, 130, .9, 7, 32); B.fx.ring(q.v.x, q.v.y, ORO, 46, .5); } await B.w(420); },
+  async trentaPo(B, u) { const v = u.v; await charge(B, v, ORO, .4); v.pose = 'cast'; for (const q of amici(B)) { Audio.sfx('passo'); B.fx.ring(q.v.x, q.v.y, NEVE, 24, .4); await B.w(150); Audio.sfx('heal'); B.fx.gather(q.v.x, q.v.y - 14, ORO, 26, 46, .7); B.fx.ring(q.v.x, q.v.y, ORO, 40, .6); await B.w(150); } Audio.sfx('buff'); B.g.flash(); await B.w(480); },
+  async mercePo(B, u, x, y) { const v = u.v; Audio.sfx('passo'); await leap(B, v, x - 30, y - 6, 96, .5); Audio.sfx('wind'); for (let i = 0; i < 5; i++) { const X = x + (i - 2) * 13; B.fx.add(.34, k => { for (let j = 0; j < 7; j++) B.g.r.fx(X + (j % 3 - 1) * 4, y - 130 * (1 - k) - (j / 3 | 0) * 5, 6, SALE, 1); }, 0, { base: y + 20 }); await B.w(90); Audio.sfx('hit'); quake(B, .5 + i * .2); } await B.w(260); Audio.sfx('smash'); B.g.flash(); quake(B, 1.8); B.fx.burst(x, y - 10, SALE, 70, 160, 1, 8, 36); B.fx.ring(x, y, NEVE, 74, .6); await B.w(420); },
+});
+Object.assign(COMBO, {
+  async vecchiaPo(B, a, b, x, y) { b.pose = 'cast'; Audio.sfx('knock'); B.fx.ring(x, y, ORO, 34, .5); await B.w(320); await dash(B, a, x - 34, y + 2, .15, ORO); a.pose = 'atk'; Audio.sfx('slash'); for (let i = 0; i < 6; i++) { busta(B, x, y - 10, x + Math.cos(i) * 46, y + Math.sin(i) * 18, .4, 30); await B.w(50); } b.pose = 'atk'; Audio.sfx('fire'); B.fx.burst(x, y - 12, FUOCO, 60, 140, 1, 8, 34); B.g.flash(); Audio.sfx('crit'); quake(B, 1.5); await B.w(420); },
+  async franchigiaPo(B, a, b, x, y) { Audio.sfx('passo'); dash(B, a, x - 38, y - 4, .16, CARTA); await B.w(120); await dash(B, b, x + 36, y + 6, .16, NEVE); for (let i = 0; i < 3; i++) { (i % 2 ? b : a).pose = 'atk'; Audio.sfx(i % 2 ? 'slash' : 'smash'); B.fx.ring(x, y - 10, i % 2 ? NEVE : ORO, 26 + i * 12, .3); quake(B, .4 + i * .3); await B.w(170); } Audio.sfx('crit'); B.g.flash(); quake(B, 1.6); B.fx.burst(x, y - 16, CARTA, 56, 150, 1, 8, 36); await B.w(420); },
+  async fiaschettaPo(B, a, b) { b.pose = 'atk'; Audio.sfx('passo'); busta(B, b.x, b.y - 16, a.x, a.y - 16, .5, 50, ORO); await B.w(520); a.pose = b.pose = 'cast'; Audio.sfx('fire'); for (const q of amici(B)) { B.fx.gather(q.v.x, q.v.y - 14, FUOCO, 22, 42, .6); B.fx.ring(q.v.x, q.v.y, ORO, 38, .6); Audio.sfx('heal'); await B.w(140); } Audio.sfx('buff'); await B.w(460); },
+});

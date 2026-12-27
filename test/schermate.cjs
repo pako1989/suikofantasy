@@ -35,6 +35,9 @@ const { chromium } = require('playwright'), foto = process.argv[2] === 'foto' &&
     } await chiudi();
     for (const s of ['zaira', 'goran']) { await p.evaluate(async s => { (await import('/src/menu.js')).openShop(window.G.g, s); }, s); const k = await p.evaluate(() => document.querySelectorAll('#menu nav button').length - 1); for (let i = 0; i < k; i++) await vedi(`bottega ${s}, ${await tocca('#menu nav button', i)}`); await chiudi(); }
     for (const s of await p.evaluate(async () => (await import('/src/data/storie.js')).STORIE.map(s => s.id))) { await p.evaluate(async s => { const { g, S } = window.G; S.storia = s; S.flags = {}; (await import('/src/menu.js')).openMenu(g); }, s); await tocca('#menu nav button', 4); await vedi(`Quaderno di ${s}`); await chiudi(); }
+    // La carta del viaggio di «Posta d'inverno»: appena aperta e con una tappa scelta
+    await p.evaluate(async () => { const { g, S } = window.G, R = await import('/src/data/story25.js'); S.storia = 'posta'; S.flags = {}; const c = R.giro(); c.qui = 'rifugioPo'; c.luce = 1; c.caldo = 3; c.g = 3; window.G.auto.on = false; R.carta(g.world.C); }); await vedi('carta del viaggio');
+    await tocca('#viaggio .mete button', 4); await vedi('carta del viaggio, scelta'); await tocca('#viaggio .resta', 0); if (await p.$('#viaggio')) out.add('carta del viaggio: non si chiude');
     // Gli elenchi di uno scontro, per chi ha più mosse
     await p.evaluate(async () => { const { g, S, auto } = window.G, st = await import('/src/state.js'); delete S.storia; S.flags = {}; auto.on = false; st.healAll(); g.battle(Object.keys((await import('/src/data/chars.js')).FIGHTS)[0], { story: 1 }); window.passo = setInterval(() => g.tick(.05, false), 16); }); qui = 'scontro';
     try {
