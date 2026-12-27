@@ -14,7 +14,7 @@ const qui = () => S.storia === 'latta';
 let muto = false; // durante una scena la gente la sceglie il palco
 
 // L'automa è seduto contro la cassa: la figura la mette il palco, chi si guida resta nascosto
-const pal = (o, su) => palco({ map: 'discaLt', x: 13, y: 11.8, dir: 'down', cam: [14, 11], buio: 1, ...o, cast: [['latta', 13, 11.8, 'down'], ...o.cast], prima: Z => { Z.W.hero.hidden = true; if (!su) Z.pose('latta', 'spento'); if (fattoLt('telo')) telo(Z.W); o.prima?.(Z); } });
+const pal = (o, su) => palco({ map: 'discaLt', x: 13, y: 11.8, dir: 'down', cam: [14, 11], buio: 1, ...o, cast: [['latta', ...(o.qui || [13, 11.8, 'down'])], ...o.cast], prima: Z => { Z.W.hero.hidden = true; if (!su) Z.pose('latta', 'spento'); if (fattoLt('telo')) telo(Z.W); o.prima?.(Z); } });
 const telo = W => { if (!W.stage.prop('palo')) W.stage.addProp('paloLt', 11, 11.6, { id: 'palo' }); };
 Object.assign(PALCHI37, {
   buio: pal({ env: 'neroLt', cast: [] }),
@@ -22,8 +22,8 @@ Object.assign(PALCHI37, {
   sera: pal({ cast: [['teo', 14.6, 11.8, 'left']] }),
   pioggia: pal({ env: 'pioggiaLt', cast: [['teo', 14.4, 11.8, 'left']] }),
   compra: pal({ cam: [15, 11], cast: [['teo', 14.6, 12, 'right'], ['legaLt', 17, 12, 'left']], prima: Z => Z.W.stage.addProp('carroLt', 16.6, 15.4, { id: 'carro' }) }),
-  notte: pal({ cam: [15, 11], cast: [['teo', 14.6, 11.4, 'down'], ['legaLt', 17.4, 12.4, 'left']], prima: Z => { Z.pose('teo', 'sit'); Z.W.stage.addProp('carroLt', 16.6, 15.4, { id: 'carro' }); } }),
-  dopo: pal({ x: 16, y: 7.4, cam: [16.4, 7.6], cast: [['teo', 17.4, 7.8, 'left'], ['genoLt', 19, 8.6, 'left'], ['legaLt', 21, 9.6, 'left']] }),
+  notte: pal({ cam: [15, 11], cast: [['teo', 14.6, 11.4, 'down'], ['legaLt', 17, 12.4, 'left']], prima: Z => { Z.pose('teo', 'sit'); Z.W.stage.addProp('carroLt', 16.6, 15.4, { id: 'carro' }); } }),
+  dopo: pal({ x: 16, y: 7.4, qui: [15.6, 7.2, 'down'], cam: [16.6, 7.8], cast: [['teo', 16.8, 7.8, 'left'], ['genoLt', 18.2, 8.8, 'left']] }, 1),
   mattina: pal({ env: 'alba', cam: [14.6, 11], cast: [['teo', 14.6, 12, 'left'], ['genoLt', 17, 12.4, 'left']] }, 1),
 });
 const scena = (run, dopo) => async C => {
