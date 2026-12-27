@@ -29,6 +29,7 @@ import './art/props4.js';
 import './data/scene4.js';
 import './data/chars5.js';
 import './data/chats5.js';
+import './data/chats6.js';
 import './art/props5.js';
 import './data/scene5.js';
 import './art/props6.js';
