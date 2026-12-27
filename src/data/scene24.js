@@ -1,4 +1,5 @@
 // Il mondo dopo, capitolo 5: dove e quando succedono le scene di story24.js, e la mappa che si riempie. ATTENZIONE: contiene la fine del seguito.
+import { inPiu } from './cuore2.js';
 import { S, addMember, healAll } from '../state.js';
 import { STORY, D, F, turns } from './story.js';
 import './scene23.js';
@@ -69,7 +70,7 @@ const GENTE = N => {
   N('barcaiolaX', 9.4, 19.6, 'right', turns('apLor', `barcaiolaX r| Dodicimila passeggeri! E neanche uno col biglietto! Il più bel giorno della mia vita!`)); N('doraX', 20.6, 14.8, 'down', turns('apDora', `doraX n| Il Buio sta bene. Ha fatto amicizia con le pantofole di Brando.`, `doraX n| Se fai la scuola, falla dove si sente quando finisce.`));
   if (V()) N('ione', 24.6, 13.4, 'down', turns('apIone', `ione n| Continuano a guardarmi. Poi, quando mi giro, guardano le scarpe.
     aren n| Magari ti conoscono.
-    ione n| E da dove?`)); else N('teo', 24.6, 13.4, 'down', turns('apTeo', `teo n| Il suo Latta è rimasto fuori dalla porta, a fare luce. Il mio sta alla finestra. Sa che cosa penso? Che stanno guardando dalla stessa parte.`), { id: 'teo' });
+    ione n| E da dove?`, ...inPiu())); else N('teo', 24.6, 13.4, 'down', turns('apTeo', `teo n| Il suo Latta è rimasto fuori dalla porta, a fare luce. Il mio sta alla finestra. Sa che cosa penso? Che stanno guardando dalla stessa parte.`), { id: 'teo' });
 };
 const una = { npcs: STORY.npcs, dress: STORY.dress, noFoes: STORY.noFoes, env: STORY.env };
 STORY.npcs = m => { if (!qui()) return una.npcs(m); const Q = []; if (!muto && m === P0) GENTE((look, x, y, dir, talk, o) => { if (!S.party.includes(look)) Q.push({ look, x, y, dir, talk, ...o }); }); return Q; };

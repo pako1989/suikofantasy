@@ -1,4 +1,5 @@
 // Il mondo dopo, capitolo 2: dove e quando succedono le scene di story20.js. Due gruppi, due sponde, una corda. ATTENZIONE: contiene la fine del gioco.
+import { inPiu } from './cuore2.js';
 import { S, addMember, healAll } from '../state.js';
 import { STORY, D, F, set, turns } from './story.js';
 import './scene19.js';
@@ -76,7 +77,7 @@ const GENTE = {
     N('fabbro', 9, 27.4, 'down', turns('hMina', `fabbro n| Quel lucchetto non l'ho fatto io, e non si apre a martellate. ...Me l'ha detto il martello.`));
     if (V()) N('ione', 24.4, 18, 'down', turns('hIone', `ione n| Di là c'è qualcuno che ripete sempre la stessa sera. Lo sente? È come una nota tenuta.
       aren n| Mi dai del lei di nuovo.
-      ione s| È vero! Ogni tanto mi scappa. Chissà di chi è.`));
+      ione s| È vero! Ogni tanto mi scappa. Chissà di chi è.`, ...inPiu()));
   },
   locandaH(N) {
     if (V()) { N('fosco', 7.6, 6.2, 'down', turns('hFosco', `fosco n| Ho saputo dell'olio, signore. Il signor Brando mi ha chiesto un minuto di silenzio. Gliene ho concessi due.`)); N('latta', 17.6, 5.8, 'left', turns('hLatta', `latta n| CI SONO DUE AREN.\naren n| Sì, Latta.\nlatta n| HANNO GIÀ CENATO TUTTI E DUE?`)); N('teo', 19.2, 6.2, 'left', turns('hTeo', `teo n| Latta dice che l'altro ha il passo uguale, ma più lento. Tre centesimi. Dice che è stanchezza.`)); }

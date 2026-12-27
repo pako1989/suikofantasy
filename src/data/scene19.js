@@ -1,4 +1,5 @@
 // Il mondo dopo, capitolo 1: dove e quando succedono le scene di story19.js. ATTENZIONE: contiene la fine del gioco.
+import { inPiu } from './cuore2.js';
 import { S, addMember, healAll } from '../state.js';
 import { T } from '../util.js';
 import { STORY, D, F, set, turns } from './story.js';
@@ -72,7 +73,7 @@ const GENTE = {
     N('bimbo', 10.4, 21, 'right', turns('xPico', `bimbo n| Dopo il sette c'è l'otto, lo so. Ma non mi piace.`));
     N('mercante', 7.8, 14.4, 'down', turns('xAda', V() ? `mercante n| La guerra è finita da un anno e nessuno sa chi l'ha vinta. Per gli affari è una meraviglia: compra tutti.` : `mercante n| Le candele vanno benissimo. Da quando non ci sono più le pietre, la gente ha scoperto che di notte è buio.`, `mercante n| Un tale voleva vendermi mezza porta. La sua. Diceva che l'altra metà non era ancora arrivata.`));
     N('fabbro', 9, 27.4, 'down', turns('xMina', `fabbro n| La casa nuova? Non l'ho fatta io. Non l'ha fatta nessuno. E i cardini sono fatti *bene*, che è la cosa che mi secca.`));
-    if (V() && !F('sera')) N('ione', 21, 20, 'right', turns('xIone', `ione n| Aren, il fiume va più piano da quella parte. Come se dovesse posare qualcosa.`, `ione f| Mi sono fatta male al gomito. Guarda! È blu! È bellissimo.`));
+    if (V() && !F('sera')) N('ione', 21, 20, 'right', turns('xIone', `ione n| Aren, il fiume va più piano da quella parte. Come se dovesse posare qualcosa.`, ...inPiu(), `ione f| Mi sono fatta male al gomito. Guarda! È blu! È bellissimo.`));
   },
   locandaX(N) {
     if (V()) { N('fosco', 7.6, 6.2, 'down', turns('xFosco', F('mattina') ? `fosco n| Alla locanda penso io, signore. La signorina Dora ha chiesto il pane tagliato a papera. Ho fatto del mio meglio. È venuto un cigno.` : `fosco n| Apparecchio per ventuno da un anno. Stamattina la mano è andata da sola a prendere un altro piatto.`)); N('latta', 16.4, 5.8, 'left', turns('xLatta', `latta n| HAI GIÀ CENATO?\naren n| È mattina, Latta.\nlatta n| QUINDI NO.`)); N('teo', 17.8, 6.2, 'left', turns('xTeo', `teo n| Latta ha contato i barattoli del sale. Undici. Poi ha contato il sale. Zero. Poi si è messo a contare le persone, e non mi vuole dire perché.`)); if (F('mattina')) N('ione', 14.4, 9.8, 'left', turns('xIoneL', `ione n| Quella canzone. Stanotte me ne sono ricordata un altro pezzo. Finisce con una nota tenuta, e poi basta.`)); }

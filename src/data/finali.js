@@ -13,7 +13,7 @@ export const scrivi = v => store.set(CHIAVE, JSON.stringify(v));
 const eredita = () => { const o = { lv: {}, wl: {}, gold: S.gold, items: {}, pagine: S.pagine || [], bestie: S.bestie, mosse: S.mosse, pesci: S.pesci, libri: S.libri }, dai = (k, n = 1) => { if (ITEMS[k] && !ITEMS[k].key) o.items[k] = (o.items[k] || 0) + n; }; for (const k in S.items) dai(k, S.items[k]); for (const [k, m] of Object.entries({ ...S.flags.tenuti, ...S.roster })) { o.lv[k] = m.lv; o.wl[k] = m.wl; for (const s of ['arm', 'acc']) if (m[s]) dai(m[s]); for (const p of m.perle || []) dai(p); } return o; };
 // Le scelte che la partita dopo ritrova come impronte (impronte.js)
 const RICORDA = ['promessa', 'zairaFine', 'zairaPersa', 'salvata', 'kasimir', 'trappole', 'goranScelta', 'linea', 'voce', 'melaScelta', 'luci', 'ioneVeglia'];
-const segna = id => { const v = visti(); v.f = { ...v.f, [id]: 1 }; v.eredita = eredita(); v.eredita.scelte = { fine: id }; for (const k of RICORDA) if (S.flags[k] !== undefined) v.eredita.scelte[k] = S.flags[k]; scrivi(v); };
+const segna = id => { const v = visti(); v.f = { ...v.f, [id]: 1 }; v.amori = { ...v.amori, [id]: S.flags.amore ? 1 : 0 }; v.eredita = eredita(); v.eredita.scelte = { fine: id }; for (const k of RICORDA) if (S.flags[k] !== undefined) v.eredita.scelte[k] = S.flags[k]; scrivi(v); };
 const puoVenti = () => accesi() >= 20 && !caduti() && dentro('ilaria');
 
 // Il ricordo che ognuno cede. Sono quelli della notte della lanterna.

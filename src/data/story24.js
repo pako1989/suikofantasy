@@ -1,5 +1,6 @@
 // Il mondo dopo, capitolo 5: dialoghi e posti da assegnare. ATTENZIONE: è la fine del seguito della storia principale.
 // Aren disegna la mappa, e quello che disegna resta: sei posti vuoti nella piana, sei popoli da sistemare. V() è il finale «Venti fili».
+import { ultima } from './cuore2.js';
 import { S } from '../state.js';
 import { D, F, set } from './story.js';
 import { ui } from '../ui.js';
@@ -430,10 +431,10 @@ async function primavera(C, r) {
     ione f| Lo so. È la prima cosa che so di te.
     aren n| E la seconda?
     ione f| Che domani ci sei. ${prima().c1 === 0 ? 'E che hai due mappe.' : ''}
-    | Contano. Uno, due, tre. Lui le pesta il piede al due. Dodicimila persone, che la musica la conoscono da prima di loro, fanno finta di niente.` : `| Quando fa buio, si accendono le lanterne. Dodicimila, storte. Aren ne ha una in mano. L'ha fatta con l'angolo della mappa che non gli serviva.
+    | Contano. Uno, due, tre. Lui le pesta il piede al due. Dodicimila persone, che la musica la conoscono da prima di loro, fanno finta di niente.${ultima()}` : `| Quando fa buio, si accendono le lanterne. Dodicimila, storte. Aren ne ha una in mano. L'ha fatta con l'angolo della mappa che non gli serviva.
     aren n| Ciao, Ione. Ti presento un po' di gente. Ma credo che la conosci già.
     @wait 800
-    | La lascia andare. Resta a guardarla finché non la distingue più dalle altre. Ci mette poco. Va bene così.
+    | La lascia andare. Resta a guardarla finché non la distingue più dalle altre. Ci mette poco. Va bene così.${ultima()}
     teo n| Aren. Vieni. Latta non balla da solo.
     | Hanno portato fuori la sedia. L'altra Nives gli ha messo un fiore nel bullone. Aren gli prende la mano di ferro, conta fino a tre, e balla.`}
     @wait 600
