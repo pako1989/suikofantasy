@@ -62,6 +62,10 @@ const riscontro = async (C, n) => { if (n === 3) { await D(C, `selene n| Riscont
 const giunta = async (C, n) => { if (n === 3) { await D(C, `| Tre lavori suoi, controllati al buio, con il pollice. Tengono.
   goran c| Tutti.
   | Dalla fucina arriva un filo di luce azzurra. La pietra è sempre quella: se la porta dietro da ventidue anni.`); C.obj('Torna alla fucina, a ovest'); } };
+// ---------------------------------------------------------------- 10. L'ultima pagina
+const presente = async (C, n) => { if (n === 3) { await D(C, `| Tre righe asciutte. Asciutte per il verso giusto.
+  sergente n| E adesso quelli fuori.
+  | Gira pagina. Si schiarisce la voce. Due volte.`); C.obj('Finisci l\'appello davanti alla stele, in fondo alla grotta'); } };
 
 export const OCCHI = [
   { id: 'brando', cap: 1, chi: 'brando', di: 'Brando', t: 'Il sacco', quando: 'La sera della festa delle lanterne', se: 'fuocoVisto', map: copia('ponteluceOc', 'ponteluce'), x: 17.4, y: 23.4, dir: 'up', env: 'festa', music: 'festa',
@@ -497,6 +501,69 @@ export const OCCHI = [
         nives d| La terza la trovo io. Fosse l'ultima cosa che cucio.
         | Quando Aren tornò, lei aveva gli occhi chiusi e la coperta di lui era già stesa. Lui le disse piano: «Dormi?» Lei non rispose.
         | Il giorno dopo, sulla torre, non fu sorpresa. Se ne accorse una persona sola, e le strinse la mano senza dire niente. Aveva sentito la benda cadere nell'acqua.`); return 'fine'; } }] },
+  { id: 'holt', cap: 5, chi: 'sergente', di: 'Holt', t: 'L\'ultima pagina', quando: 'Alla Rocca, la notte in cui gli altri erano alla torre', se: 'vigilia', map: copia('rocca4Oc', 'rocca'), x: 21, y: 24, dir: 'up', env: 'roccaN', music: 'memoria',
+    inizio: C => D(C, `| Appello delle ore ventidue. Il terzo della sera. Gli altri due non li ricorda, ma sul registro ci sono.
+      sergente n| Quarantanove presenti.
+      | Ieri aveva scritto cinquantadue. Non manca nessuno. È questo che gli toglie il sonno: non manca mai nessuno.
+      sergente d| Allora si va di persona. Uno per uno. E si scrive con la mano pesante.`), obj: 'Fai l\'appello: tre persone, di persona',
+    gente: (N, P) => {
+      N('fabbro', 13, 17.6, 'right', dice('mina', `sergente n| Nome.
+        fabbro n| Mina, fabbra. È scritto lì.
+        sergente n| Qui c'è scritto «Mina, figlia di». E poi bianco.
+        | Lei guarda la riga. Si asciuga le mani, anche se sono asciutte.
+        fabbro t| È uno che parla poco. Ha le spalle così. Quando gli dico che è pronto, dice «dopo».
+        sergente n| Il nome?
+        fabbro t| ...
+        fabbro d| Scriva «dopo».
+        | Il sergente scrive: «Mina, figlia di Dopo». Calca tanto che si legge anche sulla pagina sotto.`, 'fabbro n| Mina. Figlia di Dopo. Presente.', presente));
+      N('oste', 27.6, 20.6, 'left', dice('oste', `| L'oste ha apparecchiato una tavola lunga. Cinquanta scodelle, e nessuno che le abbia chieste.
+        sergente n| Siamo quarantanove.
+        oste n| Lo so. Ma la mano ne ha messe cinquanta. Di solito non sbaglia, la mano.
+        | Davanti all'ultima scodella c'è una sedia un po' scostata, come quando uno si è alzato a prendere il sale.
+        | Il sergente resta in piedi davanti alla sedia. Poi apre il registro, e fa una cosa che in trent'anni di servizio non ha mai fatto.
+        sergente n| Scrivo: «Uno. Non so chi. Presente.»
+        oste f| Gliela tengo in caldo.`, 'oste n| La cinquantesima è ancora calda. Ogni tanto la giro.', presente));
+      N('bimba', 17.2, 21, 'left', dice('lina', `| La bambina col gesso disegna quadratini sul muro. Quando arriva in fondo, il primo non c'è più, e lei ricomincia.
+        sergente n| Nome.
+        bimba n| Lina! Mi chiamo Lina. L'ho detto duemila volte.
+        sergente n| Duemila e una. Bene.
+        bimba n| E tu?
+        sergente s| Io?
+        bimba n| A te non lo chiede nessuno.
+        | È vero. Il registro comincia dalla riga due. Nessuno se n'era mai accorto, lui compreso.
+        sergente n| Holt.
+        | Lei gli prende il polso e glielo scrive sulla manica, con il gesso. Le lettere vengono storte. La T sembra una spada.
+        bimba f| Così se te lo dimentichi, ti leggi.`, 'bimba n| Lina! E tu ti chiami manica.', presente));
+      N('bimbo', 9.4, 20.6, 'left', `bimbo n| Sergente, quello nella cascata dice che si chiama come me.\nsergente n| E tu digli che qui di Pico ce n'è uno, ed è già scritto.\nbimbo f| Gliel'ho detto! Ha detto: «Beato te.»`);
+      if (!P.compagni.includes('ilaria')) N('ilaria', 32, 18.6, 'left', `| La Capitana fa il giro di chi dorme e fa dire a tutti il nome, sottovoce, nel sonno.\nilaria n| Il prossimo appello, sergente?\nsergente n| Fra un'ora, Capitana.\nilaria n| Fra mezza.`, { id: 'ilariaS' });
+    },
+    arredi: st => { const p = st.prop('stele'); if (p) p.act = { l: 'Finisci l\'appello', run: async C => {
+      if ((S.flags.fatte || []).length < 3) return D(C, `sergente n| Prima quelli dentro. Quelli fuori si chiamano per ultimi. Hanno più strada da fare per rispondere.`);
+      C.music('ninna'); await C.fade(1, 600); C.place('sergente', 21, 9, 'up'); await C.cam(21, 8.6, 0); await C.fade(0, 900);
+      await D(C, `| L'ultima pagina è quella di chi è partito. L'ha intestata lui: «Fuori, in servizio». La grafia è la sua. Sotto, venti righe.
+        | Sono bianche. Tutte e venti.
+        sergente n| ...
+        | Ci passa sopra il pollice. La carta è ancora un po' premuta, dove c'erano le lettere. Un nome lungo. Uno corto. Uno che finiva con uno svolazzo.
+        sergente t| Aspetto qualcuno. Questo lo so. È chi, che...
+        | Si toglie l'elmo per grattarsi la testa. Dall'elmo cade un biglietto, piegato con gli angoli esatti. È scritto a stampatello, come scrive una macchina.
+        | «VENTI. TORNANO. NON SERVE CHE LEI SI RICORDI CHI. BASTA CHE LASCI APERTO.»
+        sergente s| Oh, accidenti a me.
+        | Rilegge due volte. Poi riprende la penna. Quella pagina non si può riempire con i nomi. Allora la riempie con quello che c'è.
+        sergente n| «Uno mangia per tre e lava per nessuno.» Presente.
+        sergente n| «Una mi ha ricucito un dito e mi ha sgridato tutto il tempo.» Presente.
+        sergente n| «Uno chiede scusa alle porte.» O era una. Presente.
+        | Va avanti così, una riga alla volta. Non sa di chi parla. Però ride, ogni tanto, e questo vorrà dire qualcosa.
+        | All'ultima riga si ferma. Qui la carta è premuta più che altrove. Quel nome doveva averlo scritto molte volte.
+        sergente c| Questo lo chiamavo in un altro modo. Non per nome.
+        sergente t| ...Figliolo.
+        | Lo scrive. L'inchiostro luccica, ci pensa su. E si asciuga.`);
+      await C.fade(1, 700); C.place('sergente', 21, 26, 'down'); await C.cam(21, 24.6, 0); await C.fade(0, 900);
+      await D(C, `| Alla porta sud c'è uno spiffero. Qualcuno, una volta, voleva ripararla. Il sergente la spalanca, ci mette davanti una sedia e si siede a guardare fuori, nel bianco.
+        | Fra mezz'ora c'è l'appello. Dei quarantanove, qualcuno non saprà più rispondere, e lui lo scriverà lo stesso.
+        | Sulla manica ha scritto il suo nome. In mano ha una lanterna.
+        sergente n| Fuori, in servizio: venti.
+        | Lo dice forte, verso la torre, con la voce che usava in cortile.
+        sergente n| Presenti.`); return 'fine'; } }; } },
 ];
 export const occhio = id => OCCHI.find(o => o.id === id);
 export const compagni = R => Object.keys(R).filter(k => CHARS[k]);
@@ -542,6 +609,16 @@ nives n| Allora sarà stato qualcuno che non dormiva.
 nives t| Non chiedermelo, Aren. Se me lo chiedi, te lo dico.
 aren n| Va bene.
 nives d| Tanto la trovo.` },
+  { id: 'ocHolt', t: 'Un biglietto nell\'elmo', who: ['latta'], if: () => S.map !== 'rocca' && visto('holt', 'latta')(), txt: `aren t| Secondo te Holt si ricorda ancora di noi?
+latta n| PROBABILITÀ: BASSE.
+aren t| ...
+latta n| HO PREVISTO IL PROBLEMA. PRIMA DI PARTIRE HO MESSO UN BIGLIETTO NEL SUO ELMO.
+aren s| E se non se lo toglie?
+latta n| QUANDO È PREOCCUPATO SI GRATTA LA TESTA. MEDIA: UNDICI VOLTE AL GIORNO.
+aren f| Che cosa c'è scritto?
+latta n| QUANTI SIAMO. NON CHI SIAMO. IL CHI PESA TROPPO PER UN FOGLIO.
+| Aren guarda verso ovest, dove dovrebbe esserci la Rocca. Nel bianco, piccola, c'è una luce che non si muove.
+latta f| HA LASCIATO APERTO.` },
   { id: 'ocGoran', t: 'Due scodelle', who: ['goran', 'brando'], if: visto('goran', 'goran'), txt: `brando n| Goran. Quella notte. Le due scodelle.
 goran n| Mh.
 brando n| Una l'hai mangiata tu. E l'altra?

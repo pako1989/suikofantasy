@@ -289,3 +289,9 @@ Prima: 100 partite per misura. Dopo: 80. L'oscillazione è di qualche punto, qui
 **Difetto trovato dalla suite**: `scontri` è fallita una volta. Un nemico `fisso` annunciava la difesa, ma la decisione non era mai considerata valida e veniva rifatta a sorte al momento di agire. Riprodotto con il codice vecchio su 300 ripetizioni dello stesso scontro, assente con il nuovo. Con la correzione il capo interessato scendeva al 68% a Normale: ritoccato (`lieve` .95, `clemente` .9) e rimisurato su 120 partite, 84% a Normale e 50% a Difficile.
 
 **Nota sulle prove**: nella suite della 0.87.0, mai unita da sola, anche `riaperta` è scaduta una volta, mentre sulla stessa macchina si facevano schermate; ripetuta, passa.
+
+## 0.89.0: due scene riviste
+
+**Che cosa si è fatto**: due momenti della storia principale, uno del capitolo 4 e uno del 5, visti da chi era lì accanto; circa 700-800 parole ciascuno. Ultima apertura anime e un ritratto. Nessuna battuta esistente è cambiata.
+
+**Limite**: ritmo e leggibilità non provati da una persona su un telefono vero.
