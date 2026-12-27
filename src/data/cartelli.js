@@ -2,6 +2,7 @@
 import { S } from '../state.js';
 import { STORY, D } from './story.js';
 export const CARTELLI = {
+  stradaOb: [`| «SOTTOVOCE, trecento metri». Sotto, con un gesso: «È più vicino di quanto sembra».`],
   pianaAp: [`| «Ponteluce, sempre dritto. Se pende, siete arrivati.»
 | Sotto, a matita, con la grafia di un bambino: «Qui ci va un paese».`, `| «Di là il colle, di qua il bosco. Per la minestra seguite il naso.»
 | Qualcuno ha aggiunto: «E mettetevi in fila».`],
