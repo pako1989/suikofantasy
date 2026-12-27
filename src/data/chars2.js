@@ -55,6 +55,7 @@ Object.assign(ITEMS, {
   perVento: { name: 'Perla di Fischio', perla: 1, el: 'vento', price: 0, d: 'L\'attacco normale diventa di Vento. Ha un buchino, e ci si può fischiare.' },
   perTerra: { name: 'Perla di Radice', perla: 1, el: 'terra', price: 0, d: 'L\'attacco normale diventa di Terra. Pesa più di quanto dovrebbe.' },
   perFiato: { name: 'Perla di Tamburo', perla: 1, fiato: 5, price: 0, d: 'PS +5 all\'inizio di ogni turno. Se la scuoti, batte il tempo.' },
+  perEco: { name: 'Perla di Due Voci', perla: 1, per: { atk: 4, mag: 4 }, fiato: 4, price: 0, d: 'Attacco e Magia +4%, PS +4 all\'inizio di ogni turno. Se la tieni all\'orecchio, conta i passi con te.' },
   perSorso: { name: 'Perla di Fonte', perla: 1, sorso: 4, price: 0, d: 'Ogni attacco normale restituisce 4 PE. È fresca anche d\'agosto.' },
 });
 Object.assign(ENEMIES, {
