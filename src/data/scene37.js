@@ -41,7 +41,7 @@ const favore = k => async C => {
   if (fattoLt(k)) return D(C, 'latta n| (FATTO. NON DEVE SEMBRARE FATTO.)');
   if (quanti() > 1) return D(C, 'latta n| (CARICA: BASSA. MI RESTANO I PASSI PER TORNARE A SEDERMI.)');
   if (await C.choose(FAVORI[k][0], ['Sì', 'No']) !== 0) return;
-  if (!fattoLt('topi')) { await D(C, `@sfx step ; wait 400\n| Zampette. Tre paia di occhi, nel ferro. Abitavano nella sua bobina, e non hanno trovato di meglio.\nlatta n| (BUONASERA. SCUSATE.)`); await C.battle('topiLt'); }
+  if (!fattoLt('topi')) { await D(C, `@sfx passo ; wait 400\n| Zampette. Tre paia di occhi, nel ferro. Abitavano nella sua bobina, e non hanno trovato di meglio.\nlatta n| (BUONASERA. SCUSATE.)`); await C.battle('topiLt'); }
   Object.assign(S.flags.fattiLt ||= {}, { topi: 1, [k]: 1 }); if (k === 'telo') telo(C.W); C.sfx('bolt'); await D(C, FAVORI[k][1]);
   if (quanti() > 1) await D(C, 'latta n| (CARICA: BASSA. TORNO A SEDERMI. TESTA A DESTRA.)'); C.save();
 };

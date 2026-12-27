@@ -34,7 +34,7 @@ const dire = async (C, chiede, L) => { const i = await C.choose(chiede, L.map(q 
 export async function sera1(C) {
   await palco(C, 'buio'); C.music('cella'); await C.fade(0, 1600);
   await D(C, `| Buio.
-    @sfx step ; wait 500 ; sfx step ; wait 700
+    @sfx passo ; wait 500 ; sfx passo ; wait 700
     latta n| (PASSI. DUE PIEDI. UNA SCARPA È PIÙ GRANDE DELL'ALTRA.)
     @sfx smash ; wait 500
     teo s| Ahi! Chi ha messo una lavatrice in mezzo alla... è una discarica. Giusto. Le mettono qui apposta.
@@ -48,9 +48,9 @@ export async function sera1(C) {
     teo n| Non ti accendi, vero? Ti manca un braccio e hai la bobina che pare un nido di topi. Anzi, *è* un nido di topi. Buonasera, scusate.
     | Rumore di zampette che traslocano.
     teo n| Comunque è tardi. Sul muretto c'è un piatto coperto, sarà per il cane. Beato pure lui.
-    @sfx step ; wait 500
+    @sfx passo ; wait 500
     teo n| ...Torno domani. Non per te. Mi serve il rame.
-    @sfx step ; wait 400 ; sfx step ; wait 900
+    @sfx passo ; wait 400 ; sfx passo ; wait 900
     latta n| (DOMANI. DEFINIZIONE: NON DISPONIBILE. ASPETTO.)
     | E poi, da un posto che non è un orecchio, arriva un'altra cosa. Una stanza sotto terra. Qualcuno di piccolo, che trema. Non è di qui. Non è di adesso.`);
 }
@@ -134,7 +134,7 @@ export async function sera21(C) {
     | Se ne va. La discarica resta sola con la luna.
     @wait 900
     latta n| (GINOCCHIO SINISTRO. GINOCCHIO DESTRO.)
-    @sfx bolt ; wait 500 ; sfx step ; shake .2 ; wait 700 ; sfx step ; shake .2
+    @sfx bolt ; wait 500 ; sfx passo ; shake .2 ; wait 700 ; sfx passo ; shake .2
     latta s| (HO UN DAVANTI E UN DIETRO.)`);
 }
 export const OBIETTIVI = { giorno: 'Prima che torni Teo, fai qualcosa per lui. Poi rimettiti seduto com\'eri' };
