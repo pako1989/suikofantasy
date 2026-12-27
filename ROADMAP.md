@@ -66,3 +66,4 @@ Scegliere la prima voce aperta, farla, giocarla e guardarla su schermo da telefo
 - 0.60.0: un terzo incarico facoltativo nel capitolo 4, con un rompicapo nuovo: girare degli specchi per portare un raggio di sole dove serve.
 - 0.61.0: La testimone non ricorda niente, storia nuova che si gioca all'indietro: prima il mattino, poi la notte due ore alla volta, e tutto deve tornare.
 - 0.62.0: un terzo incarico facoltativo nel capitolo 2, con un rompicapo nuovo: far uscire una barca da un canale pieno di barche.
+- 0.63.0: barra del menu in basso con le icone, vicino al pollice, e scheda di chi combatte tenendo premuto.

@@ -19,11 +19,28 @@ const btn = (t, f, p, cls = '', dis = false) => { const b = el('button', 'btn ' 
 const bars = (id) => { const m = S.roster[id], s = stats(id); return `<div class="due2"><div><p>PV ${m.pv}/${s.pv}</p><div class="bar ${m.pv < s.pv * .3 ? 'bad' : ''}"><i style="width:${m.pv / s.pv * 100}%"></i></div></div><div><p>PE ${m.pe}/${s.pe}</p><div class="bar pe"><i style="width:${m.pe / s.pe * 100}%"></i></div></div></div>`; };
 const who = (id, extra = '') => `<img alt="" src="${portraitURL(id)}"><div class="sp"><h3>${esc(CHARS[id].name)} <small>liv. ${S.roster[id].lv}</small></h3>${extra}</div>`;
 const orario = s => `${Math.floor(s / 3600)} h ${String(Math.floor(s / 60) % 60).padStart(2, '0')} min`;
+// Le icone della barra del menu, disegnate a tratto
+const ICONE = {
+  Gruppo: 'M8 11a3.2 3.2 0 1 0 0-6.4A3.2 3.2 0 0 0 8 11Zm8.5 0a2.6 2.6 0 1 0 0-5.2 2.6 2.6 0 0 0 0 5.2ZM2.5 19c0-3.2 2.4-5.2 5.5-5.2s5.5 2 5.5 5.2M15.5 13.8c3 0 5.5 1.7 5.5 4.6',
+  Oggetti: 'M9 3.5h6M10 3.5v4.2c-3 1-5 3.5-5 6.8a7 6.5 0 0 0 14 0c0-3.300-2-5.8-5-6.8V3.5M5.6 13.5h12.8',
+  Equipaggia: 'M12 3.2 4.5 6v5.5c0 4.6 3.2 7.7 7.5 9.300 4.300-1.6 7.5-4.7 7.5-9.300V6L12 3.2ZM12 3.2v17.6',
+  Tecniche: 'M12 2.8l2.300 6.900 6.900 2.300-6.900 2.300L12 21.2l-2.300-6.900L2.8 12l6.900-2.300L12 2.8Z',
+  Diario: 'M5 4.5h11a3 3 0 0 1 3 3v12H8a3 3 0 0 1-3-3v-12ZM5 16.5a3 3 0 0 1 3-3h11M9 8h6',
+  Quaderno: 'M6 3.5h12v17H6zM3.8 7.5H8M3.8 12H8M3.8 16.5H8M11 8h4M11 12h4',
+  Salva: 'M6.5 3.5h11v17L12 16l-5.5 4.5v-17Z',
+  Opzioni: 'M4 7h8M17 7h3M4 17h3M12 17h8M14.5 9.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM9.5 19.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z',
+  Chiudi: 'M5.5 5.5l13 13M18.5 5.5l-13 13',
+  Merci: 'M4 9.5h16l-1.5 10h-13L4 9.5ZM8 9.5l3-5.5M16 9.5 13 4',
+  Vendi: 'M12 20.5a8.5 8.5 0 1 0 0-17 8.5 8.5 0 0 0 0 17ZM14.8 9c-.6-1-1.6-1.400-2.8-1.400-1.5 0-2.7.8-2.7 2.100 0 3 5.6 1.5 5.6 4.5 0 1.400-1.300 2.2-2.900 2.2-1.300 0-2.400-.5-3-1.6',
+  Forgia: 'M3.5 8h12.5c0 3 2 4.2 4.5 4.5-1.5 2-4 2.5-6.5 2.5v2l2.5 3h-11l2.5-3v-2C5.5 14 3.5 11.5 3.5 8Z',
+  Armature: 'M12 3.2 4.5 6v5.5c0 4.6 3.2 7.7 7.5 9.300 4.300-1.6 7.5-4.7 7.5-9.300V6L12 3.2ZM12 3.2v17.6',
+};
+const icona = t => ICONE[t] ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONE[t]}"/></svg>` : '';
 let root = null, main = null, ultima = 0, vaiA = null;
 function shell(tabs, onClose, da = 0, scelta) {
-  root = el('div', '#menu', '', ui.root); const nav = el('nav', '', '', root); main = el('main', '', '', root); const bs = [];
-  tabs.forEach(([t, f], i) => { const b = el('button', '', t, nav); bs.push(b); b.onclick = () => { bs.forEach(x => x.classList.toggle('on', x === b)); main.innerHTML = ''; main.scrollTop = 0; f(); scelta?.(i); Audio.sfx('ok'); }; });
-  const x = el('button', 'x', 'Chiudi', nav); x.onclick = () => { root.remove(); root = null; Audio.sfx('no'); onClose(); }; chiudiMenu = () => x.onclick(); (bs[da] || bs[0]).onclick(); vaiA = i => bs[i].onclick(); return { close: () => x.onclick(), tab: i => bs[i].onclick() };
+  root = el('div', '#menu', '', ui.root); const nav = el('nav', '', '', root); nav.style.setProperty('--n', Math.min(4, tabs.length + 1)); main = el('main', '', '', root); const bs = [];
+  tabs.forEach(([t, f], i) => { const b = el('button', '', icona(t.split(' ')[0]) + `<span>${t}</span>`, nav); bs.push(b); b.onclick = () => { bs.forEach(x => x.classList.toggle('on', x === b)); main.innerHTML = ''; main.scrollTop = 0; f(); scelta?.(i); Audio.sfx('ok'); }; });
+  const x = el('button', 'x', icona('Chiudi') + '<span>Chiudi</span>', nav); x.onclick = () => { root.remove(); root = null; Audio.sfx('no'); onClose(); }; chiudiMenu = () => x.onclick(); (bs[da] || bs[0]).onclick(); vaiA = i => bs[i].onclick(); return { close: () => x.onclick(), tab: i => bs[i].onclick() };
 }
 export const menuOpen = () => !!root;
 export let chiudiMenu = () => {};
