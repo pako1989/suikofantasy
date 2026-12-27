@@ -62,6 +62,18 @@ Al posto dei «colpi per abbattere» dell'originale valgono le vittorie misurate
 - I salvataggi vecchi devono sempre aprirsi: un campo nuovo si legge con un valore di ripiego (`S.nuovo ||= …`, `?? 1`). Non alzare `VERSION` e non rinominare id di oggetti, personaggi, mappe o flag.
 - In `S` solo dati semplici: niente funzioni, Set, Map o riferimenti a oggetti del mondo.
 
+## Lista di controllo sull'equilibrio
+
+Quando si aggiungono tecniche, oggetti o premi, cercare:
+
+- una tecnica che ne rende inutile un'altra dello stesso personaggio: stesso elemento, costo (`ps` o `pe`) uguale o minore, `pow`, `range` e `area` uguali o maggiori, nessun effetto in meno;
+- un oggetto in vendita (`STOCK` in `src/menu.js`) che costa più di uno migliore in tutto, venduto nello stesso periodo;
+- una difesa che annulla i danni, o una mossa che ripetuta vince da sola ogni scontro;
+- un guadagno senza fine: qualcosa che si rivende a più di quanto costa (si rivende al 40%), o un premio che si prende più volte;
+- un salto brusco: uno scontro molto più duro o più facile di quelli accanto, con lo stesso gruppo.
+
+Se manca un dato per giudicare, scriverlo: «non misurato» è una risposta giusta, «tutto a posto» senza misura no.
+
 ## Controlli prima di chiudere
 
 `difficolta`, `obiettivi`, `perle`, `corredo`, `incarichi`, `tracce`, `salvataggi`, `arti`, `orfani`, e `scontri` per le regole; poi la suite completa, come dice `CLAUDE.md`.

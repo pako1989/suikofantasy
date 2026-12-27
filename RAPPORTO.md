@@ -159,3 +159,11 @@ Le otto fasi sono concluse, dalla 0.68.0 alla 0.72.0. Ogni versione è stata uni
 **Prove**: `test/racconti.cjs` e `test/aperture.cjs` (immagini e carrellate), `test/prepara.cjs` (nessun programma grafico nuovo entrando nelle mappe), `test/visuale.cjs` (lampi), più la suite completa.
 
 **Limiti**: la fluidità dell'ombra di contatto non è stata misurata su un telefono vero.
+
+## Skill di progetto e leggibilità (0.79.0)
+
+- `.claude/skills/`: `rpg`, `prove-gioco`, `storia-nuova`. Solo testo, nessun programma. La prima è adattata da una raccolta esterna con licenza Apache 2.0, conservata accanto; delle altre raccolte esaminate non è stato copiato niente.
+- `test/schermate.cjs` calcola il contrasto dei testi in 195 schermate. Ha trovato tre punti sotto soglia (storie chiuse, scritta «Chiusa», creature non incontrate), corretti.
+- Controllo sull'equilibrio: fra le tecniche che fanno solo danni nessuna è resa inutile da un'altra dello stesso personaggio (quelle con effetti non sono confrontate), nessun oggetto in vendita reso inutile da un altro in vendita. Mettere e togliere ogni oggetto e ogni perla riporta i valori di prima (342 casi, tre personaggi).
+
+**Limiti**: il contrasto è calcolato dai colori dichiarati, non dai pixel; i testi sopra le immagini e nel mondo di gioco non sono compresi.
