@@ -1,4 +1,5 @@
 // Il mondo dopo, capitolo 3: dove e quando succedono le scene di story22.js. L'udienza, e i ricordi in cui si entra. ATTENZIONE: contiene la fine del gioco.
+import { inPiu } from './cuore2.js';
 import { S, addMember, healAll } from '../state.js';
 import { STORY, D, F, turns } from './story.js';
 import './scene20.js';
@@ -90,7 +91,7 @@ const GENTE = {
       gemelloX n| *Giù*.`, `vecchiaX n| Settant'anni a fare lo stesso guanto. A quel ragazzo coi capelli bianchi vorrei dire che poi passa. Però ci vuole l'altro guanto.`)); N('gemelloX', 15.8, 10.8, 'left', turns('uTito', `gemelloX n| Punta giù, verso il pilone. Non ha mai puntato giù.`));
     if (V()) { N('ione', 26.2, 13.8, 'up', turns('uIone', `ione n| L'acqua, in piedi, fa una nota sola. Bassa. E sotto ce n'è un'altra, più piccola. Come qualcuno che canta contando.
       aren n| Da dove viene?
-      ione n| Da sotto. Ma smette, se la ascolti.`, `ione n| Quel signore non mi guarda mai. Però si sposta, se ho il sole in faccia.`)); N('latta', 21.6, 14.4, 'up', turns('uLatta', `latta n| TRE AREN. NESSUNO DEI TRE HA FATTO COLAZIONE.\naren n| Come lo sai?\nlatta n| ESPERIENZA.`)); N('teo', 22.8, 15, 'up', turns('uTeo', `teo n| Quell'abaco, là dietro, funziona senza pietre e senza carica. Va avanti perché nessuno gli ha detto di smettere. Mi fa paura.`)); }
+      ione n| Da sotto. Ma smette, se la ascolti.`, ...inPiu(), `ione n| Quel signore non mi guarda mai. Però si sposta, se ho il sole in faccia.`)); N('latta', 21.6, 14.4, 'up', turns('uLatta', `latta n| TRE AREN. NESSUNO DEI TRE HA FATTO COLAZIONE.\naren n| Come lo sai?\nlatta n| ESPERIENZA.`)); N('teo', 22.8, 15, 'up', turns('uTeo', `teo n| Quell'abaco, là dietro, funziona senza pietre e senza carica. Va avanti perché nessuno gli ha detto di smettere. Mi fa paura.`)); }
     else N('teo', 22.4, 14.6, 'up', turns('uTeoS', `teo n| Sono sceso solo per vedere il meccanismo. Latta è rimasto alla finestra. L'ho girato di qua, così segue.`, `teo n| Quell'abaco va senza pietre. Allora anche... No. Niente. Ogni tanto ci ricasco.`));
   },
   locandaUd(N) {

@@ -1,5 +1,6 @@
 // Avvio, ciclo principale, titolo e passaggio fra esplorazione e combattimento
 import { VERSION, DATE } from './version.js';
+import { novitaVersioni, daLeggere, tuttoLetto } from './novita.js';
 import { avvia, nuova, aggiorna } from './rete.js';
 import { Renderer } from './gl.js';
 import { buildAtlas } from './assets.js';
@@ -142,11 +143,11 @@ function title() {
   const mostraCarica = id => apri('Carica partita', (main, via) => carica(main, via(resume), id));
   // I tasti si rifanno quando si chiude una schermata: nel frattempo un salvataggio può essere nato o sparito
   const tasti = () => {
-    m.innerHTML = ''; const u = ultimoDiTutti(); if (u) B(`Continua<small>${riassunto(u)}</small>`, () => resume(u.k));
+    m.innerHTML = ''; const u = ultimoDiTutti(); if (!u && !opts.letta) tuttoLetto(); if (u) B(`Continua<small>${riassunto(u)}</small>`, () => resume(u.k));
     B('Nuova partita', async () => { let piu = 0; if (nuovaPiu()) { const n = await ui.choose('Nuova partita + ricomincia dall\'inizio con livelli, armi, corone e oggetti dell\'ultima partita finita. Anche i nemici saranno più forti.', ['Nuova partita', 'Nuova partita +', 'Annulla'], { menu: 1 }); if (n === 2) return; piu = n; } if (await ricomincia()) go(() => begin(piu)); });
     if (cisono()) B('Carica partita', () => mostraCarica(u?.storia));
     B('Altre storie', () => apri('Altre storie', (main, via) => altreStorie(main, { vai: via(resume), comincia: via(id => go(() => inizio(g, id))), salvataggi: via(mostraCarica) })));
-    const r = el('div', 'due', '', m); B('Introduzione', async () => { await racconta('intro'); Audio.music('titolo'); }, r); B('Opzioni', () => apri('Opzioni', main => opzioni(g, main)), r);
+    const r = el('div', 'due', '', m); B('Introduzione', async () => { await racconta('intro'); Audio.music('titolo'); }, r); B(`Novità${daLeggere() ? ' <sup aria-label="da leggere"></sup>' : ''}`, () => apri('Novità', main => novitaVersioni(main)), r); B('Opzioni', () => apri('Opzioni', main => opzioni(g, main)), r);
     if (nuova()) B(`Aggiorna il gioco<small>È pronta la versione ${nuova()}. I salvataggi restano.</small>`, aggiorna);
   };
   setTimeout(() => g.m3?.prepara?.().catch(console.warn), 1200); tasti(); addEventListener('versionenuova', () => { if (t.isConnected && !menuOpen()) tasti(); });

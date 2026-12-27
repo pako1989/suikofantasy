@@ -22,6 +22,8 @@ const { chromium } = require('playwright');
     for (const c of C0) { nuova('ilaria5', { ioneScelta: 0, ioneInverno: 0, ioneVeglia: 0 }); S.legami = { fianco: { 'kasimir+nives': 12 }, combo: {}, salva: {}, detti: [], intese: [] }; for (const o of CHATS) if (o !== c) S.chat[o.id] = 1; W.enter('rocca', 21, 26, 'up', true); await W.run(C => W.camp(C)); if (!S.chat[c.id]) err.add(c.id + ' non si gioca'); tot += parole(par); }
     // Nei finali: una riga in più solo a chi l'ha detto
     const t = await (await fetch('/src/data/finali.js')).text(); if ((t.match(/F\('amore'\)|flags\.amore/g) || []).length < 3) err.add('i finali non lo ricordano');
+    // Il seguito se ne ricorda, mondo per mondo (le partite intere le giocano le prove dopo*.cjs)
+    { const { scrivi, visti } = await import('/src/data/finali.js'), { ricordaAmore, ama, inPiu, ultima } = await import('/src/data/cuore2.js'), v0 = visti(); for (const [a, m, vuole] of [[undefined, 'venti', false], [{ venti: 1 }, 'venti', true], [{ venti: 1, silenzio: 0 }, 'silenzio', false], [{ silenzio: 1 }, 'silenzio', true]]) { st.newGame(); S.storia = 'dopo5'; S.flags.mondo = m; scrivi({ f: { [m]: 1 }, ...(a ? { amori: a } : {}) }); ricordaAmore(m); if (ama() !== vuole || !!ultima() !== vuole || !!inPiu().length !== (vuole && m === 'venti')) err.add('seguito ' + m + JSON.stringify(a)); } scrivi(v0); }
     if (C0.length !== 4) err.add('conversazioni ' + C0.length);
     return { err: [...err], tot };
   }).catch(e => ({ err: [e.stack] }));

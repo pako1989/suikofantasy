@@ -32,9 +32,12 @@ const { chromium } = require('playwright');
     const indizio = async k => { await usa(k, 2.4); await usa(k, 2.4); };
     // [mondo, scelta finale, si guarda tutto, finali visti, quante volte si sbaglia a contare]
     const GIRI = [['venti', 0, 0, { venti: 1 }, 0], ['silenzio', 1, 0, { silenzio: 1 }, 1], ['venti', 2, 1, { venti: 1, silenzio: 1 }, 2], ['silenzio', 2, 1, { venti: 1, silenzio: 1 }, 1]];
+    const amati = {};
     for (const [mondo, scelta, tutto, f, sbaglia] of GIRI) {
       fine = parole = 0; scontri = []; testo = ''; chiave(f); if (tutto) scrivi({ ...visti(), dopo1: 1, dopo2: 1, dopo3: 1, seguito: { mondo, c1: 2, c2: 1, c3: 2 } }); let domandaMondo = 0, conte = 0; localStorage.setItem('suikofantasy.auto', 'intatto');
       auto.pick = (q, l) => { q ||= ''; if (/difficolt/.test(q)) return diff; if (/due finali/.test(q)) { domandaMondo++; return mondo === 'venti' ? 0 : 1; } if (/Dopo quindici/.test(q)) return /Ehm/.test(l[1]) ? sbaglia % 2 : conte++ < sbaglia ? 0 : 1; if (/Che cosa fa Aren/.test(q)) { if ((l.length === 3) !== !!tutto) err.add('risposte finali ' + l.length); return scelta; } err.add('scelta non prevista: ' + q); return 0; };
+      // Il filo sentimentale: la seconda partita di ogni mondo ce l'ha, la prima no
+      const amo = (amati[mondo] = (amati[mondo] ?? -1) + 1) === 1; scrivi({ ...visti(), amori: { [mondo]: amo ? 1 : 0 } });
       await inizio(g, 'dopo4'); if (domandaMondo !== (Object.keys(f).length > 1 && !tutto ? 1 : 0)) err.add('domanda sul mondo ' + domandaMondo); if (W.map !== 'cantinaTn' || S.party.join() !== 'aren,arenZ,giudiceX,barcaiolaX' || S.flags.mondo !== mondo) err.add('inizio ' + W.map + S.party); if (!W.ents.some(e => e.id === 'doraX' && e.fol)) err.add('Dora non segue'); if (document.getElementById('china')?.textContent !== 'Giù') err.add('manca il pulsante'); pagina();
       // Cantina: in piedi non si passa
       if (passa(17, 9, 1) || passa(31, 11, 1)) err.add('la cantina si attraversa in piedi'); if (tutto) { await usa('grataTn'); await usa('grataTn'); await indizio('stipite'); } vai('cristallo', 3, 10.6, 2);
@@ -48,6 +51,7 @@ const { chromium } = require('playwright');
       await usa('tendaTn'); if (W.map !== 'neveTn' || W.hero.look !== 'secondoTn' || S.party.join() !== 'aren' || S.flags.altri?.party?.length !== 4) err.add(`ricordo: ${W.map} ${W.hero.look} ${S.party}`); st.save('auto'); const d = st.peek('dopo4.auto'); if (d?.flags?.sembra !== 'secondoTn' || d.map !== 'neveTn') err.add('salvataggio nel ricordo'); if (await china(W)) err.add('ci si abbassa nel ricordo');
       await usa('casaTn', 2.8); if (S.flags.altri === undefined) err.add('a casa troppo presto'); await usa('pilaTn'); await usa('legnaTn'); await usa('barileTn'); if (tutto) await usa('pilaTn'); await usa('casaTn', 2.8);
       if (fine !== 1) err.add('fine ' + fine); if (S.party.join() !== 'aren,arenZ,giudiceX,barcaiolaX' || S.flags.altri || S.flags.sembra) err.add('gruppo alla fine ' + S.party); if (!finita('dopo4')) err.add('non segna la fine'); const w = visti().seguito; if (w?.mondo !== mondo || w.c4 !== scelta || (tutto && (w.c1 !== 2 || w.c3 !== 2))) err.add('seguito non ricordato'); if (!visti().f) err.add('finali persi'); if (localStorage.getItem('suikofantasy.auto') !== 'intatto') err.add('ha toccato il salvataggio del gioco'); pagina();
+      { const L = mondo === 'venti' ? ['tDettoV'] : ['tDettoS'], vuole = amo ? 1 : 0; for (const k of L) if (!S.chat?.[k] === !!vuole) err.add(`${mondo} ${amo}: conversazione ${k}`); if (L.length === 0 && Object.keys(S.chat || {}).some(k => /xRighello|xSciarpa|uBattito|tDetto/.test(k))) err.add('conversazione fuori posto'); }
       if (/\*/.test(testo)) err.add('asterischi'); if (mondo === 'silenzio' && /ione [a-z]\|/.test(testo)) err.add('Ione in Silenzio'); res.push(`${mondo} ${scelta}: ${parole} parole, scontri ${scontri.join(' ')}, squadra ${Object.entries(S.roster).map(([k, m]) => k + ' ' + m.lv)}`);
     }
     for (const c of CHATS.filter(c => c.storia === 'dopo4')) if (c.bond && !COMBOS.some(q => q.id === c.bond)) err.add('legame ' + c.bond);

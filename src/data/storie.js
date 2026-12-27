@@ -1,5 +1,6 @@
 // Le storie a parte: elenco, sblocco e avvio, dalla voce «Altre storie» del titolo. Qui niente trama.
 // Ogni storia ha i suoi salvataggi (vedi posto() in state.js; le schermate sono in src/salvataggi.js) e non tocca la partita principale.
+import { ricordaAmore } from './cuore2.js';
 import { racconta } from '../quadri.js';
 import { RACCONTI } from './racconti.js';
 import './aperture.js';
@@ -49,6 +50,6 @@ export const riuscita = id => !!visti().fini?.[id]?.impresa;
 export async function inizio(g, id) {
   const s = storia(id); g.mode = 'world'; ui.log.length = ui.vicini.length = 0; conserva(id); newGame(); S.storia = id; S.eroe = s.eroe; S.items = { ...s.items }; S.gold = s.gold; await wait(0);
   S.diff = await ui.choose('Scegli la difficoltà. Potrai cambiarla quando vuoi dal menu, alla voce Opzioni.', DIFF.map(d => `${d.n}. ${d.d}`));
-  if (/^dopo\d$/.test(id)) { const m = mondi(), gia = id !== 'dopo1' && visti().seguito?.mondo; S.flags.mondo = m.includes(gia) ? gia : m[m.length > 1 ? await ui.choose('Hai visto due finali in cui il tempo va avanti. Da quale mattina vuoi ripartire?', ['Venti fili', 'Silenzio']) : 0]; }
+  if (/^dopo\d$/.test(id)) { const m = mondi(), gia = id !== 'dopo1' && visti().seguito?.mondo; S.flags.mondo = m.includes(gia) ? gia : m[m.length > 1 ? await ui.choose('Hai visto due finali in cui il tempo va avanti. Da quale mattina vuoi ripartire?', ['Venti fili', 'Silenzio']) : 0]; ricordaAmore(S.flags.mondo); }
   if (RACCONTI['a_' + id]) await racconta('a_' + id); return STORY[id](g.world);
 }

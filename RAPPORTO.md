@@ -2,6 +2,25 @@
 
 Un resoconto per ogni fase del piano del 27 dicembre 2026. Senza spoiler.
 
+## Rapporto complessivo
+
+Le otto fasi sono concluse, dalla 0.68.0 alla 0.72.0. Ogni versione è stata unita solo con la suite completa superata.
+
+| Fase | Versione | Che cosa è cambiato |
+|---|---|---|
+| 1 e 2 | 0.68.0 | I compagni ricordano le scelte; gli incarichi conclusi tornano più avanti |
+| 3 e 4 | 0.69.0 | Legami che nascono da come si gioca; cinque scontri con un obiettivo |
+| 5 e 6 | 0.70.0 | Un sentimento che può sbocciare; un mistero facoltativo in sette posti |
+| 7 | 0.71.0 | Aperture per le altre storie, rimandi e persone di passaggio |
+| 8 | 0.72.0 | Storia nuova con due protagonisti, tre finali e campo di battaglia largo |
+
+**Storia principale**: battute, finali e personalità esistenti non sono stati cambiati, solo aggiunte. **Salvataggi**: quelli vecchi si aprono e continuano. **Senza rete**: i file nuovi rientrano da soli nella copia salvata.
+
+**Restano aperti**
+- Nessuno degli scontri nuovi è stato giocato da una persona: le misure vengono da partite automatiche.
+- Il campo largo e la fluidità non sono stati provati su un telefono vero.
+- Gli incarichi lasciati indietro non hanno conseguenze.
+
 ## Fasi 1 e 2: compagni che ricordano, incarichi che lasciano traccia (0.68.0)
 
 **Fatto**
@@ -52,7 +71,7 @@ Un resoconto per ogni fase del piano del 27 dicembre 2026. Senza spoiler.
 
 **Salvataggi**: compatibili. Nelle partite vecchie valgono le scelte già registrate.
 
-**Limiti**: «Il mondo dopo» non sa ancora di questo sentimento.
+**Limiti**: «Il mondo dopo» se ne ricorda dalla 0.73.0.
 
 ## Fase 7: aperture illustrate, rimandi e camei (0.71.0)
 
