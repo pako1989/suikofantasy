@@ -246,6 +246,8 @@ Prima: 100 partite per misura. Dopo: 80. L'oscillazione è di qualche punto, qui
 | Primo capo | 100% | 100% | 54% |
 | Ultimo capo | 100% | 95% | 43% |
 
-**Limiti**: volti classici e apertura a pixel, in attesa di quelli anime. Il ritmo va ancora provato da una persona.
+**Corretto prima dell'uscita**: chiudendo il gioco durante un turno si poteva restare in una stanza senza uscite. Ora non si salva a metà turno, la stanza ha una porta e la prova lo controlla.
+
+**Limiti**: apertura a pixel, in attesa di quella anime. Il ritmo va ancora provato da una persona.
 
 **Salvataggi**: compatibili.
