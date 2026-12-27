@@ -24,7 +24,7 @@ Object.assign(ITEMS, {
   pennaN: { name: 'Penna del Notaio', slot: 'acc', mod: { mag: 15, vel: 4 }, price: 0, d: 'Magia +15, Velocità +4. Scrive solo la verità, e la scrive in tre copie.' },
   cucchiaioD: { name: 'Cucchiaio di Troppo', slot: 'acc', mod: { pv: 220, dif: 14, res: 8 }, price: 0, d: 'PV massimi +220, Difesa +14, Resistenza +8. È di qualcuno. Si restituisce al ritorno.' },
 });
-FIGHTS.greggeB = { arena: 'vetro', lieve: .7, foes: [['cervoV', 6, 1], ['ecoV', 7, 3], ['cervoV', 6, 5]], meta: { k: 'proteggi', titolo: 'Proteggi la Badessa', chi: 'badessa', spr: 'pecoraB', nome: 'La Badessa', x: 0, y: 1, pv: .9, perso: 'La Badessa è caduta. Si rialza, offesa, e torna al suo cristallo.', spiega: 'La Badessa non ha nessuna intenzione di spostarsi, e <b>non deve cadere</b>. Chi si difende accanto a lei la ripara. Le cure funzionano anche su di lei.' } };
+FIGHTS.greggeB = { arena: 'vetro', lieve: .6, foes: [['cervoV', 6, 1], ['ecoV', 7, 3], ['cervoV', 6, 5]], meta: { k: 'proteggi', titolo: 'Proteggi la Badessa', chi: 'badessa', spr: 'pecoraB', nome: 'La Badessa', x: 0, y: 1, pv: .9, perso: 'La Badessa è caduta. Si rialza, offesa, e torna al suo cristallo.', spiega: 'La Badessa non ha nessuna intenzione di spostarsi, e <b>non deve cadere</b>. Chi si difende accanto a lei la ripara. Le cure funzionano anche su di lei.' } };
 const segna = (C, k, t) => { set(k); Audio.sfx('chest'); ui.toast(t); C.save(); rifai(C); };
 
 // ---------------------------------------------------------------- 1. Le tre assenti
