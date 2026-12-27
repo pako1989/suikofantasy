@@ -57,6 +57,7 @@ node test/zaira.cjs vere        # «vere» combatte davvero; anche capitana, nor
 | `src/data/story17.js`, `scene17.js`, `chars17.js`, `looks17.js`, `maps17.js`, `src/art/props17.js` | La banda dei fantasmi (id `fantasmi`, prova `test/fantasmi.cjs`). A casi: per aggiungerne uno, voce in `CASI`, scena e inneschi |
 | `src/data/story18.js`, `scene18.js`, `chars18.js`, `looks18.js`, `maps18.js`, `src/art/props18.js`, `src/coreo18.js` | Ladri di ricordi (id `ricordi`, prova `test/ricordi.cjs`). Per ogni sogno: tracce (`TRACCE`), serratura (`SERRE`), sonno di chi dorme |
 | `src/data/story19.js`, `scene19.js`, `chars19.js`, `looks19.js`, `maps19.js`, `src/art/props19.js` | Il mondo dopo, capitolo 1: il seguito della storia principale (id `dopo1`, prova `test/dopo.cjs`). Contiene la fine del gioco |
+| `src/data/story20.js`, `scene20.js`, `chars20.js`, `looks20.js`, `maps20.js`, `src/art/props20.js` | Il mondo dopo, capitolo 2 (id `dopo2`, prova `test/dopo2.cjs`). Due gruppi: quello che non si guida resta in `S.flags.altri` |
 | `src/abiti.js` | abiti: la stessa persona vestita in un altro modo, in figura e ritratto, senza cambiare id, tecniche e legami. Una storia aggiunge la sua regola a `REGOLE` |
 | `src/data/storie.js` | elenco, sblocco, avvio e chiusura delle storie a parte |
 | `src/data/` (il resto) | personaggi, mappe, aspetti, musiche, diario, finali |
@@ -115,6 +116,8 @@ Trovati nella 0.22.27 e corretti nella 0.22.28:
 - Nella 0.44.0: Il mondo dopo, seguito della storia principale scelto dall'autore, a capitoli (uno per versione, ognuno giocabile da solo). Si apre dopo un finale in cui il tempo va avanti e ne tiene conto (`S.flags.mondo`; a fine capitolo `visti().seguito` ricorda le scelte per i capitoli successivi). Indicazioni dell'autore: ogni capitolo con qualche novità nella struttura, colpi di scena, finali in sospeso, varietà di volti, abiti e accessori. Quattro volti nuovi e quattro protagonisti con abiti nuovi ed espressioni (`arenA1`, `nivesA1`, `brandoA1`, `ioneA1`). L'autore può generare altri ritratti: basta dargli i prompt.
 - Nella 0.44.0, anche: il foglio delle immagini (`Atlas` in `src/art/pixel.js`, 4096 righe al massimo) era pieno e le figure anime tornavano classiche. Ora all'avvio ci vanno solo creature e arredi; le figure delle persone, classiche o anime, si disegnano quando compaiono (`g.figure` in `main.js`). `test/figure.cjs` avvisa se la parte fissa supera i tre quarti. Le porte (`doors`) vogliono `y` intera.
 - Nella 0.44.0, anche: l'incarico `gregge` è più abbordabile a Difficile (vinto dal 17% al 28% circa al livello 20).
+- Nella 0.45.0: Il mondo dopo, capitolo 2. Due gruppi da scambiare, ognuno su una mappa, e cose che passano da uno all'altro (`COSE` e `NOMI` in `story20.js`, scambio in `scene20.js`). Cinque ritratti mandati dall'autore; altri cinque sono pronti per i prossimi capitoli. Le scelte si ricordano in `visti().seguito.c2`.
+- Nella 0.45.0, anche: `*parola*` nelle battute si mostra in corsivo (prima si vedevano gli asterischi). Vale solo per i dialoghi, non per menu e scelte.
 - Il sito è pubblicato con GitHub Pages e l'autore usa l'app installata sul telefono: `sw.js` e `manifest` contano. L'autore ha chiesto di proseguire in autonomia, senza domande (27 dicembre 2026).
 - La prova `test/pesca.cjs` misura tempi reali: va eseguita da sola, non insieme ad altre.
 

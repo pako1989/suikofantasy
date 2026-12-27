@@ -14,6 +14,7 @@ import { APPUNTI, nota, note, BASTANO as ANNO } from './data/story16.js';
 import { CASI, cassa, saldo, chiuso, favore, indizio } from './data/story17.js';
 import { SOGNI, TRACCE, SERRE, SONNO, sonno, traccia, quante as trovate, reso, giro } from './data/story18.js';
 import { COPPIE, arrivata, mancata, coppie } from './data/story19.js';
+import { COSE, dove, NOMI, saputo } from './data/story20.js';
 import { CHARS } from './data/chars.js';
 const voci = L => L.map(([t, d]) => `<p><b>${esc(t)}</b><br>${esc(d)}</p>`).join('');
 const PAGINE = {
@@ -65,6 +66,11 @@ const PAGINE = {
   dopo1(carta) {
     const K = Object.keys(COPPIE).filter(k => arrivata(k) || mancata(k)); if (!K.length) return; const riga = (v, q) => v ? `<b>${esc(q[0])}</b><br>${esc(q[1])}` : '<span style="opacity:.6">Ancora da trovare.</span>';
     carta(`I conti del fiume: ${coppie()} su ${Object.keys(COPPIE).length}`, K.map(k => `<p><b style="color:var(--oro)">È arrivato</b> ${riga(arrivata(k), COPPIE[k].a)}<br><b style="color:var(--oro)">È sparito</b> ${riga(mancata(k), COPPIE[k].m)}</p>`).join('') + '<p style="opacity:.7">Per ogni cosa che arriva ne sparisce una. Chi le trova tutte, alla fine, avrà una risposta in più.</p>');
+  },
+  dopo2(carta) {
+    if (!S.flags.corda) return; const L = Object.keys(COSE).filter(dove), q = { A: 'A Ponteluce', B: 'Sull\'altra sponda', usato: 'Usato' };
+    if (L.length) carta(`Le cose passate di mano: ${L.length} su ${Object.keys(COSE).length}`, voci(L.map(k => [COSE[k].n, `${COSE[k].d} ${q[dove(k)]}.`])));
+    const N = Object.keys(NOMI).filter(saputo); carta(`I nomi: ${N.length} su ${Object.keys(NOMI).length}`, voci(N.map(k => NOMI[k])) + '<p style="opacity:.7">Parlando più volte con le persone, e leggendo, si imparano nomi e cognomi. Chi li sa tutti avrà una risposta in più.</p>');
   },
   primo(carta) {
     if (S.flags.campanella) carta('La campanella', `<p>«La piccola, un minuto. La grande, un giro.»</p><p>${minuti() ? `Minuti ripresi: ${minuti()}` : 'Il battaglio è incastrato.'}</p>`);
