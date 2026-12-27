@@ -217,3 +217,17 @@ Prima: 100 partite per misura. Dopo: 80. L'oscillazione è di qualche punto, qui
 **Limiti**: il combattimento automatico gioca peggio di una persona attenta e non usa il cambio. I numeri servono per confrontare gli scontri fra loro, non per dire quanto vincerà chi gioca.
 
 **Salvataggi**: compatibili.
+
+## 0.83.0: ognuno al suo posto
+
+**Che cosa si è fatto**
+
+- Lo strumento `tools/occhio.cjs` gioca una storia e segnala chi parla da dentro un muro, un arredo o un'altra persona. Era rotto: riparato, e reso più preciso.
+- Corretti quattro punti: una persona dietro un carro, una dietro una torre, due coppie disegnate nello stesso posto.
+- Una delle coppie veniva da una causa generale: se una scena disponeva i compagni due volte, chi restava senza posto non tornava al suo. Corretto in `accanto()`.
+
+**Lasciato com'è**: una trentina di segnalazioni a pochi punti dal bordo di un arredo. Le dieci più dubbie sono state guardate su schermo: otto si vedono bene.
+
+**Limiti**: lo strumento passa solo per le strade che le prove percorrono, con due serie di scelte per storia.
+
+**Salvataggi**: compatibili.

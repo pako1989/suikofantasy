@@ -226,6 +226,7 @@ export async function nestore(C) {
     nestoreQ a| La chiglia era TUA!
     @wait 300
     baldoQ r| ...Era mia, la chiglia.
+    @walk tore 42.4 23.2 60
     @passo baldoQ nestoreQ 2
     | Non si abbracciano. Si danno una manata sulla spalla, tutti e due, contemporaneamente, e fanno un rumore come di due porte che sbattono.
     tore n| Ci sarebbe la lettera.

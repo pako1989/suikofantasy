@@ -28,7 +28,7 @@ Object.assign(PALCHI16, {
   tana: P({ map: 'tanaY', x: 9.4, y: 11, dir: 'right', cam: [11, 9.6], cast: [['cencia', 10.4, 9.6, 'right'], ['ivo', 8.2, 12, 'right']], prima: cervo(13.8, 10.4) }),
   cura: P({ map: 'tanaY', x: 11.6, y: 10.6, dir: 'right', cam: [12, 9.6], cast: [['cencia', 13.6, 8.6, 'down'], ['ivo', 9.8, 9.2, 'left']], prima: cervo(13.8, 10.6) }),
   piazza: P({ map: V, env: 'festa', x: 19.4, y: 19.8, dir: 'right', cam: [20, 18.4], cast: [['ivo', 17.4, 20.8, 'right'], ['cencia', 17.6, 19, 'right'], ['ottoneY', 21.4, 19.6, 'left'], ['roccoY', 23, 18.4, 'left'], ['lupaioY', 23.2, 20.4, 'left'], ['lupaioY', 23, 22, 'left', { id: 'l2' }], ['sildaY', 17.2, 16.8, 'right'], ['zenoY', 19.4, 22.4, 'up'], ['meoY', 17, 14.6, 'down']] }),
-  fine: P({ map: V, env: 'mattina', x: 20, y: 24.6, dir: 'down', cam: [19.6, 25], cast: [['sergente', 19, 26.6, 'up'], ['ivo', 17.4, 24, 'right'], ['cencia', 18.2, 22.8, 'down'], ['ottoneY', 22, 24, 'left'], ['bettaY', 21.6, 22.6, 'down'], ['meoY', 22.8, 25, 'left'], ['sildaY', 17.2, 25.8, 'right']], prima: C => C.swap('fontanaY', 'fontanaR') }),
+  fine: P({ map: V, env: 'mattina', x: 20, y: 24.6, dir: 'down', cam: [19.6, 25], cast: [['sergente', 19, 26.6, 'up'], ['ivo', 17.4, 24, 'right'], ['cencia', 18.2, 22.8, 'down'], ['ottoneY', 22, 24, 'left'], ['bettaY', 21.6, 22.6, 'down'], ['meoY', 22.8, 25, 'left'], ['sildaY', 18.6, 25.4, 'right']], prima: C => C.swap('fontanaY', 'fontanaR') }),
 });
 
 // Esegue una scena, poi rimette il gruppo in un punto da cui si gioca. dopo: [mappa, x, y, direzione]
