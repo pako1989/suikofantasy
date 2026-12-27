@@ -194,6 +194,7 @@ export const ANIME = {
   ludovicaSp: [],
   lupaioY: [],
   maestraAp: [],
+  maestroGi: [],
   maggiordomo: [],
   magoimp: [],
   marE: [],

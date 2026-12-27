@@ -58,6 +58,14 @@ const RU = { imperiale: { name: 'Ruben' }, balestriere: { name: 'Lenz' }, magoim
 const cena = async (C, n) => { if (n === 3) { await D(C, `fosco n| Tre scodelle vuote.\nfosco c| Resta la quarta.`); C.obj('Porta la zuppa a Ottavia, al piano di sopra'); } };
 // ---------------------------------------------------------------- 8. La ventinovesima
 const riscontro = async (C, n) => { if (n === 3) { await D(C, `selene n| Riscontri completati.\n| Sul tavolo le lettere aperte sono ventotto, in ordine. Una è ancora chiusa.`); C.obj('Leggi l\'ultima lettera, sul tavolo'); } };
+// ---------------------------------------------------------------- 9. Dopo
+const giunta = async (C, n) => { if (n === 3) { await D(C, `| Tre lavori suoi, controllati al buio, con il pollice. Tengono.
+  goran c| Tutti.
+  | Dalla fucina arriva un filo di luce azzurra. La pietra è sempre quella: se la porta dietro da ventidue anni.`); C.obj('Torna alla fucina, a ovest'); } };
+// ---------------------------------------------------------------- 10. L'ultima pagina
+const presente = async (C, n) => { if (n === 3) { await D(C, `| Tre righe asciutte. Asciutte per il verso giusto.
+  sergente n| E adesso quelli fuori.
+  | Gira pagina. Si schiarisce la voce. Due volte.`); C.obj('Finisci l\'appello davanti alla stele, in fondo alla grotta'); } };
 
 export const OCCHI = [
   { id: 'brando', cap: 1, chi: 'brando', di: 'Brando', t: 'Il sacco', quando: 'La sera della festa delle lanterne', se: 'fuocoVisto', map: copia('ponteluceOc', 'ponteluce'), x: 17.4, y: 23.4, dir: 'up', env: 'festa', music: 'festa',
@@ -401,6 +409,77 @@ export const OCCHI = [
         sergente n| Passa, Tobia.
         | Un minuto dopo se l'era già dimenticato. Però l'aveva scritto sul registro. È ancora lì, fra una cassa di rape e una di candele. Nessuno ha mai capito chi fosse.`, { sergente: {} }); return 'fine'; } }; } },
 
+  { id: 'goran', cap: 4, chi: 'goran', di: 'Goran', t: 'Dopo', quando: 'Alla Rocca, la notte del racconto', se: 'lumi&r:goran', map: copia('rocca3Oc', 'rocca'), x: 21, y: 22.4, dir: 'up', env: 'roccaN', music: 'memoria',
+    inizio: C => D(C, `| Per raccontare quello che c'era sotto il vetro ci è voluta una notte intera. A metà, Goran si è alzato. Hanno pensato tutti che andasse a dormire.
+      | Novantanove martelli in fila. Novantanove volte la stessa giunta, fatta a novembre. La sua.
+      goran c| Erano buone.
+      | È questo che non lo lascia dormire.`), obj: 'Controlla tre dei tuoi lavori, in giro per la Rocca',
+    gente: (N, P) => {
+      N('sergente', 21, 25.6, 'up', dice('porta', `| Il sergente è di guardia alla porta sud. Quella storta. Goran ci passa il pollice, dal cardine in giù.
+        sergente n| Ci passa uno spiffero grosso come un cavallo.
+        goran n| Lo so.
+        sergente n| Non mi lamento, eh. Uno spiffero tiene svegli.
+        | Ce n'erano, di porte, sotto il vetro. Goran le ha guardate tutte. Erano dritte.
+        goran n| Sergente. Le porte dritte. Le hanno buttate giù lo stesso.
+        | Holt si schiarisce la voce. Una volta sola: non sa che dire.
+        sergente n| Allora questa tienila storta. Magari non sanno da che parte spingere.`, 'sergente n| Lo spiffero sta bene. Ti saluta.', giunta));
+      N('bimba', 25.6, 19.4, 'down', dice('lanterna', `| Lina si è addormentata seduta, intorno alla sua lanterna quadrata. Il manico l'ha saldato lui, in autunno. Lei lo voleva «che non si stacca neanche se corro».
+        | Lui prova il manico con un dito. Non si stacca.
+        | La luce si piega un poco verso la sua mano. Goran la tira indietro.
+        goran s| ...
+        | Poi si toglie il grembiule di cuoio e lo mette sulle spalle della bambina. Sa di fumo. Lei, nel sonno, fa una smorfia e se lo tira fino al naso.`, '| Dal grembiule spunta un ciuffo di capelli. Respira.', giunta), SED);
+      if (P.compagni.includes('brando')) N('brando', 15.4, 21.6, 'right', dice('brando', `| Brando è seduto per terra. Il martello ce l'ha di traverso sulle ginocchia, come si tiene un gatto malato.
+        brando n| Le hai contate anche tu?
+        goran n| Le ho guardate.
+        brando n| E com'erano?
+        goran n| Buone.
+        brando t| Il martello di uno che lavora bene e uno che picchia forte. Novantanove volte. E non è bastato.
+        | Goran si siede. Non sta vicino e non sta lontano. Per un pezzo stanno lì a non bastare, in due.
+        brando n| Hai mangiato?
+        | Il fabbro si alza. Un po' troppo in fretta.
+        goran n| Dopo.`, 'brando n| C\'è della zuppa. Quando è «dopo», dimmelo.', giunta), SED);
+      if (P.compagni.includes('latta')) N('latta', 28.4, 16.4, 'left', dice('piastra', `latta n| LEI CONTROLLA LE SALDATURE. HO LA TERZA PIASTRA A DISPOSIZIONE.
+        | Goran appoggia la mano sulla piastra. Sotto, qualcosa batte. Piano, regolare. Lui sta attento a non premere.
+        latta n| ESITO?
+        goran n| Onesta.
+        latta n| LO HA GIÀ DETTO L'ALTRA VOLTA.
+        goran n| È ancora vero.
+        latta t| DOMANDA. SOTTO LA PIASTRA C'È UNA PIETRA. LEI SALDA CON UNA PIETRA. CHI HA RIPARATO CHI?
+        | Goran ci pensa. Un fabbro, quando non sa rispondere, stringe una vite. Quella era già stretta.`, 'latta n| BATTITO REGOLARE. IL MIO. IL SUO È UN PO\' INDIETRO.', giunta));
+      if (P.compagni.includes('fosco')) N('fosco', 27.4, 21.4, 'left', `| Fosco è in piedi davanti alla stufa, con la giacca abbottonata.\nfosco t| Buonasera, signor Goran. Stavo cercando di ricordare se le ho mai detto grazie. In ventidue anni.\ngoran n| A me?\nfosco n| Alla stufa.`);
+    },
+    arredi: st => { st.addProp('fornace', 9.6, 15.6, { id: 'fornaceOc' }); st.addProp('incudine', 12, 17, { id: 'incudineOc' }); const p = st.prop('incudineOc'); if (p) p.act = { l: 'Batti', run: async C => {
+      if ((S.flags.fatte || []).length < 3) return D(C, `| Sull'incudine c'è il cardine della porta sud. La mano va al martello da sola.\ngoran n| No. Prima guardo.`);
+      C.music(null); await C.fade(1, 600); C.place('goran', 12, 18.4, 'up'); await C.cam(11, 17, 0); await C.fade(0, 900);
+      await D(C, `| Nella fornace c'è una pietra grande come un pugno. Scalda da quando lui aveva le mani lisce. Goran mette il cardine sul ferro e alza il martello.
+        @sfx hit
+        | Un colpo.
+        @sfx hit
+        | Due. Tre. Il ritmo lo conoscono tutti, alla Rocca. Quando si sente quello, vuol dire che Goran c'è.
+        | Mio fratello diceva: tu parli col martello.
+        @sfx hit
+        | Quattro.
+        | Si ferma con il braccio in alto.
+        @sfx vetro
+        | Il quinto colpo arriva lo stesso.
+        goran s| ...
+        | Piccolo, di vetro. Da dentro la fornace. A tempo.`);
+      C.music('ninna'); await D(C, `| Goran prova. Due colpi, e basta. Dalla brace ne arriva un terzo.
+        | Prova storto, come non batterebbe mai nessuno. La pietra aspetta un momento. Poi gli fa vedere come si fa.
+        goran s| Sei del mestiere.
+        | Ventidue anni. Credeva di avere un buon orecchio.
+        | Adesso dovrebbe dire qualcosa di grosso. Scusa, per esempio. La cerca, la trova, ed è troppo pesante per tirarla su da solo. Allora ne prende una che conosce. Quella che facevano sempre a lui.
+        goran t| ...Hai mangiato?
+        | La fornace tace. Passa tanto tempo che il ferro diventa scuro.
+        voce n| ...dopo...
+        | Il fabbro si siede per terra, davanti alla bocca del fuoco. Si mette una mano sugli occhi. Le spalle gli vanno su e giù, senza rumore, a tempo.
+        goran c| Sì. Dicevo sempre così anch'io.
+        | Il cardine è rimasto a metà. La porta sud, quella notte, resta storta.
+        | Prima dell'alba lo vedono attraversare la Rocca con due scodelle. Una la vuota in piedi, davanti alla fornace. L'altra la lascia lì vicino, dove arriva il caldo.
+        | «Per chi è?» gli chiede Brando.
+        goran n| Per un collega.
+        | Poi torna in mezzo agli altri, ad aspettare che qualcuno decida. Non dirà che cosa ha sentito. Dirà solo delle porte. Ma spera che, almeno, glielo chiedano guardandolo.`, { voce: { name: 'Dalla fornace' } }); return 'fine'; } }; } },
+
   { id: 'nives', cap: 5, chi: 'nives', di: 'Nives', t: 'Quella che faceva finta', quando: 'L\'ultima notte, prima della torre', se: 'vigilia', map: copia('ponteBOc', 'ponteB'), x: 34.6, y: 16.6, dir: 'down', env: 'biancaS', music: 'ninna',
     inizio: C => D(C, `| L'ultima notte prima della torre. Dormono tutti, o fanno finta.
       | Nives fa finta. Quando Aren si alza e va verso il ponte, lei tiene gli occhi chiusi e conta fino a cento. Poi si alza anche lei.
@@ -422,6 +501,69 @@ export const OCCHI = [
         nives d| La terza la trovo io. Fosse l'ultima cosa che cucio.
         | Quando Aren tornò, lei aveva gli occhi chiusi e la coperta di lui era già stesa. Lui le disse piano: «Dormi?» Lei non rispose.
         | Il giorno dopo, sulla torre, non fu sorpresa. Se ne accorse una persona sola, e le strinse la mano senza dire niente. Aveva sentito la benda cadere nell'acqua.`); return 'fine'; } }] },
+  { id: 'holt', cap: 5, chi: 'sergente', di: 'Holt', t: 'L\'ultima pagina', quando: 'Alla Rocca, la notte in cui gli altri erano alla torre', se: 'vigilia', map: copia('rocca4Oc', 'rocca'), x: 21, y: 24, dir: 'up', env: 'roccaN', music: 'memoria',
+    inizio: C => D(C, `| Appello delle ore ventidue. Il terzo della sera. Gli altri due non li ricorda, ma sul registro ci sono.
+      sergente n| Quarantanove presenti.
+      | Ieri aveva scritto cinquantadue. Non manca nessuno. È questo che gli toglie il sonno: non manca mai nessuno.
+      sergente d| Allora si va di persona. Uno per uno. E si scrive con la mano pesante.`), obj: 'Fai l\'appello: tre persone, di persona',
+    gente: (N, P) => {
+      N('fabbro', 13, 17.6, 'right', dice('mina', `sergente n| Nome.
+        fabbro n| Mina, fabbra. È scritto lì.
+        sergente n| Qui c'è scritto «Mina, figlia di». E poi bianco.
+        | Lei guarda la riga. Si asciuga le mani, anche se sono asciutte.
+        fabbro t| È uno che parla poco. Ha le spalle così. Quando gli dico che è pronto, dice «dopo».
+        sergente n| Il nome?
+        fabbro t| ...
+        fabbro d| Scriva «dopo».
+        | Il sergente scrive: «Mina, figlia di Dopo». Calca tanto che si legge anche sulla pagina sotto.`, 'fabbro n| Mina. Figlia di Dopo. Presente.', presente));
+      N('oste', 27.6, 20.6, 'left', dice('oste', `| L'oste ha apparecchiato una tavola lunga. Cinquanta scodelle, e nessuno che le abbia chieste.
+        sergente n| Siamo quarantanove.
+        oste n| Lo so. Ma la mano ne ha messe cinquanta. Di solito non sbaglia, la mano.
+        | Davanti all'ultima scodella c'è una sedia un po' scostata, come quando uno si è alzato a prendere il sale.
+        | Il sergente resta in piedi davanti alla sedia. Poi apre il registro, e fa una cosa che in trent'anni di servizio non ha mai fatto.
+        sergente n| Scrivo: «Uno. Non so chi. Presente.»
+        oste f| Gliela tengo in caldo.`, 'oste n| La cinquantesima è ancora calda. Ogni tanto la giro.', presente));
+      N('bimba', 17.2, 21, 'left', dice('lina', `| La bambina col gesso disegna quadratini sul muro. Quando arriva in fondo, il primo non c'è più, e lei ricomincia.
+        sergente n| Nome.
+        bimba n| Lina! Mi chiamo Lina. L'ho detto duemila volte.
+        sergente n| Duemila e una. Bene.
+        bimba n| E tu?
+        sergente s| Io?
+        bimba n| A te non lo chiede nessuno.
+        | È vero. Il registro comincia dalla riga due. Nessuno se n'era mai accorto, lui compreso.
+        sergente n| Holt.
+        | Lei gli prende il polso e glielo scrive sulla manica, con il gesso. Le lettere vengono storte. La T sembra una spada.
+        bimba f| Così se te lo dimentichi, ti leggi.`, 'bimba n| Lina! E tu ti chiami manica.', presente));
+      N('bimbo', 9.4, 20.6, 'left', `bimbo n| Sergente, quello nella cascata dice che si chiama come me.\nsergente n| E tu digli che qui di Pico ce n'è uno, ed è già scritto.\nbimbo f| Gliel'ho detto! Ha detto: «Beato te.»`);
+      if (!P.compagni.includes('ilaria')) N('ilaria', 32, 18.6, 'left', `| La Capitana fa il giro di chi dorme e fa dire a tutti il nome, sottovoce, nel sonno.\nilaria n| Il prossimo appello, sergente?\nsergente n| Fra un'ora, Capitana.\nilaria n| Fra mezza.`, { id: 'ilariaS' });
+    },
+    arredi: st => { const p = st.prop('stele'); if (p) p.act = { l: 'Finisci l\'appello', run: async C => {
+      if ((S.flags.fatte || []).length < 3) return D(C, `sergente n| Prima quelli dentro. Quelli fuori si chiamano per ultimi. Hanno più strada da fare per rispondere.`);
+      C.music('ninna'); await C.fade(1, 600); C.place('sergente', 21, 9, 'up'); await C.cam(21, 8.6, 0); await C.fade(0, 900);
+      await D(C, `| L'ultima pagina è quella di chi è partito. L'ha intestata lui: «Fuori, in servizio». La grafia è la sua. Sotto, venti righe.
+        | Sono bianche. Tutte e venti.
+        sergente n| ...
+        | Ci passa sopra il pollice. La carta è ancora un po' premuta, dove c'erano le lettere. Un nome lungo. Uno corto. Uno che finiva con uno svolazzo.
+        sergente t| Aspetto qualcuno. Questo lo so. È chi, che...
+        | Si toglie l'elmo per grattarsi la testa. Dall'elmo cade un biglietto, piegato con gli angoli esatti. È scritto a stampatello, come scrive una macchina.
+        | «VENTI. TORNANO. NON SERVE CHE LEI SI RICORDI CHI. BASTA CHE LASCI APERTO.»
+        sergente s| Oh, accidenti a me.
+        | Rilegge due volte. Poi riprende la penna. Quella pagina non si può riempire con i nomi. Allora la riempie con quello che c'è.
+        sergente n| «Uno mangia per tre e lava per nessuno.» Presente.
+        sergente n| «Una mi ha ricucito un dito e mi ha sgridato tutto il tempo.» Presente.
+        sergente n| «Uno chiede scusa alle porte.» O era una. Presente.
+        | Va avanti così, una riga alla volta. Non sa di chi parla. Però ride, ogni tanto, e questo vorrà dire qualcosa.
+        | All'ultima riga si ferma. Qui la carta è premuta più che altrove. Quel nome doveva averlo scritto molte volte.
+        sergente c| Questo lo chiamavo in un altro modo. Non per nome.
+        sergente t| ...Figliolo.
+        | Lo scrive. L'inchiostro luccica, ci pensa su. E si asciuga.`);
+      await C.fade(1, 700); C.place('sergente', 21, 26, 'down'); await C.cam(21, 24.6, 0); await C.fade(0, 900);
+      await D(C, `| Alla porta sud c'è uno spiffero. Qualcuno, una volta, voleva ripararla. Il sergente la spalanca, ci mette davanti una sedia e si siede a guardare fuori, nel bianco.
+        | Fra mezz'ora c'è l'appello. Dei quarantanove, qualcuno non saprà più rispondere, e lui lo scriverà lo stesso.
+        | Sulla manica ha scritto il suo nome. In mano ha una lanterna.
+        sergente n| Fuori, in servizio: venti.
+        | Lo dice forte, verso la torre, con la voce che usava in cortile.
+        sergente n| Presenti.`); return 'fine'; } }; } },
 ];
 export const occhio = id => OCCHI.find(o => o.id === id);
 export const compagni = R => Object.keys(R).filter(k => CHARS[k]);
@@ -467,6 +609,26 @@ nives n| Allora sarà stato qualcuno che non dormiva.
 nives t| Non chiedermelo, Aren. Se me lo chiedi, te lo dico.
 aren n| Va bene.
 nives d| Tanto la trovo.` },
+  { id: 'ocHolt', t: 'Un biglietto nell\'elmo', who: ['latta'], if: () => S.map !== 'rocca' && visto('holt', 'latta')(), txt: `aren t| Secondo te Holt si ricorda ancora di noi?
+latta n| PROBABILITÀ: BASSE.
+aren t| ...
+latta n| HO PREVISTO IL PROBLEMA. PRIMA DI PARTIRE HO MESSO UN BIGLIETTO NEL SUO ELMO.
+aren s| E se non se lo toglie?
+latta n| QUANDO È PREOCCUPATO SI GRATTA LA TESTA. MEDIA: UNDICI VOLTE AL GIORNO.
+aren f| Che cosa c'è scritto?
+latta n| QUANTI SIAMO. NON CHI SIAMO. IL CHI PESA TROPPO PER UN FOGLIO.
+| Aren guarda verso ovest, dove dovrebbe esserci la Rocca. Nel bianco, piccola, c'è una luce che non si muove.
+latta f| HA LASCIATO APERTO.` },
+  { id: 'ocGoran', t: 'Due scodelle', who: ['goran', 'brando'], if: visto('goran', 'goran'), txt: `brando n| Goran. Quella notte. Le due scodelle.
+goran n| Mh.
+brando n| Una l'hai mangiata tu. E l'altra?
+goran n| Fredda.
+brando n| Allora perché l'hai portata?
+| Goran gira un chiodo fra le dita. È un chiodo dritto, non c'è niente da aggiustare.
+goran n| Nessuno mi portava la zuppa per farmela mangiare. Me la portavano per chiedere.
+| Brando sta zitto. Poi si alza, va alla pentola e torna. Gli mette in mano una scodella.
+brando n| Hai mangiato?
+goran f| Adesso.` },
   { id: 'ocKasimir', t: 'Otto posti', who: ['kasimir'], bond: 'croce', if: visto('kasimir', 'kasimir'), txt: `aren n| Quando accendi il fuoco lasci sempre dello spazio. Otto posti.
 kasimir n| È un'abitudine.
 aren n| Erano otto, i tuoi.
