@@ -3,6 +3,7 @@ import { COSE as COSETC, K as KTC, via as viaTc } from './data/story32.js';
 import { CARTE as CARTECB, strada as stradaCb } from './data/story34.js';
 import { nomiDr, SEI as SEIDR, STAGIONI as STAGIONIDR, stagione as stagioneDr } from './data/story35.js';
 import { REGGE as REGGEMU, saMu, OPERE as OPEREMU, fatta as fattaMu, gelati as gelatiMu, giornoMu } from './data/story36.js';
+import { RICORDI as RICORDILT, SERE as SERELT, POSTI as POSTILT, seraLt } from './data/story37.js';
 import { NOTA33, saCheCrede, notte as notteLz } from './data/story33.js';
 const F33 = k => S.flags[k];
 import { PAROLE as PAROLEOB, NOMI as NOMIOB, giorno as giornoOb, persa as persaOb, nuove as nuoveOb, saputi as saputiOb } from './data/story31.js';
@@ -103,6 +104,11 @@ const PAGINE = {
     const L = [1, 2, 3].filter(n => stradaCb(n).length);
     carta('La strada fatta finora', L.map(n => `<p><b>${esc(CARTECB[n].titolo)}</b><br>${stradaCb(n).map(k => esc(CARTECB[n].posti.find(p => p.id === k).n)).join(', ')}.</p>`).join('') || '<p>Il foglio è bianco. C\'è un puntino.</p>');
     const N = L.flatMap(n => CARTECB[n].posti.filter(p => !stradaCb(n).includes(p.id)).map(p => esc(p.n))); if (N.length) carta('Rimasto in bianco', `<p>${N.join(', ')}.</p><p style="opacity:.7">I pezzi di sentiero non bastano per passare dappertutto. Un'altra partita, un'altra strada.</p>`);
+  },
+  latta(carta) {
+    const L = S.flags.casLt || [], n = seraLt();
+    carta(`Sera ${SERELT[n]} di 30`, '<p>Dentro è tutto acceso. Fuori non lo sa nessuno.</p>');
+    carta(`I cassetti: ${L.length} su ${POSTILT}`, voci(L.map(k => [RICORDILT[k].n, RICORDILT[k].d])) || '<p>Vuoti.</p>');
   },
   muro(carta) {
     const K = Object.keys(REGGEMU).filter(saMu), O = Object.keys(OPEREMU).filter(fattaMu), P = { levante: 'Non metterlo a levante', ponente: 'Non metterlo a ponente', cancello: 'Non metterlo al cancello' };
