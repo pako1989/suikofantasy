@@ -55,3 +55,4 @@ Scegliere la prima voce aperta, farla, giocarla e guardarla su schermo da telefo
 - 0.51.0: l'app installata si apre subito anche con poca linea, e gli aggiornamenti arrivano interi, con un pulsante nel titolo.
 - 0.52.0: un incarico facoltativo in più nel capitolo 2, con un modo di giocare nuovo: ascoltare e ripetere.
 - 0.52.1: niente più scatti alla prima entrata in un posto nuovo; la qualità scelta dal gioco per i telefoni lenti si ricorda.
+- 0.53.0: una storia nuova, una recita da portare in fondo: battute da improvvisare, macchine da preparare in pochi minuti, e scontri sul palco dove conta piacere al pubblico.
