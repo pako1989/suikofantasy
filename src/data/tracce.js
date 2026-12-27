@@ -5,7 +5,8 @@
 import { S } from '../state.js';
 import { STORY, D, F, set } from './story.js';
 import { ITEMS } from './chars.js';
-import { fatto } from './incarichi.js';
+import { INCARICHI, corso, fatto } from './incarichi.js';
+import { SOSPESI } from './sospesi.js';
 const cap = n => F('cap' + n), c5 = () => cap(5);
 export const TRACCE = [
   // Nonna Zita e il gatto arrivano alla Rocca con gli altri
@@ -144,8 +145,11 @@ nives s| Chi può averlo messo qui?
 aren n| È lo stesso di casa sua. Quello in più.
 | Ne mangiate un po' per uno. ${F('t_riga') ? 'Qualcuno, senza dirlo, ne lascia una parte sul bordo. Anche nel registro di Holt c\'era una riga così.' : 'Ne resta. Lo coprite di nuovo, perché non si raffreddi.'}`, poi: `| Il piatto è coperto. Se si avvicina la mano, è ancora caldo.` },
 ];
-const vale = t => fatto(t.inc) && (t.arrivo ? c5() && !F('soglia1') : t.se());
-const chiave = t => t.id + (t.arrivo ? 5 : TRACCE.filter(q => q.id === t.id).indexOf(t));
+// Un incarico concluso ha la sua traccia; uno accettato e lasciato indietro ha il suo seguito (sospesi.js)
+const voce = id => INCARICHI.find(q => q.id === id), indietro = id => corso(id) && !voce(id).aperto(), TUTTE = [...TRACCE, ...SOSPESI];
+for (const t of SOSPESI) if (t.dia) voce(t.inc).rimasto = () => (S.flags.tracce || []).includes(chiave(t)) && t.dia;
+const vale = t => (SOSPESI.includes(t) ? indietro(t.inc) : fatto(t.inc)) && (t.arrivo ? c5() && !F('soglia1') : t.se());
+function chiave(t) { return t.id + (t.arrivo ? 5 : TRACCE.filter(q => q.id === t.id).indexOf(t)); }
 const parla = t => async C => {
   const k = chiave(t), L = S.flags.tracce ||= [], T = v => typeof v === 'function' ? v() : v; C.scene(); if (L.includes(k)) return D(C, T(t.poi));
   await D(C, T(t.txt)); L.push(k); for (const o in t.dono || {}) C.give(o, t.dono[o]); C.save(); const e = C.W.get(t.id); if (e) e.segno = 0;
@@ -171,7 +175,7 @@ STORY.npcs = m => {
   let L = una.npcs(m); if (S.storia || !L.length) return L;
   if (m === 'vostrad' && fatto('stelle') && cap(4)) L = L.filter(n => n.look !== 'vesna');
   if (m === 'rocca' && c5()) { const h = L.find(n => n.look === 'sergente'); if (h && !F('soglia1')) { h.segno ||= !F('registroOk') && arrivati() >= 3; h.talk = registro(h.talk); } }
-  for (const t of TRACCE) if (!t.prop && t.map === m && vale(t)) L.push({ look: t.look, id: t.id, x: t.x, y: t.y, dir: t.dir, talk: parla(t), segno: !t.muto && !(S.flags.tracce || []).includes(chiave(t)), ...t.n });
+  for (const t of TUTTE) if (!t.prop && t.map === m && vale(t)) L.push({ look: t.look, id: t.id, x: t.x, y: t.y, dir: t.dir, talk: parla(t), segno: !t.muto && !(S.flags.tracce || []).includes(chiave(t)), ...t.n });
   return L;
 };
 STORY.dress = (m, W) => { una.dress(m, W); if (S.storia) return; for (const t of TRACCE) if (t.prop && t.map === m && vale(t)) W.stage.addProp(t.prop, t.x, t.y, { id: t.id }).act = { l: t.l, run: parla(t) }; };

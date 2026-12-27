@@ -137,3 +137,15 @@ Le otto fasi sono concluse, dalla 0.68.0 alla 0.72.0. Ogni versione è stata uni
 **Salvataggi**: compatibili. La storia ha i suoi, separati.
 
 **Limiti**: gli altri volti hanno solo l'espressione di base; le illustrazioni d'apertura dipinte arrivano a gruppi.
+
+## Favori lasciati indietro (0.77.0)
+
+- Nella storia principale, gli incarichi accettati e mai finiti dei capitoli 1-4 hanno un seguito alla Rocca: undici seguiti, tredici persone o animali da incontrare. Le parole cambiano secondo quanto si era fatto, e il Diario annota com'è andata. Nessun premio: finire un incarico resta la scelta migliore.
+
+**File**: `src/data/sospesi.js` (nuovo), `src/data/tracce.js`, `src/data/incarichi.js`.
+
+**Prove**: `test/tracce.cjs`, estesa: ogni seguito compare, si raggiunge a piedi e si legge; partite con favori finiti e favori lasciati a metà insieme, senza persone una sopra l'altra. Più la suite completa.
+
+**Salvataggi**: compatibili, valgono anche per le partite già iniziate.
+
+**Limiti**: gli incarichi del capitolo 5 non hanno un seguito, perché dopo non c'è più un luogo in cui ritrovarsi; quelli mai accettati restano senza conseguenze.

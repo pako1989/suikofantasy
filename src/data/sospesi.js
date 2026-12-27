@@ -1,0 +1,114 @@
+// Gli incarichi accettati e mai finiti: chi aspettava si è arrangiato, e più avanti lo racconta. Nessun rimprovero e nessun premio. ATTENZIONE: contiene la trama.
+// Stesse voci di TRACCE (tracce.js), che valgono invece per gli incarichi conclusi: le due cose non capitano mai insieme, quindi i posti possono coincidere.
+// dia: la riga che resta nel Diario dopo averli incontrati. Gli incarichi del capitolo 5 non ne hanno: dopo non c'è più un posto dove ritrovarsi.
+import { S } from '../state.js';
+import { F } from './story.js';
+const cap = n => F('cap' + n);
+export const SOSPESI = [
+  { inc: 'gatto', id: 'prioreS', look: 'gatto', n: { cre: 'gatto' }, map: 'rocca', x: 13, y: 21, dir: 'left', se: () => F('consiglio1') && !cap(4), dia: 'Priore è arrivato alla Rocca da solo, con il gomitolo o quello che ne restava.',
+    txt: () => S.flags.gattoN > 2 ? `| Un gatto arancione, su una cassa. Quando vede Aren si alza, e gli annusa la tasca.
+aren s| ...Il gomitolo. Ce l'ho ancora io.
+| Lo tira fuori. È rosso, è masticato, e ha fatto tutta la strada fin qui. Priore lo prende con molta delicatezza e lo porta a Nonna Zita, dall'altra parte della sala.
+nives g| Adesso crederà che gliel'abbia trovato lui.
+aren f| Un po' è vero.` : `| Un gatto arancione, su una cassa. Ha un filo rosso legato alla coda. Il filo attraversa la sala, esce dalla porta e non si vede dove finisce.
+nives s| Priore? È venuto fin qui con il gomitolo?
+aren n| Con quello che ne restava.
+@wait 400
+nives f| Nonna Zita dice che di notte ha seguito il filo, e l'ha trovato lei. Senza, avrebbe preso l'altra strada.
+| Priore si lecca una zampa. Era il suo piano dall'inizio.`, poi: `| Priore dorme. Il filo rosso adesso è legato alla cassa, così la cassa non scappa.` },
+  { inc: 'pesi', id: 'egistoS', look: 'egisto', map: 'rocca', x: 17, y: 18.4, dir: 'left', se: () => cap(3) && !cap(4), dia: 'Egisto non ha mai scritto il verbale. I pesi, dopo l\'incendio, erano l\'ultimo dei problemi.',
+    txt: `egisto n| Voi. Quelli dei pesi.
+aren t| Signor Egisto. Quella volta non siamo tornati.
+egisto n| Era scoppiato il mondo. Come giustificazione l'ho già accettata per meno.
+| Tira fuori il registro. Alla riga di Ponteluce non c'è scritto né giusto né falso. C'è scritto: «Verifica in corso».
+egisto n| Una pratica aperta non si può chiudere, e una pesa sotto verifica non si può sequestrare. Così la signora Ada continua a vendere.
+nives n| Da quando lo sapeva, che era falsa?
+egisto f| Io non so niente, signorina. Ho perso gli occhiali.`, poi: `egisto n| «Verifica in corso.» È la frase più gentile che la legge mi permetta di scrivere.` },
+  { inc: 'lana', id: 'zitaS', look: 'zita', n: { name: 'Nonna Zita' }, map: 'rocca', x: 26, y: 22, dir: 'left', se: () => cap(4), dia: 'La coperta è cresciuta lo stesso: ognuno ci ha messo qualcosa di suo.',
+    txt: () => `aren t| Nonna Zita. La lana. ${F('l_brina') || F('l_varco') || F('l_porto') ? 'Ne avevo trovata un po\'. Poi è successo tutto, e me la sono dimenticata nello zaino.' : 'Avevo detto che ci pensavo io.'}
+zita n| E ci hai pensato. Adesso guarda.
+| La coperta è lunga come prima. Ma lungo il bordo sono cuciti dei pezzi che non c'entrano niente: una manica, mezzo cappello, il sacco di un fornaio.
+zita n| Una sola non bastava per tutti. Io non ho detto niente. La mattina dopo c'era una manica.
+zita f| Era di Brando. Va in giro con un braccio scoperto, e dice che è per comodità.
+@wait 400
+| Aren si guarda il mantello. Prende le forbici dal cesto.
+zita n| Piccolo, il pezzo. Che poi prendi freddo tu, e ricominciamo.`, poi: `zita n| La lana è più bella. Ma così, quando uno si sveglia, sa sotto chi ha dormito.` },
+  { inc: 'fiori', id: 'tildeS', look: 'tilde', map: 'rocca', x: 18, y: 28, dir: 'up', arrivo: 1, dia: 'Tilde non ha mai saputo chi lasciasse i fiori alla porta del teatro. Ha smesso di volerlo sapere.',
+    txt: `tilde n| Siete quelli dell'indagine! Quella dei fiori alla porta del teatro.
+aren t| Non gliel'abbiamo mai detto, chi era.
+tilde n| No. E per un mese ci ho pensato tutte le notti. Poi sono cominciate a sparire le cose, i nomi, la gente. I fiori alla porta, no. Quelli c'erano sempre.
+@wait 400
+tilde f| Così ho smesso di chiedermelo. Ho cominciato ad aspettarli. È molto più riposante.
+nives n| E adesso che il teatro è lontano?
+| Tilde indica il suo carretto. Sul manico, legato con lo spago da pacchi, c'è un mazzo di anemoni. Sono freschi.
+tilde s| Stamattina non c'era. Quindi è qui anche lui. Non ditemelo.`, poi: `tilde n| Ho contato chi starnutisce vicino al carretto. Sono in quattro. Va benissimo così.` },
+  { inc: 'pacco', id: 'ottokarS', look: 'ottokar', map: 'rocca', x: 13.4, y: 22, dir: 'right', arrivo: 1, dia: 'Ottokar e Mirta si sono trovati a metà strada, senza aspettare la posta.',
+    txt: () => F('p_dato') ? `ottokar n| Aspettavo una risposta. Poi ho pensato: e se la risposta aspetta me?
+aren t| Era con noi. Mirta ce l'aveva data. Non siamo più tornati a Vostrad.
+mirta n| Tanto gliel'ho detta io! A voce viene meglio.
+aren n| E che cosa diceva?
+| Il vecchio si mette una mano sul panciotto, dove teneva la chiave.
+ottokar f| Una parola. «Vieni.»` : `| Aren vede il vecchio giocattolaio, si ferma, e apre lo zaino. In fondo, sotto tutto il resto, c'è un pacco. Uno spigolo si è schiacciato.
+aren t| Non gliel'ho mai portato. Mi dispiace.
+ottokar n| L'ho capito quando non è arrivata risposta. Così ho chiuso bottega. È la prima volta in quarant'anni.
+| Prende il pacco, si gira, e lo porge alla bambina seduta accanto a lui. Sono due passi in tutto.
+ottokar f| Ecco. Consegnato.
+mirta s| È per me? Da dove arriva?
+ottokar n| Da lontanissimo.`, poi: `ottokar n| La posta non passa il confine. Io ero convinto di non passarlo neanch'io. Bastava non chiederlo.` },
+  { inc: 'pacco', id: 'mirtaS', look: 'mirta', map: 'rocca', x: 14.8, y: 22, dir: 'left', arrivo: 1, muto: 1, txt: `mirta n| Il nonno dice che è venuto a piedi. Il signore con il registro dice che è impossibile. Lui ha detto: infatti ci ho messo un po'.`, poi: `mirta f| Dorme con le scarpe. Dice che così, se deve tornare da me, è già pronto. Ma io sono qui.` },
+  { inc: 'stelle', id: 'vesnaS', look: 'vesna', map: 'rocca', x: 32, y: 13, dir: 'left', arrivo: 1, dia: 'Vesna ha avuto la sua risposta da sola, una notte che il fumo si è aperto.',
+    txt: `aren t| Vesna. Le stelle. Dovevamo dirti se c'erano.
+vesna n| Fa niente. Una notte hanno spento tutte le caldaie insieme, e il fumo si è aperto. Le ho viste da sola.
+nives n| E c'erano? La Capra, la Porta?
+@wait 500
+vesna n| No. Neanche una. C'era un mucchio di roba bellissima, tutta nel posto sbagliato.
+vesna f| Allora mi sono messa a piangere come una scema, e quando ho abbassato la testa le ho trovate. Erano le finestre. Lo erano sempre state.
+| Ha steso la sua carta per terra. Ha segnato con un punto ogni finestra di Vostrad, e accanto ha lasciato lo spazio per un nome.
+vesna n| Adesso qui dentro nessuno si ricorda più dove abita. Io sì.`, poi: `vesna n| Papà dice che l'ha sempre saputo che un giorno alzavo la testa. Era l'abbassarla, che non aveva previsto.` },
+  { inc: 'fischio', id: 'bettinaS', look: 'bettina', map: 'rocca', x: 23, y: 27.6, dir: 'down', arrivo: 1, dia: 'Il fischio di Momolo è tornato a Bettina senza che nessuno glielo portasse.',
+    txt: `| Una donna è seduta dove la cascata fa più rumore, e guarda la nebbia. Sulla spalla ha un merlo. Sembra che nessuno dei due lo trovi strano.
+aren t| Signora Bettina. Il fischio di suo marito. Non siamo riusciti a...
+bettina n| Sst. Ascolti.
+@wait 400
+| Il merlo si gonfia, e canta. Sono tre frasi, piano. Non è un verso da merlo.
+bettina f| Due anni che gli tiravo le ciabatte dalla finestra. Una notte ho finito le ciabatte, e l'ho dovuto ascoltare.
+| Dalla nebbia qualcuno prova a rispondere, e sbaglia l'ultima nota. Il merlo la rifà. Ha pazienza.`, poi: `bettina n| Di giorno insegna la strada a chi arriva. Alle due di notte canta per me. Ha tenuto l'orario.` },
+  { inc: 'pegni', id: 'luciettaS', look: 'luciettaP', map: 'rocca', x: 22.6, y: 30, dir: 'up', arrivo: 1, dia: 'Il rio dei pegni è rimasto annodato, e per una volta è servito.',
+    txt: `luciettaP a| Voi! La mia barca è ancora là in fondo!
+aren t| Lo so. Mi dispiace.
+luciettaP n| Meno male.
+aren s| ...Come?
+luciettaP n| È venuto il bianco, dal mare. La gente correva alla riva, e barche libere non ce n'erano. C'erano solo quelle dei pegni, tutte incastrate, da una sponda all'altra.
+@wait 400
+luciettaP f| Ci siamo passati sopra a piedi. Una dopo l'altra. Un ponte! Bepo stava in mezzo e diceva: attenti al nodo.
+luciettaP n| La mia era l'ultima. L'ho toccata, scendendo. Le ho detto: poi torno.`, poi: `luciettaP n| Dodici timbri per una barca libera, e mi ha salvato perché era legata. Al Banco non lo dico, che me lo mettono in conto.` },
+  { inc: 'gregge', id: 'pastoraS', look: 'pastora', map: 'rocca', x: 18, y: 21, dir: 'right', arrivo: 1, dia: 'La pastora conta ancora fino a quarantuno, anche quando non ci arriva.',
+    txt: () => { const M = [['g_mar', 'Martedì'], ['g_con', 'Contralto'], ['g_bad', 'la Badessa']].filter(q => !F(q[0])).map(q => q[1]), n = M.length; return `pastora n| ...Trentanove, quaranta, quarantuno.
+| Conta le pecore, sedute lungo il muro. Aren le conta con lei. Sono ${41 - n}.
+aren t| ${n ? `Manca${n > 1 ? 'no' : ''} ${M.join(', ').replace(/, ([^,]+)$/, ' e $1')}.` : 'Ci sono tutte.'}
+pastora n| ${n ? 'Lo so. Le conto lo stesso, al loro posto. Se salto un numero, le altre se ne accorgono.' : 'Me le avete mandate indietro voi, una per una, e poi non vi ho più visti. Contavo anche voi, sapete?'}
+@wait 500
+| Fuori, oltre la cascata, si sente ${n && !F('g_bad') ? 'una campanella. È lontana, ma non ha fretta' : n ? 'belare. È lontano, ma si avvicina' : 'il vento. Le pecore si stringono di più'}.
+pastora f| ${n ? 'Ecco. Vedete? Basta tenere il posto.' : 'Quarantuno. E due, con voi.'}`; }, poi: `pastora n| Quarantuno. Il numero è quello. Sono le pecore, ogni tanto, che devono raggiungerlo.` },
+  { inc: 'atto', id: 'remigioS', look: 'remigioB', map: 'rocca', x: 28, y: 15.4, dir: 'right', arrivo: 1, dia: 'Il pozzo del Bivio è rimasto senza firma. I due vicini ci bevono lo stesso.',
+    txt: () => `remigioB n| È mio.
+carrettiereB n| È mio.
+| Fra i due c'è un secchio d'acqua. L'hanno portato insieme, un manico a testa, perché nessuno dei due si fidava a lasciarlo all'altro.
+aren t| ${F('a_firma') ? 'L\'atto l\'avete firmato. Sono io che non l\'ho mai detto al notaio.' : 'L\'atto non è mai stato firmato.'}
+remigioB n| ${F('a_firma') ? 'Un atto non registrato non vale. Quindi si può ancora discutere.' : 'No. Quindi si può ancora discutere.'}
+carrettiereB f| Meno male. Là fuori la gente non si ricorda più nemmeno con chi ce l'aveva. Noi sì.
+@wait 400
+remigioB n| Undici giorni di pranzi.
+carrettiereB n| Undici giorni di pala.
+| Una bambina si avvicina, prende il mestolo e beve. Tutti e due, nello stesso momento, le tengono fermo il secchio.`, poi: `remigioB n| Finché lui dice che è suo, io mi ricordo che è mio. È un sistema.` },
+  { inc: 'atto', id: 'carrettiereS', look: 'carrettiereB', map: 'rocca', x: 29.4, y: 15.4, dir: 'left', arrivo: 1, muto: 1, txt: `carrettiereB n| Mi sveglio la mattina e penso: di chi è il pozzo? E mi torna in mente tutto il resto. La casa, la strada, mia moglie.`, poi: `carrettiereB n| Se un giorno mi dà ragione, sono rovinato.` },
+  { inc: 'conta', id: 'assistenteS', look: 'assistente', map: 'rocca', x: 33, y: 17, dir: 'left', arrivo: 1, dia: 'Chi tratteneva il fiato, alla Rocca, l\'hanno trovato dei bambini.',
+    txt: () => `assistente n| La pietra che non parlava. Quella con la coperta. L'ho portata via in tasca, non mi andava di lasciarla.${F('s_nonna') ? ' E nell\'altra tasca ho quella che conta.' : ''}
+aren t| ${F('s_nonna') ? 'Sapevo chi la cercava. Non sono tornato a dirlo.' : F('s_bimbo') ? 'Mi aveva chiesto di andare a sentire se avevano finito di contare.' : 'Dovevamo portarle il sole.'}
+assistente n| Qui il sole non c'è. Ci sono dei bambini, però. Stamattina giocavano a nascondino. Uno contava, con la faccia contro il muro. «...Novantanove, cento. Arrivo!»
+@wait 500
+bimboC n| *Sst.*
+| Intorno alla coperta ci sono dei bambini in ginocchio. Uno appoggia un dito sulla pietra verde, pianissimo.
+| «Tana», dice.
+bimboC f| ...Finalmente. Non ne potevo più.${F('s_nonna') ? '\nnonnaC n| Bravi. Io ci stavo mettendo un po\'.' : ''}`, poi: `assistente f| Da stamattina respira. Ho scritto l'ora. È il dato più bello che abbia mai preso.` },
+];
