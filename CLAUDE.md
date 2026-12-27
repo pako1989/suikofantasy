@@ -59,6 +59,7 @@ node test/zaira.cjs vere        # «vere» combatte davvero; anche capitana, nor
 | `src/data/story19.js`, `scene19.js`, `chars19.js`, `looks19.js`, `maps19.js`, `src/art/props19.js` | Il mondo dopo, capitolo 1: il seguito della storia principale (id `dopo1`, prova `test/dopo.cjs`). Contiene la fine del gioco |
 | `src/data/story20.js`, `scene20.js`, `chars20.js`, `looks20.js`, `maps20.js`, `src/art/props20.js`, `src/coreo20.js` | Il mondo dopo, capitolo 2 (id `dopo2`, prova `test/dopo2.cjs`). Due gruppi: quello che non si guida resta in `S.flags.altri` |
 | `src/rete.js` | gioco senza rete e scarico completo (prova: `test/rete.cjs`) |
+| `src/data/story21.js`, `scene21.js`, `chars21.js`, `looks21.js`, `maps21.js`, `src/art/props21.js`, `src/coreo21.js` | Consegnare a mezzanotte (id `giallo`, prova `test/giallo.cjs`, anche `vere 0/1/2`). Per una deposizione: voce in `DEP` (`frasi`, `falsa`, `serve`); per una prova: voce in `PROVE` |
 | `src/abiti.js` | abiti: la stessa persona vestita in un altro modo, in figura e ritratto, senza cambiare id, tecniche e legami. Una storia aggiunge la sua regola a `REGOLE` |
 | `src/data/storie.js` | elenco, sblocco, avvio e chiusura delle storie a parte |
 | `src/data/` (il resto) | personaggi, mappe, aspetti, musiche, diario, finali |
@@ -120,6 +121,8 @@ Trovati nella 0.22.27 e corretti nella 0.22.28:
 - Nella 0.45.0: Il mondo dopo, capitolo 2. Due gruppi da scambiare, ognuno su una mappa, e cose che passano da uno all'altro (`COSE` e `NOMI` in `story20.js`, scambio in `scene20.js`). Cinque ritratti mandati dall'autore; altri cinque sono pronti per i prossimi capitoli. Le scelte si ricordano in `visti().seguito.c2`.
 - Nella 0.45.0, anche: `*parola*` nelle battute si mostra in corsivo (prima si vedevano gli asterischi). Vale solo per i dialoghi, non per menu e scelte.
 - Nella 0.45.1: il gioco senza rete. `sw.js` tiene due copie: `suikofantasy-<versione>` per il codice (prima la rete) e `suikofantasy-media` per ritratti, quadri e musiche (prima la copia, resta fra le versioni). `src/rete.js` salva i file della pagina e scarica tutto dalle Opzioni. Un modulo nuovo caricato con `import()` va aggiunto a `pagina()`. Prova `test/rete.cjs`, che accende da sola il suo server.
+- Nella 0.46.0: Consegnare a mezzanotte, storia nuova a indagine: prove, deposizioni da smontare, accusa che può essere sbagliata, tre finali. Quattro ritratti dell'autore; `maestroGi` usa quello classico (prompt già dato all'autore).
+- Nella 0.46.0, anche: l'elemento `luce` mancava in `ELEM`, e l'elenco Arti di quattro personaggi delle storie a parte non si apriva. Nuova prova `test/arti.cjs`: elementi, schede di tutti, elenco aperto in uno scontro. Ogni personaggio o combo nuovi vogliono la loro coreografia (`RIS`, `COMBO`).
 - Il sito è pubblicato con GitHub Pages e l'autore usa l'app installata sul telefono: `sw.js` e `manifest` contano. L'autore ha chiesto di proseguire in autonomia, senza domande (27 dicembre 2026).
 - La prova `test/pesca.cjs` misura tempi reali: va eseguita da sola, non insieme ad altre.
 
