@@ -22,6 +22,7 @@ import { pub as pubSp, indizi as indiziSp, MACCHINE as MACCHINESP, INDIZI as IND
 import { GUSTI as GUSTISP, PIENO } from './platea.js';
 import { PAGINE as PAGINECU, GENTE27, visto as vistoCu, scritto as scrittoCu, dispensa as dispensaCu, nomeCosa as nomeCu } from './data/story27.js';
 import { ora as oraTe, ORE28, COSE28, POSTI28, STATI as STATITE, visto as vistoTe, LISTA as LISTATE, perche as percheTe, quanti28 } from './data/story28.js';
+import { OPERE as OPEREFB } from './data/story30.js';
 import { su as suCv, otri as otriCv, MAX as MAXCV, NOMIP29, ALLA, GENTE29 as GENTECV, salvi as salviCv, aspettano as aspettanoCv, fatti as fattiCv, mancano as mancanoCv } from './data/story29.js';
 import { giro as giroPo, date as datePo, DATE as DATEPO, TAPPE as TAPPEPO, ORE as OREPO, CALDO as CALDOPO, GIORNI as GIORNIPO } from './data/story25.js';
 import { ORDINE, NOMIP, LUOGHI, bene, contenti, dove as dove5 } from './data/story24.js';
@@ -90,6 +91,13 @@ const PAGINE = {
     if (!S.flags.arrivataCu) return; const K = Object.keys(PAGINECU).filter(vistoCu);
     carta('Il registro della zia', (voci(K.map(k => [PAGINECU[k][0], `${PAGINECU[k][1]} Chi è? ${scrittoCu(k) ? GENTE27[scrittoCu(k)] : 'Non lo so ancora.'}`])) || '<p>La colonna «Chi è?» è vuota.</p>') + '<p style="opacity:.7">Si scrive al bancone della trattoria. Chi ha tutti i nomi giusti avrà una risposta in più, l\'ultima notte.</p>');
     carta('In dispensa', `<p>${esc(dispensaCu().map(nomeCu).join(', '))}.</p><p style="opacity:.7">Ogni cliente ha una cosa che conta per lui: senza quella il piatto è solo buono. Di solito, di giorno, qualcuno ne parla.</p>`);
+  },
+  fratelli(carta) {
+    const s = k => S.flags['s_' + k], L = [], M = [];
+    if (s('campana') !== undefined) L.push(['La campana di Guado', ['Caricata sul carro: diventa una paratoia.', 'È rimasta appesa al suo posto.', 'Smontata, e messa da parte a nome suo.'][s('campana')]]); if (s('rapporto') !== undefined) L.push(['Il rapporto', ['È rimasto in tasca.', 'Mandato a Nello, con le misure.', 'Consegnato alla colonnella, con sette timbri.'][s('rapporto')]]); if (s('verita') !== undefined) L.push(['La corda', s('verita') ? 'L\'ha detto.' : 'Non l\'ha detto.']);
+    if (s('lauro') !== undefined) M.push(['Il dottore', s('lauro') ? 'Lasciato andare.' : 'Trattenuto al passo.']); for (const k of S.flags.opereFb || []) M.push([OPEREFB[k].n, OPEREFB[k].d]); if (s('polvere') !== undefined) M.push(['I dodici barili', s('polvere') ? 'Portati via.' : 'Ancora sotto la paratoia, con una guardia.']);
+    carta('La riva di Martino', voci(L) || '<p>Niente di deciso, per ora.</p>'); if ((S.flags.capFb || 1) > 1) carta('La riva di Nello', voci(M) || '<p>Niente di deciso, per ora.</p>');
+    carta('Dal registro', '<p>Duecentododici nomi. Una riga ha una nota cancellata.</p><p style="opacity:.7">Quello che decide uno dei due, l\'altro se lo trova davanti.</p>');
   },
   carovana(carta) {
     const n = k => NOMIP29[k][0].toUpperCase() + NOMIP29[k].slice(1), L = suCv(), mare = S.flags.fondoPieno, V = salviCv(), g = n => `<div class="gessi" aria-hidden="true">${Array.from({ length: MAXCV }, (_, i) => `<i class="${i < n ? 'fatto' : ''}"></i>`).join('')}</div>`;

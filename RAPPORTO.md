@@ -67,3 +67,23 @@ Un resoconto per ogni fase del piano del 27 dicembre 2026. Senza spoiler.
 **Prove**: `test/aperture.cjs` (tutte le figure di tutti i quadri nei due orientamenti, ogni rimando raggiunto a piedi, avvio vero dal titolo).
 
 **Salvataggi**: nessun dato nuovo.
+
+## Fase 8: «Due fratelli, due bandiere» (0.72.0)
+
+**Fatto**
+- Storia nuova, autonoma, dal menu «Altre storie». Si guidano i due protagonisti a turno: quello che decide uno cambia ciò che trova l'altro. Cinque scelte che pesano, tre finali.
+- Alcuni lavori scelti prima di uno scontro ne cambiano davvero il campo.
+- Campo di battaglia largo, con muri, alture e un obiettivo nuovo (le bandiere). È una regola riutilizzabile, usata per ora in tre scontri.
+- Sedici volti nuovi composti da ritratti già presenti, un'apertura, Quaderno, guida verso l'obiettivo.
+
+**File**: `src/data/story30.js`, `scene30.js`, `chars30.js`, `looks30.js`, `maps30.js`, `src/art/props30.js`, `src/coreo30.js` (nuovi); `src/battle-core.js`, `src/battle.js`, `css/stile.css` per il campo largo.
+
+**Prove**: `test/fratelli.cjs` (tre partite fino ai tre finali, anche con scontri veri; regole del campo largo), `test/obiettivi.cjs` (campo largo giocato sullo schermo, in verticale e in orizzontale), `test/guida2.cjs`, `test/orfani.cjs`, `test/arti.cjs`, `test/aperture.cjs`.
+
+**Equilibrio** (40 partite automatiche per misura, vittorie a Normale e Difficile): scontro centrale 85% e 40%, primo capo 88% e 40%, capo finale 100% e 60%.
+
+**Problema trovato e risolto**: con un obiettivo e un capo nello stesso scontro, in orizzontale il suggerimento copriva il nome del capo.
+
+**Salvataggi**: compatibili. La storia ha i suoi, separati.
+
+**Limiti**: il campo largo è stato provato sul computer con uno schermo da telefono, non su un telefono vero.
