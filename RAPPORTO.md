@@ -325,3 +325,11 @@ Prima: 100 partite per misura. Dopo: 80. L'oscillazione è di qualche punto, qui
 ## 0.93.1: i volti di Prima mangiano le bestie
 
 Nove ritratti e apertura generati dall'autore, sfondo verde tolto dallo script, copertina ricavata dall'apertura. Nessuna regola cambiata. Non provato su un telefono vero.
+
+## 0.94.0: Non aprite a nessuno
+
+Storia nuova (circa 6000 parole lette in una partita completa), tre notti, tre finali, uno schermo nuovo per i turni di guardia.
+
+- Capi misurati in automatico, 40 partite per misura, in due partite diverse. Primo: 95% a Normale, 55-60% a Difficile. Ultimo: 85-100% a Normale; a Difficile 33-38% per chi ci arriva al livello 9 e 57-63% per chi ci arriva al 10. Per chi arriva al 9 è un poco più duro del previsto: provato ad addolcirlo, ma diventava troppo facile al 10.
+- Trovato guardando le schermate: due mappe non si disegnavano, e le prove non lo vedevano. Corretto, e aggiunto un controllo per tutto il gioco.
+- Ritratti classici e apertura provvisoria. Non provata su un telefono vero.

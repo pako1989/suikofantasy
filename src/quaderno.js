@@ -2,6 +2,7 @@
 import { COSE as COSETC, K as KTC, via as viaTc } from './data/story32.js';
 import { CARTE as CARTECB, strada as stradaCb } from './data/story34.js';
 import { nomiDr, SEI as SEIDR, STAGIONI as STAGIONIDR, stagione as stagioneDr } from './data/story35.js';
+import { REGGE as REGGEMU, saMu, OPERE as OPEREMU, fatta as fattaMu, gelati as gelatiMu, giornoMu } from './data/story36.js';
 import { NOTA33, saCheCrede, notte as notteLz } from './data/story33.js';
 const F33 = k => S.flags[k];
 import { PAROLE as PAROLEOB, NOMI as NOMIOB, giorno as giornoOb, persa as persaOb, nuove as nuoveOb, saputi as saputiOb } from './data/story31.js';
@@ -102,6 +103,12 @@ const PAGINE = {
     const L = [1, 2, 3].filter(n => stradaCb(n).length);
     carta('La strada fatta finora', L.map(n => `<p><b>${esc(CARTECB[n].titolo)}</b><br>${stradaCb(n).map(k => esc(CARTECB[n].posti.find(p => p.id === k).n)).join(', ')}.</p>`).join('') || '<p>Il foglio è bianco. C\'è un puntino.</p>');
     const N = L.flatMap(n => CARTECB[n].posti.filter(p => !stradaCb(n).includes(p.id)).map(p => esc(p.n))); if (N.length) carta('Rimasto in bianco', `<p>${N.join(', ')}.</p><p style="opacity:.7">I pezzi di sentiero non bastano per passare dappertutto. Un'altra partita, un'altra strada.</p>`);
+  },
+  muro(carta) {
+    const K = Object.keys(REGGEMU).filter(saMu), O = Object.keys(OPEREMU).filter(fattaMu), P = { levante: 'Non metterlo a levante', ponente: 'Non metterlo a ponente', cancello: 'Non metterlo al cancello' };
+    carta(`Chi regge dove: ${K.length} su 6`, voci(K.map(k => { const r = REGGEMU[k], ok = fattaMu(r.salva); return [r.n, gelatiMu().includes(k) ? 'È accanto alla stufa, coperto di brina. Un battito al minuto.' : ok ? `${r.ok} Regge dappertutto.` : `${r.s} ${P[r.no].replace('metterlo', r.n === 'Gerda' || r.n === 'Sveva' ? 'metterla' : 'metterlo')}.`]; })) || '<p>Sei persone in piedi. Conviene chiedere a ciascuna che cosa non riesce a fare.</p>');
+    carta(`Riparato: ${O.length} su 4`, voci(O.map(k => OPEREMU[k])) || '<p>Niente, per ora. Un lavoro al giorno.</p>');
+    carta('I colpi', `<p>${['Bussano. Nessuno sa perché.', 'La prima notte, un colpo: sono saliti da levante.', S.flags.veroMu ? 'Uno, levante. Due, ponente. Tre, il cancello. Quattro, il cambio della guardia.' : 'Un colpo, levante. Due colpi, ponente. Contano i posti.'][giornoMu()]}</p>`);
   },
   drago(carta) {
     const N = nomiDr(), s = stagioneDr(); carta(STAGIONIDR[s], `<p>${['Ventuno cavalli, una mula, quattro gatti.', 'Pastina è grande come un gatto. Ha un\'opinione su tutto.', 'Pastina è grande come un puledro. Non ha ancora scoperto le curve.', 'Pastina è grande come il fienile. Ci sono tre accampamenti, uno per strada.'][s]}</p>${s ? '<p style="opacity:.7">Le orecchie dicono se ha paura, la coda che cosa vorrebbe. Quello che impara da te se lo ricorda anche negli scontri.</p>' : ''}`);
