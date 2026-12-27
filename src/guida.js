@@ -29,8 +29,8 @@ export function meta(W) {
   if (a === undefined) return null; const q = trova(typeof a === 'string' ? a : punto(a, b)); return q && { x: q[0], y: q[1], nome: '' };
 }
 // Il cammino a piedi, in punti distanti mezza casella. Chi passeggia non conta: contano muri e arredi
-export function cammino(W, tx, ty, vicino = 30) {
-  const st = W.stage, q = 12, h = W.hero, nx = Math.ceil(st.w * T / q) + 1, key = (a, b) => b * nx + a, libero = (x, y) => ![[-6, -4], [6, -4], [-6, 2], [6, 2]].some(([a, b]) => st.blocked(x + a, y + b));
+export function cammino(W, tx, ty, vicino = 30, h = W.hero) {
+  const st = W.stage, q = 12, nx = Math.ceil(st.w * T / q) + 1, key = (a, b) => b * nx + a, prova = (x, y) => ![[-6, -4], [6, -4], [-6, 2], [6, 2]].some(([a, b]) => st.blocked(x + a, y + b)), M = h === W.hero ? null : st.passi ||= new Map(), libero = (x, y) => { if (!M) return prova(x, y); const k = y * 4096 + x; let v = M.get(k); if (v === undefined) M.set(k, v = prova(x, y)); return v; }; // chi passeggia ricorda dove si può andare
   const sx = Math.round(h.x / q), sy = Math.round(h.y / q), da = new Map([[key(sx, sy), null]]); let L = [[sx, sy]], best = null, bd = 1e9;
   while (L.length && bd > vicino) { const N = []; for (const [x, y] of L) { const d = Math.hypot(x * q - tx, y * q - ty); if (d < bd) { bd = d; best = [x, y]; } for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]]) { const k = key(x + a, y + b); if (x + a < 0 || y + b < 0 || x + a >= nx || y + b > st.h * 2 + 1 || da.has(k) || !libero((x + a) * q, (y + b) * q) || a && b && (!libero((x + a) * q, y * q) || !libero(x * q, (y + b) * q))) continue; da.set(k, [x, y]); N.push([x + a, y + b]); } } L = N; }
   if (!best || bd > T * 3.2) return null; const P = []; for (let c = best; c; c = da.get(key(...c))) P.unshift([c[0] * q, c[1] * q]); return P;
