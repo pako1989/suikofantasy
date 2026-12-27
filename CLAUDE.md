@@ -48,6 +48,7 @@ node test/zaira.cjs vere        # «vere» combatte davvero; anche capitana, nor
 | `src/data/passanti.js` | gente di città con figura, nome e volto propri (prova: `test/passanti.cjs`). Le figure degli abitanti di Ponteluce valgono solo per loro: per una persona nuova, aspetto nuovo |
 | `src/data/libri.js`, `src/libro.js` | libri illustrati e lettore a tutto schermo (prova: `test/libri.cjs`). Per aggiungerne uno: voce in `LIBRI`, con i disegni in SVG a due inchiostri |
 | `src/data/incarichi.js` | incarichi facoltativi della storia principale (prova: `test/incarichi.cjs`). Per aggiungerne uno: voce in `INCARICHI`, chi lo affida, inneschi |
+| `src/data/incarichi2.js`, `src/art/propsI.js` | incarichi dei capitoli 4 e 5 e i loro arredi (stessa prova) |
 | `src/data/story6`-`story10`, `scene6`-`scene10` | La Capitana, Il colpo di Zaira, L'ultimo treno per il Nord, Il primo rintocco, Rotta Malanotte |
 | `src/data/story13.js`, `scene13.js`, `chars13.js`, `looks13.js`, `maps13.js` | Il Crepuscolo delle Corone |
 | `src/data/story14.js`, `scene14.js`, `chars14.js`, `looks14.js`, `maps14.js` | Sette giorni a Borgo Sale (id `borgo`, prova `test/borgo.cjs`) |
@@ -108,6 +109,8 @@ Trovati nella 0.22.27 e corretti nella 0.22.28:
 - Nella 0.40.0: tolti i resti delle storie eliminate (due mappe, `spinoff.js`, nomi, aspetti e uno scontro). Messi in gioco quattro oggetti e un nemico già scritti ma mai raggiungibili (Il primo rintocco, Il Crepuscolo delle Corone, Sette giorni a Borgo Sale). Nuova prova `test/orfani.cjs`: segnala mappe, nemici, scontri, oggetti, abilità, aspetti, arredi e file che nessuno usa.
 - Nella 0.41.0: tredici persone della storia principale che usavano figura e volto di un abitante di Ponteluce (segnalato dall'autore) ora sono distinte, con battute invariate. Tredici ritratti nuovi, solo volto base; rifatto quello di `bortolo`. Indicazione dell'autore: espressioni dei ritratti solo dove servono.
 - Nella 0.42.0: 66 espressioni per 17 ritratti di chi parla di più (`latta`, `bruna`, `nilde`, `tore`, `arenP`, `ilariaB`, `tribuno`, `osvaldo`, `caspian`, `ademaro`, `dodo`, `quirino`, `marisol`, `zoppi`, `bimba`, `holt`, `sergente`), solo per gli umori che usano davvero nei testi. Gli altri restano con il volto base, per scelta dell'autore.
+- Nella 0.43.0: tre incarichi facoltativi, due nel capitolo 4 e uno nel 5 (`gregge`, `atto`, `piatto`). In `meta` con `k: 'proteggi'` si può proteggere una creatura con `spr`. Un ritratto nuovo (`remigioB`). Corretto: nel capitolo 5 alla Rocca restava una persona che la storia dà per assente.
+- Il sito è pubblicato con GitHub Pages e l'autore usa l'app installata sul telefono: `sw.js` e `manifest` contano. L'autore ha chiesto di proseguire in autonomia, senza domande (27 dicembre 2026).
 - La prova `test/pesca.cjs` misura tempi reali: va eseguita da sola, non insieme ad altre.
 
 Nessun problema aperto fra quelli dell'analisi.
