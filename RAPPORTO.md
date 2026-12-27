@@ -347,3 +347,10 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Misura finale, 60 partite per scontro, 22 scontri, con e senza: nessuno spostamento costante. Le squadre della misura non hanno equipaggiamento, quindi le percentuali valgono solo per il confronto.
 - In alcuni scontri brevi (miniera, rovine) il colpo in due si vede di rado, perché finiscono prima.
 - Non provato su un telefono vero.
+- La prova degli scontri ha trovato un difetto: chi annunciava un colpo in due poteva cambiare bersaglio. Corretto.
+
+### Filmato d'apertura
+
+- Prova nuova `test/filmato.cjs`: una scena per volta, nomi e titolo dentro lo schermo, «Salta», una volta sola, immagine mancante, durata (48 secondi nella prova, 44 previsti: il computer delle prove è lento).
+- Dal colletto e dalla manica di una figura sono state ricolorate le croci rosse, che sono un simbolo protetto.
+- Da verificare su un telefono vero: fluidità e sincronia con la musica.

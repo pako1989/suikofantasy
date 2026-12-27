@@ -92,7 +92,7 @@ Scegliere la prima voce aperta, farla, giocarla e guardarla su schermo da telefo
 - 0.91.0: ingresso, guardia spezzata e caduta dei capi.
 - 0.92.0: copertine, generi e filtri in «Altre storie», acquisti a cinque, suggerimenti che spariscono.
 - 0.93.0: Prima mangiano le bestie, storia nuova di guerra e famiglia con una creatura da crescere.
-- Poi, in quest'ordine: filmato d'apertura prima del titolo, con le immagini dell'autore; tavolo dei rompicapi alla Rocca; un incarico nei capitoli 1 e 5; altre scene riviste; una storia malinconica.
+- Poi, in quest'ordine: tavolo dei rompicapi alla Rocca; un incarico nei capitoli 1 e 5; altre scene riviste; una storia malinconica; brevi filmati nella storia principale, se quello d'apertura piace all'autore.
 
 ## Piano dell'autore (27 dicembre 2026)
 

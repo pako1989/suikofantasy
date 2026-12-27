@@ -30,6 +30,7 @@ const DR = {
   rock: (s, b, t, B) => { if ([0, 6, 8, 11].includes(s)) kick(t, .9, B); if (s === 4 || s === 12) snare(t, .9, B); if (s % 2 === 0) hat(t, s % 4 ? .9 : .5, B); if (b % 8 === 7 && s > 11) tom(t, .8, B, 150 - (s - 12) * 20); }, doppia: (s, b, t, B) => { if (s % 4 === 0 || s % 8 === 3 || s === 14) kick(t, .85, B); if (s === 4 || s === 12) snare(t, 1, B); hat(t, s % 2 ? .4 : .8, B); if (b % 4 === 3 && s > 11) tom(t, .9, B, 170 - (s - 12) * 25); }, tamburi: (s, b, t, B) => { if ([0, 3, 6, 8, 11].includes(s)) tom(t, s % 8 ? .6 : 1, B, s % 8 ? 95 : 62); if (s === 12 || s === 14) snare(t, .45, B); if (b % 4 === 3 && s > 8) snare(t, .2 + (s - 8) * .06, B); },
 };
 function step(c, i, t) {
+  const da = c.parti?.findLast(p => Math.floor(i / (c.m || 16)) >= p[0]); if (da) c = { ...c, ...da[1] };
   const s16 = 60 / c.bpm / 4, M = c.m || 16, s = i % M, b = Math.floor(i / M) % c.bars, ch = c.ch[b], B = c.out, root = 36 + ((ch[0] + 12) % 12 + (ch[0] % 12 > 7 ? -12 : 0)), e = i % (c.mel.len * 2);
   if (s % 2 === 0) for (const [t0, n, d] of c.at[e / 2] || []) I[c.lead](hz(n), t, d * s16 * 2, .95, B);
   if (c.pad && s === 0) for (const n of ch) { const g = ac.createGain(), l = ac.createBiquadFilter(); l.type = 'lowpass'; l.frequency.value = 1100; env(g, t, s16 * 3, .028, s16 * 15, .3); g.connect(l).connect(B); osc('sawtooth', hz(n % 12 + 60), t, s16 * 20, g, -6); osc('sawtooth', hz(n % 12 + 60), t, s16 * 20, g, 7); }
