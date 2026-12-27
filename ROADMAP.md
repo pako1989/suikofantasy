@@ -53,3 +53,4 @@ Scegliere la prima voce aperta, farla, giocarla e guardarla su schermo da telefo
 - 0.50.0: Posta d'inverno, storia nuova con una carta del viaggio da percorrere a tappe.
 - 0.50.1: il menu «Altre storie» ricorda quali finali hai già visto.
 - 0.51.0: l'app installata si apre subito anche con poca linea, e gli aggiornamenti arrivano interi, con un pulsante nel titolo.
+- 0.52.0: un incarico facoltativo in più nel capitolo 2, con un modo di giocare nuovo: ascoltare e ripetere.
