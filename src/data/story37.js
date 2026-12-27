@@ -17,7 +17,7 @@ export const POSTI = 4;
 export const RICORDI = {
   nome: { g: 'teo', n: 'Il nome', d: 'Si chiama Teo. L\'ha detto a uno che non rispondeva.' }, buio: { g: 'altro', n: 'Il freddo di qualcuno', d: 'Un bambino ha freddo, sotto terra. Non è Teo. Non so chi sia.' },
   bugia: { g: 'teo', n: 'La cena dall\'amico', d: 'A casa dice che cena da un amico. All\'amico dice che cena a casa.' }, rosso: { g: 'altro', n: 'Uno specchio', d: 'Dentro c\'è un uomo coi capelli rossi. Alza la mano quando la alzo io. Io non ho mani.' },
-  risata: { g: 'teo', n: 'La prima risata', d: 'Durata: quattro secondi. Causa: un dito.' }, leva: { g: 'uso', n: 'La leva della pressa', d: 'Si ferma dal lato sinistro. Quello destro è rotto dal tempo dei nonni.' },
+  risata: { g: 'teo', n: 'La prima risata', d: 'Durata: quattro secondi. Causa: un dito.' }, leva: { g: 'uso', n: 'La leva della pressa', d: 'Si ferma dal lato sinistro. Quello destro è rotto da anni.' },
   storto: { g: 'teo', n: 'Il braccio storto', d: 'Ha detto che è venuto storto. Ha detto che gli piace di più.' }, vite: { g: 'altro', n: 'Una canzone per avvitare', d: 'Un giro per ogni nota. Qualcuno la fischiava, in una stanza piena di orologi.' },
   piatto: { g: 'teo', n: 'Il piatto sul muretto', d: 'Non c\'è nessun cane.' }, passi: { g: 'uso', n: 'I passi della guardiana', d: 'Quarantadue fino al cancello, quarantadue per tornare. Zoppica dal sessantesimo.' },
   no: { g: 'teo', n: 'Un no', d: 'Gli tremavano le gambe. L\'ha detto lo stesso.' }, ultimo: { g: 'altro', n: 'L\'ultimo pensiero', d: 'Era una domanda. È rimasta a metà, e qualcuno deve finirla.' },
@@ -98,7 +98,7 @@ export async function sera9(C) {
     latta s| (RUMORE NUOVO. DURATA: QUATTRO SECONDI. LO VOGLIO.)
     teo r| Era solo corrente. Però che mira.
     @wait 500 ; sfx quake ; shake .5
-    teo n| Quella è la pressa. Mangia due carri al giorno. La leva di destra è rotta da quando c'era mio nonno, si ferma solo da sinistra. Lo sanno tutti, tranne quelli che si sono rotti una mano.
+    teo n| Quella è la pressa. Mangia due carri al giorno. La leva di destra è rotta da prima che nascessi, si ferma solo da sinistra. Lo sanno tutti, tranne quelli che si sono rotti una mano.
     teo t| Tu sei nella fila di primavera, sai? L'ho letto sul registro. Le file le schiaccia in ordine.
     | Non dice altro. Avvita più in fretta.`);
 }
@@ -221,7 +221,7 @@ export async function sera30(C) {
     @wait 600
     | Una volta sola. Se si alza adesso, la bobina non regge. Lo sa. Ha fatto bene i conti.
     latta d| (CORREZIONE: MOLTO BENE.)`);
-  await C.battle('pressaLt', { onLose: 'continue' });
+  await C.battle(ho('leva') ? 'pressaLt' : 'pressa2Lt');
   await palco(C, 'dopo'); C.music('triste'); await C.fade(0, 900);
   await D(C, `${ho('leva') ? '| La leva di sinistra è abbassata. Qualcuno sapeva quale delle due.' : '| Tutte e due le leve sono strappate. Qualcuno, nel dubbio, le ha tirate tutte e due.'}
     | La pressa è ferma. Genoveffa è sulla porta col mestolo in mano. Il signor Lega, davanti a quel mestolo, ricorda di avere un impegno.
