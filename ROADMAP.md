@@ -89,7 +89,8 @@ Scegliere la prima voce aperta, farla, giocarla e guardarla su schermo da telefo
 - 0.88.0: nove volti di Carta bianca, aperture anime di Carta bianca e di Pronto, chi parla?.
 - 0.89.0: due scene riviste nuove (capitoli 4 e 5), ultima apertura anime.
 - 0.90.0: gente per strada, passanti e scenette in quattro luoghi.
-- Poi, in quest'ordine: scontri più spettacolari contro i capi; storia nuova di guerra e famiglia; storia nuova malinconica; lettere fra compagni.
+- 0.91.0: ingresso, guardia spezzata e caduta dei capi.
+- Poi, in quest'ordine: interfaccia e comodità (chieste dall'autore), una storia nuova scelta dall'autore, lettere fra compagni.
 
 ## Piano dell'autore (27 dicembre 2026)
 
