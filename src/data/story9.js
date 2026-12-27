@@ -797,7 +797,7 @@ export async function fine(C) {
     | Le altre due non se le ricorda. Se le canta la mamma, quando torna. Quando la campana è aggiustata.
     ilariaB f| Un'altra volta.`); C.music('titolo'); await C.wait(900); await C.fade(1, 2600);
   await C.card('Uno.', '', 3800); await C.card('Il primo rintocco', minuti() > 8 ? `Fine. ${minuti()} minuti ripresi. Lei te li ha dati volentieri` : 'Fine', 4600);
-  chiudi('primo'); set('finita'); S.obj = ''; C.save(); C.theEnd();
+  chiudi('primo', minuti() > 8); set('finita'); S.obj = ''; C.save(); C.theEnd();
 }
 
 // ================================================================ Conversazioni facoltative ai cristalli

@@ -4,7 +4,7 @@ import { S } from '../state.js';
 import { D, F, set } from './story.js';
 import { ui } from '../ui.js';
 import { CHATS } from './chats.js';
-import { chiudi } from './storie.js';
+import { chiudi, storia } from './storie.js';
 
 export const PALCHI17 = {};
 const palco = (C, id) => PALCHI17[id](C);
@@ -289,7 +289,7 @@ async function congedo(C) {
     nilde g| Quello lo percepisco.
     ademaro f| Quello lo sentono tutti, signorina.
     nilde f| Prendi la lanterna.`);
-  await C.card('La banda dei fantasmi', ['Finale: La minestra si attacca', 'Finale: Tutte le volte', 'Finale: Un bottone'][r], 4600); chiudi('fantasmi'); set('finita'); S.obj = ''; C.save(); await C.fade(1, 900); C.theEnd();
+  await C.card('La banda dei fantasmi', `Finale: ${storia('fantasmi').fini[r]}`, 4600); chiudi('fantasmi', r); set('finita'); S.obj = ''; C.save(); await C.fade(1, 900); C.theEnd();
 }
 
 // ================================================================ Dialoghi al riposo

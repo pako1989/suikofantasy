@@ -5,7 +5,7 @@ import { S } from '../state.js';
 import { D, F, set } from './story.js';
 import { ui } from '../ui.js';
 import { CHATS } from './chats.js';
-import { chiudi } from './storie.js';
+import { chiudi, storia } from './storie.js';
 
 export const PALCHI14 = {};
 const palco = (C, id) => PALCHI14[id](C);
@@ -422,7 +422,7 @@ async function lettera(C) {
     tore f| «In caso di mancato recapito...»
     | Dal porto arriva un colpo di vento. Fa una cosa strana, passando nella serratura. Un fischio, preciso. Con due dita.
     @emote pepaQ ! ; emote tore !`][r]);
-  await C.card('Sette giorni a Borgo Sale', ['Finale: Un altro lunedì', 'Finale: Posta in ritardo', 'Finale: Recapitata'][r], 4600); chiudi('borgo'); set('finita'); S.obj = ''; C.save(); await C.fade(1, 900); C.theEnd();
+  await C.card('Sette giorni a Borgo Sale', `Finale: ${storia('borgo').fini[r]}`, 4600); chiudi('borgo', r); set('finita'); S.obj = ''; C.save(); await C.fade(1, 900); C.theEnd();
 }
 
 // ================================================================ Dialoghi al riposo

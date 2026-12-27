@@ -4,7 +4,7 @@ import { S } from '../state.js';
 import { D, F, set } from './story.js';
 import { ui } from '../ui.js';
 import { CHATS } from './chats.js';
-import { chiudi } from './storie.js';
+import { chiudi, storia } from './storie.js';
 
 export const PALCHI16 = {};
 const palco = (C, id) => PALCHI16[id](C);
@@ -293,7 +293,7 @@ async function fine(C) {
     sergente n| Hai fretta?
     | Nives si tocca la tasca, dove adesso c'è un astuccio.
     nivesG f| No. Ho Pazienza.`);
-  await C.card('Il mostro di Nives', ['Finale: Alla terza riga', 'Finale: Tre copie', 'Finale: La penna'][r], 4600); chiudi('mostro'); set('finita'); S.obj = ''; C.save(); await C.fade(1, 900); C.theEnd();
+  await C.card('Il mostro di Nives', `Finale: ${storia('mostro').fini[r]}`, 4600); chiudi('mostro', r); set('finita'); S.obj = ''; C.save(); await C.fade(1, 900); C.theEnd();
 }
 
 // ================================================================ Dialoghi al riposo

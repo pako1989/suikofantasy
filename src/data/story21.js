@@ -3,7 +3,7 @@
 import { S } from '../state.js';
 import { D, F, set } from './story.js';
 import { ui } from '../ui.js';
-import { chiudi } from './storie.js';
+import { chiudi, storia } from './storie.js';
 
 export const PALCHI21 = {};
 const palco = (C, id) => PALCHI21[id](C);
@@ -354,7 +354,7 @@ async function falso(C, k) {
     ragazzaX t| ...L'ho portata in borsa per tutta la notte.
     | L'aliante è pronto. Il vento è buono. Alle sue spalle una finestra è ancora accesa: la cucina.
     | Vinca Lodi, che non si ferma mai, resta ferma sulla terrazza con una chiave in mano. Poi comincia a correre verso la funivia, gridando.`);
-  await fine(C, 0, 'Una consegna in ritardo');
+  await fine(C, 0);
 }
 
 // ================================================================ 6b. Il destinatario
@@ -438,7 +438,7 @@ async function carica(C) {
     ${bilancio()}
     cuocoX n| È buona?
     ragazzaX t| ...Ce n'è ancora?`);
-  await fine(C, 1, 'Il giovedì');
+  await fine(C, 1);
 }
 async function riposo(C) {
   await D(C, `| Zenobia prende la chiave. La tiene un poco. Poi non la mette nella serratura: la mette nella mano sollevata del Maestro, e gli chiude le dita, una a una.
@@ -458,9 +458,9 @@ async function riposo(C) {
     ragazzaX n| Era un martedì... e poi?
     | Si toglie un guanto. Solo uno.
     ragazzaX n| Un minuto. Non di più.`);
-  await fine(C, 2, 'Lenticchie per quattro');
+  await fine(C, 2);
 }
-async function fine(C, n, titolo) {
+async function fine(C, n) {
   if (n) await D(C, `| Sul registro della posta aerea, alla voce «Domani», quella notte c'è scritto: consegnato. Le firme sono tre.`);
-  S.flags.fineGi = n + 1; C.sfx('bell'); await C.fade(1, 1200); await C.card('Consegnare a mezzanotte', `Fine: ${titolo}`, 4600); chiudi('giallo'); set('finita'); S.obj = ''; C.save(); C.theEnd();
+  S.flags.fineGi = n + 1; C.sfx('bell'); await C.fade(1, 1200); await C.card('Consegnare a mezzanotte', `Fine: ${storia('giallo').fini[n]}`, 4600); chiudi('giallo', n); set('finita'); S.obj = ''; C.save(); C.theEnd();
 }

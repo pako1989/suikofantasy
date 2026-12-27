@@ -5,7 +5,7 @@ import { D, F, set } from './story.js';
 import { ui } from '../ui.js';
 import { CHATS } from './chats.js';
 import { visti, scrivi } from './finali.js';
-import { chiudi } from './storie.js';
+import { chiudi, storia } from './storie.js';
 
 export const PALCHI22 = {};
 const palco = (C, id) => PALCHI22[id](C);
@@ -498,8 +498,8 @@ async function porticina(C, r) {
     | «Posso uscire, adesso?»`);
   C.sfx('bell'); C.shake(1); await C.wait(500); await D(C, `@sfx quake
     | E alle loro spalle, piano, il fiume comincia a sedersi.`);
-  await C.fade(1, 1000); await C.card('Il mondo dopo', `Fine del capitolo tre: ${['Uno alla volta', 'Scritto a matita', 'Ce l\'avevo giusto'][r]}`, 4800);
-  const v = visti(); v.seguito = { ...v.seguito, mondo: S.flags.mondo, c3: r }; scrivi(v); chiudi('dopo3'); set('finita'); S.obj = ''; C.save(); C.theEnd();
+  await C.fade(1, 1000); await C.card('Il mondo dopo', `Fine del capitolo tre: ${storia('dopo3').fini[r]}`, 4800);
+  const v = visti(); v.seguito = { ...v.seguito, mondo: S.flags.mondo, c3: r }; scrivi(v); chiudi('dopo3', r); set('finita'); S.obj = ''; C.save(); C.theEnd();
 }
 
 // ================================================================ Dialoghi al riposo

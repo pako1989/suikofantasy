@@ -823,7 +823,7 @@ async function pini(C) {
     | Il capitano si sistema il cappello, che da quella posizione è un'arte. Si schiarisce la voce. E sorride, perché ogni storia, per cominciare, vuole una cosa soltanto.
     | Qualcuno che arrivi a metà.
     dragan r| «...e la vedova disse: capitano, la gamba era di mio marito!»`);
-  C.music('titolo'); await C.wait(900); await C.fade(1, 2400); chiudi('rotta'); set('finita'); S.obj = ''; C.save();
+  C.music('titolo'); await C.wait(900); await C.fade(1, 2400); chiudi('rotta', casse() === CASSE); set('finita'); S.obj = ''; C.save();
   await C.card('Rotta Malanotte', casse() === CASSE ? 'Fine. Dodici casse, consegnate tutte' : 'Fine', 4800); C.theEnd();
 }
 

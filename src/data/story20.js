@@ -5,7 +5,7 @@ import { D, F, set } from './story.js';
 import { ui } from '../ui.js';
 import { CHATS } from './chats.js';
 import { visti, scrivi } from './finali.js';
-import { chiudi } from './storie.js';
+import { chiudi, storia } from './storie.js';
 
 export const PALCHI20 = {};
 const palco = (C, id) => PALCHI20[id](C);
@@ -507,8 +507,8 @@ async function ultima(C, r) {
     registroX n| Lo so. Ho confrontato. Non è la mano di nessuno dei due.
     @sfx door
     | Al piano di sopra, nella camera che non ha affittato nessuno, qualcuno si toglie gli stivali. Prima uno. Poi l'altro.`);
-  C.sfx('bell'); await C.fade(1, 1200); await C.card('Il mondo dopo', `Fine del capitolo due: ${['La mano di notte', 'Tiene lo stesso', 'Li sappiamo a memoria'][r]}`, 4800);
-  const v = visti(); v.seguito = { ...v.seguito, mondo: S.flags.mondo, c2: r, dire: S.flags.dire }; scrivi(v); chiudi('dopo2'); set('finita'); S.obj = ''; C.save(); C.theEnd();
+  C.sfx('bell'); await C.fade(1, 1200); await C.card('Il mondo dopo', `Fine del capitolo due: ${storia('dopo2').fini[r]}`, 4800);
+  const v = visti(); v.seguito = { ...v.seguito, mondo: S.flags.mondo, c2: r, dire: S.flags.dire }; scrivi(v); chiudi('dopo2', r); set('finita'); S.obj = ''; C.save(); C.theEnd();
 }
 
 // ================================================================ Dialoghi al riposo

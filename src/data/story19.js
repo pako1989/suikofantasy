@@ -5,7 +5,7 @@ import { D, F, set } from './story.js';
 import { ui } from '../ui.js';
 import { CHATS } from './chats.js';
 import { visti, scrivi } from './finali.js';
-import { chiudi } from './storie.js';
+import { chiudi, storia } from './storie.js';
 
 export const PALCHI19 = {};
 const palco = (C, id) => PALCHI19[id](C);
@@ -542,8 +542,8 @@ async function rientro(C, r) {
     | Aren apre la bocca. Dietro di lui, nella nebbia, qualcuno volta una pagina.
     @wait 500
     | *Aren Solvane*, legge una voce, con calma. *Presente due volte.*`);
-  C.sfx('bell'); await C.fade(1, 1200); await C.card('Il mondo dopo', `Fine del capitolo uno: ${['Una mappa in meno', 'Che resti storta', 'Il posto delle cose'][r]}`, 4800);
-  const v = visti(); v.seguito = { ...v.seguito, mondo: S.flags.mondo, c1: r }; scrivi(v); chiudi('dopo1'); set('finita'); S.obj = ''; C.save(); C.theEnd();
+  C.sfx('bell'); await C.fade(1, 1200); await C.card('Il mondo dopo', `Fine del capitolo uno: ${storia('dopo1').fini[r]}`, 4800);
+  const v = visti(); v.seguito = { ...v.seguito, mondo: S.flags.mondo, c1: r }; scrivi(v); chiudi('dopo1', r); set('finita'); S.obj = ''; C.save(); C.theEnd();
 }
 
 // ================================================================ Dialoghi al riposo

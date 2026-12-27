@@ -720,7 +720,7 @@ async function dopo(C) {
     emma f| Biglietto, prego.`);
   const r = await C.choose('Il bambino fruga nelle tasche. Non ha un biglietto. Non l\'ha mai avuto.', ['«I bauli non pagano.»', 'Forargli la mentina', 'Scrivergliene uno']);
   await D(C, [`tino r| Non sono un baule!\nemma n| Vuoi che lo scriva nel verbale?`, `| Clic. Una mentina con una stella in mezzo.\ntino s| Adesso ci fischia dentro il vento!\n| È vero. Fa la stessa nota dell'Ostinata, molto più piccola.`, `| Su un foglietto, in bella calligrafia. «Tino. Da: qui. A: dove vuole.» E in mezzo, una stella.\ntino n| E ci arrivo?\nemma n| Va bene. Ci arrivi.`][r]);
-  C.music('titolo'); await C.wait(700); await C.fade(1, 2400); chiudi('nord'); set('finita'); S.obj = ''; C.save();
+  C.music('titolo'); await C.wait(700); await C.fade(1, 2400); chiudi('nord', carbone() >= 3); set('finita'); S.obj = ''; C.save();
   await C.card('L\'ultimo treno per il Nord', carbone() >= 3 ? 'Fine. E nessuno ha avuto freddo' : 'Fine', 4600); C.theEnd();
 }
 

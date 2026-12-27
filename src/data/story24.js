@@ -5,7 +5,7 @@ import { D, F, set } from './story.js';
 import { ui } from '../ui.js';
 import { CHATS } from './chats.js';
 import { visti, scrivi } from './finali.js';
-import { chiudi } from './storie.js';
+import { chiudi, storia } from './storie.js';
 
 export const PALCHI24 = {};
 const palco = (C, id) => PALCHI24[id](C);
@@ -466,8 +466,8 @@ async function fine(C, r) {
     brando n| Avanti.
     @wait 600
     brando f| Ci si stringe.`);
-  C.music(null); C.sfx('door'); await C.wait(1300); await C.fade(1, 1600); await C.card('Il mondo dopo', `Fine: ${['Una cosa a testa', 'Qualcuno alla porta', 'Dodicimila cantine'][r]}`, 5200);
-  const v = visti(); v.seguito = { ...v.seguito, mondo: S.flags.mondo, c5: r }; scrivi(v); chiudi('dopo5'); set('finita'); S.obj = ''; C.save(); C.theEnd();
+  C.music(null); C.sfx('door'); await C.wait(1300); await C.fade(1, 1600); await C.card('Il mondo dopo', `Fine: ${storia('dopo5').fini[r]}`, 5200);
+  const v = visti(); v.seguito = { ...v.seguito, mondo: S.flags.mondo, c5: r }; scrivi(v); chiudi('dopo5', r); set('finita'); S.obj = ''; C.save(); C.theEnd();
 }
 
 // ================================================================ Dialoghi al riposo

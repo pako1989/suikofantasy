@@ -5,7 +5,7 @@ import { D, F, set } from './story.js';
 import { ui } from '../ui.js';
 import { CHATS } from './chats.js';
 import { visti, scrivi } from './finali.js';
-import { chiudi } from './storie.js';
+import { chiudi, storia } from './storie.js';
 
 export const PALCHI23 = {};
 const palco = (C, id) => PALCHI23[id](C);
@@ -460,8 +460,8 @@ async function sopra(C, r) {
     @wait 500
     voce a| Chi è che ha preso il *mio* mestolo?`);
   C.music(null); C.emote('arenZ', '!'); C.emote('brando', '!'); await C.wait(1400);
-  await C.fade(1, 1000); await C.card('Il mondo dopo', `Fine del capitolo quattro: ${['Trovato', 'Senza contare', 'È pronto in tavola'][r]}`, 4800);
-  const v = visti(); v.seguito = { ...v.seguito, mondo: S.flags.mondo, c4: r }; scrivi(v); chiudi('dopo4'); set('finita'); S.obj = ''; C.save(); C.theEnd();
+  await C.fade(1, 1000); await C.card('Il mondo dopo', `Fine del capitolo quattro: ${storia('dopo4').fini[r]}`, 4800);
+  const v = visti(); v.seguito = { ...v.seguito, mondo: S.flags.mondo, c4: r }; scrivi(v); chiudi('dopo4', r); set('finita'); S.obj = ''; C.save(); C.theEnd();
 }
 
 // ================================================================ Dialoghi al riposo

@@ -1,6 +1,6 @@
 // Le schermate dei salvataggi e delle storie: Carica partita e Altre storie nel titolo, Salva nel menu di gioco. Qui niente trama.
 import { S, peek, save, elimina, copia, alSicuro, capitolo, chiave, VERSION, POSTI, DEL_GIOCO, CAPITOLI } from './state.js';
-import { STORIE, storia, finita } from './data/storie.js';
+import { STORIE, storia, finita, finiVisti, riuscita } from './data/storie.js';
 import { CHARS } from './data/chars.js';
 import { MAPS } from './data/maps.js';
 import { LOOKS } from './data/looks.js';
@@ -76,6 +76,8 @@ export function altreStorie(main, o) {
   el('p', 'full nota', 'Storie più brevi, ognuna con i suoi salvataggi: la partita principale non si tocca.', main);
   for (const s of STORIE) {
     const si = s.aperta(), u = si && ultimo(s.id), n = si && presenti(s.id).length, c = el('div', 'win salva storia' + (si ? '' : ' chiusa'), `<header><h3>${esc(s.nome)}</h3><small>${!si ? 'Chiusa' : u ? 'In corso' : finita(s.id) ? 'Finita' : 'Nuova'}</small></header><p>${si ? esc(s.d) : s.chiusa || 'Racconta cose che il gioco vuole dirti per primo. Si apre da sola quando arrivi a un finale, uno qualsiasi.'}</p>`, main); if (!si) continue;
+    if (finita(s.id) && s.fini) { const F = finiVisti(s.id), k = F.filter(Boolean).length; el('p', 'fini', `<b>Finali visti: ${k || 'almeno 1'} su ${F.length}</b>${F.map(t => t ? `<span>${esc(t)}</span>` : '<span class="no">Da scoprire</span>').join('')}`, c); }
+    if (finita(s.id) && s.impresa) el('p', 'fini', `<b>Impresa</b><span${riuscita(s.id) ? '' : ' class="no"'}>${riuscita(s.id) ? esc(s.impresa) : 'Si può finire ancora meglio'}</span>`, c);
     if (u) el('p', 'ob', `${esc(dove(u.d))} · ${ore(u.d.time)}${u.d.obj ? '<br>' + esc(u.d.obj) : ''}`, c); const r = el('div', 'row', '', c); if (u) tasto('Continua', () => o.vai(u.k), r, 'pri'); tasto(u || finita(s.id) ? 'Ricomincia' : 'Comincia', async () => { if (await ricomincia(s.id)) o.comincia(s.id); }, r, u ? '' : 'pri'); if (n) tasto('Salvataggi', () => o.salvataggi(s.id), r);
   }
 }

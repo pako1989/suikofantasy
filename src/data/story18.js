@@ -4,7 +4,7 @@ import { S } from '../state.js';
 import { D, F, set } from './story.js';
 import { ui } from '../ui.js';
 import { CHATS } from './chats.js';
-import { chiudi } from './storie.js';
+import { chiudi, storia } from './storie.js';
 
 export const PALCHI18 = {};
 const palco = (C, id) => PALCHI18[id](C);
@@ -425,7 +425,7 @@ async function mattina(C, r) {
     tilla f| Ho sonno.
     osmano s| *Tu?*
     tilla f| ${['Ho un appuntamento alle dieci.', 'C\'è uno che mi aspetta davanti a una porta.', 'Devo dare il cambio alla guardia.'][r]}`);
-  await C.card('Ladri di ricordi', ['Finale: La scatola dei biscotti', 'Finale: La porta socchiusa', 'Finale: Il cambio della guardia'][r], 4600); chiudi('ricordi'); set('finita'); S.obj = ''; C.save(); await C.fade(1, 900); C.theEnd();
+  await C.card('Ladri di ricordi', `Finale: ${storia('ricordi').fini[r]}`, 4600); chiudi('ricordi', r); set('finita'); S.obj = ''; C.save(); await C.fade(1, 900); C.theEnd();
 }
 
 // ================================================================ Dialoghi al riposo
