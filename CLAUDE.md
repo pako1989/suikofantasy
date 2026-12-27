@@ -58,13 +58,14 @@ node test/zaira.cjs vere        # «vere» combatte davvero; anche capitana, nor
 | `src/data/story18.js`, `scene18.js`, `chars18.js`, `looks18.js`, `maps18.js`, `src/art/props18.js`, `src/coreo18.js` | Ladri di ricordi (id `ricordi`, prova `test/ricordi.cjs`). Per ogni sogno: tracce (`TRACCE`), serratura (`SERRE`), sonno di chi dorme |
 | `src/data/story19.js`, `scene19.js`, `chars19.js`, `looks19.js`, `maps19.js`, `src/art/props19.js` | Il mondo dopo, capitolo 1: il seguito della storia principale (id `dopo1`, prova `test/dopo.cjs`). Contiene la fine del gioco |
 | `src/data/story20.js`, `scene20.js`, `chars20.js`, `looks20.js`, `maps20.js`, `src/art/props20.js`, `src/coreo20.js` | Il mondo dopo, capitolo 2 (id `dopo2`, prova `test/dopo2.cjs`). Due gruppi: quello che non si guida resta in `S.flags.altri` |
+| `src/rete.js` | gioco senza rete e scarico completo (prova: `test/rete.cjs`) |
 | `src/abiti.js` | abiti: la stessa persona vestita in un altro modo, in figura e ritratto, senza cambiare id, tecniche e legami. Una storia aggiunge la sua regola a `REGOLE` |
 | `src/data/storie.js` | elenco, sblocco, avvio e chiusura delle storie a parte |
 | `src/data/` (il resto) | personaggi, mappe, aspetti, musiche, diario, finali |
 | `ritratti/`, `quadri/`, `audio/` | immagini e musica |
 | `test/`, `tools/` | prove automatiche, strumenti |
 
-Residui che il gioco non usa: `src/App.tsx`, `src/main.tsx`, `src/index.css`, `vite.config.ts`, `tsconfig.json`, `.aistudio/`, `dist/` (vecchia compilazione) e le dipendenze di `package.json`. Prima di toglierli, verificare come viene pubblicato il sito.
+Il gioco non usa `src/App.tsx`, `src/main.tsx`, `src/index.css`, `vite.config.ts`, `tsconfig.json`, `.aistudio/`, `metadata.json`, `.env.example`, `dist/` e le dipendenze di `package.json`, ma servono a Google AI Studio, da cui l'autore ha caricato modifiche: **non toglierli** senza chiederglielo.
 
 ## Come si scrive una storia
 
@@ -118,6 +119,7 @@ Trovati nella 0.22.27 e corretti nella 0.22.28:
 - Nella 0.44.0, anche: l'incarico `gregge` è più abbordabile a Difficile (vinto dal 17% al 28% circa al livello 20).
 - Nella 0.45.0: Il mondo dopo, capitolo 2. Due gruppi da scambiare, ognuno su una mappa, e cose che passano da uno all'altro (`COSE` e `NOMI` in `story20.js`, scambio in `scene20.js`). Cinque ritratti mandati dall'autore; altri cinque sono pronti per i prossimi capitoli. Le scelte si ricordano in `visti().seguito.c2`.
 - Nella 0.45.0, anche: `*parola*` nelle battute si mostra in corsivo (prima si vedevano gli asterischi). Vale solo per i dialoghi, non per menu e scelte.
+- Nella 0.45.1: il gioco senza rete. `sw.js` tiene due copie: `suikofantasy-<versione>` per il codice (prima la rete) e `suikofantasy-media` per ritratti, quadri e musiche (prima la copia, resta fra le versioni). `src/rete.js` salva i file della pagina e scarica tutto dalle Opzioni. Un modulo nuovo caricato con `import()` va aggiunto a `pagina()`. Prova `test/rete.cjs`, che accende da sola il suo server.
 - Il sito è pubblicato con GitHub Pages e l'autore usa l'app installata sul telefono: `sw.js` e `manifest` contano. L'autore ha chiesto di proseguire in autonomia, senza domande (27 dicembre 2026).
 - La prova `test/pesca.cjs` misura tempi reali: va eseguita da sola, non insieme ad altre.
 

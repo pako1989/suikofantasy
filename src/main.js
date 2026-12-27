@@ -1,5 +1,6 @@
 // Avvio, ciclo principale, titolo e passaggio fra esplorazione e combattimento
 import { VERSION, DATE } from './version.js';
+import { avvia } from './rete.js';
 import { Renderer } from './gl.js';
 import { buildAtlas } from './assets.js';
 import { charFrame, CHAR_AX, CHAR_AY } from './art/characters.js';
@@ -149,7 +150,7 @@ async function start() {
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { r.resize(); g.world.stage && g.world.snap(); }, 120); }); addEventListener('contextmenu', e => e.preventDefault());
   $('#gioco').addEventListener('webglcontextlost', e => { e.preventDefault(); ui.toast('Ricarico la grafica…'); setTimeout(() => location.reload(), 800); });
   if (self === top) indietro();
-  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+  avvia();
   $('#carica').style.opacity = 0; setTimeout(() => $('#carica').remove(), 600); if (location.hash !== '#prova') { title(); requestAnimationFrame(t => { last = t; frame(t); }); } window.ok = 1;
 }
 if (location.hash === '#prova') window.G = { g, S, auto, ui, MAPS, STORY, Input, T, save, load, Audio, wait };
