@@ -271,3 +271,5 @@ Prima: 100 partite per misura. Dopo: 80. L'oscillazione è di qualche punto, qui
 **Limite**: non provato su un telefono vero.
 
 **Salvataggi**: compatibili.
+
+**Trovato dalla prova `partita 1`**: ad Altariva una persona che passeggia poteva fermarsi addosso a un'altra e impedire di parlarle. Spostata di qualche passo. Controllate allo stesso modo le altre città della storia principale: era l'unico caso.
