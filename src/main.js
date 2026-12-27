@@ -87,6 +87,7 @@ import { ui, el, auto } from './ui.js';
 import { Audio } from './audio.js';
 import { ambiente } from './suoni.js';
 import { openMenu, menuOpen, chiudiMenu, pannello, openShop, opzioni } from './menu.js';
+import { riporta } from './ripresa.js';
 import { carica, altreStorie, ricomincia, ultimoDiTutti, riassunto, cisono } from './salvataggi.js';
 import { racconta, atlante, attivo } from './quadri.js';
 import { T, wait, clamp } from './util.js';
@@ -142,7 +143,7 @@ function title() {
   const t = el('div', '#titolo', '<div class="logo"><small>Suikofantasy</small>Il Centesimo Rintocco</div>', ui.root), m = el('div', 'm', '', t); el('footer', '', `Tutti e cinque i capitoli · Con le cuffie è meglio<span class="ver">Versione ${VERSION} · ${DATE}</span>`, t);
   const B = (n, f, p = m) => { const b = el('button', 'win', n, p); b.onclick = () => { Audio.sfx('ok'); f(); }; };
   const go = async f => { m.style.pointerEvents = 'none'; await g.fade(1, 600); t.remove(); g.titleS.free(); g.titleS = null; g.mode = 'world'; f(); };
-  const resume = k => go(async () => { riprendi(k); g.world.enter(S.map, S.x, S.y, S.dir); if (!g.world.lock) ui.showHud(true); g.fade(0, 500); });
+  const resume = k => go(async () => { riprendi(k); g.world.enter(S.map, S.x, S.y, S.dir); if (riporta(g.world) === 'fine') { await ui.card('Questa storia è finita', 'Per rigiocarla, cercala in «Altre storie»', 3600); return g.theEnd(); } if (!g.world.lock) ui.showHud(true); g.fade(0, 500); });
   const apri = (n, f) => { const p = pannello(n, main => f(main, h => (...a) => { p.close(); h(...a); }), tasti); };
   const mostraCarica = id => apri('Carica partita', (main, via) => carica(main, via(resume), id));
   // I tasti si rifanno quando si chiude una schermata: nel frattempo un salvataggio può essere nato o sparito

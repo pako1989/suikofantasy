@@ -449,7 +449,7 @@ export async function finale(C, i) {
     ursinoSp t| Non avevo capito che la regina eravate *voi*.
     | In sala c'è chi piange e chi chiede al vicino se è compreso nel biglietto.`); await mattino(C, 2); }
   await C.fade(1, 900); C.music('titolo'); await D(C, `| La «Gazzetta dei due colli», in terza pagina. Otto righe.
-    | ${RECENSIONE(i)}`); chiudi('recita', i); C.save(); nascondi(); await C.card(storia('recita').fini[i], 'La regina ha tre battute', 4200); C.theEnd();
+    | ${RECENSIONE(i)}`); chiudi('recita', i); S.obj = ''; S.flags.finita = 1; C.save(); nascondi(); await C.card(storia('recita').fini[i], 'La regina ha tre battute', 4200); C.theEnd();
 }
 async function mattino(C, i) {
   await C.fade(1, 900); set('svestitaSp'); await palco(C, 'mattino'); C.music('villaggio'); await C.fade(0, 900); C.area('Castel Montairone', 'La mattina dopo');

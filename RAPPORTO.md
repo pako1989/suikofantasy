@@ -251,3 +251,13 @@ Prima: 100 partite per misura. Dopo: 80. L'oscillazione è di qualche punto, qui
 **Limiti**: apertura a pixel, in attesa di quella anime. Il ritmo va ancora provato da una persona.
 
 **Salvataggi**: compatibili.
+
+## 0.85.0: si riparte sempre
+
+**Problema trovato**: alcune scene salvano mentre si svolgono in un luogo senza uscite. Chi chiudeva il gioco in quel momento, riaprendolo, non poteva più andare avanti. Riaperti i salvataggi fatti giocando tutte le storie: cinque luoghi nella storia principale e uno ne Il paese che dimentica.
+
+**Correzione**: riaprendo la partita si torna dove la scena avrebbe riportato il gruppo. Vale anche per i salvataggi già bloccati. La regina ha tre battute e Il Crepuscolo delle Corone ora segnano la partita come finita.
+
+**Limite**: si controllano i salvataggi che le prove producono, non ogni istante in cui il gioco può essere chiuso. Aperture anime: ne mancano tre.
+
+**Salvataggi**: compatibili.

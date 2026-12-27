@@ -467,7 +467,7 @@ async function epilogo(C) {
     leoneE f| Prego.
     @walk aethel 15 7 34
     | ${{ cenere: 'Vespera, la sera, cominciò a scrivere i nomi a memoria. Quaranta, poi gli altri undici forti, poi i sei paesi. Ci mise un inverno. Senza nemmeno una riga nera.', archivio: 'Dei quattrocento, trecentododici arrivarono in tempo a casa di qualcun altro. Vespera tenne il conto anche degli altri. Ogni anno, il nove febbraio, li legge ad alta voce.', decreto: 'Il decreto lo appesero in cucina, tra il calendario e le cipolle. Sotto, col gesso, ognuno dei quaranta scrisse «presente». Il fornaio Settimo lo scrisse due volte, perché quel giorno era molto contento.' }[f]}`);
-  await C.card('Il Crepuscolo delle Corone', `Finale: ${storia('corone').fini[['cenere', 'archivio', 'decreto'].indexOf(f)]}`, 4600); chiudi('corone', ['cenere', 'archivio', 'decreto'].indexOf(f)); C.save(); await C.fade(1, 900); C.theEnd();
+  await C.card('Il Crepuscolo delle Corone', `Finale: ${storia('corone').fini[['cenere', 'archivio', 'decreto'].indexOf(f)]}`, 4600); chiudi('corone', ['cenere', 'archivio', 'decreto'].indexOf(f)); S.obj = ''; S.flags.finita = 1; C.save(); await C.fade(1, 900); C.theEnd();
 }
 
 // ================================================================ Dialoghi al riposo
