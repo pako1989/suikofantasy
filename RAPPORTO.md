@@ -378,3 +378,8 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 ## 0.98.1: icone degli stati
 
 - Prima lentezza e mossa dimenticata non avevano nessun segno: si leggevano solo aprendo la scheda. Con cinque stati insieme sulle schede restano le icone senza numero; sui volti se ne vedono al massimo tre.
+
+## 0.99.0: due incarichi e i segni sulle storie
+
+- Trovati guardando le schermate, prima dell'uscita: un arredo con lo stesso nome di uno esistente e un aspetto scritto male che lasciava nera la mappa. Il primo ora lo controlla `test/orfani.cjs`, il secondo lo prende `test/figure.cjs`.
+- «Completa» vuol dire tutti i finali visti, oppure l'impresa riuscita nelle storie con un finale solo.

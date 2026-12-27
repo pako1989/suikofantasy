@@ -155,7 +155,7 @@ A('muro', 'Non aprite a nessuno', 'brina', { strati: [
 A('latta', 'Trenta sere', 'ninna', { strati: [
   [.05, q => q.cielo([0, '#10142c'], [.6, '#2c3a62'], [1, '#6a7898']).nubi(4, q.O * .3, q.O * .6, '#4a5880', .35, .8)],
   [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#3a3228'); cose(q, [['rottamiLt', -40, 10, 1], ['rottamiLt', 42, 8, 1]]); chi(q, [['latta', -14, 50, 'down0'], ['teo', 26, 52, 'side0']], { s: 1 }); }],
-], vivo: [] }, 'In fondo alla discarica c\'è un automa a cui manca un braccio. Non si accende. Non parla.', 'Da qualche sera un ragazzo viene a trovarlo. Dice che gli serve il rame.', 'L\'automa lo sente. Da subito. Solo che nessuno lo sa.');
+], vivo: [] }, 'In fondo alla discarica c\'è un automa fatto di pezzi di altre cose. Non si accende. Non parla.', 'Da qualche sera un ragazzo viene a trovarlo. Dice che gli serve il rame.', 'L\'automa lo sente. Da subito. Solo che nessuno lo sa.');
 A('drago', 'Prima mangiano le bestie', 'memoria', { strati: [
   [.05, q => q.cielo([0, '#4a3a5a'], [.6, '#c87a52'], [1, '#f0c078']).nubi(5, q.O * .3, q.O * .7, '#e8a878', .4, .8)],
   [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#6a4a30'); cose(q, [['stallaDr', 0, 14, 1], ['greppiaDr', 34, 44, 1]]); chi(q, [['gelsaDr', -14, 52, 'down0']], { s: 1 }); }],

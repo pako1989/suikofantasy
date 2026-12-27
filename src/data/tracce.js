@@ -130,6 +130,25 @@ bimboC f| ...novantotto, novantanove, cento! Arrivo!
 nonnaC r| Non guardare! Hai guardato!
 | ${F('s_giro') ? 'Intorno al cassetto sono seduti sei bambini. Sanno già tutte le regole e ne hanno aggiunte tre.' : 'Intorno al cassetto si sono seduti dei bambini. Uno, piano, chiede se può giocare anche lui.'}
 assistente f| Qui la gente dimentica i numeri. Loro due no. Allora contiamo tutti insieme.`, poi: `assistente n| Siamo arrivati a mille. Nessuno si è perso. Come dato è notevole.` },
+  // La ruota si ferma: Amedeo ha trovato un'altra acqua
+  { inc: 'ruota', id: 'amedeoT', look: 'amedeoP', map: 'rocca', x: 9.4, y: 21.6, dir: 'left', se: () => F('consiglio1') && !cap(4), dono: { pozione2: 2 },
+    txt: () => `| Un uomo è inginocchiato dove passa l'acqua della cascata. Sta incastrando fra due sassi una ruota grande come un piatto.
+amedeoP n| Il mulino è andato. Questa l'ho fatta con un coperchio e sei cucchiai.
+brando n| Che cosa macina?
+amedeoP n| Niente. Come l'altra.
+| La ruota gira. Tac, tac, tac. Intorno, chi dormiva per terra si volta dall'altra parte e dorme meglio.
+amedeoP ${F('o_detto') ? 'f| Di notte la fermo un\'ora. Mi siedo e ascolto. Qui si sente gente che respira. Tantissima. A lei sarebbe piaciuto: diceva che eravamo in pochi.' : 'n| Di notte qualcuno la ferma. Un\'ora, poi riparte. E le ciabatte, la mattina, sono bagnate.\n@wait 300\namedeoP f| Ha fatto tutta quella strada anche lui. Che testardo.'}`, poi: `amedeoP n| Ogni sei giri salta un colpo. Ho dovuto limarla apposta.` },
+  // Chiavi senza porte: una porta nel bianco
+  { inc: 'chiavi', id: 'portaT', prop: 'portaCh', l: 'Apri', map: 'ponteB', x: 31, y: 21.4, se: () => c5() && !F('soglia1'), dono: { pozione6: 2 },
+    txt: () => `| Una porta, in piedi da sola in mezzo al bianco. Intorno non c'è nessuna casa. È blu, scrostata in basso, dove uno la spinge col piede.
+nives s| Era chiusa anche prima?
+| Aren prova la sua chiave. Entra, e non gira.
+aren n| Non ancora.${F('k_muro') ? '' : `
+| Prova l'altra, quella corta. Il dente di mezzo scende. Fa un rumore piccolo, di casa.
+@wait 500
+| Dietro la porta c'è lo stesso bianco di prima. Però sulla soglia ci sono due zoccoli da lavoro, uno accanto all'altro.
+nives t| Qualcuno c'era.`}
+| Per terra, contro lo stipite, c'è un involto lasciato da chi usciva di fretta.`, poi: () => `| La porta è chiusa. È bello che ce ne sia una.` },
   // I fogli di Lina e un piatto di troppo: due cose lasciate nel posto che è diventato bianco
   { inc: 'fogli', id: 'foglioT', prop: 'foglio', l: 'Guarda', map: 'ponteB', x: 36, y: 18.6, se: () => c5() && !F('soglia1'),
     txt: () => `| Un foglio, fermato con un sasso. È un disegno a pastello: una bambina${F('l_tutti') ? ' con sei mani' : ' che somiglia a una rapa'}.
