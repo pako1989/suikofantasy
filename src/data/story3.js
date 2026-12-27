@@ -14,7 +14,7 @@ const kas = () => dentro('kasimir');
 const unisci = async (C, id) => { if (!dentro(id)) await C.join(id, lvl()); };
 const ancora = async (C, id, txt) => { let r; do { r = await C.duel(id); if (r === 'lose') { await C.fade(0, 200); await D(C, txt); } } while (r === 'lose'); return r; };
 
-Object.assign(STORY.names, { mela: 'Mela', milo: 'Milo', jun: 'Maestro Jun', valletto: 'Valletto', maschera: 'Dama in maschera', nobile: 'Ospite mascherato', dragoK: 'Guardia di Vostrad', impresario: 'Bastiano', fuochista: 'Fuochista', vedova: 'Donna in fila', ciambellano: 'Ciambellano', imperatore: 'L\'Imperatore', ombraC: '???' });
+Object.assign(STORY.names, { mela: 'Mela', milo: 'Milo', jun: 'Maestro Jun', valletto: 'Valletto', maschera: 'Dama in maschera', nobile: 'Ospite mascherato', dragoK: 'Guardia di Vostrad', impresario: 'Bastiano', fuochista: 'Fuochista', vedova: 'Donna in fila', ciambellano: 'Ciambellano', imperatore: 'L\'Imperatore' });
 
 // ---------------------------------------------------------------- 1. Vostrad, dietro la tenda
 async function tenda(C) {

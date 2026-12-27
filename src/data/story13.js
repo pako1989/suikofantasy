@@ -277,7 +277,7 @@ export async function fabbro(C) {
   await D(C, `caspian n| Adesso però vorrei una risposta al rapporto. Me ne basta una. Chi comanda, di sopra?
     vespera n| Stasera? È una bella domanda.
     caspian d| Allora vengo a farla con voi.`);
-  await C.join('caspian', S.roster.aethel.lv); set('caspian'); C.obj('Sali la scala in cima alla cisterna');
+  await C.join('caspian', S.roster.aethel.lv); C.give('calzeE', 1); set('caspian'); C.obj('Sali la scala in cima alla cisterna');
 }
 export async function sbarramento(C) {
   await palco(C, 'sbarro'); await C.fade(0, 500);

@@ -59,7 +59,7 @@ node test/zaira.cjs vere        # «vere» combatte davvero; anche capitana, nor
 | `ritratti/`, `quadri/`, `audio/` | immagini e musica |
 | `test/`, `tools/` | prove automatiche, strumenti |
 
-Residui che il gioco non usa: `src/App.tsx`, `src/main.tsx`, `src/index.css`, `src/data/spinoff.js`, `vite.config.ts`, `tsconfig.json`, `.aistudio/`, `dist/` (vecchia compilazione) e le dipendenze di `package.json`. Prima di toglierli, verificare come viene pubblicato il sito.
+Residui che il gioco non usa: `src/App.tsx`, `src/main.tsx`, `src/index.css`, `vite.config.ts`, `tsconfig.json`, `.aistudio/`, `dist/` (vecchia compilazione) e le dipendenze di `package.json`. Prima di toglierli, verificare come viene pubblicato il sito.
 
 ## Come si scrive una storia
 
@@ -104,6 +104,7 @@ Trovati nella 0.22.27 e corretti nella 0.22.28:
 - Nella 0.37.0: Ladri di ricordi, storia nuova. Mappe e arene fluttuanti: con `fuori: 'mare'` o `'nuvole'` anche le caselle vuote (spazio) dentro la mappa mostrano mare o nuvole. Cappello `corona` per gli aspetti. Nove ritratti nuovi, tre con le espressioni.
 - Nella 0.38.0: sei case visitabili (due a Portoventa, due a Vostrad, due ad Altariva) e un quarto incarico. Otto ritratti nuovi, solo volto base. Gli identificativi di `LOOKS` e `STORY.names` sono unici per tutto il gioco: prima di sceglierne uno, cercarlo.
 - Nella 0.39.0: cinque libri illustrati (`S.libri`: letti, passano alla Nuova partita +), quattro nelle case e uno allo scaffale della Rocca, che raccoglie anche quelli dei luoghi non più raggiungibili (`perso`). Si rileggono dalla scheda Lettere.
+- Nella 0.40.0: tolti i resti delle storie eliminate (due mappe, `spinoff.js`, nomi, aspetti e uno scontro). Messi in gioco quattro oggetti e un nemico già scritti ma mai raggiungibili (Il primo rintocco, Il Crepuscolo delle Corone, Sette giorni a Borgo Sale). Nuova prova `test/orfani.cjs`: segnala mappe, nemici, scontri, oggetti, abilità, aspetti, arredi e file che nessuno usa.
 - La prova `test/pesca.cjs` misura tempi reali: va eseguita da sola, non insieme ad altre.
 
 Nessun problema aperto fra quelli dell'analisi.
