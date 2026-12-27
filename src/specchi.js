@@ -45,6 +45,6 @@ export function specchi({ titolo, righe, da, fatto = 'Fatto.', oro = [] }) {
     // L'aiuto indica uno specchio girato male fra quelli che servono
     q('.aiuto').onclick = () => { if (si) return; const serve = [...raggio(righe, da, giusta).tocca].filter(i => m[i] !== giusta[i]); mostra = serve[0] ?? -1; Audio.sfx('ok'); dico('Quello segnato è girato male.'); disegna(); };
     q('.via').onclick = () => { if (!si) chiudi(null); }; Input.onOk = () => {}; Input.onMenu = () => { if (!si) chiudi(null); };
-    for (const i of oro) P[i].classList.add('oro'); disegna(); dico(tot > 1 ? 'Tocca gli specchi. Tutte e due le pietre, insieme.' : 'Tocca uno specchio per girarlo.');
+    for (const i of oro) P[i].classList.add('oro'); disegna(); dico(tot > 1 ? `Tocca gli specchi. Tutte e ${['', '', 'due', 'tre', 'quattro'][tot]} le pietre, insieme.` : 'Tocca uno specchio per girarlo.');
   });
 }
