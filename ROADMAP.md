@@ -4,7 +4,9 @@ Senza spoiler. Una versione alla volta, piccola e provata. Criterio: il gioco de
 
 ## Prossime versioni, in ordine
 
-1. **Pulizia dei file inutilizzati**, dopo aver verificato come viene pubblicato il sito (serve la risposta dell'autore).
+1. **Pulizia dei file inutilizzati**: il sito è su GitHub Pages, e l'app è installata sul telefono dell'autore.
+2. **App installata**: controllare avvio senza rete, aggiornamenti e icone.
+3. **Una nuova storia a parte**, di genere diverso dalle altre.
 
 Per i punti chiesti dall'autore si prende spunto dai JRPG più noti (incarichi in bacheca, voci del diario da completare, scontri con obiettivi), adattando le idee al gioco senza copiarle.
 
@@ -40,3 +42,4 @@ Scegliere la prima voce aperta, farla, giocarla e guardarla su schermo da telefo
 - 0.40.0: pulizia dei resti delle storie eliminate. Quattro oggetti e un nemico già scritti ora si trovano davvero.
 - 0.41.0: tredici persone della storia principale non hanno più il volto di qualcun altro (segnalato dall'autore).
 - 0.42.0: espressioni dei ritratti per i diciassette personaggi che parlano di più.
+- 0.43.0: tre incarichi facoltativi nei capitoli 4 e 5, che non ne avevano.

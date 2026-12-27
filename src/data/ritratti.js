@@ -178,6 +178,7 @@ export const ANIME = {
   quirino: ['arrabbiato', 'chiusi', 'sorpreso', 'sorriso', 'triste'],
   recluta: [],
   recluta2: [],
+  remigioB: [],
   riflesso: [],
   roccoY: [],
   runa: ['arrabbiato', 'chiusi', 'sorpreso', 'sorriso', 'triste'],

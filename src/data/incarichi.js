@@ -1,4 +1,5 @@
 // Gli incarichi facoltativi della storia principale: piccoli favori, uno per tappa. Nessuno è obbligatorio e nessuno anticipa la trama.
+// Gli incarichi dei capitoli 4 e 5 stanno in incarichi2.js.
 // Per aggiungerne uno: una voce in INCARICHI (la legge anche il Diario), poi chi lo affida e i suoi inneschi qui sotto.
 // Lo stato sta in S.flags['i_' + id]: niente, 1 accettato, 2 concluso.
 import { S } from '../state.js';
@@ -30,7 +31,8 @@ export const affida = (id, chiede, si, no, attesa, pronto, fine, sempre) => asyn
   if (!pronto()) return D(C, attesa()); if (await fine(C) === false) return; chiudi(C, id); rifai(C);
 };
 // Dopo un cambiamento gli abitanti e le cose da toccare si aggiornano senza uscire dalla mappa
-export const rifai = C => { const W = C.W; W.ents = W.ents.filter(e => !['priore', 'lanaia'].includes(e.id)); W.sync(); for (const n of STORY.npcs(W.map)) { const e = W.ents.find(q => !q.fol && q.id === (n.id || n.look)); if (e) { e.talk = n.talk; e.segno = n.segno; } } veste(W.map, W); };
+export const TOGLI = ['priore', 'lanaia'], VESTI = [];
+export const rifai = C => { const W = C.W; W.ents = W.ents.filter(e => !TOGLI.includes(e.id)); W.sync(); for (const n of STORY.npcs(W.map)) { const e = W.ents.find(q => !q.fol && q.id === (n.id || n.look)); if (e) { e.talk = n.talk; e.segno = n.segno; e.verb = n.verb; } } veste(W.map, W); };
 
 LOOKS.tilde = { ...LOOKS.donna, hair: '#e2bc62', style: 'braid', hat: 'paglia', coat: '#8a6ab0', scarf: '#f09ab8', skirt: '#5a4478', eye: '#4a9a6a' };
 LOOKS.norma = { ...LOOKS.donna, hair: '#8a8f9c', style: 'bun', coat: '#3f6a9a', skirt: '#2f4a6a', trim: '#e8dcc0' };
@@ -96,6 +98,7 @@ STORY.npcs = m => {
 };
 // Solo le cose degli incarichi: si può richiamare senza ripetere l'arredo della mappa
 function veste(m, W) {
+  for (const f of VESTI) f(m, W);
   const st = W.stage, k = { brina: 'l_brina', varco: 'l_varco' }[m]; if (!k) return; const serve = corso('lana') && voce('lana').aperto() && !F(k);
   const p = m === 'varco' ? st.props.filter(q => q.k === 'lapide')[2] : st.prop('cassaLana') || serve && st.addProp('cassa', 39.4, 23, { id: 'cassaLana' }); if (!p) return;
   if (serve && !p.segno) { p.prima = p.act; p.act = { l: m === 'brina' ? 'Apri' : 'Guarda', run: prendi(k) }; p.segno = 1; } else if (!serve && p.segno) { p.act = p.prima || null; p.segno = 0; }
