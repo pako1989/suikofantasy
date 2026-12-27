@@ -217,3 +217,4 @@ input[type=range]{width:100%;accent-color:var(--oro);height:32px;touch-action:no
 /* le voci dei compagni lungo la strada */
 #voce{position:absolute;top:calc(84px + var(--st));left:calc(12px + var(--sl));max-width:min(78vw,380px);padding:8px 13px;font:15px/1.35 var(--serif);pointer-events:none!important;animation:voce .35s ease-out}#voce b{display:block;color:var(--oro);font:600 12px system-ui;margin-bottom:1px}@keyframes voce{from{opacity:0;transform:translateY(-5px)}}
 @media(orientation:landscape) and (max-height:480px){#voce{top:calc(62px + var(--st));max-width:44vw}}
+#esito .batt{display:flex;align-items:center;gap:10px;text-align:left;font:15px/1.35 var(--serif);margin:7px 0}#esito .batt img{width:44px;height:44px;object-fit:cover;object-position:50% 8%;border-radius:8px;flex:none}#esito .batt b{display:block;color:var(--oro);font:600 12px system-ui}

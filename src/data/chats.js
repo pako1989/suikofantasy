@@ -206,4 +206,6 @@ kasimir f| È l'unico che non ho scritto in codice.` },
 ];
 // Conversazioni ancora da ascoltare in questo momento
 // Le storie a parte (S.storia) hanno le loro conversazioni
+// Al falò se ne propongono quattro alla volta: per prima un'intesa nata combattendo, poi un ricordo, poi le altre in ordine
+export const alFalo = () => { const L = chatsNow(), a = L.find(c => c.legame), b = L.find(c => c.k); return [...new Set([a, b, ...L].filter(Boolean))].slice(0, 4); };
 export const chatsNow = () => CHATS.filter(c => c.storia === S.storia && !(S.chat ||= {})[c.id] && c.who.every(id => S.roster[id]) && c.if());
