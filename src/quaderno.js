@@ -20,6 +20,7 @@ import { TESTI, detta as resa, LETTI } from './data/story22.js';
 import { INDIZI, meta1 } from './data/story23.js';
 import { pub as pubSp, indizi as indiziSp, MACCHINE as MACCHINESP, INDIZI as INDIZISP } from './data/story26.js';
 import { GUSTI as GUSTISP, PIENO } from './platea.js';
+import { PAGINE as PAGINECU, GENTE27, visto as vistoCu, scritto as scrittoCu, dispensa as dispensaCu, nomeCosa as nomeCu } from './data/story27.js';
 import { giro as giroPo, date as datePo, DATE as DATEPO, TAPPE as TAPPEPO, ORE as OREPO, CALDO as CALDOPO, GIORNI as GIORNIPO } from './data/story25.js';
 import { ORDINE, NOMIP, LUOGHI, bene, contenti, dove as dove5 } from './data/story24.js';
 import { CHARS } from './data/chars.js';
@@ -82,6 +83,11 @@ const PAGINE = {
   dopo3(carta) {
     const K = Object.keys(TESTI).filter(resa); if (S.flags.febbre && S.eroe === 'nives') carta('La notte dei quattro letti', voci(LETTI.map((l, i) => [l.chi, `Febbre: ${S.flags.febbre[i]} su 5`])));
     if (K.length) carta(`Il verbale: ${K.length} testimonianze su ${Object.keys(TESTI).length}`, voci(K.map(k => [TESTI[k].t, `${resa(k) === 1 ? 'Com\'è andata.' : 'Com\'era meglio.'} ${resa(k) === 1 ? TESTI[k].vero : TESTI[k].bello}`])) + '<p style="opacity:.7">Chi fa vedere tutti e tre i ricordi come sono andati avrà una risposta in più, alla fine.</p>');
+  },
+  coperto(carta) {
+    if (!S.flags.arrivataCu) return; const K = Object.keys(PAGINECU).filter(vistoCu);
+    carta('Il registro della zia', (voci(K.map(k => [PAGINECU[k][0], `${PAGINECU[k][1]} Chi è? ${scrittoCu(k) ? GENTE27[scrittoCu(k)] : 'Non lo so ancora.'}`])) || '<p>La colonna «Chi è?» è vuota.</p>') + '<p style="opacity:.7">Si scrive al bancone della trattoria. Chi ha tutti i nomi giusti avrà una risposta in più, l\'ultima notte.</p>');
+    carta('In dispensa', `<p>${esc(dispensaCu().map(nomeCu).join(', '))}.</p><p style="opacity:.7">Ogni cliente ha una cosa che conta per lui: senza quella il piatto è solo buono. Di solito, di giorno, qualcuno ne parla.</p>`);
   },
   recita(carta) {
     if (!S.flags.recitaSp) return; const q = pubSp(), K = indiziSp(), M = Object.entries(MACCHINESP);
