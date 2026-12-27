@@ -148,6 +148,10 @@ A('carta', 'Carta bianca', 'porto', { strati: [
   [.05, q => q.cielo([0, '#6a9ab8'], [.6, '#c8d8d8'], [1, '#f0e6cc']).nubi(5, q.O * .3, q.O * .7, '#ffffff', .4, .8)],
   [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#d8c48c'); cose(q, [['barcaCb', -50, 34, 1], ['tavoloCb', 22, 36, 1.1]]); chi(q, [['marziaCb', -10, 52, 'up0']], { s: 1 }); }],
 ], vivo: [] }, 'Su tutte le carte, in mezzo al mare, c\'è una macchia bianca.', 'Marzia l\'ha ricopiata milleduecentosei volte. A quattordici anni aveva chiesto che cos\'era. «Una macchia», le avevano risposto.', 'Oggi qualcuno le ha dato una barca, tre giorni e un foglio vuoto.');
+A('muro', 'Non aprite a nessuno', 'brina', { strati: [
+  [.05, q => q.cielo([0, '#1c2848'], [.6, '#4a6488'], [1, '#a8bccc']).nubi(5, q.O * .3, q.O * .7, '#6a7c98', .4, .8)],
+  [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#c8dcea'); cose(q, [['portoneMu', 0, 14, 1]]); chi(q, [['toscaMu', -8, 52, 'up0']], { s: 1 }); }],
+], vivo: [] }, 'Forte Zero è alla fine della strada. Ci mandano trenta soldati per volta. Non i migliori.', 'Il comandante è uscito quattro notti fa. Ha lasciato un foglio: «Quando fa buio, non aprite a nessuno. Nemmeno a me.»', 'Tosca Fermo è qui per aver aperto una porta.');
 A('drago', 'Prima mangiano le bestie', 'memoria', { strati: [
   [.05, q => q.cielo([0, '#4a3a5a'], [.6, '#c87a52'], [1, '#f0c078']).nubi(5, q.O * .3, q.O * .7, '#e8a878', .4, .8)],
   [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#6a4a30'); cose(q, [['stallaDr', 0, 14, 1], ['greppiaDr', 34, 44, 1]]); chi(q, [['gelsaDr', -14, 52, 'down0']], { s: 1 }); }],

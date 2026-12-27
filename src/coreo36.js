@@ -1,0 +1,22 @@
+// Coreografie di «Non aprite a nessuno». Stesse regole di coreo.js.
+import { Audio } from './audio.js';
+import { RIS, COMBO, mattoni } from './coreo.js';
+const { dash, charge, quake } = mattoni;
+const nemici = B => B.core.units.filter(q => q.side && q.pv > 0), amici = B => B.core.units.filter(q => !q.side && !q.fermo && q.pv > 0);
+const FUOCO = [1, .5, .18], CALDO = [1, .8, .42], NEVE = [.86, .95, 1], LEGNO = [.55, .36, .22], GHISA = [.4, .42, .5], ZUPPA = [.92, .72, .34], BIANCO = [1, 1, 1];
+// Una porta che si alza dal campo e si spalanca: due battenti e la luce in mezzo
+const porta = (B, x, y, d = 1.1) => B.fx.add(d, k => { const h = Math.min(1, k * 4), o = Math.max(0, Math.min(1, (k - .35) * 3)), a = Math.min(1, (1 - k) * 4); for (let j = 0; j < 12 * h; j++) { for (let i = -3; i <= 3; i++) B.g.r.fx(x + i * 6 * o, y - j * 6, 9, i % 2 ? CALDO : BIANCO, a * o * .9); for (const s of [-1, 1]) for (let i = 0; i < 4; i++) B.g.r.fx(x + s * (3 + i * 6 + o * 22), y - j * 6, 7, i === 3 ? GHISA : LEGNO, a); } }, 0, { base: y + 60 });
+const dardo = (B, x0, y0, x1, y1, c, d = .3) => B.fx.add(d, k => { for (let i = 0; i < 9; i++) { const s = Math.max(0, k - i * .035); B.g.r.fx(x0 + (x1 - x0) * s, y0 + (y1 - y0) * s - Math.sin(s * 3.14) * 26, 7 - i * .5, i ? c : BIANCO, 1 - i * .1); } }, 0, { base: Math.max(y0, y1) + 60 });
+const pentola = (B, x, y, d = .6) => B.fx.add(d, k => { const Y = y - 130 + 112 * k * k; for (let j = 0; j < 7; j++) for (let i = -5; i <= 5; i++) B.g.r.fx(x + i * 6, Y - j * 6, 8, j === 6 ? ZUPPA : GHISA, 1); for (const s of [-1, 1]) B.g.r.fx(x + s * 38, Y - 26, 9, GHISA, 1); }, 0, { base: y + 70 });
+const coperta = (B, q, c = CALDO) => { Audio.sfx('heal'); B.fx.petals(q.v.x, q.v.y - 10, c, 24, 18, 1); B.fx.ring(q.v.x, q.v.y, BIANCO, 30, .5); };
+Object.assign(RIS, {
+  async portaMu(B, u) { const v = u.v, x = B.cam0.x, y = B.cam0.y + 10; await charge(B, v, CALDO, .5); v.pose = 'atk'; Audio.sfx('knock'); await B.w(260); Audio.sfx('knock'); await B.w(260); porta(B, x, y); Audio.sfx('door'); quake(B, 1); await B.w(520); Audio.sfx('fire'); B.g.flash(); quake(B, 2.6); for (const q of nemici(B)) { dardo(B, x, y - 30, q.v.x, q.v.y - 14, FUOCO, .25); B.fx.burst(q.v.x, q.v.y - 12, CALDO, 46, 170, 1, 8, 50); B.fx.ring(q.v.x, q.v.y, FUOCO, 46, .5); } Audio.sfx('crit'); await B.w(460); },
+  async cenaMu(B, u, x, y) { const v = u.v; await charge(B, v, FUOCO, .5); v.pose = 'atk'; Audio.sfx('shot'); dardo(B, v.x, v.y - 24, x, y - 14, FUOCO, .4); await B.w(400); Audio.sfx('fire'); B.fx.gather(x, y - 14, CALDO, 40, 60, .4); await B.w(380); Audio.sfx('smash'); Audio.sfx('crit'); B.g.flash(); quake(B, 3); B.fx.burst(x, y - 14, FUOCO, 100, 230, 1.1, 9, 80); B.fx.burst(x, y - 30, CALDO, 50, 130, 1.2, 7, 90); for (let i = 0; i < 3; i++) B.fx.ring(x, y, CALDO, 40 + i * 24, .5 + i * .15); await B.w(460); },
+  async mattinoMu(B, u) { const v = u.v; await charge(B, v, CALDO, .5); v.pose = 'cast'; for (const q of amici(B)) { B.fx.gather(q.v.x, q.v.y - 16, CALDO, 26, 44, .7); coperta(B, q); await B.w(230); } Audio.sfx('buff'); B.g.flash(); B.fx.petals(B.cam0.x, B.cam0.y, NEVE, 60, 40, 1.3); await B.w(520); },
+  async pentolaMu(B, u, x, y) { const v = u.v; await charge(B, v, ZUPPA, .5); v.pose = 'atk'; Audio.sfx('wind'); pentola(B, x, y); await B.w(560); Audio.sfx('bell'); Audio.sfx('smash'); Audio.sfx('crit'); B.g.flash(); quake(B, 3); B.fx.burst(x, y - 20, ZUPPA, 90, 200, 1.1, 9, 90); B.fx.burst(x, y - 8, FUOCO, 34, 110, .8, 7, 40); B.fx.ring(x, y, BIANCO, 70, .5); await B.w(460); },
+});
+Object.assign(COMBO, {
+  async cardineMu(B, a, b, x, y) { b.pose = 'cast'; porta(B, x + 18, y, .9); Audio.sfx('door'); await B.w(300); a.pose = 'atk'; await dash(B, a, x - 24, y + 4, .16, LEGNO); Audio.sfx('smash'); Audio.sfx('crit'); B.g.flash(); quake(B, 2.6); B.fx.burst(x, y - 14, LEGNO, 60, 180, .9, 8, 50); B.fx.ring(x, y, BIANCO, 58, .5); await B.w(420); },
+  async torciaMu(B, a, b, x, y) { b.pose = 'cast'; Audio.sfx('vetro'); B.fx.gather(a.x, a.y - 22, ZUPPA, 24, 36, .4); await B.w(360); a.pose = 'atk'; Audio.sfx('shot'); dardo(B, a.x, a.y - 24, x, y - 12, FUOCO, .32); await B.w(320); Audio.sfx('fire'); Audio.sfx('crit'); B.g.flash(); quake(B, 2.2); B.fx.burst(x, y - 14, FUOCO, 80, 190, 1, 8, 70); B.fx.ring(x, y, CALDO, 62, .5); await B.w(430); },
+  async cambioMu(B, a, b) { a.pose = 'cast'; b.pose = 'cast'; for (const q of amici(B)) { coperta(B, q); await B.w(200); } Audio.sfx('buff'); B.g.flash(); await B.w(360); },
+});

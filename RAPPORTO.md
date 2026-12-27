@@ -325,3 +325,13 @@ Prima: 100 partite per misura. Dopo: 80. L'oscillazione è di qualche punto, qui
 ## 0.93.1: i volti di Prima mangiano le bestie
 
 Nove ritratti e apertura generati dall'autore, sfondo verde tolto dallo script, copertina ricavata dall'apertura. Nessuna regola cambiata. Non provato su un telefono vero.
+
+## 0.94.0: Non aprite a nessuno
+
+Storia nuova (circa 6000 parole lette in una partita completa), tre notti, tre finali, uno schermo nuovo per i turni di guardia.
+
+- Capi misurati in automatico, 40 partite per misura, in tre partite diverse. Primo: 95-100% a Normale, 48-63% a Difficile. Ultimo: 98-100% e 45-63%.
+- Trovato guardando le schermate: due mappe non si disegnavano, e le prove non lo vedevano. Corretto, e aggiunto un controllo per tutto il gioco.
+- Ritratti classici e apertura provvisoria. Non provata su un telefono vero.
+- La prima serie completa ha trovato uno scontro scritto e mai usato: ora è quello della seconda notte per chi mette la squadra al posto giusto.
+- La bacheca della Rocca: sei fili da tre passi, provati con ogni riga possibile. Nessun premio, nessun effetto sugli scontri.

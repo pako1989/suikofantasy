@@ -49,6 +49,7 @@ import './data/incarichi8.js';
 import './data/tracce.js';
 import './data/obiettivi.js';
 import './data/postina.js';
+import './data/bacheca.js';
 import './data/case2.js';
 import './data/pesca.js';
 import './data/pagine.js';
@@ -79,6 +80,7 @@ import './data/scene32.js';
 import './data/scene33.js';
 import './data/scene34.js';
 import './data/scene35.js';
+import './data/scene36.js';
 import { inRicordo, esci, allaccia } from './occhi.js';
 import { inizio } from './data/storie.js';
 import './data/camei.js'; // dopo tutte le storie: aggiunge ai loro abitanti
