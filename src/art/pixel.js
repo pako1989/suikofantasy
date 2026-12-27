@@ -64,20 +64,20 @@ export class Atlas {
     this.q = [];
   }
   get(n) { return this.m.get(n); }
-  // --- la seconda serie di sprite: si disegnano la prima volta che servono, in una zona che si allunga sotto agli altri ---
+  // --- le figure delle persone, classiche o anime: si disegnano la prima volta che servono, in una zona che si allunga sotto agli altri ---
   // disegna(nome) dà { p, ax, ay, k } oppure niente; k = quanti punti della figura fanno un pixel del mondo. sali(x, y, w, h) porta la zona nella scheda video.
   seconda(disegna) {
-    this.disegna = disegna; this.base ||= this.sh; const s = this.s, H = disegna ? Math.min(4096, this.base + 1792) : this.base; if (H !== this.sh) { const n = s * H * 4, c = new Uint8Array(n), r = new Uint8Array(n), t = s * this.base * 4; c.set(this.c.subarray(0, t)); r.set(this.n.subarray(0, t)); this.c = c; this.n = r; this.sh = H; } this.svuota();
+    this.disegna = disegna; this.base ||= this.sh; const s = this.s, H = Math.min(4096, this.base + 1792); if (H !== this.sh) { const n = s * H * 4, c = new Uint8Array(n), r = new Uint8Array(n), t = s * this.base * 4; c.set(this.c.subarray(0, t)); r.set(this.n.subarray(0, t)); this.c = c; this.n = r; this.sh = H; } this.svuota();
   }
   svuota() { this.v = new Map(); this.vx = 1; this.vy = (this.usato || 0) + 2; this.vh = 0; this.pieno = false; }
-  // All'inizio di ogni fotogramma: se la zona era piena si ricomincia da capo
-  frame() { if (this.pieno) this.svuota(); }
-  // Come get, ma preferisce la seconda serie quando è accesa
+  // All'inizio di ogni fotogramma: se la zona è quasi piena si ricomincia da capo, così non si riempie a metà di un disegno
+  frame() { if (this.pieno || this.vy > this.sh - 320) this.svuota(); }
+  // Come get, ma disegna le figure che mancano
   vivo(n) {
     if (!this.disegna) return this.m.get(n); let e = this.v.get(n); if (e) return e; const d = this.pieno ? null : this.disegna(n); if (!d) { e = this.m.get(n); if (e && !this.pieno) this.v.set(n, e); return e; }
     const { p, k } = d, s = this.s; let x0 = p.w, y0 = p.h, x1 = 0, y1 = 0; for (let y = 0; y < p.h; y++) for (let x = 0; x < p.w; x++) if (p.c[(y * p.w + x) * 4 + 3]) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
     const w = x1 - x0 + 1, h = y1 - y0 + 1; if (this.vx + w + 1 > s) { this.vx = 1; this.vy += this.vh + 1; this.vh = 0; } if (this.vy + h + 1 > this.sh) { this.pieno = true; return this.m.get(n); }
     const X = this.vx, Y = this.vy, W = Math.min(w + 1, s - X), V = new Uint8Array(W * 4); for (let y = 0; y <= h; y++) { const o = ((Y + y) * s + X) * 4, i = ((y + y0) * p.w + x0) * 4; this.c.set(V, o); this.n.set(V, o); if (y < h) { this.c.set(p.c.subarray(i, i + w * 4), o); this.n.set(p.n.subarray(i, i + w * 4), o); } }
-    this.vx += w + 1; this.vh = Math.max(this.vh, h); this.sali?.(X, Y, W, h + 1); e = { x: X, y: Y, tw: w, th: h, w: w / k, h: h / k, ax: (d.ax - x0) / k, ay: (d.ay - y0) / k }; this.v.set(n, e); return e;
+    this.vx += w + 1; this.vh = Math.max(this.vh, h); this.sali?.(X, Y, W, h + 1); e = k === 1 ? { x: X, y: Y, w, h, ax: d.ax - x0, ay: d.ay - y0 } : { x: X, y: Y, tw: w, th: h, w: w / k, h: h / k, ax: (d.ax - x0) / k, ay: (d.ay - y0) / k }; this.v.set(n, e); return e;
   }
 }

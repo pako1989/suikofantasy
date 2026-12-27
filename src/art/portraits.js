@@ -1,6 +1,7 @@
 // Ritratti disegnati a tratti vettoriali partendo dalla stessa scheda aspetto degli sprite.
 // Metodo: poche masse leggibili, linea spessa solo sulla sagoma, luce calda da sinistra in alto,
 // ombre portate (frangia sul viso, mento sul collo) e controluce freddo a destra.
+import { abito } from '../abiti.js';
 import { ramp, css, hashStr, rng } from '../util.js';
 import { LOOKS } from '../data/looks.js';
 import { ANIME } from '../data/ritratti.js';
@@ -201,7 +202,7 @@ function anime(n, ex) {
   return via(L.includes(UMORI[ex]) ? UMORI[ex] : '');
 }
 addEventListener('error', e => { const m = e.target.tagName === 'IMG' && /ritratti\/([A-Za-z0-9]+)(?:_[a-z]+)?\.webp$/.exec(e.target.src); if (m) e.target.src = disegnato(m[1]); }, true);
-export const portraitURL = (n, ex = 'n') => anime(n, ex) || disegnato(n, ex);
+export const portraitURL = (n, ex = 'n') => { n = abito(n); return anime(n, ex) || disegnato(n, ex); };
 function disegnato(n, ex = 'n') { const k = n + ex; if (!cache.has(k)) { cache.set(k, drawPortrait(n, ex, undefined, 2).toDataURL('image/webp', .9)); if (cache.size > 60) cache.delete(cache.keys().next().value); } return cache.get(k); }
 // Ritratti piccoli per gli elenchi del Diario: restano in memoria tutti
 const mini = new Map();

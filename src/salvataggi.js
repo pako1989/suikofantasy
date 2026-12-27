@@ -75,7 +75,7 @@ export async function ricomincia(id) {
 export function altreStorie(main, o) {
   el('p', 'full nota', 'Storie più brevi, ognuna con i suoi salvataggi: la partita principale non si tocca.', main);
   for (const s of STORIE) {
-    const si = s.aperta(), u = si && ultimo(s.id), n = si && presenti(s.id).length, c = el('div', 'win salva storia' + (si ? '' : ' chiusa'), `<header><h3>${esc(s.nome)}</h3><small>${!si ? 'Chiusa' : u ? 'In corso' : finita(s.id) ? 'Finita' : 'Nuova'}</small></header><p>${si ? esc(s.d) : 'Racconta cose che il gioco vuole dirti per primo. Si apre da sola quando arrivi a un finale, uno qualsiasi.'}</p>`, main); if (!si) continue;
+    const si = s.aperta(), u = si && ultimo(s.id), n = si && presenti(s.id).length, c = el('div', 'win salva storia' + (si ? '' : ' chiusa'), `<header><h3>${esc(s.nome)}</h3><small>${!si ? 'Chiusa' : u ? 'In corso' : finita(s.id) ? 'Finita' : 'Nuova'}</small></header><p>${si ? esc(s.d) : s.chiusa || 'Racconta cose che il gioco vuole dirti per primo. Si apre da sola quando arrivi a un finale, uno qualsiasi.'}</p>`, main); if (!si) continue;
     if (u) el('p', 'ob', `${esc(dove(u.d))} · ${ore(u.d.time)}${u.d.obj ? '<br>' + esc(u.d.obj) : ''}`, c); const r = el('div', 'row', '', c); if (u) tasto('Continua', () => o.vai(u.k), r, 'pri'); tasto(u || finita(s.id) ? 'Ricomincia' : 'Comincia', async () => { if (await ricomincia(s.id)) o.comincia(s.id); }, r, u ? '' : 'pri'); if (n) tasto('Salvataggi', () => o.salvataggi(s.id), r);
   }
 }

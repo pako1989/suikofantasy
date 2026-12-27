@@ -209,12 +209,15 @@ function robotHead(p, x, y, dir, L, spento) {
   if (!up) { p.rect(x - (side ? 0 : 6.5), y - 2.5, side ? 8.5 : 13, 4.5, '#23232f'); if (spento) return; const e = '#7df5e6'; if (!side) p.rect(x - 5, y - 1.5, 3, 2.5, e, { em: 1 }); p.rect(x + 2, y - 1.5, 3, 2.5, e, { em: 1 }); } p.dots([[x - 7, y + 3], [x + 6, y + 3]], '#e0c080');
 }
 // Fotogrammi usati dal gioco
-export function charFrames(L) {
-  const out = {}; for (const d of ['down', 'up', 'side']) { const [s, a, , b] = WALK; out[d + '0'] = drawChar(L, d, s); out[d + '1'] = drawChar(L, d, a); out[d + '2'] = drawChar(L, d, b); if (d !== 'up') out[d + '3'] = drawChar(L, d, { eyes: 'closed' }); }
-  const P = (k, o) => { out[k] = drawChar(L, 'side', o); };
-  P('idle', { act: 'front', w: -.9, arms: [[4, 5], [6, 4]], lean: .5, l: .5 }); P('idle2', { act: 'front', w: -.8, arms: [[4, 6], [6, 5]], lean: .5, l: .5, b: -1 });
-  P('wind', { act: 'back', w: -2.4, arms: [[-6, -4], [3, 5]], lean: -2, l: .7 }); P('hit', { act: 'front', w: .35, arms: [[8, 3], [-3, 6]], lean: 3, l: 1 });
-  P('cast', { arms: [[9, -3], [9, -.5]], eyes: 'closed', b: 1 }); P('hurt', { arms: [[-3, 5], [-1, 7]], lean: -3, l: .5, eyes: 'closed' });
-  out.sit = drawChar(L, 'down', { siede: 1 }); out.sitc = drawChar(L, 'down', { siede: 1, eyes: 'closed' }); out.panca = drawChar(L, 'down', { siede: 1, panca: 1 }); out.pancac = drawChar(L, 'down', { siede: 1, panca: 1, eyes: 'closed' }); if (L.robot) out.spento = drawChar(L, 'down', { siede: 1, spento: 1 }); return out;
+const POSE = {
+  idle: { act: 'front', w: -.9, arms: [[4, 5], [6, 4]], lean: .5, l: .5 }, idle2: { act: 'front', w: -.8, arms: [[4, 6], [6, 5]], lean: .5, l: .5, b: -1 },
+  wind: { act: 'back', w: -2.4, arms: [[-6, -4], [3, 5]], lean: -2, l: .7 }, hit: { act: 'front', w: .35, arms: [[8, 3], [-3, 6]], lean: 3, l: 1 },
+  cast: { arms: [[9, -3], [9, -.5]], eyes: 'closed', b: 1 }, hurt: { arms: [[-3, 5], [-1, 7]], lean: -3, l: .5, eyes: 'closed' },
+};
+const SEDUTO = { sit: { siede: 1 }, sitc: { siede: 1, eyes: 'closed' }, panca: { siede: 1, panca: 1 }, pancac: { siede: 1, panca: 1, eyes: 'closed' } };
+// Una sola posa, disegnata quando serve; niente se la posa non esiste
+export function charFrame(L, n) {
+  if (POSE[n]) return drawChar(L, 'side', POSE[n]); if (SEDUTO[n]) return drawChar(L, 'down', SEDUTO[n]); if (n === 'spento') return L.robot ? drawChar(L, 'down', { siede: 1, spento: 1 }) : null;
+  const m = /^(down|up|side)([0-3])$/.exec(n); if (!m || n === 'up3') return null; return drawChar(L, m[1], [WALK[0], WALK[1], WALK[3], { eyes: 'closed' }][m[2]]);
 }
 export const CHAR_AX = CX, CHAR_AY = FY;

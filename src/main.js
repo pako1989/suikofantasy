@@ -2,6 +2,7 @@
 import { VERSION, DATE } from './version.js';
 import { Renderer } from './gl.js';
 import { buildAtlas } from './assets.js';
+import { charFrame, CHAR_AX, CHAR_AY } from './art/characters.js';
 import { Stage } from './scene.js';
 import { World } from './world.js';
 import { Battle } from './battle.js';
@@ -50,6 +51,7 @@ import './data/scene15.js';
 import './data/scene16.js';
 import './data/scene17.js';
 import './data/scene18.js';
+import './data/scene19.js';
 import { inizio } from './data/storie.js';
 import { nuovaPiu, prologoPiu } from './data/plus.js';
 import { S, newGame, addMember, load, peek, save, opts, riprendi, conserva, healAll, DIFF } from './state.js';
@@ -69,9 +71,9 @@ g.grafica = async () => {
   if (opts.g3 && !g.m3) try { const { Motore3D } = await import('./tre/motore.js'), c = $('#gioco3d'); g.m3 = new Motore3D(c, g.atlas, g.r.post); c.addEventListener('webglcontextlost', e => { e.preventDefault(); ui.toast('Ricarico la grafica…'); setTimeout(() => location.reload(), 800); }); } catch (e) { console.error(e); opts.g3 = 0; ui.toast?.('Questo dispositivo non riesce a usare il 3D: resto in 2D.'); }
   const si = !!opts.g3; $('#gioco3d').style.display = si ? 'block' : 'none'; $('#gioco').style.opacity = si ? 0 : 1; g.r.usa3D(si ? g.m3 : null); g.atlas.svuota(); g.world?.stage && g.world.snap();
 };
-// Personaggi classici o in stile anime: i secondi si disegnano man mano che compaiono
+// Personaggi classici o in stile anime: si disegnano man mano che compaiono
 g.figure = async () => {
-  const A = g.atlas, H = A.sh; if (opts.figure) try { const { animeFrame, ANIME_AX, ANIME_AY, H2 } = await import('./art/anime.js'); A.seconda(n => { const [k, f] = n.split(':'), L = f && LOOKS[k]; return L ? { p: animeFrame(L, f), ax: ANIME_AX, ay: ANIME_AY, k: H2 } : null; }); } catch (e) { console.error(e); opts.figure = 0; } else if (A.disegna) A.seconda(null);
+  const A = g.atlas, H = A.sh, classici = n => { const [k, f] = n.split(':'), L = f && LOOKS[k], p = L && charFrame(L, f); return p ? { p, ax: CHAR_AX, ay: CHAR_AY, k: 1 } : null; }; if (opts.figure) try { const { animeFrame, ANIME_AX, ANIME_AY, H2 } = await import('./art/anime.js'); A.seconda(n => { const [k, f] = n.split(':'), L = f && LOOKS[k]; return L ? { p: animeFrame(L, f), ax: ANIME_AX, ay: ANIME_AY, k: H2 } : null; }); } catch (e) { console.error(e); opts.figure = 0; } if (!opts.figure) A.seconda(classici);
   A.sali = (x, y, w, h) => g.r.m3 ? g.m3.parteTrama(x, y, w, h) : g.r.parteTex(A.tex, x, y, w, h, A.s, A.c, A.n); if (A.sh !== H) { g.r.freeTex(A.tex); A.tex = g.r.makeTex(A.s, A.sh, A.c, A.n); g.m3?.rifaiTrame(); }
 };
 g.fade = (v, ms = 400) => { const f = g.r.post.fade, a = f[3]; if (!ms || auto.on) { f[3] = v; return Promise.resolve(); } return new Promise(res => { g.fd?.res(); g.fd = { a, v, t: 0, d: ms / 1000, res }; }); };
