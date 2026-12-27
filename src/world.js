@@ -13,6 +13,7 @@ import { Audio } from './audio.js';
 import { passo } from './suoni.js';
 import { STORY, D } from './data/story.js';
 import { chatsNow } from './data/chats.js';
+import { aperti, nuovi, rivivi, titolo } from './occhi.js';
 import { racconta } from './quadri.js';
 import { segnaMappa } from './data/mappe.js';
 import { ronda, lanterna } from './ronda.js';
@@ -33,7 +34,7 @@ export class World {
     this.stage?.free(); this.luci = this.fl = null; const d = MAPS[map]; this.map = map; S.map = map; const st = this.stage = new Stage(this.g.r, this.g.atlas, d); const envO = STORY.env?.(map); if (envO) st.setEnv(envO);
     this.ents = []; this.hero = new Ent({ look: S.flags.sembra || eroe(), x, y, spd: 104, hero: 1 }); this.hero.setDir(dir); this.ents.push(this.hero); this.followers(); this.trail = []; this.arm = false; this.grace = this.t + 1.5;
     (d.chests || []).forEach(([id, cx, cy, it, n]) => { const p = st.addProp(S.chests[id] ? 'forziere1' : 'forziere0', cx, cy, { id: 'ch' + id }); p.act = S.chests[id] ? null : { l: 'Apri', run: () => this.openChest(p, id, it, n) }; });
-    if (d.save) { const p = st.addProp('salvataggio', d.save[0], d.save[1]); p.act = { get l() { return chatsNow().length ? 'Riposa e parla' : 'Riposa'; }, run: C => this.camp(C) }; }
+    if (d.save) { const p = st.addProp('salvataggio', d.save[0], d.save[1]); p.act = { get l() { return chatsNow().length || nuovi().length ? 'Riposa e parla' : 'Riposa'; }, run: C => this.camp(C) }; }
     S.foes ||= {}; (d.foes || []).forEach(([f, fx, fy], i) => { const k = map + i; if (S.foes[k] || STORY.noFoes?.(map)) return; const sp = this.g.foeSprite(f); this.ents.push(new Ent({ ...sp, x: fx, y: fy, foe: f, key: k, spd: 40, solid: 0, blob: 30 })); });
     for (const n of STORY.npcs(map)) this.add(n); STORY.dress?.(map, this); this.cam.t = null; this.snap(); Audio.music(this.tema || STORY.music?.(map) || d.music); if (!quiet && d.name && this.lastArea !== d.name) ui.area(d.name); this.lastArea = d.name; this.unstick(); S.x = x; S.y = y; S.dir = dir; this.wild = !!d.foes; if (!quiet) { if (!S.storia) segnaMappa(map); save('auto'); } ui.objective(S.obj); if (!S.storia) preparaDiario(); this.segnaDiario();
     const en = STORY.enter[map]?.(); if (en && !quiet) this.run(en);
@@ -168,7 +169,9 @@ export class World {
   }
   // Riposo al cristallo: cura, salva e, se ci sono, propone le conversazioni facoltative
   async camp(C) {
-    this.savePoint(); for (;;) { const L = chatsNow().slice(0, 3); if (!L.length) return; ui.endSay(); const n = await ui.choose('Il gruppo riprende fiato. Con chi ti siedi?', [...L.map(c => c.t), 'Ripartiamo']); const c = L[n]; if (!c) return;
+    this.savePoint(); for (;;) { const L = chatsNow().slice(0, 3), R = auto.on ? [] : aperti(), nu = nuovi().length; if (!L.length && !R.length) return; ui.endSay(); const n = await ui.choose('Il gruppo riprende fiato. Con chi ti siedi?', [...L.map(c => c.t), ...(R.length ? [`Rivivi un momento con altri occhi${nu ? ` (${nu} ${nu > 1 ? 'nuovi' : 'nuovo'})` : ''}`] : []), 'Ripartiamo']);
+      if (R.length && n === L.length) { const i = await ui.choose('Un momento che conosci, visto da chi era lì accanto.', [...R.map(o => titolo(o) + ((S.occhi || []).includes(o.id) ? ' ✓' : '')), 'Indietro']); if (R[i]) return rivivi(C, R[i].id); continue; }
+      const c = L[n]; if (!c) return;
       C.scene(); await C.fade(1, 300); const alzati = this.siediti(c.who); await C.fade(0, 450); await D(C, c.txt); await C.fade(1, 260); alzati(); await C.fade(0, 300); S.chat[c.id] = 1; ui.endSay(); ui.bars(false); const k = COMBOS.find(q => q.id === c.bond); if (k) { const b = S.bond ||= {}; b[k.id] = Math.min(3, (b[k.id] || 0) + 1); Audio.sfx('join'); ui.toast(`Legame più forte: <b>${k.name}</b> ora colpisce di più`); } save('auto'); }
   }
   emote(e, s, ms = 1100) { const d = el('div', 'emo win', s, ui.root), o = { e, d }; this.emos.push(o); setTimeout(() => { d.remove(); this.emos.splice(this.emos.indexOf(o), 1); }, ms); }
