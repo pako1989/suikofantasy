@@ -9,6 +9,14 @@ const parete = (q, a, b, c) => { const x = q.x; q.riq(0, 0, q.W, q.O, a); for (l
 const tetti = (q, seme, base, alto, col, luce, n = 30) => { const r = rng(seme); for (let X = -6; X < q.W + 10;) { const w = 14 + r() * 16, h = base + r() * alto; q.riq(X, q.O - h, w, h + 30, col); for (let i = 0; i < w / 2; i++) q.riq(X + i - 1, q.O - h - i * .7, w - i * 2 + 2, 1, col); if (r() > .5) q.riq(X + w * .7, q.O - h - 11, 3, 12, col); X += w - 1; } q.luci(0, q.O - base, q.W, base, n, luce, seme); };
 const A = (id, t, musica, scena, ...righe) => { RACCONTI['a_' + id] = { t, se: 'mai', musica, quadri: [['a_' + id, ...righe]] }; SCENE['a_' + id] = scena; };
 
+A('fratelli', 'Due fratelli, due bandiere', 'triste', { strati: [
+  [.05, q => q.cielo([0, '#26344c'], [.55, '#5a6c84'], [.85, '#b89a90'], [1, '#e0b898']).nubi(5, q.O * .2, q.O * .7, '#3a4660', .5, .8)],
+  [.25, q => { q.monti(9, 40, 54, 44, '#44546c', '#7c8a9c', 3); cose(q, [['digaFb', 0, -4, .62]], { t: '#4c5c74', k: .4 }); }],
+  [.55, q => { acqua(q, -6, '#4c6c84', '#8aa4b0'); cose(q, [['bandieraAFb', -74, 8, 1], ['bandieraVFb', 74, 8, 1], ['tendaFb', -98, 6, .7], ['tendaVFb', 98, 6, .7]], { t: '#2c3a50', k: .25 }); }],
+  [.95, q => { acqua(q, 20, '#33566c', '#6a94a8'); q.riq(q.cx - 34, q.O + 42, 68, 7, '#6a4a34').riq(q.cx - 34, q.O + 41, 68, 2, '#a07850'); cose(q, [['paloFb', 0, 42, .8]]); chi(q, [['martinGFb', -22, 44, 'side1'], ['nellinoFb', 20, 44, 'side1']], { s: 1 }); }],
+], vivo: { 2: (v, t) => { for (let i = 0; i < 26; i++) v.riq((i * 37 + t * (9 + i % 4 * 3)) % v.W, v.O + 4 + (i * 13) % 40, 7, 1, '#c8dce4', .4); }, 3: (v, t) => { for (let i = 0; i < 60; i++) v.riq((i * 23 - t * 30 + v.W * 9) % v.W, (i * 41 + t * 190) % v.H, 1, 5, '#c8d8e4', .4); } } },
+'Il fiume Velo ha due sponde. Su una i nomi si scrivono. Sull\'altra si cantano.', 'In mezzo, per molti anni, c\'è stato un traghetto. Chi lo guidava diceva che le sponde le avevano inventate quelli che non sapevano remare.');
+
 A('zaira', 'Il colpo di Zaira', 'lama', { strati: [
   [.05, q => q.cielo([0, '#120a2e'], [.6, '#3a1f5e'], [1, '#a8527a']).stelle(90).disco(q.cx + 44, q.O * .26, 15, '#fbeac0')],
   [.3, q => tetti(q, 7, 40, 34, '#2a1a4c', '#ffcf70', 40)],

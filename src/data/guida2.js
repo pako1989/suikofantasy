@@ -46,6 +46,7 @@ export const GUIDE = {
   recita: [[/non c'è più tempo/, m => m === 'corteSp' ? null : ['quinteSp', 'celsoSp']]],
   coperto: [['Segui le orme', () => F('ormeCu') ? null : ['boscoCu', 'ormeCu']], ['Finisci il registro', () => ['trattCu', Object.keys(S.flags.regCu || {}).length < 4 ? 'bancoRCu' : 'lumeCu']], ['Manca poco', ['trattCu', 'lumeCu']]],
   carovana: [[/poi vai da Zia/, m => [m, 'zia']], ['Riprendi fiato', ['lampadaCv', 'lampadaCv']]],
+  fratelli: [['Raggiungi Guado', ['guadoFb', 5, 18]], ['Entra a Guado', ['guadoFb', 'campanaFb']], [/^Parla con Zelinda: il passo/, ['macinaFb', 'zelindaFb']], ['Raggiungi la zattera', ['guadoFb', 'campanaFb']], [/^Leggi l'indice/, () => ['notteFb', S.eroe === 'martinoFb' ? 'astaS' : 'astaD']], ['Gira la ruota', () => ['notteFb', S.eroe === 'martinoFb' ? 'ruotaS' : 'ruotaD']], ['Tieni la corda', ['cordaFb', 'paloFb']]],
   testimone: [[/^(Vai all'orologio|Ogni cosa è al suo posto|È tutto pronto)/, ['rivaTe', 'orologioTe']], ['Sveglia la sposa', ['rivaTe', 'torreTe']]],
 };
 
