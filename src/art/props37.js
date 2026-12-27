@@ -1,6 +1,6 @@
 // Arredi di «Trenta sere». Hanno tutti un nome che finisce in Lt.
 //   rottamiLt (3x2) un mucchio di ferro · pressaLt (4x2) la pressa · murettoLt (2x1) il muretto col piatto coperto · cucciaLt (2x1) la cuccia coi gerani · carroLt (3x2) il carro gommato
-//   lavatriceLt (1x1) · registroLt (1x1) il leggio del registro · pozzaLt (2x1) la pozzanghera · scatolaLt (1x1) la scatola delle viti · paloLt (1x1) il palo del telo · lampioneLt (1x1)
+//   lavatriceLt (1x1) · registroLt (1x1) il leggio del registro · pozzaLt (2x1) la pozzanghera · scatolaLt (1x1) la scatola delle viti · paloLt (1x1) il palo del telo · lampioneLt (1x1) · tendaLt (2x1) un telo ripiegato
 import { PROPS, FOOT, LIGHTS, mk } from './props.js';
 const F = '#7a808e', K = '#444858', R = '#a0603a', S = '#5a3c28', L = '#8a6040', O = '#d8a83a', N = '#16161e', V = '#5a8a4a', W = '#f0ece2';
 Object.assign(PROPS, {
@@ -14,7 +14,8 @@ Object.assign(PROPS, {
   pozzaLt: () => mk(56, 22, p => { p.ell(28, 11, 27, 10, '#3a4a68', { bulge: .2 }); p.ell(24, 9, 18, 5.4, '#5a7a9e'); p.ell(17, 7, 7, 1.800, '#a8c8e0', { em: .2 }); }),
   scatolaLt: () => mk(28, 22, p => { p.rect(1, 7, 26, 14, '#a83a3a', { bulge: .5, tex: .3 }); p.rect(1, 5, 26, 4, '#c85a4a'); p.cap(9, 5, 19, 5, 1.400, K); for (const x of [5, 12, 20]) p.ell(x, 5, 2, 1.600, O); }),
   paloLt: () => mk(64, 74, p => { p.rect(6, 10, 4, 62, S, { tex: .4 }); p.poly([[4, 12], [32, 4], [63, 20], [58, 30], [34, 16], [9, 24]], '#5a7a6a', { tex: .4, bulge: .5 }); p.cap(60, 22, 62, 70, .8, L); }),
+  tendaLt: () => mk(52, 24, p => { p.poly([[1, 20], [8, 8], [26, 3], [44, 7], [51, 20], [30, 23]], '#5a7a6a', { tex: .5, bulge: .7 }); p.cap(10, 14, 42, 12, 1.400, S); p.cap(14, 19, 24, 9, .8, L); }),
   lampioneLt: () => mk(26, 80, p => { p.rect(11, 16, 4, 62, K, { bulge: .6 }); p.poly([[4, 14], [22, 14], [17, 4], [9, 4]], K, { bulge: .5 }); p.ell(13, 16, 6, 4, '#ffe0a0', { em: 1 }); p.rect(7, 74, 12, 5, K); }),
 });
-Object.assign(FOOT, { rottamiLt: [3, 2], pressaLt: [4, 2], murettoLt: [2, 1], cucciaLt: [2, 1], carroLt: [3, 2], lavatriceLt: [1, 1], registroLt: [1, 1], pozzaLt: [2, 1], scatolaLt: [1, 1], paloLt: [1, 1], lampioneLt: [1, 1] });
+Object.assign(FOOT, { rottamiLt: [3, 2], pressaLt: [4, 2], murettoLt: [2, 1], cucciaLt: [2, 1], carroLt: [3, 2], lavatriceLt: [1, 1], registroLt: [1, 1], pozzaLt: [2, 1], scatolaLt: [1, 1], paloLt: [1, 1], lampioneLt: [1, 1], tendaLt: [2, 1] });
 Object.assign(LIGHTS, { lampioneLt: [[1, .84, .5], 140, 1, 62] });
