@@ -330,6 +330,8 @@ Nove ritratti e apertura generati dall'autore, sfondo verde tolto dallo script, 
 
 Storia nuova (circa 6000 parole lette in una partita completa), tre notti, tre finali, uno schermo nuovo per i turni di guardia.
 
-- Capi misurati in automatico, 40 partite per misura, in due partite diverse. Primo: 95% a Normale, 55-60% a Difficile. Ultimo: 85-100% a Normale; a Difficile 33-38% per chi ci arriva al livello 9 e 57-63% per chi ci arriva al 10. Per chi arriva al 9 è un poco più duro del previsto: provato ad addolcirlo, ma diventava troppo facile al 10.
+- Capi misurati in automatico, 40 partite per misura, in tre partite diverse. Primo: 95-100% a Normale, 48-63% a Difficile. Ultimo: 98-100% e 45-63%.
 - Trovato guardando le schermate: due mappe non si disegnavano, e le prove non lo vedevano. Corretto, e aggiunto un controllo per tutto il gioco.
 - Ritratti classici e apertura provvisoria. Non provata su un telefono vero.
+- La prima serie completa ha trovato uno scontro scritto e mai usato: ora è quello della seconda notte per chi mette la squadra al posto giusto.
+- La bacheca della Rocca: sei fili da tre passi, provati con ogni riga possibile. Nessun premio, nessun effetto sugli scontri.

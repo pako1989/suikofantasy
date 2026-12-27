@@ -92,7 +92,7 @@ Scegliere la prima voce aperta, farla, giocarla e guardarla su schermo da telefo
 - 0.91.0: ingresso, guardia spezzata e caduta dei capi.
 - 0.92.0: copertine, generi e filtri in «Altre storie», acquisti a cinque, suggerimenti che spariscono.
 - 0.93.0: Prima mangiano le bestie, storia nuova di guerra e famiglia con una creatura da crescere.
-- Poi, in quest'ordine: volti e apertura anime di «Non aprite a nessuno», quando arrivano; lettere fra compagni.
+- Poi, in quest'ordine: volti e apertura anime di «Non aprite a nessuno», quando arrivano; una storia malinconica.
 
 ## Piano dell'autore (27 dicembre 2026)
 

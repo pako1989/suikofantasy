@@ -39,7 +39,7 @@ Object.assign(ENEMIES, {
   brividoMu: B(8, 126, 40, 66), brivido2Mu: B(9, 150, 45, 78),
   isoldeMu: E({ name: 'Quella che Bussa', look: 'isoldeMu', boss: 1, gd: 5, lv: 10, pv: 1080, atk: 78, dif: 21, mag: 72, res: 20, vel: 16, rng: 2, mov: 4, xp: 370, sk: [['lanciaMu', .3], ['indietroMu', .24], ['rondaMu', .24]], weak: 'fuoco', nota: 'Una divisa vecchia, coperta di brina. <b>Fuori da Qui</b> allontana di due caselle: sembra che voglia solo questo.' }),
   fuoriMu: E({ name: 'Uno di Fuori', look: 'fuoriMu', lv: 9, pv: 170, atk: 44, dif: 16, mag: 30, res: 14, vel: 12, rng: 2, xp: 74, sk: [['lanciaMu', .25]], weak: 'fuoco', drop: ['tisana', .4], nota: 'Dà sempre le spalle al Muro. Strano, per uno che vuole entrare.' }),
-  fondoMu: E({ name: 'Il Fondo dell\'Inverno', spr: 'fondoMu', big: 1, boss: 1, gd: 7, lv: 12, pv: 2400, atk: 100, dif: 24, mag: 93, res: 21, vel: 14, rng: 2, mov: 3, xp: 720, sk: [['tiraMu', .22], ['morsaMu', .22], ['buferaMu', .24]], weak: 'fuoco', nota: 'Quello che c\'è sotto tutti gli inverni. Dentro si vedono delle lucine: erano finestre.' }),
+  fondoMu: E({ name: 'Il Fondo dell\'Inverno', spr: 'fondoMu', big: 1, boss: 1, gd: 7, lv: 12, pv: 2450, atk: 103, dif: 24, mag: 96, res: 21, vel: 14, rng: 2, mov: 3, xp: 720, sk: [['tiraMu', .22], ['morsaMu', .22], ['buferaMu', .24]], weak: 'fuoco', nota: 'Quello che c\'è sotto tutti gli inverni. Dentro si vedono delle lucine: erano finestre.' }),
 });
 Object.assign(FIGHTS, {
   brividiMu: { arena: 'torriMu', foes: [['brividoMu', 5, 0], ['brividoMu', 6, 3], ['brividoMu', 5, 6]], noflee: 1 },

@@ -159,7 +159,7 @@ async function notte2(C) {
   await palco(C, 'ponente'); C.music('battaglia'); await C.fade(0, 400);
   await D(C, `${crollo(r) || `| ${r.li.length ? r.li.map(k => REGGE[k].n).join(' e ') + (r.li.length > 1 ? ' hanno chiuso il passaggio con le brande, e ci stanno seduti sopra.' : ' ha chiuso il passaggio con una branda, e ci sta sopra in piedi.') : 'Il camminamento è vuoto. Il vento ci passa come in un flauto.'}`}
     ${r.giusto ? `toscaMu d| Due colpi, ponente. *Contano i posti.*` : `toscaMu d| Due colpi, ponente. Contano i posti! Ce lo stavano *dicendo!*`}`);
-  await C.battle(r.giusto ? 'brividiMu' : 'brividi2Mu');
+  await C.battle(r.giusto ? 'brividi3Mu' : 'brividi2Mu');
   await palco(C, 'breccia'); C.music('cella'); await C.fade(0, 500);
   await D(C, `@sfx scricchiolio ; shake .7
     | Il freddo ha spaccato la sbarra. Il cancello si apre da solo, di un palmo, poi di un passo.
