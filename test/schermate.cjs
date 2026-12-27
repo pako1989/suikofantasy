@@ -38,6 +38,9 @@ const { chromium } = require('playwright'), foto = process.argv[2] === 'foto' &&
     // La carta del viaggio di «Posta d'inverno»: appena aperta e con una tappa scelta
     await p.evaluate(async () => { const { g, S } = window.G, R = await import('/src/data/story25.js'); S.storia = 'posta'; S.flags = {}; const c = R.giro(); c.qui = 'rifugioPo'; c.luce = 1; c.caldo = 3; c.g = 3; window.G.auto.on = false; R.carta(g.world.C); }); await vedi('carta del viaggio');
     await tocca('#viaggio .mete button', 4); await vedi('carta del viaggio, scelta'); await tocca('#viaggio .resta', 0); if (await p.$('#viaggio')) out.add('carta del viaggio: non si chiude');
+    // Il pubblico della recita, con una battuta da scegliere
+    await p.evaluate(async () => { const { g, S, auto } = window.G, R = await import('/src/data/story26.js'); S.storia = 'recita'; S.flags = { pr_tuono: 1 }; auto.on = false; window.battuta = R.improvvisa(g.world.C, 'Chi cammina, di notte, nella mia casa?', [['Siete voi, sire. Vi alzate e vi cercate.', { p: 1 }, ''], ['Il cielo, sire! E ha perso la pazienza!', { l: 2 }, '', 'tuono']]); }); await vedi('pubblico della recita');
+    await p.evaluate(async () => { window.G.auto.on = true; document.querySelector('#scelte button:last-of-type').disabled = false; document.querySelector('#scelte button:last-of-type').click(); await window.battuta; (await import('/src/platea.js')).nascondi(); }); if (await p.$('#platea')) out.add('pubblico della recita: non si chiude');
     // Gli elenchi di uno scontro, per chi ha più mosse
     await p.evaluate(async () => { const { g, S, auto } = window.G, st = await import('/src/state.js'); delete S.storia; S.flags = {}; auto.on = false; st.healAll(); g.battle(Object.keys((await import('/src/data/chars.js')).FIGHTS)[0], { story: 1 }); window.passo = setInterval(() => g.tick(.05, false), 16); }); qui = 'scontro';
     try {

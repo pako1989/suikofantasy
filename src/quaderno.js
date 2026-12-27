@@ -18,6 +18,8 @@ import { COSE, dove, NOMI, saputo } from './data/story20.js';
 import { PROVE, prova, SERATA, detto } from './data/story21.js';
 import { TESTI, detta as resa, LETTI } from './data/story22.js';
 import { INDIZI, meta1 } from './data/story23.js';
+import { pub as pubSp, indizi as indiziSp, MACCHINE as MACCHINESP, INDIZI as INDIZISP } from './data/story26.js';
+import { GUSTI as GUSTISP, PIENO } from './platea.js';
 import { giro as giroPo, date as datePo, DATE as DATEPO, TAPPE as TAPPEPO, ORE as OREPO, CALDO as CALDOPO, GIORNI as GIORNIPO } from './data/story25.js';
 import { ORDINE, NOMIP, LUOGHI, bene, contenti, dove as dove5 } from './data/story24.js';
 import { CHARS } from './data/chars.js';
@@ -80,6 +82,12 @@ const PAGINE = {
   dopo3(carta) {
     const K = Object.keys(TESTI).filter(resa); if (S.flags.febbre && S.eroe === 'nives') carta('La notte dei quattro letti', voci(LETTI.map((l, i) => [l.chi, `Febbre: ${S.flags.febbre[i]} su 5`])));
     if (K.length) carta(`Il verbale: ${K.length} testimonianze su ${Object.keys(TESTI).length}`, voci(K.map(k => [TESTI[k].t, `${resa(k) === 1 ? 'Com\'è andata.' : 'Com\'era meglio.'} ${resa(k) === 1 ? TESTI[k].vero : TESTI[k].bello}`])) + '<p style="opacity:.7">Chi fa vedere tutti e tre i ricordi come sono andati avrà una risposta in più, alla fine.</p>');
+  },
+  recita(carta) {
+    if (!S.flags.recitaSp) return; const q = pubSp(), K = indiziSp(), M = Object.entries(MACCHINESP);
+    carta('Il pubblico', `${Object.entries(GUSTISP).map(([k, g]) => `<p><b>${g[0]}</b>: ${q[k]} su ${PIENO}<br>${g[1]}.</p>`).join('')}`);
+    carta(`Le macchine: ${M.filter(([k]) => S.flags['pr_' + k]).length} su ${M.length}`, M.map(([k, m]) => `<p><b>${esc(m.n)}</b> (atto ${m.atto})<br>${S.flags['pr_' + k] ? 'Pronta.' : S.flags.atto >= m.atto ? 'Non preparata in tempo.' : 'Da preparare: 1 minuto.'}</p>`).join(''));
+    carta(`Quello che non torna: ${K.length} su ${Object.keys(INDIZISP).length}`, K.map(k => `<p><b>${esc(INDIZISP[k].n)}</b><br>${esc(INDIZISP[k].d)}</p>`).join('') + '<p style="opacity:.7">Guardare e ascoltare costa un minuto. Chi scopre abbastanza avrà una battuta in più, alla fine.</p>');
   },
   posta(carta) {
     if (!S.flags.partitaPo) return; const g = giroPo(); carta(`Giorno ${g.g} di ${GIORNIPO}`, `<p>Luce: ${g.luce} ${g.luce === 1 ? 'ora' : 'ore'} su ${OREPO}. Calore: ${g.caldo} su ${CALDOPO}.</p><p style="opacity:.7">Una casa scalda un poco, un letto del tutto. Se la luce finisce per strada, si dorme nella neve. Consegnare una lettera richiede un'ora.</p>`);
