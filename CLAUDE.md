@@ -107,6 +107,7 @@ Trovati nella 0.22.27 e corretti nella 0.22.28:
 - Nella 0.39.0: cinque libri illustrati (`S.libri`: letti, passano alla Nuova partita +), quattro nelle case e uno allo scaffale della Rocca, che raccoglie anche quelli dei luoghi non più raggiungibili (`perso`). Si rileggono dalla scheda Lettere.
 - Nella 0.40.0: tolti i resti delle storie eliminate (due mappe, `spinoff.js`, nomi, aspetti e uno scontro). Messi in gioco quattro oggetti e un nemico già scritti ma mai raggiungibili (Il primo rintocco, Il Crepuscolo delle Corone, Sette giorni a Borgo Sale). Nuova prova `test/orfani.cjs`: segnala mappe, nemici, scontri, oggetti, abilità, aspetti, arredi e file che nessuno usa.
 - Nella 0.41.0: tredici persone della storia principale che usavano figura e volto di un abitante di Ponteluce (segnalato dall'autore) ora sono distinte, con battute invariate. Tredici ritratti nuovi, solo volto base; rifatto quello di `bortolo`. Indicazione dell'autore: espressioni dei ritratti solo dove servono.
+- Nella 0.42.0: 66 espressioni per 17 ritratti di chi parla di più (`latta`, `bruna`, `nilde`, `tore`, `arenP`, `ilariaB`, `tribuno`, `osvaldo`, `caspian`, `ademaro`, `dodo`, `quirino`, `marisol`, `zoppi`, `bimba`, `holt`, `sergente`), solo per gli umori che usano davvero nei testi. Gli altri restano con il volto base, per scelta dell'autore.
 - La prova `test/pesca.cjs` misura tempi reali: va eseguita da sola, non insieme ad altre.
 
 Nessun problema aperto fra quelli dell'analisi.
