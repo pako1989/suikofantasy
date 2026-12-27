@@ -307,3 +307,9 @@ Prima: 100 partite per misura. Dopo: 80. L'oscillazione è di qualche punto, qui
 **Che cosa si è fatto**: ingresso con nome e volto, crepa di luce quando la guardia si spezza, caduta al buio. Le regole non cambiano. Prova nuova `test/capi.cjs`: tre capi su tre misure di schermo, uno con le animazioni spente, i nomi di tutti i 58 capi su uno schermo stretto.
 
 **Limiti**: la durata è stata scelta a occhio; va sentita giocando su un telefono vero.
+
+## 0.92.0: interfaccia
+
+**Che cosa si è fatto**: riguardate le 213 schermate della prova su tre misure. Copertine, generi e filtri in «Altre storie»; acquisti a cinque; il suggerimento degli scontri sparisce quando non serve più. Prove ampliate: `test/altre.cjs` e `test/capi.cjs`.
+
+**Limiti**: le schermate dicono se una cosa si legge, non se è comoda: serve chi gioca davvero sul telefono.

@@ -4,7 +4,7 @@ const { chromium } = require('playwright'); const dir = process.argv[2]; let err
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const giro = async (id, anim, w = 412, h = 860) => {
     const p = await b.newPage({ viewport: { width: w, height: h } }); p.on('pageerror', e => no(id + ' ' + e.message));
-    await p.addInitScript(a => localStorage.setItem('suikofantasy.opzioni', JSON.stringify({ g3: 0, q: 1, auto: 0, anim: a })), anim);
+    await p.addInitScript(a => localStorage.setItem('suikofantasy.opzioni', JSON.stringify({ g3: 0, q: 1, auto: 0, anim: a, mosse: a ? 0 : 12 })), anim);
     await p.route('**/src/main.js*', async r => { const q = await r.fetch(), t = await q.text(), n = t.replace("if (location.hash !== '#prova') { title(); requestAnimationFrame", "{ if (location.hash !== '#prova') title(); requestAnimationFrame"); if (n === t) no('ciclo di gioco non trovato'); await r.fulfill({ response: q, body: n }); });
     await p.goto('http://localhost:8123/#prova'); await p.waitForFunction('window.ok', null, { timeout: 50000 }); const foto = n => dir && p.screenshot({ path: `${dir}/capo_${id}_${w}_${n}.png` });
     await p.evaluate(async id => { const { S, g } = window.G, st = await import('/src/state.js'), { ENEMIES } = await import('/src/data/chars.js'); st.newGame(); for (const k of ['aren', 'nives', 'brando', 'latta']) st.addMember(k, 14); for (const k of ['intenti', 'auto', 'scheda', 'marea', 'campo', ...Object.keys(ENEMIES)]) S.flags['nota_' + k] = 1; g.battle(id, {}); }, id);
@@ -14,7 +14,7 @@ const { chromium } = require('playwright'); const dir = process.argv[2]; let err
       const q = await p.evaluate(() => { const h = document.querySelector('#capo h2'), r = h.getBoundingClientRect(); return { largo: h.scrollWidth > h.clientWidth, fuori: r.bottom > innerHeight || r.top < 0, nome: h.textContent }; }); if (q.largo || q.fuori) no(id + ' il nome non ci sta: ' + q.nome);
       await p.mouse.click(100, h * .4); await p.waitForTimeout(600); if (await p.$('#capo')) no(id + ' il tocco non chiude l\'ingresso');
     }
-    await p.waitForSelector('#cmd:not(.hide)', { timeout: 30000 }).catch(() => no(id + ' lo scontro non comincia')); if (!anim && await p.$('#capo')) no(id + ' ingresso con le animazioni spente');
+    await p.waitForSelector('#cmd:not(.hide)', { timeout: 30000 }).catch(() => no(id + ' lo scontro non comincia')); const dice = await p.evaluate(() => !document.querySelector('#info').classList.contains('hide')); if (dice !== !!anim) no(id + ' suggerimento sulle mosse: ' + dice); if (!anim && await p.$('#capo')) no(id + ' ingresso con le animazioni spente');
     const crepa = await p.evaluate(() => { window.Q.hit({ t: 'rotta', u: window.capo }); return !!document.querySelector('.crepa'); }); if (crepa !== !!anim) no(id + ' crepa: ' + crepa); await p.waitForTimeout(150); await foto('crepa');
     const taglio = await p.evaluate(() => [...document.querySelectorAll('.fl')].some(e => { const r = e.getBoundingClientRect(); return r.left < 0 || r.right > innerWidth; })); if (taglio) no(id + ' scritta fuori dallo schermo'); await p.waitForTimeout(1100);
     await p.evaluate(() => { window.capo.pv = 0; window.f = 0; window.Q.play([{ t: 'ko', u: window.capo }]).then(() => window.f = 1); }); await p.waitForTimeout(700); await foto('cade'); await p.waitForFunction('window.f', null, { timeout: 15000 }).catch(() => no(id + ' la caduta non finisce'));
