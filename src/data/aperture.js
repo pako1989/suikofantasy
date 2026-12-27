@@ -143,3 +143,10 @@ A('smemora', 'Il paese che dimentica', 'brina', { strati: [
   [.5, q => { q.riq(0, q.O - 4, q.W, q.H, '#c4d0e4'); cose(q, [['casaOb', -84, 6, .8], ['fornoOb', 72, 8, .8], ['scuolaOb', -2, 0, .8]], { t: '#3a4668', k: .3 }); }],
   [.95, q => { q.riq(0, q.O + 26, q.W, q.H, '#e4ecf6'); cose(q, [['sediaOb', -46, 44, 1], ['sediaOb', -30, 47, 1], ['sediaOb', -14, 44, 1], ['paroleOb', 36, 34, 1]]); chi(q, [['odillaOb', 16, 52, 'up0']], { s: 1 }); }],
 ], vivo: [] }, 'Sul lago c\'è un paese dove, ogni notte, qualcuno perde cinque parole.', 'La mattina non lo sa. Dice solo: avevo una cosa, qui, che mi faceva compagnia.', 'Odilla Serra raccoglie parole per mestiere. Ha un vocabolario di quattro chili e inchiostro per tre.');
+
+A('trasloco', 'Traslochi celesti', 'festa', { strati: [
+  [.05, q => q.cielo([0, '#5a9ad0'], [.5, '#9acbe8'], [.8, '#f4e4c0'], [1, '#f8d8a8']).nubi(9, q.O * .1, q.O * .7, '#ffffff', .8, 1.1)],
+  [.2, q => { q.monti(10, 50, 70, 40, '#7a9ab8', '#eef6fc', 3); }],
+  [.45, q => { q.riq(0, q.O + 4, q.W, q.H, '#9ac07a'); cose(q, [['mulino', -78, 22, .7], ['casa3', 74, 26, .6]], { t: '#8ab0c8', k: .25 }); }],
+  [.95, q => { q.nubi(6, q.O + 34, q.H, '#ffffff', .9, 1.2); cose(q, [['palloneTc', 0, 26, 1], ['pianoTc', -58, 6, .8], ['pendolaTc', 58, -14, .8], ['divanoTc', 54, 34, .7]]); }],
+], vivo: [] }, 'Traslochi Celesti. Una mongolfiera, un fuochista, due fallimenti.', 'La cliente ha ottantun anni e dieci cose da portare di là dal passo. E un\'oca, che però decide lei.', 'Sul fianco del pallone c\'è il motto: «Consegniamo tutto». Sotto, più piccolo: «Quasi».');

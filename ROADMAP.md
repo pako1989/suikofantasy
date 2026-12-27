@@ -5,7 +5,7 @@ Senza spoiler. Una versione alla volta, piccola e provata. Criterio: il gioco de
 ## Prossime versioni, in ordine
 
 1. **Aperture anime** delle altre storie: illustrazioni dipinte al posto dei quadri a pixel. Cinque fatte, le altre a piccoli gruppi.
-2. **Una storia nuova** fra mistero e malinconia, poi una d'avventura allegra.
+2. **Conseguenze** per gli incarichi facoltativi lasciati indietro, e rilettura generale di testi, ritmo ed equilibrio.
 3. **Ritratto anime** di `maestroGi`, quando l'autore lo manda.
 4. **Giro di rifinitura**: cercare difetti che le prove non vedono. Fatti i menu, le botteghe e gli elenchi; restano le schermate dentro le storie.
 
@@ -74,6 +74,7 @@ Scegliere la prima voce aperta, farla, giocarla e guardarla su schermo da telefo
 - 0.66.0: impronte per chi rigioca (Nuova partita +): il gioco ricorda le scelte della partita precedente. Fatto.
 - 0.67.0: cinque scene già viste, rivissute con gli occhi di un altro personaggio, dal falò o dal Diario. Fatto.
 - 0.68.0: compagni che ricordano le scelte (al falò e lungo la strada) e incarichi che lasciano traccia. Fatto.
+- 0.75.0 e 0.76.0: due storie nuove, «Il paese che dimentica» e «Traslochi celesti». Fatto.
 
 ## Piano dell'autore (27 dicembre 2026)
 
