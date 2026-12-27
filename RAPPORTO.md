@@ -106,3 +106,18 @@ Le otto fasi sono concluse, dalla 0.68.0 alla 0.72.0. Ogni versione è stata uni
 **Salvataggi**: compatibili. La storia ha i suoi, separati.
 
 **Limiti**: il campo largo è stato provato sul computer con uno schermo da telefono, non su un telefono vero.
+
+## «Il paese che dimentica» (0.75.0)
+
+**Fatto**
+- Storia nuova, autonoma, dal menu «Altre storie»: quattro giornate, tre notti in cui si sceglie quali parole salvare, tre finali. Le parole perse spariscono davvero dai testi, e cambiano case, incontri e scontri.
+- Regola nuova per gli scontri: alcune tecniche nemiche fanno dimenticare una mossa per tre turni; una cura la rende.
+- Nove volti composti da ritratti già presenti, Quaderno, guida, apertura.
+
+**File**: `src/data/story31.js`, `scene31.js`, `chars31.js`, `looks31.js`, `maps31.js`, `src/art/props31.js`, `src/coreo31.js`, `src/vocabolario.js` (nuovi); `src/battle-core.js`, `src/scheda.js`.
+
+**Prove**: `test/smemora.cjs` (tre partite fino ai tre finali con parole diverse, anche con scontri veri; regola della mossa dimenticata), più la suite completa.
+
+**Equilibrio** (40 partite automatiche per misura, vittorie a Normale e Difficile): primo capo 100% e 48%, la sua variante a due 100% e 70%, capo finale 95-100% e 48-85% secondo le parole salvate.
+
+**Salvataggi**: compatibili. La storia ha i suoi, separati.

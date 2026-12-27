@@ -136,3 +136,10 @@ A('carovana', 'La carovana', 'mietitore', { strati: [
   [.95, q => { q.terra('#d09050', '#e4ac68'); q.colli(9, -14, 8, 40, '#d89a58', '#f8cc8c', 2); cose(q, [['tendaCv', 14, 30, 1.1], ['otriCv', 46, 38, .9], ['conchigliaCv', -62, 50, 1]]); chi(q, [['ambraCv', -20, 48, 'side1']], { s: 1.1 }); }],
 ], vivo: { 3: (v, t) => { for (let i = 0; i < 40; i++) v.riq((i * 29 + t * (22 + i % 7 * 5)) % v.W, v.O - 6 + (i * 17) % (v.H - v.O), 3, 1, '#ffe4b4', .5); } } },
 'Quando il mare se n\'è andato, a Ultimacqua hanno lasciato il molo dov\'era. Non si sa mai.', 'Ogni tanto qualcuno ci va, la sera, e si siede sul bordo con i piedi nel vuoto. Dice che si sente ancora l\'odore.');
+
+A('smemora', 'Il paese che dimentica', 'brina', { strati: [
+  [.05, q => q.cielo([0, '#1c2440'], [.5, '#4a5878'], [.85, '#8c96b0'], [1, '#c8c4d0']).nubi(7, q.O * .2, q.O * .6, '#38446a', .5, .8)],
+  [.25, q => { q.monti(12, 44, 60, 40, '#4c5a7c', '#c8d4e8', 3); }],
+  [.5, q => { q.riq(0, q.O - 4, q.W, q.H, '#c4d0e4'); cose(q, [['casaOb', -84, 6, .8], ['fornoOb', 72, 8, .8], ['scuolaOb', -2, 0, .8]], { t: '#3a4668', k: .3 }); }],
+  [.95, q => { q.riq(0, q.O + 26, q.W, q.H, '#e4ecf6'); cose(q, [['sediaOb', -46, 44, 1], ['sediaOb', -30, 47, 1], ['sediaOb', -14, 44, 1], ['paroleOb', 36, 34, 1]]); chi(q, [['odillaOb', 16, 52, 'up0']], { s: 1 }); }],
+], vivo: [] }, 'Sul lago c\'è un paese dove, ogni notte, qualcuno perde cinque parole.', 'La mattina non lo sa. Dice solo: avevo una cosa, qui, che mi faceva compagnia.', 'Odilla Serra raccoglie parole per mestiere. Ha un vocabolario di quattro chili e inchiostro per tre.');

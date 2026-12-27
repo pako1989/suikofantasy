@@ -1,4 +1,5 @@
 // Il Quaderno: al posto del Diario di Aren, nelle storie a parte. Ogni storia mostra le sue pagine.
+import { PAROLE as PAROLEOB, NOMI as NOMIOB, giorno as giornoOb, persa as persaOb, nuove as nuoveOb, saputi as saputiOb } from './data/story31.js';
 import { S } from './state.js';
 import { ui, el, esc } from './ui.js';
 import { RICORDI, ric, quanti } from './data/story6.js';
@@ -91,6 +92,10 @@ const PAGINE = {
     if (!S.flags.arrivataCu) return; const K = Object.keys(PAGINECU).filter(vistoCu);
     carta('Il registro della zia', (voci(K.map(k => [PAGINECU[k][0], `${PAGINECU[k][1]} Chi è? ${scrittoCu(k) ? GENTE27[scrittoCu(k)] : 'Non lo so ancora.'}`])) || '<p>La colonna «Chi è?» è vuota.</p>') + '<p style="opacity:.7">Si scrive al bancone della trattoria. Chi ha tutti i nomi giusti avrà una risposta in più, l\'ultima notte.</p>');
     carta('In dispensa', `<p>${esc(dispensaCu().map(nomeCu).join(', '))}.</p><p style="opacity:.7">Ogni cliente ha una cosa che conta per lui: senza quella il piatto è solo buono. Di solito, di giorno, qualcuno ne parla.</p>`);
+  },
+  smemora(carta) {
+    const g = giornoOb(), K = Object.keys(PAROLEOB).filter(k => PAROLEOB[k].notte < g), riga = k => persaOb(k) ? ['_'.repeat(k.length), 'Era a matita.'] : [nuoveOb().includes(k) ? PAROLEOB[k].uma : k, PAROLEOB[k].d];
+    carta('Il vocabolario di Odilla', voci(K.map(riga)) || '<p>Ottantamila parole. Per ora ci sono tutte.</p>'); carta(`Nomi: ${saputiOb().length} su 7`, `<p>${saputiOb().map(k => NOMIOB[k]).join(', ') || 'Ancora nessuno.'}</p><p style="opacity:.7">Certi nomi si trovano solo se c'è ancora la parola giusta. Se manca, forse Uma può inventarne un'altra.</p>`);
   },
   fratelli(carta) {
     const s = k => S.flags['s_' + k], L = [], M = [];
