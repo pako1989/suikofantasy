@@ -1,6 +1,6 @@
 // Avvio, ciclo principale, titolo e passaggio fra esplorazione e combattimento
 import { VERSION, DATE } from './version.js';
-import { avvia } from './rete.js';
+import { avvia, nuova, aggiorna } from './rete.js';
 import { Renderer } from './gl.js';
 import { buildAtlas } from './assets.js';
 import { charFrame, CHAR_AX, CHAR_AY } from './art/characters.js';
@@ -129,8 +129,9 @@ function title() {
     if (cisono()) B('Carica partita', () => mostraCarica(u?.storia));
     B('Altre storie', () => apri('Altre storie', (main, via) => altreStorie(main, { vai: via(resume), comincia: via(id => go(() => inizio(g, id))), salvataggi: via(mostraCarica) })));
     const r = el('div', 'due', '', m); B('Introduzione', async () => { await racconta('intro'); Audio.music('titolo'); }, r); B('Opzioni', () => apri('Opzioni', main => opzioni(g, main)), r);
+    if (nuova()) B(`Aggiorna il gioco<small>È pronta la versione ${nuova()}. I salvataggi restano.</small>`, aggiorna);
   };
-  tasti();
+  tasti(); addEventListener('versionenuova', () => { if (t.isConnected && !menuOpen()) tasti(); });
 }
 async function begin(piu) { g.mode = 'world'; ui.log.length = ui.vicini.length = 0; conserva(); newGame(); if (piu) nuovaPiu(1); await wait(0); S.diff = await ui.choose('Scegli la difficoltà. Potrai cambiarla quando vuoi dal menu, alla voce Opzioni.', DIFF.map(d => `${d.n}. ${d.d}`)); addMember('aren', 1); await racconta('intro'); g.world.enter('torre', 12, 15, 'up', true); return g.world.run(piu ? async C => { await prologoPiu(C); await STORY.intro(C); } : STORY.intro); }
 g.begin = begin;
