@@ -195,3 +195,25 @@ Le otto fasi sono concluse, dalla 0.68.0 alla 0.72.0. Ogni versione è stata uni
 **Salvataggi**: compatibili. Nessun effetto sugli scontri: queste conversazioni non danno premi.
 
 **Limiti**: compaiono in fondo all'elenco, quindi chi ne ha molte da ascoltare le trova dopo le altre.
+
+## Difficile più regolare (0.82.0)
+
+Rimisurati tutti gli scontri della storia principale, con tre percorsi e tre squadre diverse.
+
+- **Inizio a Difficile.** Fino al livello 5 gli scontri comuni erano quasi uguali a Normale. Ora i nemici hanno un po' di forza in più, che sparisce verso il livello 11 (`presto` in `DIFF`). Non vale per i capi, per gli scontri con un obiettivo e per le storie a parte.
+- **Due capi verso la fine** erano molto sotto gli altri. Vittorie in automatico, media delle tre squadre:
+
+| | Normale prima | Normale dopo | Difficile prima | Difficile dopo |
+|---|---|---|---|---|
+| Ultimo scontro del capitolo 4 | 73% | 77% | 22% | 47% |
+| Ultimo scontro del capitolo 5 | 89% | 85% | 29% | 37% |
+
+Prima: 100 partite per misura. Dopo: 80. L'oscillazione è di qualche punto, quindi le differenze a Normale non significano niente.
+
+- Aperture in stile anime per La regina ha tre battute, Un coperto in più e La testimone non ricorda niente.
+
+**Lasciato com'è**: gli altri capi cambiano molto secondo la squadra (per esempio dal 10% al 60% a Difficile per lo stesso capo). È voluto: la squadra si sceglie.
+
+**Limiti**: il combattimento automatico gioca peggio di una persona attenta e non usa il cambio. I numeri servono per confrontare gli scontri fra loro, non per dire quanto vincerà chi gioca.
+
+**Salvataggi**: compatibili.

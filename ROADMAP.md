@@ -80,6 +80,7 @@ Scegliere la prima voce aperta, farla, giocarla e guardarla su schermo da telefo
 - 0.79.0: tre skill di progetto, controllo del contrasto nelle schermate, scritte più leggibili. Fatto.
 - 0.80.0: tre scene riviste da altri personaggi (capitoli 1, 2 e 3), con tre conversazioni; aperture anime di Ladri di ricordi e Posta d'inverno. Fatto.
 - 0.81.0: dodici conversazioni al falò fra compagni di capitoli diversi, soprattutto quelli che parlavano meno. Fatto.
+- 0.82.0: equilibrio della storia principale (inizio a Difficile, due capi verso la fine) e aperture anime di La regina ha tre battute, Un coperto in più e La testimone non ricorda niente. Fatto.
 
 ## Piano dell'autore (27 dicembre 2026)
 
