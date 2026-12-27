@@ -1,0 +1,178 @@
+// Gli incarichi che lasciano traccia: chi è stato aiutato ricompare più avanti, con qualcosa da dire e qualcosa da dare. ATTENZIONE: contiene la trama.
+// Ogni voce: inc (l'incarico concluso), id, look, map, x, y, dir, se (quando c'è), txt (la prima volta), poi (dopo), dono (una volta sola: { oggetto: quanti }), n (cose che servono a mostrarlo).
+// Nel capitolo 5 arrivano alla Rocca da soli (`arrivo`): quanti sono lo nota il sergente.
+// Va caricato dopo tutti gli incarichi.
+import { S } from '../state.js';
+import { STORY, D, F, set } from './story.js';
+import { ITEMS } from './chars.js';
+import { fatto } from './incarichi.js';
+const cap = n => F('cap' + n), c5 = () => cap(5);
+export const TRACCE = [
+  // Nonna Zita e il gatto arrivano alla Rocca con gli altri
+  { inc: 'gatto', id: 'prioreT', look: 'gatto', n: { cre: 'gatto' }, map: 'rocca', x: 13, y: 21, dir: 'left', se: () => F('consiglio1') && !cap(4), dono: { tisana: 1 },
+    txt: `| Un gatto arancione, su una cassa al sole. Ha attraversato mezza Marca in fondo a un carro, e la cassa è già sua.
+nives s| Priore?
+| Il gatto vi guarda, si alza, scende e torna con un involto fra i denti. Lo posa davanti ad Aren. È una delle tisane di Nonna Zita. È un po' masticata.
+aren f| È un regalo?
+nives g| È un pagamento. Ti ha riconosciuto.`, poi: `| Priore dorme. Ha una zampa sopra gli occhi e l'altra sulla sua cassa.` },
+  { inc: 'gatto', id: 'prioreT', look: 'gatto', n: { cre: 'gatto' }, map: 'rocca', x: 15, y: 23, dir: 'left', se: () => cap(4), dono: { tisana: 1 },
+    txt: `| Priore gira intorno alla gente seduta per terra, a uno a uno, e si struscia contro ogni gamba. Quando ha finito ricomincia.
+aren n| Che cosa fa?
+| Una ragazza alza le spalle. «Conta. Ieri sera ne mancava uno, e si è messo a gridare finché non l'abbiamo trovato. Era nel fienile, che dormiva.»
+nives f| E io che ero convinta che fosse un egoista.
+| Priore si struscia contro Nives. Poi contro Aren. Due. Ci siete.`, poi: `| Priore vi passa accanto e si struscia. È già la terza volta. Si vede che il conto non gli torna.` },
+  // Otto pesi, uno no
+  { inc: 'pesi', id: 'egistoT', look: 'egisto', map: 'rocca', x: 17, y: 18.4, dir: 'left', se: () => cap(3) && !cap(4), dono: { pozione3: 2 },
+    txt: () => `egisto n| Signori. Ufficio Pesi e Misure. Passavo.
+nives s| Dietro una cascata?
+egisto n| È una zona poco verificata.
+| Ha la giacca bagnata e la bilancia asciutta. Guarda la bancarella di Ada, guarda il mare di gente, e si toglie gli occhiali.
+egisto n| ${F('e_detto') ? 'Quel peso con il bollo nuovo ha viaggiato in tasca alla signora Ada. È l\'unico che ha salvato dal fuoco. Mi ha chiesto se vale ancora.' : 'La signora Ada ha salvato dal fuoco otto pesi. Mi ha chiesto se sono ancora tutti giusti. Ho scritto di sì. Non li ho nemmeno guardati.'}
+aren n| E lei che cosa ha risposto?
+egisto f| Che da oggi il campione ufficiale è quello. Sono gli altri che dovranno adeguarsi.
+| Lascia ad Ada un pacchetto, «per la verifica». Dentro c'è dell'unguento, pesato con una certa larghezza.`, poi: `egisto n| Cinquantatré razioni da dividere. Qui la bilancia non serve. Mettono da parte tutti la fetta più grande per un altro.` },
+  // Un giro in più: Norma cerca il suo nome
+  { inc: 'lana', id: 'normaT', look: 'norma', n: { name: 'Norma' }, map: 'rocca', x: 25, y: 21.2, dir: 'left', se: () => cap(3) && !cap(4) && F('norma'), dono: { pozione3: 2 },
+    txt: `norma n| È qui la coperta?
+aren s| Lei è quella della lana. Quella della capra di mare.
+norma n| Sono venuta a controllare l'angolo.
+| La coperta copre metà della sala. La donna si inginocchia, solleva un lembo, poi un altro. All'ultimo si ferma.
+norma s| ...Con due enne.
+nives f| L'aveva detto lei.
+norma n| Lo dico sempre. Non l'aveva mai fatto nessuno.
+| Resta lì in ginocchio ancora un po'. Poi apre la sporta: ha portato altra lana, «che tanto era in più».`, poi: `norma n| Riparto domani. L'ho detto anche ieri. Zita mi sta insegnando il punto storto.` },
+  { inc: 'lana', id: 'zitaT', look: 'zita', n: { name: 'Nonna Zita' }, map: 'rocca', x: 26, y: 22, dir: 'left', se: () => cap(4), dono: { tisana: 2 },
+    txt: `zita n| Venite, venite. Sentite questa.
+| La coperta è arrivata alla parete, ha girato l'angolo ed è tornata indietro. Dentro ci sono lana di soldati, di capra e di gente che non c'è più.
+aren n| Quanti ne copre, adesso?
+zita n| Ho smesso di contare quelli sotto. Conto i colori. Quando uno arriva gli chiedo un filo di quello che ha addosso, e lo metto dentro.
+zita f| Così, se anche mi scordo la faccia, il filo c'è.
+| Tira un capo rosso che spunta dal bordo. È della sciarpa di Aren. Lui non si è accorto di niente.
+aren s| Quando l'ha preso?
+zita g| Voi pensate che il gatto abbia imparato da solo?`, poi: `zita n| Un giro ogni sera. Se dovesse finire il mondo, io sono a metà di un giro. Che aspetti.` },
+  // Fiori senza biglietto
+  { inc: 'fiori', id: 'tildeT', look: 'tilde', map: 'rocca', x: 18, y: 28, dir: 'up', arrivo: 1, dono: { pozione5: 2 },
+    txt: () => `tilde n| Permesso? Porto fiori.
+| Ne ha un carretto. A ogni mazzo è legato un biglietto, e su ogni biglietto c'è scritto un nome solo.
+aren n| Per chi sono?
+tilde n| Per loro. In città la gente ha cominciato a dimenticarsi le cose. Prima dove ha messo le chiavi, poi di chi è la casa. ${F('f_detto') ? 'Il soldato, quello che scrive «Anemone», mi ha detto: scriviamoglielo noi, il nome.' : 'La suggeritrice, quella del nastro giallo, mi ha detto: io suggerisco per mestiere. Diamo la battuta a tutti.'}
+| Ne porge uno a una donna seduta contro il muro. La donna legge il biglietto. Muove le labbra. Poi se lo appunta al petto con molta cura.
+tilde f| Vedete? Fiori con il biglietto. Ho cambiato mestiere.`, poi: `tilde n| Ne ho uno anche per voi. C'è scritto «Aren». Tenetelo in tasca. Non si sa mai.` },
+  // Un pacco senza bolli: la chiave e il carillon
+  { inc: 'pacco', id: 'ottokarT', look: 'ottokar', map: 'rocca', x: 13.4, y: 22, dir: 'right', arrivo: 1, dono: { pozione5: 1 },
+    txt: `| Un vecchio giocattolaio di Kharsa e una bambina della Lega, seduti uno di fronte all'altra. In mezzo c'è un carillon.
+ottokar n| La posta non passa il confine. Allora siamo passati noi.
+mirta n| Lui da una parte e io dall'altra. Ci siamo incontrati qui perché è in mezzo!
+| Il vecchio tira fuori una chiave da un taschino. Gli tremano le dita. Mirta gli tiene ferma la mano, e girano insieme.
+@wait 500
+| È una canzone piccola, di quattordici note. Una manca. Intorno, uno dopo l'altro, smettono di parlare.
+ottokar t| Me l'ero scordata. Stamattina mi ero scordato anche per chi era.
+mirta n| Per me, nonno.
+ottokar f| Per te. Rifacciamola da capo.`, poi: `ottokar f| Ogni volta che non mi viene un nome, la carica lei. Alla decima nota mi torna sempre.` },
+  { inc: 'pacco', id: 'mirtaT', look: 'mirta', map: 'rocca', x: 14.8, y: 22, dir: 'left', arrivo: 1, muto: 1, txt: `mirta n| La nota che manca non è rotta. Lì il nonno mi faceva il solletico.`, poi: `mirta f| Quattordici note. Anzi, tredici e un solletico.` },
+  // Le tre assenti
+  { inc: 'gregge', id: 'pastoraT', look: 'pastora', map: 'rocca', x: 18, y: 21, dir: 'right', arrivo: 1, dono: { pozione5: 2 },
+    txt: `pastora n| Quarantuno. Le ho portate tutte dentro. Non si offenda nessuno.
+aren n| Le pecore? Qui?
+pastora n| Dal Bivio la gente se ne andava per i campi senza sapere dove. Camminavano. E basta. La Badessa si è messa davanti a loro e ha suonato la campanella.
+| La Badessa mastica, seduta, con intorno undici persone che un'ora fa non sapevano di essere insieme.
+pastora f| Le sono andati dietro. Lei non si è mai voltata a guardare se c'erano. Sapeva che c'erano.`, poi: `pastora n| Manca nessuno. Lo dico ogni ora. Non perché serva. Perché è bello dirlo.` },
+  { inc: 'gregge', id: 'badessaT', look: 'gatto', n: { cre: 'pecoraB', name: 'La Badessa' }, map: 'rocca', x: 16.6, y: 21, dir: 'right', arrivo: 1, muto: 1, txt: `| La Badessa vi guarda. Siete in ritardo, ma ci siete. Passi per questa volta.`, poi: `| La campanella fa un rumore solo. Undici persone alzano la testa.` },
+  // Una pratica in sospeso
+  { inc: 'atto', id: 'remigioT', look: 'remigioB', map: 'rocca', x: 28, y: 15.4, dir: 'right', arrivo: 1, dono: { pozione5: 1 },
+    txt: () => `remigioB n| Ho la ricevuta.
+carrettiereB n| Ce l'ha.
+| Uno ha portato l'acqua del pozzo, dodici secchi. L'altro ha portato il carro. Discutono da un'ora su chi dei due ha portato di più.
+remigioB n| Al Bivio la gente non si ricordava più di chi fosse che cosa. Case, campi, asini. Noi invece avevamo un atto firmato. In tondo.
+carrettiereB f| Allora ne abbiamo fatti altri. Per tutti. Lui scrive, io gli dico che ha sbagliato.
+| ${F('a_resta') ? 'Da una lanterna, accanto a Pico, una voce molto soddisfatta fa notare che manca una virgola.' : 'Remigio tiene pulito un angolo del tavolo. Dice che lì ci sta il notaio, se mai volesse dare un\'occhiata.'}`, poi: `remigioB n| Dodici secchi. Ho il conto.\ncarrettiereB n| Undici e mezzo. Uno l'hai versato guardando me.` },
+  { inc: 'atto', id: 'carrettiereT', look: 'carrettiereB', map: 'rocca', x: 29.4, y: 15.4, dir: 'left', arrivo: 1, muto: 1, txt: `carrettiereB n| Se dovesse sparire tutto, il pozzo resta metà mio. Lo dice la pietra. L'altra metà è sua, purtroppo.`, poi: `carrettiereB f| È un brav'uomo. Non glielo dite: me lo metterebbe per iscritto.` },
+  // Il fischio di Momolo
+  { inc: 'fischio', id: 'bettinaT', look: 'bettina', map: 'rocca', x: 23, y: 27.6, dir: 'down', arrivo: 1, dono: { pozione5: 1 },
+    txt: () => `| Una donna è seduta dove il rumore della cascata è più forte. Fischia verso l'acqua: tre frasi, sempre le stesse. Poi aspetta.
+bettina n| Lo faccio ogni ora. Là fuori è tutto bianco e non si vede la strada. Il fischio invece si sente.
+@wait 400
+| Dalla nebbia, piano, qualcuno risponde. Stona parecchio.
+bettina f| Ecco. ${F('b_tutti') ? 'Questo è uno dei miei. In piazza lo sanno tutti, per via della pasta.' : 'Non so chi sia. Quel fischio era solo mio. Lo sta imparando adesso, camminando.'}
+bettina n| Momolo diceva: non serve cantare bene. Serve che dall'altra parte capiscano che la porta è aperta.`, poi: `bettina f| Da stamattina ne sono arrivati nove. Uno fischia meglio di me. Che nervi.` },
+  // Il rio dei pegni
+  { inc: 'pegni', id: 'luciettaT', look: 'luciettaP', map: 'rocca', x: 22.6, y: 30, dir: 'up', arrivo: 1, dono: { pozione5: 1 },
+    txt: () => F('r_fuori') ? `luciettaP r| Capitani! Dove le attacco?
+aren s| Che cosa?
+| Fuori dalla cascata ci sono sette barche. Sono piene di gente, di coperte e di un armadio.
+luciettaP n| Quelle evaporate. Si sono messe in fila da sole, dietro alla Pazienza. Nel rio non le cercava nessuno: sul registro non esistono più.
+luciettaP f| Bepo ha portato le chiavi. Non servono a niente. Dice che si sente nudo senza.` : `luciettaP n| Siamo in due. La Pazienza e io. Più quattordici che ho raccolto per strada.
+aren n| E le altre barche?
+luciettaP n| Sono ancora nel rio, annodate. Bepo ci dorme sopra. Dice che finché c'è un nodo da sciogliere si ricorda chi è.
+luciettaP f| Gli ho lasciato l'inventario. È alla terza barca.`, poi: `luciettaP n| Se il mondo finisce, finisce in acqua. E io in acqua sono a casa mia.` },
+  // Il cielo sopra il fumo: Vesna sale all'osservatorio
+  { inc: 'stelle', id: 'vesnaT', look: 'vesna', map: 'studio', x: 13, y: 12, dir: 'up', se: () => cap(4) && F('vera') && !cap(5), dono: { pozione5: 1 },
+    txt: () => `vesna s| Voi! Che ci fate qui?
+aren s| Che ci fai tu?
+vesna n| C'era un avviso all'Accademia: «Osservatorio di Monte Lume cerca chi sa guardare. Astenersi chi sa già tutto.» Ho portato la carta. ${F('v_finestre') ? 'Quella con i numeri civici.' : 'Quella che non sta su nessun libro.'}
+| Il telescopio, invece che al cielo, è puntato verso il basso, a oriente. C'è una luce minuscola.
+vesna f| Da qui la soglia di casa mia si vede. L'ho cercata per prima. Papà lascia la candela a destra.
+vesna n| La dottoressa Lumen ha guardato i miei disegni e ha scritto: «Sbagliati. Tenere.» Che cosa vuol dire?
+nives f| Che sei assunta.`, poi: `vesna n| Ho trovato una stella nuova. L'assistente dice che è una mosca sulla lente. L'ho disegnata lo stesso.` },
+  { inc: 'stelle', id: 'vesnaT', look: 'vesna', map: 'rocca', x: 32, y: 13, dir: 'left', arrivo: 1, dono: { pozione5: 1 },
+    txt: `vesna n| Là fuori il bianco ha coperto le strade. Le finestre no.
+| Ha steso per terra la sua carta. Su ogni punto c'è un sassolino.
+vesna n| Ogni volta che arriva qualcuno gli chiedo: che luce lasciavi accesa? Tutti se la ricordano. Anche quelli che non si ricordano il nome.
+| Un uomo si china, mette un sasso accanto agli altri e resta a guardarlo.
+vesna f| Quando torniamo, basta seguire quelle.`, poi: `vesna n| Trentanove finestre. Manca poco a una costellazione che si veda da tutte e due le parti del confine.` },
+  // Chi trattiene il fiato
+  { inc: 'conta', id: 'assistenteT', look: 'assistente', map: 'rocca', x: 33, y: 17, dir: 'left', arrivo: 1, dono: { pozione5: 1 },
+    txt: () => `assistente n| La dottoressa mi ha detto di mettere in salvo i dati importanti. Ho portato un cassetto.
+aren n| Uno solo? Ne avete quattromila.
+| Dentro, sopra una coperta piegata, ci sono due pietre vicine. Una luce piccola e una un po' meno piccola.
+bimboC f| ...novantotto, novantanove, cento! Arrivo!
+nonnaC r| Non guardare! Hai guardato!
+| ${F('s_giro') ? 'Intorno al cassetto sono seduti sei bambini. Sanno già tutte le regole e ne hanno aggiunte tre.' : 'Intorno al cassetto si sono seduti dei bambini. Uno, piano, chiede se può giocare anche lui.'}
+assistente f| Qui la gente dimentica i numeri. Loro due no. Allora contiamo tutti insieme.`, poi: `assistente n| Siamo arrivati a mille. Nessuno si è perso. Come dato è notevole.` },
+  // I fogli di Lina e un piatto di troppo: due cose lasciate nel posto che è diventato bianco
+  { inc: 'fogli', id: 'foglioT', prop: 'foglio', l: 'Guarda', map: 'ponteB', x: 36, y: 18.6, se: () => c5() && !F('soglia1'),
+    txt: () => `| Un foglio, fermato con un sasso. È un disegno a pastello: una bambina${F('l_tutti') ? ' con sei mani' : ' che somiglia a una rapa'}.
+aren n| È quello di Lina. L'aveva messo in tasca a qualcuno.
+| Intorno è tutto bianco, le case, l'erba, l'ombra delle persone. Il foglio no. I colori sono ancora tutti lì, fino ai bordi.
+nives s| Perché non si cancella?
+aren n| ${F('l_tutti') ? 'Perché l\'hanno fatto in tanti. Per toglierlo bisognerebbe che se lo dimenticassero tutti insieme.' : 'Non lo so. Forse perché lo stiamo guardando.'}`, poi: `| Il pastello rosso è un po' uscito dal bordo. È la cosa più viva di tutta la piazza.` },
+  { inc: 'piatto', id: 'piattoT', prop: 'tavolo', l: 'Siediti', map: 'ponteB', x: 34, y: 21.4, se: () => c5() && !F('soglia1'), dono: { pozione6: 2 },
+    txt: () => `| Un tavolo in mezzo alla piazza. Sopra c'è un piatto, coperto con un altro piatto. È caldo.
+nives s| Chi può averlo messo qui?
+| Sotto c'è un biglietto, scritto con la calligrafia di Sara: «Per chi arriva. Il sale è a parte.»
+@wait 400
+aren n| È lo stesso di casa sua. Quello in più.
+| Ne mangiate un po' per uno. ${F('t_riga') ? 'Qualcuno, senza dirlo, ne lascia una parte sul bordo. Anche nel registro di Holt c\'era una riga così.' : 'Ne resta. Lo coprite di nuovo, perché non si raffreddi.'}`, poi: `| Il piatto è coperto. Se si avvicina la mano, è ancora caldo.` },
+];
+const vale = t => fatto(t.inc) && (t.arrivo ? c5() && !F('soglia1') : t.se());
+const chiave = t => t.id + (t.arrivo ? 5 : TRACCE.filter(q => q.id === t.id).indexOf(t));
+const parla = t => async C => {
+  const k = chiave(t), L = S.flags.tracce ||= [], T = v => typeof v === 'function' ? v() : v; C.scene(); if (L.includes(k)) return D(C, T(t.poi));
+  await D(C, T(t.txt)); L.push(k); for (const o in t.dono || {}) C.give(o, t.dono[o]); C.save(); const e = C.W.get(t.id); if (e) e.segno = 0;
+};
+// Quante persone aiutate sono arrivate da sole, nel capitolo 5
+export const arrivati = () => new Set(TRACCE.filter(t => t.arrivo && vale(t)).map(t => t.inc)).size;
+ITEMS.registroH = { name: 'Pagina di Holt', slot: 'acc', mod: { pv: 180, atk: 10, mag: 10, vel: 4 }, price: 0, d: 'PV massimi +180, Attacco +10, Magia +10, Velocità +4. Un elenco di nomi. In fondo c\'è scritto: «Venuti da soli».' };
+const NOMI = { fiori: 'una fioraia', pacco: 'un giocattolaio con la nipote', gregge: 'quarantuno pecore', atto: 'due che litigano', fischio: 'una che fischia', pegni: 'una con la barca', stelle: 'una che disegna finestre', conta: 'un cassetto' };
+const registro = dopo => async C => {
+  if (F('registroOk') || arrivati() < 3) return dopo(C); const n = arrivati(), L = [...new Set(TRACCE.filter(t => t.arrivo && vale(t)).map(t => t.inc))].map(k => NOMI[k]); C.scene();
+  await D(C, `sergente n| Esploratore. Una cosa di servizio.
+| Holt gira il registro perché si possa leggere. La colonna degli arrivi è piena. Quella dei motivi è quasi vuota.
+sergente n| Oggi sono entrate parecchie persone che io non conosco. Per esempio: ${L.join(', ').replace(/, ([^,]+)$/, ' e $1')}. A ognuna ho chiesto: chi vi manda?
+aren n| E che cosa hanno risposto?
+sergente n| Tutte la stessa cosa. «Quello con la sciarpa.» Il nome, qualcuno, non se lo ricordava. La sciarpa sì.
+@wait 400
+aren t| Erano solo dei favori.
+sergente f| Già. Nella colonna ho scritto: «venuti da soli». ${n >= 6 ? 'Ho dovuto aggiungere un foglio. Tenga, è la copia. Pesa, per essere carta.' : 'Mi sembrava importante che restasse da qualche parte.'}`);
+  set('registroOk'); if (n >= 6) C.give('registroH', 1); else C.give('pozione5', 2); C.save();
+};
+const una = { npcs: STORY.npcs, dress: STORY.dress };
+STORY.npcs = m => {
+  let L = una.npcs(m); if (S.storia || !L.length) return L;
+  if (m === 'vostrad' && fatto('stelle') && cap(4)) L = L.filter(n => n.look !== 'vesna');
+  if (m === 'rocca' && c5()) { const h = L.find(n => n.look === 'sergente'); if (h && !F('soglia1')) { h.segno ||= !F('registroOk') && arrivati() >= 3; h.talk = registro(h.talk); } }
+  for (const t of TRACCE) if (!t.prop && t.map === m && vale(t)) L.push({ look: t.look, id: t.id, x: t.x, y: t.y, dir: t.dir, talk: parla(t), segno: !t.muto && !(S.flags.tracce || []).includes(chiave(t)), ...t.n });
+  return L;
+};
+STORY.dress = (m, W) => { una.dress(m, W); if (S.storia) return; for (const t of TRACCE) if (t.prop && t.map === m && vale(t)) W.stage.addProp(t.prop, t.x, t.y, { id: t.id }).act = { l: t.l, run: parla(t) }; };
+
