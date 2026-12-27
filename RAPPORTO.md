@@ -121,3 +121,19 @@ Le otto fasi sono concluse, dalla 0.68.0 alla 0.72.0. Ogni versione è stata uni
 **Equilibrio** (40 partite automatiche per misura, vittorie a Normale e Difficile): primo capo 100% e 48%, la sua variante a due 100% e 70%, capo finale 95-100% e 48-85% secondo le parole salvate.
 
 **Salvataggi**: compatibili. La storia ha i suoi, separati.
+
+## «Traslochi celesti» (0.76.0)
+
+**Fatto**
+- Storia nuova, autonoma e allegra, dal menu «Altre storie»: un viaggio in mongolfiera in cui tre volte si sceglie che cosa buttare. Le cose cadute restano nei posti in cui atterrano; quelle rimaste a bordo cambiano alcuni momenti e uno scontro. Tre finali.
+- Dieci volti generati dall'autore, tre protagonisti con tecniche e intese proprie, Quaderno, guida, apertura.
+
+**File**: `src/data/story32.js`, `scene32.js`, `chars32.js`, `looks32.js`, `maps32.js`, `src/art/props32.js`, `src/coreo32.js`, `src/zavorra.js` (nuovi).
+
+**Prove**: `test/trasloco.cjs` (tre partite fino ai tre finali, in cui cadono tutte e dieci le cose, anche con scontri veri), più la suite completa.
+
+**Equilibrio** (40 partite automatiche per misura, vittorie a Normale e Difficile): primo capo 100% e 53%, la sua variante alleggerita 100% e 68%, capo finale 100% e 55%.
+
+**Salvataggi**: compatibili. La storia ha i suoi, separati.
+
+**Limiti**: gli altri volti hanno solo l'espressione di base; le illustrazioni d'apertura dipinte arrivano a gruppi.

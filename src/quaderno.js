@@ -1,4 +1,5 @@
 // Il Quaderno: al posto del Diario di Aren, nelle storie a parte. Ogni storia mostra le sue pagine.
+import { COSE as COSETC, K as KTC, via as viaTc } from './data/story32.js';
 import { PAROLE as PAROLEOB, NOMI as NOMIOB, giorno as giornoOb, persa as persaOb, nuove as nuoveOb, saputi as saputiOb } from './data/story31.js';
 import { S } from './state.js';
 import { ui, el, esc } from './ui.js';
@@ -92,6 +93,10 @@ const PAGINE = {
     if (!S.flags.arrivataCu) return; const K = Object.keys(PAGINECU).filter(vistoCu);
     carta('Il registro della zia', (voci(K.map(k => [PAGINECU[k][0], `${PAGINECU[k][1]} Chi è? ${scrittoCu(k) ? GENTE27[scrittoCu(k)] : 'Non lo so ancora.'}`])) || '<p>La colonna «Chi è?» è vuota.</p>') + '<p style="opacity:.7">Si scrive al bancone della trattoria. Chi ha tutti i nomi giusti avrà una risposta in più, l\'ultima notte.</p>');
     carta('In dispensa', `<p>${esc(dispensaCu().map(nomeCu).join(', '))}.</p><p style="opacity:.7">Ogni cliente ha una cosa che conta per lui: senza quella il piatto è solo buono. Di solito, di giorno, qualcuno ne parla.</p>`);
+  },
+  trasloco(carta) {
+    const riga = k => { const n = viaTc()[k]; return [COSETC[k].n, n === undefined ? `A bordo. ${COSETC[k].a}` : COSETC[k].giu[n]]; }, su = KTC.filter(k => viaTc()[k] === undefined), giu = KTC.filter(k => viaTc()[k] !== undefined);
+    carta(`Il conto della ditta: ${su.length} a bordo`, voci(su.map(riga))); carta(`Consegnate prima del previsto: ${giu.length}`, voci(giu.map(riga)) || '<p>Nessuna. È un record, per la ditta.</p>');
   },
   smemora(carta) {
     const g = giornoOb(), K = Object.keys(PAROLEOB).filter(k => PAROLEOB[k].notte < g), riga = k => persaOb(k) ? ['_'.repeat(k.length), 'Era a matita.'] : [nuoveOb().includes(k) ? PAROLEOB[k].uma : k, PAROLEOB[k].d];

@@ -1,7 +1,7 @@
 // Funzionamento senza rete, e avvio immediato: il codice di una versione si scarica tutto insieme, poi si usa sempre la copia.
 // Una versione nuova si prepara di nascosto e aspetta: subentra al prossimo avvio, o quando si tocca «Aggiorna» nel titolo (src/rete.js). Così non si mescolano mai file di versioni diverse.
 // Ritratti, quadri e musiche: prima la copia, restano fra una versione e l'altra e si rinnovano una volta per versione.
-const V = '0.75.0', C = 'suikofantasy-' + V, MEDIA = 'suikofantasy-media', grande = u => /\/(ritratti|quadri|audio)\//.test(new URL(u).pathname);
+const V = '0.76.0', C = 'suikofantasy-' + V, MEDIA = 'suikofantasy-media', grande = u => /\/(ritratti|quadri|audio)\//.test(new URL(u).pathname);
 const segno = u => new URL('_rinnovati' + new URL(u).pathname, registration.scope).href; // file grandi già richiesti con questa versione
 // Parte dalla pagina e segue gli import: qualunque file manchi, la versione nuova non si installa e resta quella di prima
 async function prepara() {
