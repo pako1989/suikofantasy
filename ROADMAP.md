@@ -71,5 +71,17 @@ Scegliere la prima voce aperta, farla, giocarla e guardarla su schermo da telefo
 - 0.65.0: cambio di personaggio durante lo scontro, perle da legare alle armi, spinte e acqua che sale in alcuni scontri. Fatto.
 - 0.66.0: impronte per chi rigioca (Nuova partita +): il gioco ricorda le scelte della partita precedente. Fatto.
 - 0.67.0: cinque scene già viste, rivissute con gli occhi di un altro personaggio, dal falò o dal Diario. Fatto.
-- Poi: piccoli rimandi e qualche cameo fra le storie.
-- Poi: aperture illustrate per le altre storie, «Due fratelli, due bandiere» (con un campo di battaglia più grande in uno scontro), «Il paese che dimentica».
+- 0.68.0: compagni che ricordano le scelte (al falò e lungo la strada) e incarichi che lasciano traccia. Fatto.
+
+## Piano dell'autore (27 dicembre 2026)
+
+1. Compagni che ricordano. Fatto (0.68.0).
+2. Incarichi che lasciano traccia. Fatto (0.68.0).
+3. Legami che crescono viaggiando: combo, scontri fianco a fianco, conversazioni; amicizie, rivalità, riconciliazioni.
+4. Obiettivi tattici in alcuni scontri della storia principale.
+5. Il filo sentimentale: può sbocciare secondo le scelte.
+6. Un mistero facoltativo sparso nel mondo, con aiuti graduali.
+7. Rimandi e camei fra le storie, aperture illustrate per le altre storie.
+8. «Due fratelli, due bandiere»: storia nuova, con campo di battaglia largo.
+
+Il resoconto di ogni fase è in `RAPPORTO.md`.

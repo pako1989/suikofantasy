@@ -44,6 +44,7 @@ import './data/incarichi5.js';
 import './data/incarichi6.js';
 import './data/incarichi7.js';
 import './data/incarichi8.js';
+import './data/tracce.js';
 import './data/case2.js';
 import './data/pesca.js';
 import './data/pagine.js';
