@@ -313,3 +313,11 @@ Prima: 100 partite per misura. Dopo: 80. L'oscillazione è di qualche punto, qui
 **Che cosa si è fatto**: riguardate le 213 schermate della prova su tre misure. Copertine, generi e filtri in «Altre storie»; acquisti a cinque; il suggerimento degli scontri sparisce quando non serve più. Prove ampliate: `test/altre.cjs` e `test/capi.cjs`.
 
 **Limiti**: le schermate dicono se una cosa si legge, non se è comoda: serve chi gioca davvero sul telefono.
+
+## 0.93.0: Prima mangiano le bestie
+
+**Che cosa si è fatto**: storia nuova, circa 6400 parole a partita, tre finali. Un modo di giocare nuovo (`src/governo.js`) e una creatura in squadra che ubbidisce secondo come è stata trattata.
+
+**Prove**: `test/drago.cjs` con tre modi di giocare, anche con scontri veri nelle tre difficoltà; salvataggi riaperti; persone fuori posto controllate. Capi in automatico, con tre modi diversi di crescere la creatura (40 partite ciascuno): Normale 98-100%, Difficile 55-65%. Il modo scelto cambia come si combatte, non quanto è difficile.
+
+**Limiti**: ritratti classici e apertura provvisoria. In automatico la creatura gioca bene da sola; a mano, chi non la controlla sempre può trovarla più scomoda di così. Nulla è stato provato su un telefono vero.

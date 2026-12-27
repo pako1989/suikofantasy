@@ -203,7 +203,8 @@ function anime(n, ex) {
 }
 addEventListener('error', e => { const m = e.target.tagName === 'IMG' && /ritratti\/([A-Za-z0-9]+)(?:_[a-z]+)?\.webp$/.exec(e.target.src); if (m) e.target.src = disegnato(m[1]); }, true);
 export const portraitURL = (n, ex = 'n') => { n = abito(n); return anime(n, ex) || disegnato(n, ex); };
-function disegnato(n, ex = 'n') { const k = n + ex; if (!cache.has(k)) { cache.set(k, drawPortrait(n, ex, undefined, 2).toDataURL('image/webp', .9)); if (cache.size > 60) cache.delete(cache.keys().next().value); } return cache.get(k); }
+// Chi non è una persona porta con sé il suo ritratto (`ritratto` in LOOKS)
+function disegnato(n, ex = 'n') { if (LOOKS[n]?.ritratto) return LOOKS[n].ritratto(ex); const k = n + ex; if (!cache.has(k)) { cache.set(k, drawPortrait(n, ex, undefined, 2).toDataURL('image/webp', .9)); if (cache.size > 60) cache.delete(cache.keys().next().value); } return cache.get(k); }
 // Ritratti piccoli per gli elenchi del Diario: restano in memoria tutti
 const mini = new Map();
-export function miniatura(n) { const a = anime(n, 'n'); if (a) return a; if (!mini.has(n)) mini.set(n, drawPortrait(n, 'n', undefined, .6).toDataURL('image/webp', .85)); return mini.get(n); }
+export function miniatura(n) { const a = anime(n, 'n'); if (a) return a; if (LOOKS[n]?.ritratto) return disegnato(n); if (!mini.has(n)) mini.set(n, drawPortrait(n, 'n', undefined, .6).toDataURL('image/webp', .85)); return mini.get(n); }

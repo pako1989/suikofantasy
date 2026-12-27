@@ -10,6 +10,7 @@ import { foto, mossa, vinto } from './legami.js';
 import { scheda, vista } from './scheda.js';
 import { S, opts, gainXp, give, save, saveOpts, stats, skillsOf } from './state.js';
 import { ui, el, auto, esc } from './ui.js';
+import { LOOKS } from './data/looks.js';
 import { portraitURL } from './art/portraits.js';
 import { Fx, FXSFX } from './fx.js';
 import { Audio } from './audio.js';
@@ -30,7 +31,7 @@ export class Battle {
     for (const u of this.core.units) this.vista(u);
     this.ents = this.core.units.map(u => u.v); this.dom();
   }
-  vista(u) { const v = u.v = { u, look: u.look, sp: null, fr: 'idle', flip: !!u.side, a: 1, fl: 0, z: 0, blob: u.big ? 96 : 26, an: Math.random() * 6 }; v.x = cx(u); v.y = cy(u); v.x0 = v.x; if (u.spr) v.cre = u.spr; v.fly = u.fly; v.x += u.side ? 90 : -90; v.in = 1; if (u.gdMax && this.root) this.insegna(u); return v; }
+  vista(u) { const v = u.v = { u, look: u.look, sp: null, fr: 'idle', flip: !!u.side, a: 1, fl: 0, z: 0, blob: u.big ? 96 : 26, an: Math.random() * 6 }; v.x = cx(u); v.y = cy(u); v.x0 = v.x; const cre = u.spr || LOOKS[u.look]?.cre?.(); if (cre) v.cre = cre; v.fly = u.fly; v.x += u.side ? 90 : -90; v.in = 1; if (u.gdMax && this.root) this.insegna(u); return v; }
   dom() { this.root = el('div', '#bat', '', ui.root); this.dT = el('div', '#turni', '', this.root); this.dS = el('div', '#squad', '', this.root); this.dC = el('div', '#cmd hide', '', this.root); this.dL = el('div', '#lista win hide', '', this.root); this.dI = el('div', '#info win hide', '', this.root); if (this.core.units.some(u => u.boss)) { this.root.className = 'boss'; this.dB = el('div', '#hpboss', '', this.root); this.dT.style.paddingBottom = '14px'; } if (this.core.meta || this.core.marea) { this.root.classList.add('conmeta'); if (this.dB) this.root.classList.add('concapo'); this.dM = el('div', '#meta win', '', this.root); } for (const u of this.core.units) if (u.side && !this.f.tut) this.insegna(u);
     this.dV = el('button', '#vel win', '', this.root); const v = () => { this.dV.textContent = '×' + (opts.vel || 1); this.dV.setAttribute('aria-label', opts.vel === 2 ? 'Velocità doppia' : 'Velocità normale'); }; v(); this.dV.onclick = () => { opts.vel = opts.vel === 2 ? 1 : 2; saveOpts(); v(); Audio.sfx('ok'); };
     this.dZ = el('button', '#vista win', '', this.root); const z = () => { this.dZ.textContent = opts.vicina ? '−' : '+'; this.dZ.setAttribute('aria-label', opts.vicina ? 'Visuale su tutta la griglia' : 'Visuale vicina'); }; z(); this.dZ.onclick = () => { opts.vicina = opts.vicina ? 0 : 1; this.pan = 0; saveOpts(); z(); Audio.sfx('ok'); };
@@ -79,7 +80,7 @@ export class Battle {
   async start() {
     Audio.music(this.f.music || 'battaglia'); await this.g.fade(0, 260); await this.w(650);
     if (this.o.back) this.floatAt(this.cam.x, this.cam.y - 30, 'Attacco di sorpresa!', 't'); await entra(this); await this.presenta(); let st;
-    while (!(st = this.core.status())) { const n = this.core.next(); if (n.cast) { this.cur = null; this.refresh(); await this.play(this.core.resolveCast(n.cast)); continue; } const u = this.cur = n.u; this.pan = 0; await this.play(this.core.startTurn(u)); this.refresh(); if (!u.side && this.auto) this.prudenza(); let a; if (u.side || auto.on || this.auto) { await this.w(u.side ? 260 : 120); a = this.core.ai(u); } else a = await this.command(u); this.info(''); this.cells = []; if (a.k === 'flee') { if (Math.random() < .62) { st = 'flee'; break; } this.floatAt(u.v.x, u.v.y, 'Fuga fallita', 't', 40); this.core.end(u, 100); await this.w(500); continue; } { const prima = foto(this.core), ev = this.core.exec(u, a); mossa(this.core, u, a, prima); await this.play(ev); } this.cur = null; this.refresh(); }
+    while (!(st = this.core.status())) { const n = this.core.next(); if (n.cast) { this.cur = null; this.refresh(); await this.play(this.core.resolveCast(n.cast)); continue; } const u = this.cur = n.u; this.pan = 0; await this.play(this.core.startTurn(u)); this.refresh(); if (!u.side && this.auto) this.prudenza(); const suo = !u.side && u.pv > 0 && CHARS[u.id]?.turno?.(this.core, u); if (suo) { if (suo.dice) this.floatAt(u.v.x, u.v.y, suo.dice, 't', 44); if (suo.male && u.pv > 1) { const n = Math.min(u.pv - 1, Math.round(u.maxPv * suo.male)); u.pv -= n; await this.play([{ t: 'dmg', u, n, dot: 1 }]); this.refresh(); } } let a; if (u.side || auto.on || this.auto || suo?.solo) { await this.w(u.side ? 260 : 120); a = this.core.ai(u); } else a = await this.command(u); this.info(''); this.cells = []; if (a.k === 'flee') { if (Math.random() < .62) { st = 'flee'; break; } this.floatAt(u.v.x, u.v.y, 'Fuga fallita', 't', 40); this.core.end(u, 100); await this.w(500); continue; } { const prima = foto(this.core), ev = this.core.exec(u, a); mossa(this.core, u, a, prima); await this.play(ev); } this.cur = null; this.refresh(); }
     this.sync(st === 'win'); if (st === 'win') await this.win(); else if (st === 'flee') { await this.g.fade(1, 300); } else { Audio.music(null); await this.w(900); }
     this.root.remove(); this.stage.free(); return st;
   }
