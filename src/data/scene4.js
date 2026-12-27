@@ -52,7 +52,7 @@ const BORDO = {
 STORY.npcs = m => {
   if (zitti()) return []; let L = una.npcs(m); const N = (look, x, y, dir, tk, o = {}) => L.push({ look, x, y, dir, talk: typeof tk === 'string' ? talk(tk) : tk, ...o });
   if (F('via') || S.flags.via) L = L.filter(n => !S.flags.via?.[(n.id || n.look).replace(/[AF]$/, '')]);
-  if (m === 'rocca' && F('cap4')) { for (const n of L) if (DOPO[n.look] && F(DOPO[n.look])) n.talk = GENTE4.rocca[n.look]; if (F('fine4')) N('ilaria', 34.4, 19.6, 'left', GENTE4.rocca.ilaria); }
+  if (m === 'rocca' && F('cap4')) { for (const n of L) if (DOPO[n.look] && F(DOPO[n.look])) n.talk = GENTE4.rocca[n.look]; if (F('fine4')) N('ilaria', 33.3, 19.6, 'left', GENTE4.rocca.ilaria); }
   if (m === 'aeronave') for (const k in BORDO) if (fuori(k)) N(k, BORDO[k][0], BORDO[k][1], BORDO[k][2], turns(k + 'A', ...BORDO[k].slice(3)), { id: k + 'A' });
   if (m === 'studio' && F('vera')) N('assistente', 9, 9.4, 'down', GENTE4.lume.assistente);
   if (m === 'lume' && F('vera')) { N('recluta', 15.6, 10.6, 'right', GENTE4.lume.recluta); N('assistente', 24.4, 11, 'left', async C => { await turns('scorte4', `assistente n| Vendo le scorte dell'osservatorio. La dottoressa ha ordinato il triplo di tutto, tre volte.`)(C); await C.shop('lume'); }, { verb: 'Compra', id: 'scorte', name: 'Assistente' }); }
