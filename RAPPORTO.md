@@ -321,3 +321,7 @@ Prima: 100 partite per misura. Dopo: 80. L'oscillazione è di qualche punto, qui
 **Prove**: `test/drago.cjs` con tre modi di giocare, anche con scontri veri nelle tre difficoltà; salvataggi riaperti; persone fuori posto controllate. Capi in automatico, con tre modi diversi di crescere la creatura (40 partite ciascuno): Normale 98-100%, Difficile 55-65%. Il modo scelto cambia come si combatte, non quanto è difficile.
 
 **Limiti**: ritratti classici e apertura provvisoria. In automatico la creatura gioca bene da sola; a mano, chi non la controlla sempre può trovarla più scomoda di così. Nulla è stato provato su un telefono vero.
+
+## 0.93.1: i volti di Prima mangiano le bestie
+
+Nove ritratti e apertura generati dall'autore, sfondo verde tolto dallo script, copertina ricavata dall'apertura. Nessuna regola cambiata. Non provato su un telefono vero.
