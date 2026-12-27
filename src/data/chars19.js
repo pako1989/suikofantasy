@@ -17,7 +17,7 @@ Object.assign(FIGHTS, {
   rivaX: { arena: 'rivaX', lieve: .8, foes: [['mancaX', 6, 1], ['mancaX', 7, 4]], noflee: 1, music: 'brina', meta: { k: 'proteggi', titolo: 'Proteggi Dora', chi: 'doraX', nome: 'Dora', x: 0, y: 3, pv: .7, perso: 'Dora è scivolata di nuovo nel fiume.', spiega: 'Le Mancanze vengono per la bambina, e <b>non deve cadere</b>. Chi si difende accanto a lei la ripara. Le cure funzionano anche su di lei.' } },
   ansa1X: { arena: 'ansaX', lieve: .85, foes: [['mancaX', 6, 2], ['mancaX', 7, 4]] },
   ansa2X: { arena: 'ansaX', lieve: .85, foes: [['pesoX', 6, 2], ['mancaX', 7, 4]] },
-  pesatriceX: { arena: 'moloX', foes: [['pesatriceX', 6, 3], ['pesoX', 7, 1]], music: 'boss', noflee: 1, fasi: [
+  pesatriceX: { arena: 'moloX', lieve: .87, clemente: .88, foes: [['pesatriceX', 6, 3], ['pesoX', 7, 1]], music: 'boss', noflee: 1, fasi: [
     { at: .66, sfx: 'smash', dice: [['pesatriceX', 'Interessante. Lei pesa più di quello che dice la scheda.'], ['brando', 'È l\'arrosto.'], ['nives', 'È l\'arrosto.']], foes: [['mancaX', 8, 5]] },
     { at: .33, sfx: 'quake', dice: [['pesatriceX', 'Smettetela di aiutarvi. Mi falsate la misura.'], ['aren', 'È un\'abitudine.']], sk: [['pariX', .3], ['taraX', .25], ['grammoX', .25]] }] },
 });

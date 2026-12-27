@@ -65,7 +65,7 @@ Object.assign(FIGHTS, {
   rondaZ: { arena: 'monteZ', foes: [['guardiaMZ', 6, 2], ['guardiaMZ', 6, 4]] },
   rondaZ2: { arena: 'monteZ', foes: [['guardiaMZ', 5, 3], ['fischiettoZ', 7, 1], ['contabileZ', 7, 5]] },
   tettiZ: { arena: 'altarivaZ', foes: [['gildanaZ', 5, 1], ['gildanaZ', 5, 4], ['gildanoZ', 7, 3]] },
-  fermoZ1: { arena: 'cavoZ', foes: [['fermoZ', 6, 3], ['guardiaMZ', 5, 1]], music: 'boss', noflee: 1, until: .35, fasi: [
+  fermoZ1: { arena: 'cavoZ', lieve: 1.17, clemente: 1.12, foes: [['fermoZ', 6, 3], ['guardiaMZ', 5, 1]], music: 'boss', noflee: 1, until: .35, fasi: [
     { at: .72, sfx: 'no', dice: [[null, 'Fermo mostra un cartello. «ARRIVANO RINFORZI.» Lo gira. «IN ORARIO.»'], ['zaira', 'Li ha preparati prima. Tesoro, tu sei malato.']], foes: [['guardiaMZ', 7, 5]] }] },
   banchinaZ: { arena: 'moloZ', foes: [['gildanaZ', 5, 1], ['gildanaZ', 5, 4], ['contabileZ', 7, 3]], noflee: 1, fasi: [{ caduti: 2, dice: [['pia', 'NE ARRIVANO ALTRI?'], ['anselmo', 'Due. Uno e mezzo, guardando meglio.']], foes: [['gildanoZ', 7, 1], ['gildanaZ', 8, 4]] }] },
   cleliaZ: { arena: 'moloZ', foes: [['cleliaZ', 7, 3], ['gildanaZ', 5, 1], ['gildanaZ', 5, 5]], music: 'boss', noflee: 1, fasi: [

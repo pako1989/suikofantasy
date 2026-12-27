@@ -43,7 +43,7 @@ Object.assign(FIGHTS, {
   vallettiGi: { arena: 'atrioGi', foes: [['vallettoGi', 6, 1], ['vallettoGi', 7, 3], ['vallettoGi', 6, 5]], noflee: 1 },
   spazziniGi: { arena: 'studioGi', foes: [['spazzinoGi', 6, 1], ['spazzinoGi', 6, 5], ['spazzinoGi', 7, 3]], noflee: 1, music: 'lama', meta: { k: 'proteggi', titolo: 'Proteggi il Maestro', chi: 'maestroGi', nome: 'Il Maestro', x: 0, y: 1, pv: .8, perso: 'Gli spazzini hanno portato via il Maestro.', spiega: 'Gli spazzini buttano via tutto quello che è fermo. Il Maestro è fermo, e <b>non deve finire nel secchio</b>. Chi si difende accanto a lui lo ripara.' } },
   serraGi: { arena: 'serraGi', foes: [['spazzinoGi', 6, 2], ['vallettoGi', 7, 4], ['vallettoGi', 7, 0]], noflee: 1 },
-  mezzanotteGi: { arena: 'studioGi', foes: [['mezzanotteGi', 6, 3]], music: 'boss', noflee: 1, clemente: .9, fasi: [
+  mezzanotteGi: { arena: 'studioGi', lieve: .89, clemente: .93, foes: [['mezzanotteGi', 6, 3]], music: 'boss', noflee: 1, fasi: [
     { at: .66, sfx: 'bell', dice: [['orologiaiaX', 'Sta contando. Sono i quarti.'], ['ragazzaX', 'E quando ha finito di contare?'], ['orologiaiaX', 'Di solito qui si va a letto.']], foes: [['vallettoGi', 8, 1]] },
     { at: .33, sfx: 'quake', dice: [['cuocoX', 'Dodici. Adesso ne batte dodici.'], ['attriceX', 'Finalmente qualcuno che sa fare un finale.']], sk: [['dodiciGi', .3], ['quartiGi', .25], ['pesiGi', .25]] }] },
 });
