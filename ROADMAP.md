@@ -67,3 +67,4 @@ Scegliere la prima voce aperta, farla, giocarla e guardarla su schermo da telefo
 - 0.61.0: La testimone non ricorda niente, storia nuova che si gioca all'indietro: prima il mattino, poi la notte due ore alla volta, e tutto deve tornare.
 - 0.62.0: un terzo incarico facoltativo nel capitolo 2, con un rompicapo nuovo: far uscire una barca da un canale pieno di barche.
 - 0.63.0: barra del menu in basso con le icone, vicino al pollice, e scheda di chi combatte tenendo premuto.
+- 0.64.0: La carovana, storia nuova: un viaggio con l'acqua contata, tre posti e troppe persone che vogliono partire. Negli scontri arrivano le spinte e il campo che si allaga.

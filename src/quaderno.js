@@ -22,6 +22,7 @@ import { pub as pubSp, indizi as indiziSp, MACCHINE as MACCHINESP, INDIZI as IND
 import { GUSTI as GUSTISP, PIENO } from './platea.js';
 import { PAGINE as PAGINECU, GENTE27, visto as vistoCu, scritto as scrittoCu, dispensa as dispensaCu, nomeCosa as nomeCu } from './data/story27.js';
 import { ora as oraTe, ORE28, COSE28, POSTI28, STATI as STATITE, visto as vistoTe, LISTA as LISTATE, perche as percheTe, quanti28 } from './data/story28.js';
+import { su as suCv, otri as otriCv, MAX as MAXCV, NOMIP29, ALLA, GENTE29 as GENTECV, salvi as salviCv, aspettano as aspettanoCv, fatti as fattiCv, mancano as mancanoCv } from './data/story29.js';
 import { giro as giroPo, date as datePo, DATE as DATEPO, TAPPE as TAPPEPO, ORE as OREPO, CALDO as CALDOPO, GIORNI as GIORNIPO } from './data/story25.js';
 import { ORDINE, NOMIP, LUOGHI, bene, contenti, dove as dove5 } from './data/story24.js';
 import { CHARS } from './data/chars.js';
@@ -89,6 +90,13 @@ const PAGINE = {
     if (!S.flags.arrivataCu) return; const K = Object.keys(PAGINECU).filter(vistoCu);
     carta('Il registro della zia', (voci(K.map(k => [PAGINECU[k][0], `${PAGINECU[k][1]} Chi è? ${scrittoCu(k) ? GENTE27[scrittoCu(k)] : 'Non lo so ancora.'}`])) || '<p>La colonna «Chi è?» è vuota.</p>') + '<p style="opacity:.7">Si scrive al bancone della trattoria. Chi ha tutti i nomi giusti avrà una risposta in più, l\'ultima notte.</p>');
     carta('In dispensa', `<p>${esc(dispensaCu().map(nomeCu).join(', '))}.</p><p style="opacity:.7">Ogni cliente ha una cosa che conta per lui: senza quella il piatto è solo buono. Di solito, di giorno, qualcuno ne parla.</p>`);
+  },
+  carovana(carta) {
+    const n = k => NOMIP29[k][0].toUpperCase() + NOMIP29[k].slice(1), L = suCv(), mare = S.flags.fondoPieno, V = salviCv(), g = n => `<div class="gessi" aria-hidden="true">${Array.from({ length: MAXCV }, (_, i) => `<i class="${i < n ? 'fatto' : ''}"></i>`).join('')}</div>`;
+    if (!mare) carta('Il registro di Ambra', `<p>Otri: <b>${otriCv()}</b> su ${MAXCV}.</p>${g(otriCv())}<p style="opacity:.7">Ogni tratto costa tre otri per chi cammina, più quelli di chi sta sul guscio.</p>`);
+    if (!mare || L.length) carta('Sul guscio', voci(L.map(k => [n(k), GENTECV[k].att])) || '<p>Nessuno, per ora.</p>');
+    const R = Object.entries(S.flags.restaCv || {}).filter(([k]) => !L.includes(k)); if (!mare && R.length) carta('Quelli che aspettano', voci(R.map(([k, t]) => [n(k), `È rimasto qualcuno ${ALLA[t]}. Il registro dice: «prossimo giro».`])));
+    if (mare) { const M = [0, 1, 2].filter(t => !fattiCv().includes(t) && aspettanoCv(t).length); carta('Da riprendere', voci(M.map(t => [`${ALLA[t][0].toUpperCase()}${ALLA[t].slice(1)}`, (Object.keys(S.flags.puntaCv || {}).length && S.flags.postoCv === t && mancanoCv().length ? mancanoCv() : aspettanoCv(t)).map(n).join(', ') + '.'])) || '<p>Nessuno. Ci sono tutti.</p>'); if (Object.keys(V).length) carta('Ripresi', voci(Object.entries(V).map(([k, q]) => [n(k), q === 2 ? 'Zuppo.' : 'Asciutto.']))); }
   },
   testimone(carta) {
     const h = oraTe(), K = Object.keys(COSE28); if (h === 4) carta('Stamattina, alle cinque', voci(K.filter(k => vistoTe(4, k)).map(k => [COSE28[k].N, `Era ${POSTI28[STATITE[4][k]]}.`])) || '<p>Ancora niente. Bisogna guardarsi intorno.</p>');
