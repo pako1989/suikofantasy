@@ -13,7 +13,7 @@ JRPG in italiano che gira nel browser, pensato prima di tutto per il telefono. Q
 - `src/data/ritratti.js` lo scrive `tools/ritratti.py`: non modificarlo a mano.
 - Le storie aperte a tutti dal titolo non devono anticipare la trama principale.
 
-Le prossime cose da fare sono in `ROADMAP.md`.
+Le prossime cose da fare sono in `ROADMAP.md`. Tre skill in `.claude/skills/` raccolgono i passaggi ripetuti: `rpg` (regole di gioco ed equilibrio), `prove-gioco` (prove e schermate), `storia-nuova` (scrivere e collegare una storia). Se dicono altro, vale questo file.
 
 ## Avvio e prove
 
@@ -200,6 +200,7 @@ Trovati nella 0.22.27 e corretti nella 0.22.28:
 - Nella 0.76.0: **Traslochi celesti**, storia nuova allegra. Dieci volti generati dall'autore con Gemini dai prompt di Claude (sfondo verde uniforme, tolto da uno script): è il modo da preferire per i volti nuovi. La chiave gratuita di Gemini non permette di creare immagini.
 - Nella 0.77.0: **favori lasciati indietro**. Gli undici incarichi dei capitoli 1-4, se accettati e non finiti, hanno un seguito alla Rocca, senza premi e senza rimproveri, con parole diverse secondo quanto si era fatto. Un incarico finito mostra la sua traccia, uno rimasto indietro il suo seguito, mai tutti e due.
 - Nella 0.78.0: aperture anime `a_borgo`, `a_torneo`, `a_mostro`, `a_fantasmi`. In 3D ombra di contatto (`PIEDE` in `src/tre/materiali.js`): le facce verticali si scuriscono verso terra. Opzione «Lampi di luce» (`opts.lampi`: 1, .3, 0) e almeno 350 millesimi fra un lampo e l'altro: un lampo a tutto schermo passa sempre da `g.flash()`. Prova `test/visuale.cjs`.
+- Nella 0.79.0: tre skill di progetto, solo testo (`rpg` adattata da awesome-gamedev-agent-skills, Apache 2.0; `prove-gioco` e `storia-nuova` scritte qui). `test/schermate.cjs` misura anche il contrasto dei testi: 4,5 a 1, 3 a 1 se sono grandi; non conta i pulsanti spenti e i testi sopra le immagini. Skill di altri: niente programmi, niente avvii automatici, l'autore approva prima.
 - Aperture e intermezzi nuovi solo in stile anime, niente più quadri a pixel nuovi (27 dicembre 2026). Le immagini d'apertura le fa Claude: all'autore non si mandano i prompt, perché anticipano le storie.
 - Indicazioni dell'autore: campo di battaglia più grande solo in pochi scontri, dove la storia lo giustifica; più profondità a storia e mondo per chi rigioca (piaciuta l'idea della stessa scena rivista da un altro personaggio); piccoli rimandi fra le storie e ogni tanto un cameo; atmosfere diverse, a turno: malinconica, mistero, avventura, guerra e famiglia; immagini d'apertura e intermezzi anche nelle altre storie, composti da Claude e non mostrati in anteprima.
 - Piano dell'autore del 27 dicembre 2026, da portare avanti in autonomia: `ROADMAP.md`; quello che si è fatto, con prove e limiti, in `RAPPORTO.md` (da aggiornare a ogni fase). «Due fratelli, due bandiere»: si guidano tutti e due i fratelli a turno, tre finali secondo le scelte. Sentimenti nella storia principale: detti chiaramente (l'autore li vuole un minimo espliciti), e possono sbocciare solo se certe scelte li hanno preparati, senza punteggi.

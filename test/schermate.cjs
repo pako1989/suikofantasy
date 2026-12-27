@@ -1,5 +1,5 @@
 // Prova delle schermate: menu, Diario, botteghe, Quaderno di ogni storia, elenchi degli scontri e titolo, su tre misure di schermo.
-// Cerca testi tagliati o fuori dal bordo, immagini rotte, pulsanti troppo bassi, parole come «undefined». Con «foto <cartella>» salva le immagini.
+// Cerca testi tagliati o fuori dal bordo, immagini rotte, pulsanti troppo bassi, testo poco leggibile sul suo fondo, parole come «undefined». Con «foto <cartella>» salva le immagini.
 // Uso: python3 -m http.server 8123 & node test/schermate.cjs
 const { chromium } = require('playwright'), foto = process.argv[2] === 'foto' && process.argv[3];
 (async () => {
@@ -7,7 +7,7 @@ const { chromium } = require('playwright'), foto = process.argv[2] === 'foto' &&
   await Promise.all([[360, 640], [412, 860], [844, 390]].map(async ([w, h]) => {
     const n = `${w}x${h}`, p = await b.newPage({ viewport: { width: w, height: h } }), out = new Set(); let qui = 'avvio', num = 0;
     p.on('pageerror', e => out.add(`${qui}: ${e.message}`)); await p.goto('http://localhost:8123/#prova'); await p.waitForFunction('window.ok', null, { timeout: 60000 });
-    const occhio = () => { window.guasti = () => {
+    const occhio = () => { const tinte = s => [...(s || '').matchAll(/rgba?\(([^)]+)\)/g)].map(m => { const [r, g, b, a = 1] = m[1].split(/[ ,\/]+/).map(Number); return [r, g, b, a]; }); window.guasti = () => {
       const L = new Set();
       for (const e of document.querySelectorAll('#menu *, #titolo *, #battaglia *, #libro *, .win, button')) {
         const r = e.getBoundingClientRect(), c = getComputedStyle(e); if (!r.width || !r.height || c.visibility === 'hidden' || c.display === 'inline' && e.tagName !== 'IMG') continue;
@@ -18,6 +18,13 @@ const { chromium } = require('playwright'), foto = process.argv[2] === 'foto' &&
         if (e.tagName === 'IMG' && e.getAttribute('src') && e.complete && !e.naturalWidth) L.add(`immagine rotta: ${e.src.slice(0, 90)}`);
         if (e.tagName === 'BUTTON' && r.height < 32) L.add(`pulsante basso: ${chi} ${Math.round(r.height)}`);
         if (/undefined|NaN|\[object/.test(t)) L.add(`parola sbagliata: ${chi}`);
+        // Contrasto del testo con quello che ha dietro: 4,5 a 1, oppure 3 a 1 se è grande. I pulsanti spenti e il testo sopra un'immagine non contano
+        if ([...e.childNodes].some(q => q.nodeType === 3 && q.textContent.trim()) && !e.closest(':disabled, svg')) {
+          const pila = []; let op = 1, quadro = 0; for (let s = e; s; s = s.parentElement) { const k = getComputedStyle(s); op *= +k.opacity; if (/url\(/.test(k.backgroundImage)) quadro = 1; const G = tinte(k.backgroundImage); if (G.length) pila.push(G); const B = tinte(k.backgroundColor)[0]; if (B?.[3]) pila.push([B]); if ([G, B ? [B] : []].some(q => q.length && q.every(x => x[3] > .98))) break; }
+          const sopra = (f, d) => [0, 1, 2].map(i => f[i] * f[3] + d[i] * (1 - f[3])); let fondi = [[14, 16, 34]]; for (const P of pila.reverse()) fondi = P.flatMap(q => fondi.map(d => sopra(q, d))).slice(0, 24);
+          const f = tinte(c.webkitTextFillColor)[0], luce = q => { const [r, g, b] = q.map(x => (x /= 255) <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
+          if (!quadro && f?.[3] && op > .05) { const px = parseFloat(c.fontSize), serve = px >= 24 || px >= 18.6 && +c.fontWeight >= 700 ? 3 : 4.5, v = Math.min(...fondi.map(d => { const a = luce(sopra([f[0], f[1], f[2], f[3] * op], d)), b = luce(d); return (Math.max(a, b) + .05) / (Math.min(a, b) + .05); })); if (v < serve - .05) L.add(`contrasto ${v.toFixed(1)} invece di ${serve}: ${chi}`); }
+        }
       } return [...L]; }; };
     await p.evaluate(occhio);
     const vedi = async d => { qui = d; await p.waitForTimeout(90); num++; for (const g of await p.evaluate(() => window.guasti())) out.add(`${d}: ${g}`); if (foto) await p.screenshot({ path: `${foto}/${n}_${String(num).padStart(2, '0')}.png` }); };
