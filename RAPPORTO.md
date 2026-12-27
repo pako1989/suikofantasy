@@ -335,3 +335,7 @@ Storia nuova (circa 6000 parole lette in una partita completa), tre notti, tre f
 - Ritratti classici e apertura provvisoria. Non provata su un telefono vero.
 - La prima serie completa ha trovato uno scontro scritto e mai usato: ora è quello della seconda notte per chi mette la squadra al posto giusto.
 - La bacheca della Rocca: sei fili da tre passi, provati con ogni riga possibile. Nessun premio, nessun effetto sugli scontri.
+
+## 0.94.1: i volti di Forte Zero
+
+Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di uno), copertina ricavata dall'apertura. Nessuna regola cambiata. Non provato su un telefono vero.
