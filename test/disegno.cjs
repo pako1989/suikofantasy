@@ -1,0 +1,15 @@
+// Prova dei disegni di Lina (src/disegno.js), toccando davvero i pulsanti: si trova subito, con due errori e l'aiuto, si può smettere. Uso: python3 -m http.server 8123 & node test/disegno.cjs [cartella per le foto]
+const { chromium } = require('playwright');
+(async () => {
+  const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), err = [], foto = process.argv[2];
+  for (const [w, h] of [[412, 860], [320, 568], [780, 360]]) {
+    const c = await b.newContext({ viewport: { width: w, height: h }, hasTouch: true }), p = await c.newPage(), n = `${w}x${h}`; p.on('pageerror', e => err.push(n + ' ' + e.message)); await p.goto('http://localhost:8123/#prova'); await p.waitForFunction('window.ok', null, { timeout: 60000 });
+    const apri = k => p.evaluate(async k => { window.G.auto.on = false; const { manca } = await import('/src/disegno.js'), { FOGLI } = await import('/src/data/incarichi5.js'); window.esito = 'aperta'; window.okPrima = window.G.Input.onOk; manca(FOGLI[k]).then(r => { window.esito = r; }); }, k);
+    const pezzi = () => p.evaluate(() => document.querySelectorAll('#disegno svg g path').length), palpebre = async () => { await p.tap('#disegno .chiudi'); await p.waitForSelector('#disegno[data-fase=chiede]', { timeout: 5000 }); }, scatta = s => foto && p.screenshot({ path: `${foto}/dis_${n}_${s}.png` });
+    const misure = async t => { const f = await p.evaluate(() => { const d = document.querySelector('#disegno'); return [d, ...d.querySelectorAll('button')].filter(e => { const r = e.getBoundingClientRect(); return r.left < 0 || r.right > innerWidth + 1 || r.top < 0 || r.bottom > innerHeight + 1 || e.tagName === 'BUTTON' && (r.height < 40 || e.scrollWidth > e.clientWidth + 1); }).length + (d.scrollHeight > d.clientHeight + 1 ? 100 : 0); }); if (f) err.push(`${n} ${t}: fuori schermo o piccoli: ${f}`); };
+    const fine = async (v, t) => { await p.waitForFunction('window.esito !== "aperta"', null, { timeout: 6000 }).catch(() => {}); const r = await p.evaluate(() => [window.esito, !!document.querySelector('#disegno'), window.G.Input.onOk === window.okPrima]); if (r[0] !== v || r[1] || !r[2]) err.push(`${n} ${t}: ${r}`); };
+    for (const k of ['mina', 'holt', 'tutti']) { await apri(k); const a = await pezzi(); await misure(k); await scatta(k); await palpebre(); const d = await pezzi(); if (k === 'tutti' ? a !== d : a <= d) err.push(`${n} ${k}: prima ${a}, dopo ${d}`); await misure(k + ' domanda'); if (k !== 'mina') { await p.tap('#disegno [data-i="1"]'); await p.tap('#disegno [data-i="2"]'); await misure(k + ' aiuto'); if (k === 'holt' && !await p.$('#disegno .qui')) err.push('manca l\'aiuto'); await scatta(k + '2'); } await p.tap('#disegno [data-i="0"]'); await fine(k === 'mina' ? 0 : 2, k); }
+    await apri('mina'); await p.tap('#disegno .via'); await fine(null, 'smetti'); await c.close();
+  }
+  console.log(err.length ? 'PROBLEMI\n' + err.join('\n') : 'Nessun problema'); process.exit(err.length ? 1 : 0);
+})().catch(e => { console.log('ERRORE', e); process.exit(1); });
