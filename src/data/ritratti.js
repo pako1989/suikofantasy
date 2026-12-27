@@ -278,6 +278,7 @@ export const ANIME = {
   vedova: [],
   vegliaAp: [],
   vera: ['arrabbiato', 'chiusi', 'sorpreso', 'sorriso', 'triste'],
+  vesna: [],
   vespera: ['arrabbiato', 'chiusi', 'sorpreso', 'sorriso', 'triste'],
   vetroso: [],
   viandanteB: [],
