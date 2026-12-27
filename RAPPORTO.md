@@ -361,3 +361,9 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Prima versione scartata: chi incitava perdeva un turno e lo scontro diventava più facile (a Difficile, in uno, dal 22% al 60% di vittorie). Reso svelto e rimisurato, 80 partite per scontro con e senza: nessuno spostamento costante, con oscillazioni di 10-20 punti a Difficile dovute al caso.
 - Le squadre misurate non hanno equipaggiamento: i numeri servono a confrontare, non dicono quanto si vince giocando.
 - La prova nuova ha trovato un difetto, corretto: due nemici che annunciavano insieme superavano il limite di due volte.
+
+## 0.97.0: tavolo dei rompicapi
+
+- Dodici schemi nuovi, cercati da un programma e risolti dai risolutori del gioco: il numero minimo di mosse o di specchi scritto a schermo è calcolato, non stimato.
+- Corretta la scritta degli specchi quando le pietre sono tre.
+- Se piacciano e se siano della difficoltà giusta può dirlo solo chi li gioca.
