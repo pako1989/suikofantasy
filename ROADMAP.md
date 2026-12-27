@@ -63,3 +63,4 @@ Scegliere la prima voce aperta, farla, giocarla e guardarla su schermo da telefo
 - 0.58.0: la guida con le luci anche nelle storie a parte, tranne dove cercare è il gioco; corretto un obiettivo che poteva bloccarsi nell'ultimo capitolo del seguito.
 - 0.58.1: capi delle storie a parte rimisurati: più abbordabili i cinque troppo duri, più impegnativi i cinque che a Difficile non impensierivano.
 - 0.59.0: un terzo incarico facoltativo nel capitolo 3, con un rompicapo nuovo: disegnare tutto in un tratto solo, senza staccare il dito.
+- 0.60.0: un terzo incarico facoltativo nel capitolo 4, con un rompicapo nuovo: girare degli specchi per portare un raggio di sole dove serve.

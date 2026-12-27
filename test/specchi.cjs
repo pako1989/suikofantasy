@@ -1,0 +1,20 @@
+// Prova degli specchi (src/specchi.js), toccando davvero: ogni schema si risolve, non è già risolto, l'aiuto porta alla soluzione, si può smettere. Uso: python3 -m http.server 8123 & node test/specchi.cjs [cartella per le foto]
+const { chromium } = require('playwright');
+(async () => {
+  const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), err = [], foto = process.argv[2];
+  await Promise.all([[412, 860], [320, 568], [780, 360]].map(async ([w, h]) => {
+    const c = await b.newContext({ viewport: { width: w, height: h }, hasTouch: true }), p = await c.newPage(), n = `${w}x${h}`; p.on('pageerror', e => err.push(n + ' ' + e.message)); await p.goto('http://localhost:8123/#prova'); await p.waitForFunction('window.ok', null, { timeout: 60000 });
+    const R = await p.evaluate(async () => { const { RAGGI } = await import('/src/data/incarichi7.js'), M = await import('/src/specchi.js'), o = {}; for (const [k, r] of Object.entries(RAGGI)) { const m = M.inizio(r.righe), g = M.soluzione(r.righe, r.da); o[k] = { gia: M.raggio(r.righe, r.da, m).accese.size === M.pietre(r.righe), gira: g && Object.keys(g).filter(i => g[i] !== m[i]).map(Number), stretta: r.righe.some(q => q.length !== r.righe[0].length) }; } return o; });
+    const apri = k => p.evaluate(async k => { window.G.auto.on = false; const { specchi } = await import('/src/specchi.js'), { RAGGI } = await import('/src/data/incarichi7.js'); window.esito = 'aperta'; window.okPrima = window.G.Input.onOk; specchi(RAGGI[k]).then(r => { window.esito = r; }); }, k);
+    const tocca = i => p.tap(`#specchi button[data-i="${i}"]`), scatta = s => foto && p.screenshot({ path: `${foto}/spe_${n}_${s}.png` }), fine = async (v, t) => { await p.waitForFunction('window.esito !== "aperta"', null, { timeout: 6000 }).catch(() => {}); const r = await p.evaluate(() => [window.esito, !!document.querySelector('#specchi'), window.G.Input.onOk === window.okPrima]); if (r[0] !== v || r[1] || !r[2]) err.push(`${n} ${t}: ${r}, atteso ${v}`); };
+    const misure = async t => { const f = await p.evaluate(() => { const d = document.querySelector('#specchi'); return [d, ...d.querySelectorAll('button')].filter(e => { const r = e.getBoundingClientRect(); return r.left < 0 || r.right > innerWidth + 1 || r.top < 0 || r.bottom > innerHeight + 1 || e.tagName === 'BUTTON' && (r.height < 40 || r.width < 40 || e.scrollWidth > e.clientWidth + 1); }).length + (d.scrollHeight > d.clientHeight + 1 ? 100 : 0); }); if (f) err.push(`${n} ${t}: fuori schermo o piccoli: ${f}`); };
+    for (const k in R) {
+      if (R[k].gia || !R[k].gira || R[k].gira.length < 3 || R[k].stretta) { err.push(`schema ${k}: ${JSON.stringify(R[k])}`); continue; } await apri(k); await misure(k); await scatta(k); for (const i of R[k].gira.slice(0, -1)) await tocca(i); if (await p.evaluate(() => window.esito) !== 'aperta') err.push(k + ' finito prima'); await tocca(R[k].gira.at(-1)); await p.waitForTimeout(220); await scatta(k + '2'); if (await p.locator('#specchi .pie:not(.su)').count()) err.push(k + ': pietre spente'); await fine(R[k].gira.length, k);
+    }
+    if (w === 412) { // Solo con l'aiuto, dopo otto giri a vuoto
+      await apri('tre'); if (!await p.isDisabled('#specchi .aiuto')) err.push('aiuto subito'); const i0 = R.tre.gira[0]; for (let i = 0; i < 8; i++) await tocca(i0); let g = 8; while (await p.evaluate(() => window.esito) === 'aperta' && g < 30 && await p.isEnabled('#specchi .aiuto')) { await p.tap('#specchi .aiuto'); if (g === 8) await scatta('aiuto'); await p.tap('#specchi .qui'); g++; } await fine(g, 'con l\'aiuto'); if (g !== 8 + R.tre.gira.length) err.push('aiuti ' + g);
+      await apri('uno'); await p.tap('#specchi .via'); await fine(null, 'smetti'); }
+    await c.close();
+  }));
+  console.log(err.length ? 'PROBLEMI\n' + err.join('\n') : 'Nessun problema'); await b.close(); process.exit(err.length ? 1 : 0);
+})().catch(e => { console.log('ERRORE', e); process.exit(1); });
