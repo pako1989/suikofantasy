@@ -2,6 +2,9 @@
 import { S } from '../state.js';
 import { STORY, D } from './story.js';
 export const CARTELLI = {
+  pianaAp: [`| «Ponteluce, sempre dritto. Se pende, siete arrivati.»
+| Sotto, a matita, con la grafia di un bambino: «Qui ci va un paese».`, `| «Di là il colle, di qua il bosco. Per la minestra seguite il naso.»
+| Qualcuno ha aggiunto: «E mettetevi in fila».`],
   forte: [`| «A sud: Bosco dei Sussurri. Oltre il bosco: Ponteluce.» Sotto, a matita: «Se il bosco vi chiama per nome, non siete in ritardo. Non rispondete e basta.»`],
   bosco: [
     `| «A nord: Forte Falco. Visite: no. Reclute: sempre.»`,
