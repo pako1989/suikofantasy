@@ -167,3 +167,18 @@ Le otto fasi sono concluse, dalla 0.68.0 alla 0.72.0. Ogni versione è stata uni
 - Controllo sull'equilibrio: fra le tecniche che fanno solo danni nessuna è resa inutile da un'altra dello stesso personaggio (quelle con effetti non sono confrontate), nessun oggetto da indossare reso inutile da un altro venduto nello stesso capitolo. Mettere e togliere ogni oggetto e ogni perla riporta i valori di prima (342 casi, tre personaggi).
 
 **Limiti**: il contrasto è calcolato dai colori dichiarati, non dai pixel; i testi sopra le immagini e nel mondo di gioco non sono compresi.
+
+## Altri tre sguardi (0.80.0)
+
+- Tre momenti nuovi da rivivere con un altro personaggio, nei capitoli 1, 2 e 3 (in tutto sono otto). Rispondono a piccole cose che la storia lasciava senza spiegazione, senza cambiarne le battute né i fatti. Due cambiano qualche riga secondo le scelte fatte.
+- Tre conversazioni al falò, una per ricordo, che compaiono dopo averlo rivissuto.
+- Aperture in stile anime per Ladri di ricordi e Posta d'inverno: in tutto undici.
+- Equilibrio, solo controllo: confrontate tutte le tecniche di ogni personaggio, anche quelle con effetti (334 confronti); nessuna è resa inutile da un'altra. Nessun numero cambiato.
+
+**File**: `src/data/occhi.js`, `src/occhi.js`, `src/art/props3.js`, `src/data/illustrazioni.js`.
+
+**Prove**: `test/occhi.cjs` rigioca gli otto ricordi in quattro condizioni diverse, camminando fino a ogni persona, e controlla che la partita torni identica. Più la suite completa.
+
+**Salvataggi**: compatibili, valgono anche per le partite già iniziate.
+
+**Limiti**: il terzo ricordo compare solo a chi ha fatto certe scelte, quindi non tutti lo vedranno.
