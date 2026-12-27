@@ -37,7 +37,6 @@ async function ondata(C, titolo, dice, chiama, cavi) {
   const f = L[r], c = chiama.find(q => uguali(f, q.da, q.vuole));
   if (c) { segna(c.k); await D(C, TEL[c.k]); } else await D(C, storta(f));
   if (L.length > 1) await D(C, `| ${L.length > 2 ? 'Le altre' : 'L\'altra'} non l'ha sentita nessuno. Una spia si spegne, e quello che si sono detti resta a loro.`);
-  C.save();
 }
 const TEL = {
   osteria: `palmaLz n| Vanna? Sono Palma. Mio marito russa in un modo nuovo.
@@ -272,7 +271,7 @@ export async function casa(C) {
 
 // ---------------------------------------------------------------- L'ultima notte
 export async function ultima(C) {
-  await C.fade(1, 700); await C.card('La terza notte', 'La linea 27 suona dalle dieci', 3000); await palco(C, 'notteTre'); C.music('fuoco'); await C.fade(0, 900);
+  await C.fade(1, 700); await C.card('La terza notte', 'La linea 27 suona dalle dieci', 3000); await palco(C, 'notteTre'); C.obj('Svuota il quartiere basso prima della frana'); C.music('fuoco'); await C.fade(0, 900);
   await D(C, `@shake .4
     ${VOCE}
     ${VOCE}
@@ -288,7 +287,7 @@ export async function ultima(C) {
     await D(C, `orsolaLz d| Allora si va a bussare.\nsavinaLz n| Tre volte. Poi si fa da soli.\n| ${no.length > 1 ? 'Corrono di casa in casa' : 'Corrono'}, con i lampioni che ballano e le voci che scendono dai pali.`);
     await C.battle(no.length > 1 ? 'viaMoltiLz' : 'viaLz'); await D(C, `| Alla fine escono tutti. ${no.length > 1 ? 'In camicia da notte, con le galline, con una credenza.' : 'Con il gatto, con la coperta, con una faccia da reclamo.'} Ci sono voluti venti minuti che non avevano.`);
   } else await D(C, `| Le porte del quartiere basso si aprono una dopo l'altra, senza gridare. In dodici minuti la strada è piena di lanterne che salgono verso la chiesa.\nbrizioLz s| Dodici minuti. Con *tre telefonate*.\norsolaLz f| E neanche una era mia.`);
-  C.save(); await C.fade(1, 600); await palco(C, 'crollo'); await C.fade(0, 700);
+  await C.fade(1, 600); await palco(C, 'crollo'); await C.fade(0, 700);
   await D(C, `| Al palo 27 ci sono tutti e tre, con l'ultimo giro di filo. Il cristallo non è più azzurro. È bianco, e fa male guardarlo.
     brizioLz s| Se continua così, è lui che si porta giù il monte! Il canto fa tremare la roccia, la roccia fa cantare il cristallo...
     orsolaLz n| E se qualcuno gli rispondesse?

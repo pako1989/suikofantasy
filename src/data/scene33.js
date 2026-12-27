@@ -38,6 +38,7 @@ const turnoDue = scena(async C => { healAll(); await R.notteDue(C); }, PORTA), t
 const alPalo = scena(R.palo, ALPALO), allaCasa = scena(R.casa, ALLACASA);
 // La porta della centrale: di giorno non si lavora, finché non c'è un motivo
 const centrale = async C => {
+  if (S.flags.finita) return D(C, `| Le luci sono tutte spente. Per una volta, nessuno ha bisogno di niente.`);
   if (notte() === 1 && F('paloLz')) return await C.choose('Cominciare il turno di notte?', ['Sì, è ora', 'Non ancora']) === 0 && turnoDue(C);
   if (F('casaLz')) return await C.choose('È l\'ultima notte. Cominciare?', ['Sì, alla centrale', 'Non ancora']) === 0 && turnoTre(C);
   return D(C, `| La centrale di giorno è chiusa. Sul vetro c'è un cartello: «Se è urgente, telefonate».`);
