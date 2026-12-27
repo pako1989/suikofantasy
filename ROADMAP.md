@@ -4,7 +4,7 @@ Senza spoiler. Una versione alla volta, piccola e provata. Criterio: il gioco de
 
 ## Prossime versioni, in ordine
 
-1. **Il mondo dopo**, seguito della storia principale scelto dall'autore: un capitolo per versione, ognuno giocabile da solo. Ogni capitolo ha una novità nella struttura, almeno un colpo di scena e un finale in sospeso. Pubblicati i primi tre; tocca al quarto.
+1. **Il mondo dopo**, seguito della storia principale scelto dall'autore: un capitolo per versione, ognuno giocabile da solo. Ogni capitolo ha una novità nella struttura, almeno un colpo di scena e un finale in sospeso. Pubblicati i primi quattro; tocca al quinto, che chiude il seguito.
 2. **Ritratto anime** di `maestroGi`, quando l'autore lo manda.
 3. **Giro di rifinitura**: cercare difetti che le prove non vedono. Fatti i menu, le botteghe e gli elenchi; restano le schermate dentro le storie.
 
@@ -48,3 +48,4 @@ Scegliere la prima voce aperta, farla, giocarla e guardarla su schermo da telefo
 - 0.46.0: Consegnare a mezzanotte, storia nuova a indagine, con quattro ritratti dell'autore. Corretto l'elenco Arti di quattro personaggi.
 - 0.47.0: Il mondo dopo, capitolo 3, con testimonianze da giocare e l'ultimo ritratto mandato dall'autore.
 - 0.47.1: schermate rifinite sui telefoni stretti, con una prova che le controlla tutte.
+- 0.48.0: Il mondo dopo, capitolo 4, con stanze da guardare a due altezze.
