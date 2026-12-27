@@ -9,7 +9,7 @@ import { chiudi } from './storie.js';
 
 export const PALCHI14 = {};
 const palco = (C, id) => PALCHI14[id](C);
-export const NOMI14 = { tore: 'Tore', marisol: 'Marisol', quirino: 'Quirino', ersiliaQ: 'Ersilia', baldoQ: 'Baldo', nestoreQ: 'Nestore', olimpiaQ: 'Sindaca Olimpia', pepaQ: 'Pepa', dinaQ: 'Dina' };
+export const NOMI14 = { tore: 'Tore', marisol: 'Marisol', quirino: 'Quirino', ersiliaQ: 'Ersilia', baldoQ: 'Baldo', nestoreQ: 'Nestore', olimpiaQ: 'Sindaca Olimpia', pepaQ: 'Pepa' };
 export const GIORNI = ['', 'Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato', 'Domenica'];
 export const LETTERE = { marisol: 'Marisol, salinaia', ersilia: 'Ersilia, fornaia', baldo: 'Baldo, pescatore', nestore: 'Nestore, maestro d\'ascia', quirino: 'Quirino, guardiano delle chiuse', olimpia: 'Olimpia, sindaca' };
 export const CARTOLINE = {

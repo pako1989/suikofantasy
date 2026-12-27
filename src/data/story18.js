@@ -8,7 +8,7 @@ import { chiudi } from './storie.js';
 
 export const PALCHI18 = {};
 const palco = (C, id) => PALCHI18[id](C);
-export const NOMI18 = { tilla: 'Tilla', osmano: 'Osmano', quinto: 'Quinto', alviseW: 'Alvise, fornaio', severaW: 'Giudice Severa', bereniceW: 'Berenice', ninoW: 'Nino', leteW: 'Dottoressa Lete', mammaW: 'Ada', tillaW: 'Tilla, sette anni', lampW: 'Il lampionaio' };
+export const NOMI18 = { tilla: 'Tilla', osmano: 'Osmano', quinto: 'Quinto', alviseW: 'Alvise, fornaio', severaW: 'Giudice Severa', bereniceW: 'Berenice', ninoW: 'Nino', leteW: 'Dottoressa Lete', lampW: 'Il lampionaio' };
 // I sogni, in ordine. La quarta traccia di ognuno è nascosta: chi le trova tutte ha una scelta in più
 export const SOGNI = { pane: { t: 'Il pane della domenica', chi: 'Alvise, fornaio', mappa: 'sognoAW' }, scuola: { t: 'Il compito in classe', chi: 'Giudice Severa', mappa: 'sognoBW' }, filo: { t: 'La donna degli ombrelli', chi: 'Berenice', mappa: 'sognoCW' }, camera: { t: 'La stanza in fondo', chi: 'Tilla', mappa: 'sognoDW' } };
 export const TRACCE = {

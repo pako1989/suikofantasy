@@ -31,7 +31,7 @@ const fase = () => F('cap5') ? 'giorno' : F('fuoco') ? 'fuoco' : F('sera') ? 'se
 export const dentro = id => S.party.includes(id) || !!S.roster[id];
 
 export const STORY = {
-  names: { sergente: 'Holt', soldato: 'Dario', soldatessa: 'Petra', cuoco: 'Ferrando', oste: 'Gualtiero', minatore: 'Berto', mercante: 'Ada', fabbro: 'Mina', bimba: 'Lina', bimbo: 'Pico', donna: 'Sara', contadino: 'Ugo', celeste: 'Nonna Celeste', campanaro: '???', teo: 'Teo', latta: 'Latta', bandito: 'Bandito', imperiale: 'Lanciere', anziano: 'Maestro Orso', ilaria: 'Ilaria', falco1: 'Soldato' },
+  names: { sergente: 'Holt', soldato: 'Dario', soldatessa: 'Petra', cuoco: 'Ferrando', oste: 'Gualtiero', minatore: 'Berto', mercante: 'Ada', fabbro: 'Mina', bimba: 'Lina', bimbo: 'Pico', donna: 'Sara', contadino: 'Ugo', celeste: 'Nonna Celeste', campanaro: '???', teo: 'Teo', latta: 'Latta', bandito: 'Bandito', imperiale: 'Lanciere', anziano: 'Maestro Orso', ilaria: 'Ilaria' },
   env: m => m === 'ponteluce' ? { sera: 'festa', fuoco: 'fuoco' }[fase()] : m === 'locanda' && fase() !== 'giorno' ? 'internoN' : null,
   music: m => ['ponteluce', 'locanda'].includes(m) ? { sera: 'festa', fuoco: 'fuoco' }[fase()] : null,
   noFoes: () => false,

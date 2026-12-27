@@ -64,7 +64,6 @@ Object.assign(ENEMIES, {
   capVU: E({ name: 'Il capitano verde', look: 'capV', lv: 11, pv: 700, atk: 46, dif: 30, mag: 34, res: 20, vel: 13, mov: 4, rng: 2, xp: 330, gold: 60, sk: [['caricaV', .4], ['olioU', .25]], weak: 'fuoco', drop: ['pozione2', 1] }),
 });
 Object.assign(FIGHTS, {
-  torreU0: { arena: 'torreU', foes: [['spolaU', 6, 2], ['spolaU', 7, 4]], noflee: 1 },
   torreU1: { arena: 'torreU', foes: [['custodeB', 6, 2], ['spolaU', 7, 4]], noflee: 1 },
   torreU2: { arena: 'torreU', foes: [['custodeB', 6, 3], ['agoU', 8, 2]], noflee: 1 },
   custodeU: { arena: 'telaioU', clemente: .92, foes: [['custodeU', 7, 2], ['spolaU', 6, 0], ['spolaU', 6, 5]], music: 'boss', noflee: 1, fasi: [

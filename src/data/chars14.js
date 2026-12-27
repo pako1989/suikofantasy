@@ -41,8 +41,8 @@ Object.assign(ENEMIES, {
 });
 Object.assign(FIGHTS, {
   salQ: { arena: 'salinaQ', lieve: .8, foes: [['medQ', 6, 2], ['medQ', 7, 4]], noflee: 1 },
-  salQ1: { arena: 'salinaQ', foes: [['medQ', 6, 2], ['medQ', 7, 4]] }, salQ2: { arena: 'salinaQ', foes: [['medQ', 6, 4], ['angQ', 7, 2]] },
+  salQ1: { arena: 'salinaQ', foes: [['medQ', 6, 2], ['medQ', 7, 4]] }, salQ2: { arena: 'salinaQ', foes: [['manQ', 6, 3]] },
   mareaQ: { arena: 'chiuseQ', foes: [['mareaE', 6, 2]], music: 'boss', noflee: 1, fasi: [
     { at: .66, sfx: 'quake', dice: [['quirino', 'Trent\'anni fa ci ha preso qui. Dal posto vuoto!'], ['tore', 'Non c\'è nessun posto vuoto.']], buff: 'furia' },
-    { at: .33, sfx: 'quake', dice: [['marisol', 'Si sta stancando!'], ['quirino', 'No. Sta tornando indietro. È la parte difficile.']], sk: [['mareaFx', .32], ['ondaQ', .3], ['risaccaQ', .3]], foes: [['medQ', 8, 1]] }] },
+    { at: .33, sfx: 'quake', dice: [['marisol', 'Si sta stancando!'], ['quirino', 'No. Sta tornando indietro. È la parte difficile.']], sk: [['mareaFx', .32], ['ondaQ', .3], ['risaccaQ', .3]], foes: [['angQ', 8, 1]] }] },
 });

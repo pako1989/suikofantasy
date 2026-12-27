@@ -381,7 +381,7 @@ export async function anno6(C) {
     ioneP n| Ho contato. Fra uno e l'altro sono centoventi. Prima erano trecento.
     arenP s| Vado a prendere Nives! Tu non... tu resta... non andare da nessuna parte!
     ioneP g| E dove vado?
-    | Da qualche parte fra il terzo gradino e la porta, Aren si accorge di avere in mano un cucchiaio.`); C.obj('Corri a chiamare Nives: abita accanto alla locanda, oltre il ponte');
+    | Da qualche parte fra il terzo gradino e la porta, Aren si accorge di avere in mano un cucchiaio.`); C.give('cucchiaioU', 1); C.obj('Corri a chiamare Nives: abita accanto alla locanda, oltre il ponte');
 }
 export async function nivesNotte(C) {
   await palco(C, 'nivesNotte'); await C.fade(0, 300);
@@ -580,7 +580,7 @@ export async function guerra(C) {
     arenP n| Non lo so. Credo che non lo sappiano nemmeno loro.
     ioneP t| Allora andranno avanti e indietro. Conosco il genere.`);
   const r = await C.choose('Il paese guarda Aren. È quello che sta sulla torre, dunque vede lontano: ragionano così.', ['«Nessuno se ne va. Barricate sul ponte.»', '«Bambini e vecchi in miniera. Gli altri con me.»', '«Il ponte se lo prendano. Noi teniamo le case.»']); set('piano', r);
-  await D(C, [`fabbro n| Barricate? Io ho tre porte e un'incudine.\nbrandoP n| E un pane del primo anno.`, `minatore n| La miniera è asciutta. E nel buio si sta zitti volentieri.`, `contadino n| E le pecore?\narenP n| Le pecore sono case.\ncontadino f| Bravo.`][r]); set('ordini'); C.obj('Prima dell\'alba, parla con tre persone in paese');
+  await D(C, [`fabbro n| Barricate? Io ho tre porte e un'incudine.\nbrandoP n| E un pane del primo anno.`, `minatore n| La miniera è asciutta. E nel buio si sta zitti volentieri.`, `contadino n| E le pecore?\narenP n| Le pecore sono case.\ncontadino f| Bravo.`][r]); set('ordini'); C.give('paneU', 2); C.obj('Prima dell\'alba, parla con tre persone in paese');
 }
 export const PRIMA_ALBA = {
   oste: `oste n| Ho nascosto il vino. Poi l'ho tirato fuori. Se viene qualcuno infreddolito, che colore ha non glielo chiedo.

@@ -9,7 +9,5 @@ Object.assign(LOOKS, {
   bereniceW: { ...LOOKS.donna, hair: '#e4dce4', style: 'longwild', eye: '#6a8ac0', coat: '#5a5a70', skirt: '#4a4a60', scarf: '#d83a48', trim: '#a8a8bc', old: 1 },
   ninoW: { ...LOOKS.bimbo, hair: '#7a3a24', coat: '#4f8a6a' },
   leteW: { skin: '#f4e4dc', hair: '#f4f4fa', style: 'long', eye: '#a8c4d8', coat: '#f4f6fc', trim: '#b8c8dc', skirt: '#e4eaf4', belt: '#b8c8dc', pants: '#dce4f0', boots: '#c8d0de', fem: 1 },
-  mammaW: { ...LOOKS.donna, hair: '#3a2430', style: 'long', coat: '#e8dcc8', skirt: '#e8dcc8', scarf: null },
-  tillaW: { ...LOOKS.bimba, hair: '#3a2430', coat: '#e0b860' },
   lampW: { ...LOOKS.contadino, hair: '#8a8a94', coat: '#3a4a6a', hat: 'basco', hatc: '#2c3448' },
 });

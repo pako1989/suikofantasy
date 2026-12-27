@@ -4,9 +4,8 @@ Senza spoiler. Una versione alla volta, piccola e provata. Criterio: il gioco de
 
 ## Prossime versioni, in ordine
 
-1. **Pulizia** di mappe, testi e prove rimasti dalle storie eliminate.
-2. **Espressioni dei ritratti** che hanno solo il volto base.
-3. **Pulizia dei file inutilizzati**, dopo aver verificato come viene pubblicato il sito.
+1. **Espressioni dei ritratti** che hanno solo il volto base.
+2. **Pulizia dei file inutilizzati**, dopo aver verificato come viene pubblicato il sito.
 
 Per i punti chiesti dall'autore si prende spunto dai JRPG più noti (incarichi in bacheca, voci del diario da completare, scontri con obiettivi), adattando le idee al gioco senza copiarle.
 
@@ -39,3 +38,4 @@ Scegliere la prima voce aperta, farla, giocarla e guardarla su schermo da telefo
 - 0.37.0: Ladri di ricordi, storia nuova (scelta dall'autore).
 - 0.38.0: sei case visitabili a Portoventa, Vostrad e Altariva, e un incarico che collega due città.
 - 0.39.0: cinque libri illustrati su usanze e popoli, da trovare e rileggere nel Diario.
+- 0.40.0: pulizia dei resti delle storie eliminate. Quattro oggetti e un nemico già scritti ora si trovano davvero.
