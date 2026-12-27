@@ -1,5 +1,5 @@
 // Riaprire una partita salvata dentro una scena: certi luoghi si vedono solo lì e non hanno uscite. Se non c'è niente da fare e nessun modo di andarsene,
-// si torna dove la scena avrebbe riportato il gruppo; se la storia era già finita, lo si dice. Prova: tools/riapri.cjs, test/ripresa.cjs.
+// si torna dove la scena avrebbe riportato il gruppo; se la storia era già finita, lo si dice. Prova: tools/riapri.cjs, test/riaperta.cjs.
 import { MAPS } from './data/maps.js';
 import { STORY } from './data/story.js';
 import { S } from './state.js';
