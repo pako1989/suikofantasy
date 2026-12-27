@@ -273,3 +273,19 @@ Prima: 100 partite per misura. Dopo: 80. L'oscillazione è di qualche punto, qui
 **Salvataggi**: compatibili.
 
 **Trovato dalla prova `partita 1`**: ad Altariva una persona che passeggia poteva fermarsi addosso a un'altra e impedire di parlarle. Spostata di qualche passo. Controllate allo stesso modo le altre città della storia principale: era l'unico caso.
+
+## 0.87.0: Carta bianca
+
+**Che cosa si è fatto**: storia nuova d'avventura, con la mappa disegnata da chi gioca. Tre finali, circa 3900 parole per partita, nove luoghi facoltativi di cui se ne vedono da quattro a sei. Un'apertura anime.
+
+**Misure**, 40 partite in automatico, vittorie a Normale e Difficile: primo capo 100% e circa 65-70%, capo finale 93-95% e 50-68% secondo la strada scelta. Il primo capo è stato poi inasprito di poco a Difficile in una delle due versioni.
+
+**Limiti**: volti classici finché non arrivano quelli dell'autore; apertura a pixel provvisoria; non provata su un telefono vero.
+
+## 0.88.0: i volti di Carta bianca
+
+**Che cosa si è fatto**: nove ritratti e due aperture generati dall'autore, ritagliati e inseriti. Resta a pixel solo l'apertura di Traslochi celesti.
+
+**Difetto trovato dalla suite**: `scontri` è fallita una volta. Un nemico `fisso` annunciava la difesa, ma la decisione non era mai considerata valida e veniva rifatta a sorte al momento di agire. Riprodotto con il codice vecchio su 300 ripetizioni dello stesso scontro, assente con il nuovo. Con la correzione il capo interessato scendeva al 68% a Normale: ritoccato (`lieve` .95, `clemente` .9) e rimisurato su 120 partite, 84% a Normale e 50% a Difficile.
+
+**Nota sulle prove**: nella suite della 0.87.0, mai unita da sola, anche `riaperta` è scaduta una volta, mentre sulla stessa macchina si facevano schermate; ripetuta, passa.

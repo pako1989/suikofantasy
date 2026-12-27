@@ -144,6 +144,10 @@ A('smemora', 'Il paese che dimentica', 'brina', { strati: [
   [.95, q => { q.riq(0, q.O + 26, q.W, q.H, '#e4ecf6'); cose(q, [['sediaOb', -46, 44, 1], ['sediaOb', -30, 47, 1], ['sediaOb', -14, 44, 1], ['paroleOb', 36, 34, 1]]); chi(q, [['odillaOb', 16, 52, 'up0']], { s: 1 }); }],
 ], vivo: [] }, 'Sul lago c\'è un paese dove, ogni notte, qualcuno perde cinque parole.', 'La mattina non lo sa. Dice solo: avevo una cosa, qui, che mi faceva compagnia.', 'Odilla Serra raccoglie parole per mestiere. Ha un vocabolario di quattro chili e inchiostro per tre.');
 
+A('carta', 'Carta bianca', 'porto', { strati: [
+  [.05, q => q.cielo([0, '#6a9ab8'], [.6, '#c8d8d8'], [1, '#f0e6cc']).nubi(5, q.O * .3, q.O * .7, '#ffffff', .4, .8)],
+  [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#d8c48c'); cose(q, [['barcaCb', -50, 34, 1], ['tavoloCb', 22, 36, 1.1]]); chi(q, [['marziaCb', -10, 52, 'up0']], { s: 1 }); }],
+], vivo: [] }, 'Su tutte le carte, in mezzo al mare, c\'è una macchia bianca.', 'Marzia l\'ha ricopiata milleduecentosei volte. A quattordici anni aveva chiesto che cos\'era. «Una macchia», le avevano risposto.', 'Oggi qualcuno le ha dato una barca, tre giorni e un foglio vuoto.');
 A('centralino', 'Pronto, chi parla?', 'memoria', { strati: [
   [.05, q => q.cielo([0, '#0e1430'], [.6, '#2a3458'], [1, '#5a5a78']).nubi(5, q.O * .3, q.O * .7, '#1c2444', .4, .8)],
   [.25, q => { q.monti(14, 60, 70, 40, '#26304e', '#8a9ac0', 3); }],

@@ -1,5 +1,6 @@
 // Il Quaderno: al posto del Diario di Aren, nelle storie a parte. Ogni storia mostra le sue pagine.
 import { COSE as COSETC, K as KTC, via as viaTc } from './data/story32.js';
+import { CARTE as CARTECB, strada as stradaCb } from './data/story34.js';
 import { NOTA33, saCheCrede, notte as notteLz } from './data/story33.js';
 const F33 = k => S.flags[k];
 import { PAROLE as PAROLEOB, NOMI as NOMIOB, giorno as giornoOb, persa as persaOb, nuove as nuoveOb, saputi as saputiOb } from './data/story31.js';
@@ -95,6 +96,11 @@ const PAGINE = {
     if (!S.flags.arrivataCu) return; const K = Object.keys(PAGINECU).filter(vistoCu);
     carta('Il registro della zia', (voci(K.map(k => [PAGINECU[k][0], `${PAGINECU[k][1]} Chi è? ${scrittoCu(k) ? GENTE27[scrittoCu(k)] : 'Non lo so ancora.'}`])) || '<p>La colonna «Chi è?» è vuota.</p>') + '<p style="opacity:.7">Si scrive al bancone della trattoria. Chi ha tutti i nomi giusti avrà una risposta in più, l\'ultima notte.</p>');
     carta('In dispensa', `<p>${esc(dispensaCu().map(nomeCu).join(', '))}.</p><p style="opacity:.7">Ogni cliente ha una cosa che conta per lui: senza quella il piatto è solo buono. Di solito, di giorno, qualcuno ne parla.</p>`);
+  },
+  carta(carta) {
+    const L = [1, 2, 3].filter(n => stradaCb(n).length);
+    carta('La strada fatta finora', L.map(n => `<p><b>${esc(CARTECB[n].titolo)}</b><br>${stradaCb(n).map(k => esc(CARTECB[n].posti.find(p => p.id === k).n)).join(', ')}.</p>`).join('') || '<p>Il foglio è bianco. C\'è un puntino.</p>');
+    const N = L.flatMap(n => CARTECB[n].posti.filter(p => !stradaCb(n).includes(p.id)).map(p => esc(p.n))); if (N.length) carta('Rimasto in bianco', `<p>${N.join(', ')}.</p><p style="opacity:.7">I pezzi di sentiero non bastano per passare dappertutto. Un'altra partita, un'altra strada.</p>`);
   },
   centralino(carta) {
     const K = Object.keys(NOTA33).filter(saCheCrede);
