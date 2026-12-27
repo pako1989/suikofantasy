@@ -7,6 +7,8 @@ import { wait } from '../util.js';
 import { STORY } from './story.js';
 
 export const unFinale = () => Object.keys(visti().f || {}).length > 0;
+// Il seguito della storia principale: solo dopo un finale in cui il tempo va avanti
+const DOPO = ['venti', 'silenzio'], mondi = () => DOPO.filter(k => visti().f?.[k]);
 // id: anche il prefisso dei salvataggi e la funzione d'avvio in STORY. items e gold: con che cosa si comincia
 export const STORIE = [
   { id: 'zaira', nome: 'Il colpo di Zaira', eroe: 'zaira', aperta: () => true, d: 'Un furto, quattro complici, un piano perfetto. Si può giocare anche senza conoscere il gioco: non anticipa nulla.', items: { pozione: 3, tisana: 1 }, gold: 12 },
@@ -18,6 +20,7 @@ export const STORIE = [
   { id: 'mostro', nome: 'Il mostro di Nives', eroe: 'nivesG', aperta: () => true, d: 'Doveva solo consegnare delle bende. Un paese malato, un mostro che urla di notte, e una ragazza di sedici anni che dice di essere un medico. Viene prima della storia principale e non ne anticipa la trama.', items: { pozione: 4, tisana: 2 }, gold: 6 },
   { id: 'fantasmi', nome: 'La banda dei fantasmi', eroe: 'ademaro', aperta: () => true, d: 'Una ditta di cacciatori di fantasmi piena di debiti, un caso alla volta. Uno di loro i fantasmi li vede davvero. Fin troppo bene. Si può giocare anche senza conoscere il gioco: non anticipa nulla.', items: { pozione: 4, tisana: 2 }, gold: 3 },
   { id: 'ricordi', nome: 'Ladri di ricordi', eroe: 'tilla', aperta: () => true, d: 'Di giorno vendono materassi. Di notte entrano nei sogni della gente, per restituire quello che ha dimenticato. Si può giocare anche senza conoscere il gioco: non anticipa nulla.', items: { pozione: 4, tisana: 2 }, gold: 8 },
+  { id: 'dopo1', nome: 'Il mondo dopo, capitolo 1', eroe: 'aren', aperta: () => mondi().length > 0, chiusa: 'Il seguito della storia principale. Si apre da solo quando arrivi a un finale in cui il tempo va avanti.', d: 'Quello che porta il fiume. Il seguito della storia principale: tiene conto del finale che hai visto.', items: { pozione3: 4, tisana3: 2 }, gold: 60 },
   { id: 'capitana', nome: 'La Capitana', eroe: 'ilaria', aperta: unFinale, d: 'Quello che la storia principale non racconta. Da leggere dopo.', items: {}, gold: 0 },
   { id: 'primo', nome: 'Il primo rintocco', eroe: 'arenG', aperta: unFinale, d: 'La storia che viene prima di tutte le altre. Da leggere dopo.', items: { pozione: 4, tisana: 2 }, gold: 12 },
 ];
@@ -27,5 +30,6 @@ export const chiudi = id => { const v = visti(); v[id] = 1; scrivi(v); };
 export async function inizio(g, id) {
   const s = storia(id); g.mode = 'world'; ui.log.length = ui.vicini.length = 0; conserva(id); newGame(); S.storia = id; S.eroe = s.eroe; S.items = { ...s.items }; S.gold = s.gold; await wait(0);
   S.diff = await ui.choose('Scegli la difficoltà. Potrai cambiarla quando vuoi dal menu, alla voce Opzioni.', DIFF.map(d => `${d.n}. ${d.d}`));
+  if (id === 'dopo1') { const m = mondi(); S.flags.mondo = m[m.length > 1 ? await ui.choose('Hai visto due finali in cui il tempo va avanti. Da quale mattina vuoi ripartire?', ['Venti fili', 'Silenzio']) : 0]; }
   return STORY[id](g.world);
 }

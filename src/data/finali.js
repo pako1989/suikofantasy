@@ -35,9 +35,10 @@ const arrivi = C => [['dragan', 15.75, 14], ['vera', 17.4, 13.6, 'up'], ['oreste
   const id = look === 'miloS' ? 'milo' : look; await C.wait(i * 420); C.spawn(look, 14 + (x - 14) * .5, 19.6, 'up', { id, a: 0, fadeTo: 1, solid: 0 }); await C.walk(id, x, y, 62); d ? C.face(id, d) : C.pose(id, 'sit');
 });
 const chiudi = async (C, id, sotto) => {
-  const primo = !Object.keys(visti().f || {}).length; segna(id); await C.fade(1, 1600); C.post('wave', 0); C.post('sepia', 0); await C.card(FINALI[id], sotto, 4600);
+  const primo = !Object.keys(visti().f || {}).length, avanti = q => q === 'venti' || q === 'silenzio', seguito = avanti(id) && !Object.keys(visti().f || {}).some(avanti); segna(id); await C.fade(1, 1600); C.post('wave', 0); C.post('sepia', 0); await C.card(FINALI[id], sotto, 4600);
   await titoli(C); const n = Object.keys(visti().f).length; await C.card('Suikofantasy: Il Centesimo Rintocco', `Finali visti: ${n} di 4`, 4200);
   if (primo) await C.card('La Capitana', 'Si è aperta una nuova storia nella schermata del titolo', 4600);
+  if (seguito) await C.card('Il mondo dopo', 'Si è aperto il seguito, fra le altre storie nella schermata del titolo', 4600);
   // Il salvataggio resta davanti alla scelta: chi vuole può tornare indietro e provarne un'altra
   set('fine5'); C.theEnd();
 };

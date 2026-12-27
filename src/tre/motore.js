@@ -4,6 +4,7 @@ import * as THREE from '../vendor/three.js';
 import { T, TAU, clamp, rng } from '../util.js';
 import { LIGHTS } from '../art/props.js';
 import { LOOKS } from '../data/looks.js';
+import { abito } from '../abiti.js';
 import { U, vesti } from './materiali.js';
 import { Mondo, ACQUA, FUORI } from './mondo.js';
 import { haModello } from './modelli.js';
@@ -89,7 +90,7 @@ export class Motore3D {
         if (!w && !p.giu && !/lanterna|corda|barca|libro/.test(p.k)) { const e = this.A.get('o:' + p.k), r = e ? Math.min(38, e.w * .42) : 14; this.terra(p.x - r, p.y - 4 - r * .5, p.x + r, p.y - 4 + r * .5, NERO, .3, 1, .012); } this.spr('o:' + p.k, p.x, Y - (p.k === 'barca' ? 6 : 0), h + su - (p.k === 'barca' ? 8 : p.giu ? 10 : 0), { skew: sway, apri: 1, tint: p.o.burn ? BRUC : p.giu ? st.envName === 'interno' ? undefined : BUIO : p.k === 'salvataggio' ? ORATO : undefined, z: su });
       } else {
         const z = p.z || 0, a = p.a ?? 1; if (a > .02 && p.blob !== 0) { const r = (p.blob || 24) * .52; this.terra(p.x - r, p.y - r * .55, p.x + r, p.y + r * .55, NERO, .34 * a, 1, .014); } const o = { flip: p.flip, a, fl: p.fl || 0, tint: p.tint, rot: p.rot, s: p.s, em: p.em || 0, sx: p.sx, sy: p.sy, z };
-        const pet = LOOKS[p.look]?.pet; if (pet && !p.d && !p.nopet) this.spr(pet + ':' + (p.fr === 'hit' ? 'hit' : Math.sin(t * 2.4 + 1) > 0 ? 'idle' : 'idle2'), p.x + (p.flip ? 21 : -21), p.y + 3, 0, { flip: p.flip, a, s: LOOKS[p.look].petS || .74, fl: p.fl || 0 }); this.spr(p.sp || p.look + ':' + p.fr, p.x, p.y, z, o); if (p.lit) { this.lift = 20; this.light(p.x, p.y - 20, p.lit[1], p.lit[0], p.lit[2]); }
+        const pet = LOOKS[p.look]?.pet; if (pet && !p.d && !p.nopet) this.spr(pet + ':' + (p.fr === 'hit' ? 'hit' : Math.sin(t * 2.4 + 1) > 0 ? 'idle' : 'idle2'), p.x + (p.flip ? 21 : -21), p.y + 3, 0, { flip: p.flip, a, s: LOOKS[p.look].petS || .74, fl: p.fl || 0 }); this.spr(p.sp || abito(p.look) + ':' + p.fr, p.x, p.y, z, o); if (p.lit) { this.lift = 20; this.light(p.x, p.y - 20, p.lit[1], p.lit[0], p.lit[2]); }
       }
     }
     for (const p of st.props) {
