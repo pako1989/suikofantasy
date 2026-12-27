@@ -261,3 +261,15 @@ Prima: 100 partite per misura. Dopo: 80. L'oscillazione è di qualche punto, qui
 **Limite**: si controllano i salvataggi che le prove producono, non ogni istante in cui il gioco può essere chiuso. Aperture anime: ne mancano tre.
 
 **Salvataggi**: compatibili.
+
+## 0.86.0: luce, mare e pioggia
+
+**Che cosa si è fatto**: direzione della luce secondo l'ora, mare che prende il colore del cielo con la scia del sole, terreno bagnato con pozze e gocce. Solo nella grafica 3D.
+
+**Velocità**, millesimi per fotogramma senza scheda grafica, due giri, prima e dopo: mare 65 e 70, poi 67 e 65; pioggia 81 e 81, poi 86 e 84; prato 111 e 111, poi 125 e 105.
+
+**Limite**: non provato su un telefono vero.
+
+**Salvataggi**: compatibili.
+
+**Trovato dalla prova `partita 1`**: ad Altariva una persona che passeggia poteva fermarsi addosso a un'altra e impedire di parlarle. Spostata di qualche passo. Controllate allo stesso modo le altre città della storia principale: era l'unico caso.

@@ -5,7 +5,7 @@ import { bakeTerrain } from '../art/terrain.js';
 import { Pezzi, modello, haModello } from './modelli.js';
 import './modelli3.js';
 import './modelli4.js'; import './modelli5.js';
-import { U, vesti, tinta } from './materiali.js';
+import { U, GOCCE, vesti, tinta } from './materiali.js';
 export const ORLO = 6; // caselle aggiunte tutt'attorno, per non vedere mai la fine del mondo
 const PARETI = {
   avorio: ['liscio', '#ded6c8', 2.6, 'liscio', '#a89eb0'], bianca: ['roccia', '#a0805e', 2, 'erba', '#a4b89c'],
@@ -15,10 +15,11 @@ const PARETI = {
   terra: ['roccia', '#a0805e', 2, 'erba', '#6f9c56'], roccia: ['roccia', '#8d8088', 2.9, 'liscio', '#3a3542'], neve: ['roccia', '#8b93a8', 2.2, 'liscio', '#dbe6f4'], forte: ['pietra', '#a8a4b0', 2.7, 'pietra', '#8d8a98'], rovina: ['blocchi', '#cdc8b8', 3, 'liscio', '#4a5260'], interno: ['muro', '#d8bc92', 2.5, 'liscio', '#2a2024'], citta: ['mattoni', '#cfab92', 2.8, 'liscio', '#6a5a6e'], cella: ['mattoni', '#8a8592', 2.6, 'liscio', '#2c2a36'],
 };
 const VS_ACQUA = 'varying vec3 p; void main(){ vec4 w = modelMatrix * vec4(position, 1.); p = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }';
-const FS_ACQUA = `uniform float t; uniform vec3 luce, neb; uniform vec2 nebD; uniform sampler2D suolo; uniform vec4 area; uniform float giu; uniform vec4 lp[6]; uniform vec3 lc[6]; varying vec3 p;
+const FS_ACQUA = `uniform float t, piove; uniform vec3 luce, neb, sole, soleC, cielo; uniform vec2 nebD; uniform sampler2D suolo; uniform vec4 area; uniform float giu; uniform vec4 lp[6]; uniform vec3 lc[6]; varying vec3 p;
 float h(vec2 q){ return fract(sin(dot(q, vec2(127.1, 311.7))) * 43758.5); } vec2 hh(vec2 q){ return vec2(h(q), h(q + 7.7)); }
 float vo(vec2 q){ vec2 i = floor(q), f = fract(q); float a = 9., b = 9.; for (int y = -1; y < 2; y++) for (int x = -1; x < 2; x++) { vec2 g = vec2(x, y), o = .5 + .4 * sin(t * .9 + 6.28 * hh(i + g)); float d = length(g + o - f); if (d < a) { b = a; a = d; } else if (d < b) b = d; } return b - a; }
 float ns(vec2 q){ vec2 i = floor(q), f = fract(q); f = f * f * (3. - 2. * f); return mix(mix(h(i), h(i + vec2(1., 0.)), f.x), mix(h(i + vec2(0., 1.)), h(i + 1.), f.x), f.y); }
+${GOCCE}
 float onda(vec2 q, float n){ return ns(q * vec2(1.25, 3.9) + vec2(n * 1.4 + t * .12, -t * .3)); }
 void main(){ vec3 V = normalize(cameraPosition - p); float ombra = 1.;
  if (giu > .5) { q2: ; }
@@ -34,19 +35,25 @@ void main(){ vec3 V = normalize(cameraPosition - p); float ombra = 1.;
   c = mix(c, vec3(.3, .68, .8), step(.93, g) * smoothstep(.46, .6, n) * .75); c = mix(c, vec3(.72, .93, .98), step(.5, orlo) * step(.34, w0) * .7); c *= luce * ombra;
   // i lumi si specchiano, rotti dalle onde
   vec3 N = normalize(vec3((onda(q + vec2(.06, 0.), n) - e) * 1.5, 1., (onda(q + vec2(0., .06), n) - e) * 1.9)), R = reflect(-V, N);
+  // guardata di taglio l'acqua prende il colore del cielo; il sole (o la luna) ci lascia una scia che luccica
+  c = mix(c, cielo, (.06 + .5 * pow(1. - V.y, 3.)) * (.55 + .45 * n)); float sc = max(dot(normalize(vec3(R.x * .7, R.y * .8, R.z)), normalize(vec3(sole.x * .35, sole.y * .55, -.8))), 0.), lu = step(.72, h(floor(q * vec2(6., 12.)) + floor(t * 3.) * .13)) * step(.5, g); c += soleC * ombra * (1. - piove) * (pow(sc, 40.) * .3 + pow(sc, 20.) * lu * .7);
+  if (piove > 0.) c += cielo * piove * (gc(q * 1.7, t, 0.) + gc(q * 2.3 + 5., t * 1.2, 9.)) * .8;
   for (int i = 0; i < 6; i++) { vec3 L = lp[i].xyz - p; float d = length(L), k = 1. - smoothstep(lp[i].w * .6, lp[i].w * 1.7, d); if (k > 0.) c += lc[i] * k * (pow(max(dot(L / d, R), 0.), 48.) * .85 + .035); }
  }
  float f = smoothstep(nebD.x, nebD.y, distance(cameraPosition, p)); gl_FragColor = vec4(mix(c, neb, f), 1.); }`.replace(' if (giu > .5) { q2: ; }\n', '');
 // Fuori dai finestrini: neve di notte che scorre, solchi del vento e il chiarore dei vagoni
-const FS_FUORI = `uniform float t, corsa, passo; uniform vec3 c1, c2, c3, c4; uniform vec3 luce, neb; uniform vec2 nebD; uniform sampler2D suolo; uniform vec4 area; uniform vec4 lp[6]; uniform vec3 lc[6]; varying vec3 p;
+const FS_FUORI = `uniform float t, corsa, passo, mare, piove; uniform vec3 sole, soleC, cielo; uniform vec3 c1, c2, c3, c4; uniform vec3 luce, neb; uniform vec2 nebD; uniform sampler2D suolo; uniform vec4 area; uniform vec4 lp[6]; uniform vec3 lc[6]; varying vec3 p;
 float h(vec2 q){ return fract(sin(dot(q, vec2(127.1, 311.7))) * 43758.5); }
 float ns(vec2 q){ vec2 i = floor(q), f = fract(q); f = f * f * (3. - 2. * f); return mix(mix(h(i), h(i + vec2(1., 0.)), f.x), mix(h(i + vec2(0., 1.)), h(i + 1.), f.x), f.y); }
+${GOCCE}
 void main(){ vec3 V = normalize(cameraPosition - p);
  for (int i = 1; i < 9; i++) { vec3 s = p + V * (float(i) / 8. * .42 / V.y); vec4 g = texture2D(suolo, (s.xz - area.xy) / area.zw); if (g.a > .5) { float a = float(i) / 8.; gl_FragColor = vec4(mix(vec3(.075, .05, .04), vec3(.2, .13, .08), step(.62, a) * step(a, .8)) * luce * 1.6, 1.); return; } }
  vec2 w = floor(p.xz * 24.) / 24., q = vec2(w.x + corsa, w.y); float d = ns(q * vec2(.32, .5)) * .6 + ns(q * vec2(.9, 1.7) + 3.) * .4, cr = ns(q * vec2(.55, 3.2) + d * 2.);
  vec3 c = mix(c1, c2, floor(smoothstep(.2, .8, d) * 5. + .5) / 5.); c = mix(c, c3, step(.8, cr) * .4); c = mix(c, c4, step(.93, ns(q * 1.9 + 9.)) * .7); c = mix(c, c3 * 1.15, step(.985, h(floor(q * 12.))) * .7);
  float sc = step(.8, ns(vec2(w.x * .35 + corsa * 1.3, floor(w.y * 9.) * 3.1))) * passo; c = mix(c, vec3(.62, .72, .92), sc * .3);
  float o = 0.; for (int i = 0; i < 6; i++) { float a = float(i) * 1.047; o += texture2D(suolo, (p.xz + vec2(cos(a), sin(a)) * .8 - area.xy) / area.zw).a; } c *= 1. - .07 * o; c *= luce;
+ // Il mare aperto prende il colore del cielo; il sole o la luna ci lasciano una scia che luccica e si allarga venendo avanti
+ if (mare > .5) { float lo = 1. - V.y, ax = (w.x - cameraPosition.x - sole.x * 9.) / max(4., cameraPosition.z - w.y), sc = exp(-ax * ax * 34.), on = ns(w * vec2(1.1, 5.) + vec2(t * .15, -t * .5)), lu = step(.66, h(floor(w * vec2(7., 13.)) + floor(t * 3.) * .17)); c = mix(c, cielo * (.6 + .5 * d), .05 + .42 * lo * lo); c += soleC * (1. - piove) * sc * (step(.6, on) * .28 + step(.52, on) * lu * .5); if (piove > 0.) c += cielo * piove * gc(w * 1.7, t, 0.) * .7; }
  for (int i = 0; i < 6; i++) { float l = distance(lp[i].xyz, p), k = 1. - smoothstep(0., lp[i].w * 1.5, l); c += lc[i] * k * k * .16 * (.6 + d); }
  float f = smoothstep(nebD.x, nebD.y, distance(cameraPosition, p)); gl_FragColor = vec4(mix(c, neb, f), 1.); }`;
 // Sotto la torre: un cielo di fili, a più profondità, con qualche perla di luce che li percorre
@@ -73,12 +80,14 @@ const LUOGHI = {
   mare: { c: [V3(.015, .06, .13), V3(.05, .19, .3), V3(.45, .66, .78), V3(.015, .06, .13)], k: [], v: .1 },
 };
 export const FUORI = { corsa: { value: 0 }, passo: { value: 0 }, luce: { value: new THREE.Color(.42, .46, .6) } };
-export const ACQUA = { t: U.tempo, luce: { value: new THREE.Color(1, 1, 1) }, neb: { value: new THREE.Color() }, nebD: { value: new THREE.Vector2(40, 80) }, lp: { value: Array.from({ length: 6 }, () => new THREE.Vector4()) }, lc: { value: Array.from({ length: 6 }, () => new THREE.Color(0, 0, 0)) } };
+export const ACQUA = { t: U.tempo, sole: U.sole, soleC: U.soleC, cielo: U.cielo, piove: U.piove, luce: { value: new THREE.Color(1, 1, 1) }, neb: { value: new THREE.Color() }, nebD: { value: new THREE.Vector2(40, 80) }, lp: { value: Array.from({ length: 6 }, () => new THREE.Vector4()) }, lc: { value: Array.from({ length: 6 }, () => new THREE.Color(0, 0, 0)) } };
 const tex = (d, w, h, srgb) => { const t = new THREE.DataTexture(new Uint8Array(d.buffer), w, h); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.magFilter = THREE.NearestFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 4; t.needsUpdate = true; return t; };
 // Gli ultimi terreni restano pronti: tornare in una mappa appena lasciata è immediato
 const pronti = new Map(); function cotto(rows, tema) { const k = tema + rows.join(); let t = pronti.get(k); if (t) pronti.delete(k); else { t = bakeTerrain(rows, tema); if (pronti.size > 3) pronti.delete(pronti.keys().next().value); } pronti.set(k, t); return t; }
-const terreno = (C, N) => vesti(new THREE.MeshLambertMaterial({ map: C, alphaTest: .5 }), { extra: 'suolo', uni: { rilievo: { value: N } }, frag: 'uniform sampler2D rilievo;', norm: 'vec4 rl = texture2D(rilievo, vMapUv); { vec2 q = rl.xy * 2. - 1.; normal = normalize((viewMatrix * vec4(normalize(vec3(q.x * .8, sqrt(max(.1, 1. - dot(q, q))), q.y * .8)), 0.)).xyz); }', em: 'totalEmissiveRadiance += diffuseColor.rgb * texture2D(rilievo, vMapUv).z * 2.;' });
-const acquario = (C, fuori, luogo, W, H) => new THREE.ShaderMaterial({ uniforms: { ...ACQUA, ...(fuori ? FUORI : {}), ...(luogo ? Object.fromEntries(luogo.c.map((v, i) => ['c' + (i + 1), { value: v }])) : { rado: { value: fuori === 'fili' ? .5 : .84 } }), suolo: { value: C }, area: { value: new THREE.Vector4(-ORLO, -ORLO, W, H) }, giu: { value: 0 } }, vertexShader: VS_ACQUA, fragmentShader: fuori && !luogo ? FS_FILI : fuori ? FS_FUORI : FS_ACQUA });
+// Quando piove il suolo si scurisce, si fanno pozze che prendono il colore del cielo e ci cadono dentro le gocce
+const BAGNATO = 'if (uPiove > 0.) { vec2 bq = floor(vMondo.xz * 24.) / 24.; float pz = smoothstep(.6, .62, nn(bq * .5 + 3.) * .62 + nn(bq * 1.5) * .38); vec3 bv = normalize(cameraPosition - vMondo); float fr = .1 + .5 * pow(1. - bv.y, 2.), on = nn(bq * vec2(1.4, 4.) + uT * .25); outgoingLight *= 1. - uPiove * (.18 + .42 * pz); outgoingLight = mix(outgoingLight, uCielo * (.5 + .9 * step(.6, on)), uPiove * pz * fr); outgoingLight += uCielo * uPiove * gc(bq * 1.6, uT, 0.) * mix(.25, 1.1, pz); }';
+const terreno = (C, N) => vesti(new THREE.MeshLambertMaterial({ map: C, alphaTest: .5 }), { extra: 'suolo', uni: { rilievo: { value: N } }, frag: 'uniform sampler2D rilievo;\n' + GOCCE, norm: 'vec4 rl = texture2D(rilievo, vMapUv); { vec2 q = rl.xy * 2. - 1.; normal = normalize((viewMatrix * vec4(normalize(vec3(q.x * .8, sqrt(max(.1, 1. - dot(q, q))), q.y * .8)), 0.)).xyz); }', em: 'totalEmissiveRadiance += diffuseColor.rgb * texture2D(rilievo, vMapUv).z * 2.;', fine: BAGNATO });
+const acquario = (C, fuori, luogo, W, H) => new THREE.ShaderMaterial({ uniforms: { ...ACQUA, ...(fuori ? FUORI : {}), ...(luogo ? Object.fromEntries(luogo.c.map((v, i) => ['c' + (i + 1), { value: v }])) : { rado: { value: fuori === 'fili' ? .5 : .84 } }), mare: { value: fuori === 'mare' ? 1 : 0 }, suolo: { value: C }, area: { value: new THREE.Vector4(-ORLO, -ORLO, W, H) }, giu: { value: 0 } }, vertexShader: VS_ACQUA, fragmentShader: fuori && !luogo ? FS_FILI : fuori ? FS_FUORI : FS_ACQUA });
 // Un pezzetto per ogni tipo di materiale delle mappe: serve al motore per preparare i programmi grafici prima che servano
 export function campioni() {
   const g = new THREE.Group(), B = new Pezzi(), t = tex(new Uint8Array(4), 1, 1); for (const k of ['liscio', 'vetro', 'luce', 'gemma']) B.add(new THREE.BoxGeometry(.1, .1, .1), k, '#888888'); B.chiudi(g); const q = new THREE.PlaneGeometry(.1, .1);

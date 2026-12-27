@@ -5,7 +5,9 @@ import { noise, hash2, hex } from '../util.js';
 export const lin = c => new THREE.Color().setRGB(c[0] / 255, c[1] / 255, c[2] / 255, THREE.SRGBColorSpace);
 const colors = new Map(); export const tinta = c => { let q = colors.get(c); if (!q) colors.set(c, q = lin(hex(c))); return q; };
 // Valori condivisi da tutti gli shader
-export const U = { tempo: { value: 0 }, eroe: { value: new THREE.Vector4(0, 0, 0, 0) }, voce: { value: new THREE.Vector4(0, 0, 0, 0) }, nubi: { value: 0 }, lumi: { value: 0 }, notte: { value: 0 } };
+export const U = { tempo: { value: 0 }, eroe: { value: new THREE.Vector4(0, 0, 0, 0) }, voce: { value: new THREE.Vector4(0, 0, 0, 0) }, nubi: { value: 0 }, lumi: { value: 0 }, notte: { value: 0 }, sole: { value: new THREE.Vector3(-.52, .74, .36) }, soleC: { value: new THREE.Color(0, 0, 0) }, cielo: { value: new THREE.Color(0, 0, 0) }, piove: { value: 0 } };
+// Cerchi delle gocce: un punto a caso per casella, un cerchio che si allarga e svanisce. Serve al terreno e all'acqua
+export const GOCCE = 'float gc(vec2 q, float t, float s){ vec2 i = floor(q), f = fract(q); float a = fract(sin(dot(i + s, vec2(41.3, 289.1))) * 43758.5), k = fract(t * .9 + a); vec2 o = .3 + .4 * vec2(fract(a * 17.3 + floor(t * .9 + a) * .37), fract(a * 91.7 + floor(t * .9 + a) * .61)); return step(abs(length((f - o) * vec2(1., 1.25)) - k * .3), .028) * (1. - k); }';
 const S = 48;
 const TRAME = {
   tegole: (i, j) => { const r = j / 6 | 0, a = (i + (r & 1) * 4) % 8, b = j % 6; if (a === 0 || b > 4.4 - Math.abs(a - 4) * .3) return -.42; return (hash2((i + (r & 1) * 4) % S >> 3, r + 40) - .5) * .34 + (b === 0 ? .14 : 0); },
@@ -27,9 +29,9 @@ const RUMORE = 'float hh(vec2 p){ p=fract(p*vec2(.1031,.1130)); p+=dot(p,p.yx+33
 const APRE = 'bool copre(vec4 q, vec3 p) { if (q.w <= 0. || p.z >= q.z - .45) return false; float d = length((-p.xy / p.z - q.xy / q.z) * vec2(1., .8)) * q.z; vec2 g = floor(mod(gl_FragCoord.xy / 2., 2.)); return d < (.78 + .3 * (g.x == g.y ? 0. : 1.)) * q.w; }\n';
 export function vesti(m, { apri, extra, uni = {}, vert = '', vmain = '', frag = '', norm = '', em = '', fine = '' } = {}) {
   m.onBeforeCompile = s => {
-    Object.assign(s.uniforms, { uT: U.tempo, uEroe: U.eroe, uVoce: U.voce, uNubi: U.nubi, uLumi: U.lumi, uNotte: U.notte }, uni);
+    Object.assign(s.uniforms, { uT: U.tempo, uEroe: U.eroe, uVoce: U.voce, uNubi: U.nubi, uLumi: U.lumi, uNotte: U.notte, uPiove: U.piove, uCielo: U.cielo }, uni);
     s.vertexShader = 'varying vec3 vMondo;\n' + vert + '\n' + s.vertexShader.replace('#include <project_vertex>', vmain + '\n#include <project_vertex>\nvMondo = (modelMatrix * vec4(transformed, 1.)).xyz;');
-    s.fragmentShader = 'varying vec3 vMondo; uniform float uT, uNubi, uLumi, uNotte; uniform vec4 uEroe, uVoce;\n' + APRE + RUMORE + '\n' + frag + '\n' + s.fragmentShader
+    s.fragmentShader = 'varying vec3 vMondo; uniform float uT, uNubi, uLumi, uNotte, uPiove; uniform vec3 uCielo; uniform vec4 uEroe, uVoce;\n' + APRE + RUMORE + '\n' + frag + '\n' + s.fragmentShader
       .replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n' + (apri ? 'if (copre(uEroe, vViewPosition) || copre(uVoce, vViewPosition)) discard;' : ''))
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + norm)
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n' + em)

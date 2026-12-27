@@ -91,7 +91,7 @@ STORY.npcs = m => {
     N('pellicciaioK', 29.4, 27.2, 'down', async C => { await turns('pelli', `pellicciaioK n| Pellicce! Vere! Una volta avevano anche un animale dentro, ma erano altri tempi.`, `pellicciaioK n| Compra, compra. Il freddo non fa credito.`)(C); await C.shop('vostrad'); }, { verb: 'Compra', id: 'pellicciaio', name: 'Pellicciaio' });
   }
   if (m === 'altariva' && F('trono')) {
-    const G = GENTE3.altariva; if (!F('amalia')) N('impresario', 26.5, 11.8, 'down', null); else { N('impresario', 23.4, 11.4, 'down', G.impresario); N('dama', 21, 17, 'right', G.dama); N('gondoliere', 31.6, 25, 'left', G.gondoliere); N('mercenario', 38, 23.6, 'left', G.mercenario); N('strilloA', 30.6, 20.6, 'down', G.strilloA, { wander: 1.6 }); }
+    const G = GENTE3.altariva; if (!F('amalia')) N('impresario', 26.5, 11.8, 'down', null); else { N('impresario', 23.4, 11.4, 'down', G.impresario); N('dama', 21, 17, 'right', G.dama); N('gondoliere', 31.6, 25, 'left', G.gondoliere); N('mercenario', 38, 23.6, 'left', G.mercenario); N('strilloA', 33.5, 18, 'down', G.strilloA, { wander: 1.6 }); }
     N('merciaiaA', 37.6, 20.2, 'down', async C => { await turns('altA', `merciaiaA n| Sete, maschere, unguenti. Il prezzo è scritto piccolo per delicatezza.`)(C); await C.shop('altariva'); }, { verb: 'Compra', id: 'merciaia', name: 'Merciaia' });
   }
   if (m === 'specchi' && F('ballo') && !F('fine3')) {
