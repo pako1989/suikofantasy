@@ -466,11 +466,12 @@ async function sopra(C, r) {
 
 // ================================================================ Dialoghi al riposo
 CHATS.push(
-  { id: 'tGinocchia', storia: 'dopo4', t: 'Le ginocchia', who: ['aren', 'barcaiolaX'], if: () => F('mareVisto'), txt: `barcaiolaX n| Ogni volta che mi abbasso fanno crac. Tutte e due.
-aren n| Le mie una sola.
-barcaiolaX n| Aspetta.
-aren n| Però da giù è bello.
-barcaiolaX n| È bellissimo. È per questo che gli adulti stanno in piedi. Se no non lavora più nessuno.` },
+  { id: 'tGinocchia', storia: 'dopo4', t: 'Le ginocchia', who: ['barcaiolaX', 'giudiceX'], bond: 'nauticoTn', if: () => F('mareVisto'), txt: `barcaiolaX n| Ogni volta che mi abbasso fanno crac. Tutte e due.
+giudiceX n| Le mie hanno smesso nel terzo secolo.
+barcaiolaX n| Di far male?
+giudiceX n| Di avvertire.
+barcaiolaX n| Però da giù è bello.
+giudiceX n| È bellissimo. Credo sia per questo che gli adulti stanno in piedi. Altrimenti non lavorerebbe più nessuno.` },
   { id: 'tDue', storia: 'dopo4', t: 'Chi conta e chi si nasconde', who: ['arenZ', 'giudiceX'], bond: 'contoTn', if: () => F('cappottiVisti') && !F('sannoTn'), txt: `arenZ n| Lei conta spesso?
 giudiceX n| Tutto. Gli scalini, i testimoni, i giorni.
 arenZ n| Anch'io. Se conto, non penso.
