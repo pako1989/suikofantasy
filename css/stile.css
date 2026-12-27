@@ -277,3 +277,7 @@ input[type=range]{width:100%;accent-color:var(--oro);height:32px;touch-action:no
 @media(orientation:landscape) and (max-height:520px){#bat:has(#meta:not(.hide)) #hpboss{left:36%;right:8%}}
 /* Riquadri che si possono toccare mentre si sceglie un bersaglio */
 #turni .scelta,#squad .scelta{outline:2px solid #ffb0a0;outline-offset:1px}#squad .scelta{pointer-events:auto;cursor:pointer;outline-color:#8af0a8}#turni div:not(.foe).scelta{outline-color:#8af0a8}#turni .preso,#squad .preso{outline:3px solid var(--oro)!important}#turni div,#squad .u{touch-action:manipulation;-webkit-touch-callout:none;user-select:none}
+/* Stati in piccolo: sulle schede stanno sopra il bordo, sui volti in alto a sinistra */
+.stati{display:flex;gap:2px;pointer-events:none}.stati i{display:flex;align-items:center;gap:1px;height:14px;padding:0 3px 0 2px;border-radius:7px;font:700 10.5px/14px system-ui;color:#fff;background:#8c2f3a;border:1px solid #ffb0a0}.stati i.su{background:#1f5a50;border-color:#8af0c8}.stati svg{width:9px;height:9px;fill:currentColor}
+#squad .stati{position:absolute;right:3px;top:-9px}#turni>div>.stati{all:unset;position:absolute;left:-3px;top:-4px;display:flex;flex-direction:column;gap:1px;pointer-events:none}#turni>div>.stati i{height:12px;font-size:9.5px;line-height:12px;padding:0 2px}
+#squad .stati:has(i:nth-child(4)) i{padding:0 1px;gap:0}#squad .stati:has(i:nth-child(5)){gap:1px}#squad .stati:has(i:nth-child(5)) i{font-size:0;padding:0 2px}#turni .stati i:nth-child(n+4){display:none}

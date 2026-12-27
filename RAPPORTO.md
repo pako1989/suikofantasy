@@ -374,3 +374,7 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Capo misurato in automatico, 40 partite: vinto sempre a Normale; a Difficile 48%, oppure 80% per chi ha tenuto il ricordo che serve.
 - Due ritratti e l'apertura sono provvisori.
 - Dal primo salvataggio alla fine ce n'è uno solo a metà: chi chiude prima ricomincia dalle prime sere.
+
+## 0.98.1: icone degli stati
+
+- Prima lentezza e mossa dimenticata non avevano nessun segno: si leggevano solo aprendo la scheda. Con cinque stati insieme sulle schede restano le icone senza numero; sui volti se ne vedono al massimo tre.
