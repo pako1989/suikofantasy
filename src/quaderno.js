@@ -14,6 +14,7 @@ import { APPUNTI, nota, note, BASTANO as ANNO } from './data/story16.js';
 import { CASI, cassa, saldo, chiuso, favore, indizio } from './data/story17.js';
 import { SOGNI, TRACCE, SERRE, SONNO, sonno, traccia, quante as trovate, reso, giro } from './data/story18.js';
 import { COPPIE, arrivata, mancata, coppie } from './data/story19.js';
+import { PROVE, prova, SERATA, detto } from './data/story21.js';
 import { CHARS } from './data/chars.js';
 const voci = L => L.map(([t, d]) => `<p><b>${esc(t)}</b><br>${esc(d)}</p>`).join('');
 const PAGINE = {
@@ -65,6 +66,11 @@ const PAGINE = {
   dopo1(carta) {
     const K = Object.keys(COPPIE).filter(k => arrivata(k) || mancata(k)); if (!K.length) return; const riga = (v, q) => v ? `<b>${esc(q[0])}</b><br>${esc(q[1])}` : '<span style="opacity:.6">Ancora da trovare.</span>';
     carta(`I conti del fiume: ${coppie()} su ${Object.keys(COPPIE).length}`, K.map(k => `<p><b style="color:var(--oro)">È arrivato</b> ${riga(arrivata(k), COPPIE[k].a)}<br><b style="color:var(--oro)">È sparito</b> ${riga(mancata(k), COPPIE[k].m)}</p>`).join('') + '<p style="opacity:.7">Per ogni cosa che arriva ne sparisce una. Chi le trova tutte, alla fine, avrà una risposta in più.</p>');
+  },
+  giallo(carta) {
+    if (!S.flags.indagine) return; const L = Object.keys(PROVE).filter(prova);
+    carta(`Prove: ${L.length} su ${Object.keys(PROVE).length}`, voci(L.map(k => PROVE[k])) + '<p style="opacity:.7">Chi depone dice quattro frasi. Una non torna, e una sola prova la smonta.</p>');
+    carta('La serata, minuto per minuto', SERATA.map(([o, d, v, k]) => `<p><b>${esc(o)}</b><br>${k && detto(k) ? `<s style="opacity:.55">${esc(d)}</s><br><b style="color:var(--oro)">Com\'è andata</b> ${esc(v)}` : esc(d)}</p>`).join(''));
   },
   primo(carta) {
     if (S.flags.campanella) carta('La campanella', `<p>«La piccola, un minuto. La grande, un giro.»</p><p>${minuti() ? `Minuti ripresi: ${minuti()}` : 'Il battaglio è incastrato.'}</p>`);
