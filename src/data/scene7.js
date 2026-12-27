@@ -54,7 +54,7 @@ Object.assign(PALCHI7, {
   ultima: P({ map: 'altarivaZ', env: 'notte', x: 41, y: 38, dir: 'right', cam: [42, 36.6], banda: [['pia', 42.4, 37.4, 'left', { pose: 'sit' }], ['nino', 43.8, 38, 'left', { pose: 'sit' }], ['ortensia', 45.2, 37.4, 'left', { pose: 'sit' }], ['anselmo', 42.8, 38.6, 'left', { pose: 'sit' }]], prima: C => { C.prop('cassaG', 40, 37.2, { nofoot: 1 }); C.prop('lanterna', 44.4, 37); C.spawn('gildano', 48.8, 38.2, 'left', { id: 'gildano' }); } }),
   mattina: P({ map: 'altarivaZ', env: 'mattina', x: 26, y: 20, soli: 1, cam: [42.6, 36.6], cast: [['gildana', 40, 37.8, 'right'], ['gildano', 38.8, 38.4, 'right']], banda: [['pia', 42, 37.4, 'left'], ['nino', 43.6, 38.2, 'left'], ['ortensia', 45, 37.4, 'left'], ['anselmo', 42.2, 38.6, 'left']] }),
   strada: P({ map: 'primaI', env: 'tramonto', x: 9.6, y: 41.6, dir: 'down', cam: [10, 40.6], prima: C => { C.prop('cassaG', 9.6, 41.2, { nofoot: 1 }); C.pose('zaira', 'sit'); } }),
-  piazza: P({ map: 'ponteluce', env: 'giorno', x: 21.6, y: 27.4, dir: 'right', cam: [21.6, 26], cast: [['bimbo', 22.9, 27.6, 'left'], ['bimba', 20.3, 27.8, 'right'], ['bimba', 20.8, 26.5, 'down', { id: 'b2' }], ['bimbo', 22.6, 26.5, 'down', { id: 'b3' }], ['aren', 30, 18.4, 'left'], ['contadino', 28.4, 17.8, 'left'], ['donna', 29, 19, 'left']] }),
+  piazza: P({ map: 'ponteluce', env: 'giorno', x: 21.6, y: 27.4, dir: 'right', cam: [21.6, 26], cast: [['bimbo', 22.3, 27.6, 'left'], ['bimba', 20.3, 27.8, 'right'], ['bimba', 20.8, 26.5, 'down', { id: 'b2' }], ['bimbo', 22.6, 26.5, 'down', { id: 'b3' }], ['aren', 30, 18.4, 'left'], ['contadino', 28.4, 17.8, 'left'], ['donna', 29, 19, 'left']] }),
 });
 
 // Esegue una scena, poi rimette il gruppo in un punto da cui si gioca. dopo: [mappa, x, y, direzione]

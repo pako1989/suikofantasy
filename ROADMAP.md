@@ -49,3 +49,4 @@ Scegliere la prima voce aperta, farla, giocarla e guardarla su schermo da telefo
 - 0.47.1: schermate rifinite sui telefoni stretti, con una prova che le controlla tutte.
 - 0.48.0: Il mondo dopo, capitolo 4, con stanze da guardare a due altezze.
 - 0.49.0: Il mondo dopo, capitolo 5, che chiude il seguito: una mappa da riempire e quattro squadre da guidare.
+- 0.49.1: forzieri e persone dietro alberi e case si vedono avvicinandosi, in tutto il gioco.

@@ -25,7 +25,7 @@ const P = o => C => palco({ buio: 1, ...o, cast: typeof o.cast === 'function' ? 
 const LATTA = () => V() ? [['latta', 16.4, 5.6, 'left'], ['teo', 17.7, 6, 'left', { id: 'teo' }]] : [['latta', 20, 5.6, 'left', { pose: 'spento' }], ['teo', 18.4, 6, 'right', { id: 'teo' }]];
 Object.assign(PALCHI19, {
   ponte: P({ map: X, x: 25.6, y: 17, dir: 'down', cam: [25.8, 16.4], cast: () => [...(V() ? [['ione', 27.2, 17.8, 'left']] : []), ['brando', 19.6, 18.4, 'right']], prima: C => { for (const e of C.W.ents) if (e.fol) e.hidden = true; } }),
-  riva: P({ map: X, x: 20.8, y: 22, dir: 'right', cam: [23.4, 20.6], env: 'tramonto', cast: [['doraX', 24.3, 21.4, 'left', { pose: 'cast' }]], prima: C => C.prop('tinozzaX', 24.3, 21.9) }),
+  riva: P({ map: X, x: 20.8, y: 22, dir: 'right', cam: [23.4, 20.6], env: 'tramonto', cast: [['doraX', 23.3, 21.4, 'left', { pose: 'cast' }]], prima: C => C.prop('tinozzaX', 24.3, 21.9) }),
   cena: P({ map: L, x: 10, y: 9.6, dir: 'right', cam: [11.4, 7], env: 'internoN', cast: () => [['doraX', 13.8, 7.4, 'left', SED], ...(V() ? [['fosco', 11, 5.6, 'down'], ['ione', 8.2, 7.2, 'right', SED]] : []), ...LATTA()] }),
   sogno: P({ map: K, x: 24.6, y: 19, dir: 'up', cam: [25.8, 17.4], cast: [['arenX', 27, 17, 'left', SED]] }),
   tana: P({ map: K, x: 24.8, y: 18.6, dir: 'right', cam: [25.8, 17.4], env: 'brinaS', cast: [['arenX', 27.4, 18.4, 'left']] }),

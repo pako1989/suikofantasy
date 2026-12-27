@@ -61,7 +61,7 @@ export async function inizio(C) {
     arenZ n| Quanto, un po'?
     voce n| Ho finito i numeri che sapevo. Allora ne ho fatti degli altri.
     @shake .5 ; sfx quake`);
-  C.spawn('barcaiolaX', 30, 12.6, 'right'); await D(C, `@walk barcaiolaX 32.4 11.8 90
+  C.spawn('barcaiolaX', 30, 12.6, 'right'); await D(C, `@walk barcaiolaX 31 12.8 90
     barcaiolaX a| Tutti fuori! Il fiume si siede, e quando si siede non guarda chi c'è sotto!
     arenX2 d| C'è un bambino, là dentro.
     barcaiolaX n| ...E allora che ci fate ancora qui sopra?

@@ -273,7 +273,7 @@ export async function zefira(C) {
     livia n| Io non so dirne altre.
     zefira t| ...Non vale. Vincere così non vale. Tela e pece, sbrigatevi. L'anno me lo deve lui, con gli interessi.`);
   scafoVa(C, SCAFO);
-  await D(C, `@arriva dogV 34.4 13.4 up mv ; arriva dogK 36.8 13.6 up mk ; arriva sassi 38 13.2 up ; arriva greta 33.4 13.2 up ; sfx door ; music lama
+  await D(C, `@arriva dogV 34.4 13.4 up mv ; arriva dogK 36.8 13.6 up mk ; arriva sassi 40.4 13.6 up ; arriva greta 33.4 13.2 up ; sfx door ; music lama
     sassi n| Fermi tutti! In nome di...
     greta n| In nome di...
     sassi n| Prego.
