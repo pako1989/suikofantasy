@@ -90,6 +90,7 @@ export const ANIME = {
   dravec: [],
   ducaSp: ['chiusi', 'sorpreso', 'sorriso', 'triste'],
   duilio: ['arrabbiato', 'chiusi', 'sorpreso', 'sorriso', 'triste'],
+  egisto: [],
   elioUd: [],
   emma: ['arrabbiato', 'chiusi', 'sorpreso', 'sorriso', 'triste'],
   ersiliaQ: [],
