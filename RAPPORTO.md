@@ -182,3 +182,16 @@ Le otto fasi sono concluse, dalla 0.68.0 alla 0.72.0. Ogni versione è stata uni
 **Salvataggi**: compatibili, valgono anche per le partite già iniziate.
 
 **Limiti**: il terzo ricordo compare solo a chi ha fatto certe scelte, quindi non tutti lo vedranno.
+
+## Compagni che non si erano mai parlati (0.81.0)
+
+- Alcuni compagni avevano molte conversazioni al falò, altri pochissime, e quelli incontrati in capitoli diversi quasi non si parlavano. Dodici conversazioni nuove (circa 1500 parole), dal capitolo 2 in poi. Adesso ogni compagno ne ha almeno cinque.
+- Corretto: al falò la persona o la creatura che accompagna sempre qualcuno finiva disegnata sopra chi sedeva accanto. Ora le si lascia il posto.
+
+**File**: `src/data/chats6.js` (nuovo), `src/world.js`, `src/main.js`.
+
+**Prove**: `test/incontri.cjs` (nuova): quando si aprono, che si ascoltino davvero al falò, i posti a sedere, e almeno tre conversazioni per compagno. Più la suite completa.
+
+**Salvataggi**: compatibili. Nessun effetto sugli scontri: queste conversazioni non danno premi.
+
+**Limiti**: compaiono in fondo all'elenco, quindi chi ne ha molte da ascoltare le trova dopo le altre.
