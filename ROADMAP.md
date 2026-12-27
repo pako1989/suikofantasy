@@ -4,7 +4,7 @@ Senza spoiler. Una versione alla volta, piccola e provata. Criterio: il gioco de
 
 ## Prossime versioni, in ordine
 
-1. **Aperture anime** delle altre storie: illustrazioni dipinte al posto dei quadri a pixel. Quindici fatte, ne mancano tre.
+1. **Aperture anime** delle altre storie: illustrazioni dipinte al posto dei quadri a pixel. Diciassette fatte, ne manca una (Traslochi celesti).
 2. **Rilettura** generale di testi e ritmo. Prossima storia nuova: avventura, o guerra e famiglia.
 3. **Ritratto anime** di `maestroGi`, quando l'autore lo manda.
 4. **Giro di rifinitura**: cercare difetti che le prove non vedono. Fatti i menu, le botteghe e gli elenchi; e le posizioni di chi parla nelle storie; restano le schermate proprie di ogni storia.
@@ -86,6 +86,7 @@ Scegliere la prima voce aperta, farla, giocarla e guardarla su schermo da telefo
 - 0.85.0: salvataggi riaperti e controllati in tutte le storie, due aperture anime.
 - 0.86.0: luce secondo l'ora, mare con la scia del sole, terreno bagnato quando piove.
 - 0.87.0: Carta bianca, storia nuova d'avventura con la mappa da disegnare; apertura anime de Il paese che dimentica.
+- 0.88.0: nove volti di Carta bianca, aperture anime di Carta bianca e di Pronto, chi parla?.
 
 ## Piano dell'autore (27 dicembre 2026)
 

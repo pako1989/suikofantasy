@@ -281,3 +281,9 @@ Prima: 100 partite per misura. Dopo: 80. L'oscillazione è di qualche punto, qui
 **Misure**, 40 partite in automatico, vittorie a Normale e Difficile: primo capo 100% e circa 65-70%, capo finale 93-95% e 50-68% secondo la strada scelta. Il primo capo è stato poi inasprito di poco a Difficile in una delle due versioni.
 
 **Limiti**: volti classici finché non arrivano quelli dell'autore; apertura a pixel provvisoria; non provata su un telefono vero.
+
+## 0.88.0: i volti di Carta bianca
+
+**Che cosa si è fatto**: nove ritratti e due aperture generati dall'autore, ritagliati e inseriti. Resta a pixel solo l'apertura di Traslochi celesti.
+
+**Nota sulle prove**: nella suite della 0.87.0 `riaperta` è scaduta una volta, mentre sulla stessa macchina si facevano schermate. Durante la suite non va eseguito altro.
