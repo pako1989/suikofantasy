@@ -84,6 +84,7 @@ Scegliere la prima voce aperta, farla, giocarla e guardarla su schermo da telefo
 - 0.83.0: scene riguardate una per una con uno strumento: chi parlava nascosto o sopra un altro ora si vede.
 - 0.84.0: Pronto, chi parla?, storia nuova di mistero, con un centralino da far funzionare.
 - 0.85.0: salvataggi riaperti e controllati in tutte le storie, due aperture anime.
+- 0.86.0: luce secondo l'ora, mare con la scia del sole, terreno bagnato quando piove.
 
 ## Piano dell'autore (27 dicembre 2026)
 
