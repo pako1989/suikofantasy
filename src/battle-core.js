@@ -136,7 +136,7 @@ export class Core {
   // Intenzioni: ogni nemico decide in anticipo e tiene la decisione finché si può fare. Quello che si vede è quello che farà
   gittata(u, p) { return p.k === 'atk' ? u.rng : SKILLS[p.id].range; }
   vale(u) {
-    const p = u.piano; if (!p || p.k === 'move') return false; const sk = p.k === 'sk' && SKILLS[p.id], v = p.target; if (sk?.target === 'self') return !u.st[sk.buff]; if (!v || v.pv <= 0) return false; if (sk?.target === 'ally') return this.d(u, v) <= sk.range && (sk.heal ? v.pv < v.maxPv * .6 : !v.st[sk.buff]);
+    const p = u.piano; if (!p || p.k === 'move') return false; if (p.k === 'def') return !this.alive(1 - u.side).some(v => this.spot(u, v, u.rng)); const sk = p.k === 'sk' && SKILLS[p.id], v = p.target; if (sk?.target === 'self') return !u.st[sk.buff]; if (!v || v.pv <= 0) return false; if (sk?.target === 'ally') return this.d(u, v) <= sk.range && (sk.heal ? v.pv < v.maxPv * .6 : !v.st[sk.buff]);
     const g = this.gittata(u, p), t = this.taunt?.u; if (!this.spot(u, v, g)) return false; return !(t && t !== v && t.side !== u.side && t.pv > 0 && this.spot(u, t, g));
   }
   intenti() { if (!this.alive(0).length) return; for (const u of this.alive(1)) { if (u.casting || u.rotta || u.salta) u.piano = null; else if (!this.vale(u)) u.piano = this.decidi(u); } }

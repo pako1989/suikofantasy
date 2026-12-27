@@ -286,4 +286,6 @@ Prima: 100 partite per misura. Dopo: 80. L'oscillazione è di qualche punto, qui
 
 **Che cosa si è fatto**: nove ritratti e due aperture generati dall'autore, ritagliati e inseriti. Resta a pixel solo l'apertura di Traslochi celesti.
 
-**Nota sulle prove**: nella suite della 0.87.0 `riaperta` è scaduta una volta, mentre sulla stessa macchina si facevano schermate. Durante la suite non va eseguito altro.
+**Difetto trovato dalla suite**: `scontri` è fallita una volta. Un nemico `fisso` annunciava la difesa, ma la decisione non era mai considerata valida e veniva rifatta a sorte al momento di agire. Riprodotto con il codice vecchio su 300 ripetizioni dello stesso scontro, assente con il nuovo. Con la correzione il capo interessato scendeva al 68% a Normale: ritoccato (`lieve` .95, `clemente` .9) e rimisurato su 120 partite, 84% a Normale e 50% a Difficile.
+
+**Nota sulle prove**: nella suite della 0.87.0, mai unita da sola, anche `riaperta` è scaduta una volta, mentre sulla stessa macchina si facevano schermate; ripetuta, passa.
