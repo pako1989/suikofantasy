@@ -1,5 +1,5 @@
 // Funzionamento senza rete. Codice: prima la rete, poi la copia salvata. Ritratti, quadri e musiche: prima la copia, che si rinnova da sola, e restano fra una versione e l'altra.
-const C = 'suikofantasy-0.46.0', MEDIA = 'suikofantasy-media', grande = u => /\/(ritratti|quadri|audio)\//.test(new URL(u).pathname);
+const C = 'suikofantasy-0.47.0', MEDIA = 'suikofantasy-media', grande = u => /\/(ritratti|quadri|audio)\//.test(new URL(u).pathname);
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil((async () => {
   const m = await caches.open(MEDIA);

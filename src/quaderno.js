@@ -16,6 +16,7 @@ import { SOGNI, TRACCE, SERRE, SONNO, sonno, traccia, quante as trovate, reso, g
 import { COPPIE, arrivata, mancata, coppie } from './data/story19.js';
 import { COSE, dove, NOMI, saputo } from './data/story20.js';
 import { PROVE, prova, SERATA, detto } from './data/story21.js';
+import { TESTI, detta as resa, LETTI } from './data/story22.js';
 import { CHARS } from './data/chars.js';
 const voci = L => L.map(([t, d]) => `<p><b>${esc(t)}</b><br>${esc(d)}</p>`).join('');
 const PAGINE = {
@@ -72,6 +73,10 @@ const PAGINE = {
     if (!S.flags.corda) return; const L = Object.keys(COSE).filter(dove), q = { A: 'A Ponteluce', B: 'Sull\'altra sponda', usato: 'Usato' };
     if (L.length) carta(`Le cose passate di mano: ${L.length} su ${Object.keys(COSE).length}`, voci(L.map(k => [COSE[k].n, `${COSE[k].d} ${q[dove(k)]}.`])));
     const N = Object.keys(NOMI).filter(saputo); carta(`I nomi: ${N.length} su ${Object.keys(NOMI).length}`, voci(N.map(k => NOMI[k])) + '<p style="opacity:.7">Parlando più volte con le persone, e leggendo, si imparano nomi e cognomi. Chi li sa tutti avrà una risposta in più.</p>');
+  },
+  dopo3(carta) {
+    const K = Object.keys(TESTI).filter(resa); if (S.flags.febbre && S.eroe === 'nives') carta('La notte dei quattro letti', voci(LETTI.map((l, i) => [l.chi, `Febbre: ${S.flags.febbre[i]} su 5`])));
+    if (K.length) carta(`Il verbale: ${K.length} testimonianze su ${Object.keys(TESTI).length}`, voci(K.map(k => [TESTI[k].t, `${resa(k) === 1 ? 'Com\'è andata.' : 'Com\'era meglio.'} ${resa(k) === 1 ? TESTI[k].vero : TESTI[k].bello}`])) + '<p style="opacity:.7">Chi fa vedere tutti e tre i ricordi come sono andati avrà una risposta in più, alla fine.</p>');
   },
   giallo(carta) {
     if (!S.flags.indagine) return; const L = Object.keys(PROVE).filter(prova);
