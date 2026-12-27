@@ -148,6 +148,10 @@ A('carta', 'Carta bianca', 'porto', { strati: [
   [.05, q => q.cielo([0, '#6a9ab8'], [.6, '#c8d8d8'], [1, '#f0e6cc']).nubi(5, q.O * .3, q.O * .7, '#ffffff', .4, .8)],
   [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#d8c48c'); cose(q, [['barcaCb', -50, 34, 1], ['tavoloCb', 22, 36, 1.1]]); chi(q, [['marziaCb', -10, 52, 'up0']], { s: 1 }); }],
 ], vivo: [] }, 'Su tutte le carte, in mezzo al mare, c\'è una macchia bianca.', 'Marzia l\'ha ricopiata milleduecentosei volte. A quattordici anni aveva chiesto che cos\'era. «Una macchia», le avevano risposto.', 'Oggi qualcuno le ha dato una barca, tre giorni e un foglio vuoto.');
+A('drago', 'Prima mangiano le bestie', 'memoria', { strati: [
+  [.05, q => q.cielo([0, '#4a3a5a'], [.6, '#c87a52'], [1, '#f0c078']).nubi(5, q.O * .3, q.O * .7, '#e8a878', .4, .8)],
+  [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#6a4a30'); cose(q, [['stallaDr', 0, 14, 1], ['greppiaDr', 34, 44, 1]]); chi(q, [['gelsaDr', -14, 52, 'down0']], { s: 1 }); }],
+], vivo: [] }, 'Alla Cambiata si incontrano tre strade. Ognuna porta in un regno diverso, e i tre regni sono in guerra.', 'Alla Cambiata no. Alla Cambiata si cambiano i cavalli di tutti.', 'Gelsa Strame ha diciannove anni e una regola sola: prima mangiano le bestie.');
 A('centralino', 'Pronto, chi parla?', 'memoria', { strati: [
   [.05, q => q.cielo([0, '#0e1430'], [.6, '#2a3458'], [1, '#5a5a78']).nubi(5, q.O * .3, q.O * .7, '#1c2444', .4, .8)],
   [.25, q => { q.monti(14, 60, 70, 40, '#26304e', '#8a9ac0', 3); }],

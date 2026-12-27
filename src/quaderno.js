@@ -1,6 +1,7 @@
 // Il Quaderno: al posto del Diario di Aren, nelle storie a parte. Ogni storia mostra le sue pagine.
 import { COSE as COSETC, K as KTC, via as viaTc } from './data/story32.js';
 import { CARTE as CARTECB, strada as stradaCb } from './data/story34.js';
+import { nomiDr, SEI as SEIDR, STAGIONI as STAGIONIDR, stagione as stagioneDr } from './data/story35.js';
 import { NOTA33, saCheCrede, notte as notteLz } from './data/story33.js';
 const F33 = k => S.flags[k];
 import { PAROLE as PAROLEOB, NOMI as NOMIOB, giorno as giornoOb, persa as persaOb, nuove as nuoveOb, saputi as saputiOb } from './data/story31.js';
@@ -101,6 +102,10 @@ const PAGINE = {
     const L = [1, 2, 3].filter(n => stradaCb(n).length);
     carta('La strada fatta finora', L.map(n => `<p><b>${esc(CARTECB[n].titolo)}</b><br>${stradaCb(n).map(k => esc(CARTECB[n].posti.find(p => p.id === k).n)).join(', ')}.</p>`).join('') || '<p>Il foglio è bianco. C\'è un puntino.</p>');
     const N = L.flatMap(n => CARTECB[n].posti.filter(p => !stradaCb(n).includes(p.id)).map(p => esc(p.n))); if (N.length) carta('Rimasto in bianco', `<p>${N.join(', ')}.</p><p style="opacity:.7">I pezzi di sentiero non bastano per passare dappertutto. Un'altra partita, un'altra strada.</p>`);
+  },
+  drago(carta) {
+    const N = nomiDr(), s = stagioneDr(); carta(STAGIONIDR[s], `<p>${['Ventuno cavalli, una mula, quattro gatti.', 'Pastina è grande come un gatto. Ha un\'opinione su tutto.', 'Pastina è grande come un puledro. Non ha ancora scoperto le curve.', 'Pastina è grande come il fienile. Ci sono tre accampamenti, uno per strada.'][s]}</p>${s ? '<p style="opacity:.7">Le orecchie dicono se ha paura, la coda che cosa vorrebbe. Quello che impara da te se lo ricorda anche negli scontri.</p>' : ''}`);
+    if (N.length) carta(s < 3 ? 'Nomi trovati in giro' : `I sei nomi: ${N.length} su 6`, voci(N.map(k => SEIDR[k])) + `<p style="opacity:.7">${s < 3 ? 'Sono nomi di cavalli, forse. Di cavalli molto alti.' : 'Erano scritti tutti alla posta, ognuno dove gli pareva. Chi li sa tutti, forse, può chiamarli.'}</p>`);
   },
   centralino(carta) {
     const K = Object.keys(NOTA33).filter(saCheCrede);
