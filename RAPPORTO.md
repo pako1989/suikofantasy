@@ -20,3 +20,21 @@ Un resoconto per ogni fase del piano del 27 dicembre 2026. Senza spoiler.
 **Salvataggi**: compatibili. Chi non ha fatto una scelta, o l'ha fatta in una versione che non la registrava, non vede quella conversazione.
 
 **Limiti**: i ritorni riguardano solo gli incarichi conclusi; quelli lasciati indietro non hanno conseguenze.
+
+## Fasi 3 e 4: legami che crescono, obiettivi negli scontri (0.69.0)
+
+**Fatto**
+- Il gioco tiene il conto, senza mostrarlo, di chi combatte insieme, delle combo usate e di chi rimette in piedi chi.
+- Da lì nascono 19 conversazioni al falò e 38 scambi di battute dopo lo scontro. Una combo usata sei volte guadagna una stella, una volta sola.
+- Le otto combo che non avevano una conversazione adesso ce l'hanno.
+- Cinque scontri dei capitoli 2, 3 e 4 hanno un obiettivo: due da reggere, due in cui proteggere, uno in cui fermare qualcuno. Scene e battute intorno non cambiano.
+
+**File**: `src/data/legami.js`, `src/legami.js`, `src/data/obiettivi.js` (nuovi); `src/battle.js`, `src/world.js`, `src/data/chats.js`, `src/art/creatures.js`, `css/stile.css`.
+
+**Prove**: `test/legami.cjs` (nuova), `test/obiettivi.cjs` (estesa). Misure degli scontri con obiettivo, giocati dal computer: a Normale fra 83% e 100% di vittorie, a Difficile in genere fra 70% e 100%; il più duro stava fra 33% e 67% ed è stato accorciato di due turni dopo la misura. Uno resta facile anche a Difficile (100%).
+
+**Problemi risolti**: due obiettivi erano troppo severi alla prima misura (fino al 17% a Difficile) e sono stati ammorbiditi.
+
+**Salvataggi**: compatibili; i conti partono da zero alla prima vittoria.
+
+**Limiti**: gli scontri con obiettivo sono stati giocati dal computer, non da una persona.

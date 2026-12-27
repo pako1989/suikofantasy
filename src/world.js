@@ -12,7 +12,7 @@ import { ui, auto, el } from './ui.js';
 import { Audio } from './audio.js';
 import { passo } from './suoni.js';
 import { STORY, D } from './data/story.js';
-import { chatsNow } from './data/chats.js';
+import { alFalo, chatsNow } from './data/chats.js';
 import { aperti, nuovi, rivivi, titolo } from './occhi.js';
 import { voci } from './voci.js';
 import { racconta } from './quadri.js';
@@ -170,7 +170,7 @@ export class World {
   }
   // Riposo al cristallo: cura, salva e, se ci sono, propone le conversazioni facoltative
   async camp(C) {
-    this.savePoint(); for (;;) { const L = chatsNow().slice(0, 3), R = auto.on ? [] : aperti(), nu = nuovi().length; if (!L.length && !R.length) return; ui.endSay(); const n = await ui.choose('Il gruppo riprende fiato. Con chi ti siedi?', [...L.map(c => c.t), ...(R.length ? [`Rivivi un momento con altri occhi${nu ? ` (${nu} ${nu > 1 ? 'nuovi' : 'nuovo'})` : ''}`] : []), 'Ripartiamo']);
+    this.savePoint(); for (;;) { const L = alFalo(), R = auto.on ? [] : aperti(), nu = nuovi().length; if (!L.length && !R.length) return; ui.endSay(); const n = await ui.choose('Il gruppo riprende fiato. Con chi ti siedi?', [...L.map(c => c.t), ...(R.length ? [`Rivivi un momento con altri occhi${nu ? ` (${nu} ${nu > 1 ? 'nuovi' : 'nuovo'})` : ''}`] : []), 'Ripartiamo']);
       if (R.length && n === L.length) { const i = await ui.choose('Un momento che conosci, visto da chi era lì accanto.', [...R.map(o => titolo(o) + ((S.occhi || []).includes(o.id) ? ' ✓' : '')), 'Indietro']); if (R[i]) return rivivi(C, R[i].id); continue; }
       const c = L[n]; if (!c) return;
       C.scene(); await C.fade(1, 300); const alzati = this.siediti(c.who); await C.fade(0, 450); await D(C, c.txt); await C.fade(1, 260); alzati(); await C.fade(0, 300); S.chat[c.id] = 1; ui.endSay(); ui.bars(false); const k = COMBOS.find(q => q.id === c.bond); if (k) { const b = S.bond ||= {}; b[k.id] = Math.min(3, (b[k.id] || 0) + 1); Audio.sfx('join'); ui.toast(`Legame più forte: <b>${k.name}</b> ora colpisce di più`); } save('auto'); }
