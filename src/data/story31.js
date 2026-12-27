@@ -64,7 +64,7 @@ export async function notte(C, n) {
     odillaOb n| Tre.
     @wait 500
     | Le mani le tremano, e questa volta scrive piano.`][n - 1]);
-  const r = await vocabolario({ titolo: ['Prima notte', 'Seconda notte', 'Terza notte'][n - 1], max: 3, voci: L.map(k => ({ id: k, d: PAROLE[k].d })) }); S.flags.salveOb = [...salve(), ...r]; C.save();
+  const r = await vocabolario({ titolo: ['Prima notte', 'Seconda notte', 'Terza notte'][n - 1], max: 3, voci: L.map(k => ({ id: k, d: PAROLE[k].d })) }); S.flags.salveOb = [...salve().filter(k => PAROLE[k].notte !== n), ...r];
   await P(C, `| Soffia sull'inchiostro. Le altre due restano lì, a matita. Mentre le guarda, sono già un po' più chiare.
     @sfx wind
     | Spegne la lampada.`); await C.fade(1, 900);
