@@ -56,6 +56,7 @@ import './data/scene20.js';
 import './data/scene21.js';
 import './data/scene22.js';
 import './data/scene23.js';
+import './data/scene24.js';
 import { inizio } from './data/storie.js';
 import { nuovaPiu, prologoPiu } from './data/plus.js';
 import { S, newGame, addMember, load, peek, save, opts, riprendi, conserva, healAll, DIFF } from './state.js';

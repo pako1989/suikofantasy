@@ -18,6 +18,7 @@ import { COSE, dove, NOMI, saputo } from './data/story20.js';
 import { PROVE, prova, SERATA, detto } from './data/story21.js';
 import { TESTI, detta as resa, LETTI } from './data/story22.js';
 import { INDIZI, meta1 } from './data/story23.js';
+import { ORDINE, NOMIP, LUOGHI, bene, contenti, dove as dove5 } from './data/story24.js';
 import { CHARS } from './data/chars.js';
 const voci = L => L.map(([t, d]) => `<p><b>${esc(t)}</b><br>${esc(d)}</p>`).join('');
 const PAGINE = {
@@ -78,6 +79,12 @@ const PAGINE = {
   dopo3(carta) {
     const K = Object.keys(TESTI).filter(resa); if (S.flags.febbre && S.eroe === 'nives') carta('La notte dei quattro letti', voci(LETTI.map((l, i) => [l.chi, `Febbre: ${S.flags.febbre[i]} su 5`])));
     if (K.length) carta(`Il verbale: ${K.length} testimonianze su ${Object.keys(TESTI).length}`, voci(K.map(k => [TESTI[k].t, `${resa(k) === 1 ? 'Com\'è andata.' : 'Com\'era meglio.'} ${resa(k) === 1 ? TESTI[k].vero : TESTI[k].bello}`])) + '<p style="opacity:.7">Chi fa vedere tutti e tre i ricordi come sono andati avrà una risposta in più, alla fine.</p>');
+  },
+  dopo5(carta) {
+    if (!S.flags.giornoAp) return; const X = { riva: [52, 150], colle: [236, 42], bosco: [240, 128], campana: [88, 48], frutteto: [150, 172], strada: [160, 52] }, N = { riva: 'la riva', colle: 'il colle', bosco: 'il bosco', campana: 'la campana', frutteto: 'il frutteto', strada: "l'incrocio" }, L = S.flags.lottiAp || {};
+    const casa = (x, y, ok) => [[-13, 2], [1, -3], [14, 3]].map(([a, b]) => `<path d="M${x + a - 6} ${y + b}v9h12v-9l-6-7z" fill="${ok ? '#c8803c' : '#8a7a68'}" stroke="#3a2a22"/>`).join('');
+    carta('La mappa di Aren', `<svg viewBox="0 0 300 204" style="width:100%;display:block;border-radius:8px" role="img" aria-label="Mappa della piana"><rect width="300" height="204" fill="#ead9b4"/><path d="M0 0h22q12 50 0 100t6 104H0z" fill="#8fb4bc"/><path d="M34 88Q100 84 150 86T270 92M140 88Q138 130 150 158" fill="none" stroke="#b08a58" stroke-width="5" stroke-linecap="round"/><path d="M212 30l14-20 14 20zM238 26l12-16 12 16z" fill="#a89a80"/><path d="M268 118l7-15 7 15zM276 134l7-15 7 15zM264 146l7-15 7 15z" fill="#6a8450"/><circle cx="120" cy="168" r="6" fill="#7a9a54"/><circle cx="184" cy="180" r="6" fill="#7a9a54"/>${Object.entries(X).map(([q, [x, y]]) => (L[q] ? casa(x, y, bene(L[q])) : `<rect x="${x - 19}" y="${y - 7}" width="38" height="18" fill="none" stroke="#6a4a34" stroke-dasharray="4 3"/>`) + `<text x="${x}" y="${y + 25}" text-anchor="middle" font-size="10.5" fill="#3a2a22">${N[q]}</text>`).join('')}</svg>`);
+    carta(`Chi è contento: ${contenti()} su 6`, ORDINE.map(k => `<p><b>${esc(NOMIP[k])}</b>: ${dove5(k) ? `${esc(LUOGHI[dove5(k)])}. ${bene(k) ? 'Contenti.' : 'Non stanno comodi.'}` : S.met['p_' + k] ? 'da sistemare.' : 'non ci hai ancora parlato.'}</p>`).join('') + '<p style="opacity:.7">Ognuno, parlando, dice di che cosa ha bisogno. Prima di cena la mappa si può sempre cancellare e rifare.</p>');
   },
   dopo4(carta) {
     if (!S.flags.mareVisto) return; carta('Da due altezze', '<p>Il pulsante «Giù» fa vedere la stanza da bambini, «Su» da grandi. Gli ostacoli cambiano, il punto in cui si sta no.</p>');

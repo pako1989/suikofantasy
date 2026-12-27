@@ -20,7 +20,7 @@ const { PALCHI23, NOMI23, V } = R;
 Object.assign(STORY.names, NOMI23);
 const qui = () => S.storia === 'dopo4', A = 'lettoUd', DO = 'dormitorioTn';
 { const prima = Object.getOwnPropertyDescriptor(STORY.names, 'arenX2').get; Object.defineProperty(STORY.names, 'arenX2', { get: () => qui() ? 'L\'altro Aren' : prima(), enumerable: true }); }
-Object.defineProperty(STORY.names, 'primoTn', { get: () => S.flags.primoVisto && S.flags.sceltaTn !== 2 && !F('nomeTn') ? 'Il bambino' : 'Primo', enumerable: true });
+Object.defineProperty(STORY.names, 'primoTn', { get: () => S.flags.primoVisto && S.flags.sceltaTn !== 2 && !F('nomeTn') ? 'Il bambino' : 'Primo', enumerable: true, configurable: true });
 const ANNO = { aren: 'arenA1', nives: 'nivesA1', brando: 'brandoA1', ione: 'ioneA1' };
 REGOLE.push(k => qui() && ANNO[k]);
 
