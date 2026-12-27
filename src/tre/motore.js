@@ -6,7 +6,7 @@ import { LIGHTS } from '../art/props.js';
 import { LOOKS } from '../data/looks.js';
 import { abito } from '../abiti.js';
 import { U, vesti } from './materiali.js';
-import { Mondo, ACQUA, FUORI } from './mondo.js';
+import { Mondo, ACQUA, FUORI, campioni } from './mondo.js';
 import { haModello } from './modelli.js';
 const FOV = 26, TAN = Math.tan(FOV / 2 * Math.PI / 180), ALZA = 1.14, MAXS = 2600, MAXP = 4000, K = 1 / T;
 const quadro = 'varying vec2 u; void main(){ u = uv; gl_Position = vec4(position.xy, 0., 1.); }';
@@ -29,7 +29,7 @@ void main(){ vec2 q = u; if (onda > 0.) q += vec2(sin(q.y * 38. + t * 3.), cos(q
 const V = new THREE.Vector3(), V2 = new THREE.Vector3(), l2 = v => v * v;
 export class Motore3D {
   constructor(canvas, atlas, post) {
-    this.cv = canvas; this.A = atlas; this.post = post; this.k = 3; const R = this.R = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', alpha: false }); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap; R.autoClear = true; R.info.autoReset = false;
+    this.cv = canvas; this.A = atlas; this.post = post; this.k = 3; const R = this.R = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', alpha: false }); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap; R.autoClear = true; R.info.autoReset = false; R.debug.checkShaderErrors = location.hash === '#prova'; /* il controllo ferma il gioco: solo nelle prove */
     this.cam = new THREE.PerspectiveCamera(FOV, 1, 1, 140); this.sc = new THREE.Scene(); this.sc.fog = new THREE.Fog('#000', 40, 80); this.hemi = new THREE.HemisphereLight('#fff', '#888', 1); this.sun = new THREE.DirectionalLight('#fff', 1); this.sun.castShadow = true; const c = this.sun.shadow.camera; c.near = 1; c.far = 70; this.sun.shadow.bias = -.0006; this.sun.shadow.normalBias = .025; this.sun.shadow.radius = 2; this.sc.add(this.hemi, this.sun, this.sun.target);
     this.luci = []; this.lanci = []; this.lift = 0; this.time = 0; this.figure(); this.scintille(); this.suolo(); this.finale();
   }
@@ -57,7 +57,11 @@ export class Motore3D {
     this.oc = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); this.os = new THREE.Scene(); this.oq = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)); this.oq.frustumCulled = false; this.os.add(this.oq); const M = (f, u) => new THREE.ShaderMaterial({ vertexShader: quadro, fragmentShader: f, depthTest: false, depthWrite: false, uniforms: Object.fromEntries(Object.entries(u).map(([k, v]) => [k, { value: v }])) });
     this.pU = M(FS_SFOCA, { A: null, dir: new THREE.Vector2(), th: 0 }); this.pZ = M(FS_FINE, { A: null, B: null, D: null, fade: new THREE.Vector4(), raggi: new THREE.Vector4(), grade: new THREE.Vector3(1, 1, 1), t: 0, dof: 1, sepia: 0, onda: 0, bloom: .6, vig: .8, lampo: 0, espo: .95, px: new THREE.Vector2() });
   }
-  qualita(n) { if (n === this.nL) return; this.nL = n; for (const l of this.luci) this.sc.remove(l); this.luci = Array.from({ length: n }, () => { const l = new THREE.PointLight('#fff', 0, 6, 1.3); this.sc.add(l); return l; }); }
+  // Il numero di luci è scritto dentro i programmi grafici: a gioco avviato quelli nuovi si preparano a parte, e si cambia quando sono pronti
+  async qualita(n) {
+    if (n === this.nL) return; this.nL = n; const nuove = Array.from({ length: n }, () => new THREE.PointLight('#fff', 0, 6, 1.3)); if (this.camp) await this.compila(nuove).catch(console.warn);
+    if (this.nL === n) { this.sc.remove(...this.luci); this.luci = nuove; if (n) this.sc.add(...nuove); }
+  }
   resize(cw, ch) {
     this.cw = cw; this.ch = ch; const k = this.k, d = Math.min(devicePixelRatio || 1, [0, 1, 1.5, 2][k]), R = this.R; R.setPixelRatio(d); R.setSize(cw, ch, false); this.cam.aspect = cw / ch; this.cam.updateProjectionMatrix(); this.qualita([0, 3, 5, 8][k]); const sm = [0, 1024, 1536, 2048][k]; if (this.sun.shadow.mapSize.x !== sm) { this.sun.shadow.mapSize.set(sm, sm); this.sun.shadow.map?.dispose(); this.sun.shadow.map = null; }
     for (const n in this.rt || {}) this.rt[n].dispose(); const w = Math.round(cw * d), h = Math.round(ch * d), H = R.extensions.has('EXT_color_buffer_float') || R.extensions.has('EXT_color_buffer_half_float'), mk = (q, s = 0) => new THREE.WebGLRenderTarget(Math.max(1, w / q | 0), Math.max(1, h / q | 0), { type: H ? THREE.HalfFloatType : THREE.UnsignedByteType, samples: s, depthBuffer: q === 1 }); this.rt = { a: mk(1, k > 1 ? 4 : 0), d1: mk(3), d2: mk(3), b1: mk(6), b2: mk(6) }; this.pZ.uniforms.px.value.set(1 / cw, 1 / ch); this.vista(false);
@@ -125,6 +129,15 @@ export class Motore3D {
     // sole: la griglia dell'ombra scorre a passi interi, così i bordi non tremano
     const R = Math.min(20, this.vw * K * .5 + 9), cam = this.sun.shadow.camera; if (cam.right !== R) { cam.left = cam.bottom = -R; cam.right = cam.top = R; cam.updateProjectionMatrix(); } const d = V.set(-.52, .74, e.sdir ? .3 : .36).normalize(), dx = V2.set(0, 1, 0).cross(d).normalize().clone(), dy = d.clone().cross(dx), p = new THREE.Vector3(this.tx, 0, this.tz - 1.5), st = R * 2 / this.sun.shadow.mapSize.x, u = Math.round(p.dot(dx) / st) * st, v = Math.round(p.dot(dy) / st) * st; p.copy(dx).multiplyScalar(u).addScaledVector(dy, v); this.sun.target.position.copy(p); this.sun.position.copy(p).addScaledVector(d, 34); 
     for (const q of this.lanci) q[6] = q[5] * Math.min(2, q[3] / 4) / (1 + l2(Math.hypot(q[0] - this.tx, (q[2] - this.tz) * .8) / 9)); this.lanci.sort((A, B) => B[6] - A[6]); for (let i = 0; i < 6; i++) { const q = this.lanci[i]; ACQUA.lp.value[i].set(q ? q[0] : 0, q ? q[1] : 0, q ? q[2] : 0, q ? q[3] : 0); ACQUA.lc.value[i].setRGB(q ? l2(q[4][0]) * q[5] : 0, q ? l2(q[4][1]) * q[5] : 0, q ? l2(q[4][2]) * q[5] : 0); } this.luci.forEach((l, i) => { const q = this.lanci[i]; if (!q) { l.intensity = 0; return; } l.position.set(q[0], q[1], q[2]); l.color.setRGB(l2(q[4][0]), l2(q[4][1]), l2(q[4][2])); l.distance = q[3] * 1.5; l.intensity = q[5] * 9 * clamp((22 - Math.hypot(q[0] - this.tx, q[2] - this.tz)) / 4); });
+  }
+  // Durante il titolo si preparano i programmi grafici: così la prima volta in una mappa non c'è lo scatto. I campioni restano, perché tengono vivi i programmi
+  prepara() { if (this.camp || !this.rt) return; this.camp = campioni(); return this.compila(this.luci); }
+  // Con il sole e senza: anche questo cambia il programma. La compilazione va avanti da sola, qui si aspetta soltanto
+  async compila(luci) {
+    const R = this.R, sole = this.sun, era = sole.visible, dst = R.getRenderTarget(), prima = this.luci, metti = (a, b) => { if (a === b) return; if (a.length) this.sc.remove(...a); if (b.length) this.sc.add(...b); };
+    this.sc.add(this.camp); metti(prima, luci); R.setRenderTarget(this.rt.a); try { for (const v of [true, false]) { sole.visible = v; R.compile(this.sc, this.cam); } } finally { this.camp.removeFromParent(); metti(luci, prima); R.setRenderTarget(dst); sole.visible = era; }
+    // Si finiscono uno alla volta, a fotogrammi distanti: tutti insieme fermerebbero il gioco. Dove il telefono lo sa dire, si aspetta che ciascuno sia pronto
+    const att = () => new Promise(r => setTimeout(r, 40)); for (const p of [...R.info.programs]) { for (let i = 0; i < 60 && !p.isReady(); i++) await att(); if (R.info.programs.includes(p) && !p.pronto) { p.pronto = 1; p.getUniforms(); await att(); } }
   }
   passa(m, dst) { this.oq.material = m; this.R.setRenderTarget(dst); this.R.render(this.os, this.oc); }
   end() {

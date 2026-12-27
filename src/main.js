@@ -60,7 +60,7 @@ import './data/scene23.js';
 import './data/scene25.js';
 import { inizio } from './data/storie.js';
 import { nuovaPiu, prologoPiu } from './data/plus.js';
-import { S, newGame, addMember, load, peek, save, opts, riprendi, conserva, healAll, DIFF } from './state.js';
+import { S, newGame, addMember, load, peek, save, opts, saveOpts, riprendi, conserva, healAll, DIFF } from './state.js';
 import { Input, initInput } from './input.js';
 import { ui, el, auto } from './ui.js';
 import { Audio } from './audio.js';
@@ -70,7 +70,7 @@ import { carica, altreStorie, ricomincia, ultimoDiTutti, riassunto, cisono } fro
 import { racconta, atlante, attivo } from './quadri.js';
 import { T, wait, clamp } from './util.js';
 const $ = s => document.querySelector(s);
-const g = { mode: 'title', shakeK: opts.shake, autoK: 3, r: null, atlas: null, world: null, battleV: null, fadeV: 1, icons: {} };
+const g = { mode: 'title', shakeK: opts.shake, autoK: opts.regola?.[0] === VERSION && Date.now() - opts.regola[2] < 2592e5 ? opts.regola[1] : 3, r: null, atlas: null, world: null, battleV: null, fadeV: 1, icons: {} };
 g.quality = () => { const k = Math.min(opts.q, g.autoK); if (g.r.k !== k) { g.r.k = k; g.r.resize(); } };
 // Passa tra mondo in 3D e grafica 2D, anche a partita in corso. Se il 3D non parte si resta in 2D.
 g.grafica = async () => {
@@ -132,7 +132,7 @@ function title() {
     const r = el('div', 'due', '', m); B('Introduzione', async () => { await racconta('intro'); Audio.music('titolo'); }, r); B('Opzioni', () => apri('Opzioni', main => opzioni(g, main)), r);
     if (nuova()) B(`Aggiorna il gioco<small>È pronta la versione ${nuova()}. I salvataggi restano.</small>`, aggiorna);
   };
-  tasti(); addEventListener('versionenuova', () => { if (t.isConnected && !menuOpen()) tasti(); });
+  setTimeout(() => g.m3?.prepara?.().catch(console.warn), 1200); tasti(); addEventListener('versionenuova', () => { if (t.isConnected && !menuOpen()) tasti(); });
 }
 async function begin(piu) { g.mode = 'world'; ui.log.length = ui.vicini.length = 0; conserva(); newGame(); if (piu) nuovaPiu(1); await wait(0); S.diff = await ui.choose('Scegli la difficoltà. Potrai cambiarla quando vuoi dal menu, alla voce Opzioni.', DIFF.map(d => `${d.n}. ${d.d}`)); addMember('aren', 1); await racconta('intro'); g.world.enter('torre', 12, 15, 'up', true); return g.world.run(piu ? async C => { await prologoPiu(C); await STORY.intro(C); } : STORY.intro); }
 g.begin = begin;
@@ -140,7 +140,7 @@ g.begin = begin;
 let last = 0, slow = 0, seen = 0;
 function frame(t) {
   requestAnimationFrame(frame); const raw = (t - last) / 1000; last = t; const dt = clamp(raw, 0, .05); g.tick(dt, !attivo);
-  if (raw < .2 && !attivo) { seen++; slow = slow * .97 + raw * .03; if (seen > 150 && slow > .027 && g.autoK > 1 && !auto.on) { g.autoK = Math.min(g.autoK, g.r.k) - 1; g.autoK = Math.max(1, g.autoK); g.quality(); seen = 0; slow = .016; } }
+  if (raw < .2 && !attivo) { seen++; slow = slow * .97 + raw * .03; if (seen > 150 && slow > .027 && g.autoK > 1 && !auto.on) { g.autoK = Math.min(g.autoK, g.r.k) - 1; g.autoK = Math.max(1, g.autoK); g.quality(); opts.regola = [VERSION, g.autoK, Date.now()]; saveOpts(); /* al prossimo avvio si parte già dalla misura giusta; dopo tre giorni, o con una versione nuova, si riprova dall'alto */ seen = 0; slow = .016; } }
 }
 g.tick = (dt, draw) => {
   const r = g.r, p = r.post; r.time += dt; if (p.flash > 0) p.flash = Math.max(0, p.flash - dt * 2.6); if (g.fd) { const f = g.fd; f.t += dt; const k = clamp(f.t / f.d); p.fade[3] = f.a + (f.v - f.a) * k; if (k >= 1) { g.fd = null; f.res(); } }
