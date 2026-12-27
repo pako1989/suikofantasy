@@ -43,6 +43,20 @@ Object.assign(ITEMS, {
   sigGelo: { name: 'Sigillo della Brina', slot: 'acc', mod: { mag: 7 }, grant: 'lacci', price: 620, d: 'Magia +7 e insegna Radici Gelate' }, spilloro: { name: 'Spilla d\'Oro', slot: 'acc', mod: { atk: 7, vel: 1 }, price: 650, d: 'Attacco +7, Velocità +1' }, stivali: { name: 'Stivali da Neve', slot: 'acc', mod: { vel: 5 }, price: 560, d: 'Velocità +5' }, cardine: { name: 'Cardine di Goran', slot: 'acc', mod: { pv: 110, dif: 3 }, price: 0, d: 'PV massimi +110, Difesa +3. Una porta che non ha più una casa.' },
   zuppa: { name: 'Zuppa della Casa', key: 1, d: 'Profuma di rosmarino e di sonno profondo.' }, alfiere: { name: 'Alfiere Nero', key: 1, d: 'Un pezzo degli scacchi di Ilaria. Consumato da una parte sola.' },
 });
+Object.assign(ITEMS, {
+  // Perle: si legano all'arma (menu Equipaggiamento). `per`: percentuali; `el`: l'attacco normale prende quell'elemento; `fiato`: PS a ogni turno; `sorso`: PE a ogni attacco normale
+  perVita: { name: 'Perla di Mare', perla: 1, per: { pv: 6 }, price: 450, d: 'PV massimi +6%. All\'orecchio non si sente niente. Al polso, il battito.' },
+  perForza: { name: 'Perla di Ruggine', perla: 1, per: { atk: 5 }, price: 0, d: 'Attacco +5%. È rossa e lascia il segno sulle dita.' },
+  perMente: { name: 'Perla di Cera', perla: 1, per: { mag: 5 }, price: 0, d: 'Magia +5%. Sa di candela spenta da poco.' },
+  perScudo: { name: 'Perla di Guscio', perla: 1, per: { dif: 6, res: 6 }, price: 0, d: 'Difesa e Resistenza +6%. Cade e non si rompe. Lo ha già provato qualcuno.' },
+  perPasso: { name: 'Perla di Lucciola', perla: 1, per: { vel: 4 }, price: 450, d: 'Velocità +4%. Dentro c\'è una luce che ha fretta.' },
+  perFuoco: { name: 'Perla di Brace', perla: 1, el: 'fuoco', price: 0, d: 'L\'attacco normale diventa di Fuoco. Tenerla in tasca d\'inverno è un piacere.' },
+  perAcqua: { name: 'Perla di Pioggia', perla: 1, el: 'acqua', price: 0, d: 'L\'attacco normale diventa d\'Acqua. È sempre un po\' bagnata.' },
+  perVento: { name: 'Perla di Fischio', perla: 1, el: 'vento', price: 0, d: 'L\'attacco normale diventa di Vento. Ha un buchino, e ci si può fischiare.' },
+  perTerra: { name: 'Perla di Radice', perla: 1, el: 'terra', price: 0, d: 'L\'attacco normale diventa di Terra. Pesa più di quanto dovrebbe.' },
+  perFiato: { name: 'Perla di Tamburo', perla: 1, fiato: 5, price: 0, d: 'PS +5 all\'inizio di ogni turno. Se la scuoti, batte il tempo.' },
+  perSorso: { name: 'Perla di Fonte', perla: 1, sorso: 4, price: 0, d: 'Ogni attacco normale restituisce 4 PE. È fresca anche d\'agosto.' },
+});
 Object.assign(ENEMIES, {
   lupoB: { name: 'Lupo di Vetro', spr: 'lupoB', lv: 9, pv: 245, atk: 61, dif: 22, mag: 27, res: 18, vel: 17, mov: 5, rng: 1, xp: 82, gold: 34, sk: [['morso', .35]], weak: 'fuoco', drop: ['pozione2', .25], branco: 'lupi', nota: 'Morde più forte se un altro lupo è già addosso al bersaglio.' },
   civetta: { name: 'Civetta Brinata', spr: 'civetta', fly: 1, lv: 9, pv: 170, atk: 46, dif: 18, mag: 51, res: 28, vel: 19, mov: 5, rng: 3, magA: 1, xp: 78, gold: 32, sk: [['piumagelo', .4]], weak: 'vento', drop: ['tisana', .3], mira: 1, nota: 'Punta sempre chi ha meno vita.' },
@@ -61,7 +75,7 @@ ENEMIES.guardiano.big = 1;
 Object.assign(FIGHTS, {
   brina1: { arena: 'neve', foes: [['lupoB', 6, 1], ['lupoB', 6, 4]] }, brina2: { arena: 'neve', foes: [['civetta', 7, 1], ['cervo', 6, 3], ['civetta', 7, 5]] }, brina3: { arena: 'neve', foes: [['lupoB', 5, 1], ['civetta', 7, 3], ['lupoB', 5, 5]] }, branco: { arena: 'neve', lieve: .85, foes: [['cervo', 6, 1], ['cervo', 6, 4], ['lupoB', 7, 3]], noflee: 1 }, trivella: { arena: 'neve', foes: [['corazza', 6, 2], ['segugio', 5, 0], ['segugio', 5, 5]], music: 'boss', noflee: 1 },
   varco1: { arena: 'varco', foes: [['mercenario', 6, 1], ['tiratore', 7, 3], ['mercenario', 6, 5]] }, varco2: { arena: 'varco', foes: [['civetta', 6, 1], ['lupoB', 6, 3], ['lupoB', 6, 5]] }, cardo1: { arena: 'varco', foes: [['mercenario', 5, 1], ['mercenario', 5, 4], ['tiratore', 7, 1], ['tiratore', 7, 4]], noflee: 1 },
-  cella1: { arena: 'cella', foes: [['carceriere', 6, 1], ['carceriere', 6, 4]] }, cella2: { arena: 'cella', foes: [['tiratore', 7, 1], ['carceriere', 5, 3], ['tiratore', 7, 5]] }, esattore: { arena: 'porto', foes: [['esattore', 7, 2], ['mercenario', 5, 1], ['mercenario', 5, 4]], music: 'boss', noflee: 1 },
+  cella1: { arena: 'cella', foes: [['carceriere', 6, 1], ['carceriere', 6, 4]] }, cella2: { arena: 'cella', foes: [['tiratore', 7, 1], ['carceriere', 5, 3], ['tiratore', 7, 5]] }, esattore: { arena: 'porto', marea: { alt: ['222222222', '222222222', '222222222', '222222222', '111111111', '000000000'], ciclo: [0, 1, 2, 1], ogni: 6 }, foes: [['esattore', 7, 2], ['mercenario', 5, 1], ['mercenario', 5, 4]], music: 'boss', noflee: 1 },
   valico1: { arena: 'valico', foes: [['lanciere2', 5, 1], ['lanciere2', 5, 4], ['incendiario2', 7, 3]] }, valico2: { arena: 'valico', foes: [['corazza', 6, 2], ['segugio', 6, 5]] }, mietitore: { arena: 'valico', foes: [['mietitore', 6, 2]], music: 'mietitore', noflee: 1 },
   allena: { arena: 'neve', foes: [['mercenario', 6, 1], ['mercenario', 6, 4]], tut: 1 },
   // Esercizi con un obiettivo: i nemici seguono il livello del gruppo (cresce)

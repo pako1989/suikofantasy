@@ -68,7 +68,7 @@ Object.assign(FIGHTS, {
   fermoZ1: { arena: 'cavoZ', lieve: 1.17, clemente: 1.12, foes: [['fermoZ', 6, 3], ['guardiaMZ', 5, 1]], music: 'boss', noflee: 1, until: .35, fasi: [
     { at: .72, sfx: 'no', dice: [[null, 'Fermo mostra un cartello. «ARRIVANO RINFORZI.» Lo gira. «IN ORARIO.»'], ['zaira', 'Li ha preparati prima. Tesoro, tu sei malato.']], foes: [['guardiaMZ', 7, 5]] }] },
   banchinaZ: { arena: 'moloZ', foes: [['gildanaZ', 5, 1], ['gildanaZ', 5, 4], ['contabileZ', 7, 3]], noflee: 1, fasi: [{ caduti: 2, dice: [['pia', 'NE ARRIVANO ALTRI?'], ['anselmo', 'Due. Uno e mezzo, guardando meglio.']], foes: [['gildanoZ', 7, 1], ['gildanaZ', 8, 4]] }] },
-  cleliaZ: { arena: 'moloZ', foes: [['cleliaZ', 7, 3], ['gildanaZ', 5, 1], ['gildanaZ', 5, 5]], music: 'boss', noflee: 1, fasi: [
+  cleliaZ: { arena: 'moloZ', marea: { alt: ['222222222', '222222222', '222222222', '222222222', '111111111', '000000000'], ciclo: [0, 1, 2, 1], ogni: 6 }, foes: [['cleliaZ', 7, 3], ['gildanaZ', 5, 1], ['gildanaZ', 5, 5]], music: 'boss', noflee: 1, fasi: [
     { at: .68, sfx: 'no', dice: [['clelia', 'Articolo sessantasei: chi alza le mani su un socio anziano perde il diritto al Natale.'], ['nino', 'E a noi chi ce l\'ha mai dato, il Natale?']], buff: 'scudo', foes: [['contabileZ', 8, 1]] },
     { at: .35, sfx: 'quake', dice: [['clelia', 'Quarant\'anni! Ho messo in fila i ladri come libri su uno scaffale! E voi venite qui a parlarmi di PANE?'], ['anselmo', 'Di cinque parti, signora. Lei ha sempre fatto la divisione sbagliata.']], sk: [['articolo1', .38], ['comma', .4], ['bastonata', .5]], buff: 'furia' }] },
 });
