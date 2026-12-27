@@ -69,5 +69,6 @@ Scegliere la prima voce aperta, farla, giocarla e guardarla su schermo da telefo
 - 0.63.0: barra del menu in basso con le icone, vicino al pollice, e scheda di chi combatte tenendo premuto.
 - 0.64.0: La carovana, storia nuova: un viaggio con l'acqua contata, tre posti e troppe persone che vogliono partire. Negli scontri arrivano le spinte e il campo che si allaga.
 - 0.65.0: cambio di personaggio durante lo scontro, perle da legare alle armi, spinte e acqua che sale in alcuni scontri. Fatto.
-- 0.66.0: echi per chi rigioca (Nuova partita +): il gioco ricorda le scelte della partita precedente.
+- 0.66.0: impronte per chi rigioca (Nuova partita +): il gioco ricorda le scelte della partita precedente. Fatto.
+- Poi: scene già viste rivissute con gli occhi di un altro personaggio; piccoli rimandi e qualche cameo fra le storie.
 - Poi: aperture illustrate per le altre storie, «Due fratelli, due bandiere» (con un campo di battaglia più grande in uno scontro), «Il paese che dimentica».

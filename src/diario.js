@@ -5,6 +5,7 @@ import { Audio } from './audio.js';
 import { CHARS } from './data/chars.js';
 import { miniatura, portraitURL } from './art/portraits.js';
 import { mappaScelte } from './data/scelte.js';
+import { conto } from './data/impronte.js';
 import { persone, mondo, nuova, leggi, novita, tutte, GRUPPI, CAPITOLI_MONDO } from './data/diario.js';
 import { PAGINE, trovata, mancanti, foglio } from './data/pagine.js';
 import { LIBRI, letto, letti } from './data/libri.js';
@@ -39,7 +40,7 @@ export function diario(main, g) {
     incarichi();
     const r = el('div', 'full racconti', '<h4>Racconti illustrati</h4>', main); for (const k in RACCONTI) if (vale(RACCONTI[k].se)) { const R = RACCONTI[k], b = tasto(`<span>${esc(R.t)}<small>${esc(R.sotto || 'Prima di cominciare')}</small></span>`, 'win', async () => { const m = Audio.current; await racconta(k); Audio.music(m); }, r); b.prepend(anteprima(k)); }
     el('div', 'card win full', `<div class="sp"><h3>Compagni incontrati</h3><div class="stelle">${Array.from({ length: Math.max(20, Object.keys(S.roster).length) }, (_, i) => { const id = Object.keys(S.roster)[i]; return `<div class="${id ? '' : 'no'}">${id ? esc(CHARS[id].full) : '· · ·'}</div>`; }).join('')}</div></div>`, main);
-    el('div', 'card win full', `<div class="sp"><h3>Mappa delle scelte</h3>${mappaScelte(esc)}</div>`, main);
+    el('div', 'card win full', `<div class="sp"><h3>Mappa delle scelte</h3>${conto() ? `<p>${conto()}</p>` : ''}${mappaScelte(esc)}</div>`, main);
     el('div', 'card win full', `<div class="sp"><h3>Ultime battute</h3>${ui.log.slice(-40).map(([n, t]) => n === '»' ? `<p><i>Hai scelto: ${esc(t)}</i></p>` : `<p>${n ? `<b style="color:var(--oro)">${esc(n)}</b> ` : ''}${n ? esc(t) : `<i>${esc(t)}</i>`}</p>`).join('') || '<p>Ancora niente.</p>'}</div>`, main);
   }
   // I favori chiesti per strada: che cosa manca, quelli fatti, quelli rimasti indietro. Se in giro c'è qualcuno che chiede una mano si dice solo dove

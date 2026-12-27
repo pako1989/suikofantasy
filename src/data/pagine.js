@@ -1,7 +1,8 @@
 // Lettere e pagine nascoste nelle mappe: piccole storie del mondo, da rileggere nel Diario. ATTENZIONE: contiene la trama.
 // Ogni voce: id, cap, map/x/y dove si trova, t titolo, n com'è fatta, txt testo, se (condizione come in diario.js), perso: da quel fatto in poi il posto non si raggiunge più.
 // Le pagine dei posti perduti non spariscono: arrivano alla Rocca, nella cesta di Pico.
-import { S } from '../state.js';
+import { S, give } from '../state.js';
+import { ITEMS } from './chars.js';
 import { ui, el, esc, auto } from '../ui.js';
 import { STORY, D } from './story.js';
 import { MAPS } from './maps.js';
@@ -228,7 +229,11 @@ const mostra = p => auto.on ? auto.log?.('', p.txt) : new Promise(res => {
 async function raccogli(C, p, prop) {
   C.sfx('ok'); await mostra(p); if (!trovata(p.id)) mie().push(p.id); if (prop) { C.W.stage.props = C.W.stage.props.filter(q => q !== prop); } C.sfx('chest'); ui.toast(`Lettere e pagine: <b>${mie().length} di ${PAGINE.length}</b>`); C.save();
 }
+// Anche le perle dei forzieri rimasti in posti chiusi
+const CHIUSI = { bosco: 'fine', miniera: 'fine', rovine: 'fine', valico: 'battaglia' };
+export const perleC = () => Object.keys(CHIUSI).filter(m => S.flags[CHIUSI[m]]).flatMap(m => MAPS[m].chests.filter(c => c[0] === 'pe' + m && !S.chests[c[0]]));
 async function cesta(C) {
+  const P = perleC(); if (P.length) { await D(C, `| Sotto le carte, avvolt${P.length > 1 ? 'e una per una' : 'a'} in un fazzoletto, ${P.length > 1 ? 'ci sono delle perle' : 'c\'è una perla'}. Sul fazzoletto c'è scritto: «Rotolav${P.length > 1 ? 'ano' : 'a'} giù dalla cascata. Non ${P.length > 1 ? 'sono caramelle' : 'è una caramella'}, ho controllato.»`); for (const c of P) { S.chests[c[0]] = 1; give(c[3]); } C.sfx('chest'); ui.toast(`Hai trovato: <b>${P.map(c => ITEMS[c[3]].name).join(', ')}</b>`); C.save(); }
   const L = smarrite(), pico = S.flags.cap5 ? '' : 'bimbo n| ';
   if (!L.length) return D(C, `| Una cesta di vimini, con un cartello: «Carte trovate. Se è tua, prendila. Se non è tua, leggila piano.» Per adesso non c'è niente di nuovo.`);
   if (!S.flags.cestaVista) { S.flags.cestaVista = true; await D(C, `| Una cesta di vimini piena di carte. Sopra, un cartello scritto con molta cura: «Carte trovate. Se è tua, prendila. Se non è tua, leggila piano.»\n${pico || '| '}${pico ? 'La gente scappa e si porta dietro i fogli sbagliati. Io li metto qui. Alcuni arrivano anche giù dalla cascata. Li asciugo sul sasso.' : 'I fogli sono asciutti. Qualcuno li ha stesi uno per uno.'}`); }
