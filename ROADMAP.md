@@ -4,10 +4,10 @@ Senza spoiler. Una versione alla volta, piccola e provata. Criterio: il gioco de
 
 ## Prossime versioni, in ordine
 
-1. **Aperture anime** delle altre storie: illustrazioni dipinte al posto dei quadri a pixel. Cinque fatte, le altre a piccoli gruppi.
-2. **Conseguenze** per gli incarichi facoltativi lasciati indietro, e rilettura generale di testi, ritmo ed equilibrio.
+1. **Aperture anime** delle altre storie: illustrazioni dipinte al posto dei quadri a pixel. Quattordici fatte, ne mancano quattro.
+2. **Storia nuova**, d'atmosfera misteriosa, e rilettura generale di testi e ritmo.
 3. **Ritratto anime** di `maestroGi`, quando l'autore lo manda.
-4. **Giro di rifinitura**: cercare difetti che le prove non vedono. Fatti i menu, le botteghe e gli elenchi; restano le schermate dentro le storie.
+4. **Giro di rifinitura**: cercare difetti che le prove non vedono. Fatti i menu, le botteghe e gli elenchi; e le posizioni di chi parla nelle storie; restano le schermate proprie di ogni storia.
 
 Per i punti chiesti dall'autore si prende spunto dai JRPG più noti (incarichi in bacheca, voci del diario da completare, scontri con obiettivi), adattando le idee al gioco senza copiarle.
 
@@ -81,6 +81,7 @@ Scegliere la prima voce aperta, farla, giocarla e guardarla su schermo da telefo
 - 0.80.0: tre scene riviste da altri personaggi (capitoli 1, 2 e 3), con tre conversazioni; aperture anime di Ladri di ricordi e Posta d'inverno. Fatto.
 - 0.81.0: dodici conversazioni al falò fra compagni di capitoli diversi, soprattutto quelli che parlavano meno. Fatto.
 - 0.82.0: equilibrio della storia principale (inizio a Difficile, due capi verso la fine) e aperture anime di La regina ha tre battute, Un coperto in più e La testimone non ricorda niente. Fatto.
+- 0.83.0: scene riguardate una per una con uno strumento: chi parlava nascosto o sopra un altro ora si vede.
 
 ## Piano dell'autore (27 dicembre 2026)
 
