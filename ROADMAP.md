@@ -78,6 +78,7 @@ Scegliere la prima voce aperta, farla, giocarla e guardarla su schermo da telefo
 - 0.77.0: chi aveva affidato un incarico rimasto a metà si rivede più avanti. Fatto.
 - 0.78.0: altre quattro aperture anime, ombra di contatto nel mondo in 3D, lampi di luce regolabili. Fatto.
 - 0.79.0: tre skill di progetto, controllo del contrasto nelle schermate, scritte più leggibili. Fatto.
+- 0.80.0: tre scene riviste da altri personaggi (capitoli 1, 2 e 3), con tre conversazioni; aperture anime di Ladri di ricordi e Posta d'inverno. Fatto.
 
 ## Piano dell'autore (27 dicembre 2026)
 

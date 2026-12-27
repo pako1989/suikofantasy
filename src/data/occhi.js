@@ -49,6 +49,16 @@ const POLSI = {
 const SONNO = { brando: [37.4, 15.4, 'left'], latta: [38.6, 16.6, 'left'], goran: [39, 17.8, 'left'], fosco: [36.4, 14.2, 'left'], ottavia: [31.4, 15.4, 'right'], runa: [32, 18, 'right'], dragan: [33.4, 14.2, 'right'], saya: [38, 19, 'left'], amalia: [30.6, 16.8, 'right'], milo: [33, 19.2, 'up'], vera: [40, 16.4, 'left'], oreste: [40.2, 18.8, 'left'], corvo: [41, 15, 'left'], zaira: [36.6, 19.4, 'up'], kasimir: [30.2, 18.6, 'right'], selene: [29.6, 17.6, 'right'], celeste: [34.6, 19.6, 'up'], ilaria: [41.4, 17.4, 'left'] };
 const polso = async (C, n) => { if (n === 5) { await D(C, `| Il foglio dei nomi è in tasca. Quarantuno, piegati tante volte che agli angoli ci si vede attraverso. Nives lo tira fuori e non lo apre.\nnives n| Questi respirano tutti. Li ho contati.\n| Dal ponte arrivano due voci basse. Una è di Aren.`); C.obj('Vai verso il ponte, senza fare rumore'); } };
 
+// ---------------------------------------------------------------- 6. L'appello
+const appello = async (C, n) => { if (n === 3) { await D(C, `| Kasimir guarda i posti intorno al fuoco. Li conta senza volerlo. Otto.
+  kasimir c| Otto divise rosse in un villaggio della Marca. E otto uomini miei a mezz'ora di strada.
+  kasimir d| Qualcuno li ha contati prima di me.`); C.obj('Torna al fuoco, da Ruben'); } };
+const RU = { imperiale: { name: 'Ruben' }, balestriere: { name: 'Lenz' }, magoimp: { name: 'Amos' } };
+// ---------------------------------------------------------------- 7. Giovedì
+const cena = async (C, n) => { if (n === 3) { await D(C, `fosco n| Tre scodelle vuote.\nfosco c| Resta la quarta.`); C.obj('Porta la zuppa a Ottavia, al piano di sopra'); } };
+// ---------------------------------------------------------------- 8. La ventinovesima
+const riscontro = async (C, n) => { if (n === 3) { await D(C, `selene n| Riscontri completati.\n| Sul tavolo le lettere aperte sono ventotto, in ordine. Una è ancora chiusa.`); C.obj('Leggi l\'ultima lettera, sul tavolo'); } };
+
 export const OCCHI = [
   { id: 'brando', cap: 1, chi: 'brando', di: 'Brando', t: 'Il sacco', quando: 'La sera della festa delle lanterne', se: 'fuocoVisto', map: copia('ponteluceOc', 'ponteluce'), x: 17.4, y: 23.4, dir: 'up', env: 'festa', music: 'festa',
     inizio: C => D(C, `| La sera della festa. Aren è sul ponte da un pezzo, con Ione. Questo lui lo sa già.
@@ -95,6 +105,64 @@ export const OCCHI = [
         brando a| SOLDATI! SVEGLIA! SVEGLIATEVI! SOLDATI!
         | Quella notte Aren pensò che Brando avesse gridato per primo perché aveva il sonno leggero.
         | Brando non gliel'ha mai corretto. I mestoli li ha ritrovati all'alba, tutti e tre. Il sacco no. Non l'ha cercato.`); return 'fine'; } }] },
+
+  { id: 'kasimir', cap: 1, chi: 'kasimir', di: 'Kasimir', t: 'L\'appello', quando: 'Nel bosco, la sera della festa', se: 'f2', map: copia('boscoOc', 'bosco'), x: 32.4, y: 24.2, dir: 'up', env: 'notte', music: 'triste',
+    inizio: (C, P) => D(C, `| La sera della festa, nel bosco. Dal paese arriva un valzer, suonato malissimo.
+      | Il tenente Vohl oggi ${P.duello ? 'ha perso un duello' : 'ha annullato un duello che stava vincendo'}, e ha otto uomini che fanno finta di non parlarne.
+      kasimir n| Rapporto. «Nessuna giovane è stata trovata nella miniera.»
+      | Lo rilegge. È la prima bugia che scrive in bella calligrafia. Gli è venuta benissimo, ed è questo che lo preoccupa.
+      kasimir n| Appello.`), obj: 'Fai l\'appello: ascolta i tuoi tre uomini ancora svegli',
+    gente: N => {
+      N('imperiale', 34, 21.4, 'down', async C => {
+        if (!(S.flags.fatte || []).includes('ruben')) { await D(C, `imperiale n| Otto su otto, tenente. Più un gatto, ma il gatto dice che è di passaggio.
+          kasimir n| La spalla?
+          imperiale n| Quale spalla?
+          | Ne muove una sola. L'altra ha retto una trave, stamattina, finché non è passato un ragazzino con gli occhiali.
+          imperiale n| Mi ha chiesto scusa. A nome della galleria. Ha detto che di solito è più educata.
+          kasimir f| E lei?
+          imperiale n| Gli ho detto che dal nemico non si accettano scuse. Poi gli ho dato il fazzoletto.`, RU); return appello(C, fatto('ruben')); }
+        if (S.flags.fatte.length < 3) return D(C, 'imperiale n| Otto su otto. Il gatto è ripartito.', RU);
+        await D(C, `kasimir d| Ruben. Svegli tutti, senza fare rumore.
+          | In un minuto sono in piedi. Il valzer, laggiù, è finito.
+          kasimir n| Qualunque cosa succeda stanotte in quel paese, domani diranno che siamo stati noi. E chi verrà trovato nella Marca con questa divisa lo sarà stato.
+          imperiale d| Allora andiamo a fermarli.
+          kasimir n| Al buio, vestiti come loro? La gente conterebbe diciassette lupi invece di otto.
+          | Nessuno risponde. Un lanciere molto giovane si guarda le maniche rosse come se fossero di un altro.
+          kasimir d| Lasciate qui le giubbe. A casa, per i sentieri alti. Niente strade, niente locande. Niente lettere.
+          imperiale s| È un ordine?
+          kasimir c| È l'ultimo. Da questo momento siete dispersi. Vi prego di esserlo bene.
+          | Ruben si slaccia la giubba. La piega in quattro, con gli angoli perfetti, come gli ha insegnato lui.
+          imperiale n| E lei, tenente?
+          kasimir n| Io vado a sentire il valzer.
+          imperiale t| Questa è una bugia.
+          kasimir f| Sto imparando. La prima era nel rapporto.`, RU); C.music('ninna');
+        await D(C, `| Partono uno alla volta. Kasimir dice piano un nome, e a quel nome qualcuno sparisce fra gli alberi. È un appello al contrario.
+          | L'ultimo nome è Ruben.`, RU); await C.fade(1, 700); for (const k of ['ruben', 'lenz', 'amos']) C.remove(k); await C.fade(0, 900);
+        await D(C, `| Restano il fuoco e otto giubbe piegate. Kasimir le mette sotto un sasso, una sull'altra.\nkasimir n| Presenti.`); set('soli'); C.obj('Raggiungi il paese, dalla strada a est'); }, { id: 'ruben', name: 'Ruben' });
+      N('balestriere', 36.8, 22.6, 'left', dice('lenz', `| Lenz striglia il suo cavallo nel buio. Gli sta raccontando il duello. Nel racconto dura molto di più, e piove.
+        balestriere n| Tenente. Se stanotte arriva l'ordine di tornare a prendere la ragazza, lo facciamo?
+        kasimir n| L'ordine arriverebbe a me.
+        balestriere n| Appunto. È per questo che riesco a dormire.`, '| Il cavallo adesso vuole sapere come va a finire.', appello), { id: 'lenz', name: 'Lenz' });
+      N('magoimp', 30.4, 22.6, 'right', dice('amos', `magoimp n| Ho comprato il pane in paese. Senza divisa, come ordinato. Mi hanno regalato una lanterna.
+        kasimir n| Qualcosa da segnalare?
+        magoimp n| Ballano tutti. Tranne otto. Bevono acqua e non danno mai le spalle alla strada.
+        magoimp n| Uno si è chinato e gli si è aperto il mantello. Sotto c'era del rosso. Il nostro rosso, tenente. Appena uscito dalla sartoria.
+        kasimir s| Otto, ha detto?
+        magoimp n| Contati due volte. Sono otto. Come noi.`, 'magoimp n| La lanterna la tengo accesa. È brutto spegnere un regalo.', appello), { id: 'amos', name: 'Amos' });
+    },
+    arredi: st => { st.addProp('falo', 33.6, 23); st.addProp('tenda', 37.6, 21.4); },
+    zone: () => [{ x: 41.6, y: 21, w: 5, h: 8, if: () => !F('cavallo'), run: async C => {
+      if (!F('soli')) { await D(C, 'kasimir n| Un ufficiale che si allontana prima dell\'appello è un ufficiale che non vuole sapere il numero.'); C.place('kasimir', 38.6, 25, 'left'); return; }
+      set('cavallo'); C.music('fuoco'); C.cam(43, 24.6, 1200); await D(C, `| Fra gli alberi c'è una luce sbagliata. È troppo bassa per essere l'alba, ed è troppo arancione.
+        | Un cavallo morto sbarra la strada. Sulla sella c'è lo stemma della Terza Lancia. È cucito storto.
+        kasimir c| Ruben non ucciderebbe mai un cavallo per sbarrare una strada.
+        | Lo dice ad alta voce, anche se non c'è nessuno a sentirlo. Vuole che almeno il bosco sappia chi è stato e chi no.
+        @sfx crollo ; shake .5
+        kasimir a| ...!
+        | Corre. È la prima volta, da quando porta una divisa, che si presenta da qualche parte senza il cappello.
+        | Quella notte Aren vide un tenente solo, con il mantello strappato, e pensò che i suoi uomini fossero morti.
+        | Kasimir non l'ha mai corretto. Lui stesso non sa se siano arrivati. Ma nessuno li deve cercare, e allora non li nomina.
+        | Nelle lettere a sua sorella parla di galline. Di quegli otto nomi non parla mai. È il solo modo che ha di scriverli.`); return 'fine'; } }] },
 
   { id: 'latta', cap: 2, chi: 'latta', di: 'Latta', t: 'Riga ventuno', quando: 'Alla Rocca, il pomeriggio prima del voto', se: 'fine2', map: copia('roccaOc', 'rocca'), x: 21, y: 9.6, dir: 'up', env: 'rocca', music: 'rocca',
     inizio: C => D(C, `| Il pomeriggio prima del voto. Davanti alla stele, da due giorni, c'è un armadio di lamiera che legge.
@@ -150,6 +218,66 @@ export const OCCHI = [
       N('sergente', 21, 24, 'up', 'sergente n| Se deve passare, passi. Se deve pensare, si sposti: pensa molto largo.');
     } },
 
+  { id: 'fosco', cap: 2, chi: 'fosco', di: 'Fosco', t: 'Giovedì', quando: 'Un giovedì sera, nella cucina della Casa del Debito', se: 'evasione', map: copia('cellaOc', 'cella'), x: 7.4, y: 17.4, dir: 'up', env: 'cella', music: 'cella',
+    inizio: C => D(C, `| Quattro mesi fa lo hanno pagato per uccidere una donna, piano. Da quattro mesi le prepara la cena.
+      fosco n| Giovedì. Zuppa di ceci.
+      | Stasera deve dirle una parola sola: sabato. Non può parlarle, e non può scriverle. Il guardiano legge tutto, anche le etichette.
+      | Le zuppe, però, non le legge.
+      fosco c| Il sesto giorno. Una foglia d'alloro. Due. Tre. Quattro. Cinque. Sei.
+      fosco t| Mi perdoni, signora. Come zuppa è un disastro.`), obj: 'Porta la cena al guardiano e ai due in cella',
+    gente: (N, P) => {
+      N('carceriere', 19, 15.4, 'down', dice('guardia', `carceriere n| Fermo lì. Che cosa c'è nella scodella?
+        fosco n| La cena.
+        carceriere n| E nella cena?
+        fosco n| Ceci, rosmarino, un osso di prosciutto e un'ora e venti.
+        carceriere s| Un'ora e venti di che cosa?
+        fosco n| Di starle vicino.
+        | Il guardiano comincia in piedi. Al secondo cucchiaio si siede. Al quarto chiude gli occhi.
+        carceriere t| Il turno del giovedì l'ho chiesto io. Mia moglie non deve saperlo.
+        fosco n| Stia tranquillo. Vengo da un mestiere in cui si parlava poco.`, 'carceriere f| Se ne avanza, io sono qui fino a mezzanotte.', cena));
+      N('debitoreC', 32.4, 16.4, 'down', dice('debitore', `debitoreC t| Quanto costa?
+        fosco n| Niente.
+        debitoreC t| Qui costa tutto. Il letto fa due corone al giorno. Se la mangio, domani me la trovo nel conto.
+        fosco n| Nel registro l'ho scritta come «prova di cottura». Le prove non si pagano.
+        debitoreC s| E se mi piace?
+        fosco f| Allora la prova è riuscita.`, 'debitoreC f| Se le serve un\'altra prova, sa dove trovarmi. Purtroppo.', cena), { id: 'deb' });
+      if (P.cella) N('kasimir', 28.4, 16.4, 'left', dice('cella', `| Il tenente mangia con la schiena dritta, come alla tavola di un generale. Accanto ha una lettera, e quando Fosco si avvicina la copre con il pane.
+        kasimir n| Ogni sera mi chiedo perché ci sia una cena così buona in un posto così.
+        fosco n| Perché in un posto così una cena cattiva non la noterebbe nessuno.
+        kasimir n| Se domani mi impiccano, potrebbe conservare questi fogli?
+        fosco n| Non la impiccano. Per lei hanno chiesto un riscatto, e la Lega non rompe mai la merce.
+        kasimir f| È la cosa più confortante che mi abbiano detto da settimane.`, 'kasimir n| Era eccellente. Anche il pane, benché l\'abbia usato male.', cena));
+      else N('stampatoreC', 28.4, 16.4, 'left', dice('cella', `stampatoreC n| Manca il sale.
+        fosco s| ...Prego?
+        stampatoreC g| Scherzo. È perfetta. Volevo vedere se anche lei sta male per una virgola.
+        | Fosco deve appoggiarsi alle sbarre.
+        fosco c| Non lo faccia mai più.`, 'stampatoreC n| Le chiedo scusa. Punto. Senza virgole.', cena), { name: 'Tipografo' });
+      N('ottavia', 19, 6.2, 'up', async C => {
+        if ((S.flags.fatte || []).length < 3) return D(C, 'fosco n| Prima gli altri. Se salgo subito dalla signora, qualcuno si domanda perché. Se salgo per ultimo, sono soltanto un cuoco stanco.');
+        await D(C, `ottavia n| Ceci. Martedì erano lenticchie.
+          | Non alza gli occhi dalla scacchiera. Prende il cucchiaio. Fosco aspetta con il vassoio in mano, come ogni sera, e come ogni sera si dimentica di respirare.
+          | Lei trova una foglia d'alloro e la mette sul bordo. Ne trova un'altra. Alla terza rallenta. Alla sesta posa il cucchiaio.
+          ottavia n| Ha esagerato con l'alloro.
+          fosco n| Mi scuso. Mi è scappata la mano. Sei volte.
+          ottavia n| È un numero molto preciso, per una mano che scappa.
+          | In fondo alle scale il guardiano raschia la scodella. Per un momento quello è l'unico rumore della Casa del Debito.
+          fosco n| Posso portare via?
+          ottavia n| Non ho finito.
+          | Mangia fino all'ultimo cece. Era un disastro, e lei lo sa benissimo.
+          ottavia n| Lo dico una volta sola, Fosco. In questo posto tutti vogliono sapere che cosa so. Lei, alle sette, vuole sapere se ho fame.
+          fosco s| ...`); C.music('ninna'); await C.fade(1, 700); C.place('fosco', 7.4, 17.4, 'up'); C.cam(7.4, 16, 0); await C.fade(0, 800);
+        await D(C, `| In cucina, più tardi, Fosco scrive il rapporto per chi lo paga.
+          fosco n| «Giovedì. Il veleno è lento. La signora ha finito la zuppa.»
+          | È tutto vero, tranne il veleno.
+          | Poi lava le scodelle. In fondo all'ultima, sotto sei foglie d'alloro in fila, c'è un pedone bianco.
+          fosco n| Il pezzo più piccolo. Quello che per arrivare in fondo deve camminare.
+          fosco c| Ha capito. E adesso tocca a me trovare chi viene a prenderla.
+          | Gli serviva qualcuno di non troppo furbo e non troppo cattivo. Possibilmente disposto a lavare i piatti.
+          | La mattina dopo, alla bancarella del rosmarino, un ragazzo appoggiò la mano sulla spada. Fosco gliela spostò di due dita. Nell'altra tasca aveva il pedone.
+          | Ce l'ha ancora. Lo tiene fra le spezie e i coltelli, più vicino alle spezie.`); return 'fine'; }, { still: 1 });
+    },
+    arredi: st => st.swap('grata', 'grata1') },
+
   { id: 'dama', cap: 3, chi: 'maschera', di: 'la donna in blu', t: 'Tre minuti', quando: 'Il ballo, fra il valzer e la mezzanotte', se: 'fine4', map: copia('specchiOc', 'specchi'), x: 14, y: 18.6, dir: 'up', env: 'specchi', music: 'valzer',
     inizio: C => D(C, `| Il ballo dei Cento Specchi. La donna in blu ha appena lasciato la mano di Aren. Gli ha detto di andare a ballare con un'altra persona.
       | Dovrebbe andarsene subito. Ha tre cose da sistemare prima di mezzanotte, e questa volta le conosce tutte e tre.
@@ -190,6 +318,50 @@ export const OCCHI = [
         | Il primo dei dodici rintocchi. La donna in blu si asciuga il viso sotto la maschera, dove non si vede, e comincia a contare i passi.
         | Uno. Due. Tre. Quattro.
         | Più tardi, sulla terrazza, Nives le chiese se facesse male. Lei disse di no. Era vero anche quello.`); return 'fine'; } }] },
+
+  { id: 'selene', cap: 3, chi: 'selene', di: 'Selene', t: 'La ventinovesima', quando: 'Casa Vohl, la notte delle lettere', se: 'selene=dentro&r:kasimir', map: copia('casavohlOc', 'casavohl'), x: 10.6, y: 9.4, dir: 'up', env: 'internoN', music: 'ninna',
+    inizio: C => D(C, `| Casa Vohl, notte fonda. Sul tavolo ci sono ventinove lettere e un tè freddo.
+      | L'Inquisitrice ha letto confessioni in dodici lingue. Riconosce una bugia da quanto è premuta la penna. Finora ha letto ventotto lettere di suo fratello, e l'unica sospettata è una gallina.
+      selene n| Non è un codice. Non è una confessione. Non è una richiesta di denaro.
+      selene c| Prima dell'ultima, i riscontri.`), obj: 'Cerca tre riscontri nella stanza',
+    gente: (N, P) => {
+      N('kasimir', 4.6, 8.4, 'right', dice('sedia', `| Kasimir si è seduto sulla sedia dura, quella che lei usa per gli interrogatori. L'ha scelta lui.
+        selene n| La diciannovesima parla del tempo, del pane e di una gallina zoppa. A che scopo?
+        kasimir n| Le lettere importanti le apri per dovere. Volevo mandartene qualcuna che potessi aprire per noia.
+        selene n| Non ha senso.
+        kasimir f| No.
+        | Lei annota: «No.» Poi si accorge di averlo annotato.`, '| Fa finta di guardare la stufa. Da bambino faceva finta molto peggio.', riscontro), SED);
+      N('aren', 13, 10.4, 'up', '| Quello che gli ha rubato il fratello. O che gli ha aperto una porta. Resta in piedi vicino all\'uscita, e non è per scappare: è per non disturbare.', { id: 'arenS', name: 'Aren' });
+      if (P.compagni.includes('nives')) N('nives', 11.8, 4.8, 'down', '| La dottoressa sorveglia un piede. Quello del capitano.', { id: 'nivesS' });
+      if (P.compagni.includes('dragan')) N('dragan', 13.4, 5, 'down', '| Il capitano con la benda apre la bocca. La dottoressa gli pesta un piede. Selene finge di non aver visto. È la prima volta. Ce ne sarà un\'altra.', { id: 'draganS' });
+      if (P.compagni.includes('brando')) N('brando', 2.6, 10.6, 'up', '| Quello grosso tiene la tazzina come un mestolo, con due mani e molta paura. Era il servizio della mamma. Nessuno gliel\'ha detto, e lui ci sta attento lo stesso.', { id: 'brandoS' });
+    },
+    arredi: st => { const m = (k, id, q) => { const p = st.props.filter(k).sort((a, b) => a.x - b.x)[0]; if (p) { p.o.id = id; p.act = q; if (id === 'chiodoOc') st.swap(id, 'chiodoV'); } };
+      m(q => q.k === 'quadro', 'chiodoOc', { l: 'Guarda', run: dice('chiodo', `| Fra due antenati c'è un rettangolo di parete più chiaro, e un chiodo. Il padre ha fatto togliere il ritratto. Del chiodo doveva occuparsi lei.
+        selene n| Nel rapporto ho scritto: «Chiodo non rimovibile.»
+        | Quel giorno lo aveva provato con due dita. Si muoveva benissimo.`, '| Il chiodo è ancora lì. Non rimovibile.', riscontro) });
+      m(q => q.k === 'scrivania', 'cassettoOc', { l: 'Apri il cassetto', run: dice('madri', `| In fondo al cassetto ci sono otto fascicoli sottili. Terza Lancia, pattuglia del tenente Vohl. Otto dispersi.
+        | Otto madri hanno scritto al suo ufficio, una volta alla settimana, per chiedere dove fossero i figli. Poi, a metà autunno, hanno smesso. Tutte.
+        selene n| Una madre smette di chiedere per due motivi. Otto madri nella stessa settimana, per uno solo.
+        | Lo aveva capito subito. Nel registro aveva scritto «Nessun fatto nuovo», che è la bugia più grande che abbia mai firmato.
+        selene t| In ventotto lettere lui non li nomina mai. Crede di averli persi, o crede di doverli nascondere anche a me.`, '| Otto fascicoli. Nessun fatto nuovo.', riscontro) });
+      m(q => q.k === 'tavolo', 'letteraOc', { l: 'Leggi', run: async C => {
+        if ((S.flags.fatte || []).length < 3) return D(C, 'selene n| La ventinovesima per ultima. Prima i riscontri.');
+        await C.fade(1, 600); C.place('selene', 10.6, 8.4, 'left'); C.env('interno'); C.cam(8.6, 7.6, 0); await C.fade(0, 900);
+        await D(C, `| È quasi l'alba. Selene apre l'ultima.
+          selene n| «Cara Selene. Oggi, sulla nave, non è successo niente. È stato molto bello.»
+          selene n| «Se stai leggendo questa, te le ho portate io, e le hai lette tutte in ordine, perché sei fatta così. Spero che tu stia sbadigliando.»
+          selene n| «Da piccoli, quando sbadigliavi tu, voleva dire che il temporale era passato. Io aspettavo quello, per dormire.»
+          | Selene non ha sonno. Non ne ha da tre mesi, due settimane e un giorno.
+          | Rilegge l'ultima riga. Le parole non stanno più ferme sul foglio, e la stanza è piena di testimoni.
+          selene t| ...
+          | Allora si porta il guanto bianco davanti alla bocca. E sbadiglia.
+          | È uno sbadiglio perfetto. Copre metà della faccia, spiega gli occhi lucidi e dura il tempo giusto. In tutta la sua carriera nessuno le aveva mai mentito così bene.
+          @face kasimir right
+          | Suo fratello la guarda. Conosce i suoi sbadigli, tutti. Questo non l'aveva mai visto.
+          | Non disse niente. Però si appoggiò allo schienale della sedia dura, per la prima volta in tutta la notte, e chiuse gli occhi.
+          | Al chiodo, adesso, è appesa la quattordicesima, quella della gallina. Ogni tanto qualcuno chiede a Selene dove sia l'ultima.
+          | Lei risponde che è agli atti. La tiene nel guanto.`); return 'fine'; } }); } },
 
   { id: 'corvo', cap: 4, chi: 'corvoS', di: 'Corvo', t: 'La faccia che si dimentica', quando: 'Alla Rocca, la mattina della piuma nera', se: 'vertice', map: copia('rocca2Oc', 'rocca'), x: 21, y: 29, dir: 'up', env: 'rocca', music: 'rocca',
     inizio: C => D(C, `| La mattina in cui sul tavolo della Rocca comparve una piuma nera, tutti pensarono a un passaggio segreto, a una fune, a un lupo corrotto.
@@ -295,4 +467,31 @@ nives n| Allora sarà stato qualcuno che non dormiva.
 nives t| Non chiedermelo, Aren. Se me lo chiedi, te lo dico.
 aren n| Va bene.
 nives d| Tanto la trovo.` },
+  { id: 'ocKasimir', t: 'Otto posti', who: ['kasimir'], bond: 'croce', if: visto('kasimir', 'kasimir'), txt: `aren n| Quando accendi il fuoco lasci sempre dello spazio. Otto posti.
+kasimir n| È un'abitudine.
+aren n| Erano otto, i tuoi.
+| Kasimir controlla che intorno non ci sia nessuno. Poi controlla di nuovo.
+kasimir n| Sono dispersi, Aren. Dispersi con molta cura.
+aren s| ...
+aren f| Allora non ho chiesto niente.
+kasimir f| E io non ho risposto. Ti ringrazio.` },
+  { id: 'ocFosco', t: 'Una foglia sola', who: ['fosco', 'ottavia'], if: visto('fosco', 'fosco'), txt: `ottavia n| Fosco. Nella zuppa di stasera c'è una foglia d'alloro.
+fosco n| Una sola, signora.
+ottavia n| Che cosa significa?
+fosco n| Che è una zuppa.
+| Lei gira il cucchiaio, sospettosa. Cerca le altre cinque.
+ottavia n| Mi manca un pedone bianco. Dalla Casa del Debito.
+fosco n| Che peccato.
+| Aren guarda la tasca del cappotto. Fosco guarda Aren. Aren guarda la zuppa.
+ottavia f| È più che accettabile.
+| Fosco si alza e va a controllare il fuoco. Ci mette un po'.` },
+  { id: 'ocSelene', t: 'Un fatto nuovo', who: ['selene', 'kasimir'], if: visto('selene', 'selene'), txt: `selene n| Kasimir. Un fatto. Non per il registro.
+kasimir n| Ti ascolto.
+selene n| Otto madri scrivevano al mio ufficio ogni settimana. A metà autunno hanno smesso.
+kasimir s| ...Quante?
+selene n| Tutte. L'ultima mi ha mandato una riga. «Non disturbatevi oltre. Ha ripreso a mangiare.»
+| Kasimir si alza. Si siede. Si toglie il cappello e non sa più dove metterlo.
+kasimir c| Ruben mangia sempre troppo.
+selene f| Non ho sentito nessun nome.
+| Restano seduti vicini a guardare il fuoco. Dopo un po' lei sbadiglia. Questa volta è vero.` },
 );
