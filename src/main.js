@@ -185,7 +185,10 @@ async function start() {
   $('#gioco').addEventListener('webglcontextlost', e => { e.preventDefault(); ui.toast('Ricarico la grafica…'); setTimeout(() => location.reload(), 800); });
   if (self === top) indietro();
   avvia();
-  $('#carica').style.opacity = 0; setTimeout(() => $('#carica').remove(), 600); if (location.hash !== '#prova') { await apertura(); title(); requestAnimationFrame(t => { last = t; frame(t); }); } window.ok = 1;
+  $('#carica').style.opacity = 0; setTimeout(() => $('#carica').remove(), 600);
+  if (location.hash !== '#prova') await apertura();
+  // Le prove che disegnano il mondo cercano la riga qui sotto e la cambiano: deve restare così
+  if (location.hash !== '#prova') { title(); requestAnimationFrame(t => { last = t; frame(t); }); } window.ok = 1;
 }
 if (location.hash === '#prova') window.G = { g, S, auto, ui, MAPS, STORY, Input, T, save, load, Audio, wait };
 start();
