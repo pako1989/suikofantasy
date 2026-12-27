@@ -198,7 +198,7 @@ export const PERSONE = [
   ['cardo', LEGA, 'gabelliere', 'Cardo', 'Ufficio Esazioni', 'goran', [
     `Voleva da Goran undici anni di tassa sulle porte, in un paese dove non ci sono più i muri. Gli bastavano duemila spade, e pari.`,
     ['evasione', `L'ordine per far sparire Ottavia non era della Lega. Gliel'ha dato uno con un cappuccio. Non ricorda la faccia. Nessuno la ricorda mai.`]]],
-  ['tipografo', LEGA, 'anziano', 'Il tipografo', 'Ospite della Casa del Debito', 'm:stampatore', [
+  ['tipografo', LEGA, 'stampatoreC', 'Il tipografo', 'Ospite della Casa del Debito', 'm:stampatore', [
     `In prigione per una virgola: «la Lega non deve, pagare». L'ha fatto apposta.`]],
   ['nane', LEGA, 'gondoliere', 'Nane', 'Gondoliere', 'evasione', [
     `Rema a Portoventa. Ad Altariva rema suo cugino, che è sempre lui. È una questione di tasse.`]],

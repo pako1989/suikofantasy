@@ -14,6 +14,7 @@ import { STORY } from './data/story.js';
 import './data/story2.js';
 import { LOOKS } from './data/looks.js';
 import './data/looks3.js';
+import './data/passanti.js';
 import './data/chars3.js';
 import './data/chats3.js';
 import './art/props3.js';
