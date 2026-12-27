@@ -18,6 +18,7 @@ import { COSE, dove, NOMI, saputo } from './data/story20.js';
 import { PROVE, prova, SERATA, detto } from './data/story21.js';
 import { TESTI, detta as resa, LETTI } from './data/story22.js';
 import { INDIZI, meta1 } from './data/story23.js';
+import { giro as giroPo, date as datePo, DATE as DATEPO, TAPPE as TAPPEPO, ORE as OREPO, CALDO as CALDOPO, GIORNI as GIORNIPO } from './data/story25.js';
 import { ORDINE, NOMIP, LUOGHI, bene, contenti, dove as dove5 } from './data/story24.js';
 import { CHARS } from './data/chars.js';
 const voci = L => L.map(([t, d]) => `<p><b>${esc(t)}</b><br>${esc(d)}</p>`).join('');
@@ -79,6 +80,10 @@ const PAGINE = {
   dopo3(carta) {
     const K = Object.keys(TESTI).filter(resa); if (S.flags.febbre && S.eroe === 'nives') carta('La notte dei quattro letti', voci(LETTI.map((l, i) => [l.chi, `Febbre: ${S.flags.febbre[i]} su 5`])));
     if (K.length) carta(`Il verbale: ${K.length} testimonianze su ${Object.keys(TESTI).length}`, voci(K.map(k => [TESTI[k].t, `${resa(k) === 1 ? 'Com\'è andata.' : 'Com\'era meglio.'} ${resa(k) === 1 ? TESTI[k].vero : TESTI[k].bello}`])) + '<p style="opacity:.7">Chi fa vedere tutti e tre i ricordi come sono andati avrà una risposta in più, alla fine.</p>');
+  },
+  posta(carta) {
+    if (!S.flags.partitaPo) return; const g = giroPo(); carta(`Giorno ${g.g} di ${GIORNIPO}`, `<p>Luce: ${g.luce} ${g.luce === 1 ? 'ora' : 'ore'} su ${OREPO}. Calore: ${g.caldo} su ${CALDOPO}.</p><p style="opacity:.7">Una casa scalda un poco, un letto del tutto. Se la luce finisce per strada, si dorme nella neve. Consegnare una lettera richiede un'ora.</p>`);
+    carta(`Lettere consegnate: ${datePo().length} su 6`, [...DATEPO, 'cornoPo'].map(k => `<p><b>${esc(TAPPEPO[k].lettera)}</b><br>${S.flags['data_' + k] ? 'Consegnata.' : k === 'cornoPo' ? 'Per ultima: oltre il passo.' : 'Nella borsa.'}</p>`).join('') + (S.flags.fedePo ? '<p><b>Oggetti smarriti</b><br>Un anello, per Rosalba.</p>' : ''));
   },
   dopo5(carta) {
     if (!S.flags.giornoAp) return; const X = { riva: [52, 150], colle: [236, 42], bosco: [240, 128], campana: [88, 48], frutteto: [150, 172], strada: [160, 52] }, N = { riva: 'la riva', colle: 'il colle', bosco: 'il bosco', campana: 'la campana', frutteto: 'il frutteto', strada: "l'incrocio" }, L = S.flags.lottiAp || {};

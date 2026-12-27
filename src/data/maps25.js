@@ -1,0 +1,31 @@
+// Mappe e campi di battaglia di «Posta d'inverno»: una tappa, una mappa piccola. Hanno tutte un nome che finisce in Po.
+// Da ogni tappa si esce sulla carta della valle (src/viaggio.js); le strade stanno in STRADE.
+import { M, MAPS, ARENAS, arena } from './maps.js';
+import '../art/props8.js';
+import '../art/props25.js';
+const NEVE = ['pinoN', 'pinoN2', 'pinoN3', 'pinoN', 'seccoN'], VIA = 'valle';
+// Una stanza riscaldata, con la porta in basso
+const stanza = (name, w, h, mus, metti, o = {}) => ({ name, fuori: 'neve', theme: 'interno', env: 'internoN', music: mus, build: () => new M(w, h, '#').rect(1, 3, w - 2, h - 4, 'w').rect((w - 3) / 2 | 0, h - 1, 3, 1, 'w').put(...metti).out(), exits: [{ x: (w - 3) / 2 | 0, y: h - 1, w: 3, h: 1, to: VIA, tx: 1, ty: 1, dir: 'down' }], ...o });
+// Una radura nella neve: si esce dal sentiero in basso
+const radura = (name, w, h, seme, fa, metti, o = {}) => ({ name, theme: 'neve', env: 'neve', music: 'brina', build: () => { const m = new M(w, h, 'T'); m.blob(w / 2, h / 2, w * .42, h * .4, 'n').rect((w >> 1) - 2, h >> 1, 5, h - (h >> 1), 'n'); fa(m); m.forest(NEVE, seme, .66, 'n'); return m.put(...metti).out(); }, exits: [{ x: (w >> 1) - 2, y: h - 1, w: 5, h: 1, to: VIA, tx: 1, ty: 1, dir: 'down' }], ...o });
+Object.assign(MAPS, {
+  postaPo: stanza('L\'ufficio postale di Fondovalle', 17, 12, 'villaggio', [['bancone', 5, 5, { id: 'bancoPo' }], ['smistaPo', 11, 3.4, { id: 'smistaPo' }], ['smistaPo', 14, 3.4], ['stufa', 2, 3.4], ['finestraT', 8, 2.6, { nofoot: 1 }], ['saccoPo', 13.6, 8.4, { id: 'saccoPo' }], ['cassa', 1.8, 8.6], ['lanterna', 8.4, 4]]),
+  mulinoPo: stanza('Il mulino di Rosalba', 17, 12, 'ninna', [['macinaPo', 12.6, 6, { id: 'macinaPo' }], ['tavolo', 5, 7, { id: 'tavolaRPo' }], ['sgabello', 3.4, 7.2], ['sgabello', 6.6, 7.2], ['stufa', 3, 3.4], ['finestraT', 7.4, 2.6, { nofoot: 1 }], ['sacchi', 14.6, 9], ['letto', 9, 4.4, { id: 'dormiPo' }]], { chests: [['po1', 2, 9.6, 'tisana', 2]] }),
+  segheriaPo: stanza('La segheria dei fratelli Agni', 21, 12, 'villaggio', [['stufa', 4, 3.4], ['stufa', 16, 3.4], ['tavolo', 4, 6.6], ['tavolo', 16, 6.6], ['sgabello', 2.6, 6.8], ['sgabello', 17.4, 6.8], ['tramezzoPo', 10, 4.4, { id: 'tramezzoPo' }], ['tramezzoPo', 10, 6.4], ['cassa', 1.8, 9.6], ['cassa', 18.4, 9.6], ['letto', 7.4, 4.4, { id: 'dormiPo' }]], { chests: [['po2', 13.4, 4.4, 'pozione2', 1]] }),
+  baitaPo: stanza('La baita dei pastori', 13, 11, 'ninna', [['stufa', 3, 3.4], ['pagliericcio', 9, 4.6, { id: 'dormiPo' }], ['tavolo', 5.4, 6.4, { id: 'quadernoPo' }], ['finestraT', 6, 2.6, { nofoot: 1 }], ['sacchi', 10.6, 8.4]], { chests: [['po3', 1.8, 8.4, 'pozione', 3]] }),
+  rifugioPo: stanza('Il rifugio dei Dodici', 21, 13, 'villaggio', [['bancone', 5, 4.8], ['barile', 1.8, 4], ['barile', 1.8, 5.2], ['stufa', 17, 3.4], ['tavoloT', 11, 6.4, { id: 'dodiciPo' }], ['tavoloT', 14, 6.4], ['sgabello', 9.4, 6.6], ['sgabello', 15.6, 6.6], ['tavolo', 4.4, 9], ['finestraT', 11, 2.6, { nofoot: 1 }], ['letto', 18.4, 9, { id: 'dormiPo' }], ['lanterna', 8.4, 4]]),
+  osservaPo: stanza('La stazione del vento', 17, 12, 'lume', [['anemoPo', 12, 5, { id: 'anemoPo' }], ['scrivania', 4, 5, { id: 'carteOPo' }], ['libreria', 7.4, 3.4], ['stufa', 1.8, 3.4], ['finestraT', 9.6, 2.6, { nofoot: 1 }], ['letto', 14.6, 8.6, { id: 'dormiPo' }]], { chests: [['po4', 2, 9.4, 'tisana2', 1]] }),
+  eremoPo: stanza('L\'eremo di Santa Chiusa', 15, 12, 'memoria', [['modelloPo', 9.6, 6, { id: 'modelloPo' }], ['pagliericcio', 3, 5, { id: 'dormiPo' }], ['stufa', 12.6, 3.4], ['libreria', 5.6, 3.4], ['candelabro', 1.8, 8.6]], { chests: [['po5', 12.4, 9.4, 'pozione2', 2]] }),
+  pontePo: radura('Il ponte vecchio', 27, 20, 5, m => m.rect(0, 6, 27, 4, '~').rect(11, 5, 5, 6, 'b').blob(13, 3, 7, 3, 'n'), [['cumulo', 7, 13], ['lanterna', 10, 11.6], ['rocciaN', 19.6, 12.6], ['cartelloT', 16.8, 12.4]]),
+  boscoPo: radura('Il bosco del Freddo Vecchio', 27, 20, 9, () => {}, [['cumulo', 8, 9], ['rocciaN', 18, 8], ['crocePo', 13.4, 6, { id: 'crocePo' }]], { env: 'neveT', chests: [['po6', 8.4, 6.6, 'pozione', 2]] }),
+  golaPo: radura('La gola delle gazze', 25, 20, 13, m => m.rect(2, 8, 4, 3, 'T').rect(19, 5, 4, 5, 'T'), [['rocciaN', 7, 8.4], ['rocciaN', 17.4, 12], ['nidoPo', 12.4, 5.6, { id: 'nidoPo' }], ['cumulo', 16, 7]], { chests: [['po7', 7, 6.4, 'guantiPo', 1]] }),
+  passoPo: radura('Il passo del Corno', 29, 22, 17, m => m.rect(6, 3, 17, 5, 'n'), [['ometto', 9, 9, { id: 'omettoPo' }], ['rocciaN', 20, 10], ['cumulo', 7, 13], ['cumulo', 21.4, 14], ['bandierePo', 14, 9.4], ['boccaPo', 14, 6]], { env: 'neveT' }),
+  stradaPo: { name: 'La salita', theme: 'neve', env: 'neve', music: 'brina', build: () => { const m = new M(33, 17, 'T'); m.path([[2, 8.4], [30, 8]], 5, 'n').blob(16, 8, 7, 3.6, 'n'); m.forest(NEVE, 31, .66, 'n'); return m.put(['cumulo', 9, 7.4], ['rocciaN', 21.6, 10], ['ometto', 22.6, 6.6]).out(); }, exits: [] },
+  galleriaPo: { name: 'La galleria del Corno', theme: 'roccia', env: 'miniera', music: 'miniera', build: () => { const m = new M(31, 17, '#'); m.path([[2, 9], [28, 9]], 5, 'f').blob(23, 8.6, 6, 4, 'f'); return m.put(['franaPo', 26, 8, { id: 'franaPo' }], ['trave', 8, 7], ['trave', 14, 7], ['lanterna', 5, 7.4], ['cassa', 17.4, 11], ['murettoPo', 21, 6, { id: 'murettoPo' }]).out(); }, exits: [] },
+  cornoPo: { name: 'Cornovento', theme: 'neve', env: 'albaT', music: 'villaggio', build: () => { const m = new M(35, 24, 'T'); m.blob(17, 12, 15, 9.4, 'n').rect(14, 12, 6, 12, 'n').blob(17, 13, 6, 3.6, ':'); m.forest(NEVE, 23, .6, 'n'); return m.put(['capanna', 8, 9], ['capanna', 26, 9], ['caselloF', 17, 7.4], ['lampione', 12, 12], ['lampione', 22, 12], ['campanaPo', 17, 11.4, { id: 'campanaPo' }], ['panca', 12.4, 15.4], ['panca', 21.6, 15.4], ['cumulo', 6, 14], ['cumulo', 28, 14.6]).out(); }, exits: [] },
+});
+Object.assign(ARENAS, {
+  nevePo: arena('neve', 'neveT', 'n', m => m.put(['cumulo', 12.6, 10.6], ['rocciaN', 2.6, 4], ['crocePo', 9, 3.4]), NEVE, 'n'),
+  passoPo: arena('neve', 'neve', 'n', m => m.put(['ometto', 3, 3.6], ['bandierePo', 8, 3.2], ['rocciaN', 13, 3.8]), NEVE, 'n'),
+  galleriaPo: arena('roccia', 'miniera', 'f', m => m.put(['trave', 3, 3.4], ['trave', 9, 3.4], ['franaPo', 13, 3.8], ['lanterna', 6, 3.6])),
+});
