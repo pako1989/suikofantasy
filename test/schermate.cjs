@@ -44,7 +44,8 @@ const { chromium } = require('playwright'), foto = process.argv[2] === 'foto' &&
     // Gli elenchi di uno scontro, per chi ha più mosse
     await p.evaluate(async () => { const { g, S, auto } = window.G, st = await import('/src/state.js'); delete S.storia; S.flags = {}; auto.on = false; st.healAll(); g.battle(Object.keys((await import('/src/data/chars.js')).FIGHTS)[0], { story: 1 }); window.passo = setInterval(() => g.tick(.05, false), 16); }); qui = 'scontro';
     try {
-      await p.waitForFunction(() => [...document.querySelectorAll('button')].some(q => q.textContent === 'Arti' && q.offsetParent), null, { timeout: 45000 }); await vedi('scontro');
+      // Chi apre lo scontro dipende dal caso: chi non ha arti si difende e lascia il turno
+      await p.waitForFunction(() => { const B = [...document.querySelectorAll('button')].filter(q => q.offsetParent), c = n => B.find(q => q.textContent === n); if (c('Arti')) return true; c('Difendi')?.click(); return false; }, null, { timeout: 45000, polling: 200 }); await vedi('scontro');
       for (const v of ['Arti', 'Tecniche', 'Oggetti']) { const c = await p.evaluate(v => { const q = [...document.querySelectorAll('button')].find(q => q.offsetParent && q.textContent === v && !q.disabled); q?.click(); return !!q; }, v); if (!c) continue; await vedi(`scontro, ${v}`); await p.evaluate(() => [...document.querySelectorAll('button')].find(q => q.offsetParent && /Indietro|Annulla/.test(q.textContent))?.click()); await p.waitForTimeout(60); }
     } catch (e) { out.add('scontro: ' + e.message.split('\n')[0]); }
     // Il titolo e le sue schermate

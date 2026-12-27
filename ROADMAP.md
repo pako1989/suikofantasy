@@ -58,3 +58,4 @@ Scegliere la prima voce aperta, farla, giocarla e guardarla su schermo da telefo
 - 0.53.0: una storia nuova, una recita da portare in fondo: battute da improvvisare, macchine da preparare in pochi minuti, e scontri sul palco dove conta piacere al pubblico.
 - 0.54.0: un secondo incarico facoltativo nel capitolo 1, con un rompicapo nuovo: trovare il peso falso con poche pesate.
 - 0.55.0: un secondo incarico facoltativo nel capitolo 5, con un gioco d'osservazione su disegni a pastello.
+- 0.56.0: la guida: toccando l'obiettivo, per pochi secondi delle luci mostrano la strada fino al posto giusto, anche fra una mappa e l'altra. Solo a richiesta, nella storia principale.
