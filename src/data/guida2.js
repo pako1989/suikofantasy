@@ -1,0 +1,51 @@
+// Dove portano gli obiettivi delle storie a parte: li legge src/guida.js. ATTENZIONE: contiene accenni alla trama delle storie.
+// Voce: [inizio dell'obiettivo (oppure un'espressione regolare), meta]. La meta è come in guida.js; può essere una funzione, che riceve la mappa in cui si è.
+// Chi non ha una voce resta senza guida: indagini, cose da cercare, giri liberi. Lì trovare è il gioco. Prova: test/guida2.cjs.
+import { F } from './story.js';
+import { S } from '../state.js';
+const primo = (L, mappa) => { const q = L.find(([libero]) => libero()); return q ? [mappa, ...q.slice(1)] : null; };
+const tavolo = ['covoZ', 'piano'], scrivania = ['ufficioI', 6.5, 5], letto = ['bottegaW', 'lettoW'], tenda = ['piazzaJ', 'tendaL'], arena = ['piazzaJ', 22.5, 6], bacheca = ['ufficioR', 'bachecaR'], lavagna = ['scuolaY', 'lavagnaY'], corda = m => m === 'dirittaH' ? ['dirittaH', 'funeH'] : ['spondaH', 'funeH'];
+export const GUIDE = {
+  capitana: [
+    ['Attraversa il bosco', ['ponteI']], ['Attraversa la festa', ['ponteI', 22, 18.4]], ['Raggiungi Holt', ['ponteI', 6.4, 25]], [/calendario/, scrivania],
+    ['Trova la chiave nelle celle', () => ['cellaI', F('chiave') ? 'grata' : 'gancio']], ['Apri la grata', ['cellaI', 'grata']], ['Raggiungi Ottavia', ['cellaI', 18.8, 7]],
+    ['Sali in cima al valico', ['valicoI', 24, 9.4]], ['Cammina verso il forte', ['primaI', 20, 27]], ['Accompagna Aren', ['primaI', 15, 6]],
+  ],
+  zaira: [
+    ['Raggiungi lo studio', ['palazzoZ', 'scrigno']], [/^Trova (i quattro nomi|chi manca)/, () => primo([[() => !S.roster.ortensia, 26.5, 10], [() => !S.roster.nino, 'nino'], [() => !S.roster.pia, 'pia'], [() => !S.roster.anselmo, 'anselmo']], 'altarivaZ')],
+    ['La banda è al completo', ['altarivaZ', 6, 25]], [/tavolo del piano/, tavolo], ['Raggiungi il caveau', () => ['monteZ', F('porta1') ? F('porta2') ? 'porta3' : 'porta2' : 'porta1']],
+    ['Taglia le corde', () => primo([0, 1, 2].map(n => [() => !S.flags.corde?.[n], 'carro' + (n + 1)]), 'moloZ')],
+    ['Lascia gli ultimi pacchi', () => primo([['conte', 6, 10], ['nonna', 49, 17], ['vanni', 8, 37]].map(([k, x, y]) => [() => !S.flags.pacchi?.[k], x, y]), 'altarivaZ')], ['Resta un pacco solo', ['altarivaZ', 44, 23]],
+  ],
+  nord: [
+    ['Sali sul treno', m => m === 'stazioneT' ? ['stazioneT', 26, 10] : null], ['Tutti i biglietti sono forati', ['trenoT', 'aurelio']], ['C\'è qualcuno, nel baule', ['trenoT', 'bauleN']],
+    ['Segui i binari', ['neveT', 51, 6]], ['Raggiungi il bagagliaio', ['trenoT', 'coda']],
+  ],
+  primo: [
+    ['Vai alla locanda', ['ponteU', 14, 8]], ['Raggiungi la torre bianca', ['ponteU', 32.5, 13]], [/^Sali la torre\.? ?/, () => !F('trappola') ? ['torreU', 14, 48.6] : F('corde1') ? ['torreU', 'grande'] : null], ['Sali', ['torreU', 'grande']],
+    ['Raggiungi le pecore', ['ponteU', 43, 17.4]], ['Corri a chiamare Nives', ['ponteU', 14, 8]], ['Riporta Nives a casa', ['ponteU', 37.6, 9]],
+  ],
+  rotta: [
+    ['L\'equipaggio è pronto', ['osteriaD', 'livia']], ['Parla con l\'equipaggio, poi scegli la rotta', ['naveD', 'carta']], ['Raggiungi Donna Zefira', ['mercatoD', 'zefira']], ['Raggiungi la cabina', ['relittoD', 'diarioV']], ['Sali fino al faro', ['faroD', 20, 8]],
+    [/^(Esamina le tre aste|Togli gli arpioni)/, () => primo(['arp1', 'arp2', 'arp3'].map(k => [() => !F(k), k]), 'balenaD')], ['Il paese festeggia', ['treluciD', 'marfa']], ['Dieci minuti', ['naveD', 'fiocco']],
+  ],
+  corone: [['Entra nell\'Archivio', ['archivioE']], ['Scendi nella botola', ['archivioE', 'botolaE']], ['Sali la scala', ['cisternaE', 'scalaE']], ['Guarda dietro il trono', ['tronoE', 'tronoP']], ['Parla con il Cancelliere', m => m === 'cicognaE' ? null : ['tronoE', 'cancE']]],
+  torneo: [
+    ['Trova due compagni', () => ['piazzaJ', S.roster.osvaldo ? 'dodo' : 'osvaldo']], ['Entrate nell\'arena', arena], [/tenda/, tenda], ['Una lama che canta', ['armeriaJ']], ['Scendete sotto l\'arena', ['sottoJ', 'molaJ']],
+  ],
+  mostro: [['Hai abbastanza appunti', lavagna], ['Torna alla scuola', lavagna], ['Sali nel bosco', ['tanaY']]],
+  fantasmi: [['Scegli un caso', bacheca], ['Torna in ufficio o', bacheca], ['Torna in ufficio, dalla scrivania', ['ufficioR', 'scrivaniaR']], [/casa Musetta/, ['casaR']], [/casa Bombarda/, ['soffittaR']], [/il cimitero, in fondo/, ['cimiteroR']]],
+  ricordi: [[/letto di prova/, letto], [/^(In bottega|Riposati, poi torna in bottega)/, ['bottegaW']], ['Vai alla Casa Lete', ['viaW', 37, 12]]],
+  dopo1: [
+    ['C\'è qualcosa nella rete', ['ponteX', 'reteX']], [/^(Porta Dora|Attraversa la passerella)/, m => m === 'ansaX' && !F('chiusa') ? ['ansaX', 'bilanciaX'] : ['moloX']], [/^(Bussa alla barca|Porta i cucchiai)/, ['barcaX']],
+  ],
+  dopo2: [['Manda il cambio della guardia', m => S.flags.cose?.ordine === 'B' ? corda(m) : m === 'spondaH' ? [m, 'catenaH'] : corda(m)], [/con la corda/, corda], ['Le catene sono giù', m => [m === 'dirittaH' ? m : 'spondaH', 'catenaH']]],
+  dopo4: [['Vai alla tenda', ['castelloTn', 'tendaTn']]],
+  dopo5: [['Tutti hanno un posto', () => ['pianaAp', S.party.includes('brando') ? 'pentolaAp' : 'brando']], ['Il freddo sale', () => primo(['ponte', 'bosco', 'campo'].map(k => [() => !F('fr_' + k), 'crepa_' + k]), 'pianaAp')]],
+  giallo: [['Riunisci tutti', ['salaGi', 'tavolataGi']]],
+  recita: [[/non c'è più tempo/, m => m === 'corteSp' ? null : ['quinteSp', 'celsoSp']]],
+  coperto: [['Segui le orme', () => F('ormeCu') ? null : ['boscoCu', 'ormeCu']], ['Finisci il registro', () => ['trattCu', Object.keys(S.flags.regCu || {}).length < 4 ? 'bancoRCu' : 'lumeCu']], ['Manca poco', ['trattCu', 'lumeCu']]],
+};
+
+// Passaggi delle storie che non sono uscite, né porte col nome della mappa: [da, a, x e y (o id della cosa da toccare), da quale fatto]
+export const PASSI2 = [['altarivaZ', 'covoZ', [6, 25], 'covo'], ['stivaD', 'naveD', 'su'], ['naveD', 'stivaD', 'botola'], ['armeriaJ', 'sottoJ', 'botolaJ'], ['sottoJ', 'armeriaJ', 'suJ']];
