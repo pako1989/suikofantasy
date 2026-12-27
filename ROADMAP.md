@@ -5,9 +5,7 @@ Senza spoiler. Una versione alla volta, piccola e provata. Criterio: il gioco de
 ## Prossime versioni, in ordine
 
 1. **Il mondo dopo**, seguito della storia principale scelto dall'autore: un capitolo per versione, ognuno giocabile da solo. Ogni capitolo ha una novità nella struttura, almeno un colpo di scena e un finale in sospeso. Pubblicati i primi due; tocca al terzo.
-2. **Pulizia dei file inutilizzati**: il sito è su GitHub Pages, e l'app è installata sul telefono dell'autore.
-3. **App installata**: controllare avvio senza rete, aggiornamenti e icone.
-4. **Una nuova storia a parte**, di genere diverso dalle altre.
+2. **Una nuova storia a parte**, di genere diverso dalle altre.
 
 Per i punti chiesti dall'autore si prende spunto dai JRPG più noti (incarichi in bacheca, voci del diario da completare, scontri con obiettivi), adattando le idee al gioco senza copiarle.
 
@@ -45,3 +43,4 @@ Scegliere la prima voce aperta, farla, giocarla e guardarla su schermo da telefo
 - 0.43.0: tre incarichi facoltativi nei capitoli 4 e 5, che non ne avevano.
 - 0.44.0: Il mondo dopo, capitolo 1. Protagonisti con abiti e accessori nuovi.
 - 0.45.0: Il mondo dopo, capitolo 2, con due gruppi da guidare e cinque ritratti dell'autore. Corsivo nei dialoghi.
+- 0.45.1: app installata. Si apre senza rete già dopo la prima visita, gli aggiornamenti non perdono più immagini e musiche, e dalle Opzioni si può scaricare tutto. I file che il gioco non usa restano: servono ad AI Studio.
