@@ -301,3 +301,9 @@ Prima: 100 partite per misura. Dopo: 80. L'oscillazione è di qualche punto, qui
 **Che cosa si è fatto**: passanti che camminano in quattro luoghi della storia principale e tredici scenette fra due di loro, coi fumetti, che cambiano con la storia. Non bloccano il passo e non fermano il gioco. Prova nuova `test/folla.cjs`: posti raggiungibili, nessun doppione, nessuno dentro i muri, ogni battuta sentita una volta sola, aggiornamento più lungo sotto i 10 millesimi sulla macchina di prova.
 
 **Limiti**: non cambiano con l'ora, perché le città hanno una luce sola. Fluidità non misurata su un telefono vero.
+
+## 0.91.0: momenti dei capi
+
+**Che cosa si è fatto**: ingresso con nome e volto, crepa di luce quando la guardia si spezza, caduta al buio. Le regole non cambiano. Prova nuova `test/capi.cjs`: tre capi su tre misure di schermo, uno con le animazioni spente, i nomi di tutti i 58 capi su uno schermo stretto.
+
+**Limiti**: la durata è stata scelta a occhio; va sentita giocando su un telefono vero.
