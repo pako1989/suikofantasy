@@ -90,7 +90,8 @@ Scegliere la prima voce aperta, farla, giocarla e guardarla su schermo da telefo
 - 0.89.0: due scene riviste nuove (capitoli 4 e 5), ultima apertura anime.
 - 0.90.0: gente per strada, passanti e scenette in quattro luoghi.
 - 0.91.0: ingresso, guardia spezzata e caduta dei capi.
-- Poi, in quest'ordine: interfaccia e comodità (chieste dall'autore), una storia nuova scelta dall'autore, lettere fra compagni.
+- 0.92.0: copertine, generi e filtri in «Altre storie», acquisti a cinque, suggerimenti che spariscono.
+- Poi, in quest'ordine: una storia nuova scelta dall'autore, lettere fra compagni.
 
 ## Piano dell'autore (27 dicembre 2026)
 

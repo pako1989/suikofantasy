@@ -1,10 +1,11 @@
 // Le schermate dei salvataggi e delle storie: Carica partita e Altre storie nel titolo, Salva nel menu di gioco. Qui niente trama.
 import { S, peek, save, elimina, copia, alSicuro, capitolo, chiave, VERSION, POSTI, DEL_GIOCO, CAPITOLI } from './state.js';
-import { STORIE, storia, finita, finiVisti, riuscita } from './data/storie.js';
+import { STORIE, GENERI, storia, finita, finiVisti, riuscita } from './data/storie.js';
+import { ILLUSTRAZIONI } from './data/illustrazioni.js';
 import { CHARS } from './data/chars.js';
 import { MAPS } from './data/maps.js';
 import { LOOKS } from './data/looks.js';
-import { miniatura } from './art/portraits.js';
+import { miniatura, portraitURL } from './art/portraits.js';
 import { ui, el, esc } from './ui.js';
 import { Audio } from './audio.js';
 const PRINCIPALE = 'Il Centesimo Rintocco', TUTTI = [...DEL_GIOCO, ...POSTI, ...CAPITOLI];
@@ -73,11 +74,14 @@ export async function ricomincia(id) {
 }
 // Titolo, «Altre storie». o: { vai(chiave), comincia(id), salvataggi(id) }
 export function altreStorie(main, o) {
-  el('p', 'full nota', 'Storie più brevi, ognuna con i suoi salvataggi: la partita principale non si tocca.', main);
+  el('p', 'full nota', 'Ognuna ha i suoi salvataggi e si gioca anche senza conoscere il gioco. Solo quelle segnate «Trama» parlano della storia principale.', main);
+  const filtri = el('div', 'schede full', '', main), L = [];
   for (const s of STORIE) {
-    const si = s.aperta(), u = si && ultimo(s.id), n = si && presenti(s.id).length, c = el('div', 'win salva storia' + (si ? '' : ' chiusa'), `<header><h3>${esc(s.nome)}</h3><small>${!si ? 'Chiusa' : u ? 'In corso' : finita(s.id) ? 'Finita' : 'Nuova'}</small></header><p>${si ? esc(s.d) : s.chiusa || 'Racconta cose che il gioco vuole dirti per primo. Si apre da sola quando arrivi a un finale, uno qualsiasi.'}</p>`, main); if (!si) continue;
+    const si = s.aperta(), u = si && ultimo(s.id), n = si && presenti(s.id).length, c = el('div', 'win salva storia' + (si ? '' : ' chiusa'), `<div class="testa">${si ? `<img alt="" loading="lazy" src="${ILLUSTRAZIONI['a_' + s.id] ? `quadri/c_${s.id}.webp` : portraitURL(s.eroe, 'n')}">` : ''}<div><header><h3>${esc(s.nome)}</h3><small>${!si ? 'Chiusa' : u ? 'In corso' : finita(s.id) ? 'Finita' : 'Nuova'}</small></header><small class="gen">${GENERI[s.genere][0]}</small><p>${si ? esc(s.d) : s.chiusa || 'Racconta cose che il gioco vuole dirti per primo. Si apre da sola quando arrivi a un finale, uno qualsiasi.'}</p></div></div>`, main); L.push([c, s.genere, u ? 'corso' : si && !finita(s.id) ? 'nuova' : '']); if (!si) continue;
     if (finita(s.id) && s.fini) { const F = finiVisti(s.id), k = F.filter(Boolean).length; el('p', 'fini', `<b>Finali visti: ${k || 'almeno 1'} su ${F.length}</b>${F.map(t => t ? `<span>${esc(t)}</span>` : '<span class="no">Da scoprire</span>').join('')}`, c); }
     if (finita(s.id) && s.impresa) el('p', 'fini', `<b>Impresa</b><span${riuscita(s.id) ? '' : ' class="no"'}>${riuscita(s.id) ? esc(s.impresa) : 'Si può finire ancora meglio'}</span>`, c);
     if (u) el('p', 'ob', `${esc(dove(u.d))} · ${ore(u.d.time)}${u.d.obj ? '<br>' + esc(u.d.obj) : ''}`, c); const r = el('div', 'row', '', c); if (u) tasto('Continua', () => o.vai(u.k), r, 'pri'); tasto(u || finita(s.id) ? 'Ricomincia' : 'Comincia', async () => { if (await ricomincia(s.id)) o.comincia(s.id); }, r, u ? '' : 'pri'); if (n) tasto('Salvataggi', () => o.salvataggi(s.id), r);
   }
+  const mostra = k => { for (const [c, ...q] of L) c.hidden = !!k && !q.includes(k); main.scrollTop = 0; }, V = [['Tutte', ''], ...['corso', 'nuova'].filter(k => L.some(q => q[2] === k) && L.some(q => q[2] !== k)).map(k => [k === 'corso' ? 'In corso' : 'Da scoprire', k]), ...Object.entries(GENERI).map(([k, n]) => [n[1], k])];
+  const T = V.map(([n, k]) => { const b = el('button', k ? '' : 'on', n, filtri); b.setAttribute('aria-pressed', !k); b.onclick = () => { Audio.sfx('ok'); T.forEach(q => { q.classList.toggle('on', q === b); q.setAttribute('aria-pressed', q === b); }); mostra(k); }; return b; });
 }

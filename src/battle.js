@@ -20,6 +20,8 @@ import { ELEMC, entra, spezza, cade } from './capi.js';
 const OX = 3.5, OY = 5; const cx = (u, x = u.x) => (OX + x + (u.big ? 1 : .5)) * T, cy = (u, y = u.y) => (OY + y + (u.big ? 1.9 : .82)) * T;
 // Quanto si avvicina la visuale quando si sceglie «Vicina»
 const VICINA = 1.4;
+// Dopo quanti turni il suggerimento su come muoversi non serve più (opts.mosse li conta)
+const SPIEGA = 12;
 // Le due battute dopo lo scontro: «chi umore| testo»
 const battuta = r => { const [, chi, um, x] = r.match(/^(\w+) (\w)\| (.*)$/); return `<p class="batt"><img alt="" src="${portraitURL(chi, um)}"><span><b>${esc(STORY.names[chi] || CHARS[chi].name)}</b>${esc(x)}</span></p>`; };
 export class Battle {
@@ -108,13 +110,13 @@ export class Battle {
   // --- comandi del giocatore ---
   command(u) {
     const deb = v => v.weak ? ` · debole a <span style="color:${ELEM[v.weak][1]}">${ELEM[v.weak][0]}</span>` : '', nota = v => v.nota ? `<br><small>${v.nota}</small>` : '';
-    const c = this.core, start = { x: u.x, y: u.y }; let moved = false, mode = null, sel = null, res; const p = new Promise(r => res = r); const done = a => { this.cede = null; this.dC.classList.add('hide'); this.dL.classList.add('hide'); this.onTap = null; this.insegne(); this.back = null; this.info(''); this.cells = []; this.mark = null; Input.onMenu = this.g.menuFn; Input.onOk = this.g.okFn; res(a); };
+    const c = this.core, start = { x: u.x, y: u.y }; let moved = false, mode = null, sel = null, visto = 0, res; const p = new Promise(r => res = r); const done = a => { this.cede = null; this.dC.classList.add('hide'); this.dL.classList.add('hide'); this.onTap = null; this.insegne(); this.back = null; this.info(''); this.cells = []; this.mark = null; Input.onMenu = this.g.menuFn; Input.onOk = this.g.okFn; res(a); };
     const B = (t, f, cls = '', dis) => { const b = el('button', 'win ' + cls, t, this.dC); b.disabled = !!dis; b.onclick = () => { Audio.sfx('ok'); f(); }; return b; };
     this.cede = () => { if (moved) { u.x = start.x; u.y = start.y; u.v.x = cx(u); u.v.y = cy(u); moved = false; } done(c.ai(u)); };
     const reach = () => moved ? [] : [...c.reach(u).values()];
     const root = () => { mode = null; sel = null; this.mark = null; this.back = null; this.dL.classList.add('hide'); this.dC.classList.remove('hide'); this.dC.innerHTML = ''; const foes = c.alive(1).filter(v => c.spot(u, v, u.rng, moved)); this.cells = [...reach().map(q => ({ x: q.x, y: q.y, c: [.35, .65, 1], a: .26 })), ...foes.map(v => ({ x: v.x, y: v.y, big: v.big, c: [1, .35, .3], a: .4 }))];
       B('Attacca', () => pickBasic(), 'k', !foes.length); const te = u.sk.filter(k => SKILLS[k].kind === 'tec'), ar = u.sk.filter(k => SKILLS[k].kind === 'arte'), co = c.combos(u); if (u.ps >= 100) B('Risonanza', () => pickSkill(u.ris), 'k'); if (te.length) B('Tecniche', () => list(te)); if (ar.length) B('Arti', () => list(ar)); if (co.length) B('Combo', () => listCombo(co), co.some(x => x.ok) ? 'k' : ''); B('Oggetti', () => listItems()); B('Difendi', () => done({ k: 'def' })); if (!moved && c.puoCambiare(u)) B('Cambia', () => listCambio()); if (moved) B('Annulla passo', () => { u.x = start.x; u.y = start.y; u.v.x = cx(u); u.v.y = cy(u); moved = false; root(); }); if (!this.f.noflee && !this.o.story) B('Fuga', () => done({ k: 'flee' }));
-      this.info(moved ? 'Scegli un\'azione' : 'Tocca una casella azzurra per muoverti o un nemico per attaccare'); };
+      if (!moved && !visto) { visto = 1; if ((opts.mosse || 0) < SPIEGA) { opts.mosse = (opts.mosse || 0) + 1; saveOpts(); } else visto = 2; } this.info(visto === 2 ? '' : moved ? 'Scegli un\'azione' : 'Tocca una casella azzurra per muoverti o un nemico per attaccare'); };
     const target = (o) => { mode = o; sel = null; this.dL.classList.add('hide'); this.dC.innerHTML = ''; this.dC.classList.remove('hide'); B('Indietro', root); this.back = root; this.cells = o.valid.map(v => ({ x: v.x, y: v.y, big: v.big, c: o.ally ? [.35, 1, .55] : [1, .35, .3], a: .45 })); this.info(o.hint); if (o.valid[0]) select(o.valid[0]); };
     const select = v => { const o = mode; sel = v; this.pan = 0; this.mark = { v, area: o.area || 0, ally: o.ally }; this.dC.innerHTML = ''; B('Indietro', root); B(o.ok || 'Conferma', () => fire(), 'k'); if (o.valid.length > 1) B('Altro bersaglio', () => select(o.valid[(o.valid.indexOf(sel) + 1) % o.valid.length])); this.info(o.desc(v)); };
     const fire = () => { if (!sel) return; const a = mode.act(sel); if (moved) a.to = null; done(a); };
