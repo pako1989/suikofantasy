@@ -40,7 +40,7 @@ Object.assign(PALCHI34, {
   dopo: pal({ map: 'vettaCb', env: 'giorno', x: 14.4, y: 11.8, dir: 'right', cam: [16, 10], cast: [['gaspareCb', 12, 12.6, 'right'], ['pilarCb', 12.8, 10.4, 'right'], ['nuccioCb', 15.6, 13, 'up'], ['ubaldoCb', 11.6, 14.2, 'right'], ['oriaCb', 17, 11, 'left'], ['falkCb', 19, 12, 'left'], ['sestiliaCb', 18.8, 9.6, 'left']] }),
   finUfficio: pal({ map: 'ufficioCb', x: 8.6, y: 6.6, dir: 'right', cam: [9.6, 7], cast: [['lelioCb', 10.8, 6.6, 'left'], ['falkCb', 7, 10.4, 'right'], ['oriaCb', 12.4, 10.4, 'left']] }),
   finMacchia: pal({ map: 'ufficioCb', x: 4.4, y: 8.8, dir: 'up', cam: [9, 7.4], cast: [['lelioCb', 14.4, 8.8, 'up'], ['copistaCb', 6.8, 9, 'left']] }),
-  finPera: pal({ map: V, x: 19, y: 18, dir: 'right', cam: [20.4, 16], cast: [['oriaCb', 22.4, 17.2, 'left'], ['falkCb', 23.4, 19, 'left'], ['nuccioCb', 20.6, 16.4, 'down'], ['pilarCb', 17.4, 17, 'right'], ['gaspareCb', 17.2, 19, 'right'], ['ubaldoCb', 23.6, 15.8, 'left']] }),
+  finPera: pal({ map: V, x: 19, y: 18, dir: 'right', cam: [20.4, 16], cast: [['oriaCb', 22.4, 17.2, 'left'], ['falkCb', 23.4, 19, 'left'], ['nuccioCb', 20.6, 16.4, 'down'], ['pilarCb', 17.4, 17, 'right'], ['gaspareCb', 17.2, 19, 'right'], ['ubaldoCb', 22.4, 15, 'down']] }),
 });
 
 // Esegue una scena, poi rimette il gruppo in un punto da cui si gioca. dopo: [mappa, x, y, direzione]
