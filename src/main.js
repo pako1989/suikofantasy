@@ -46,6 +46,7 @@ import './data/incarichi7.js';
 import './data/incarichi8.js';
 import './data/tracce.js';
 import './data/obiettivi.js';
+import './data/postina.js';
 import './data/case2.js';
 import './data/pesca.js';
 import './data/pagine.js';

@@ -1,5 +1,6 @@
 // Capitolo 5: La centesima campana. ATTENZIONE: contiene il finale del gioco, tutti e quattro.
 // Come story4.js: qui testi, scelte, scontri e conseguenze. Posizioni e inneschi stanno in scene5.js. I finali sono in finali.js.
+import { dichiara } from './cuore.js';
 import { S } from '../state.js';
 import { STORY, D, F, set, turns, dentro } from './story.js';
 import { CHARS } from './chars.js';
@@ -331,7 +332,7 @@ async function vigilia(C) {
     | La lanterna gira piano, senza vento.`);
   const r = await C.choose('Ione aspetta. Non piange. È questo che fa paura.', ['«Allora la inventiamo.»', '«Che canzone suonava, l\'organetto?»', 'Darle il gesso di Lina']); set('vigiliaIone', r);
   await D(C, [`ione n| Una terza?\naren n| Sai quante volte mi hanno detto che non c'era una strada? È il mio mestiere. Le mappe le faccio dopo.\nione f| È una risposta molto stupida.\naren n| Lo so.\nione f| Non me l'avevi mai data.`, `| Lei ci pensa. Poi canticchia. Tre note che salgono, due che scendono. L'ultima resta su.\naren s| È la ninna nanna.\nione s| Sì. Era... un valzer. All'inizio era un valzer.\n| Aren le tende una mano. Sul ponte, tra due eserciti fermi, ballano piano per non svegliare nessuno. Lui non le pesta il piede. Quasi.`, `@pose ione sit\n| Ione guarda il gesso. Poi si inginocchia e sulla pietra del ponte disegna un quadratino. Lo colora con cura fino agli angoli.\nione n| Domani.\n| Ne disegna un altro. E un altro. Va avanti finché il gesso non è un granello. Non la ferma nessuno.\nione f| Ecco. Adesso siamo in ritardo di un sacco di giorni. Dobbiamo proprio farli.`][r]);
-  C.pose('ione', null); set('vigilia'); C.heal(); C.obj('La torre è aperta. Quando sei pronto, entra'); C.save();
+  await dichiara(C); C.pose('ione', null); set('vigilia'); C.heal(); C.obj('La torre è aperta. Quando sei pronto, entra'); C.save();
 }
 // ---------------------------------------------------------------- 5. La scala dei fili
 const PEGNI = [

@@ -38,3 +38,18 @@ Un resoconto per ogni fase del piano del 27 dicembre 2026. Senza spoiler.
 **Salvataggi**: compatibili; i conti partono da zero alla prima vittoria.
 
 **Limiti**: gli scontri con obiettivo sono stati giocati dal computer, non da una persona.
+
+## Fasi 5 e 6: il filo sentimentale, un mistero nel mondo (0.70.0)
+
+**Fatto**
+- Un sentimento della storia principale può sbocciare ed essere detto chiaramente, se tre scelte già esistenti lo hanno preparato (ne bastano due). Resta possibile non ricambiare. Un secondo legame, fra due compagni, nasce dagli scontri affrontati insieme.
+- Due finali se ne ricordano con poche righe in più. Nessun finale cambia.
+- Un mistero facoltativo in sette posti: si trova, si legge, si riconosce. Sbagliare non costa niente. Gli aiuti crescono a richiesta, e chi cammina con il gruppo può accorgersi della prossima cosa da trovare.
+
+**File**: `src/data/cuore.js`, `src/data/postina.js` (nuovi); righe aggiunte in `src/data/story5.js`, `src/data/finali.js`, `src/diario.js`.
+
+**Prove**: `test/cuore.cjs` (64 combinazioni di scelte, tutte le risposte) e `test/mistero.cjs` (ogni cosa raggiunta a piedi in tre momenti della storia, compagni assenti, errori e aiuti toccando i pulsanti).
+
+**Salvataggi**: compatibili. Nelle partite vecchie valgono le scelte già registrate.
+
+**Limiti**: «Il mondo dopo» non sa ancora di questo sentimento.
