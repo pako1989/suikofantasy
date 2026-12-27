@@ -21,6 +21,7 @@ import { INDIZI, meta1 } from './data/story23.js';
 import { pub as pubSp, indizi as indiziSp, MACCHINE as MACCHINESP, INDIZI as INDIZISP } from './data/story26.js';
 import { GUSTI as GUSTISP, PIENO } from './platea.js';
 import { PAGINE as PAGINECU, GENTE27, visto as vistoCu, scritto as scrittoCu, dispensa as dispensaCu, nomeCosa as nomeCu } from './data/story27.js';
+import { ora as oraTe, ORE28, COSE28, POSTI28, STATI as STATITE, visto as vistoTe, LISTA as LISTATE, perche as percheTe, quanti28 } from './data/story28.js';
 import { giro as giroPo, date as datePo, DATE as DATEPO, TAPPE as TAPPEPO, ORE as OREPO, CALDO as CALDOPO, GIORNI as GIORNIPO } from './data/story25.js';
 import { ORDINE, NOMIP, LUOGHI, bene, contenti, dove as dove5 } from './data/story24.js';
 import { CHARS } from './data/chars.js';
@@ -88,6 +89,11 @@ const PAGINE = {
     if (!S.flags.arrivataCu) return; const K = Object.keys(PAGINECU).filter(vistoCu);
     carta('Il registro della zia', (voci(K.map(k => [PAGINECU[k][0], `${PAGINECU[k][1]} Chi è? ${scrittoCu(k) ? GENTE27[scrittoCu(k)] : 'Non lo so ancora.'}`])) || '<p>La colonna «Chi è?» è vuota.</p>') + '<p style="opacity:.7">Si scrive al bancone della trattoria. Chi ha tutti i nomi giusti avrà una risposta in più, l\'ultima notte.</p>');
     carta('In dispensa', `<p>${esc(dispensaCu().map(nomeCu).join(', '))}.</p><p style="opacity:.7">Ogni cliente ha una cosa che conta per lui: senza quella il piatto è solo buono. Di solito, di giorno, qualcuno ne parla.</p>`);
+  },
+  testimone(carta) {
+    const h = oraTe(), K = Object.keys(COSE28); if (h === 4) carta('Stamattina, alle cinque', voci(K.filter(k => vistoTe(4, k)).map(k => [COSE28[k].N, `Era ${POSTI28[STATITE[4][k]]}.`])) || '<p>Ancora niente. Bisogna guardarsi intorno.</p>');
+    if (h < 4) { const d = h + 1; carta(`Com'era dopo, al${ORE28[d].replace(' del mattino', '')}`, voci(K.map(k => { let q = d; while (q < 4 && !vistoTe(q, k)) q++; return [COSE28[k].N, q === d ? `Era ${POSTI28[STATITE[d][k]]}.` : `Non ci ho fatto caso.${vistoTe(q, k) ? ` ${q === 4 ? 'Stamattina' : 'Al' + ORE28[q]} era ${POSTI28[STATITE[q][k]]}.` : ''}`]; })) + '<p style="opacity:.7">Dalia si ricorda dov\'era una cosa solo se, a quell\'ora, l\'ha guardata o presa in mano. Conviene fare un giro prima di spostare tutto: servirà per l\'ora prima.</p>'); }
+    const L = LISTATE.filter(l => percheTe(l[0])); if (h < 4 || h === 5) carta(`I perché: ${quanti28()} su ${LISTATE.length}`, (voci(L.map(l => [l[1], l[2]])) || '<p>Ancora nessuno.</p>') + '<p style="opacity:.7">Alcuni arrivano da soli. Altri solo parlando con le persone, all\'ora giusta. Chi li trova tutti avrà una risposta in più.</p>');
   },
   recita(carta) {
     if (!S.flags.recitaSp) return; const q = pubSp(), K = indiziSp(), M = Object.entries(MACCHINESP);

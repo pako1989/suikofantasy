@@ -64,3 +64,4 @@ Scegliere la prima voce aperta, farla, giocarla e guardarla su schermo da telefo
 - 0.58.1: capi delle storie a parte rimisurati: più abbordabili i cinque troppo duri, più impegnativi i cinque che a Difficile non impensierivano.
 - 0.59.0: un terzo incarico facoltativo nel capitolo 3, con un rompicapo nuovo: disegnare tutto in un tratto solo, senza staccare il dito.
 - 0.60.0: un terzo incarico facoltativo nel capitolo 4, con un rompicapo nuovo: girare degli specchi per portare un raggio di sole dove serve.
+- 0.61.0: La testimone non ricorda niente, storia nuova che si gioca all'indietro: prima il mattino, poi la notte due ore alla volta, e tutto deve tornare.
