@@ -76,6 +76,7 @@ Scegliere la prima voce aperta, farla, giocarla e guardarla su schermo da telefo
 - 0.68.0: compagni che ricordano le scelte (al falò e lungo la strada) e incarichi che lasciano traccia. Fatto.
 - 0.75.0 e 0.76.0: due storie nuove, «Il paese che dimentica» e «Traslochi celesti». Fatto.
 - 0.77.0: chi aveva affidato un incarico rimasto a metà si rivede più avanti. Fatto.
+- 0.78.0: altre quattro aperture anime, ombra di contatto nel mondo in 3D, lampi di luce regolabili. Fatto.
 
 ## Piano dell'autore (27 dicembre 2026)
 

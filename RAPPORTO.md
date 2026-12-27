@@ -149,3 +149,13 @@ Le otto fasi sono concluse, dalla 0.68.0 alla 0.72.0. Ogni versione è stata uni
 **Salvataggi**: compatibili, valgono anche per le partite già iniziate.
 
 **Limiti**: gli incarichi del capitolo 5 non hanno un seguito, perché dopo non c'è più un luogo in cui ritrovarsi; quelli mai accettati restano senza conseguenze.
+
+## Aperture, ombre e lampi (0.78.0)
+
+- Quattro aperture in stile anime: Sette giorni a Borgo Sale, Il torneo delle lame spuntate, Il mostro di Nives, La banda dei fantasmi. In tutto sono nove; le altre arrivano a gruppi, e fino ad allora resta il quadro a pixel.
+- Mondo in 3D: ombra di contatto alla base di case, pareti e arredi, calcolata nel materiale già esistente, senza passaggi di disegno in più.
+- Opzione «Lampi di luce» (Sì, Ridotti, No) e un intervallo minimo fra due lampi. Chi aveva spento le scosse ritrova i lampi ridotti come prima.
+
+**Prove**: `test/racconti.cjs` e `test/aperture.cjs` (immagini e carrellate), `test/prepara.cjs` (nessun programma grafico nuovo entrando nelle mappe), `test/visuale.cjs` (lampi), più la suite completa.
+
+**Limiti**: la fluidità dell'ombra di contatto non è stata misurata su un telefono vero.
