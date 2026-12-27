@@ -41,7 +41,7 @@ Object.assign(FIGHTS, {
   paneW: { arena: 'sognoAW', lieve: .85, foes: [['quiW', 6, 1], ['quiW', 7, 3], ['quiW', 6, 5]], noflee: 1 },
   scuolaW: { arena: 'sognoBW', lieve: .88, foes: [['quiW', 6, 1], ['graW', 7, 3], ['quiW', 6, 5]], noflee: 1, meta: { k: 'resisti', titolo: 'Fino alla campanella', turni: 11, almeno: 3, arrivi: [['quiW', 8, 1], ['quiW', 8, 4]], spiega: 'Mancano cinque minuti alla fine dell\'ora, e i banchi vuoti continuano ad alzarsi. Basta che <b>qualcuno resti in piedi</b> fino alla campanella.' } },
   filoW: { arena: 'sognoCW', lieve: .9, foes: [['quiW', 6, 1], ['quiW', 6, 5], ['graW', 7, 3]], noflee: 1, meta: { k: 'proteggi', titolo: 'Proteggi Berenice', chi: 'bereniceW', nome: 'Berenice', x: 0, y: 1, pv: .75, perso: 'Berenice si è addormentata del tutto.', spiega: 'Le Quieti vogliono riaddormentare Berenice, e <b>non deve cadere</b>. Chi si difende accanto a lei la ripara. Le cure funzionano anche su di lei.' } },
-  quieteW: { arena: 'sognoDW', foes: [['quieteW', 6, 3]], music: 'boss', noflee: 1, fasi: [
+  quieteW: { arena: 'sognoDW', lieve: 1.13, clemente: 1.07, foes: [['quieteW', 6, 3]], music: 'boss', noflee: 1, fasi: [
     { at: .66, sfx: 'wind', dice: [['osmano', 'È morbida. Ho sonno. Tilla, io ho *sonno*.'], ['tilla', 'Proprio adesso?!'], ['quinto', 'Signor Osmano! La visuale! Mi serve la visuale!']], foes: [['quiW', 8, 1]] },
     { at: .33, sfx: 'quake', dice: [['quinto', 'Di qui non si passa. È un ordine.'], ['tilla', 'Quinto... tossisce ancora. La sento.'], ['quinto', 'Allora siamo in tempo, mia signora.']], sk: [['biancoW', .3], ['lenzuolaW', .28], ['abbraccioW', .2]] }] },
 });

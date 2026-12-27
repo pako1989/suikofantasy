@@ -38,7 +38,7 @@ Object.assign(ENEMIES, {
   colpoPo: E({ name: 'Il Rintocco del Corno', spr: 'colpoPo', big: 1, boss: 1, gd: 7, lv: 11, pv: 1850, atk: 52, dif: 26, mag: 48, res: 24, vel: 14, rng: 2, xp: 700, gold: 0, sk: [['colpoPo', .3], ['travePo', .3]], weak: 'vento', nota: 'Tre colpi, e poi silenzio. Da trent\'anni aspetta che qualcuno risponda.' }),
 });
 Object.assign(FIGHTS, {
-  lupiPo: { arena: 'nevePo', foes: [['lupoPo', 6, 1], ['lupoPo', 7, 4]], noflee: 1 },
+  lupiPo: { arena: 'nevePo', clemente: .92, foes: [['lupoPo', 6, 1], ['lupoPo', 7, 4]], noflee: 1 },
   notturnoPo: { arena: 'nevePo', foes: [['lupoPo', 6, 2], ['ladraPo', 7, 4]], noflee: 1 },
   gazzePo: { arena: 'nevePo', foes: [['ladraPo', 6, 1], ['ladraPo', 5, 3, { name: 'Gazza con la Lettera', scappa: 1, sk: [], mov: 2, pv: 150 }], ['ladraPo', 6, 5]], noflee: 1, music: 'lama', meta: { k: 'ferma', titolo: 'Riprendi la lettera', turni: 10, perso: 'La gazza ha raggiunto il nido. Poi ha letto l\'indirizzo, e l\'ha riportata indietro offesa.', spiega: 'Una gazza <b>ha rubato una lettera</b> e scappa verso il nido. Conta solo lei: fermala prima che finiscano i vostri turni.' } },
   valangaPo: { arena: 'passoPo', foes: [['manoPo', 6, 1], ['manoPo', 6, 5]], noflee: 1, music: 'boss', meta: { k: 'resisti', titolo: 'Il passo', turni: 12, almeno: 2, arrivi: [['manoPo', 8, 3], ['manoPo', 8, 2], ['manoPo', 8, 4]], perso: 'La neve vi ha riportati indietro di cento passi. Fermino ha detto una parola che nel regolamento non c\'è.', spiega: 'La neve scende, e <b>non finisce</b>. Basta che qualcuno resti in piedi finché il conto dei vostri turni arriva a zero.' } },
@@ -47,4 +47,4 @@ Object.assign(FIGHTS, {
     { at: .28, sfx: 'quake', dice: [['ferminoPo', 'Sono qui! Mi sentite? Sono *qui*!']], sk: [['buioPo', .3], ['colpoPo', .25], ['travePo', .25]] }] },
 });
 // In due, senza Smilza, il capo è un po' più piccolo
-FIGHTS.colpoDuePo = { ...FIGHTS.colpoPo, clemente: .78, foes: [['colpoPo', 6, 3, { pv: 1450, atk: 45, mag: 41 }]] };
+FIGHTS.colpoDuePo = { ...FIGHTS.colpoPo, lieve: .75, clemente: .88, foes: [['colpoPo', 6, 3, { pv: 1450, atk: 45, mag: 41 }]] };
