@@ -68,3 +68,6 @@ Scegliere la prima voce aperta, farla, giocarla e guardarla su schermo da telefo
 - 0.62.0: un terzo incarico facoltativo nel capitolo 2, con un rompicapo nuovo: far uscire una barca da un canale pieno di barche.
 - 0.63.0: barra del menu in basso con le icone, vicino al pollice, e scheda di chi combatte tenendo premuto.
 - 0.64.0: La carovana, storia nuova: un viaggio con l'acqua contata, tre posti e troppe persone che vogliono partire. Negli scontri arrivano le spinte e il campo che si allaga.
+- 0.65.0: cambio di personaggio durante lo scontro, perle da legare alle armi, spinte e acqua che sale in alcuni scontri. Fatto.
+- 0.66.0: echi per chi rigioca (Nuova partita +): il gioco ricorda le scelte della partita precedente.
+- Poi: aperture illustrate per le altre storie, «Due fratelli, due bandiere» (con un campo di battaglia più grande in uno scontro), «Il paese che dimentica».

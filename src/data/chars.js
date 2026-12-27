@@ -34,7 +34,7 @@ export const SKILLS = {
   ghiaccio: { name: 'Lancia di Brina', kind: 'arte', pe: 13, pow: 1.7, range: 5, el: 'acqua', fx: 'ice', d: 'Ghiaccio su un nemico solo.' },
   riparo: { name: 'Fasciatura Rigida', kind: 'arte', pe: 12, range: 5, target: 'ally', buff: 'scudo', cast: 8, fx: 'buff', d: 'Aumenta la difesa di un compagno.' },
   prontuario: { name: 'Prontuario d\'Emergenza', kind: 'ris', target: 'allies', healPct: .65, revive: 1, fx: 'heal', d: 'Cura tutti e rialza chi è a terra.' },
-  spazzata: { name: 'Spazzata', kind: 'tec', ps: 30, pow: 1.3, range: 1, area: 1, fx: 'smash', d: 'Il martello travolge i nemici vicini tra loro.' },
+  spazzata: { name: 'Spazzata', kind: 'tec', ps: 30, pow: 1.3, range: 1, area: 1, spinge: 1, fx: 'smash', d: 'Il martello travolge i nemici vicini tra loro e li spinge indietro di una casella: se sbattono, si fanno male.' },
   provoca: { name: 'Vieni qui', kind: 'tec', ps: 20, target: 'self', area: 0, buff: 'scudo', taunt: 1, fx: 'buff', d: 'Attira i nemici e si prepara a incassare.' },
   terremoto: { name: 'Crepa', kind: 'tec', ps: 45, pow: 1.7, range: 3, area: 1, el: 'terra', delay: 20, fx: 'smash', d: 'Spacca il terreno e ritarda chi ci sta sopra.' },
   conto: { name: 'Conto Saldato', kind: 'ris', pow: 5, range: 2, el: 'terra', fx: 'smash', d: 'Un colpo solo. Di solito basta.' },

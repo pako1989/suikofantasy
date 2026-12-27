@@ -15,8 +15,16 @@ export function stats(id) {
   const c = CHARS[id], m = S.roster[id], o = {}; for (const k in c.st) o[k] = Math.floor(c.st[k][0] + c.st[k][1] * (m.lv - 1));
   o.atk += (m.wl - 1) * 4; o.mag += (m.wl - 1) * 3; for (const s of ['arm', 'acc']) if (m[s]) for (const k in ITEMS[m[s]].mod) o[k] += ITEMS[m[s]].mod[k];
   if (S.pasto && PASTI[S.pasto]) for (const k in PASTI[S.pasto].mod) o[k] = Math.round(o[k] * PASTI[S.pasto].mod[k]);
-  o.mov = c.mov; o.rng = c.rng; return o;
+  for (const k of m.perle || []) for (const s in ITEMS[k]?.per || {}) o[s] = Math.round(o[s] * (1 + ITEMS[k].per[s] / 100)); o.mov = c.mov; o.rng = c.rng; return o;
 }
+// Perle legate all'arma: quante ne regge (una, poi due dal livello 3 e tre dal 5) e che cosa danno in battaglia. Vale un solo elemento, il primo
+export const fori = id => { const w = S.roster[id].wl; return w >= 5 ? 3 : w >= 3 ? 2 : 1; };
+export function perleDi(id) { const o = {}; for (const k of S.roster[id]?.perle || []) { const q = ITEMS[k]; if (!q) continue; if (q.el) o.colpoEl ??= q.el; if (q.fiato) o.fiato = (o.fiato || 0) + q.fiato; if (q.sorso) o.sorso = (o.sorso || 0) + q.sorso; } return o; }
+export function lega(id, k) { const m = S.roster[id]; m.perle ||= []; if (m.perle.length >= fori(id) || !S.items[k]) return false; m.perle.push(k); give(k, -1); aggiusta(id); return true; }
+export function slega(id, i) { const m = S.roster[id], k = m.perle?.splice(i, 1)[0]; if (k) give(k); aggiusta(id); }
+const aggiusta = id => { const m = S.roster[id], n = stats(id); m.pv = Math.min(n.pv, m.pv); m.pe = Math.min(n.pe, m.pe); };
+// La storia, per una sera, tiene fermo il gruppo
+export const bloccato = () => !!(S.flags.gruppoFesta && !S.flags.fuoco);
 export const skillsOf = id => { const m = S.roster[id]; const l = CHARS[id].sk.filter(([, v]) => v <= m.lv).map(([k]) => k); for (const s of ['arm', 'acc']) { const g = m[s] && ITEMS[m[s]].grant; if (g) l.push(g); } return l; };
 export const xpNext = lv => Math.round(26 + 17 * lv + 5.5 * lv * lv);
 export function gainXp(xp, lvFoe) {

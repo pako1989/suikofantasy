@@ -1,7 +1,7 @@
 // Menu di gioco: gruppo, oggetti, equipaggiamento, tecniche, diario, salvataggi, opzioni. E le botteghe.
 import { sipuo, scarica, mancano } from './rete.js';
 import { consiglio, vesti, voto } from './corredo.js';
-import { S, eroe, DIFF, PASTI, stats, skillsOf, xpNext, give, save, opts, saveOpts } from './state.js';
+import { S, eroe, DIFF, PASTI, stats, skillsOf, xpNext, give, save, opts, saveOpts, fori, lega, slega, bloccato } from './state.js';
 import { CHARS, ITEMS, SKILLS, ELEM, COMBOS } from './data/chars.js';
 import { ui, el, esc, auto } from './ui.js';
 import { portraitURL, miniatura } from './art/portraits.js';
@@ -56,15 +56,15 @@ function volti(rifai) {
   const on = r.querySelector('.on'); r.scrollLeft = on.offsetLeft - r.clientWidth / 2 + 32;
 }
 function gruppo(re) {
-  const lock = S.flags.gruppoFesta && !S.flags.fuoco; const L = members(); el('p', 'full', lock ? 'Stasera ognuno festeggia per conto suo.' : L.length > 4 ? `Combattono in quattro. ${CHARS[eroe()].name} resta sempre nel gruppo.` : 'I compagni che viaggiano con te.', main).style.margin = 0; const cura = pianoCura(); if (cura) btn(cura.testo, () => { curaGruppo(cura); Audio.sfx('heal'); re(() => gruppo(re)); }, main, 'full pri');
+  const lock = bloccato(); const L = members(); el('p', 'full', lock ? 'Stasera ognuno festeggia per conto suo.' : L.length > 4 ? `Combattono in quattro. ${CHARS[eroe()].name} resta sempre nel gruppo.` : 'I compagni che viaggiano con te.', main).style.margin = 0; const cura = pianoCura(); if (cura) btn(cura.testo, () => { curaGruppo(cura); Audio.sfx('heal'); re(() => gruppo(re)); }, main, 'full pri');
   meglio(S.party, true, 'Dai a chi combatte il meglio che avete', () => re(() => gruppo(re)));
   for (const id of L) { const c = el('div', 'card win membro' + (S.party.includes(id) ? '' : ' fuori'), who(id, `<p>${esc(CHARS[id].role)}</p>${bars(id)}<p>Esperienza ${S.roster[id].xp}/${xpNext(S.roster[id].lv)}</p><div class="bar xp"><i style="width:${S.roster[id].xp / xpNext(S.roster[id].lv) * 100}%"></i></div>`), main); if (id !== eroe() && L.length > 4 && !lock) { const on = S.party.includes(id); btn(on ? 'A riposo' : 'Schiera', () => { if (on) S.party = S.party.filter(p => p !== id); else S.party.push(id); re(() => gruppo(re)); }, c, on ? '' : 'pri', !on && S.party.length >= 4); } }
   el('div', 'full row', `<span>Corone: <b>${S.gold}</b></span><span>Tempo di gioco: <b>${orario(S.time)}</b></span>${S.pasto ? `<span>Pasto: <b>${PASTI[S.pasto].n}</b> (${PASTI[S.pasto].d})</span>` : ''}`, main);
 }
 function oggetti(re) {
   const ids = Object.keys(S.items); if (!ids.length) el('p', 'full', 'Lo zaino è vuoto.', main);
-  const usabile = k => ['heal', 'pe', 'healall', 'ps'].includes(ITEMS[k].use), G = [['Da usare', usabile], ['In battaglia', k => ITEMS[k].use && !usabile(k)], ['Da indossare', k => ITEMS[k].slot], ['Oggetti importanti', k => !ITEMS[k].use && !ITEMS[k].slot]];
-  for (const [t, f] of G) { const L = ids.filter(f); if (L.length) el('h4', 'full', t, main); for (const id of L) { const it = ITEMS[id], c = el('div', 'card win', `<div class="sp"><h3>${it.name} ×${S.items[id]}</h3><p>${it.d}</p></div>`, main); if (usabile(id)) btn('Usa', () => usa(id, re), c); else if (it.slot) btn('Indossa', () => vaiA(2), c); } }
+  const usabile = k => ['heal', 'pe', 'healall', 'ps'].includes(ITEMS[k].use), G = [['Da usare', usabile], ['In battaglia', k => ITEMS[k].use && !usabile(k)], ['Da indossare', k => ITEMS[k].slot], ['Perle', k => ITEMS[k].perla], ['Oggetti importanti', k => !ITEMS[k].use && !ITEMS[k].slot && !ITEMS[k].perla]];
+  for (const [t, f] of G) { const L = ids.filter(f); if (L.length) el('h4', 'full', t, main); for (const id of L) { const it = ITEMS[id], c = el('div', 'card win', `<div class="sp"><h3>${it.name} ×${S.items[id]}</h3><p>${it.d}</p></div>`, main); if (usabile(id)) btn('Usa', () => usa(id, re), c); else if (it.slot) btn('Indossa', () => vaiA(2), c); else if (it.perla) btn('Lega', () => vaiA(2), c); } }
 }
 function usa(id, re) {
   const it = ITEMS[id], back = () => re(() => oggetti(re)); main.innerHTML = ''; btn('‹ Indietro', back, el('div', 'full', '', main));
@@ -84,7 +84,15 @@ function equip(re) {
   const m = S.roster[sel], s = stats(sel); el('div', 'card win', who(sel, `<p>${esc(CHARS[sel].bio)}</p><p>Arma: livello ${m.wl}</p>`), main); el('div', 'card win', `<div class="stat sp">${Object.keys(LAB).map(k => `<span>${LAB[k]} <b>${s[k]}</b></span>`).join('')}<span>Passi <b>${s.mov}</b></span><span>Portata <b>${s.rng}</b></span></div>`, main);
   meglio([sel], false, 'Indossa il meglio dello zaino', () => re(() => equip(re)));
   const set = (slot, id) => { if (m[slot]) give(m[slot]); m[slot] = id; if (id) give(id, -1); const n = stats(sel); m.pv = Math.min(n.pv, m.pv); m.pe = Math.min(n.pe, m.pe); re(() => equip(re)); };
+  perle(re, m);
   for (const [slot, n] of [['arm', 'Armatura'], ['acc', 'Accessorio']]) { const it = m[slot] && ITEMS[m[slot]]; const c = el('div', 'card win full', `<div class="sp"><h3>${n}: ${it ? it.name : 'niente'}</h3>${it ? `<p>${it.d}</p>` : ''}</div>`, main); if (it) btn('Togli', () => set(slot, null), c); const L = Object.keys(S.items).filter(k => ITEMS[k].slot === slot); for (const k of L) { const q = el('div', 'card win', `<div class="sp"><h3>${ITEMS[k].name}</h3><p>${ITEMS[k].d}</p><p>${delta(sel, slot, k)}</p></div>`, main); btn('Indossa', () => set(slot, k), q, 'pri'); } if (!L.length) el('p', 'full', `Nessun altro ${n.toLowerCase()} nello zaino.`.replace('altro armatura', 'altra armatura').replace('Nessun altra', 'Nessun\'altra'), main).style.opacity = .7; }
+}
+// Perle legate all'arma. La voce compare solo quando se n'è trovata almeno una
+function perle(re, m) {
+  const L = Object.keys(S.items).filter(k => ITEMS[k]?.perla), P = m.perle || [], n = fori(sel); if (!L.length && !P.length) return; const rifai = () => { Audio.sfx('ok'); re(() => equip(re)); };
+  const c = el('div', 'card win full perle', `<div class="sp"><h3>Perle: ${P.length} su ${n}</h3><p>${n < 3 ? `L'arma ne regge ${n === 1 ? 'una' : 'due'}. Con l'arma al livello ${n === 1 ? 3 : 5} ce ne sta un'altra.` : 'L\'arma non ne regge di più.'}</p></div>`, main);
+  P.forEach((k, i) => { const q = el('div', 'card win', `<div class="sp"><h3><i class="perla ${k}"></i>${ITEMS[k].name}</h3><p>${ITEMS[k].d}</p></div>`, main); btn('Slega', () => { slega(sel, i); rifai(); }, q); }); void c;
+  const el1 = P.some(k => ITEMS[k].el); for (const k of L) { const q = el('div', 'card win', `<div class="sp"><h3><i class="perla ${k}"></i>${ITEMS[k].name}${S.items[k] > 1 ? ' ×' + S.items[k] : ''}</h3><p>${ITEMS[k].d}</p>${el1 && ITEMS[k].el ? '<p>Di elementi ne vale uno solo: il primo legato.</p>' : ''}</div>`, main); btn('Lega', () => { if (lega(sel, k)) rifai(); }, q, 'pri', P.length >= n); }
 }
 function tecniche(re) {
   volti(() => re(() => tecniche(re))); const id = sel, costo = k => { const s = SKILLS[k]; return s.kind === 'arte' ? s.pe + ' PE' : s.kind === 'ris' ? '100 PS' : s.ps + ' PS'; };
@@ -106,7 +114,7 @@ export function opzioni(g, box = main) {
   if (sipuo()) { gruppo('Senza rete'); const n = el('p', '', '', s), b = btn('Scarica tutto il gioco', async () => { b.disabled = true; const p = await scarica(k => { n.textContent = `Scarico: ${Math.round(k * 100)}%. Puoi continuare a giocare.`; }); b.disabled = false; await stato(); if (p) n.textContent = `${p} file non sono arrivati. Riprova con una connessione migliore.`; }, el('div', 'row fine', '', s)), stato = async () => { const q = await mancano(); b.hidden = !q; n.textContent = q ? `Quello che hai già visto funziona anche senza rete. Per avere anche il resto (${q} file fra ritratti, quadri e musiche, circa 40 MB in tutto) conviene il Wi-Fi.` : 'Il gioco è tutto sul telefono: funziona anche senza rete.'; }; stato().catch(() => {}); }
 }
 // --- Botteghe ---
-const STOCK = { zaira: ['pozione', 'pozione2', 'tisana', 'sale', 'grappa', 'bomba', 'giubba', 'veste', 'anello', 'ciondolo', 'sigTerra'], ada: ['pozione', 'pozione2', 'tisana', 'sale', 'grappa', 'bomba', 'ciondolo', 'anello', 'sigFuoco', 'sigTerra'], mina: ['giubba', 'cotta', 'veste'], ada2: ['pozione', 'pozione2', 'pozione3', 'tisana', 'tisana2', 'sale', 'grappa', 'bomba', 'bomba2', 'anello', 'sigFuoco', 'sigTerra'], mina2: ['cotta', 'veste', 'mantello'], goran: ['mantello', 'cotta2', 'veste2', 'corazzaF', 'stivali', 'spilloro'], porto: ['pozione2', 'pozione3', 'tisana2', 'sale', 'grappa', 'bomba2', 'stivali', 'spilloro', 'sigGelo'], vostrad: ['pozione3', 'tisana2', 'sale', 'grappa', 'bomba2', 'pelliccia', 'stivali'], altariva: ['pozione3', 'pozione4', 'tisana2', 'tisana3', 'sale', 'bomba2', 'frac', 'corazzaV', 'mascheraA', 'scarpette'], lume: ['pozione4', 'pozione5', 'tisana3', 'tisana4', 'sale', 'bomba2', 'camice', 'occhialiV'], bivio: ['pozione4', 'pozione5', 'tisana3', 'sale', 'grappa', 'bomba2', 'armatura4', 'mantelloC', 'piumaN'], bianca: ['pozione5', 'pozione6', 'tisana4', 'tisana5', 'sale', 'grappa', 'bomba2', 'mantelloB', 'corazzaT'] };
+const STOCK = { zaira: ['pozione', 'pozione2', 'tisana', 'sale', 'grappa', 'bomba', 'giubba', 'veste', 'anello', 'ciondolo', 'sigTerra'], ada: ['pozione', 'pozione2', 'tisana', 'sale', 'grappa', 'bomba', 'ciondolo', 'anello', 'sigFuoco', 'sigTerra'], mina: ['giubba', 'cotta', 'veste'], ada2: ['pozione', 'pozione2', 'pozione3', 'tisana', 'tisana2', 'sale', 'grappa', 'bomba', 'bomba2', 'anello', 'sigFuoco', 'sigTerra'], mina2: ['cotta', 'veste', 'mantello'], goran: ['mantello', 'cotta2', 'veste2', 'corazzaF', 'stivali', 'spilloro'], porto: ['pozione2', 'pozione3', 'tisana2', 'sale', 'grappa', 'bomba2', 'stivali', 'spilloro', 'sigGelo', 'perVita'], vostrad: ['pozione3', 'tisana2', 'sale', 'grappa', 'bomba2', 'pelliccia', 'stivali', 'perPasso'], altariva: ['pozione3', 'pozione4', 'tisana2', 'tisana3', 'sale', 'bomba2', 'frac', 'corazzaV', 'mascheraA', 'scarpette', 'perVita', 'perPasso'], lume: ['pozione4', 'pozione5', 'tisana3', 'tisana4', 'sale', 'bomba2', 'camice', 'occhialiV'], bivio: ['pozione4', 'pozione5', 'tisana3', 'sale', 'grappa', 'bomba2', 'armatura4', 'mantelloC', 'piumaN'], bianca: ['pozione5', 'pozione6', 'tisana4', 'tisana5', 'sale', 'grappa', 'bomba2', 'mantelloB', 'corazzaT'] };
 const maxWl = () => S.roster.goran ? 8 : 5;
 export const ricavo = k => Math.floor(ITEMS[k].price * .4);
 // Sotto un'armatura o un accessorio, i volti di chi starebbe meglio che con quello che porta adesso
