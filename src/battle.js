@@ -7,7 +7,7 @@ import { Core, GH, dist } from './battle-core.js';
 import { SKILLS, ITEMS, ELEM, ENEMIES, CHARS, COMBOS } from './data/chars.js';
 import { STORY } from './data/story.js';
 import { foto, mossa, vinto } from './legami.js';
-import { scheda, vista } from './scheda.js';
+import { scheda, vista, segni } from './scheda.js';
 import { S, opts, gainXp, give, save, saveOpts, stats, skillsOf } from './state.js';
 import { ui, el, auto, esc } from './ui.js';
 import { LOOKS } from './data/looks.js';
@@ -62,7 +62,7 @@ export class Battle {
       const g = u.gdMax ? `${u.weak}|${u.gd}|${u.gdMax}` : ''; if (e.g !== g) { e.g = g; e.lastChild.style.color = u.weak ? ELEM[u.weak][1] : '#cfd6ee'; e.lastChild.innerHTML = Array.from({ length: u.gdMax }, (_, i) => `<i${i < u.gd ? '' : ' class="no"'}></i>`).join(''); } }
   }
   icon(u) { return u.look ? portraitURL(u.look) : this.g.creIcon(u.spr); }
-  schede(cur) { this.dS.innerHTML = this.core.units.filter(u => !u.side && !u.fermo).map(u => `<div class="u win ${u === cur ? 'on' : ''} ${u.pv <= 0 ? 'ko' : ''}"><b>${esc(u.name)}</b><div class="n"><span>PV</span><span>${u.pv}/${u.maxPv}</span></div><div class="bar ${u.pv < u.maxPv * .3 ? 'bad' : ''}"><i style="width:${u.pv / u.maxPv * 100}%"></i></div><div class="n"><span>PE ${u.pe}</span><span>PS ${u.ps}</span></div><div class="bar pe"><i style="width:${u.pe / u.maxPe * 100}%"></i></div><div class="bar ps"><i style="width:${u.ps}%"></i></div></div>`).join(''); const L = this.core.units.filter(u => !u.side && !u.fermo); [...this.dS.children].forEach((d, i) => this.riquadro(d, L[i], 1)); this.segna(); }
+  schede(cur) { this.dS.innerHTML = this.core.units.filter(u => !u.side && !u.fermo).map(u => `<div class="u win ${u === cur ? 'on' : ''} ${u.pv <= 0 ? 'ko' : ''}"><b>${esc(u.name)}</b><div class="n"><span>PV</span><span>${u.pv}/${u.maxPv}</span></div><div class="bar ${u.pv < u.maxPv * .3 ? 'bad' : ''}"><i style="width:${u.pv / u.maxPv * 100}%"></i></div><div class="n"><span>PE ${u.pe}</span><span>PS ${u.ps}</span></div><div class="bar pe"><i style="width:${u.pe / u.maxPe * 100}%"></i></div><div class="bar ps"><i style="width:${u.ps}%"></i></div>${(q => q && `<div class="stati">${q}</div>`)(segni(u))}</div>`).join(''); const L = this.core.units.filter(u => !u.side && !u.fermo); [...this.dS.children].forEach((d, i) => this.riquadro(d, L[i], 1)); this.segna(); }
   // I volti nell'ordine dei turni e le schede del gruppo valgono come le figure: mentre si sceglie un bersaglio lo indicano (primo tocco i dati, secondo conferma). Se no, e tenendo premuto, il volto apre la scheda
   riquadro(d, u, gruppo) {
     let t = 0, t0 = 0, lungo = false; const via = () => clearTimeout(t); d.u = u; d.onpointerdown = e => { t0 = e.timeStamp; lungo = false; via(); if (this.onTap) t = setTimeout(() => { lungo = true; scheda(this, u); }, 450); }; d.onpointerup = e => { via(); if (!lungo && this.onTap && t0 && e.timeStamp - t0 > 450) { lungo = true; scheda(this, u); } }; d.onpointerleave = d.onpointercancel = via; d.oncontextmenu = e => e.preventDefault();
@@ -78,7 +78,7 @@ export class Battle {
   }
   refresh() {
     if (!this.f.tut) this.core.intenti(); this.insegne(); const q = this.core.queue(innerWidth < 400 ? 7 : innerWidth < 520 ? 8 : 10); const cur = this.cur; const L = cur ? [{ u: cur, bonus: this.core.turnBonus }, ...q] : q;
-    this.dT.innerHTML = L.slice(0, innerWidth < 400 ? 7 : innerWidth < 520 ? 8 : 10).map(e => { const m = / ([A-F])$/.exec(e.u.name); return `<div class="${e.u.side ? 'foe' : ''}"><img alt="${esc(e.u.name)}" src="${this.icon(e.u)}">${m ? `<span>${m[1]}</span>` : ''}${e.cast ? '<em class="cst">arte</em>' : e.bonus ? `<em>${{ crit: 'Critico', cura: 'Cura', spirito: 'Spirito' }[e.bonus]}</em>` : ''}</div>`; }).join(''); [...this.dT.children].forEach((d, i) => this.riquadro(d, L[i].u)); this.segna();
+    this.dT.innerHTML = L.slice(0, innerWidth < 400 ? 7 : innerWidth < 520 ? 8 : 10).map((e, i, F) => { const m = / ([A-F])$/.exec(e.u.name), q = F.findIndex(z => z.u === e.u) === i && segni(e.u); return `<div class="${e.u.side ? 'foe' : ''}"><img alt="${esc(e.u.name)}" src="${this.icon(e.u)}">${m ? `<span>${m[1]}</span>` : ''}${q ? `<b class="stati">${q}</b>` : ''}${e.cast ? '<em class="cst">arte</em>' : e.bonus ? `<em>${{ crit: 'Critico', cura: 'Cura', spirito: 'Spirito' }[e.bonus]}</em>` : ''}</div>`; }).join(''); [...this.dT.children].forEach((d, i) => this.riquadro(d, L[i].u)); this.segna();
     this.schede(cur); this.segnaMeta();
     if (this.dB) { const b = this.core.units.find(u => u.boss); this.dB.innerHTML = `<span>${esc(b.name)}</span> <span class="int${this.dB.h ? '' : ' hide'}">${this.dB.h || ''}</span><div class="bar bad"><i style="width:${b.pv / b.maxPv * 100}%"></i></div>`; }
   }
