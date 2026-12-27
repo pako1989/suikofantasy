@@ -19,7 +19,6 @@ Le otto fasi sono concluse, dalla 0.68.0 alla 0.72.0. Ogni versione è stata uni
 **Restano aperti**
 - Nessuno degli scontri nuovi è stato giocato da una persona: le misure vengono da partite automatiche.
 - Il campo largo e la fluidità non sono stati provati su un telefono vero.
-- «Il mondo dopo» non sa ancora del filo sentimentale.
 - Gli incarichi lasciati indietro non hanno conseguenze.
 
 ## Fasi 1 e 2: compagni che ricordano, incarichi che lasciano traccia (0.68.0)
@@ -72,7 +71,7 @@ Le otto fasi sono concluse, dalla 0.68.0 alla 0.72.0. Ogni versione è stata uni
 
 **Salvataggi**: compatibili. Nelle partite vecchie valgono le scelte già registrate.
 
-**Limiti**: «Il mondo dopo» non sa ancora di questo sentimento.
+**Limiti**: «Il mondo dopo» se ne ricorda dalla 0.73.0.
 
 ## Fase 7: aperture illustrate, rimandi e camei (0.71.0)
 

@@ -4,8 +4,10 @@ Senza spoiler. Una versione alla volta, piccola e provata. Criterio: il gioco de
 
 ## Prossime versioni, in ordine
 
-1. **Ritratto anime** di `maestroGi`, quando l'autore lo manda.
-2. **Giro di rifinitura**: cercare difetti che le prove non vedono. Fatti i menu, le botteghe e gli elenchi; restano le schermate dentro le storie.
+1. **Aperture anime** delle altre storie: illustrazioni dipinte al posto dei quadri a pixel (in preparazione).
+2. **Una storia nuova** fra mistero e malinconia, poi una d'avventura allegra.
+3. **Ritratto anime** di `maestroGi`, quando l'autore lo manda.
+4. **Giro di rifinitura**: cercare difetti che le prove non vedono. Fatti i menu, le botteghe e gli elenchi; restano le schermate dentro le storie.
 
 Per i punti chiesti dall'autore si prende spunto dai JRPG più noti (incarichi in bacheca, voci del diario da completare, scontri con obiettivi), adattando le idee al gioco senza copiarle.
 

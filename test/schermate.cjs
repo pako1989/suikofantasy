@@ -54,7 +54,7 @@ const { chromium } = require('playwright'), foto = process.argv[2] === 'foto' &&
     } catch (e) { out.add('scontro: ' + e.message.split('\n')[0]); }
     // Il titolo e le sue schermate
     await p.goto('http://localhost:8123/?titolo'); await p.waitForFunction('window.ok', null, { timeout: 60000 }); await p.evaluate(occhio); await p.waitForSelector('#titolo'); await vedi('titolo');
-    for (const v of ['Altre storie', 'Opzioni']) { await p.evaluate(v => [...document.querySelectorAll('#titolo button')].find(q => q.textContent.startsWith(v)).click(), v); await vedi(`titolo, ${v}`); await p.evaluate(() => document.querySelector('#menu nav .x').click()); }
+    for (const v of ['Altre storie', 'Novità', 'Opzioni']) { await p.evaluate(v => [...document.querySelectorAll('#titolo button')].find(q => q.textContent.startsWith(v)).click(), v); await vedi(`titolo, ${v}`); await p.evaluate(() => document.querySelector('#menu nav .x').click()); }
     viste += num; for (const x of out) tutti.push(`${n} ${x}`); await p.close();
   }));
   console.log(`${viste} schermate`); console.log(tutti.length ? 'PROBLEMI\n' + tutti.slice(0, 60).join('\n') : 'Nessun problema'); await b.close(); process.exit(tutti.length ? 1 : 0);
