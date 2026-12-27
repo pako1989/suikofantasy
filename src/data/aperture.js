@@ -144,6 +144,12 @@ A('smemora', 'Il paese che dimentica', 'brina', { strati: [
   [.95, q => { q.riq(0, q.O + 26, q.W, q.H, '#e4ecf6'); cose(q, [['sediaOb', -46, 44, 1], ['sediaOb', -30, 47, 1], ['sediaOb', -14, 44, 1], ['paroleOb', 36, 34, 1]]); chi(q, [['odillaOb', 16, 52, 'up0']], { s: 1 }); }],
 ], vivo: [] }, 'Sul lago c\'è un paese dove, ogni notte, qualcuno perde cinque parole.', 'La mattina non lo sa. Dice solo: avevo una cosa, qui, che mi faceva compagnia.', 'Odilla Serra raccoglie parole per mestiere. Ha un vocabolario di quattro chili e inchiostro per tre.');
 
+A('centralino', 'Pronto, chi parla?', 'memoria', { strati: [
+  [.05, q => q.cielo([0, '#0e1430'], [.6, '#2a3458'], [1, '#5a5a78']).nubi(5, q.O * .3, q.O * .7, '#1c2444', .4, .8)],
+  [.25, q => { q.monti(14, 60, 70, 40, '#26304e', '#8a9ac0', 3); }],
+  [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#2c3440'); cose(q, [['paloLz', -60, 30, 1], ['paloVLz', 26, 34, 1.2]]); chi(q, [['orsolaLz', -14, 52, 'up0']], { s: 1 }); }],
+], vivo: [] }, 'Passo Cornice ha trentasette telefoni. Il trentottesimo serve a far parlare gli altri.', 'La centralinista nuova fa il turno di notte. In città l\'hanno licenziata perché ascoltava.', 'Alle due e venti si accende una luce. È la linea 27. È staccata da undici anni.');
+
 A('trasloco', 'Traslochi celesti', 'festa', { strati: [
   [.05, q => q.cielo([0, '#5a9ad0'], [.5, '#9acbe8'], [.8, '#f4e4c0'], [1, '#f8d8a8']).nubi(9, q.O * .1, q.O * .7, '#ffffff', .8, 1.1)],
   [.2, q => { q.monti(10, 50, 70, 40, '#7a9ab8', '#eef6fc', 3); }],

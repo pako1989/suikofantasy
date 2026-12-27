@@ -1,5 +1,7 @@
 // Il Quaderno: al posto del Diario di Aren, nelle storie a parte. Ogni storia mostra le sue pagine.
 import { COSE as COSETC, K as KTC, via as viaTc } from './data/story32.js';
+import { NOTA33, saCheCrede, notte as notteLz } from './data/story33.js';
+const F33 = k => S.flags[k];
 import { PAROLE as PAROLEOB, NOMI as NOMIOB, giorno as giornoOb, persa as persaOb, nuove as nuoveOb, saputi as saputiOb } from './data/story31.js';
 import { S } from './state.js';
 import { ui, el, esc } from './ui.js';
@@ -93,6 +95,11 @@ const PAGINE = {
     if (!S.flags.arrivataCu) return; const K = Object.keys(PAGINECU).filter(vistoCu);
     carta('Il registro della zia', (voci(K.map(k => [PAGINECU[k][0], `${PAGINECU[k][1]} Chi è? ${scrittoCu(k) ? GENTE27[scrittoCu(k)] : 'Non lo so ancora.'}`])) || '<p>La colonna «Chi è?» è vuota.</p>') + '<p style="opacity:.7">Si scrive al bancone della trattoria. Chi ha tutti i nomi giusti avrà una risposta in più, l\'ultima notte.</p>');
     carta('In dispensa', `<p>${esc(dispensaCu().map(nomeCu).join(', '))}.</p><p style="opacity:.7">Ogni cliente ha una cosa che conta per lui: senza quella il piatto è solo buono. Di solito, di giorno, qualcuno ne parla.</p>`);
+  },
+  centralino(carta) {
+    const K = Object.keys(NOTA33).filter(saCheCrede);
+    carta(`Chi crede a chi: ${K.length} su 3`, voci(K.map(k => NOTA33[k])) || '<p>In questo paese ognuno crede a una persona sola. Per ora non so a chi.</p>');
+    carta('La linea 27', `<p>${F33('casaLz') ? 'La bambina si chiama Savina. Ha un forno, e aspettava che qualcuno glielo chiedesse.' : notteLz() > 1 ? 'Undici anni fa la telefonata fu passata. Rispose Ersilio: domattina. Il cristallo del palo la ripete quando la montagna si muove.' : F33('paloLz') ? 'Il cristallo del palo ripete l\'ultima cosa che ha sentito, quando lo si scuote.' : 'Staccata da undici anni. Chiama alle due e venti. Una bambina chiede il soccorso, per favore.'}</p><p style="opacity:.7">Le telefonate non ascoltate non tornano. Di giorno, però, la gente parla anche senza filo.</p>`);
   },
   trasloco(carta) {
     const riga = k => { const n = viaTc()[k]; return [COSETC[k].n, n === undefined ? `A bordo. ${COSETC[k].a}` : COSETC[k].giu[n]]; }, su = KTC.filter(k => viaTc()[k] === undefined), giu = KTC.filter(k => viaTc()[k] !== undefined);

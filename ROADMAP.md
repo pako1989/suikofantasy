@@ -4,8 +4,8 @@ Senza spoiler. Una versione alla volta, piccola e provata. Criterio: il gioco de
 
 ## Prossime versioni, in ordine
 
-1. **Aperture anime** delle altre storie: illustrazioni dipinte al posto dei quadri a pixel. Quattordici fatte, ne mancano quattro.
-2. **Storia nuova**, d'atmosfera misteriosa, e rilettura generale di testi e ritmo.
+1. **Aperture anime** delle altre storie: illustrazioni dipinte al posto dei quadri a pixel. Quattordici fatte, ne mancano cinque.
+2. **Rilettura** generale di testi e ritmo. Prossima storia nuova: avventura, o guerra e famiglia.
 3. **Ritratto anime** di `maestroGi`, quando l'autore lo manda.
 4. **Giro di rifinitura**: cercare difetti che le prove non vedono. Fatti i menu, le botteghe e gli elenchi; e le posizioni di chi parla nelle storie; restano le schermate proprie di ogni storia.
 
@@ -82,6 +82,7 @@ Scegliere la prima voce aperta, farla, giocarla e guardarla su schermo da telefo
 - 0.81.0: dodici conversazioni al falò fra compagni di capitoli diversi, soprattutto quelli che parlavano meno. Fatto.
 - 0.82.0: equilibrio della storia principale (inizio a Difficile, due capi verso la fine) e aperture anime di La regina ha tre battute, Un coperto in più e La testimone non ricorda niente. Fatto.
 - 0.83.0: scene riguardate una per una con uno strumento: chi parlava nascosto o sopra un altro ora si vede.
+- 0.84.0: Pronto, chi parla?, storia nuova di mistero, con un centralino da far funzionare.
 
 ## Piano dell'autore (27 dicembre 2026)
 
