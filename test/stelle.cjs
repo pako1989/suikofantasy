@@ -1,0 +1,27 @@
+// Prova delle costellazioni in un tratto solo (src/stelle.js), toccando e trascinando davvero: si possono fare tutte, le linee non si ripassano, si torna indietro, arriva l'aiuto, si può smettere. Uso: python3 -m http.server 8123 & node test/stelle.cjs [cartella per le foto]
+const { chromium } = require('playwright');
+// Cerca un tratto unico partendo da un punto
+const giro = (L, da) => { const u = new Set(), via = [da], f = () => { if (u.size === L.length) return true; const a = via.at(-1); for (let i = 0; i < L.length; i++) { if (u.has(i) || !L[i].includes(a)) continue; u.add(i); via.push(L[i][0] === a ? L[i][1] : L[i][0]); if (f()) return true; u.delete(i); via.pop(); } return false; }; return f() ? via : null; };
+(async () => {
+  const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), err = [], foto = process.argv[2];
+  await Promise.all([[412, 860], [320, 568], [780, 360]].map(async ([w, h]) => {
+    const c = await b.newContext({ viewport: { width: w, height: h }, hasTouch: true }), p = await c.newPage(), n = `${w}x${h}`; p.on('pageerror', e => err.push(n + ' ' + e.message)); await p.goto('http://localhost:8123/#prova'); await p.waitForFunction('window.ok', null, { timeout: 60000 });
+    const CIELO = await p.evaluate(async () => (await import('/src/data/incarichi6.js')).CIELO), apri = k => p.evaluate(async k => { window.G.auto.on = false; const { stelle } = await import('/src/stelle.js'), { CIELO } = await import('/src/data/incarichi6.js'); window.esito = 'aperta'; window.okPrima = window.G.Input.onOk; stelle(CIELO[k]).then(r => { window.esito = r; }); }, k);
+    const punto = i => p.tap(`#stelle .pt[aria-label="Punto ${i + 1}"]`), tasto = k => p.tap('#stelle .' + k), dice = () => p.textContent('#stelle p'), su = () => p.evaluate(() => document.querySelectorAll('#stelle path.su').length), scatta = s => foto && p.screenshot({ path: `${foto}/stelle_${n}_${s}.png` });
+    const fine = async (v, t) => { await p.waitForFunction('window.esito !== "aperta"', null, { timeout: 6000 }).catch(() => {}); const r = await p.evaluate(() => [window.esito, !!document.querySelector('#stelle'), window.G.Input.onOk === window.okPrima]); if (r[0] !== v || r[1] || !r[2]) err.push(`${n} ${t}: ${r}`); };
+    const misure = async t => { const f = await p.evaluate(() => { const d = document.querySelector('#stelle'), B = [...d.querySelectorAll('.pt')].map(e => e.getBoundingClientRect()); let v = 0; B.forEach((a, i) => B.forEach((q, j) => { if (j > i && Math.hypot(a.x - q.x, a.y - q.y) < 40) v++; })); return [d, ...d.querySelectorAll('button')].filter(e => { const r = e.getBoundingClientRect(); return r.left < 0 || r.right > innerWidth + 1 || r.top < 0 || r.bottom > innerHeight + 1 || e.tagName === 'BUTTON' && (r.height < 40 || e.scrollWidth > e.clientWidth + 1); }).length + v * 1000 + (d.scrollHeight > d.clientHeight + 1 ? 100 : 0); }); if (f) err.push(`${n} ${t}: fuori schermo, piccoli o vicini: ${f}`); };
+    for (const k in CIELO) {
+      const L = CIELO[k].linee, N = CIELO[k].punti.map((q, i) => i), si = N.filter(i => giro(L, i)); if (si.length !== 2) err.push(`${k}: si comincia da ${si.length} punti`); if (new Set(L.map(l => [...l].sort() + '')).size !== L.length) err.push(k + ': linea doppia');
+      const via = giro(L, si[0]); await apri(k); await misure(k); for (const i of via.slice(0, -2)) await punto(i); if (await su() !== L.length - 2) err.push(`${n} ${k}: linee ${await su()}`); await scatta(k); for (const i of via.slice(-2)) await punto(i); await scatta(k + '2'); await fine(0, k);
+    }
+    // Trascinando il dito: tutto il Mestolo senza staccare
+    const M = giro(CIELO.mestolo.linee, 0); await apri('mestolo'); const r = await p.evaluate(() => { const q = document.querySelector('#stelle .cielo').getBoundingClientRect(); return [q.x, q.y, q.width, q.height]; }), xy = i => { const [x, y] = CIELO.mestolo.punti[i]; return [r[0] + x / 300 * r[2], r[1] + y / 240 * r[3]]; }; await p.mouse.move(...xy(M[0])); await p.mouse.down(); for (const i of M.slice(1)) await p.mouse.move(...xy(i), { steps: 8 }); await p.mouse.up(); await fine(0, 'trascinando');
+    if (w === 412) {
+      await apri('mestolo'); await punto(0); await punto(3); if (await su()) err.push('salta dove non c\'è una linea'); await punto(1); await punto(0); if (await su() !== 1 || !/già passato/.test(await dice())) err.push('linea ripassata: ' + await dice()); await tasto('ind'); await tasto('ind'); if (await su() || !await p.isDisabled('#stelle .capo')) err.push('indietro');
+      for (let g = 0; g < 2; g++) { for (const i of [6, 5, 4, 3, 6]) await punto(i); if (!/ricomincia/.test(await dice())) err.push('vicolo cieco non detto: ' + await dice()); await tasto('capo'); } if (await dice() !== CIELO.mestolo.aiuto || await p.locator('#stelle .qui').count() !== 2) err.push('manca l\'aiuto'); await scatta('aiuto'); await misure('aiuto'); for (const i of M) await punto(i); await fine(2, 'dopo due riprese');
+      await apri('capra'); for (const i of giro(CIELO.capra.linee, 0)) { await p.focus(`#stelle .pt[aria-label="Punto ${i + 1}"]`); await p.keyboard.press('Enter'); } await fine(0, 'con la tastiera'); await apri('porta'); await tasto('via'); await fine(null, 'smetti');
+    }
+    await c.close();
+  }));
+  console.log(err.length ? 'PROBLEMI\n' + err.join('\n') : 'Nessun problema'); await b.close(); process.exit(err.length ? 1 : 0);
+})().catch(e => { console.log('ERRORE', e); process.exit(1); });
