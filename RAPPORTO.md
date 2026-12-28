@@ -552,3 +552,10 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Nuova prova `test/buio.cjs`: segnala sei dei sette casi nella versione precedente e nessuno in questa. Il settimo (storia 18) non passava da `palco()`: lo trova solo `tools/occhio.cjs`.
 - Storie 6-10 e 13-15 guardate in foto (circa 70-110 scene ciascuna): spostate una quindicina di persone. In orizzontale guardate le storie 6-9. Nessuna battuta cambiata.
 - Limiti: restano da rivedere in foto le storie dalla 16 in poi. Non provata su un telefono vero.
+
+## 0.122.0: il resto delle altre storie
+
+- Guardate in foto verticali le storie da 16 a 48, compresi i cinque capitoli del seguito. In orizzontale solo sei: `dopo1`, `dopo5`, `mostro`, `fantasmi`, `fratelli`, `conti`.
+- Spostate persone coperte in dieci storie: `mostro`, `fantasmi`, `giallo`, `dopo1`, `dopo5`, `posta`, `fratelli`, `centralino`, `conti`, `zuppa`. Nessuna battuta cambiata.
+- Prove: `vere` per tutte e dieci, più la suite completa.
+- Limiti: le foto sono una battuta ogni 7-9, quindi un difetto breve può essere sfuggito. Le altre storie non sono state riguardate in orizzontale.

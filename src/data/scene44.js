@@ -20,7 +20,7 @@ Object.assign(PALCHI44, {
   fuochi2: pal({ map: 'cucinaFs', env: 'internoN', x: 9, y: 6, dir: 'right', cam: [10, 7], cast: [['cleliaFs', 11, 6.2, 'left'], ['pioFs', 12.6, 7.2, 'up']] }),
   fuochi3: pal({ map: 'cucinaFs', env: 'interno', x: 10, y: 6, dir: 'up', cam: [10, 7], cast: [['pioFs', 12, 6.4, 'left']], prima: Z => { const e = Z.W.ents.find(e => e.look === 'pioFs'); if (e) e.hidden = true; } }),
   assaggio: pal(CENA), assaggio2: pal(CENA), verita: pal({ ...CENA, env: 'interno' }), tavola2: pal({ ...CENA, env: 'interno' }),
-  cortile: pal({ map: 'cortileFs', env: 'notte', x: 13, y: 12.4, dir: 'right', cam: [14, 12.4], cast: [['quagliaFs', 13, 14, 'right'], ['cuginoFs', 16, 11.8, 'left'], ['sguatteraFs', 16.6, 13.2, 'left']] }),
+  cortile: pal({ map: 'cortileFs', env: 'notte', x: 13, y: 12.4, dir: 'right', cam: [14, 12.4], cast: [['quagliaFs', 11.7, 13.1, 'right'], ['cuginoFs', 16, 11.8, 'left'], ['sguatteraFs', 16.6, 13.2, 'left']] }),
   porta: pal({ map: 'cucinaFs', env: 'internoN', x: 13.4, y: 11.4, dir: 'right', cam: [12.4, 9.6], cast: [] }),
   radice: pal({ map: 'cantinaFs', x: 10, y: 10.6, dir: 'right', cam: [11.6, 9.8], cast: [['quagliaFs', 9, 11.8, 'right']] }),
   partenza: pal({ map: 'cortileFs', env: 'mattina', x: 14, y: 13, dir: 'down', cam: [14, 12.4], cast: [['pioFs', 12.4, 13.4, 'right'], ['cleliaFs', 15.8, 12, 'left'], ['ubaldoFs', 12.4, 11.6, 'right']] }),

@@ -30,7 +30,7 @@ Object.assign(PALCHI25, {
   segheriaPo: tappa('segheriaPo', 10, 9.4, [['pinoPo', 7.4, 7, 'right'], ['tilioPo', 13, 7, 'left']]),
   baitaPo: tappa('baitaPo', 6.4, 8), rifugioPo: tappa('rifugioPo', 9.4, 9.6, [['clotildePo', 8.2, 7.4, 'down']]),
   osservaPo: tappa('osservaPo', 8.4, 8, [['ofeliaPo', 9.4, 5.6, 'down']]), eremoPo: tappa('eremoPo', 7, 8.4, [['amerigoPo', 7.6, 6.2, 'down']]),
-  boscoPo: tappa('boscoPo', 13.4, 9.6), golaPo: tappa('golaPo', 12, 10), pontePo: tappa('pontePo', 12.6, 13.4, [['smilzaPo', 13, 10.8, 'down', SED]], { cast: () => [['ferminoPo', 11, 13.9, 'up'], ['smilzaPo', 13, 10.8, 'down', SED]] }),
+  boscoPo: tappa('boscoPo', 13.4, 9.6), golaPo: tappa('golaPo', 12, 10), pontePo: tappa('pontePo', 12.6, 13.4, [['smilzaPo', 13.9, 10.8, 'down', SED]], { cast: () => [['ferminoPo', 11, 13.9, 'up'], ['smilzaPo', 13.9, 10.8, 'down', SED]] }),
   passo: tappa('passoPo', 14.4, 12, [], { prima: mula(17.4, 13.4, 'left') }),
   galleria: P({ map: 'galleriaPo', x: 20, y: 9.4, dir: 'right', cam: [21, 8], cast: () => [['ferminoPo', 18.2, 9.6, 'right'], ...smilza(17.4, 8.4, 'right')], prima: mula(14.6, 9.6) }),
   dopoGalleria: P({ map: 'galleriaPo', x: 20.8, y: 9.4, dir: 'left', cam: [20.6, 8], cast: () => [['ferminoPo', 19, 9.4, 'right'], ...smilza(17.4, 8.2, 'right')], prima: mula(14.6, 9.6) }),
