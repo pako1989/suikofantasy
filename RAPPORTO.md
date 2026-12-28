@@ -726,7 +726,7 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 ## 0.144.0: Spade di legno
 
 **Fatto**
-- Storia nuova d'avventura, aperta dal titolo: cinque scontri su campo largo, quattro personaggi, tre finali. Nessun modo di giocare nuovo.
+- Storia nuova d'avventura, aperta dal titolo: cinque scontri su campo largo, quattro personaggi, tre finali. Nessun modo di giocare nuovo. Tredici volti e immagine d'apertura dell'autore.
 - Le scelte cambiano gli scontri: chi si affronta, quanti turni si hanno, con quali spade.
 
 **Prove**
@@ -734,6 +734,5 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Salvataggi riaperti a ogni passo, chi parla sempre nello schermo, scene e campi guardati in foto in verticale e in orizzontale.
 
 **Limiti**
-- Volti classici e apertura a pixel provvisori.
 - Due scontri a Difficile si vincono sempre in automatico, ma con poca vita rimasta.
 - Nessuna prova su un telefono vero.
