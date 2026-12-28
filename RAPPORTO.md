@@ -641,3 +641,10 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Scontri misurati, 40 partite per misura: Normale 93% e 80%; Difficile 75% e 50%.
 - Scene guardate in foto in verticale e in orizzontale: una persona era nascosta dietro un tetto, spostata.
 - Limiti: niente prova su un telefono vero.
+
+## 0.133.0: «Che cosa gioco stasera?»
+
+- Durata di ogni storia ricavata dalle prove, non a occhio: parole dette, scontri, un quinto in più per strada e rompicapi. È una stima: chi legge piano ci mette di più.
+- `test/altre.cjs` controlla che ogni storia abbia la sua durata, che i capitoli dicano quale viene prima e che la scelta a caso prenda solo storie aperte, in vista e mai finite.
+- Tre schemi nuovi al tavolo, con una soluzione sola ciascuno.
+- Limiti: niente prova su un telefono vero.

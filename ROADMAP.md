@@ -39,6 +39,7 @@ Consigliate all'autore, in quest'ordine; si parte dopo la storia breve in corso,
 
 ## Fatto
 
+- 0.133.0: durata delle storie, «Scegli tu per me», tre rompicapi in più al tavolo.
 - 0.132.0: Cose spaiate, capitolo 2 di 5.
 - 0.131.0: Si riceve, pomeriggio facoltativo nel capitolo 1.
 - 0.130.0: Cose spaiate, capitolo 1 di 5.
