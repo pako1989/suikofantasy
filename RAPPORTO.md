@@ -422,4 +422,6 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Storia breve dopo un finale, con un modo di giocare nuovo: confrontare delle risposte e trovare quelle che non possono stare insieme.
 - Prova dall'inizio ai tre finali, con quattro partite diverse; ogni verbale ha una soluzione sola, cercata fra tutte.
 - Scontri rigiocati 40 volte in automatico per difficoltà: capo vinto il 95% a Normale e il 65% a Difficile, il primo scontro sempre.
+- La suite ha trovato un difetto della 0.96.0: ogni tanto un nemico cambiava idea all'ultimo e aiutava i suoi senza averlo annunciato. Succedeva in 4 prove su 24. Corretto.
+- La prova `riaperta` è fallita una volta per tempo scaduto, con quattro prove insieme: limite portato da 8 a 30 secondi.
 - Volti classici provvisori. Non provata su un telefono vero.

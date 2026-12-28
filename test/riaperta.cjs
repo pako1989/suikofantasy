@@ -16,7 +16,7 @@ const { chromium } = require('playwright');
   });
   err.push(...r.E); console.log(r.R.join('\n'));
   // Dal titolo, con «Continua», come lo farebbe chi gioca. I salvataggi si scrivono da una pagina senza gioco: il gioco, chiudendosi, salva da solo e li coprirebbe
-  const continua = async (k, d) => { await p.goto('about:blank'); await p.goto('http://localhost:8123/package.json'); await p.evaluate(([k, d]) => { localStorage.clear(); localStorage.setItem(k, d); }, [k, d]); await apri(''); await p.getByText('Continua', { exact: false }).first().click({ timeout: 8000 }); };
+  const continua = async (k, d) => { await p.goto('about:blank'); await p.goto('http://localhost:8123/package.json'); await p.evaluate(([k, d]) => { localStorage.clear(); localStorage.setItem(k, d); }, [k, d]); await apri(''); await p.getByText('Continua', { exact: false }).first().click({ timeout: 30000 }); };
   const pre = 'suikofantasy.';
   await continua(pre + 'auto', r.blocco); await p.waitForFunction(k => { try { return JSON.parse(localStorage.getItem(k)).map === 'altariva'; } catch { return false; } }, pre + 'auto', { timeout: 20000 }).catch(() => no('«Continua» lascia nel luogo chiuso'));
   await continua(pre + 'recita.auto', r.finita); await p.waitForFunction(() => /Questa storia è finita/.test(document.body.innerText), null, { timeout: 20000 }).catch(() => no('una storia finita non lo dice')); await p.waitForFunction(() => /Altre storie/.test(document.querySelector('#titolo')?.innerText || ''), null, { timeout: 40000 }).catch(() => no('dopo una storia finita non si torna al titolo'));
