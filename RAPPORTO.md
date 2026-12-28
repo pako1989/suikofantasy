@@ -509,3 +509,4 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - «Venerdì da Brando»: otto ospiti, sette conversazioni a due nuove, provate con tutti i finali.
 - La suite della 0.115.0 aveva trovato un cartello senza testo, corretto prima dell'unione.
 - Non provata su un telefono vero.
+- Otto volti anime in «Mentono tutti», mandati dall'autore.
