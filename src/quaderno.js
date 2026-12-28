@@ -11,6 +11,7 @@ import { COSE46, giornoOt, vistoOt } from './data/story46.js';
 import { frasi as frasiVn } from './data/story45.js';
 import { COSE48, tappaDb, vistoDb } from './data/story48.js';
 import { COSE49, FORME, giornoSk, vistoSk } from './data/story49.js';
+import { CASE52, ORDINE52, SCRICCHIOLII, messi, fatta } from './data/story52.js';
 import { COSE51, TITOLI51, DARIO51, giornoEs, vistoEs, saEs } from './data/story51.js';
 import { COSE50, REGOLE50, TUTTI50, attoFl, vistoFl, vivo, sai } from './data/story50.js';
 import { COSE44, PENTOLE, giornoFs, vistoFs } from './data/story44.js';
@@ -145,6 +146,10 @@ const PAGINE = {
     carta('La conta', TUTTI50.map((k, i) => `<p><b>${i + 1}</b> · ${vivo(k) ? N[k] : `<s>${N[k]}</s>`}</p>`).join(''));
     const R = Object.entries(REGOLE50[n]).filter(([k]) => sai(k)); carta('Per la fila', R.length ? `<ul>${R.map(([, r]) => `<li>${r.d}</li>`).join('')}</ul>` : '<p>Ancora niente. Bisogna chiedere.</p>');
     for (let i = 0; i <= n; i++) { const L = Object.entries(COSE50[i]).filter(([k]) => vistoFl(k)); if (L.length) carta(T[i], L.map(([, c]) => `<p>${c[0]}</p>`).join('')); }
+  },
+  spai1(carta) {
+    const visti = S.flags.vistiCs || {}, chiaro = t => t.split('\n')[0].replace(/^\| /, '').replace(/\*/g, '');
+    for (const k of ORDINE52) { const q = CASE52[k], m = messi(k), V = Object.keys(visti[k] || {}), n = S.flags.rumoriCs?.[k] || 0; carta(`Da ${q.nome}${fatta(k) ? ': fatto' : ''}`, `<p>${Object.entries(q.cose).map(([c, o]) => `<b>${esc(o.n[0].toUpperCase() + o.n.slice(1))}</b>: ${m[c] ? 'posa qui: ' + esc(q.posti[m[c]].l) : 'ancora in tasca'}.`).join('<br>')}</p>${V.length ? V.map(p => `<p><b>${esc(q.posti[p].l[0].toUpperCase() + q.posti[p].l.slice(1))}</b><br>${esc(chiaro(q.posti[p].t))}</p>`).join('') : ''}${n ? `<p><i>Scricchiolii: ${n} su ${SCRICCHIOLII}.</i></p>` : ''}`); }
   },
   ese1(carta) {
     const E = ['Il rapporto diceva troppo.', 'Nel rapporto c\'era un buco.', 'Il rapporto teneva.'];

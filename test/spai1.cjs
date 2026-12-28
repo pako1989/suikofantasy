@@ -1,0 +1,46 @@
+// Prova di «Cose spaiate», capitolo 1: tre partite fino ai tre finali, nei due mondi, con le cose al posto giusto e sbagliato, chi dorme, Quaderno, testi e riferimenti.
+// Uso: python3 -m http.server 8123 & node test/spai1.cjs [vere [0|1|2] [giro]]   («vere» combatte davvero gli scontri, senza animazioni)
+const { chromium } = require('playwright');
+(async () => {
+  const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), p = await b.newPage({ viewport: { width: 412, height: 860 } });
+  let bad = 0; p.on('pageerror', e => { bad++; console.log('ERRORE', e.stack); }); p.on('console', m => { if (m.type() === 'error') { bad++; console.log('ERRORE', m.text()); } });
+  await p.goto('http://localhost:8123/#prova'); await p.waitForFunction('window.ok', null, { timeout: 25000 });
+  const out = await p.evaluate(async ([vere, diff, solo]) => {
+    const { mira } = await import('/test/mira.js'), { g, S, auto, STORY, T } = window.G, W = g.world, st = await import('/src/state.js'), { inizio, finita, finiVisti } = await import('/src/data/storie.js'), { FIGHTS, ITEMS } = await import('/src/data/chars.js'), { LOOKS } = await import('/src/data/looks.js'), { TRACKS } = await import('/src/data/music.js'), { MAPS } = await import('/src/data/maps.js'), { ENVS } = await import('/src/data/envs.js'), R = await import('/src/data/story52.js'), { quaderno } = await import('/src/quaderno.js');
+    const err = new Set(), res = [], OK = 'nfratsdcg'; for (const [k, m] of Object.entries(MAPS)) if (/Cs$/.test(k)) { if (!ENVS[m.env]) err.add('atmosfera ' + k); if (m.music && !TRACKS[m.music]) err.add('musica ' + k); for (const c of m.chests || []) if (!ITEMS[c[3]]) err.add('forziere ' + c[3]); }
+    auto.on = true; auto.err = e => err.add('scena: ' + e.stack.split('\n').slice(0, 4).join(' ')); let fine = 0, parole = 0, scontri = []; auto.end = () => { fine++; };
+    auto.log = (n, t) => { if (n === 'SPOSTATO') { err.add('spostato ' + t); return; } parole += String(t).split(/\s+/).length; if (/undefined|NaN|\[object/.test(n + t)) err.add('testo: ' + t); };
+    const vb = g.battle.bind(g); g.battle = async (id, o) => { if (!FIGHTS[id]) err.add('scontro ' + id); const r = vere ? await vb(id, o) : 'win'; scontri.push(id + (vere ? `(${r || ''} ${S.party.map(k => k.slice(0, 2) + S.roster[k].lv + ':' + Math.round(S.roster[k].pv / st.stats(k).pv * 100)).join('/')})` : '')); return r; };
+    const add = W.add.bind(W); W.add = n => { if (!n.cre && !n.spr && !LOOKS[n.look]) err.add('comparsa ' + n.look); return add(n); };
+    const passa = (x, y, r = 1) => { const q = 12, h = W.hero, V = [[1, 0], [-1, 0], [0, 1], [0, -1]], s = [Math.round(h.x / q), Math.round(h.y / q)], L = [s], vis = new Set([s.join()]); while (L.length) { const [i, j] = L.shift(); if (Math.hypot(i * q / T - x - .5, j * q / T - y - .5) <= r) return true; for (const [a, c] of V) { const k = [i + a, j + c]; if (!vis.has(k.join()) && W.free(k[0] * q, k[1] * q, h)) { vis.add(k.join()); L.push(k); } } } return false; };
+    const vai = (n, x, y, r) => { if (!passa(x, y, r)) err.add(`non si arriva a ${n} in ${W.map}`); };
+    const parla = async (id, volte = 1) => { const e = W.ents.find(q => (q.id === id || q.look === id) && q.talk); if (!e) { err.add(`manca ${id} in ${W.map}`); return; } vai('persona ' + id, e.x / T - .5, e.y / T - .5, 2); if (!mira(W, e)) err.add(`Azione non prende ${id} in ${W.map}`); for (let i = 0; i < volte; i++) await W.run(e.talk); };
+    const usa = async (id, r = 2.8) => { const e = W.stage.prop(id); if (!e?.act) { err.add('niente da toccare: ' + id + ' in ' + W.map); return; } vai(id, e.x / T - .5, e.y / T - .3, r); if (!mira(W, e)) err.add(`Azione non prende ${id} in ${W.map}`); await W.run(e.act.run); };
+    const pagina = () => { const m = document.createElement('div'); quaderno(m); if (/undefined|NaN/.test(m.textContent)) err.add('quaderno: ' + m.textContent.slice(0, 200)); return m.textContent; };
+    // Ogni cosa ha un posto solo, e ogni posto sbagliato ha un indizio che lo spiega
+    const casi = []; for (const [k, q] of Object.entries(R.CASE52)) { if (Object.keys(q.posti).length !== 6 || Object.keys(q.cose).length !== 2) err.add('casa ' + k); for (const [c, o] of Object.entries(q.cose)) { if (!q.posti[o.giusto]) err.add(`${k}: ${c} senza posto`); for (const [p, w] of Object.entries(q.posti)) { if (p === o.giusto ? w.no[c] : !w.no[c]) err.add(`${k}: ${c} ${p}, motivo`); if (!w.t) err.add(`${k}: ${p} senza indizio`); } } casi.push(k); }
+    // Chi dorme: fermi non si fa rumore, muovendosi quando si gira sì, e al quarto scricchiolio non si guarda più
+    const { fase } = await import('/src/sonno.js'), veglia = (corre, secondi) => { const h = W.hero, x0 = h.x; for (let t = 0; t < secondi * 20 && W.ogni; t++) { if (corre || fase() !== 2) h.x = x0 + (t % 2 ? 6 * (t % 4 === 1 ? 1 : -1) : 0); W.ogni(.05); } h.x = x0; };
+    const G = [{ n: 6, detto: 0, m: 'venti', giri: ['ada', 'ugo', 'mina'], fine: 2 }, { n: 4, detto: 1, m: 'silenzio', giri: ['mina', 'ada', 'ugo'], fine: 1 }, { n: 1, detto: 1, m: 'venti', giri: ['ugo', 'mina', 'ada'], fine: 0 }], { scrivi, visti } = await import('/src/data/finali.js'), CASA = { ada: 'bottegaCs', ugo: 'casaUgoCs', mina: 'fucinaCs' }, DOVE = { ada: [6, 13], ugo: [44, 15], mina: [6.4, 27] };
+    for (const vario of solo < 0 ? [0, 1, 2] : [solo]) {
+      const v = G[vario]; let giuste = v.n, posa = null; fine = parole = 0; scontri = []; localStorage.setItem('suikofantasy.auto', 'intatto'); scrivi({ ...visti(), f: { [v.m]: 1 } });
+      auto.pick = (q, l) => /difficolt/.test(q || '') ? diff : /Posare qualcosa qui/.test(q || '') ? (posa ? Math.max(0, l.findIndex(t => t.includes(posa))) : l.length - 1) : /Sembra una domanda|domanda cattiva/.test(q || '') ? v.detto : 0;
+      const casa = (m, n) => { if (W.map !== m) err.add(`${n}: ${W.map}`); if (!W.free(W.hero.x, W.hero.y, W.hero)) err.add('arrivo ostruito ' + n); pagina(); };
+      await inizio(g, 'spai1'); casa('ponteCs', 'notte'); if (S.flags.mondo !== v.m) err.add('mondo ' + S.flags.mondo); if (S.party.join() !== 'zaira') err.add('gruppo ' + S.party); await parla('brando', 3);
+      for (const k of v.giri) {
+        const q = R.CASE52[k]; vai('porta ' + k, ...DOVE[k], 1); await W.run(C => STORY.shop(k, C)); casa(CASA[k], k); if (!W.ogni) err.add('nessuno sorveglia ' + k); await parla(q.chi);
+        for (const p of Object.keys(q.posti)) await usa(p); if (Object.keys(R.messi(k)).length) err.add('posato senza volerlo ' + k);
+        await W.run(STORY.exit(W.map, 'ponteCs')); if (R.fatta(k)) err.add('si esce con la roba in tasca');
+        if (vario === 0) { veglia(0, 40); if (S.flags.rumoriCs?.[k]) err.add('rumore stando fermi ' + k); } if (vario === 2) { veglia(1, 60); await new Promise(r => setTimeout(r, 30)); if (S.flags.rumoriCs?.[k] !== R.SCRICCHIOLII) err.add('scricchiolii ' + S.flags.rumoriCs?.[k]); if (W.ogni) err.add('sorveglia ancora'); }
+        for (const [c, o] of Object.entries(q.cose)) { const ok = giuste-- > 0, p = ok ? o.giusto : Object.keys(q.posti).find(w => w !== o.giusto && !Object.values(R.messi(k)).includes(w)); posa = o.n; await usa(p); if (vario === 1) { await usa(p); if (R.messi(k)[c]) err.add('non si riprende ' + c); await usa(p); } if (R.messi(k)[c] !== p) err.add(`posato ${c} ${R.messi(k)[c]}`); posa = null; } pagina();
+        await W.run(STORY.exit(W.map, 'ponteCs')); casa('ponteCs', 'fuori ' + k); if (!R.fatta(k)) err.add('casa non finita ' + k); if (W.ogni) err.add('sorveglia fuori'); if (scontri.length !== (R.fatte() > 1 ? 1 : 0)) err.add('tetti ' + scontri);
+      }
+      if (R.giuste() !== v.n || R.verso() !== v.fine) err.add(`giuste ${R.giuste()} finale ${R.verso()}`); await parla('brando'); if (scontri.length !== 2) err.add('scontri ' + scontri);
+      if (fine !== 1) err.add('fine ' + fine); if (!finita('spai1') || !finiVisti('spai1')[v.fine]) err.add('non segna la fine'); if (visti().spaiate?.c1 !== v.fine || visti().spaiate.mondo !== v.m) err.add('non ricorda il capitolo'); if (localStorage.getItem('suikofantasy.auto') !== 'intatto') err.add('ha toccato il salvataggio del gioco'); if (!st.peek('spai1.auto')) err.add('nessun salvataggio della storia');
+      pagina(); res.push(`${vario}: ${parole} parole, ${v.m}, giuste ${v.n}, scontri ${scontri.join(' ')}`);
+    }
+    for (const f of ['story52', 'scene52', 'chars52']) { const t = await (await fetch(`/src/data/${f}.js`)).text(); for (const m of t.matchAll(/(?:^\s*|`|'|\\n)([a-zA-Z]\w*) (\w)\| /gm)) { if (!OK.includes(m[2])) err.add(`${f}: espressione ${m[1]} ${m[2]}`); if (!LOOKS[m[1]]) err.add(`${f}: parla ${m[1]}`); if (m[1] === 'latta' && /[a-zà-ù]{3}/.test(t.slice(m.index + m[0].length).split(/\n|\\n|`|\$|'\)/)[0])) err.add(`${f}: Latta parla in minuscolo`); } for (const m of t.matchAll(/music\('(\w+)/g)) if (!TRACKS[m[1]]) err.add(`${f}: musica ${m[1]}`); if (/—/.test(t)) err.add(`${f}: lineetta`); }
+    return { res, err: [...err] };
+  }, [process.argv[2] === 'vere', +(process.argv[3] ?? 1), +(process.argv[4] ?? -1)]).catch(e => ({ res: [], err: [e.stack] }));
+  console.log(out.res.join('\n')); console.log(out.err.length ? 'PROBLEMI\n' + out.err.join('\n') : 'Nessun problema'); await b.close(); process.exit(bad || out.err.length ? 1 : 0);
+})();
