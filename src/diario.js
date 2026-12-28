@@ -15,6 +15,7 @@ import { LIBRI, letto, letti } from './data/libri.js';
 import { sfoglia } from './libro.js';
 import { mappe } from './mappe.js';
 import { RACCONTI } from './data/racconti.js';
+import { FILMATI, filmatoStoria } from './filmato.js';
 import { racconta, anteprima, sprite } from './quadri.js';
 import { vale } from './data/diario.js';
 import { elenco, testo } from './data/incarichi.js';
@@ -42,6 +43,7 @@ export function diario(main, g) {
     el('div', 'card win full', `<div class="sp"><h3>Obiettivo</h3><p>${esc(S.obj || 'Nessuno')}</p></div>`, main);
     incarichi();
     const r = el('div', 'full racconti', '<h4>Racconti illustrati</h4>', main); for (const k in RACCONTI) if (vale(RACCONTI[k].se)) { const R = RACCONTI[k], b = tasto(`<span>${esc(R.t)}<small>${esc(R.sotto || 'Prima di cominciare')}</small></span>`, 'win', async () => { const m = Audio.current; await racconta(k); Audio.music(m); }, r); b.prepend(anteprima(k)); }
+    const V = Object.entries(FILMATI).filter(([, f]) => vale(f.se)); if (V.length) { const q = el('div', 'full racconti occhi', '<h4>Filmati</h4>', main); for (const [k, f] of V) tasto(`<span>${esc(f.t)}<small>${esc(f.sotto)}</small></span>`, 'win', async () => { const m = Audio.current; await filmatoStoria(k, 1); Audio.music(m); }, q); }
     const O = aperti(); if (O.length && g.mode === 'world') { const q = el('div', 'full racconti occhi', '<h4>Con altri occhi</h4>', main); for (const o of O) tasto(`<span>${esc(titolo(o))}<small>${esc(o.quando)}${(S.occhi || []).includes(o.id) ? ' · già rivissuto' : ''}</small></span>`, 'win', async () => { if (await ui.choose('Si gioca un ricordo. La partita resta ferma dov\'è.', ['Rivivi', 'Non adesso'], { menu: 1 })) return; chiudiMenu(); setTimeout(() => g.world.run(C => rivivi(C, o.id)), 60); }, q); }
     el('div', 'card win full', `<div class="sp"><h3>Compagni incontrati</h3><div class="stelle">${Array.from({ length: Math.max(20, Object.keys(S.roster).length) }, (_, i) => { const id = Object.keys(S.roster)[i]; return `<div class="${id ? '' : 'no'}">${id ? esc(CHARS[id].full) : '· · ·'}</div>`; }).join('')}</div></div>`, main);
     el('div', 'card win full', `<div class="sp"><h3>Mappa delle scelte</h3>${conto() ? `<p>${conto()}</p>` : ''}${mappaScelte(esc)}</div>`, main);

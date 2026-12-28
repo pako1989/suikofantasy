@@ -383,3 +383,9 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 
 - Trovati guardando le schermate, prima dell'uscita: un arredo con lo stesso nome di uno esistente e un aspetto scritto male che lasciava nera la mappa. Il primo ora lo controlla `test/orfani.cjs`, il secondo lo prende `test/figure.cjs`.
 - «Completa» vuol dire tutti i finali visti, oppure l'impresa riuscita nelle storie con un finale solo.
+
+## 0.100.0: il primo filmato nella storia e quattro scene riviste
+
+- Il filmato dura 24 secondi. La prova controlla che il quadro copra lo schermo in verticale e in orizzontale, che filmato e musica finiscano insieme, che si possa saltare, spegnere e rivedere, e che senza immagini la storia vada avanti.
+- Due immagini su cinque sono provvisorie: il limite giornaliero gratuito del sito che le crea era finito.
+- Non provato su un telefono vero. Le singole inquadrature sono state controllate con le misure, non a occhio in tutti i momenti.
