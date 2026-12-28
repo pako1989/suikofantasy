@@ -104,7 +104,14 @@ Scegliere la prima voce aperta, farla, giocarla e guardarla su schermo da telefo
 - 0.114.0: «Sotto la terza asse», storia nuova aperta a tutti: mistero e famiglia, con cose da nascondere in un'epoca perché arrivino in un'altra.
 - 0.115.0: «A primavera», storia breve su un compagno di viaggio.
 - 0.116.0: tre schemi nuovi al tavolo dei rompicapi, e un posto in più a «Venerdì da Brando».
-- Poi, in quest'ordine: altre storie brevi su un personaggio, da aprire dopo la fine, come La Capitana e Trenta sere (idea dell'autore).
+- 0.117.0: capitolo 1 rivisto scena per scena, senza cambiare le battute; ventiquattro volti anime in quattro storie.
+- **Dal 28 dicembre 2026: niente storie nuove, si migliora quello che c'è** (richiesta dell'autore). Vale più delle voci qui sotto che propongono storie.
+- Poi, in quest'ordine:
+  1. Rivedere la storia principale, un capitolo per versione: inquadrature, tempi delle scene, mappe vuote, scontri monotoni. Le battute non si cambiano.
+  2. Rivedere le storie più vecchie del titolo, che sono rimaste indietro rispetto alle ultime.
+  3. Primi minuti di gioco, menu e scontri sul telefono, in verticale e in orizzontale.
+  4. Fluidità e peso delle mappe più cariche.
+  5. Integrare i volti che manda l'autore.
 
 ## Piano dell'autore (27 dicembre 2026)
 

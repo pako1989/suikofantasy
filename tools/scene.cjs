@@ -1,0 +1,20 @@
+// Fotografa le scene di una storia mentre una prova la gioca: una foto ogni N battute e a ogni cambio di mappa o di inquadratura.
+// Uso (con il server acceso): OUT=/tmp/foto [OGNI=4] [FINE=cap2] [ORIZ=1] node -r ./tools/scene.cjs test/partita.cjs
+// In OUT finiscono le foto numerate (.jpg) e indice.json con mappa, posizione, chi parla e testo. FINE: si ferma quando quel fatto è vero. Le scene combattute non si fotografano.
+const pw = require('playwright'), fs = require('fs'), L = pw.chromium.launch.bind(pw.chromium), OUT = process.env.OUT, OGNI = +(process.env.OGNI || 4), FINE = process.env.FINE || '', IND = []; fs.mkdirSync(OUT, { recursive: true });
+const COD = `;(() => { if (!window.G) return; let ok_; Object.defineProperty(window, "ok", { get: () => ok_, set: v => { if (v && !ok_) parti(); ok_ = v; } }); const parti = () => { const { g, S, T } = window.G, W = g.world, C = W.C; let n = 99, dove = ''; const px = x => (x + .5) * T, py = y => y * T + 20;
+const vera = C.cam, dietro = C.camBack; C.cam = (x, y, ms) => { W.cam.t = [px(x), py(y)]; W.stage.voce = null; return vera(x, y, ms); };
+const foto = (who, t) => { if (${JSON.stringify(FINE)} && S.flags[${JSON.stringify(FINE)}]) { window.fotoFine(); return; } if (!W.stage || g.battleV) return; const q = W.map + (W.cam.t || ''); n++; if (q === dove && n < ${OGNI}) return; dove = q; n = 0;
+ // Nelle prove la camera e i compagni non si spostano: qui si mettono dove li vedrebbe chi gioca, si fotografa e si rimette tutto com'era
+ const e = who && W.visto(W.get(who)), k = g.r.m3 ? document.querySelector('#gioco3d') : document.querySelector('#gioco'), p = g.r.post, prima = W.ents.map(q => [q, { x: q.x, y: q.y, a: q.a, path: q.path, done: q.done, dir: q.dir, flip: q.flip, wspd: q.wspd, fr: q.fr }]), c0 = { ...W.cam }, voce = W.stage.voce; try {
+  const arriva = () => { for (const q of W.ents) if (q.path && !prima.some(([o, v]) => o === q && v.path)) { [q.x, q.y] = q.path[q.path.length - 1]; q.path = null; const d = q.done; q.done = null; d?.(); } }; if (e) { W.stage.voce = e; if (e.fol && !e.dop) { W.affianca(e); arriva(); } W.scopri(e); arriva(); }
+  W.cam.pan = null; for (let i = 0; i < 30; i++) { const f = W.inquadra(W.cam.t || W.focus(), .2); W.cam.x = f[0]; W.cam.y = f[1]; } p.flash = 0; const nero = p.fade[3]; g.tick(0, true); g.tick(0, true);
+  const c = document.createElement('canvas'); c.width = innerWidth > innerHeight ? 430 : 206; c.height = Math.round(c.width * innerHeight / innerWidth); c.getContext('2d').drawImage(k, 0, 0, c.width, c.height);
+  window.fotoPrendi({ map: W.map, x: +(W.hero.x / T).toFixed(1), y: +(W.hero.y / T).toFixed(1), chi: who || '', nero: +nero.toFixed(1), t: String(t).slice(0, 90) }, c.toDataURL('image/jpeg', .8));
+ } catch (x) { window.fotoPrendi({ err: x.stack }, ''); } for (const [q, v] of prima) Object.assign(q, v); Object.assign(W.cam, c0); W.stage.voce = voce; };
+const say = C.say, narr = C.narr; C.say = function (who, t, ...r) { const o = say.call(this, who, t, ...r); foto(who, t); return o; }; C.narr = function (t, ...r) { const o = narr.call(this, t, ...r); foto('', t); return o; };
+}; })();`;
+const salva = () => fs.writeFileSync(OUT + '/indice.json', JSON.stringify(IND, null, 0));
+pw.chromium.launch = async (...a) => { const b = await L(...a), n = b.newPage.bind(b), cl = b.close.bind(b); b.newPage = async (o = {}) => { const p = await n(process.env.ORIZ ? { ...o, viewport: { width: 860, height: 390 } } : o);
+  await p.exposeFunction('fotoPrendi', (d, u) => { if (d.err) { console.log(d.err); return; } const f = String(IND.length).padStart(3, '0') + '.jpg'; fs.writeFileSync(OUT + '/' + f, Buffer.from(u.split(',')[1], 'base64')); IND.push({ f, ...d }); if (!(IND.length % 20)) salva(); }); await p.exposeFunction('fotoFine', () => { salva(); process.exit(0); });
+  await p.route('**/src/main.js', async r => { const q = await r.fetch(); r.fulfill({ response: q, body: (await q.text()) + COD }); }); return p; }; b.close = async () => { salva(); return cl(); }; return b; };
