@@ -10,6 +10,7 @@ const { chromium } = require('playwright'), foto = process.argv[2] === 'foto' &&
     const occhio = () => { const tinte = s => [...(s || '').matchAll(/rgba?\(([^)]+)\)/g)].map(m => { const [r, g, b, a = 1] = m[1].split(/[ ,\/]+/).map(Number); return [r, g, b, a]; }); window.guasti = () => {
       const L = new Set();
       for (const e of document.querySelectorAll('#menu *, #titolo *, #battaglia *, #libro *, .win, button')) {
+        if (e.closest('.atv')) continue; // la carta dell'atlante è più grande dello schermo e fatta di un'immagine: la guarda test/atlante.cjs
         const r = e.getBoundingClientRect(), c = getComputedStyle(e); if (!r.width || !r.height || c.visibility === 'hidden' || c.display === 'inline' && e.tagName !== 'IMG') continue;
         const t = (e.textContent || '').trim().slice(0, 40), chi = `${e.tagName.toLowerCase()}${typeof e.className === 'string' && e.className ? '.' + e.className.trim().replace(/ +/g, '.') : ''} «${t}»`; let scorre = 0;
         for (let s = e.parentElement; s; s = s.parentElement) if (s.tagName !== 'MAIN' && /auto|scroll/.test(getComputedStyle(s).overflowX) && s.scrollWidth > s.clientWidth + 2) scorre = 1;
@@ -136,7 +137,7 @@ const { chromium } = require('playwright'), foto = process.argv[2] === 'foto' &&
     await p.evaluate(async () => { (await import('/src/menu.js')).preparati(window.G.g, true); }); for (let i = 0; i < 3; i++) { await tocca('#menu nav button', i); await vedi('prima di riprovare ' + i); } await chiudi();
     // Il titolo e le sue schermate
     await p.goto('http://localhost:8123/?titolo'); await p.waitForFunction('window.ok', null, { timeout: 60000 }); await p.evaluate(occhio); await p.waitForSelector('#titolo'); await vedi('titolo');
-    for (const v of ['Altre storie', 'Novità', 'Opzioni']) { await p.evaluate(v => [...document.querySelectorAll('#titolo button')].find(q => q.textContent.startsWith(v)).click(), v); await vedi(`titolo, ${v}`); await p.evaluate(() => document.querySelector('#menu nav .x').click()); }
+    for (const v of ['Altre storie', 'Atlante', 'Novità', 'Opzioni']) { await p.evaluate(v => [...document.querySelectorAll('#titolo button')].find(q => q.textContent.startsWith(v)).click(), v); await vedi(`titolo, ${v}`); if (v === 'Atlante') { await tocca('.lgo.matita', 3); await p.waitForTimeout(400); await vedi('atlante, un luogo'); await tocca('.leg button', 0); await vedi('atlante, legenda'); } await p.evaluate(() => document.querySelector('#menu nav .x').click()); }
     viste += num; for (const x of out) tutti.push(`${n} ${x}`); await p.close();
   }));
   console.log(`${viste} schermate`); console.log(tutti.length ? 'PROBLEMI\n' + tutti.slice(0, 60).join('\n') : 'Nessun problema'); await b.close(); process.exit(tutti.length ? 1 : 0);

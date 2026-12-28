@@ -111,6 +111,7 @@ import { openMenu, preparati, menuOpen, chiudiMenu, pannello, openShop, opzioni 
 import { riporta } from './ripresa.js';
 import { ripasso } from './ripasso.js';
 import { consiglio, puoCambiare, conRiserve } from './sconfitta.js';
+import { mappamondo } from './mappamondo.js';
 import { carica, altreStorie, ricomincia, ultimoDiTutti, riassunto, cisono } from './salvataggi.js';
 import { racconta, atlante, attivo } from './quadri.js';
 import { T, wait, clamp } from './util.js';
@@ -174,7 +175,7 @@ function title() {
     m.innerHTML = ''; const u = ultimoDiTutti(); if (!u && !opts.letta) tuttoLetto(); if (u) B(`Continua<small>${riassunto(u)}</small>`, () => resume(u.k));
     B('Nuova partita', async () => { let piu = 0; if (nuovaPiu()) { const n = await ui.choose('Nuova partita + ricomincia dall\'inizio con livelli, armi, corone e oggetti dell\'ultima partita finita. Anche i nemici saranno più forti.', ['Nuova partita', 'Nuova partita +', 'Annulla'], { menu: 1 }); if (n === 2) return; piu = n; } if (await ricomincia()) go(() => begin(piu)); });
     if (cisono()) B('Carica partita', () => mostraCarica(u?.storia));
-    B('Altre storie', () => apri('Altre storie', (main, via) => altreStorie(main, { vai: via(resume), comincia: via(id => go(() => inizio(g, id))), salvataggi: via(mostraCarica) })));
+    const storie = (n, f) => () => apri(n, (main, via) => f(main, { vai: via(resume), comincia: via(id => go(() => inizio(g, id))), salvataggi: via(mostraCarica) })), q = el('div', 'due coppia', '', m); B('Altre storie', storie('Altre storie', altreStorie), q); B('Atlante', storie('Atlante', mappamondo), q);
     const r = el('div', 'due', '', m); B('Introduzione', async () => { await racconta('intro'); Audio.music('titolo'); }, r); B('Filmato', async () => { await filmato(); Audio.music('titolo'); }, r); B(`Novità${daLeggere() ? ' <sup aria-label="da leggere"></sup>' : ''}`, () => apri('Novità', main => novitaVersioni(main)), r); B('Opzioni', () => apri('Opzioni', main => opzioni(g, main)), r);
     if (nuova()) B(`Aggiorna il gioco<small>È pronta la versione ${nuova()}. I salvataggi restano.</small>`, aggiorna);
   };

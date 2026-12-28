@@ -583,3 +583,11 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Capi misurati con il gruppo che si ha in quel momento.
 - Tutte le scene guardate in foto, in verticale e in orizzontale. Prima della correzione le pietre consumate sembravano un muretto davanti alle persone.
 - Limiti: quattro volti ancora classici; niente prova su un telefono vero.
+
+## 0.126.0: l'atlante del mondo
+
+- Carta dal titolo con 46 luoghi: tutte le storie a parte e i luoghi della storia principale. Posizioni ricavate dai testi delle storie; dove i testi non dicono niente, scelte senza contraddirli.
+- 119 testi su com'è un luogo dopo ogni finale, scritti rileggendo i finali.
+- La prova controlla che chi non ha giocato non veda nessun luogo della storia principale, che una partita al primo capitolo scopra solo quello che ha visto, trascinamento, due dita, bordi della carta, scheda dentro lo schermo a 412x860, 360x640 e 860x390.
+- `test/schermate.cjs` non guarda i nomi sopra la carta: è più grande dello schermo, e il loro fondo è un'immagine.
+- Limiti: due dita provate con eventi simulati, non su un telefono vero.
