@@ -67,6 +67,19 @@ const presente = async (C, n) => { if (n === 3) { await D(C, `| Tre righe asciut
   sergente n| E adesso quelli fuori.
   | Gira pagina. Si schiarisce la voce. Due volte.`); C.obj('Finisci l\'appello davanti alla stele, in fondo alla grotta'); } };
 
+// ---------------------------------------------------------------- Quelli aggiunti dopo
+const annusa = async (C, n) => { if (n === 3) { await D(C, `| Tre bastano. Gli altri dormono, e chi dorme sa solo di sonno.\n| Vicino al fuoco, però, qualcuno piange piano. Nessuno l'ha sentito. Grigio sì.`); C.obj('Trova chi piange'); } };
+// Jun si dimentica l'obiettivo un pezzo alla volta
+const dimentica = async (C, n) => { C.obj(['', 'Spazza fino alla porta', 'Spazza', ''][n]); if (n === 3) { set('lista'); await D(C, `| Dalla manica gli spunta un biglietto.
+  jun n| Che bella calligrafia.
+  | Dietro c'è una lista di nomi. In cima la mano è ferma. Più giù comincia a tremare. Uno per volta, i nomi sono tirati via con una riga.
+  | Ne restano due. Il primo dice «Jun».
+  jun n| Jun.
+  | Aspetta. Non gli viene in mente nessuno. Prende il carboncino e ci tira sopra una riga, dritta, con cura.
+  | L'ultimo dice «Saya». Neanche questo gli dice niente. Però la schiena si è raddrizzata da sola, e la mano ha già ricominciato a ripassare le lettere, e la carta sotto è quasi un buco.
+  jun f| Ecco. Questo è quello che mi fa alzare.`); C.obj('Vai alla porta in fondo'); } };
+const cerca = async (C, n) => { if (n === 3) { await D(C, `vera n| Fonti di calore: esaurite. Resta il metodo di sempre.\n| Guarda la scrivania. Le mani le ha già in tasca, e non ricorda di avercele messe.`); C.obj('Prendi una pietra dalla scrivania'); } };
+const guarda = async (C, n) => { if (n === 3) { await D(C, `| Ha guardato tutto. Resta la tavola.`); C.obj('Siediti a tavola'); } };
 export const OCCHI = [
   { id: 'brando', cap: 1, chi: 'brando', di: 'Brando', t: 'Il sacco', quando: 'La sera della festa delle lanterne', se: 'fuocoVisto', map: copia('ponteluceOc', 'ponteluce'), x: 17.4, y: 23.4, dir: 'up', env: 'festa', music: 'festa',
     inizio: C => D(C, `| La sera della festa. Aren è sul ponte da un pezzo, con Ione. Questo lui lo sa già.
@@ -286,6 +299,72 @@ export const OCCHI = [
     },
     arredi: st => st.swap('grata', 'grata1') },
 
+  { id: 'grigio', cap: 2, chi: 'lupoOc', di: 'Grigio', t: 'Il fratello maggiore', quando: 'La prima notte di Runa alla Rocca', se: 'ritorno&runa', map: copia('rocca5Oc', 'rocca'), x: 21, y: 27, dir: 'up', env: 'roccaN', music: 'brina',
+    inizio: C => D(C, `| La montagna ha una bocca. Dentro la bocca dorme un branco. Grigio lo conta dai piedi: ognuno puzza in un modo diverso, ed è questo che lo tiene insieme.
+      | Grigio capisce undici parole degli uomini. Tutto il resto è vento.
+      | Runa si è fermata sulla porta. Non dorme al chiuso da quando era lunga come una lepre.
+      runa n| *Vai* · ·. · · · è *buona*.
+      | Due parole. Bastano.`), obj: 'Annusa tre persone',
+    gente: N => {
+      N('sergente', 24, 22.4, 'left', dice('holt', `| Cipolla. Ferro. E sotto la cipolla una cosa vecchia, di quelle che non vanno via lavandosi.
+        sergente s| · · · *LUPO* · · · !
+        | Il lupo si siede. L'uomo guarda a destra. Guarda a sinistra. Poi si abbassa, e gli scricchiolano tutte e due le ginocchia.
+        sergente n| · · · · *no* · · · ·.
+        | Tira fuori dalla tasca una cotenna. Era per dopo, si sente: ha già l'odore della tasca. Gliela dà.
+        sergente n| *Buono*. · · · *buono*.
+        | Mentre lo dice non guarda il lupo. Guarda i cuccioli che dormono in fila, muove le labbra, e quando ha finito ricomincia.
+        | Grigio conosce anche questo. È uno che una volta, contando, si è trovato con uno in meno.`, '| Cipolla e rimorso. La cotenna però era buona.', annusa));
+      N('nives', 14, 17, 'right', dice('nives', `| Sapone. E addosso, uno sopra l'altro, gli odori di tutti quelli che ha svegliato e si sono svegliati.
+        nives n| · · · · *zampa* · ·?
+        | Nessuno prende una zampa a Grigio senza chiederlo. Lei la prende. Fra due dita c'è una scheggia di vetro, della neve cattiva. Fa male da nove giorni, e lui non l'ha detto a nessuno.
+        | I denti sono già lì, intorno al polso. Non stringono. Lei non smette.
+        nives n| · · · · *male*. · · · *male*. · · ·
+        | La scheggia esce. Lei la guarda contro la lanterna, e per un momento cambia odore: come quando nel bosco si ferma il vento.
+        nives n| ...*Buono*. *Vai*.
+        | Grigio apre i denti. Sul polso sono rimasti quattro segni, leggeri. Lei tira giù la manica prima che li veda qualcuno.`, '| Sapone, e gente che si è svegliata. Adesso, un po\', anche lupo.', annusa));
+      N('ione', 26.4, 14, 'left', dice('ione', `| Gli occhi dicono che lì c'è una femmina giovane, seduta. Il naso dice che non c'è nessuno.
+        | Grigio ha sempre creduto al naso. Abbassa le orecchie e le gira intorno, largo.
+        ione t| · · · · · *neve*.
+        | Neve. Sì. È quell'odore: neve appena caduta, dove non ha ancora camminato niente.
+        | L'ha già sentito, una volta. Era un inverno, lui era piccolo, e davanti a lui c'era solo bianco. Se n'era già andato. Poi si è voltato, ha aspettato, e sotto il bianco qualcosa ha respirato.
+        | Quindi si sdraia. Non vicino. Appoggia il muso sulle zampe e aspetta.
+        ione n| · · · · ·?
+        | Con la neve appena caduta bisogna fare così. Non è vuota. È in ritardo.`, '| Niente. Però un niente che si è voltato a guardarlo.', annusa));
+      N('aren', 21, 9.4, 'down', dice('aren', `| Sasso vecchio. Acqua in fondo al pozzo. Il muso è giovane e l'odore no: Runa gliel'ha detto, e lui ha riso.
+        aren g| · · · · · *mangia* · ·?
+        | Gli porge una rapa. Grigio la guarda con molta educazione.
+        | La sciarpa sa di un'altra persona. È una femmina con le mani fredde: lo stesso sasso, lo stesso pozzo. Il maschio non lo sa, e continua ad aggiustarsi il nodo come faceva lei.
+        aren n| · · *casa*.
+        | Quella parola Grigio la conosce. Runa gliel'ha insegnata per ultima. Vuol dire: il posto dove ci si può sdraiare sulla schiena.
+        | L'uomo dorme seduto.`, '| La rapa è ancora lì. Anche l\'uomo.', annusa));
+      N('bimba', 17.4, 21.4, 'down', async C => {
+        if ((S.flags.fatte || []).length < 3) return D(C, `| Un cucciolo senza pelo, che fa finta di dormire. Chi fa finta respira troppo bene. Grigio ripasserà.`);
+        await D(C, `| Sale. Viene da qui. Il cucciolo ha smesso di fare finta.
+          bimba t| · · · *casa*. · · · *fuoco*. · · · · *casa*.
+          | Ha detto «casa» due volte, e in mezzo «fuoco». Grigio non ha bisogno del resto.
+          | Una mano piccola gli arriva sull'orecchio sinistro.
+          | Quello no. Il sinistro è suo. È quello che si tiene alzato di notte, tutte le notti, da quando ha trovato la cosa che respirava sotto la neve. Mostra un dente. Uno solo, per spiegarsi.
+          bimba s| ...
+          | La mano si sposta. Destro.
+          | Destro va bene.
+          bimba n| *Grigio*.
+          | È la prima, oltre a Runa, che lo dice nel modo giusto: come un nome, e non come un colore.
+          | Poi gli si addormenta addosso, tutta insieme, con la bocca aperta. Non pesa niente. Anche l'altra, all'inizio, non pesava niente. Le ha dormito sopra per un inverno intero, così non diventava neve.
+          | Grigio aspetta che il respiro diventi storto, da sonno vero. Poi la sposta sulla coperta con il muso, e si alza.`);
+        await C.fade(1, 800); C.remove('bimba'); C.place('lupoOc', 21, 28.6, 'down'); C.music('ninna'); await C.cam(21, 28.4, 0); await C.fade(0, 900);
+        await D(C, `| Runa è ancora fuori dalla porta, nella neve, con le ginocchia contro il petto. Ha gli occhi di quando si va via.
+          runa t| *Grigio*. · · · · *no*. · · · · ·.
+          | Dentro c'è un cucciolo che dice «casa» e intende un posto bruciato. Fuori ce n'è un altro, più lungo, che non l'ha mai detto a nessuno. Grigio è uno solo.
+          | Ci pensa. È il maggiore: tocca a lui.
+          | Si sdraia di traverso sulla soglia. La testa fuori, sulle ginocchia di Runa. La coda dentro, al caldo. In mezzo passa uno spiffero terribile, e lui ci sta sopra.
+          runa n| · · · · *buono* · ·?
+          | Lui sbuffa. Vuol dire: sono rumorosi, uno conta male, una non c'è ancora del tutto, e non sanno fare la guardia.
+          runa f| · · *branco*.
+          | L'orecchio destro dorme. Il sinistro no.
+          | La mattina dopo nevicava. Runa era ancora fuori, ma nel sonno aveva allungato un braccio sopra il lupo. La mano era dentro.`); return 'fine'; });
+      N('runa', 21, 30.6, 'up', `| Runa sa di Runa. È l'unico odore che Grigio non ha mai dovuto imparare.\nruna n| *Vai*. · · *branco*.`, { nopet: 1 });
+      N('latta', 10.6, 18.6, 'right', `| Olio, ferro, e dentro il ferro un ragazzino che dorme.\nlatta n| · · · · · · · · ·.\n| Neanche una parola conosciuta. Però ha abbassato la voce, per non svegliarlo, e Grigio abbassa la coda.`);
+    } },
   { id: 'dama', cap: 3, chi: 'maschera', di: 'la donna in blu', t: 'Tre minuti', quando: 'Il ballo, fra il valzer e la mezzanotte', se: 'fine4', map: copia('specchiOc', 'specchi'), x: 14, y: 18.6, dir: 'up', env: 'specchi', music: 'valzer',
     inizio: C => D(C, `| Il ballo dei Cento Specchi. La donna in blu ha appena lasciato la mano di Aren. Gli ha detto di andare a ballare con un'altra persona.
       | Dovrebbe andarsene subito. Ha tre cose da sistemare prima di mezzanotte, e questa volta le conosce tutte e tre.
@@ -371,6 +450,67 @@ export const OCCHI = [
           | Al chiodo, adesso, è appesa la quattordicesima, quella della gallina. Ogni tanto qualcuno chiede a Selene dove sia l'ultima.
           | Lei risponde che è agli atti. La tiene nel guanto.`); return 'fine'; } }); } },
 
+  { id: 'jun', cap: 3, chi: 'jun', di: 'Jun', t: 'Una bella calligrafia', quando: 'La galleria nord, il giorno del ballo', se: 'fine4&jun', map: copia('galleriaOc', 'galleria'), x: 12.6, y: 13.4, dir: 'up', env: 'galleria', music: 'lama',
+    inizio: C => D(C, `| Un uomo tiene in mano una scopa. Quindi stava spazzando.
+      jun n| Buongiorno.
+      | Non risponde nessuno. Per terra non c'è polvere. Si vede che qualcuno ha appena spazzato, e molto bene.
+      | Dalla manica gli spunta un biglietto. «Spazza fino alla porta in fondo. Poi leggi qui dietro.»
+      jun n| Che bella calligrafia.`), obj: 'Spazza fino alla porta in fondo',
+    arredi: st => {
+      const T = st.props.filter(q => q.k === 'telo').sort((a, b) => a.x - b.x), m = (p, id, l, run) => { if (p) { p.o.id = id; p.act = { l, run }; } };
+      m(T[1], 'teloA', 'Guarda', dice('telo', `| Contro il muro c'è qualcosa di alto, coperto da un lenzuolo. L'uomo ne solleva un angolo.
+        | Sotto c'è un vecchio con una scopa, che solleva l'angolo di un lenzuolo.
+        jun s| Mi scusi. Non sapevo che fosse occupato.
+        | Si inchina. Si inchina anche l'altro, nello stesso momento e alla stessa altezza. Una persona molto educata.
+        | Rimette giù il lenzuolo piano, per non disturbarlo.`, `| Contro il muro c'è qualcosa di alto, coperto da un lenzuolo.\njun n| Chissà che cosa c'è sotto.\n| Solleva un angolo.\njun s| Mi scusi. Non sapevo che fosse occupato.`, dimentica));
+      m(T[3], 'teloB', 'Spazza', dice('passo', `| Spazza qui, dove il pavimento è già pulito. Avanti e indietro. Avanti.
+        | La scopa si alza da sola.
+        | Un passo. Mezzo giro. Giù. Il manico si ferma a un dito dal muro, senza un rumore, esattamente dove voleva arrivare. Solo che lui non voleva arrivare da nessuna parte.
+        jun s| Oh.
+        | Si guarda le mani. Sono tranquille. Hanno l'aria di chi sa benissimo che cosa ha fatto.
+        jun f| E voi due di chi siete?
+        | Non rispondono. Sono state educate bene anche loro.`, `| Spazza qui, dove il pavimento è già pulito.\n| La scopa si alza da sola. Un passo. Mezzo giro. Giù.\njun s| Oh.`, dimentica));
+      const s = st.addProp('sgabello', 28.6, 16.6, { id: 'risoOc' }); s.act = { l: 'Guarda', run: dice('riso', `| Su uno sgabello c'è una scodella di riso. È ancora tiepida. L'uomo si siede sul marmo, con la schiena dritta, e mangia.
+        | Arrivato a metà si ferma. Non perché sia sazio. Copre la scodella con il fazzoletto e rincalza gli angoli, perché non prenda freddo.
+        jun n| Questa è per...
+        | Aspetta che arrivi il resto della frase. È paziente. Guarda la porta, come si guarda una porta quando qualcuno è in ritardo.
+        | Il resto non arriva.
+        jun n| Be'. Quando viene, è lì.`, `| Su uno sgabello c'è una scodella coperta con un fazzoletto. Gli angoli sono rincalzati.\njun f| Qualcuno la sta tenendo in caldo. Che gentile.\n| Non la tocca.`, dimentica) };
+    },
+    gente: N => {
+      N('campanaro', 36, 8, 'down', async C => {
+        if ((S.flags.fatte || []).length < 3 || !F('lista')) return D(C, `| In fondo c'è un uomo con una maschera bianca. Sta facendo dei segni sul bordo di una cornice, e conta sottovoce. Non bisogna interrompere uno che conta.\njun n| Tornerò quando avrò finito.`);
+        await D(C, `jun n| Buongiorno. Ho finito, credo.
+          campanaro c| Buonasera, maestro. Ha finito, sì. Ha finito anche ieri.
+          jun n| Ci conosciamo?
+          campanaro c| Un poco.
+          | L'uomo incide un'altra tacca sulla cornice. La mette in fila con le altre, a gruppi di nove. Dentro la cornice non c'è niente: nemmeno loro due.
+          jun n| Quello specchio non funziona.
+          campanaro c| Quello è per quando avrò finito.
+          | Lo dice come lui dice che la scodella è per qualcuno. Jun pensa che siano nello stesso guaio, e gli viene voglia di offrirgli mezzo riso.
+          jun n| Io sono venuto per una campana, mi pare. Dovevo rispondere. Ho risposto?
+          campanaro c| Sì.
+          jun n| E che cosa ho detto?
+          | La lima si ferma.
+          campanaro c| Ha detto: «Prima devo finire di insegnarle una cosa.» Le ho risposto che non c'era tempo.
+          | Una pausa lunga. Dietro la maschera qualcuno respira.
+          campanaro c| Di tempo ne avevo moltissimo. Non so perché l'ho detto.
+          jun n| Capita.
+          campanaro c| Stasera si balla. Verrà gente. Di qui non deve passare nessuno.
+          jun n| È importante?
+          campanaro c| Sì.
+          jun n| Allora lo tenga a mente lei. Io intanto sto davanti alla porta.`);
+        C.sfx('bell'); await C.fade(1, 1200); C.remove('campanaro'); C.place('jun', 36, 8.4, 'down'); C.music('ninna'); await C.cam(35.6, 8.6, 0); await C.fade(0, 1200);
+        await D(C, `| È sera. Da lontano arriva un valzer. Un uomo tiene in mano una scopa: quindi stava spazzando.
+          | Suonano le undici. In fondo alla galleria c'è qualcuno.
+          | Una spada appoggiata al muro. Un biglietto nella manica. Dei passi.
+          | Sono in diversi. Uno pesa. Uno strascica. Uno si ferma a ogni telo. E in mezzo ce n'è uno che quasi non si sente: tallone sollevato, peso avanti, il marmo appena sfiorato.
+          jun s| Oh.
+          | Non sa di chi sia. Però sa che ci sono voluti anni. Che all'inizio quel tallone sbatteva come una porta. Che qualcuno, ogni mattina, ha detto la stessa frase, e ogni mattina un'altra persona ha avuto la pazienza di riprovarci.
+          jun f| Che bel passo.
+          | Si tocca la manica, dov'è il biglietto. Poi posa la scopa e si mette davanti alla porta. Non si ricorda perché. Era importante.
+          jun c| Chiunque gliel'abbia insegnato, dev'essere molto fiero.`); return 'fine'; });
+    } },
   { id: 'corvo', cap: 4, chi: 'corvoS', di: 'Corvo', t: 'La faccia che si dimentica', quando: 'Alla Rocca, la mattina della piuma nera', se: 'vertice', map: copia('rocca2Oc', 'rocca'), x: 21, y: 29, dir: 'up', env: 'rocca', music: 'rocca',
     inizio: C => D(C, `| La mattina in cui sul tavolo della Rocca comparve una piuma nera, tutti pensarono a un passaggio segreto, a una fune, a un lupo corrotto.
       | Corvo è entrato dalla porta. Senza maschera. Con una cassetta di rape.
@@ -480,6 +620,69 @@ export const OCCHI = [
         goran n| Per un collega.
         | Poi torna in mezzo agli altri, ad aspettare che qualcuno decida. Non dirà che cosa ha sentito. Dirà solo delle porte. Ma spera che, almeno, glielo chiedano guardandolo.`, { voce: { name: 'Dalla fornace' } }); return 'fine'; } }; } },
 
+  { id: 'vera', cap: 4, chi: 'vera', di: 'Vera', t: 'Definisca «qualcuno»', quando: 'Osservatorio di Monte Lume, la notte dopo quella voce', se: 'vera', map: copia('studioOc', 'studio'), x: 12, y: 9.4, dir: 'up', env: 'studio', music: 'lume',
+    inizio: C => D(C, `| La Commissione è tornata alle sei con un modulo. Ha portato via la legna. In cambio ha lasciato la ricevuta della legna.
+      vera n| Ventitreesima ora. Temperatura interna: tre gradi. Dita sensibili: sette su dieci. Ricerca in corso.
+      | La trascrizione di ieri notte è sulla scrivania. È corta. «C'è qualcuno?»
+      vera n| Domanda mal posta. Prima si definisca «qualcuno».
+      vera c| Poi. Prima si definisca «stufa».`), obj: 'Trova qualcosa da bruciare',
+    arredi: st => {
+      const cas = st.props.filter(q => q.k === 'cassetti').sort((a, b) => a.y - b.y || a.x - b.x), una = k => st.props.find(q => q.k === k), m = (p, id, l, run) => { if (p) { p.o.id = id; p.act = { l, run }; } };
+      m(una('stufa'), 'stufaOc', 'Apri', dice('stufa', `| Nella stufa ci sono le scarpe. Nella scarpa sinistra c'è il tè. È il suo posto: la stufa è asciutta, e le scarpe tengono la forma.
+        | Non c'è altro. Il ripiano in alto l'ha bruciato lunedì. Anche lunedì, a rigore, l'ha bruciato: non ricorda che cosa sia successo.
+        vera n| Combustibile residuo: scarpe, due. Tè, uno.
+        | Ci pensa seriamente.
+        vera n| No. Il tè no.`, 'vera n| Scarpe. Tè. Nessuno dei due, per ora.', cerca));
+      m(cas[4], 'dodiciOc', 'Apri il numero dodici', dice('dodici', `| Cassetto dodici. Vuoto. È vuoto da ventidue anni, e lei non ci ha mai rimesso niente. Per errore, si dice.
+        | Quell'inverno aveva la febbre e quattro coperte. La dodici era grande come una noce, tiepida. Se la teneva sotto il collo. Le leggeva gli appunti ad alta voce, e le chiedeva scusa per la grafia.
+        vera n| A febbraio è finita la legna.
+        | Non aggiunge altro. Sull'etichetta, sotto il numero, c'è una parola piccola a matita: «grazie».
+        vera n| Annotazione priva di valore scientifico.
+        | Non la cancella. Sono ventidue anni che non la cancella.`, '| Il cassetto dodici è vuoto. La matita tiene ancora.', cerca));
+      m(cas[1], 'canteOc', 'Apri il numero duemilasei', dice('cante', `| Cassetto duemilasei. Vuoto da ottobre.
+        | Nel registro c'è scritto: «Vibrazione armonica regolare. Tre note in salita, due in discesa. Gradevole. Disturba il sonno.» E sotto: «Consumata per riscaldamento. Resa: buona.»
+        | Vera legge la riga. La canticchia, per controllare la trascrizione. Tre note che salgono. Due che scendono.
+        vera s| ...
+        vera n| Una vibrazione non ha bisogno di ricominciare da capo, quando sbaglia.
+        vera t| Lei ricominciava.`, 'vera t| Tre in salita. Due in discesa. Poi da capo.', cerca));
+      m(una('grammofono'), 'trombaOc', 'Accosta una pietra', async C => {
+        if (!F('presa')) return D(C, `| La tromba di ottone, montata su un cassetto. Senza una pietra accanto è solo una tromba. Fa un freddo da uscire il fumo dalla bocca, e il fumo entra nella tromba.`);
+        await D(C, `| Posa la pietra davanti alla tromba. Ne ha presa una qualsiasi. Lo ha fatto apposta: numero tremilaquarantotto, peso un'oncia, nessuna particolarità.
+          vera n| Buonasera. Le espongo la situazione. Qui ci sono tre gradi. Lei, consumata, ne darebbe undici per circa sette ore.
+          | Gira la manovella. Un fruscio, come una stanza grande.
+          vera n| Il che per me sarebbe un vantaggio. Per lei non saprei. Non gliel'ho mai chiesto. In trentuno anni non mi è mai venuto in mente che fosse una domanda.
+          vera n| Quindi la faccio adesso. Posso?
+          | Fruscio. La lancetta non si muove.
+          vera n| Prego, con comodo.`);
+        await C.fade(1, 900); C.music('ninna'); await C.fade(0, 1200);
+        await D(C, `| Due ore. La manovella va girata ogni quattro minuti. Non arriva niente: né sì, né no.
+          | Vera batte i denti e prende appunti sul battere dei denti.
+          vera n| Chi non risponde non ha detto di sì.
+          | Lo guarda scritto. È una frase semplice. L'avrebbe capita chiunque, e molto prima.
+          | Allora rimette la pietra nel cassetto. Il fondo è di legno nudo. Ci passa un dito. È gelato.
+          vera s| ...Hanno freddo?
+          vera n| Ipotesi non verificabile.
+          | Prende le forbici. Taglia la coperta. Poi la tenda buona. Poi la vestaglia, quella con i gigli. Quadrati di quattro dita, imbottiti con quello che c'è. Uno per cassetto.
+          | Alle cinque del mattino ne ha fatti trecentododici. Ne mancano tremilaseicentonovanta. Le dita sensibili sono quattro. Sta benissimo.
+          | Resta il registro da aggiornare. Lo apre, scrive la data, e la mano va avanti da sola, come tutte le notti da trentuno anni: «Domanda aperta: che cosa».
+          | No.
+          | Si toglie gli occhiali. Li pulisce. Se li rimette.
+          | La mano ha scritto «chi».`);
+        C.sfx('knock'); await D(C, `commissario a| Dottoressa Lumen! Apra! Siamo autorizzati a sfondare in due lingue!
+          | Vera guarda l'armadio. Guarda i due telescopi. Guarda il materasso, l'unica cosa morbida che le resta.
+          vera a| Un momento! Qui c'è...
+          | Si volta. Quattromila cassetti. In trecentododici, stanotte, qualcuno sta un po' meno scomodo.
+          vera d| Qui c'è gente che dorme!`); return 'fine'; });
+      m(una('scrivania'), 'scrivOc', 'Prendi una pietra', async C => {
+        if ((S.flags.fatte || []).length < 3) return D(C, `| Sulla scrivania ci sono le pietre da catalogare. Basterebbe allungare una mano. Prima, però, il protocollo: esaurire le altre fonti di calore.`);
+        if (F('presa')) return D(C, `vera n| Una è sufficiente. È sempre stata sufficiente. È questo il problema.`);
+        set('presa'); await D(C, `| Le altre fonti sono esaurite. Restano le pietre. Ne prende una. Le mani sanno già come si fa: due dita, il pollice sopra, e si stringe finché non si scalda.
+          | Le dita non stringono.
+          vera n| Curioso. Riprovo.
+          | Non stringono.
+          vera n| ...Va bene. Allora prima si chiede.`); C.obj('Accosta la pietra alla tromba'); });
+    },
+    gente: () => {} },
   { id: 'nives', cap: 5, chi: 'nives', di: 'Nives', t: 'Quella che faceva finta', quando: 'L\'ultima notte, prima della torre', se: 'vigilia', map: copia('ponteBOc', 'ponteB'), x: 34.6, y: 16.6, dir: 'down', env: 'biancaS', music: 'ninna',
     inizio: C => D(C, `| L'ultima notte prima della torre. Dormono tutti, o fanno finta.
       | Nives fa finta. Quando Aren si alza e va verso il ponte, lei tiene gli occhi chiusi e conta fino a cento. Poi si alza anche lei.
@@ -564,6 +767,64 @@ export const OCCHI = [
         sergente n| Fuori, in servizio: venti.
         | Lo dice forte, verso la torre, con la voce che usava in cortile.
         sergente n| Presenti.`); return 'fine'; } }; } },
+  { id: 'ione', cap: 5, chi: 'ione', di: 'Ione', t: 'Apparecchiato per tre', quando: 'L\'ultima notte, quando tutti facevano finta di dormire', se: 'vigilia', map: copia('casaPOc', 'casaP'), x: 8.4, y: 10.6, dir: 'up', env: 'casaM', music: 'ninna',
+    inizio: (C, P) => D(C, `| Ione ha detto buonanotte a tutti, uno per uno. Poi è andata dalla parte sbagliata.
+      | La casa vicino al mulino ha la porta accostata. Tre gradini.
+      @sfx scricchiolio
+      | Il terzo scricchiola.
+      ione f| Anche per me.
+      | ${P.ione === 0 ? 'Aren ha detto: «Allora la inventiamo.» Lei gli ha creduto. È andata a vedere che cosa avrebbe voluto dire crederci.' : P.ione === 1 ? 'In testa ha ancora il valzer. Tre note che salgono, due che scendono. L\'ultima resta su.' : 'Ha le dita bianche di gesso. Un sacco di giorni, tutti quadrati, tutti da fare.'}`), obj: 'Guarda la casa, senza fretta',
+    arredi: (st, P) => {
+      const una = k => st.props.find(q => q.k === k), m = (p, id, l, run) => { if (p) { p.o.id = id; p.act = { l, run }; } };
+      if (P.casa === 2) st.addProp('candelabro', 9.6, 5);
+      m(una('camino'), 'caminoOc', 'Scaldati', dice('camino', `| Mette le mani davanti al fuoco. Il fuoco si vede lo stesso, attraverso.
+        | Dentro il Telaio non c'era niente da guardare. Però si sentiva. Avanti, indietro. E fra un avanti e un indietro, da qualche parte sotto, una casa.
+        ione n| Un cucchiaio. Un gradino. Uno spiffero.
+        ione t| Una bambina che diceva: «Ancora una.»
+        | Non sapeva che cosa fosse, una bambina. Non sapeva che cosa fosse «ancora». Rallentava lo stesso, un poco, per arrivare alla fine della storia insieme a lei.
+        ione c| I fili di quell'anno sono tutti storti. Non se n'è mai accorto nessuno.`, '| Lo spiffero le passa attraverso senza chiedere scusa. È uno di casa.', guarda));
+      m(una('lettino'), 'lettinoOc', 'Guarda', dice('letto', `| Un letto corto. La coperta ha una piega sola, da una parte: quella di chi ci si siede sopra a raccontare.
+        | ${P.casa === 0 ? 'Sotto, nella polvere, c\'è un rettangolo pulito. Il disegno è nella tasca di Aren. Ione appoggia la mano lì, dove non c\'è più: tre persone, capelli blu, sciarpa rossa, treccia storta.' : 'Sotto c\'è il disegno. Tre persone che si tengono per mano: capelli blu, sciarpa rossa, treccia storta. Sopra, il campanile.'}
+        ione n| Il campanile è venuto bene.
+        | ${P.casa === 0 ? 'Se lo ricorda bene. ' : ''}Bianco, alto, un po' storto. In cima c'è un puntino che quasi tutti prenderebbero per una macchia di mora.
+        ione s| Ha una faccia.
+        | Due occhi e una bocca, grandi come granelli. Qualcuno, a sei anni, aveva pensato che là dentro ci fosse una persona. E l'aveva fatta sorridere.
+        ione t| ...Mi vedevi.`, 'ione t| Mi vedevi. Prima di tutti.', guarda));
+      m(una('stipite'), 'stipiteOc', 'Guarda le tacche', dice('tacche', `| Le tacche sullo stipite, una per anno. ${P.grande ? 'Poi un salto lunghissimo, e in alto, col gesso: «Grande.»' : 'Si fermano al sei.'}
+        | Ione ci si mette contro. Dritta, con i talloni uniti. Alza una mano sopra la testa, e la mano passa nel legno.
+        ione n| Non vale. Riprovo.
+        | La seconda volta pensa al nome. Forte, come lo dice lui. La mano si ferma. Con l'unghia fa un segno piccolissimo.
+        | Non ci scrive l'anno: non saprebbe quale. Ci pensa su.
+        ione f| «Qui.»`, '| Il segno è ancora lì. Lei controlla due volte.', guarda));
+      m(una('tavolaA'), 'tavolaOc', 'Siediti', async C => {
+        const n = (S.flags.fatte || []).length; if (n < 3) return D(C, `| Tre scodelle, tre cucchiai${P.casa === 1 ? ', due tazze e il segno tondo di una terza' : ', tre tazze'}. La minestra fuma da milleduecento anni. Ione conta i posti. Sono giusti. È proprio questo.\nione n| Prima guardo il resto.`);
+        await D(C, `| Tre posti. Lei gira intorno alla tavola una volta. Poi un'altra.
+          | Il primo è di chi sale alla torre. Il secondo è di chi lo aspetta. Il terzo è quello con la sedia bassa.
+          ione n| Non è che manchi. È che non è mai stato chiesto.
+          | Apre la credenza. Le scodelle sono tre di misura. In fondo ce n'è una spaiata, con un fiore dipinto male: quella degli ospiti.
+          ione s| C'era una scodella per gli ospiti.`);
+        await C.fade(1, 700); C.place('ione', 10, 8.4, 'left'); C.pose('ione', 'sit'); C.music('legame'); await C.cam(8.6, 7.6, 0); await C.fade(0, 1000);
+        await D(C, `| La mette nel quarto lato, quello verso la porta. Si siede. Aspetta di passare attraverso lo sgabello.
+          | Lo sgabello la tiene.
+          | Il cucchiaio, nella pentola, gira da solo. Un giro. Torna indietro. Poi si ferma, come fa una persona quando sente che è entrato qualcuno.
+          ione n| Permesso.
+          | Assaggia. È la prima cosa che assaggia da sola, senza guardare prima come fanno gli altri.
+          ione s| È salata.
+          | Ne prende ancora.
+          ione r| È salatissima!
+          | Ride, con una mano davanti alla bocca per non svegliare la bambina. La bambina è cresciuta milleduecento anni fa. Ione tiene la mano lì lo stesso.
+          ione c| Qualcuno ci ha pianto dentro, cucinando. E nessuno gliel'ha mai detto.
+          | ${P.ione === 0 ? 'Domani c\'è da inventare una strada che non c\'è. Stasera c\'è da finire la scodella. Una cosa alla volta: è così che fanno, le persone.' : P.ione === 1 ? 'Canticchia, fra un cucchiaio e l\'altro. Quando arriva all\'ultima nota, quella che resta su, dal piano di sopra della torre qualcosa rallenta. Appena. Come per arrivare alla fine insieme.' : 'Con il gesso che le è rimasto sotto le unghie fa un quadratino sul tavolo, vicino alla scodella. Lo colora. «Oggi.» È il primo che riempie da sola.'}`);
+        await C.fade(1, 800); C.pose('ione', null); C.place('ione', 8.4, 10.8, 'up'); C.music('ninna'); await C.cam(8.4, 9, 0); await C.fade(0, 900);
+        await D(C, `| Lava la scodella. La asciuga con la manica. Sta per rimetterla in fondo alla credenza.
+          | Poi no.
+          | La lascia sulla tavola, accanto alle altre tre, con il cucchiaio dalla parte giusta.
+          ione t| Io vado. Non so se torno. Però adesso, se torno, si sa dove.
+          @sfx scricchiolio
+          | Il terzo gradino scricchiola. La porta si chiude da sola, piano.
+          | In quella casa la minestra fuma ancora. Da stanotte, per quattro.`); return 'fine'; });
+    },
+    gente: () => {} },
 ];
 export const occhio = id => OCCHI.find(o => o.id === id);
 export const compagni = R => Object.keys(R).filter(k => CHARS[k]);
@@ -586,6 +847,46 @@ latta n| VUOI CHIEDERE?
 | Aren guarda il cassetto. Guarda la luce nel petto di Latta, che non si muove.
 aren t| Non stasera.
 latta f| REGISTRATO. NON SCADE.` },
+  { id: 'ocGrigio', t: 'L\'orecchio sinistro', who: ['runa'], bond: 'branco', if: visto('grigio', 'runa'), txt: `aren n| La prima notte alla Rocca. Tu eri fuori dalla porta, nella neve.
+runa n| Ero sulla porta.
+aren n| La mattina avevi una mano dentro.
+| Runa guarda Grigio. Grigio si guarda una zampa.
+runa n| L'ha spostata lui.
+aren f| Che cosa gli hai chiesto, di noi?
+runa n| Se eravate un branco. Ha detto: rumorosi, uno conta male, una non c'è ancora tutta.
+aren n| E io?
+runa f| Che hai provato a dargli una rapa. L'ha perdonato. Il resto lo sta ancora annusando.` },
+  { id: 'ocJun', t: 'Tenuto in caldo', who: ['saya'], if: visto('jun', 'saya'), txt: `saya n| Stamattina il maestro ha lasciato metà del riso.
+aren n| Non aveva fame?
+saya n| Gliel'ho chiesto. Ha detto: «È per una persona in ritardo.»
+| Saya sistema la spada sulle ginocchia. È già dritta.
+aren t| E tu?
+saya n| Mi sono seduta. Ho detto: «Scusi il ritardo.»
+| Il fuoco scricchiola.
+saya c| L'ho finito tutto. Era freddo.
+saya f| Era buonissimo.` },
+  { id: 'ocVera', t: 'Quattro dita per lato', who: ['vera', 'latta'], if: visto('vera', 'vera'), txt: `latta n| DOTTORESSA. I CUSCINETTI NEI CASSETTI. MISURA: QUATTRO DITA PER LATO. MATERIALE: VARIO. UNO È A GIGLI.
+vera n| Era una vestaglia.
+latta n| ERA CALDA?
+vera n| Moltissimo.
+| Vera si stringe nel camice. È un camice sottile.
+latta n| QUATTROMILA CUSCINETTI. FUNZIONE?
+vera n| Nessuna. Il vetro non sente il freddo. L'ho verificato.
+latta n| QUANDO?
+vera t| Dopo.
+| Latta si sposta di due passi, dalla parte da cui viene il vento. Resta lì.
+latta f| ANCHE QUESTO NON HA FUNZIONE.` },
+  { id: 'ocIone', t: 'La scodella degli ospiti', who: ['ione'], if: visto('ione', 'ione'), txt: `ione n| Aren. La minestra, in quella casa. L'hai assaggiata?
+aren n| No. Mi sembrava di rubarla.
+ione n| È salata.
+aren s| Tu l'hai assaggiata?
+ione f| Tre volte. Ho lavato la scodella.
+| Aren sta per chiederle quando. Poi pensa a una notte in cui tutti facevano finta di dormire.
+aren n| Quella col fiore dipinto male?
+ione s| Come lo sai?
+aren t| Non lo so. Però so che il fiore l'ho dipinto io.
+| Ione ci pensa per un bel po'.
+ione f| È un fiore pessimo.` },
   { id: 'ocDama', t: 'Il destro', who: ['ilaria'], if: visto('dama', 'ilaria'), txt: `aren n| Al ballo. Dopo il valzer. Sei rimasta?
 ilaria n| Avevo delle cose da sistemare.
 aren n| Quanto?
