@@ -10,10 +10,14 @@ import { orme } from './orme.js';
 import { lanterna } from './lanterna.js';
 import { bivi } from './bivi.js';
 import { bugie } from './bugie.js';
+import { manovra } from './manovra.js';
+import { assaggio } from './assaggio.js';
+import { spende } from './spende.js';
 import { GIOCHI, SCHEMI, cisono, migliore, segna } from './data/tavolo.js';
 // Dal risultato di ogni gioco al numero da ricordare (meno è meglio); undefined se non è riuscito, null se si smette
-const CONTA = { orme: r => r.voto ? r.errori : undefined, lanterna: r => r.arenate.length, bivi: r => r.incontro || r.paese.length ? undefined : r.girati.length, bugie: r => r.voto ? 2 - r.voto : undefined };
-export const gioca = async s => { if (s.g === 'pesa') return pesa(...s.q); const r = await { specchi, barche, stelle, orme, lanterna, bivi, bugie }[s.g](CONTA[s.g] ? { ...s.q, smetti: 1 } : s.q); return r && CONTA[s.g] ? CONTA[s.g](r) : r; };
+const CONTA = { orme: r => r.voto ? r.errori : undefined, lanterna: r => r.arenate.length, bivi: r => r.incontro || r.paese.length ? undefined : r.girati.length, bugie: r => r.voto ? 2 - r.voto : undefined, manovra: r => r.v === 2 ? r.mosse : undefined, assaggio: r => r.v === 2 ? r.prove : undefined, spende: r => r.v === 2 ? r.spese : undefined };
+let dopo = ''; // che cosa hanno capito gli altri, in «Poche parole»
+export const gioca = async s => { if (s.g === 'pesa') return pesa(...s.q); const r = await { specchi, barche, stelle, orme, lanterna, bivi, bugie, manovra, assaggio, spende }[s.g](CONTA[s.g] ? { ...s.q, smetti: 1 } : s.q); dopo = s.g === 'spende' && r ? r.senso?.r || s.q.no : ''; return r && CONTA[s.g] ? CONTA[s.g](r) : r; };
 export async function tavolo() {
   if (auto.on) { for (const s of cisono()) { auto.log?.('', s.nota); const n = await gioca(s); if (n !== null && n !== undefined) segna(s, n); } return; }
   let su = 0;
@@ -25,6 +29,6 @@ export async function tavolo() {
       }
       if (C.length < SCHEMI.length) el('p', 'v', 'C\'è ancora posto sul tavolo: qualcuno ne porterà altri.', L); const c = el('button', 'btn k', 'Chiudi', d); c.onclick = () => { Audio.sfx('ok'); via(null); }; Input.onMenu = () => via(null); Input.onOk = () => {}; L.scrollTop = su;
     });
-    if (!s) return; const n = await gioca(s); if (n === undefined) ui.toast('Non è riuscito. Il foglio resta sul tavolo'); else if (n !== null && segna(s, n) && n <= s.top) ui.toast('Meglio di così non si può');
+    if (!s) return; const n = await gioca(s); const meglio = n !== null && n !== undefined && segna(s, n) && n <= s.top; if (dopo) ui.toast(dopo); else if (n === undefined) ui.toast('Non è riuscito. Il foglio resta sul tavolo'); else if (meglio) ui.toast('Meglio di così non si può');
   }
 }

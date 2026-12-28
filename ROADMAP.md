@@ -100,6 +100,7 @@ Scegliere la prima voce aperta, farla, giocarla e guardarla su schermo da telefo
 - 0.110.0: «Manca qualcosa», storia breve su un compagno di viaggio.
 - 0.111.0: «Venerdì da Brando», una serata che raccoglie i personaggi delle storie brevi già finite.
 - 0.112.0: «Pareggio», storia breve su una compagna di viaggio.
+- 0.113.0: nove schemi nuovi al tavolo dei rompicapi, e un posto in più a «Venerdì da Brando».
 - Poi, in quest'ordine: altre storie brevi su un personaggio, da aprire dopo la fine, come La Capitana e Trenta sere (idea dell'autore).
 
 ## Piano dell'autore (27 dicembre 2026)

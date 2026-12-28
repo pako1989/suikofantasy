@@ -3,7 +3,7 @@
 //   Righe: . libero, # ostacolo, U uscita. Ogni mossa sposta un pezzo, o nessuno; poi ogni ronda fa un passo del suo giro e guarda avanti per r caselle, finché non trova un ostacolo.
 //   Chi resta in vista è perso. Chi arriva sull'uscita è salvo. Se ne può tornare indietro di una mossa, sempre.
 // → { v: 2 tutti salvi, 1 almeno uno salvo, 0 nessuno; salvi, mosse }. Nelle prove decide auto.manovra(q), che restituisce le mosse: [pezzo, x, y] oppure null per aspettare.
-import { ui, el, auto } from './ui.js';
+import { ui, el, auto, smetti } from './ui.js';
 import { Input } from './input.js';
 import { Audio } from './audio.js';
 const cella = (q, x, y) => q.righe[y]?.[x] || '#', stesso = (a, b) => a[0] === b[0] && a[1] === b[1];
@@ -44,6 +44,6 @@ export function manovra(q) {
     };
     const passo = m => { const a = ora(), n = muovi(q, a, m); S.push(n); const X = n.persi.slice(a.persi.length); Audio.sfx(X.length ? 'ko' : n.salvi.length > a.salvi.length ? 'heal' : 'passo'); disegna('', X); };
     $('.asp').onclick = () => { if (!fine) passo(null); }; $('.ind').onclick = () => { if (S.length > 1) { S.pop(); Audio.sfx('time'); disegna(); } }; $('.via').onclick = () => { if (!fine) return; Input.onOk = okP; Input.onMenu = menuP; d.remove(); res(esito(q, ora())); };
-    Input.onOk = () => { const b = document.activeElement; if (d.contains(b)) b.click(); }; Input.onMenu = () => {}; disegna();
+    const esce = () => { if (!d.isConnected) return; Input.onOk = okP; Input.onMenu = menuP; d.remove(); res(null); }; smetti($('.giu'), q, esce); if (q.smetti) $('.via').textContent = 'Fatto'; Input.onOk = () => { const b = document.activeElement; if (d.contains(b)) b.click(); }; Input.onMenu = () => { if (q.smetti) esce(); }; disegna();
   });
 }

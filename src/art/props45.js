@@ -19,5 +19,8 @@ Object.assign(PROPS, {
   scodellaVn: su(p => { p.ell(14, 11, 9, 5, W, { bulge: .8 }); p.ell(14, 8, 9, 3, '#c8b898'); p.ell(14, 8, 7, 2, '#8a7a68'); }),
   manigliaVn: su(p => { p.rect(6, 4, 5, 12, O, { bulge: .7 }); p.cap(9, 9, 23, 9, 2, O, { b: .6 }); }),
   tazzeVn: su(p => { for (const x of [8, 20]) { p.rect(x - 5, 6, 8, 9, W, { bulge: .7 }); p.ell(x - 1, 6, 4, 1.4, '#8a5a3a'); p.cap(x + 4, 8, x + 4, 12, 1, W); } }),
+  torreVn: su(p => { p.rect(9, 12, 11, 4, L, { bulge: .5 }); p.rect(10.5, 5, 8, 8, '#c89a62', { bulge: .7 }); for (const x of [9, 13, 17]) p.rect(x, 1, 3, 4, '#c89a62', { bulge: .4 }); p.rect(9, 4, 11, 2, L); }),
+  banderuolaVn: su(p => { p.rect(7, 13, 14, 3, S, { bulge: .5 }); p.cap(14, 13, 16, 3, 1, G); p.cap(7, 9, 24, 2, 1.3, O, { b: .5 }); p.poly([[21, 0], [27, 1], [23, 6]], O); p.cap(7, 9, 4, 7, 1, O); }),
+  compitoVn: su(p => { p.poly([[5, 2], [22, 3], [24, 15], [4, 14]], W, { bulge: .2 }); for (const y of [6, 8.4, 10.8]) p.cap(7, y, 19, y + .6, .5, '#8a8478'); p.cap(17, 4, 21, 5, .9, '#c83a34'); }),
 });
 FOOT.cuscinoVn = [0, 0];

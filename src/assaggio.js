@@ -2,7 +2,7 @@
 // q: { titolo, dice, sa: [cose capite guardando in giro], ing: { id: [nome, colore] }, sol: [id in ordine], prove }
 //   Pallino pieno: ingrediente giusto al momento giusto. Pallino vuoto: ingrediente giusto, ma prima o dopo.
 // → { v: 0-2, prove: quante se ne sono usate, meglio: quanti al posto giusto nell'assaggio migliore }. 2 se la ricetta torna, 1 se ne torna almeno metà. Nelle prove decide auto.assaggio(q), che restituisce gli assaggi in fila.
-import { ui, el, auto } from './ui.js';
+import { ui, el, auto, smetti } from './ui.js';
 import { Input } from './input.js';
 import { Audio } from './audio.js';
 export const voto = (q, t) => { const qui = t.filter((k, i) => k === q.sol[i]).length, c = t.filter(k => q.sol.includes(k)).length; return { qui, altrove: c - qui }; };
@@ -28,6 +28,6 @@ export function assaggio(q) {
       disegna(fine && !ok ? m + ' Gli assaggi sono finiti.' : ok ? m : `${m}. ${q.prove - L.length === 1 ? 'Resta un assaggio.' : `Restano ${q.prove - L.length} assaggi.`}`.replace('..', '.')); if (fine) { d.classList.add('fatto'); const b = $('.via'); b.disabled = false; b.textContent = 'In tavola'; b.focus(); }
       const f = $('.fatti'); f.scrollTop = f.scrollHeight;
     };
-    Input.onOk = () => { const b = document.activeElement; if (d.contains(b)) b.click(); }; Input.onMenu = () => {}; disegna();
+    const esce = () => { if (!d.isConnected) return; Input.onOk = okP; Input.onMenu = menuP; d.remove(); res(null); }; smetti($('.giu'), q, esce); Input.onOk = () => { const b = document.activeElement; if (d.contains(b)) b.click(); }; Input.onMenu = () => { if (q.smetti) esce(); }; disegna();
   });
 }

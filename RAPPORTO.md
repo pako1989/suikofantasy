@@ -479,3 +479,10 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Scontri rigiocati 40 volte in automatico per difficoltà: capo vinto fra l'85% e il 98% a Normale e fra il 60% e il 65% a Difficile; il primo scontro sempre.
 - Schermate guardate in verticale, in orizzontale e su un telefono piccolo: mancava un fiume, dipinto come erba, corretto.
 - Volti classici provvisori. Non provata su un telefono vero.
+
+## 0.113.0: altri nove fogli sul tavolo
+
+- Tavolo dei rompicapi: trentatré schemi. Per ognuno dei nove nuovi la prova calcola il risultato migliore; per le ricette controlla che gli indizi lascino una sola risposta e che nessuno sia inutile (ne ha trovati quattro, corretti).
+- Pulsante «Smetti» nei tre giochi nuovi, solo al tavolo. La prova ora controlla anche i pulsanti tagliati e lo schermo in orizzontale: ne ha trovato uno, corretto.
+- «Venerdì da Brando» ha sette posti: riprovato con due, tre e sette ospiti e con tutti i finali. Chi aveva già fatto l'impresa con sei la conserva.
+- Non provata su un telefono vero.

@@ -7,20 +7,20 @@ import './maps45.js';
 import * as R from './story45.js';
 const { PALCHI45, OBIETTIVI45, COSE45, OSPITI, presenti, sentito, pronti, come } = R, qui = () => S.storia === 'venerdi';
 let muto = false; // durante una scena la gente la sceglie il palco
-// Tre da una parte e tre dall'altra. Runa sta in fondo, perché il lupo occupa parecchio
-const POSTI = { corvo: [7.6, 7.8, 'down'], selene: [10, 7.8, 'down'], latta: [12.4, 7.8, 'down'], goran: [7.6, 10.9, 'up'], fosco: [10, 10.9, 'up'], runa: [12.4, 10.9, 'up'] };
-const TAVOLA = { corvo: 7, selene: 9.4, latta: 11.4, goran: 8.2, fosco: 10.6, runa: 12.8 };
+// Quattro da una parte e tre dall'altra. Runa sta in fondo, perché il lupo occupa parecchio
+const POSTI = { corvo: [7, 7.8, 'down'], selene: [9, 7.8, 'down'], ottavia: [11, 7.8, 'down'], latta: [13, 7.8, 'down'], goran: [7.6, 10.9, 'up'], fosco: [10, 10.9, 'up'], runa: [12.4, 10.9, 'up'] };
+const TAVOLA = { corvo: 6.8, selene: 8.9, ottavia: 10.8, latta: 12.7, goran: 7.8, fosco: 9.9, runa: 11.8 };
 // Quello che ognuno ha portato, secondo il suo finale. Runa col secondo porta un cuscino, e sta per terra
-const DONI = { corvo: ['ficoVn', 'nodoVn', 'mappaVn'], selene: ['paneVn', 'bustaVn', 'calzaVn'], runa: ['listelloVn', 'cuscinoVn', 'ossoVn'], goran: ['cardineVn', 'chiodiVn', 'bicchiereVn'], fosco: ['vasettoVn', 'scodellaVn', 'manigliaVn'], latta: ['tazzeVn', 'tazzeVn', 'tazzeVn'] };
+const DONI = { corvo: ['ficoVn', 'nodoVn', 'mappaVn'], selene: ['paneVn', 'bustaVn', 'calzaVn'], runa: ['listelloVn', 'cuscinoVn', 'ossoVn'], goran: ['cardineVn', 'chiodiVn', 'bicchiereVn'], fosco: ['vasettoVn', 'scodellaVn', 'manigliaVn'], latta: ['tazzeVn', 'tazzeVn', 'tazzeVn'], ottavia: ['torreVn', 'banderuolaVn', 'compitoVn'] };
 const doni = W => { for (const k of presenti()) if (sentito(k) && !W.stage.prop('dono_' + k)) { const n = DONI[k][come(OSPITI[k])]; if (n === 'cuscinoVn') W.stage.addProp(n, 3.4, 5.4, { id: 'dono_' + k, nofoot: 1, solid: 0 }); else W.stage.addProp(n, TAVOLA[k], 9.45, { id: 'dono_' + k, nofoot: 1, solid: 0 }); } };
 // Le sedie libere; con «tutte», quando a tavola non c'è ancora nessuno, o non c'è più
 const sedie = (W, tutte) => { for (const k in POSTI) if ((tutte || !presenti().includes(k)) && !W.stage.prop('sedia_' + k)) W.stage.addProp('sediaBu', POSTI[k][0], POSTI[k][1], { id: 'sedia_' + k }).act = { l: 'Guarda', run: COSE45.sedia }; };
-const cast = () => presenti().map(k => [k, ...POSTI[k]]), pal = o => palco({ buio: 1, map: 'locVn', ...o, prima: Z => { sedie(Z.W, o.tutte); doni(Z.W); if (o.tutte === 7) Z.W.stage.addProp('sediaBu', 11.2, 10.9, { id: 'settima' }); } });
+const cast = () => presenti().map(k => [k, ...POSTI[k]]), pal = o => palco({ buio: 1, map: 'locVn', ...o, prima: Z => { sedie(Z.W, o.tutte); doni(Z.W); if (o.tutte > 1) Z.W.stage.addProp('sediaBu', 11.2, 10.9, { id: 'ottava' }); } });
 Object.assign(PALCHI45, {
-  prima: pal({ tutte: 6, x: 8.8, y: 7.2, dir: 'right', cam: [10, 8.6], cast: [['nellaBu', 11.2, 7.2, 'left']] }),
+  prima: pal({ tutte: 1, x: 8.8, y: 7.2, dir: 'right', cam: [10, 8.6], cast: [['nellaBu', 11.2, 7.2, 'left']] }),
   arrivi: C => pal({ x: 9, y: 12.6, dir: 'right', cam: [10, 9.6], cast: [['nellaBu', 11.4, 12.6, 'left'], ...cast()] })(C),
   cena: C => pal({ x: 5.9, y: 9.4, dir: 'right', cam: [10, 9.2], cast: [['nellaBu', 14.2, 9.4, 'left'], ...cast()] })(C),
-  tardi: C => pal({ tutte: presenti().length < 6 ? 6 : 7, x: 8.6, y: 12.4, dir: 'right', cam: [10, 10.4], cast: [['nellaBu', 12.8, 12.4, 'left']] })(C),
+  tardi: C => pal({ tutte: presenti().length < Object.keys(POSTI).length ? 1 : 2, x: 8.6, y: 12.4, dir: 'right', cam: [10, 10.4], cast: [['nellaBu', 12.8, 12.4, 'left']] })(C),
 });
 const apri = async C => { C.scene(); muto = true; try { await R.apertura(C); } finally { muto = false; } healAll(); await C.fade(1, 450); C.goto('locVn', 10, 12.8, 'up'); C.save(); C.end(); await C.fade(0, 500); };
 const servi = async C => {
