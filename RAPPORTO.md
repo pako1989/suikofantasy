@@ -456,3 +456,11 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Scontri rigiocati 40 volte in automatico per difficoltà: capo vinto il 95-100% a Normale e il 40-50% a Difficile, il primo scontro sempre.
 - Schermate guardate in verticale, in orizzontale e su un telefono piccolo.
 - Volti classici provvisori. Non provata su un telefono vero.
+
+## 0.110.0: Manca qualcosa
+
+- Storia breve dopo un finale, con un modo di giocare nuovo: ritrovare una ricetta assaggiando, con gli indizi raccolti in giro.
+- Prova dall'inizio ai tre finali, con quattro partite diverse; per ogni ricetta la prova controlla che gli indizi dicano il vero, che servano e che gli assaggi bastino.
+- Scontri rigiocati 40 volte in automatico per difficoltà: capo vinto il 100% a Normale e il 50% a Difficile, il primo scontro sempre.
+- Schermate guardate in verticale, in orizzontale e su un telefono piccolo. Il controllo automatico ha trovato una scritta poco leggibile, corretta.
+- Volti classici provvisori. Non provata su un telefono vero.
