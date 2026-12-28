@@ -4,7 +4,7 @@
 import { ui, el, esc } from './ui.js';
 import { Audio } from './audio.js';
 import { opts, saveOpts, peek, chiave, POSTI, DEL_GIOCO, CAPITOLI } from './state.js';
-import { GENERI, storia, finita, finiVisti, riuscita, unFinale } from './data/storie.js';
+import { GENERI, durata, storia, finita, finiVisti, riuscita, unFinale } from './data/storie.js';
 import { visti } from './data/finali.js';
 import { MONDO, DOVE, vale } from './data/diario.js';
 import { LUOGHI, ADESSO } from './data/mondo.js';
@@ -94,7 +94,7 @@ export function mappamondo(main, o) {
     porta(l.x, l.y);
   }
   function una(c, { s, u, fatta }) {
-    el('p', 'luch', `<b>${esc(s.nome)}</b> <span>${GENERI[s.genere][0]}${fatta ? ' · finita' : u ? ' · cominciata' : ''}</span>`, c); const t = el('p', 'lud', '', c), dice = n => { t.innerHTML = fatta ? esc(ADESSO[s.id][n][1]) : esc(s.d); };
+    el('p', 'luch', `<b>${esc(s.nome)}</b> <span>${GENERI[s.genere][0]} · ${durata(s)}${fatta ? ' · finita' : u ? ' · cominciata' : ''}</span>`, c); const t = el('p', 'lud', '', c), dice = n => { t.innerHTML = fatta ? esc(ADESSO[s.id][n][1]) : esc(s.d); };
     dice(fatta ? qualeFinale(s.id) : 0);
     // I finali già visti si toccano: il luogo racconta com'è dopo ognuno
     if (fatta) { const f = fini(s, c), Q = f ? [...f.querySelectorAll('span')] : []; if (s.fini && finiVisti(s.id).filter(Boolean).length > 1) Q.forEach((q, n) => { if (!finiVisti(s.id)[n]) return; const b = document.createElement('button'); b.textContent = q.textContent; q.replaceWith(b); b.classList.toggle('on', n === qualeFinale(s.id)); b.onclick = () => { Audio.sfx('ok'); f.querySelectorAll('button').forEach(k => k.classList.toggle('on', k === b)); dice(n); }; }); }

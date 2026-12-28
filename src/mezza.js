@@ -3,7 +3,7 @@
 //   sente: { posto: '...una parola sentita' }, strisce: { id: { t, va: posto giusto } }, spia: ['per ogni posto, che cosa fa capire la risposta giusta'] }. Una striscia senza `va` è di un'altra conversazione.
 //   Dopo la riga fissa n c'è il posto n. Chi sbaglia non perde: le strisce giuste restano, e un posto sbagliato dice perché.
 // → { v: 0-2, prove }: 2 alla prima lettura, 1 alla seconda, 0 dopo. Nelle prove decide auto.mezza(q), che restituisce quante letture sbagliate si fanno prima.
-import { ui, el, auto } from './ui.js';
+import { ui, el, auto, smetti } from './ui.js';
 import { Input } from './input.js';
 import { Audio } from './audio.js';
 export const voto = errori => Math.max(0, 2 - errori);
@@ -30,6 +30,6 @@ export function mezza(q) {
       if (fine) return chiudi(); if (fila.includes(null)) return; const S = storte(q, fila); fila.forEach((_, i) => { if (!S.includes(i)) fermi.add(i); });
       if (!S.length) { fine = 1; dice = q.fatto || 'Adesso si legge tutta.'; Audio.sfx('bell'); d.classList.add('fatto'); } else { errori++; Audio.sfx('no'); for (const i of S) { male.set(i, q.spia[i]); fila[i] = null; } dice = `${S.length === 1 ? 'Una riga non torna' : S.length + ' righe non tornano'}. ${q.spia[S[0]]}`; libero(); } disegna();
     };
-    Input.onOk = () => { const b = document.activeElement; if (d.contains(b)) b.click(); }; Input.onMenu = () => {}; disegna();
+    Input.onOk = () => { const b = document.activeElement; if (d.contains(b)) b.click(); }; Input.onMenu = () => {}; smetti($('.banco'), q, () => { Input.onOk = okP; Input.onMenu = menuP; d.remove(); res(null); }); disegna();
   });
 }
