@@ -19,7 +19,7 @@ export const COSE41 = [
   { campana: ['La campana batte tre colpi di troppo.', `@sfx bell ; wait 400 ; sfx bell ; wait 400 ; sfx bell\n| Sono le nove. La campana ha suonato dodici volte.\nseleneSl n| Tre di troppo.\n| «Sempre tre», dice una voce da sotto una finestra. «Dal temporale del '61. Uno ci si affeziona.»`],
     sentiero: ['Un sentiero sale al rifugio. Ci passa qualcuno.', `| Dietro l'ultima casa parte un sentiero, su per il bosco. In cima si vede un tetto.\n| L'erba è piegata. Sempre dallo stesso piede, sempre un po' più a sinistra.\nseleneSl n| Zoppica. O porta qualcosa di pesante e non vuole farlo suonare.`],
     calza: ['Una calza sola ad asciugare. Da uomo, rammendata da poco.', `| Al filo di Filomena sono stesi due grembiuli, un lenzuolo e una calza da uomo. Una.\nseleneSl n| Una calza per volta. Così, se qualcuno chiede, è un ricordo.\nseleneSl t| ...È quello che avrei risposto io.`] },
-  { fumo: ['Ieri dal rifugio usciva fumo. L\'ha visto anche Orlac.', `| Dal tetto del rifugio esce un filo di fumo. Orlac l'ha già segnato sul suo taccuino, con l'ora.\nseleneSl n| Quindi non si può dire che lassù non c'è nessuno.`],
+  { fumo: ['Ieri dal rifugio usciva fumo. E la caccia è chiusa.', `| Dal tetto del rifugio esce un filo di fumo. Orlac l'ha già segnato sul suo taccuino, con l'ora. Accanto ha scritto: «*Caccia chiusa. Quindi non cacciatori.*»\nseleneSl n| Quindi non si può dire che lassù non c'è nessuno.`],
     forno: ['Dal forno mancano due pani al giorno. È scritto sul registro.', `| Il registro del forno. Ogni mattina, due pani segnati e non pagati. Orlac ci ha messo sopra il pollice, e ci è rimasto.\nseleneSl n| Quindi non si può dire che non manca niente.`],
     pollaio: ['Il pollaio è vuoto: la volpe, a Pasqua.', `| Il pollaio di Nunzia. Una piuma, una ciotola asciutta e un cartello: «La volpe. A Pasqua. Che Dio la strozzi.»\nseleneSl n| Quindi non si può dare la colpa alle galline.`] },
 ];
@@ -28,12 +28,12 @@ const riscontri = n => Object.entries(COSE41[n]).filter(([k]) => vistoSl(k)).map
 // ---------------------------------------------------------------- I verbali
 const CHI = ['cesira', 'amil', 'nunzia', 'gino', 'posta'], VERI1 = { gino: w => w === 'posta', cesira: w => w !== 'cesira', amil: w => w === 'cesira' || w === 'nunzia', nunzia: w => w !== 'cesira' && w !== 'nunzia' };
 // I posti: che cosa si può dire di ognuno
-const POSTI = { porto: ['tanti', 'caldo', 'mare'], capitale: ['tanti', 'caldo', 'lampioni'], valico: ['tanti', 'neve'], miniera: ['tanti', 'caldo'], rifugio: ['tre'] }, VERI2 = { prima: 'tanti', seconda: 'caldo', terza: 'mare', quarta: 'tre', quinta: 'lampioni' };
+const POSTI = { porto: ['tanti', 'caldo', 'mare'], capitale: ['tanti', 'caldo', 'lampioni'], miniera: ['tanti', 'caldo'], rifugio: ['tre'] }, VERI2 = { prima: 'tanti', seconda: 'caldo', terza: 'mare', quarta: 'tre', quinta: 'lampioni' };
 export const VERBALI = [
   { titolo: 'Chi ha scritto la lettera?', dice: 'Quattro risposte. Una sola è vera. Segna chi mente.', segna: 'Mente', quante: 3, voci: [
     { id: 'gino', n: 'Gino, il postino', t: '«È arrivata con la posta, stamattina.»' }, { id: 'cesira', n: 'Cesira, la locanda', t: '«Io non l\'ho scritta.»' }, { id: 'amil', n: 'Amilcare, il maestro', t: '«È stata Cesira. Oppure Nunzia.»' }, { id: 'nunzia', n: 'Nunzia, il forno', t: '«Non è stata una donna.»' }],
     no: L => CHI.some(w => Object.keys(VERI1).every(k => VERI1[k](w) !== L.includes(k))) ? null : 'Non torna: con queste risposte non può averla scritta nessuno.' },
-  { titolo: 'Cinque lettere', dice: 'Quattro le hanno inventate in paese. Una no. Lui può essere al porto, nella capitale, al valico, in miniera o qui sopra, al rifugio. Se una lettera inventata, per caso, dice il vero, non torna.', segna: 'Vera', quante: 1, voci: [
+  { titolo: 'Cinque lettere', dice: 'Quattro le hanno inventate in paese. Una no. In qualunque posto sia, solo la sua può dire il vero.', posti: ['Al porto si è in tanti, al caldo, sul mare.', 'Nella capitale si è in tanti, al caldo, coi lampioni.', 'In miniera si è in tanti, al caldo.', 'Al rifugio si è soli, al freddo, e si sente la campana.'], segna: 'Vera', quante: 1, voci: [
     { id: 'prima', n: 'La prima', t: '«Siamo in tanti, e la minestra è buona.»' }, { id: 'seconda', n: 'La seconda', t: '«Dormo al caldo.»' }, { id: 'terza', n: 'La terza', t: '«Di notte si sente il mare.»' }, { id: 'quarta', n: 'La quarta', t: '«La campana ne batte tre in più. Mi fa compagnia.»' }, { id: 'quinta', n: 'La quinta', t: '«Hanno acceso i lampioni, sembra giorno.»' }],
     no: ([k]) => Object.values(POSTI).some(P => Object.entries(VERI2).every(([j, c]) => P.includes(c) === (j === k))) ? null : 'Non torna: dovunque sia, sarebbe vera anche un\'altra.' },
   { titolo: 'Una bugia che regga', dice: 'Orlac li interroga uno per volta. Scegli tu che cosa dicono: devono poter essere vere tutte insieme.', voci: [
@@ -43,7 +43,7 @@ export const VERBALI = [
     { id: 'amil', n: 'Amilcare: conferma?', t: ['«Ieri Gino mi ha portato il giornale, a valle.»', '«Gino? Non ha mai fumato in vita sua.»', '«Gli ho detto mille volte di smettere, con quella pipa.»'] }],
     no: s => s.cesira === 0 ? 'Non regge: dal rifugio usciva fumo.' : s.nunzia === 2 ? 'Non regge: i pani mancano, c\'è il registro.' : s.nunzia === 0 ? 'Non regge: di galline non ce n\'è più una.' : s.cesira === 1 ? 'Non regge: la caccia è chiusa, e Orlac ha contato gli stivali.' : s.gino !== 1 ? 'Non regge: Gino non può essere in due posti.' : s.amil === 0 ? 'Non regge: il maestro lo mette a valle.' : s.amil === 1 ? 'Non regge: allora al rifugio che cosa ci fa, senza pipa?' : null },
 ];
-async function verbale(n) { const r = await bugie({ ...VERBALI[n], sa: riscontri(n) }); (S.flags.verbSl ||= [])[n] = r.voto; return r.voto; }
+async function verbale(n) { const r = await bugie({ ...VERBALI[n], sa: [...VERBALI[n].posti || [], ...riscontri(n)] }); (S.flags.verbSl ||= [])[n] = r.voto; return r.voto; }
 
 // ---------------------------------------------------------------- Prima: la licenza
 export async function apertura(C) {
@@ -72,7 +72,7 @@ export async function apertura(C) {
 export const TONI = ['Leggerla così com\'è', 'Leggerla correggendo l\'apostrofo', 'Restituirla senza leggerla'];
 async function sera1(C) {
   await palco(C, 'cucina'); C.music('ninna'); await C.fade(0, 900);
-  await D(C, `| La cucina di Filomena. Ogni volta che arriva una lettera, il paese si siede qui ad ascoltarla. Filomena ha settant'anni e dice che gli occhi non le servono più.
+  await D(C, `| La cucina di Filomena. Ogni volta che arriva una lettera, il paese si siede qui ad ascoltarla. Filomena ha sessantacinque anni e dice che gli occhi non le servono più.
     filoSl f| Lei è quella nuova. Ha una bella voce diritta. Me la legge lei?
     cesiraSl s| No! Cioè, la leggo sempre io.
     filoSl n| Appunto. Sentiamo un'altra voce.
@@ -99,14 +99,14 @@ async function sera1(C) {
     | Quella notte dorme quattro ore. Le altre le passa a contare le madri che scrivevano al suo ufficio. Otto. Ci sono sere in cui avrebbe voluto un paese così anche lei.`);
 }
 async function sera2(C) {
-  await palco(C, 'cucina'); C.music('memoria'); await C.fade(0, 900);
+  await palco(C, 'notte'); C.music('memoria'); await C.fade(0, 900);
   await D(C, `| La sera dopo Filomena tira fuori la scatola. Cinque lettere, le più consumate.
     filoSl n| Me le tenga lei, stanotte. Mi dica se sono in ordine.
     seleneSl n| In ordine di data?
     filoSl n| Di mano.
     @wait 500
     | Selene la guarda. Filomena sta spezzando il pane, e sorride al pane.
-    | Alla locanda, Selene mette le lettere una accanto all'altra. Cesira, Nunzia, Gino, Amilcare: le grafie ormai le riconosce. Ne resta una.
+    | Filomena si addormenta sulla sedia. O fa finta. Selene mette le lettere una accanto all'altra. Cesira, Nunzia, Gino, Amilcare: le grafie ormai le riconosce. Ne resta una.
     seleneSl s| Questa non è di nessuno.
     seleneSl n| Quattro sono inventate. Una no.`);
   const v = await verbale(1);
@@ -123,7 +123,7 @@ async function sera2(C) {
     seleneSl n| In parti uguali?
     cercaSl f| Ovvio che no.
     seleneSl n| Onesto. Peccato.`);
-  await C.battle('cercaSl');
+  await C.battle('cercaSl'); await palco(C, 'gradino'); await C.fade(0, 600);
   await D(C, `| I due scendono a valle legati con lo spago della posta. In cima, dal rifugio, qualcuno ha guardato tutto e non è scappato.
     nandoSl n| La gamba non mi va. Altrimenti sarei già in Kharsa.
     seleneSl n| Nando di Filomena. Diserzione. Due anni.
@@ -173,18 +173,19 @@ async function giorno3(C) {
       seleneSl n| Gliel'ho detto. È un paese dove non succede niente.
       orlacSl g| Sa che cosa ho imparato, in vent'anni? Che la verità ha sempre una sbavatura. Questa è *perfetta*. L'ha scritta lei.`][v] + `
     orlacSl a| Il rifugio lo brucio io, vuoto o pieno. Se è vuoto, chiedo scusa a una pipa.
-    @music brina ; sfx passo ; wait 500
+    @music brina ; sfx passo ; wait 500`);
+  await palco(C, 'scende'); await C.fade(0, 400); await D(C, `
     | Dal sentiero scende un uomo che zoppica. Ha in mano un tamburo da campo, e nessuna intenzione di farsi trovare da un altro.
     nandoSl d| C'è mia madre, in quella casa. Il fuoco non lo accende nessuno.
     seleneSl n| Le avevo detto di stare su.
     nandoSl n| Non me l'aveva detto.
     seleneSl n| Era sottinteso. Si metta alla mia destra.`);
   await C.battle('orlacSl');
-  await palco(C, 'dopo'); C.music('memoria');
+  await palco(C, 'dopo'); C.music('memoria'); await C.fade(0, 600);
   await D(C, `| Il registro di Orlac è caduto in una pozzanghera. Le taglie si sciolgono una sull'altra, e per un momento valgono tutte uguale.
     orlacSl t| Lei è finita, Vohl. Lo scriverò. Un'inquisitrice che mente.
-    seleneSl n| Scriva pure. L'archivio è mio. Le darò un numero, e poi lo perderò.
-    @wait 700
+    seleneSl n| Scriva pure. L'archivio è mio. Le darò un numero, e poi lo perderò.`);
+  await palco(C, 'casa'); await C.fade(0, 400); await D(C, `
     | Orlac se ne va a piedi. Il paese guarda Nando. Nando guarda una finestra accesa.
     ginoSl s| Ma... tu eri...
     nunzSl s| E noi per due anni...
@@ -201,10 +202,11 @@ async function giorno3(C) {
 // ---------------------------------------------------------------- I finali
 export const versoSl = () => verbSl(2) === 0 ? 3 : S.flags.doveSl === 0 ? 1 : 2;
 const FINI = {
-  1: `| Giovedì sera. Il paese è seduto in cucina. Sul tavolo c'è una lettera, perché è giovedì.
+  1: [['giovedi', `| Giovedì sera. Il paese è seduto in cucina. Sul tavolo c'è una lettera, perché è giovedì.
     filoSl n| Chi la legge?
     @sfx hit ; wait 500 ; sfx hit ; wait 900
     | Due colpi. Filomena posa il pane. Non corre. Si mette lo scialle buono, quello della buca, e va ad aprire.
+    @sfx door ; wait 400`], ['tavola', `
     filoSl n| Sei in ritardo per la minestra.
     nandoSl t| Due anni e tre mesi.
     filoSl t| È ancora calda.
@@ -217,8 +219,8 @@ const FINI = {
     nandoSl f| Questa è vera.
     | Selene ha il taccuino aperto. Scrive una riga e lo chiude: «*Pietralenta. Nessuna irregolarità.*»
     @wait 500
-    | Dorme nove ore. Alle dieci del mattino la campana ne batte tredici. Non la sente.`,
-  2: `| Giovedì sera. Il paese è seduto in cucina. Sul tavolo c'è una lettera, perché è giovedì. Sul davanzale ci sono due pani, e una calza.
+    | Dorme nove ore. Alle dieci del mattino la campana ne batte tredici. Non la sente.`]],
+  2: [['giovedi2', `| Giovedì sera. Il paese è seduto in cucina. Sul tavolo c'è una lettera, perché è giovedì. Sul davanzale ci sono due pani, e una calza.
     filoSl n| Questa di chi è?
     | Nessuno lo sa. Cesira guarda Nunzia. Nunzia guarda Gino. La grafia è dritta come un cancello.
     amilSl n| «Cara signora. Suo figlio sta bene. La gamba migliora. Ho verificato di persona, due volte. Si copra. Domani è un'altro giorno.»
@@ -228,27 +230,27 @@ const FINI = {
     filoSl t| L'ha messo apposta. Quella, un apostrofo sbagliato, se l'è dovuto *imporre*.
     @wait 700
     | In quel momento Selene è in viaggio, su un carro di fieno. Sul taccuino ha scritto: «*Pietralenta. Nessuna irregolarità.*» È la prima riga falsa di tutto l'archivio dell'Impero. L'ha riletta tre volte, per vedere se faceva male.
-    seleneSl c| No.
+    | Non faceva male.
     | Poi si addormenta. Nove ore. Il carrettiere fa il giro lungo, per non svegliarla.
-    | Ogni giovedì, da allora, in un paese di undici case arriva una lettera in più. Con la posta. Quella vera.`,
-  3: `| Il registro è bagnato, ma due uomini sono scesi a valle, e la voce è scesa con loro. Nando non può restare. Lo sa lui, lo sa Filomena, lo sa la campana.
+    | Ogni giovedì, da allora, in un paese di undici case arriva una lettera in più. Con la posta. Quella vera.`]],
+  3: [['addio', `| Il registro è bagnato, ma due uomini sono scesi a valle, e la voce è scesa con loro. Nando non può restare. Lo sa lui, lo sa Filomena, lo sa la campana.
     filoSl n| Ti ho messo due calze. Due.
     nandoSl t| Mamma.
     filoSl n| Vai, che poi piove.
     | Selene lo accompagna fino al confine. A ogni guardia mostra il distintivo e dice: «È con me.» È la bugia più corta che conosce.
     seleneSl t| La casa era storta. L'ho disegnata male.
     nandoSl f| Per essere la prima, stava in piedi.
-    @wait 800
+    @wait 800`], ['posta', `
     | Un mese dopo, a Pietralenta, il ragno trasloca. Nella buca c'è una lettera. È bagnata.
     ginoSl s| È arrivata. È arrivata *davvero*. Con la posta!
     | In cucina la legge Cesira, piano. «Qui si parla strano. Ho un letto e un lavoro. Domani è un'altro giorno.»
     filoSl t| È proprio lui.
     | E questa volta, a tavola, non mente nessuno.
     @wait 500
-    | Selene lo viene a sapere da Gino, per lettera. La mette in tasca, al posto delle manette. Quella notte dorme nove ore.`,
+    | Selene lo viene a sapere da Gino, per lettera. La mette in tasca, al posto delle manette. Quella notte dorme nove ore.`]],
 };
 async function finale(C) {
-  const f = versoSl(); await palco(C, f === 1 ? 'giovedi' : f === 2 ? 'giovedi2' : 'addio'); C.music(f === 1 ? 'villaggio' : 'ninna'); await C.fade(0, 1000); await D(C, FINI[f]); await C.fade(1, 1200);
+  const f = versoSl(); C.music(f === 1 ? 'villaggio' : 'ninna'); for (const [q, t] of FINI[f]) { await palco(C, q); await C.fade(0, 900); await D(C, t); } await C.fade(1, 1200);
   chiudi('bugie', f - 1); S.obj = ''; S.flags.finita = 1; await C.narr(`«${storia('bugie').fini[f - 1]}»`); C.save(); C.theEnd();
 }
 export const sere = [sera1, sera2, giorno3];

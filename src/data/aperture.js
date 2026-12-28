@@ -156,6 +156,10 @@ A('faro', 'L\'ultimo giro di luce', 'lume', { strati: [
   [.05, q => q.cielo([0, '#14203c'], [.6, '#5a5a86'], [1, '#d89a78']).nubi(5, q.O * .3, q.O * .7, '#8a7a94', .4, .8)],
   [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#4a6a4a'); cose(q, [['faroD1', 10, 14, 1]]); chi(q, [['elviraFa', -20, 52, 'up0']], { s: 1 }); }],
 ], vivo: [] }, 'A Capo Tacito il faro si accende da quarant\'anni alla stessa ora, e lo accende la stessa persona.', 'Al porto nuovo hanno messo quattordici boe. È arrivato un foglio: domani, al sorgere del sole, si spegne.', 'Prima di domani, però, c\'è una notte intera.');
+A('bugie', 'Mentono tutti', 'villaggio', { strati: [
+  [.05, q => q.cielo([0, '#5a7aa4'], [.6, '#c8a88a'], [1, '#f0d0a0'])],
+  [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#6a8a4e'); cose(q, [['campanaSl', 14, 14, 1]]); chi(q, [['selene', -16, 52, 'down0']], { s: 1 }); }],
+], vivo: [] }, 'Selene Vohl riconosce una bugia a dodici passi. È in licenza, per la prima volta in nove anni.', 'Le hanno consigliato un paese tranquillo: undici case, una campana, un forno. Qui non succede mai niente.', 'Glielo hanno già detto in quattro. Tutti nello stesso modo.');
 A('guado', 'Guado Secco', 'sogno', { strati: [
   [.05, q => q.cielo([0, '#141c38'], [.6, '#34456a'], [1, '#8a9ab4']).stelle(50)],
   [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#c8d4e0'); cose(q, [['bivioMp0', 8, 22, 1]]); chi(q, [['corvo', -18, 52, 'up0']], { s: 1 }); }],
