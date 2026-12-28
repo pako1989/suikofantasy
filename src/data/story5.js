@@ -371,6 +371,7 @@ const SOGLIA = i => async C => {
 };
 // ---------------------------------------------------------------- 6. Novantanove porte
 async function porte(C) {
+  C.inArrivo('torre');
   await palco(C, 'porte'); C.music('memoria'); await C.fade(0, 900);
   await G(C, `| Una stanza rotonda. Novantanove porte, tutte uguali, tutte socchiuse. Da ognuna esce una luce diversa.
     vera n| Settantasei, settantasette... Una per mondo. Le ha tenute. Le ha tenute tutte.
@@ -455,6 +456,7 @@ async function prima(C) {
 }
 // ---------------------------------------------------------------- 7. L'uomo con la corda in mano
 async function vetta(C) {
+  await C.filmato('torre');
   const il = dentro('ilaria'); await palco(C, 'vetta'); C.music('sogno'); C.post('wave', .4); await C.fade(0, 1400); C.post('wave', 0);
   await D(C, `| È sempre la stessa torre. È sempre la stessa campana.
     | E ogni volta, qualcuno è arrivato prima di lui.

@@ -525,6 +525,7 @@ async function figlia(C) {
 }
 // ---------------------------------------------------------------- 12. Il Coro
 async function coro(C) {
+  C.inArrivo('nomi');
   C.pose('ione', null); C.pose('nives', null); C.music(null); C.sfx('quake'); await D(C, `| Il vetro, sotto di loro, canta. Non una voce. Tutte.
     vera a| Le pietre rotte! Quelle del cannone! Sono state chiamate tutte insieme, e non c'è nessuno a rispondere! Stanno... si stanno prendendo per mano!
     | Schegge e foglie si alzano da terra e girano intorno al grande albero. Diventano un braccio. Dieci. Un volto fatto di volti.
@@ -543,7 +544,7 @@ async function coro(C) {
     brando n| Brando Ferri. Oste.
     oreste t| Leandro di Valdombra. Cavaliere. Mi deve un cavallo.
     ilaria t| Nives Aldani. Medico. Teo Rame. Inventore. Lina. Tommaso Venn. Agata Venn. Il vecchio Piero della chiusa.
-    | Lei ne sa più di tutti. Li dice da sempre, ogni sera. Questa volta qualcuno risponde.`);
+    | Lei ne sa più di tutti. Li dice da sempre, ogni sera. Questa volta qualcuno risponde.`); await C.filmato('nomi'); C.music('ninna');
   await D(C, `| Le schegge si accendono, una per ogni nome. Salgono. Dalla radura, poi dalla foresta intera, poi oltre gli alberi.
     | Sul campo di battaglia quattromila uomini guardano in su. Un vecchio lanciere comincia: dice il nome di suo fratello. Una balestriera dice quello di sua madre. Poi non si distingue più chi parla da una parte e chi dall'altra.
     leandro r| ...Oreste! Il cavallo! Ti ho legato il cavallo al pero!...
