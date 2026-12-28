@@ -18,6 +18,7 @@ const segna = t => { let s = '', i = 0; for (const [a, b, k] of opts.parole === 
 export const ui = {
   root, hud: null, adv: null, busy: false, log: [], vicini: [],
   init() {
+    for (const k of ['pointerup', 'pointercancel', 'blur']) addEventListener(k, () => { this.giu = 0; });
     const h = this.hud = el('div', '#hud', '', root); this.pad = el('div', '#pad', '<i></i>', h); this.ob = el('div', '#ob win', '', h); this.bmenu = el('button', '#bmenu win', '<svg viewBox="0 0 24 24" fill="none" stroke="#e8c477" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>', h); this.bmenu.setAttribute('aria-label', 'Menu'); this.bcura = el('button', '#bcura win hide', '<svg viewBox="0 0 24 24" fill="#ff8f8a" stroke="#ffd9c4" stroke-width="1.4"><path d="M12 20.5S3.5 15.4 3.5 9.3A4.6 4.6 0 0 1 12 6.8a4.6 4.6 0 0 1 8.5 2.5c0 6.1-8.5 11.2-8.5 11.2z"/></svg><span>Cura</span>', h); this.act = el('button', '#act win', 'Azione', h); this.hint = el('div', '#hint win hide', '', h); this.toasts = el('div', '#toasts', '', root); h.classList.add('hide');
   },
   showHud(v) { this.hud.classList.toggle('hide', !v); }, bars(v) { root.classList.toggle('bars', v); },
@@ -29,7 +30,7 @@ export const ui = {
     if (who && who !== eroe()) this.vicini = [who, ...this.vicini.filter(k => k !== who)].slice(0, 8);
     this.log.push([name, text]); if (this.log.length > 80) this.log.shift();
     if (auto.on) { auto.log?.(name, text); return; }
-    let d = document.getElementById('dia'); if (!d) d = el('div', '#dia', '', root); d.className = (who || name ? '' : 'narr') + (right ? ' dx' : '');
+    let d = document.getElementById('dia'); if (!d) d = el('div', '#dia', '', root); d.className = (who || name ? '' : 'narr') + (right ? ' dx' : '') + (this.giu && performance.now() - this.giu > 650 ? ' corre' : '');
     const pic = who && LOOKS[who] ? portraitURL(who, ex) : null; d.innerHTML = `<div class="box win">${pic ? `<img class="rit" alt="" src="${pic}">` : ''}${name ? `<div class="nome win">${esc(name)}</div>` : ''}<span class="tx"></span><span class="av hide">▼</span></div>`; this.tastoRileggi(d); const nato = performance.now(); this.tastoAvanti(d, () => { if (done) conta(); });
     const tx = d.querySelector('.tx'), av = d.querySelector('.av'); let done = false, i = 0, last = 0; const speed = [26, 50, 110, 1e6][opts.txt];
     const all = el('span'); all.style.visibility = 'hidden'; scrivi(all, text, em, 0, text.length); const shown = el('span'); tx.append(shown, all);
@@ -38,9 +39,11 @@ export const ui = {
       conta = () => { clearInterval(timer); if (!opts.avanti) return; let ms = 1000 + text.length * 48, t0 = performance.now(); timer = setInterval(() => { const t = performance.now(); if (!d.isConnected) return clearInterval(timer); if (!this.rilegge && !document.hidden) ms -= t - t0; t0 = t; if (ms <= 0) { clearInterval(timer); this.adv?.(); } }, 120); };
       let raf; const fin = () => { i = text.length; scrivi(shown, text, em, 0, i); all.textContent = ''; done = true; av.classList.remove('hide'); conta(); };
       const step = t => { if (done) return; if (!last) last = t; const n = Math.floor((t - last) * speed / 1000); if (n > 0) { last = t; const o = i; i = Math.min(text.length, i + n); scrivi(shown, text, em, 0, i); scrivi(all, text, em, i, text.length); if (Math.floor(o / 3) !== Math.floor(i / 3)) Audio.voice(who || name); } if (i >= text.length) fin(); else raf = requestAnimationFrame(step); };
-      raf = requestAnimationFrame(step); this.adv = () => { if (this.rilegge) return; if (!done) { cancelAnimationFrame(raf); fin(); } else { clearInterval(timer); this.adv = null; res(); } }; d.onpointerdown = e => { e.preventDefault(); const p = e.target.closest?.('.par'); if (p && performance.now() - nato > 450) { this.parola(p.dataset.k); d.querySelectorAll('.par').forEach(q => { if (q.dataset.k === p.dataset.k) q.className = ''; }); return; } this.adv?.(); };
+      raf = requestAnimationFrame(step); this.adv = () => { if (this.rilegge) return; if (!done) { cancelAnimationFrame(raf); fin(); } else { clearInterval(timer); this.adv = null; res(); } }; this.corri(d); d.onpointerdown = e => { e.preventDefault(); const p = e.target.closest?.('.par'); if (p && performance.now() - nato > 450) { this.parola(p.dataset.k); d.querySelectorAll('.par').forEach(q => { if (q.dataset.k === p.dataset.k) q.className = ''; }); return; } this.giu = performance.now(); this.adv?.(); }; if (this.giu && performance.now() - this.giu > 650) this.adv();
     });
   },
+  // Tenendo premuto sul riquadro le battute scorrono in fretta, finché si lascia o arriva una scelta
+  corri(d) { clearInterval(this.corsa); this.corsa = setInterval(() => { if (!d.isConnected) { this.giu = 0; return clearInterval(this.corsa); } const v = !!this.giu && !this.rilegge && performance.now() - this.giu > 650; d.classList.toggle('corre', v); if (v) this.adv?.(); }, 90); },
   // Le battute già passate, da rileggere senza uscire dal dialogo
   tastoRileggi(p) { const b = el('button', 'rl win', 'Rileggi', p); b.onpointerdown = e => e.stopPropagation(); b.onclick = e => { e.stopPropagation(); Audio.sfx('ok'); this.rileggi(); }; return b; },
   tastoAvanti(p, poi) { const b = el('button', 'rl va win' + (opts.avanti ? ' on' : ''), 'Auto', p); b.setAttribute('aria-label', 'Avanzamento automatico dei dialoghi'); b.setAttribute('aria-pressed', !!opts.avanti); b.onpointerdown = e => e.stopPropagation(); b.onclick = e => { e.stopPropagation(); opts.avanti = opts.avanti ? 0 : 1; saveOpts(); b.classList.toggle('on', !!opts.avanti); b.setAttribute('aria-pressed', !!opts.avanti); Audio.sfx('ok'); poi(); }; return b; },

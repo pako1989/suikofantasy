@@ -688,3 +688,10 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Capo misurato e reso più abbordabile: alla prima misura a Normale si vinceva una volta su venti. Le misure sono di 40 partite, quindi con qualche punto di oscillazione.
 - Diciotto volti anime mandati dall'autore.
 - Limite: niente prova su un telefono vero.
+
+## 0.139.0: comodità di gioco
+
+- Passo svelto, battaglie a velocità tripla, battute che scorrono tenendo premuto, forgia fino al livello che ci si può permettere, vendita in blocco con conferma, scorciatoie nelle Opzioni.
+- Corretto: dopo ogni tocco in Gruppo, Oggetti ed Equipaggia la pagina tornava in cima; una pozione si poteva usare su chi stava già bene, e andava persa.
+- Nuova prova `test/comodo.cjs`, su tre schermi, con tocchi veri.
+- Limite: il passo svelto non è stato provato a mano su un telefono.
