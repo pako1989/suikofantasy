@@ -2,7 +2,7 @@
 // q: { titolo, dice, borsa, pensa: 'la frase intera', sensi: [{ p: [parole che bastano], v, ... }], gratis }
 //   Vale il primo senso di `sensi` con tutte le sue parole dette. Le parole si scrivono minuscole e senza segni, e senza l'articolo con l'apostrofo («un'asse» è «asse»). gratis: la parola che non costa niente («Dopo.»)
 // → { v: 0-2, senso (o null), detto: 'le parole dette', spese }. Non c'è sconfitta: che cosa si è capito lo racconta la storia. Nelle prove decide auto.spende(q).
-import { ui, el, auto } from './ui.js';
+import { ui, el, auto, smetti } from './ui.js';
 import { Input } from './input.js';
 import { Audio } from './audio.js';
 export const nuda = w => w.toLowerCase().replace(/[^a-zàèéìòù']/g, '').replace(/^.*'(?=.)/, '');
@@ -24,6 +24,6 @@ export function spende(q) {
     };
     const tocca = i => { if (fine) return; if (sel.includes(i)) sel = sel.filter(j => j !== i); else if (sel.length >= q.borsa) { Audio.sfx('no'); return disegna('Le parole sono finite. Se ne può rimettere via una.'); } else sel = [...sel, i].sort((a, b) => a - b); Audio.sfx('passo'); disegna(); };
     const esce = async L => { if (fine) return; fine = true; Audio.sfx(L.length ? 'hit' : 'no'); d.classList.add('fatto'); await new Promise(r => setTimeout(r, 420)); Input.onOk = okP; Input.onMenu = menuP; d.remove(); res(chiude(q, L)); };
-    $('.zitto').onclick = () => esce([]); $('.via').onclick = () => { if (sel.length) esce(sel); }; Input.onOk = () => { const b = document.activeElement; if (d.contains(b)) b.click(); }; Input.onMenu = () => {}; disegna();
+    $('.zitto').onclick = () => esce([]); $('.via').onclick = () => { if (sel.length) esce(sel); }; const via = () => { if (fine) return; fine = true; Input.onOk = okP; Input.onMenu = menuP; d.remove(); res(null); }; smetti($('.giu'), q, via); if (q.smetti) $('.zitto').remove(); Input.onOk = () => { const b = document.activeElement; if (d.contains(b)) b.click(); }; Input.onMenu = () => { if (q.smetti) via(); }; disegna();
   });
 }
