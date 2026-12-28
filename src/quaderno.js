@@ -11,6 +11,7 @@ import { COSE46, giornoOt, vistoOt } from './data/story46.js';
 import { frasi as frasiVn } from './data/story45.js';
 import { COSE48, tappaDb, vistoDb } from './data/story48.js';
 import { COSE49, FORME, giornoSk, vistoSk } from './data/story49.js';
+import { MEZZE, STRISCE53, trovato, fattaDl, intera53 } from './data/story53.js';
 import { CASE52, ORDINE52, SCRICCHIOLII, messi, fatta } from './data/story52.js';
 import { COSE51, TITOLI51, DARIO51, giornoEs, vistoEs, saEs } from './data/story51.js';
 import { COSE50, REGOLE50, TUTTI50, attoFl, vistoFl, vivo, sai } from './data/story50.js';
@@ -150,6 +151,12 @@ const PAGINE = {
   spai1(carta) {
     const visti = S.flags.vistiCs || {}, chiaro = t => t.split('\n')[0].replace(/^\| /, '').replace(/\*/g, '');
     for (const k of ORDINE52) { const q = CASE52[k], m = messi(k), V = Object.keys(visti[k] || {}), n = S.flags.rumoriCs?.[k] || 0; carta(`Da ${q.nome}${fatta(k) ? ': fatto' : ''}`, `<p>${Object.entries(q.cose).map(([c, o]) => `<b>${esc(o.n[0].toUpperCase() + o.n.slice(1))}</b>: ${m[c] ? 'posa qui: ' + esc(q.posti[m[c]].l) : 'ancora in tasca'}.`).join('<br>')}</p>${V.length ? V.map(p => `<p><b>${esc(q.posti[p].l[0].toUpperCase() + q.posti[p].l.slice(1))}</b><br>${esc(chiaro(q.posti[p].t))}</p>`).join('') : ''}${n ? `<p><i>Scricchiolii: ${n} su ${SCRICCHIOLII}.</i></p>` : ''}`); }
+  },
+  spai2(carta) {
+    const T = Object.keys(STRISCE53).filter(trovato), E = ['Attaccata con molta colla', 'Una riga era fuori posto', 'Combacia tutto'], p = t => esc(t).replace(/\*(.+?)\*/g, '<i>$1</i>');
+    if (T.length) carta('Dove erano le strisce', `<p>${T.map(k => STRISCE53[k][0]).join('<br>')}</p>`);
+    for (const k in MEZZE) if (fattaDl(k)) carta(MEZZE[k].titolo, `<p>${intera53(k).map(([c, t]) => `<b>${esc(c)}</b> ${p(t)}`).join('<br>')}</p><p><i>${E[S.flags.mezzeDl[k]]}.</i></p>`);
+    if (!T.length) carta('Le strisce', '<p>Ancora niente. Qualcuno ha tagliato via le risposte.</p>');
   },
   ese1(carta) {
     const E = ['Il rapporto diceva troppo.', 'Nel rapporto c\'era un buco.', 'Il rapporto teneva.'];

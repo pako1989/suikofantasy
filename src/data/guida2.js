@@ -50,6 +50,7 @@ export const GUIDE = {
   trasloco: [['Guarda che cosa è rimasto a bordo', ['bordoTc', 'bruciatore']], ['Guarda che cosa è caduto a Mulinello', ['mulinelloTc', 'mulinoS']], ['Trova l\'erba da pallone', ['monteTc', 'erba']], ['Bussa alla porta della casetta', ['pratoTc', 'casetta']]],
   debito: [['Guarda la cavalla', ['bivioDb', 'pastoraDb']], ['Guarda la capanna', ['capannaDb', 'bereDb']], ['Guarda la cucina', ['casaDb', 'egidiaDb']]],
   spai1: [['Rimetti a posto la refurtiva', () => primo([['ada', 6, 13], ['ugo', 44, 15], ['mina', 6.4, 27]].map(([k, x, y]) => [() => !S.flags.fatteCs?.[k], x, y]), 'ponteCs')], ['Torna da Brando', ['ponteCs', 'brando']]],
+  spai2: [['Porta le strisce a Gemma', ['postaQuaDl', 'gemmaDl']], ['Porta il pane', () => !S.flags.panDl?.irmaDl ? ['daDl', 'irmaDl'] : !S.flags.panDl?.ninoDl ? ['daDl', 'ninoDl'] : ['postaDaDl', 'otmarDl']], ['Torna allo sportello', ['postaDaDl', 'grataDl']]],
   ese1: [['Guardati intorno a Ponteluce', ['cenereEs', 'rientro51']], ['Segui la pista nel bosco', ['boscoEs', 'rientro51']], ['Guarda la cascata prima', ['cascataEs', 'rientro51']]],
   scuse: [['Guarda che cosa fa il maestro in cortile', ['cortileSk', 'forma49']], ['Guarda che cosa fa il maestro in cucina', ['cucinaSk', 'forma49']], ['Guarda la sala grande', ['salaSk', 'forma49']]],
   zuppa: [['Guarda la cucina', ['cucinaFs', 'teresa']], ['Guarda il cortile', ['cortileFs', 'casaF44']], ['Guarda la cantina', ['cantinaFs', 'scala44']]],

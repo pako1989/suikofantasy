@@ -632,3 +632,12 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - La prova lo gioca tre volte, in ordine diverso, con errori e con una pausa imposta dalla storia; controlla che ogni causa sbagliata sia smentita da qualcosa, che si paghi una volta sola e che dopo la storia riparta.
 - Lo schermo è provato toccando davvero i pulsanti, su tre misure.
 - Limiti: niente prova su un telefono vero.
+
+## 0.132.0: «Cose spaiate», capitolo 2
+
+- Secondo di cinque capitoli, circa 4400 parole a partita: due metà di un paese, tre conversazioni da rimettere insieme, due scontri, tre finali, due mondi.
+- La prova gioca tre partite e controlla che ogni conversazione abbia una soluzione sola, che ogni posto sbagliato sia spiegato, che le parole sentite siano davvero nelle risposte e che il terzo finale compaia solo a chi se lo è preparato.
+- Lo schermo delle conversazioni è provato toccando davvero i pulsanti, su tre misure; ora è anche in `test/schermate.cjs`.
+- Scontri misurati, 40 partite per misura: Normale 93% e 80%; Difficile 75% e 50%.
+- Scene guardate in foto in verticale e in orizzontale: una persona era nascosta dietro un tetto, spostata.
+- Limiti: niente prova su un telefono vero.

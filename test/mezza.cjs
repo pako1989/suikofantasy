@@ -1,0 +1,20 @@
+// Prova delle mezze conversazioni (src/mezza.js, MEZZE in src/data/story53.js): lo schermo si usa davvero, chi sbaglia sa perché, e le strisce giuste restano.
+// Uso: python3 -m http.server 8123 & node test/mezza.cjs [cartella per le foto]
+const { chromium } = require('playwright');
+(async () => {
+  const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), foto = process.argv[2], err = [];
+  await Promise.all([['verticale', 412, 860], ['orizzontale', 860, 390], ['stretto', 360, 640]].map(async ([n, w, h]) => {
+    const p = await b.newPage({ viewport: { width: w, height: h } }); p.on('pageerror', e => err.push(n + ' ' + e.message)); await p.goto('http://localhost:8123/#prova'); await p.waitForFunction('window.ok', null, { timeout: 60000 }); await p.waitForFunction(() => !document.querySelector('#carica'), null, { timeout: 30000 }).catch(() => {});
+    const misura = async t => { const f = await p.evaluate(() => { const d = document.querySelector('#mezza'), o = [], q = d.getBoundingClientRect(); if (q.left < 0 || q.right > innerWidth + 1 || q.top < 0 || q.bottom > innerHeight + 1) o.push('riquadro fuori dallo schermo'); const g = d.querySelector('.foglio').getBoundingClientRect(); if (g.height < 150) o.push('foglio basso ' + g.height); for (const e of d.querySelectorAll('button')) { const r = e.getBoundingClientRect(), v = getComputedStyle(e).display === 'none' || !e.offsetParent; if (v) continue; if (!r.width) o.push('largo zero'); if (r.left < 0 || r.right > innerWidth + 1) o.push('largo: ' + e.textContent); if (r.height < 43) o.push('basso: ' + e.textContent); if (e.scrollWidth > e.clientWidth + 1) o.push('tagliato: ' + e.textContent); } return o; }); for (const x of f) err.push(`${n} ${t}: ${x}`); if (foto) await p.screenshot({ path: `${foto}/mz_${n}_${t}.png` }); };
+    const tocca = s => p.click('#mezza ' + s), dice = () => p.$eval('#mezza .dice', e => e.textContent);
+    for (const [k, errori] of [['capra', 0], ['madre', 1], ['muro', 2]]) {
+      const [ok, tutte] = await p.evaluate(async k => { window.G.auto.on = false; const { mezza, giusta } = await import('/src/mezza.js'), { MEZZE } = await import('/src/data/story53.js'); window.esito = null; window.okPrima = window.G.Input.onOk; mezza(MEZZE[k]).then(r => { window.esito = r; }); return [giusta(MEZZE[k]), Object.keys(MEZZE[k].strisce)]; }, k), troppa = tutte.find(q => !ok.includes(q));
+      await misura(k); if (!await p.$eval('#mezza .ok', q => q.disabled)) err.push(n + ': si rilegge un foglio vuoto');
+      for (let e = 0; e < errori; e++) { const vuoti = await p.$$eval('#mezza .posto:not(.piena)', q => q.map(x => +x.dataset.i)); for (const i of vuoti) await tocca(`.striscia[data-k="${i === vuoti[0] ? troppa : ok[i]}"]`); await tocca('.ok'); const d = await dice(); if (!/non torna/.test(d)) err.push(`${n} ${k}: non spiega (${d})`); if (await p.$$eval('#mezza .posto.si', q => q.length) !== ok.length - 1) err.push(`${n} ${k}: le righe giuste non restano`); await misura(k + '-errore' + e); }
+      if (!errori) { await tocca(`.striscia[data-k="${ok[1]}"]`); await tocca('.posto[data-i="0"]'); if (await p.$$eval('#mezza .piena', q => q.length)) err.push(n + ': una striscia non si riprende'); }
+      for (const i of await p.$$eval('#mezza .posto:not(.piena)', q => q.map(x => +x.dataset.i))) await tocca(`.striscia[data-k="${ok[i]}"]`); await misura(k + '-pieno'); await tocca('.ok'); if (!await p.$('#mezza.fatto')) err.push(`${n} ${k}: non finisce`); await misura(k + '-fatto'); await tocca('.ok');
+      await p.waitForFunction(() => window.esito, null, { timeout: 4000 }).catch(() => {}); const r = await p.evaluate(() => [window.esito?.v, window.esito?.prove, !!document.querySelector('#mezza'), window.G.Input.onOk === window.okPrima]); if (r.join() !== `${2 - errori},${errori + 1},false,true`) err.push(`${n} ${k}: ${r}`);
+    }
+  }));
+  console.log(err.length ? 'PROBLEMI\n' + err.join('\n') : 'Nessun problema'); await b.close(); process.exit(err.length ? 1 : 0);
+})();
