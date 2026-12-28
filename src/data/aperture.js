@@ -164,6 +164,10 @@ A('spai1', 'Cose spaiate', 'ninna', { strati: [
   [.05, q => q.cielo([0, '#141c3c'], [.6, '#34487a'], [1, '#8a94b8']).stelle(36)],
   [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#3a4a3a'); cose(q, [['saccoCs', 16, 50, 1]]); chi(q, [['zaira', -20, 54, 'up0']], { s: 1 }); }],
 ], vivo: [] }, 'A Ponteluce, una domenica mattina, a tutti manca la metà di qualcosa. Un orecchino, uno stivale, un guanto.', 'In paese c\'è una persona sola che apre i lucchetti senza chiave. Ha smesso.', 'Si è appena svegliata accanto a un sacco che non ha mai visto.');
+A('spai2', 'Cose spaiate', 'triste', { strati: [
+  [.05, q => q.cielo([0, '#8ab4dc'], [.7, '#d8dcd8'], [1, '#f0e4c8']).nubi(5, q.O * .3, q.O * .7, '#ffffff', .4, .8)],
+  [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#8a9a5a'); cose(q, [['grataDl', 14, 40, 1]]); chi(q, [['brando', -18, 54, 'up0']], { s: 1 }); }],
+], vivo: [] }, 'Dirimpetto era un paese solo. Poi la guerra ci ha tirato una riga in mezzo, e sulla riga un muro.', 'Per dodici anni si sono parlati da una grata. Di qua qualcuno chiedeva, di là qualcuno rispondeva.', 'Da tre notti le risposte non ci sono più.');
 A('ese1', 'E se fossi rimasto?', 'triste', { strati: [
   [.05, q => q.cielo([0, '#1c1a30'], [.5, '#4a2c3c'], [.85, '#a8543c'], [1, '#e89a58']).nubi(9, q.O * .2, q.O * .7, '#2c2438', .5, .8)],
   [.3, q => { tetti(q, 14, 20, 26, '#2a2030', '#ffb060', 26); }],
