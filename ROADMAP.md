@@ -35,6 +35,7 @@ Consigliate all'autore, in quest'ordine; si parte dopo la storia breve in corso,
 
 ## Fatto
 
+- 0.127.0: «Contatevi», storia nuova matura, con una fila da decidere ogni notte.
 - 0.126.0: atlante del mondo, dal titolo; volti di «Scusi il ritardo».
 - 0.125.0: «Scusi il ritardo», storia breve su una compagna di viaggio, con le forme di spada da ritrovare.
 - 0.124.0: chi parla è sempre nello schermo; compagni seduti davvero al cristallo; memoria e calcoli misurati.

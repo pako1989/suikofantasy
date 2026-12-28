@@ -160,6 +160,10 @@ A('debito', 'A primavera', 'speranza', { strati: [
   [.05, q => q.cielo([0, '#a8c8e8'], [.6, '#e8d8c8'], [1, '#f4e8c8']).nubi(4, q.O * .3, q.O * .7, '#ffffff', .4, .8)],
   [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#7aa85a'); cose(q, [['peroDb', 14, 30, 1]]); chi(q, [['oreste', -28, 54, 'down0']], { s: 1 }); }],
 ], vivo: [] }, 'Sotto un pero, a un incrocio, un vecchio cavaliere ha tenuto il posto a un amico per quarant\'anni.', 'L\'amico gli doveva undici monete e un cavallo.', 'Stamattina, legata al pero, c\'è una cavalla.');
+A('fila', 'Contatevi', 'brina', { strati: [
+  [.05, q => q.cielo([0, '#0e1630'], [.6, '#26365c'], [1, '#6a80a0']).stelle(40)],
+  [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#c8d4e4'); cose(q, [['sassiFl', 30, 24, 1]]); chi(q, [['tulliaFl', -20, 50, 'up0']], { s: 1 }); }],
+], vivo: [] }, 'Passo Croce, quarto inverno di guerra. Sette soldati, un prigioniero e una stufa.', 'Ogni ora Tullia li fa contare. Chi risponde, c\'è.', 'Stasera è arrivato un ordine: si scende. C\'è una corda sola, e bisogna decidere in che fila.');
 A('scuse', 'Scusi il ritardo', 'brina', { strati: [
   [.05, q => q.cielo([0, '#d88a5a'], [.6, '#ecb888'], [1, '#f6dcb0'])],
   [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#8a7a4a'); cose(q, [['scuolaSk', 6, 14, .8], ['scopaSk', 36, 46, 1]]); chi(q, [['saya', -20, 54, 'up0']], { s: 1 }); }],

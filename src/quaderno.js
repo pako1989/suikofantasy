@@ -11,6 +11,7 @@ import { COSE46, giornoOt, vistoOt } from './data/story46.js';
 import { frasi as frasiVn } from './data/story45.js';
 import { COSE48, tappaDb, vistoDb } from './data/story48.js';
 import { COSE49, FORME, giornoSk, vistoSk } from './data/story49.js';
+import { COSE50, REGOLE50, TUTTI50, attoFl, vistoFl, vivo, sai } from './data/story50.js';
 import { COSE44, PENTOLE, giornoFs, vistoFs } from './data/story44.js';
 import { COLLOQUI, SERE, dettoGf, borsaGf, giornoGf } from './data/story43.js';
 import { COSE42, PISTE42, tappaRn } from './data/story42.js';
@@ -137,6 +138,12 @@ const PAGINE = {
   debito(carta) {
     const G = ['Il Bivio di Sant\'Orso', 'Colle Ferro', 'Valdombra'], E = ['L\'ha detto Oreste. Non vale.', 'Ci è mancato poco.', 'L\'ha detto lei. Allora è vero.'];
     for (let i = 0; i <= tappaDb(); i++) { const L = Object.entries(COSE48[i]).filter(([k]) => vistoDb(k)).map(([, v]) => v[2].replace(/\*(.+?)\*/g, '<b>$1</b>')), v = S.flags.dettoDb?.[i]; carta(G[i], `<p>${L.length ? L.join('<br>') : 'Ancora niente. Buongiorno, Leandro.'}</p>${v === undefined ? '' : `<p><i>${i === 1 && v === 2 ? 'L\'ha detto lui. Allora è vero.' : E[v]}</i></p>`}`); }
+  },
+  fila(carta) {
+    const N = { tulliaFl: 'Tullia', folcoFl: 'Folco', ornellaFl: 'Ornella', nevioFl: 'Nevio', mirellaFl: 'Mirella', guidoFl: 'Guido', cescoFl: 'Cesco', sorenFl: S.flags.elekFl ? 'Elek' : 'Sòren' }, T = ['Passo Croce', 'La grotta', 'La cantoniera'], n = attoFl();
+    carta('La conta', TUTTI50.map((k, i) => `<p><b>${i + 1}</b> · ${vivo(k) ? N[k] : `<s>${N[k]}</s>`}</p>`).join(''));
+    const R = Object.entries(REGOLE50[n]).filter(([k]) => sai(k)); carta('Per la fila', R.length ? `<ul>${R.map(([, r]) => `<li>${r.d}</li>`).join('')}</ul>` : '<p>Ancora niente. Bisogna chiedere.</p>');
+    for (let i = 0; i <= n; i++) { const L = Object.entries(COSE50[i]).filter(([k]) => vistoFl(k)); if (L.length) carta(T[i], L.map(([, c]) => `<p>${c[0]}</p>`).join('')); }
   },
   scuse(carta) {
     const E = ['Ha inventato quasi tutto. Con educazione.', 'Metà torna.', 'Il pavimento è d\'accordo.'];

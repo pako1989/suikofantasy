@@ -52,6 +52,7 @@ export const GUIDE = {
   scuse: [['Guarda che cosa fa il maestro in cortile', ['cortileSk', 'forma49']], ['Guarda che cosa fa il maestro in cucina', ['cucinaSk', 'forma49']], ['Guarda la sala grande', ['salaSk', 'forma49']]],
   zuppa: [['Guarda la cucina', ['cucinaFs', 'teresa']], ['Guarda il cortile', ['cortileFs', 'casaF44']], ['Guarda la cantina', ['cantinaFs', 'scala44']]],
   venerdi: [['La minestra è pronta', ['locVn', 'stufa']]],
+  fila: [['Parla con tutti, poi mettili', ['casermaFl', 'fila50']], ['Parla con chi è rimasto', ['grottaFl', 'fila50']]],
   casa: [['Guarda la casa da fuori', ['casa0As', 'nicchia']], ['Guarda dove sono i soldati', ['casa60As', 'nicchia']], ['Dai un\'occhiata al cantiere', ['casa90As', 'nicchia']], ['Guarda dove arriva l', ['casa30As', 'nicchia']], ['Parla col signor Olmo', ['casa0As', 'olmoGAs']], ['Guarda che cosa succede alla casa', ['casa29As', 'asse']]],
   esame: [['Guardati intorno nell', ['aulaOt', 'plastico']], ['Guarda che cosa è cambiato', ['aulaOt', 'plastico']], ['Fruga nell', ['aulaOt', 'plastico']]],
   fabbro: [['Monta la prima porta', ['varco3Gf', 'diciannove']]],

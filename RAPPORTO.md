@@ -591,3 +591,12 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - La prova controlla che chi non ha giocato non veda nessun luogo della storia principale, che una partita al primo capitolo scopra solo quello che ha visto, trascinamento, due dita, bordi della carta, scheda dentro lo schermo a 412x860, 360x640 e 860x390.
 - `test/schermate.cjs` non guarda i nomi sopra la carta: è più grande dello schermo, e il loro fondo è un'immagine.
 - Limiti: due dita provate con eventi simulati, non su un telefono vero.
+
+## 0.127.0: «Contatevi»
+
+- Storia nuova, dura, circa 7500 parole: tre notti, una fila da decidere ogni notte, tre finali. Chi si perde manca davvero nelle scene, nei conti e nei finali.
+- La prova gioca otto partite con file diverse e controlla che nessuno parli dopo essere morto, che ogni regola sia detta da qualcuno, serva a qualcosa e possa decidere, che le file buone siano quelle volute.
+- Corretto prima di uscire: in tre casi parlava ancora chi si era appena perso.
+- Capi misurati con il gruppo che si ha in quel momento.
+- Tutte le scene guardate in foto, in verticale e in orizzontale. Prima della correzione il lago sembrava terra scura e in fila gli ultimi restavano fuori dallo schermo.
+- Limiti: dieci volti ancora classici; niente prova su un telefono vero.
