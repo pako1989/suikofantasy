@@ -10,6 +10,7 @@ import { POSTI } from './nascondi.js';
 import { COSE46, giornoOt, vistoOt } from './data/story46.js';
 import { frasi as frasiVn } from './data/story45.js';
 import { COSE48, tappaDb, vistoDb } from './data/story48.js';
+import { COSE49, FORME, giornoSk, vistoSk } from './data/story49.js';
 import { COSE44, PENTOLE, giornoFs, vistoFs } from './data/story44.js';
 import { COLLOQUI, SERE, dettoGf, borsaGf, giornoGf } from './data/story43.js';
 import { COSE42, PISTE42, tappaRn } from './data/story42.js';
@@ -136,6 +137,10 @@ const PAGINE = {
   debito(carta) {
     const G = ['Il Bivio di Sant\'Orso', 'Colle Ferro', 'Valdombra'], E = ['L\'ha detto Oreste. Non vale.', 'Ci è mancato poco.', 'L\'ha detto lei. Allora è vero.'];
     for (let i = 0; i <= tappaDb(); i++) { const L = Object.entries(COSE48[i]).filter(([k]) => vistoDb(k)).map(([, v]) => v[2].replace(/\*(.+?)\*/g, '<b>$1</b>')), v = S.flags.dettoDb?.[i]; carta(G[i], `<p>${L.length ? L.join('<br>') : 'Ancora niente. Buongiorno, Leandro.'}</p>${v === undefined ? '' : `<p><i>${i === 1 && v === 2 ? 'L\'ha detto lui. Allora è vero.' : E[v]}</i></p>`}`); }
+  },
+  scuse(carta) {
+    const E = ['Ha inventato quasi tutto. Con educazione.', 'Metà torna.', 'Il pavimento è d\'accordo.'];
+    for (let i = 0; i <= giornoSk(); i++) { const L = Object.entries(COSE49[i]).filter(([k]) => vistoSk(k)).map(([, v]) => v[0]), v = S.flags.formeSk?.[i]; carta(FORME[i].titolo, `<p>${L.length ? L.join('<br>') : 'Ancora niente. Il maestro spazza.'}</p>${v === undefined ? '' : `<p><i>${E[v]}</i></p>`}`); }
   },
   zuppa(carta) {
     const E = ['Buona. Ma era un\'altra zuppa.', 'Ci siamo quasi.', 'È lei. Ma manca qualcosa.'];

@@ -160,6 +160,10 @@ A('debito', 'A primavera', 'speranza', { strati: [
   [.05, q => q.cielo([0, '#a8c8e8'], [.6, '#e8d8c8'], [1, '#f4e8c8']).nubi(4, q.O * .3, q.O * .7, '#ffffff', .4, .8)],
   [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#7aa85a'); cose(q, [['peroDb', 14, 30, 1]]); chi(q, [['oreste', -28, 54, 'down0']], { s: 1 }); }],
 ], vivo: [] }, 'Sotto un pero, a un incrocio, un vecchio cavaliere ha tenuto il posto a un amico per quarant\'anni.', 'L\'amico gli doveva undici monete e un cavallo.', 'Stamattina, legata al pero, c\'è una cavalla.');
+A('scuse', 'Scusi il ritardo', 'brina', { strati: [
+  [.05, q => q.cielo([0, '#d88a5a'], [.6, '#ecb888'], [1, '#f6dcb0'])],
+  [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#8a7a4a'); cose(q, [['scuolaSk', 6, 14, .8], ['scopaSk', 36, 46, 1]]); chi(q, [['saya', -20, 54, 'up0']], { s: 1 }); }],
+], vivo: [] }, 'In cima a duecentododici gradini c\'è una scuola di spada. È chiusa da tre autunni.', 'Saya ci riporta il suo maestro, che non ricorda più di averla fondata.', 'Accende il fuoco per il riso. Giù in paese, qualcuno vede il fumo.');
 A('zuppa', 'Manca qualcosa', 'ninna', { strati: [
   [.05, q => q.cielo([0, '#c88a5a'], [.6, '#e8c088'], [1, '#f0dcb0'])],
   [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#8a5a3a'); cose(q, [['teresaFs', 6, 40, 1]]); chi(q, [['fosco', -28, 54, 'down0']], { s: 1 }); }],

@@ -575,3 +575,11 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Restano fuori dallo schermo, per scelta, le voci mentre si guarda altro (una nave in arrivo, un panorama).
 - `test/schermate.cjs` segnala anche le parole attaccate; senza la correzione della scheda Lettere fallisce.
 - Prestazioni: 28-37 chiamate di disegno per fotogramma, 0,1-0,4 ms di calcoli; geometrie, immagini e memoria ferme dopo 60 mappe e 8 scontri. Misurato su computer, non su un telefono.
+
+## 0.125.0: Scusi il ritardo
+
+- Storia breve su una compagna di viaggio, dopo un finale della storia principale. Quattro partite automatiche, tre finali, più tre partite con scontri veri.
+- Ogni forma ha una sola soluzione e nessun gesto inutile: lo controlla la prova.
+- Capi misurati con il gruppo che si ha in quel momento.
+- Tutte le scene guardate in foto, in verticale e in orizzontale. Prima della correzione le pietre consumate sembravano un muretto davanti alle persone.
+- Limiti: quattro volti ancora classici; niente prova su un telefono vero.
