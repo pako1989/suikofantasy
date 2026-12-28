@@ -559,9 +559,9 @@ async function treluci(C) {
     gegio n| Perché ci guardano così?
     | Il capitano non risponde. È sceso per ultimo. È rimasto con un piede sulla passerella.
     livia f| Sono io! Va tutto bene! Sono io!
-    @walk livia 20 15.6 70
+    @walk livia 18.6 15.6 70
     marfa s| Livia! Testa dura! Sulla nave sei tornata?!
-    @walk marfa 20.8 15 50
+    @walk marfa 19.8 15 50
     | E allora la piazza respira, tutta insieme.`);
   const n = casse(); await D(C, n === CASSE ? `livia d| Dodici casse! Ci sono tutte! Undici bambini, e una per chi si ammala dopo!\n| Le casse passano di mano in mano, come secchi a un incendio. In un quarto d'ora la scuola odora di menta e di aceto.` : `livia n| Nove casse. Ne abbiamo perse tre.\nmarfa n| E i bambini sono undici.\nlivia n| Ho rifatto i conti in volo, otto volte. Se do le dosi piccole ai più grandi, bastano. Per un pelo. Per un pelo bastano.\ntarcisio n| La zuppa con la crosta, per chi ha la dose piccola. La faccio io. Doppia.`);
   await D(C, `| Verso le cinque, dalla scuola esce una bambina di quattro anni avvolta in una coperta. Punta dritta verso la nave.

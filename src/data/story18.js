@@ -85,7 +85,7 @@ export const cliente = {
 // ================================================================ 2. Entrare
 export async function entrata(C, k) {
   if (k === 'pane') {
-    await D(C, `| Osmano canta. Ha una voce grande come un armadio, e la usa pianissimo. Alvise dorme alla seconda strofa.
+    C.place('alviseW', 9, 7.2, 'down'); C.pose('alviseW', 'sit'); C.place('osmano', 11.2, 8.2, 'left'); await C.fade(0, 700); await D(C, `| Osmano canta. Ha una voce grande come un armadio, e la usa pianissimo. Alvise dorme alla seconda strofa.
       tilla n| Al solito. Io chiudo gli occhi, tu mi tieni il polso, e si va.
       | Tilla non sogna. Non ha mai sognato, che lei sappia. Osmano dice che è per questo che funziona: chi non ha sogni suoi trova posto in quelli degli altri.
       | Osmano, invece, non dorme da undici anni. Il sogno lo lascia passare da sveglio, come si fa con i portieri.`);

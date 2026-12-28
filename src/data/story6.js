@@ -55,7 +55,7 @@ export const fienile = async C => { set('vesk'); await D(C, `| Un fienile vuoto.
   | Non sa cosa vuol dire. La dice ad alta voce lo stesso, perché è bello sentire una voce.
   ilariaB n| Vesk.`); };
 export async function forte1(C) {
-  await palco(C, 'cancello'); await D(C, `holtG n| Alto là! Chi va...
+  await palco(C, 'cancello'); await C.fade(0, 900); await D(C, `holtG n| Alto là! Chi va...
     @emote holtG !
     | Abbassa la lanterna. Poi la abbassa ancora un po'.
     holtG s| ...là.
@@ -689,7 +689,7 @@ async function fineI(C) {
     ilaria c| ...Fa freddo.
     | Il ponte, dietro di loro, è silenzioso. Nessuno è passato di lì. Nessuno. Fino al tramonto.`);
   C.sfx('bell'); C.post('wave', .5); await C.wait(900); C.post('wave', 0); await D(C, `| Poi, in fondo alla strada bianca, qualcuno cammina senza lasciare impronte.`);
-  C.spawn('campanaro', 37.6, 15.6, 'up'); C.music('campanaro'); await C.cam(37.6, 12.4, 1100); await C.walk('campanaro', 37.6, 13.6, 34);
+  C.spawn('campanaro', 37.6, 15.6, 'up'); C.music('campanaro'); await C.cam(37.6, 12.4, 1100); await C.walk('campanaro', 37.6, 14.4, 34);
   await D(C, `campanaro c| Capitana Vesk. Anche questa volta.
     ilaria d| Anche questa volta.
     nives s| Chi è? Capitana, CHI È?

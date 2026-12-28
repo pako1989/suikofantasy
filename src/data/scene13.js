@@ -34,7 +34,7 @@ Object.assign(PALCHI13, {
   sbarro: P({ map: 'cisternaE', x: 16, y: 9, cam: [16, 7.4], cast: [['vespera', 14.6, 9.6, 'up'], ['caspian', 17.4, 9.4, 'up'], ['guardiaE', 16, 6.4, 'down'], ['guardiaE', 14, 6.2, 'down', { id: 'g2' }], ['guardiaE', 18, 6.2, 'down', { id: 'g3' }]] }),
   sala: P({ map: TR, x: 15, y: 13, cam: [15, 10.4], cast: [['vespera', 13.4, 13.6, 'up'], ['caspian', 16.6, 13.6, 'up']] }),
   leone: P({ map: TR, x: 13.4, y: 9.8, dir: 'right', cam: [15, 8.6], cast: [['leoneE', 15.6, 9.4, 'down', S1], ['vespera', 12, 10.6, 'right'], ['caspian', 17.6, 10.4, 'left']] }),
-  tavolo: P({ map: TR, x: 18.4, y: 13.6, dir: 'right', cam: [19.6, 11.6], cast: [['cancE', 22.8, 12.4, 'left'], ['vespera', 17, 12.6, 'right'], ['caspian', 17.4, 14.8, 'right'], ['leoneE', 19.4, 15, 'up']] }),
+  tavolo: P({ map: TR, x: 18.4, y: 13.6, dir: 'right', cam: [19.6, 11.6], cast: [['cancE', 22.8, 12.4, 'left'], ['vespera', 17, 12.6, 'right'], ['caspian', 17.4, 14.8, 'right'], ['leoneE', 20.8, 14.6, 'up']] }),
   alba: P({ map: B, env: 'alba', x: 21, y: 24, soli: 1, cam: [21, 12.6], cast: [['cancE', 21, 11.4, 'down', S1], ['nellaE', 22.8, 12, 'down'], ['soldato', 20, 15.4, 'up'], ['soldatessa', 21.6, 15.6, 'up'], ['soldato', 23.2, 15.4, 'up', { id: 'l3' }]], prima: C => { for (const [x, y] of [[13, 11], [16, 12], [26, 12], [29, 11]]) C.prop('telo', x, y, { nofoot: 1 }); } }),
   forte: P({ map: 'cicognaE', env: 'mattina', x: 15, y: 13, cam: [15.2, 9.8], cast: [['caspian', 13.4, 10.6, 'up'], ['vespera', 16.8, 11, 'up'], ['leoneE', 15.2, 10, 'up']] }),
 });

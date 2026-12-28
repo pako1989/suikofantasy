@@ -40,22 +40,22 @@ Object.assign(PALCHI9, {
   casa: P({ map: CASA, x: 6.6, y: 9.6, dir: 'right', cam: [8, 7], cast: [['ioneT', 8, 11, 'up', { solid: 0 }]], prima: togli(/tavolaA|sgabello|lettino|libreria|vaso|cassa|stipite/) }),
   ballo: P({ map: U, x: 25.6, y: 18.4, dir: 'right', cam: [27, 16.8], cast: [['ioneT', 27.2, 18.4, 'left'], ['mercante', 30.4, 17.6, 'left'], ['fabbro', 31.6, 17.6, 'left'], ['donna', 21.6, 18.8, 'right'], ['minatore', 20.4, 18.8, 'right'], ['nivesU', 23.6, 17.6, 'right'], ['brandoU', 22.6, 19.4, 'right']], prima: lanterne }),
   anno6: P({ map: CASA, env: 'internoN', x: 12.2, y: 8.4, dir: 'up', cam: [12, 6.6], cast: [['ioneP', 13.4, 6.8, 'left']], prima: togli(/stipite/) }),
-  nivesNotte: P({ map: U, x: 14, y: 11.4, cam: [14.4, 9.8], cast: [['nivesP', 14, 9.8, 'down'], ['brandoP', 15.6, 10.6, 'left']] }),
-  nascita: P({ map: CASA, env: 'casaM', x: 12.6, y: 6.6, dir: 'up', cam: [12, 5.8], cast: [['ioneP', 13.4, 5.4, 'down', S1], ['nivesP', 12, 8.6, 'up'], ['brandoP', 8.6, 10.6, 'up']], prima: togli(/stipite/) }),
+  nivesNotte: P({ map: U, x: 14, y: 11.4, cam: [14.4, 9.8], cast: [['nivesP', 12.8, 10.2, 'right'], ['brandoP', 15.6, 10.6, 'left']] }),
+  nascita: P({ map: CASA, env: 'casaM', x: 12.6, y: 6.6, dir: 'up', cam: [12, 5.8], cast: [['ioneP', 13.4, 5.4, 'down', S1], ['nivesP', 11.2, 8.4, 'up'], ['brandoP', 8.6, 10.6, 'up']], prima: togli(/stipite/) }),
   anno7: P({ map: 'vettaU', x: 12.6, y: 7.4, cam: [12, 7.4] }),
-  passi: P({ map: CASA, x: 8, y: 10.8, cam: [8, 7.6], cast: [['ioneP', 6, 8.8, 'right'], ['nivesP', 10.4, 8.2, 'left'], ['brandoP', 11.8, 9.6, 'left'], ['ilariaN', 8, 9.2, 'down', S1]], prima: togli(/stipite|sgabello/) }),
+  passi: P({ map: CASA, x: 8, y: 10.8, cam: [8, 7.6], cast: [['ioneP', 6, 8.8, 'right'], ['nivesP', 10.4, 8.2, 'left'], ['brandoP', 11.8, 9.6, 'left'], ['ilariaN', 9.1, 9.2, 'down', S1]], prima: togli(/stipite|sgabello/) }),
   passi0: P({ map: CASA, x: 8, y: 11.4, cam: [8, 7.6], cast: [['ioneP', 6, 8.8, 'right'], ['nivesP', 10.4, 8.2, 'left'], ['brandoP', 11.8, 9.6, 'left'], ['ilariaN', 9.6, 9.4, 'left']], prima: togli(/stipite|sgabello/) }),
   anno10: P({ map: U, x: 36.8, y: 11, dir: 'right', cam: [37, 10.4], cast: [['ilariaB', 38.2, 11, 'left']] }),
   ghiaccio: P({ map: U, x: 21.6, y: 22.6, dir: 'right', cam: [24, 21.8], cast: [['ilariaB', 26, 22.6, 'left', { solid: 0 }]] }),
   ghiaccio2: P({ map: CASA, env: 'internoN', x: 7, y: 5.6, dir: 'left', cam: [6.6, 6], cast: [['ioneP', 5.6, 5.8, 'right'], ['ilariaB', 3.6, 5.4, 'down', S1]] }),
   estate12: P({ map: CASA, x: 8.8, y: 9.4, dir: 'left', cam: [8.6, 7], cast: [['ilariaB', 7.6, 9.4, 'left'], ['ioneP', 6, 5.8, 'down']] }),
   segreto: P({ map: U, soli: 1, x: 37.4, y: 14, cam: [37.4, 9.6], cast: [['ioneP', 37, 10, 'down', S1], ['ilariaB', 38, 10, 'down', S1]], prima: C => { C.prop('lanterna', 39.2, 9.8); } }),
-  guerra: P({ map: U, x: 27, y: 18.4, dir: 'down', cam: [27, 17], cast: [['capR', 23.6, 18.4, 'right'], ['fanteR', 21.8, 17.8, 'right'], ['fanteR', 21.6, 19.2, 'right', { id: 'f2' }], ['capV', 30.4, 18.4, 'left'], ['fanteV', 32.2, 17.8, 'left'], ['fanteV', 32.4, 19.2, 'left', { id: 'f4' }], ['ioneP', 28.2, 18, 'left'], ['nivesP', 25.8, 17.6, 'right'], ['brandoP', 26.4, 19.4, 'up']] }),
-  alba: P({ map: U, x: 27, y: 18.4, dir: 'right', cam: [27, 17], cast: [['ioneP', 28.2, 18, 'left'], ['nivesP', 25.6, 17.6, 'right'], ['brandoP', 26, 19.4, 'right']], prima: battaglia }),
-  ponte1: P({ map: U, x: 27, y: 18.4, dir: 'right', cam: [27, 17], cast: [['ioneP', 26, 17.6, 'right'], ['nivesP', 25, 18.8, 'left'], ['brandoP', 27.4, 19.6, 'left'], ['fanteR', 22.4, 18.4, 'right'], ['fanteV', 31.4, 18.4, 'left']], prima: battaglia }),
+  guerra: P({ map: U, x: 27, y: 18.4, dir: 'down', cam: [27, 17], cast: [['capR', 23.6, 18.4, 'right'], ['fanteR', 21.8, 17.8, 'right'], ['fanteR', 21.6, 19.2, 'right', { id: 'f2' }], ['capV', 30.4, 18.4, 'left'], ['fanteV', 32.2, 17.8, 'left'], ['fanteV', 32.4, 19.2, 'left', { id: 'f4' }], ['ioneP', 28.2, 18, 'left'], ['nivesP', 25.8, 17.6, 'right'], ['brandoP', 25.2, 19.3, 'right']] }),
+  alba: P({ map: U, x: 27, y: 18.4, dir: 'right', cam: [27, 17], cast: [['ioneP', 28.2, 18, 'left'], ['nivesP', 25.6, 17.6, 'right'], ['brandoP', 25.4, 19.5, 'right']], prima: battaglia }),
+  ponte1: P({ map: U, x: 27, y: 18.4, dir: 'right', cam: [27, 17], cast: [['ioneP', 26, 17.6, 'right'], ['nivesP', 25, 18.8, 'left'], ['brandoP', 28.4, 19.5, 'left'], ['fanteR', 22.4, 18.4, 'right'], ['fanteV', 31.4, 18.4, 'left']], prima: battaglia }),
   ponte2: P({ map: U, x: 28, y: 18.4, dir: 'right', cam: [28.4, 17], cast: [['ioneP', 26.4, 17.6, 'right'], ['nivesP', 25.6, 19, 'right'], ['brandoP', 27, 19.6, 'right'], ['fanteV', 30.4, 18.4, 'left', { id: 'recluta' }]], prima: battaglia }),
   capitani: P({ map: U, x: 27, y: 19, dir: 'up', cam: [27, 17], cast: [['ioneP', 28.2, 18.8, 'up'], ['nivesP', 25.6, 19.2, 'up'], ['brandoP', 29.6, 19.2, 'up'], ['capR', 24.6, 17.6, 'right'], ['capV', 29.6, 17.4, 'left']], prima: battaglia }),
-  capitani2: P({ map: U, x: 27, y: 19, dir: 'up', cam: [27, 17], cast: [['ioneP', 28.2, 18.8, 'up'], ['nivesP', 25.4, 18.4, 'right'], ['brandoP', 29.8, 18.8, 'left'], ['capR', 26.6, 17.4, 'down', S1], ['capV', 27.8, 17.4, 'down', S1]], prima: battaglia }),
+  capitani2: P({ map: U, x: 27, y: 19, dir: 'up', cam: [27, 17], cast: [['ioneP', 28.2, 18.8, 'up'], ['nivesP', 25.4, 18.4, 'right'], ['brandoP', 29.8, 18.8, 'left'], ['capR', 26, 17.4, 'down', S1], ['capV', 29.2, 17.4, 'down', S1]], prima: battaglia }),
   sera: P({ map: CASA, x: 9.8, y: 9.6, dir: 'left', cam: [8.6, 6.8], cast: [['ioneP', 7, 5.6, 'down'], ['ilariaB', 8.4, 9.6, 'right']] }),
   gradino: P({ map: U, x: 36.6, y: 10.8, dir: 'right', cam: [37.4, 9.6], cast: [['ioneP', 37.8, 10, 'down', { ...S1, a: .62 }], ['ilariaB', 39.4, 10.2, 'left']] }),
   chiusa: P({ map: TOR, x: 14, y: 57.4, cam: [14, 55.6] }),
@@ -88,7 +88,7 @@ function guardie(W) {
   }
 }
 const suCorda = i => async C => { await R.corda(C, i); veste(C.W); C.save(); };
-const allaPorta = async C => { if (await R.porta(C)) return scena(fila(R.incontro, R.nome, R.anno1), [U, 14.6, 15.4, 'down'])(C); };
+const allaPorta = async C => { if (await R.porta(C)) return scena(fila(R.incontro, R.nome, R.anno1), [U, 12.2, 15.4, 'down'])(C); };
 function veste(W) {
   const st = W.stage, act = (p, l, run) => { if (p) p.act = run && { l, run }; }, sola = F('scalata');
   for (const [i, x] of [[0, 9], [1, 14], [2, 19]]) act(st.prop('corda' + (i + 1)) || st.addProp(['filoR', 'filoO', 'filoO'][i], x, i === 1 ? 37 : 37.8, { nofoot: 1, id: 'corda' + (i + 1) }), 'Tocca la corda', F('corde1') || muto ? null : suCorda(i));

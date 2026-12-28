@@ -249,7 +249,7 @@ export async function casa(C) {
     savinaLz t| Compra due pagnotte al giorno. Ne mangia una. Mi guarda le mani e non mi chiede niente. Io aspettavo che chiedesse. Forse lui aspettava che glielo dicessi. Siamo stati molto educati.
     @sfx knock
     rovisLz a| *Via da lì!* Questa è proprietà della cava!`);
-  await palco(C, 'casaRovis'); await D(C, `| Rovis è venuto con tre uomini e una cesoia da fili.
+  await palco(C, 'casaRovis'); await C.fade(0, 500); await D(C, `| Rovis è venuto con tre uomini e una cesoia da fili.
     orsolaLz d| Il palo 27 canta da due notti. La montagna si muove. Deve fermare le mine e svuotare il quartiere basso.
     rovisLz a| Per un *telefono rotto?* Tagliate quel filo. Tagliatelo, così smette!
     brizioLz a| Quel filo è *mio!* Cioè, del Comune! Cioè, giù le mani!

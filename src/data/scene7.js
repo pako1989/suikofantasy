@@ -107,7 +107,7 @@ const GENTE = {
     N('maschera', 21, 17, 'right', turns('masZ', `maschera n| Buonasera, Contessa.\nzaira n| Non sono una contessa.\nmaschera n| Nemmeno io sono un pavone. È Carnevale, faccia un piccolo sforzo.`, `maschera n| Porto questa maschera da tre settimane. Ieri mia moglie mi ha detto che sono molto migliorato.`));
     N('dama', 22, 17, 'left', turns('damZ', `dama n| Martedì bruceranno i carri in mare. È una tradizione antichissima. Ha nove anni.`, `dama n| I carri li offre il Monte. Dicono che il Direttore sia un benefattore. Dicono anche che non esista. Le due cose vanno spesso insieme.`));
     N('bimbo', 30.6, 20.6, 'down', turns('bimZ', `bimbo n| Da grande faccio il ladro!\nzaira n| Ah sì? E la regola numero uno?\nbimbo n| Correre!\nzaira g| ...Quella è la zero.`, `bimbo n| Ho visto un signore nero nero che parla coi cartelli. Gli ho chiesto se aveva quello con scritto «ciao». Ce l'aveva.`), { wander: 1.6 });
-    N('guardiaZ', 45.6, 13, 'down', turns('guaZ', `guardiaZ n| Il Monte apre alle nove e chiude un occhio alle cinque.\n| Ci pensa.\nguardiaZ n| Non lo dica in giro, che ho detto dell'occhio.`, `guardiaZ n| Martedì faccio il turno di notte. Guarderò i fuochi dalla finestra. Di spalle al caveau, purtroppo.`));
+    N('guardiaZ', 44.4, 13, 'down', turns('guaZ', `guardiaZ n| Il Monte apre alle nove e chiude un occhio alle cinque.\n| Ci pensa.\nguardiaZ n| Non lo dica in giro, che ho detto dell'occhio.`, `guardiaZ n| Martedì faccio il turno di notte. Guarderò i fuochi dalla finestra. Di spalle al caveau, purtroppo.`));
   },
   covoZ(N) {
     if (!F('covo') || F('notte')) return; const sta = k => !S.party.includes(k);

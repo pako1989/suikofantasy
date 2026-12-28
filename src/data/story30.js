@@ -354,7 +354,7 @@ export async function zattera(C) {
     martinoFb s| ...
     martinoFb t| Hai detto a tutti che ero morto.
     nelloFb n| Ho detto quello che avevo visto.`);
-  await palco(C, 'zatteraDue'); C.music('triste');
+  await palco(C, 'zatteraDue'); C.music('triste'); await C.fade(0, 900);
   await D(C, `| Gli altri si spostano a prua. È una zattera di sei metri. Fanno quello che possono.
     nelloFb n| Otto anni, Martino. Non una visita. Una lettera all'anno, con i soldi dentro.
     martinoFb n| Le leggevi?
@@ -407,7 +407,7 @@ export async function dopoRicordo(C) {
     | È la prima volta che si danno ragione da quando sono uomini.`);
 }
 export async function sparo(C) {
-  const L = scelta('lauro') === 1; await palco(C, 'sparo'); C.music('guerra');
+  const L = scelta('lauro') === 1; await palco(C, 'sparo'); C.music('guerra'); await C.fade(0, 700);
   await D(C, `| Sulla riva del Regno il soldato Fiore ha il fucile carico, le mani fredde e paura di una cosa sola.
     @flash
     @sfx tuono ; shake .8
