@@ -1,11 +1,12 @@
-// Il tavolo dei rompicapi alla Rocca, dal capitolo 2: dodici schemi nuovi per i giochi già visti negli incarichi. Facoltativo, si rifanno quanto si vuole.
+// Il tavolo dei rompicapi alla Rocca, dal capitolo 2: ventiquattro schemi: dodici per i giochi già visti negli incarichi, dodici (tavolo2.js) per quelli nati nelle altre storie. Facoltativo, si rifanno quanto si vuole.
 // Schermo in src/tavolo.js, prova test/tavolo.cjs. S.flags.tavolo[id]: il risultato migliore. `da`: il capitolo da cui c'è; `top`: il meglio che si può fare. Per aggiungerne uno: una voce qui.
 import { STORY, D } from './story.js';
 import { S, give } from '../state.js';
 import { ITEMS } from './chars.js';
 import { ui } from '../ui.js';
 import { tavolo } from '../tavolo.js';
-export const GIOCHI = { barche: ['Le barche', 'mosse'], specchi: ['Gli specchi', 'specchi girati'], stelle: ['Un tratto solo', 'ripartenze'], pesa: ['La bilancia', 'pesate'] };
+import { GIOCHI2, SCHEMI2 } from './tavolo2.js';
+export const GIOCHI = { barche: ['Le barche', 'mosse'], specchi: ['Gli specchi', 'specchi girati'], stelle: ['Un tratto solo', 'ripartenze'], pesa: ['La bilancia', 'pesate'], ...GIOCHI2 };
 const canale = 'La gialla deve uscire a destra. Le barche vanno solo avanti e indietro.';
 export const SCHEMI = [
   { id: 'ferma', g: 'barche', cap: 'cap2', top: 9, nota: 'Trovato sotto una sedia. La barca gialla è ancora attaccata con la colla.', q: { titolo: 'Mattina di mercato', righe: ['DD.B..', 'CCFBA.', 'XXF.A.', '..F..E', '.GGG.E', '.....E'], chi: 'X', meta: [4, 2], fuori: 1, dice: canale, fatto: 'Fuori. Il mercato può aprire.' } },
@@ -20,6 +21,7 @@ export const SCHEMI = [
   { id: 'nove', g: 'pesa', cap: 'cap2', top: 2, nota: 'Nove pesi uguali. Otto, a dire il vero.', q: [9, 'Nove pesi, uno no'] },
   { id: 'dodici', g: 'pesa', cap: 'cap3', top: 3, nota: 'Con un biglietto: «In tre pesate, se siete svegli».', q: [12, 'Dodici pesi, uno no'] },
   { id: 'sedici', g: 'pesa', cap: 'cap4', top: 3, nota: 'Una scatola pesantissima. Qualcuno l\'ha portata su per le scale.', q: [16, 'Sedici pesi, uno no'] },
+  ...SCHEMI2,
 ];
 const st = () => S.flags.tavolo ||= {};
 export const cisono = () => SCHEMI.filter(s => S.flags[s.cap]);
@@ -27,12 +29,15 @@ export const migliore = s => S.flags.tavolo?.[s.id];
 // Segna un risultato: vero se è il primo o se è migliore di prima
 export const segna = (s, n) => { const p = st()[s.id]; if (p !== undefined && p <= n) return false; st()[s.id] = n; return true; };
 export const DONO = ['pozione3', 2];
-export const tuttiFatti = () => SCHEMI.every(s => migliore(s) !== undefined);
+const fatti = L => L.every(s => migliore(s) !== undefined);
+export const tuttiFatti = () => fatti(SCHEMI), primiFatti = () => fatti(SCHEMI.filter(s => !SCHEMI2.includes(s))), nuoviFatti = () => fatti(SCHEMI2);
 export const POSTO = [20.6, 12];
 const una = STORY.dress;
 STORY.dress = (m, W) => {
   una(m, W); if (S.storia || m !== 'rocca' || !S.flags.cap2) return; const p = W.stage.addProp('rompicapoB', ...POSTO, { id: 'rompicapoB' });
   p.act = { l: 'Gioca', run: async C => {
-    C.end(); await tavolo(); C.scene(); if (tuttiFatti() && !S.flags.tavoloDono) { S.flags.tavoloDono = 1; await D(C, `| Sotto l'ultimo schema c'è una scatolina, con un biglietto: «Bravi. Adesso rimettete tutto a posto».\n| Nessuno alla Rocca riconosce la scrittura. Tutti dicono che è stato un altro.`); give(...DONO); ui.toast(`Ottenuto: <b>${ITEMS[DONO[0]].name} ×${DONO[1]}</b>`); } C.save();
+    C.end(); await tavolo(); C.scene();
+    for (const [k, fatto, t] of [['tavoloDono', primiFatti, `| Sotto l'ultimo schema c'è una scatolina, con un biglietto: «Bravi. Adesso rimettete tutto a posto».\n| Nessuno alla Rocca riconosce la scrittura. Tutti dicono che è stato un altro.`], ['tavoloDono2', nuoviFatti, `| Un'altra scatolina. La scrittura è la stessa, un po' più di fretta: «Non avete rimesso a posto niente. Però bravi».\n| Qualcuno, in fondo alla sala, ride. Quando ci si volta stanno tutti guardando il soffitto.`]]) if (fatto() && !S.flags[k]) { S.flags[k] = 1; await D(C, t); give(...DONO); ui.toast(`Ottenuto: <b>${ITEMS[DONO[0]].name} ×${DONO[1]}</b>`); }
+    C.save();
   } };
 };

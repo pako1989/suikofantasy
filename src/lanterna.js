@@ -4,7 +4,7 @@
 //   Ogni giro si illumina una colonna, o si copre la lampada. Chi vede la luce accosta di una casella verso il faro; se è già davanti si ferma. Chi è al buio va dritto.
 //   vede: quante righe arriva il fascio (nebbia). fuoco: colonna di un falso fuoco, che attira di una casella chi è al buio nelle prime quattro righe.
 //   Non c'è sconfitta: chi si incaglia si salva a piedi. Nelle prove decide auto.lanterna; se manca, si fa la strada migliore.
-import { ui, el, auto } from './ui.js';
+import { ui, el, auto, smetti } from './ui.js';
 import { Input } from './input.js';
 import { Audio } from './audio.js';
 export const LARGO = 7, FARO = 3;
@@ -48,6 +48,6 @@ export function lanterna(q) {
     bT.onclick = () => { if (storia.length > 1 && !fine) { storia.pop(); punta = null; Audio.sfx('ok'); disegna('Il giro di prima.'); } };
     const avanti = bV.onclick = () => { if (fine) return; const p = s(), n = giro(q, p, punta); storia.push(n); punta = null; const di = (k, f) => n.navi.map((m, i) => m.s === k && !p.navi[i].s ? f(q.navi[i].n) : '').filter(Boolean).join(' '), ko = di(2, x => `${x}: un rumore di legno. Si è fermata sugli scogli.`), ok = di(1, x => `${x} è passata. Tre colpi di corno.`); Audio.sfx(ko ? 'smash' : ok ? 'heal' : 'wind');
       if (finito(n)) fine = true; disegna([ko, ok].filter(Boolean).join(' ') || 'Un giro.'); if (fine) { const e = esito(n); setTimeout(() => { Input.onOk = okP; Input.onMenu = menuP; d.remove(); res(e); }, 1600); } };
-    Input.onOk = avanti; Input.onMenu = () => {}; disegna('Tocca il mare per puntare la luce.');
+    const esce = () => { if (fine) return; fine = true; Input.onOk = okP; Input.onMenu = menuP; d.remove(); res(null); }; smetti(g, q, esce); Input.onOk = avanti; Input.onMenu = () => { if (q.smetti) esce(); }; disegna('Tocca il mare per puntare la luce.');
   });
 }
