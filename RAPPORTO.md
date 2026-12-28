@@ -494,3 +494,11 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Scontri rigiocati 40 volte in automatico per difficoltà: capo vinto fra il 93% e il 100% a Normale e fra il 45% e il 50% a Difficile; gli altri sempre a Normale, dall'88% in su a Difficile.
 - Schermate guardate in verticale, in orizzontale e su un telefono piccolo.
 - Volti classici provvisori. Non provata su un telefono vero.
+
+## 0.115.0: A primavera
+
+- Storia breve su un compagno di viaggio, aperta dopo un finale, con un modo di giocare nuovo: far dire una cosa a qualcuno passando da un argomento all'altro.
+- Prova dall'inizio ai tre finali, con quattro partite diverse. Per ogni colloquio la prova controlla che ogni argomento si possa aprire, che la strada stia nella pazienza con almeno due domande di margine, e che a caso si riesca di rado (2000 tentativi: 1% al massimo).
+- Scontri rigiocati 40 volte in automatico per difficoltà: capo sempre vinto a Normale, 48% a Difficile.
+- Schermate guardate in verticale e in orizzontale.
+- Volti classici provvisori. Non provata su un telefono vero.

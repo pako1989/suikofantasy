@@ -156,6 +156,10 @@ A('faro', 'L\'ultimo giro di luce', 'lume', { strati: [
   [.05, q => q.cielo([0, '#14203c'], [.6, '#5a5a86'], [1, '#d89a78']).nubi(5, q.O * .3, q.O * .7, '#8a7a94', .4, .8)],
   [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#4a6a4a'); cose(q, [['faroD1', 10, 14, 1]]); chi(q, [['elviraFa', -20, 52, 'up0']], { s: 1 }); }],
 ], vivo: [] }, 'A Capo Tacito il faro si accende da quarant\'anni alla stessa ora, e lo accende la stessa persona.', 'Al porto nuovo hanno messo quattordici boe. È arrivato un foglio: domani, al sorgere del sole, si spegne.', 'Prima di domani, però, c\'è una notte intera.');
+A('debito', 'A primavera', 'speranza', { strati: [
+  [.05, q => q.cielo([0, '#a8c8e8'], [.6, '#e8d8c8'], [1, '#f4e8c8']).nubi(4, q.O * .3, q.O * .7, '#ffffff', .4, .8)],
+  [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#7aa85a'); cose(q, [['peroDb', 14, 30, 1]]); chi(q, [['oreste', -28, 54, 'down0']], { s: 1 }); }],
+], vivo: [] }, 'Sotto un pero, a un incrocio, un vecchio cavaliere ha tenuto il posto a un amico per quarant\'anni.', 'L\'amico gli doveva undici monete e un cavallo.', 'Stamattina, legata al pero, c\'è una cavalla.');
 A('zuppa', 'Manca qualcosa', 'ninna', { strati: [
   [.05, q => q.cielo([0, '#c88a5a'], [.6, '#e8c088'], [1, '#f0dcb0'])],
   [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#8a5a3a'); cose(q, [['teresaFs', 6, 40, 1]]); chi(q, [['fosco', -28, 54, 'down0']], { s: 1 }); }],

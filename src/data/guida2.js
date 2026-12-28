@@ -48,6 +48,7 @@ export const GUIDE = {
   carovana: [[/poi vai da Zia/, m => [m, 'zia']], ['Riprendi fiato', ['lampadaCv', 'lampadaCv']]],
   smemora: [['Raggiungi Uma sulla riva', ['lagoOb', 'umaOb']], ['Entra nella casa grande', ['sottovoceOb', 'scuolaS']]],
   trasloco: [['Guarda che cosa è rimasto a bordo', ['bordoTc', 'bruciatore']], ['Guarda che cosa è caduto a Mulinello', ['mulinelloTc', 'mulinoS']], ['Trova l\'erba da pallone', ['monteTc', 'erba']], ['Bussa alla porta della casetta', ['pratoTc', 'casetta']]],
+  debito: [['Guarda la cavalla', ['bivioDb', 'pastoraDb']], ['Guarda la capanna', ['capannaDb', 'bereDb']], ['Guarda la cucina', ['casaDb', 'egidiaDb']]],
   zuppa: [['Guarda la cucina', ['cucinaFs', 'teresa']], ['Guarda il cortile', ['cortileFs', 'casaF44']], ['Guarda la cantina', ['cantinaFs', 'scala44']]],
   venerdi: [['La minestra è pronta', ['locVn', 'stufa']]],
   casa: [['Guarda la casa da fuori', ['casa0As', 'nicchia']], ['Guarda dove sono i soldati', ['casa60As', 'nicchia']], ['Dai un\'occhiata al cantiere', ['casa90As', 'nicchia']], ['Guarda dove arriva l', ['casa30As', 'nicchia']], ['Parla col signor Olmo', ['casa0As', 'olmoGAs']], ['Guarda che cosa succede alla casa', ['casa29As', 'asse']]],

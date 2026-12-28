@@ -9,6 +9,7 @@ import { FATTI as FATTI47, NASCOSTI, attoAs } from './data/story47.js';
 import { POSTI } from './nascondi.js';
 import { COSE46, giornoOt, vistoOt } from './data/story46.js';
 import { frasi as frasiVn } from './data/story45.js';
+import { COSE48, tappaDb, vistoDb } from './data/story48.js';
 import { COSE44, PENTOLE, giornoFs, vistoFs } from './data/story44.js';
 import { COLLOQUI, SERE, dettoGf, borsaGf, giornoGf } from './data/story43.js';
 import { COSE42, PISTE42, tappaRn } from './data/story42.js';
@@ -131,6 +132,10 @@ const PAGINE = {
   },
   venerdi(carta) {
     const F = frasiVn(); carta('Le tre frasi', `<p>Quelle che si possono dire a tavola. Parlando con gli ospiti ne arrivano altre.</p>${Object.values(F).map(q => `<p>${esc(q.t)}</p>`).join('')}`);
+  },
+  debito(carta) {
+    const G = ['Il Bivio di Sant\'Orso', 'Colle Ferro', 'Valdombra'], E = ['L\'ha detto Oreste. Non vale.', 'Ci è mancato poco.', 'L\'ha detto lei. Allora è vero.'];
+    for (let i = 0; i <= tappaDb(); i++) { const L = Object.entries(COSE48[i]).filter(([k]) => vistoDb(k)).map(([, v]) => v[2].replace(/\*(.+?)\*/g, '<b>$1</b>')), v = S.flags.dettoDb?.[i]; carta(G[i], `<p>${L.length ? L.join('<br>') : 'Ancora niente. Buongiorno, Leandro.'}</p>${v === undefined ? '' : `<p><i>${i === 1 && v === 2 ? 'L\'ha detto lui. Allora è vero.' : E[v]}</i></p>`}`); }
   },
   zuppa(carta) {
     const E = ['Buona. Ma era un\'altra zuppa.', 'Ci siamo quasi.', 'È lei. Ma manca qualcosa.'];
