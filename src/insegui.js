@@ -22,12 +22,14 @@ export function soluzione(q) {
   for (const [m, via] of L) for (const k of [m.noi, ...vicini(q, m.noi)]) { if (!puo(q, m, k)) continue; const n = giorno(q, m, k), f = [...via, k]; if (n.esito === 'trovati') return f; if (n.esito) continue; const s = [n.noi, n.loro, n.g % (q.ronda?.giro.length || 1)].join(); if (!viste.has(s)) { viste.add(s); L.push([n, f]); } }
   return null;
 }
+// «al Mercato», «alla Gola», «all'Ancora»
+const AL = [[/^Il /, 'al '], [/^La /, 'alla '], [/^L'/, 'all\''], [/^I /, 'ai '], [/^Le /, 'alle '], [/^Lo /, 'allo '], [/^Gli /, 'agli ']]; export const al = n => { const z = AL.find(([r]) => r.test(n)); return z ? n.replace(...z) : 'a ' + n; };
 export const voto = errori => Math.max(0, 2 - errori);
 export function insegui(q) {
   if (auto.on) { auto.log?.('', [q.titolo, q.dice, ...Object.values(q.luoghi).map(l => l.n), ...Object.values(q.perso)].join('\n')); const n = auto.insegui ? auto.insegui(q) : 0; return Promise.resolve({ v: voto(n), errori: n, giorni: soluzione(q).length }); }
   return new Promise(res => {
     let m = inizio(q), errori = 0, dice = q.dice; const okP = Input.onOk, menuP = Input.onMenu, l = k => q.luoghi[k];
-    const d = el('div', '#insegui win', `<b class="tit">${q.titolo}</b><div class="mappa"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg></div><div class="lato"><p class="dice" aria-live="polite"></p><p class="conta"></p><p class="legenda"><i class="noi"></i>Voi <i class="ieri"></i>${q.chi}, <b>ieri</b> <i class="ronda"></i>${q.ronda?.n || ''}, oggi</p><p class="legenda">Cerchio tratteggiato: vento, ci si passa e basta</p><div class="tasti"><button class="btn k resta"></button></div></div>`, ui.root), $ = s => d.querySelector(s);
+    const d = el('div', '#insegui win', `<b class="tit">${q.titolo}</b><div class="mappa"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg></div><div class="lato"><p class="dice" aria-live="polite"></p><p class="conta"></p><p class="legenda"><i class="noi"></i>Voi <i class="ieri"></i>${q.chi}, <b>ieri</b> <i class="ronda"></i>${q.ronda?.n || ''}, oggi</p><p class="legenda">Cerchio tratteggiato: ${q.segno ? '' : 'vento, '}ci si passa e basta</p><div class="tasti"><button class="btn k resta"></button></div></div>`, ui.root), $ = s => d.querySelector(s);
     const esci = r => { Input.onOk = okP; Input.onMenu = menuP; d.remove(); res(r); };
     const disegna = () => {
       const V = vicini(q, m.noi), fine = m.esito === 'trovati' || errori > 2, giro = q.ronda?.giro || [];
@@ -39,7 +41,7 @@ export function insegui(q) {
     const muovi = k => {
       m = giorno(q, m, k); if (m.esito === 'trovati') { dice = q.fatto; Audio.sfx('bell'); d.classList.add('fatto'); return disegna(); }
       if (m.esito) { errori++; Audio.sfx('no'); dice = q.perso[m.esito]; if (errori > 2) { dice = q.aiuto; return disegna(); } m = inizio(q); return disegna(); }
-      dice = m.incrocio ? q.perso.incrocio : m.ieri === k ? `Siete a ${l(k).n}. Ieri erano qui. Oggi no.` : `${k === q.noi && !m.g ? '' : `Siete a ${l(k).n}. `}L'ago segna ${l(m.ieri).n}. Ma è dove erano *ieri*.`.replace(/\*/g, ''); Audio.sfx('passo'); disegna();
+      dice = m.incrocio ? q.perso.incrocio : m.ieri === k ? `Siete ${al(l(k).n)}. ${q.segno ? 'Ieri era qui.' : 'Ieri erano qui.'} Oggi no.` : `${k === q.noi && !m.g ? '' : `Siete ${al(l(k).n)}. `}${q.segno || 'L\'ago segna: '}${l(m.ieri).n}. Ma ${q.segno ? 'era ieri' : 'è dove erano ieri'}.`; Audio.sfx('passo'); disegna();
     };
     smetti($('.tasti'), q, () => esci(null)); Input.onOk = () => { const b = document.activeElement; if (d.contains(b)) b.click(); }; Input.onMenu = () => {}; disegna();
   });

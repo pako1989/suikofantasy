@@ -8,7 +8,8 @@ import { tavolo } from '../tavolo.js';
 import { GIOCHI2, SCHEMI2 } from './tavolo2.js';
 import { GIOCHI3, SCHEMI3 } from './tavolo3.js';
 import { GIOCHI4, SCHEMI4 } from './tavolo4.js';
-export const GIOCHI = { barche: ['Le barche', 'mosse'], specchi: ['Gli specchi', 'specchi girati'], stelle: ['Un tratto solo', 'ripartenze'], pesa: ['La bilancia', 'pesate'], ...GIOCHI2, ...GIOCHI3, ...GIOCHI4 };
+import { GIOCHI5, SCHEMI5 } from './tavolo5.js';
+export const GIOCHI = { barche: ['Le barche', 'mosse'], specchi: ['Gli specchi', 'specchi girati'], stelle: ['Un tratto solo', 'ripartenze'], pesa: ['La bilancia', 'pesate'], ...GIOCHI2, ...GIOCHI3, ...GIOCHI4, ...GIOCHI5 };
 const canale = 'La gialla deve uscire a destra. Le barche vanno solo avanti e indietro.';
 export const SCHEMI = [
   { id: 'ferma', g: 'barche', cap: 'cap2', top: 9, nota: 'Trovato sotto una sedia. La barca gialla è ancora attaccata con la colla.', q: { titolo: 'Mattina di mercato', righe: ['DD.B..', 'CCFBA.', 'XXF.A.', '..F..E', '.GGG.E', '.....E'], chi: 'X', meta: [4, 2], fuori: 1, dice: canale, fatto: 'Fuori. Il mercato può aprire.' } },
@@ -23,7 +24,7 @@ export const SCHEMI = [
   { id: 'nove', g: 'pesa', cap: 'cap2', top: 2, nota: 'Nove pesi uguali. Otto, a dire il vero.', q: [9, 'Nove pesi, uno no'] },
   { id: 'dodici', g: 'pesa', cap: 'cap3', top: 3, nota: 'Con un biglietto: «In tre pesate, se siete svegli».', q: [12, 'Dodici pesi, uno no'] },
   { id: 'sedici', g: 'pesa', cap: 'cap4', top: 3, nota: 'Una scatola pesantissima. Qualcuno l\'ha portata su per le scale.', q: [16, 'Sedici pesi, uno no'] },
-  ...SCHEMI2, ...SCHEMI3, ...SCHEMI4,
+  ...SCHEMI2, ...SCHEMI3, ...SCHEMI4, ...SCHEMI5,
 ];
 const st = () => S.flags.tavolo ||= {};
 export const cisono = () => SCHEMI.filter(s => S.flags[s.cap]);
@@ -32,14 +33,14 @@ export const migliore = s => S.flags.tavolo?.[s.id];
 export const segna = (s, n) => { const p = st()[s.id]; if (p !== undefined && p <= n) return false; st()[s.id] = n; return true; };
 export const DONO = ['pozione3', 2];
 const fatti = L => L.every(s => migliore(s) !== undefined);
-export const tuttiFatti = () => fatti(SCHEMI), primiFatti = () => fatti(SCHEMI.filter(s => ![SCHEMI2, SCHEMI3, SCHEMI4].some(L => L.includes(s)))), nuoviFatti = () => fatti(SCHEMI2), terziFatti = () => fatti(SCHEMI3), quartiFatti = () => fatti(SCHEMI4);
+export const tuttiFatti = () => fatti(SCHEMI), primiFatti = () => fatti(SCHEMI.filter(s => ![SCHEMI2, SCHEMI3, SCHEMI4, SCHEMI5].some(L => L.includes(s)))), nuoviFatti = () => fatti(SCHEMI2), terziFatti = () => fatti(SCHEMI3), quartiFatti = () => fatti(SCHEMI4), quintiFatti = () => fatti(SCHEMI5);
 export const POSTO = [20.6, 12];
 const una = STORY.dress;
 STORY.dress = (m, W) => {
   una(m, W); if (S.storia || m !== 'rocca' || !S.flags.cap2) return; const p = W.stage.addProp('rompicapoB', ...POSTO, { id: 'rompicapoB' });
   p.act = { l: 'Gioca', run: async C => {
     C.end(); await tavolo(); C.scene();
-    for (const [k, fatto, t] of [['tavoloDono', primiFatti, `| Sotto l'ultimo schema c'è una scatolina, con un biglietto: «Bravi. Adesso rimettete tutto a posto».\n| Nessuno alla Rocca riconosce la scrittura. Tutti dicono che è stato un altro.`], ['tavoloDono2', nuoviFatti, `| Un'altra scatolina. La scrittura è la stessa, un po' più di fretta: «Non avete rimesso a posto niente. Però bravi».\n| Qualcuno, in fondo alla sala, ride. Quando ci si volta stanno tutti guardando il soffitto.`], ['tavoloDono3', terziFatti, `| La terza scatolina. «Mi arrendo. Non so più che cosa inventare». Sotto, con un'altra penna: «Non è vero».`], ['tavoloDono4', quartiFatti, `| La quarta scatolina. «Avevo detto che mi arrendevo. Non avevo detto quando».`]]) if (fatto() && !S.flags[k]) { S.flags[k] = 1; await D(C, t); give(...DONO); ui.toast(`Ottenuto: <b>${ITEMS[DONO[0]].name} ×${DONO[1]}</b>`); }
+    for (const [k, fatto, t] of [['tavoloDono', primiFatti, `| Sotto l'ultimo schema c'è una scatolina, con un biglietto: «Bravi. Adesso rimettete tutto a posto».\n| Nessuno alla Rocca riconosce la scrittura. Tutti dicono che è stato un altro.`], ['tavoloDono2', nuoviFatti, `| Un'altra scatolina. La scrittura è la stessa, un po' più di fretta: «Non avete rimesso a posto niente. Però bravi».\n| Qualcuno, in fondo alla sala, ride. Quando ci si volta stanno tutti guardando il soffitto.`], ['tavoloDono3', terziFatti, `| La terza scatolina. «Mi arrendo. Non so più che cosa inventare». Sotto, con un'altra penna: «Non è vero».`], ['tavoloDono4', quartiFatti, `| La quarta scatolina. «Avevo detto che mi arrendevo. Non avevo detto quando».`], ['tavoloDono5', quintiFatti, `| La quinta scatolina è legata con uno spago, e il biglietto dice: «Questa è l'ultima». La parola «ultima» è cancellata, riscritta, e cancellata di nuovo.`]]) if (fatto() && !S.flags[k]) { S.flags[k] = 1; await D(C, t); give(...DONO); ui.toast(`Ottenuto: <b>${ITEMS[DONO[0]].name} ×${DONO[1]}</b>`); }
     C.save();
   } };
 };

@@ -206,7 +206,8 @@ async function salpa(C) {
     | Dalle nuvole si stacca una manciata di ali. Vengono avanti contro il vento, che per le ali non è normale.
     dragan d| Alaseghe di burrasca. Mangiano le vele. Tarcisio, i coperchi!`);
   await C.battle('voloD1');
-  await D(C, `tarcisio d| Mi hanno rubato un mestolo.
+  await D(C, `@indietro 500
+    tarcisio d| Mi hanno rubato un mestolo.
     bice n| Segnato.
     dragan n| Allora, signorina. La Vedova gira, e per attraversarla bisogna entrare dove respira. Ci si arriva per due strade, tutte e due pessime. Bice?
     bice n| La carta è sul tavolo, accanto al timone. Decide lei, come sempre. E poi dirà che l'ha deciso il vento, come sempre.

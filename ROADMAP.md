@@ -7,7 +7,7 @@ Senza spoiler. Una versione alla volta, piccola e provata. Criterio: il gioco de
 Indicazione dell'autore del 28 dicembre 2026: migliorare quello che c'è. Niente storie nuove, salvo che le chieda lui. Lo stesso giorno ha chiesto **altre storie brevi sui compagni**: mancano sette compagni, una storia per volta.
 
 1. **Storia principale, scena per scena**: un capitolo per versione con `tools/scene.cjs`. Fatto per tutti e cinque i capitoli (0.117.0, 0.119.0, 0.120.0). Dove un personaggio ha poco spazio si può solo aggiungere, con parti facoltative; le battute esistenti non si cambiano.
-2. **Storie del titolo**: fatto in verticale per tutte (0.121.0, 0.122.0); in orizzontale restano da guardare quelle non elencate in `RAPPORTO.md`.
+2. **Storie del titolo**: fatto in verticale per tutte (0.121.0, 0.122.0); in orizzontale è controllato in tutte che chi parla sia nello schermo (0.137.0).
 3. **Primi minuti, menu e scontri** sul telefono.
 4. **Fluidità**.
 
@@ -42,6 +42,7 @@ Consigliate all'autore, in quest'ordine; si parte dopo la storia breve in corso,
 
 ## Fatto
 
+- 0.137.0: sei schemi al tavolo, elenco a gruppi, nono posto a «Venerdì da Brando».
 - 0.136.0: Cose spaiate, capitolo 4, con lo sportello.
 - 0.135.0: Un giorno in più, incarico facoltativo nel capitolo 2.
 - 0.134.0: Cose spaiate, capitolo 3 di 5.
