@@ -5,6 +5,7 @@ import { nomiDr, SEI as SEIDR, STAGIONI as STAGIONIDR, stagione as stagioneDr } 
 import { REGGE as REGGEMU, saMu, OPERE as OPEREMU, fatta as fattaMu, gelati as gelatiMu, giornoMu } from './data/story36.js';
 import { INDIZI38, MARI as MARI38, indizio as indizioFa } from './data/story38.js';
 import { NOTE40 } from './data/story40.js';
+import { COSE42, PISTE42, tappaRn } from './data/story42.js';
 import { COSE41, VERBALI, giornoSl } from './data/story41.js';
 import { RICORDI as RICORDILT, SERE as SERELT, POSTI as POSTILT, seraLt } from './data/story37.js';
 import { NOTA33, saCheCrede, notte as notteLz } from './data/story33.js';
@@ -111,6 +112,11 @@ const PAGINE = {
   faro(carta) {
     const L = Object.keys(INDIZI38).filter(indizioFa), n = S.flags.naviFa || { salve: [], arenate: [] }, nomi = k => MARI38.flatMap(m => m.navi).filter(v => n[k].includes(v.id)).map(v => [v.n, k === 'salve' ? 'Passata. Tre colpi di corno.' : 'Parcheggiata sugli scogli. Tutti salvi, e bagnati.']);
     carta(`L'inventario di Nico: ${n.salve.length + n.arenate.length} navi`, voci([...nomi('salve'), ...nomi('arenate')]) || '<p>Ancora nessuna.</p>'); carta('Cose che non tornano', voci(L.map(k => INDIZI38[k])) || '<p>Per ora torna tutto.</p>');
+  },
+  orme(carta) {
+    const n = tappaRn(), G = ['La Selva, all\'alba', 'Sottobrina', 'Il bosco, di notte'], E = ['Persa. Trovato lo stesso, tardi.', 'Seguita, con qualche passo sbagliato.', 'Seguita senza sbagliare.'];
+    for (let i = 0; i <= n; i++) carta(G[i], voci(Object.entries(COSE42[i]).filter(([k]) => S.flags.vistiRn?.[k]).map(([, v]) => ['Letto sulla neve', v[0]])) || '<p>Ancora niente. La neve non si offende: aspetta.</p>');
+    if (S.flags.pisteRn?.length) carta('Le piste', voci(S.flags.pisteRn.map((v, i) => [PISTE42[i].titolo, E[v]])));
   },
   bugie(carta) {
     const n = giornoSl(), G = ['Primo giorno', 'Secondo giorno', 'Terzo giorno'], E = ['Non è tornato.', 'È tornato, con calma.', 'È tornato al primo colpo.'];
