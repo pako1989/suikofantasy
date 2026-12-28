@@ -12,6 +12,7 @@ import { frasi as frasiVn } from './data/story45.js';
 import { COSE48, tappaDb, vistoDb } from './data/story48.js';
 import { COSE49, FORME, giornoSk, vistoSk } from './data/story49.js';
 import { MEZZE, STRISCE53, trovato, fattaDl, intera53 } from './data/story53.js';
+import { COSE54, visto as vistoNs } from './data/story54.js';
 import { CASE52, ORDINE52, SCRICCHIOLII, messi, fatta } from './data/story52.js';
 import { COSE51, TITOLI51, DARIO51, giornoEs, vistoEs, saEs } from './data/story51.js';
 import { COSE50, REGOLE50, TUTTI50, attoFl, vistoFl, vivo, sai } from './data/story50.js';
@@ -151,6 +152,14 @@ const PAGINE = {
   spai1(carta) {
     const visti = S.flags.vistiCs || {}, chiaro = t => t.split('\n')[0].replace(/^\| /, '').replace(/\*/g, '');
     for (const k of ORDINE52) { const q = CASE52[k], m = messi(k), V = Object.keys(visti[k] || {}), n = S.flags.rumoriCs?.[k] || 0; carta(`Da ${q.nome}${fatta(k) ? ': fatto' : ''}`, `<p>${Object.entries(q.cose).map(([c, o]) => `<b>${esc(o.n[0].toUpperCase() + o.n.slice(1))}</b>: ${m[c] ? 'posa qui: ' + esc(q.posti[m[c]].l) : 'ancora in tasca'}.`).join('<br>')}</p>${V.length ? V.map(p => `<p><b>${esc(q.posti[p].l[0].toUpperCase() + q.posti[p].l.slice(1))}</b><br>${esc(chiaro(q.posti[p].t))}</p>`).join('') : ''}${n ? `<p><i>Scricchiolii: ${n} su ${SCRICCHIOLII}.</i></p>` : ''}`); }
+  },
+  spai3(carta) {
+    const T = ['Il Mercato delle Nuvole', 'I Sei Pini', 'L\'Ancora Asciutta', 'Treluci'], N = { banco: 'Trentanove chiodi pagati, uno restituito. Un sette con la coda.', ormeggio: 'Una nave fatta con due barche. In coda, un peso tondo.', pallone: 'Una donna con gli occhiali cerca uno che racconta fandonie.', elenco: '«Causa: il vento.»', cima: 'Ieri qualcuno si è appeso allo stesso ramo.', fuoco: 'Quattro posti nella neve, e un quinto lasciato vuoto.', sedia: 'Un bicchiere pieno fino all\'orlo, davanti a una sedia vuota.', lettera: 'Una lettera tornata indietro undici volte.', registro: 'Una riga ogni giovedì. Il conto è ancora aperto.', cantina: 'Una forma per anno. «Per la nave che è tornata indietro.»', libri: 'Ogni febbraio, una cassa di libri senza mittente.', lapide: 'Navi di gesso, tutte girate dalla stessa parte.' }; let n = 0;
+    T.forEach((t, a) => { const L = Object.keys(COSE54).filter(k => COSE54[k].a === a && vistoNs(k)); n += L.length; if (L.length) carta(t, `<p>${L.map(k => esc(N[k])).join('<br>')}</p>`); });
+    if (S.flags.nubeNs) carta('Che cosa ha capito Vera', '<p>L\'ago non dice dove sono: dice dov\'erano ieri. Anche il loro. Chi si insegue così si scambia di posto. Uno dei due deve stare fermo.</p>');
+    if (S.flags.pancaNs) carta('La panca', `<p>${S.flags.fermoNs ? 'Un\'ora seduto. Non è successo niente, ed è stato bello.' : 'Si è alzato tre volte in un minuto. O quasi.'}</p>`);
+    if (S.flags.levaNs) carta('La leva di destra', `<p>${S.flags.assiNs ? 'Sei chiodi. Sotto c\'è un mozzicone di ferro con cinque ammaccature. Sono dita.' : 'Tre assi, sei chiodi. Ancora al loro posto.'}</p>`);
+    if (!n) carta('La bussola', '<p>Mezzo ago, tagliato per il lungo. Segna una cosa che si sposta, e di notte si ferma a dormire.</p>');
   },
   spai2(carta) {
     const T = Object.keys(STRISCE53).filter(trovato), E = ['Attaccata con molta colla', 'Una riga era fuori posto', 'Combacia tutto'], p = t => esc(t).replace(/\*(.+?)\*/g, '<i>$1</i>');

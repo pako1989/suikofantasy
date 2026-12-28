@@ -648,3 +648,10 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - `test/altre.cjs` controlla che ogni storia abbia la sua durata, che i capitoli dicano quale viene prima e che la scelta a caso prenda solo storie aperte, in vista e mai finite.
 - Tre schemi nuovi al tavolo, con una soluzione sola ciascuno.
 - Limiti: niente prova su un telefono vero.
+
+## 0.134.0: «Cose spaiate», capitolo 3
+
+- Il gioco nuovo è una carta in cui rincorrere non serve. La prova controlla che la via più corta sia una sola, che finisca restando fermi e che andare sempre dove segna l'ago non basti mai. Dopo tre errori si va avanti comunque.
+- Persone e luoghi vengono da storie già presenti: i loro testi sono stati riletti prima di scrivere, e le mappe sono copie di quelle di allora con qualche arredo in più.
+- Scontri misurati, quaranta partite per misura, due volte: il primo è vinto all'80% circa a Normale e al 40% circa a Difficile, il capo al 70-80% e al 35-50%. Le vittorie oscillano di qualche punto da una misura all'altra.
+- Limite: niente prova su un telefono vero.
