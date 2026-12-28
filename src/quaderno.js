@@ -5,6 +5,7 @@ import { nomiDr, SEI as SEIDR, STAGIONI as STAGIONIDR, stagione as stagioneDr } 
 import { REGGE as REGGEMU, saMu, OPERE as OPEREMU, fatta as fattaMu, gelati as gelatiMu, giornoMu } from './data/story36.js';
 import { INDIZI38, MARI as MARI38, indizio as indizioFa } from './data/story38.js';
 import { NOTE40 } from './data/story40.js';
+import { COSE41, VERBALI, giornoSl } from './data/story41.js';
 import { RICORDI as RICORDILT, SERE as SERELT, POSTI as POSTILT, seraLt } from './data/story37.js';
 import { NOTA33, saCheCrede, notte as notteLz } from './data/story33.js';
 const F33 = k => S.flags[k];
@@ -110,6 +111,12 @@ const PAGINE = {
   faro(carta) {
     const L = Object.keys(INDIZI38).filter(indizioFa), n = S.flags.naviFa || { salve: [], arenate: [] }, nomi = k => MARI38.flatMap(m => m.navi).filter(v => n[k].includes(v.id)).map(v => [v.n, k === 'salve' ? 'Passata. Tre colpi di corno.' : 'Parcheggiata sugli scogli. Tutti salvi, e bagnati.']);
     carta(`L'inventario di Nico: ${n.salve.length + n.arenate.length} navi`, voci([...nomi('salve'), ...nomi('arenate')]) || '<p>Ancora nessuna.</p>'); carta('Cose che non tornano', voci(L.map(k => INDIZI38[k])) || '<p>Per ora torna tutto.</p>');
+  },
+  bugie(carta) {
+    const n = giornoSl(), G = ['Primo giorno', 'Secondo giorno', 'Terzo giorno'], E = ['Non è tornato.', 'È tornato, con calma.', 'È tornato al primo colpo.'];
+    for (let i = 0; i <= n; i++) carta(G[i], voci(Object.entries(COSE41[i]).filter(([k]) => S.flags.vistiSl?.[k]).map(([, v]) => ['Osservazione', v[0]])) || '<p>Ancora niente. Il che, qui, è sospetto.</p>');
+    if (S.flags.verbSl?.length) carta('Verbali', voci(S.flags.verbSl.map((v, i) => [VERBALI[i].titolo, E[v]])));
+    carta('Sonno', `<p>${['Ieri: quattro ore.', 'Ieri: quattro ore. Obiettivo: cinque.', 'Ieri: cinque ore. Su un gradino.'][n]}</p>`);
   },
   guado(carta) {
     const M = S.flags.marceMp || [], G = ['Le pattuglie', 'I convogli', 'Le colonne'], E = ['Si sono incontrati.', 'Sono passati da Sant\'Orsola.', 'Si sono persi.'], n = S.flags.notaMp;
