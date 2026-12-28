@@ -23,10 +23,10 @@ Object.assign(SKILLS, {
 const E = o => ({ mov: 4, rng: 1, gold: 0, ...o });
 Object.assign(ENEMIES, {
   spillaBu: E({ name: 'Bandito con la Spilla', look: 'ba1Bu', lv: 8, pv: 165, atk: 42, dif: 13, mag: 26, res: 11, vel: 15, xp: 80, sk: [['spillaBu', .3], ['sediaBu', .2]], weak: 'terra', drop: ['pozione', .4], nota: 'La divisa è solo la spilla. Se la sono pagata a rate.' }),
-  uscBu: E({ name: 'Usciere', look: 'ba2Bu', lv: 9, pv: 190, atk: 46, dif: 15, mag: 28, res: 12, vel: 14, xp: 90, sk: [['spillaBu', .3], ['sediaBu', .2]], weak: 'terra', drop: ['pozione', .4], nota: 'Porta via i mobili degli altri. A casa sua siede per terra.' }),
-  fulviaBu: E({ name: 'Donna Fulvia', look: 'fulviaBu', boss: 1, gd: 6, lv: 11, pv: 1180, atk: 62, dif: 20, mag: 60, res: 20, vel: 16, rng: 3, xp: 400, sk: [['pennaBu', .26], ['moraBu', .2], ['interessiBu', .22], ['sfrattoBu', .2]], weak: 'fuoco', nota: 'Compra quello che gli altri hanno smesso di aspettare. Non l\'ha mai invitata nessuno.' }),
+  uscBu: E({ name: 'Usciere', look: 'ba2Bu', lv: 9, pv: 140, atk: 40, dif: 15, mag: 28, res: 12, vel: 14, xp: 90, sk: [['spillaBu', .3], ['sediaBu', .2]], weak: 'terra', drop: ['pozione', .4], nota: 'Porta via i mobili degli altri. A casa sua siede per terra.' }),
+  fulviaBu: E({ name: 'Donna Fulvia', look: 'fulviaBu', boss: 1, gd: 6, lv: 11, pv: 760, atk: 54, dif: 20, mag: 50, res: 20, vel: 16, rng: 3, xp: 400, sk: [['pennaBu', .26], ['moraBu', .2], ['interessiBu', .22], ['sfrattoBu', .2]], weak: 'fuoco', nota: 'Compra quello che gli altri hanno smesso di aspettare. Non l\'ha mai invitata nessuno.' }),
 });
-const fulvia = o => ({ arena: 'locBu', noflee: 1, music: 'boss', foes: [['fulviaBu', 6, 3, o], ['uscBu', 5, 1], ['uscBu', 5, 5]], fasi: [
+const fulvia = (o, altri) => ({ ...(altri.length > 1 ? { lieve: .94, clemente: .87 } : { lieve: .84, clemente: .84 }), arena: 'locBu', noflee: 1, music: 'boss', foes: [['fulviaBu', 6, 3, o], ...altri], fasi: [
   { at: .66, sfx: 'quake', dice: [['nellaBu', 'Non sul tavolo sette! L\'ho appena apparecchiato!'], ['fulviaBu', 'Lo metto in conto, cara.']] },
   { at: .33, sfx: 'smash', dice: [['fulviaBu', 'Perché non *cedete*? Cedono tutti, dopo un po\'!'], ['brandoBu', 'Signora, il tavolo è storto da quando è nato. È l\'unico che non è mai caduto.']] }] });
-Object.assign(FIGHTS, { banditiBu: { arena: 'stradaBu', noflee: 1, foes: [['spillaBu', 5, 2], ['spillaBu', 5, 4]] }, fulvia2Bu: fulvia({}), fulvia3Bu: fulvia({ pv: 1700 }) }); // la seconda: con Dario
+Object.assign(FIGHTS, { banditiBu: { arena: 'stradaBu', noflee: 1, foes: [['spillaBu', 5, 2], ['spillaBu', 5, 4]] }, fulvia2Bu: fulvia({ pv: 700 }, [['uscBu', 5, 1]]), fulvia3Bu: fulvia({ pv: 980 }, [['uscBu', 5, 1], ['uscBu', 5, 5]]) }); // la seconda: con Dario
