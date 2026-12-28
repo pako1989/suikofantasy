@@ -448,3 +448,11 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - In quei quattro giochi c'è un pulsante «Smetti», solo al tavolo. Schermate guardate in verticale e in orizzontale.
 - Chi aveva già finito i primi dodici schemi tiene il suo premio; per quelli nuovi ce n'è un altro.
 - Non provata su un telefono vero.
+
+## 0.109.0: Una parola l'una
+
+- Storia breve dopo un finale, con un modo di giocare nuovo: da una frase intera si scelgono le poche parole da dire ad alta voce.
+- Prova dall'inizio ai tre finali, con cinque partite diverse; per ogni frase la prova controlla che ogni risposta si possa ottenere e che le parole del giorno bastino per tutti.
+- Scontri rigiocati 40 volte in automatico per difficoltà: capo vinto il 95-100% a Normale e il 40-50% a Difficile, il primo scontro sempre.
+- Schermate guardate in verticale, in orizzontale e su un telefono piccolo.
+- Volti classici provvisori. Non provata su un telefono vero.

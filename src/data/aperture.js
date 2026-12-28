@@ -156,6 +156,10 @@ A('faro', 'L\'ultimo giro di luce', 'lume', { strati: [
   [.05, q => q.cielo([0, '#14203c'], [.6, '#5a5a86'], [1, '#d89a78']).nubi(5, q.O * .3, q.O * .7, '#8a7a94', .4, .8)],
   [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#4a6a4a'); cose(q, [['faroD1', 10, 14, 1]]); chi(q, [['elviraFa', -20, 52, 'up0']], { s: 1 }); }],
 ], vivo: [] }, 'A Capo Tacito il faro si accende da quarant\'anni alla stessa ora, e lo accende la stessa persona.', 'Al porto nuovo hanno messo quattordici boe. È arrivato un foglio: domani, al sorgere del sole, si spegne.', 'Prima di domani, però, c\'è una notte intera.');
+A('fabbro', 'Una parola l\'una', 'varco', { strati: [
+  [.05, q => q.cielo([0, '#5a6a88'], [.6, '#a8b0c4'], [1, '#e0d8d0'])],
+  [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#dfe4ee'); cose(q, [['stipiteGf', 14, 40, 1]]); chi(q, [['goran', -16, 52, 'down0']], { s: 1 }); }],
+], vivo: [] }, 'Goran Ferro parla poco. Una parola, una volta detta, resta lì, e lui poi ci sbatte contro.', 'La guerra è finita. Lui torna a Varco Grigio con un martello, un carro e centoquattro porte.', 'Le case mancano quasi tutte. Ma da qualche parte bisogna cominciare.');
 A('orme', 'Dove finiscono i passi', 'sogno', { strati: [
   [.05, q => q.cielo([0, '#141c38'], [.6, '#3a4a70'], [1, '#a8b8d0']).stelle(60)],
   [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#dfe8f4'); cose(q, [['giaciglioRn', 14, 44, 1]]); chi(q, [['runa', -16, 52, 'down0']], { s: 1 }); }],

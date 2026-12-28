@@ -96,6 +96,7 @@ Scegliere la prima voce aperta, farla, giocarla e guardarla su schermo da telefo
 - Fatto nella 0.106.0: altre quattro scene riviste nella storia principale, con le loro conversazioni al falò.
 - 0.107.0: Dove finiscono i passi, storia breve su un personaggio dopo la fine.
 - 0.108.0: dodici schemi nuovi al tavolo dei rompicapi, con quattro giochi nati nelle altre storie.
+- 0.109.0: «Una parola l'una», storia breve su un compagno di viaggio.
 - Poi, in quest'ordine: altre storie brevi su un personaggio, da aprire dopo la fine, come La Capitana e Trenta sere (idea dell'autore).
 
 ## Piano dell'autore (27 dicembre 2026)
