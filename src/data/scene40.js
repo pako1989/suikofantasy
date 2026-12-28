@@ -23,7 +23,7 @@ Object.assign(PALCHI40, {
   bivio: pal({ map: 'bivioMp', x: 11.4, y: 9, dir: 'right', cam: [12.6, 8.8], cast: [['fanteVMp', 14.6, 8.6, 'left'], ['fanteKMp', 15, 10, 'left']] }),
   tenda: pal({ map: 'tendaMp', x: 7.6, y: 8, dir: 'up', cam: [7.6, 7], cast: [] }),
   mulino: pal({ map: 'mulinoMp', x: 9.6, y: 8.4, dir: 'right', cam: [10.6, 7.8], cast: [['wandaMp', 11.6, 8, 'left'], ['zelMp', 13, 10.2, 'left']] }),
-  mulinoDopo: pal({ map: 'mulinoMp', x: 9.2, y: 8.4, dir: 'right', cam: [10.6, 7.8], cast: [['wandaMp', 9.4, 9.8, 'right'], ['zelMp', 12, 9, 'left']] }),
+  mulinoDopo: pal({ map: 'mulinoMp', x: 9.2, y: 8.4, dir: 'right', cam: [10.6, 7.8], cast: [['wandaMp', 10.6, 10.2, 'right'], ['zelMp', 12.8, 8.8, 'left']] }),
   guado: pal({ map: 'guadoMp', x: 11, y: 11, dir: 'right', cam: [13, 9.4], cast: [['wandaMp', 10, 12, 'right'], ['ardiMp', 10.6, 6.6, 'right'], ['krenMp', 16.4, 6.6, 'left']] }),
 });
 const LIBERO = ['tavMp', 8, 6.8, 'down'];

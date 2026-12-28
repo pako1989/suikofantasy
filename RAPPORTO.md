@@ -409,3 +409,10 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Prova dall'inizio ai tre finali, con discorsi diversi; salvataggi riaperti e persone in scena controllate.
 - Capo, 40 partite in automatico: in tre Normale 85%, Difficile 65%; in due Normale 90%, Difficile 63%.
 - Non provata su un telefono vero.
+
+## 0.104.0: Guado Secco
+
+- Storia breve dopo un finale, con un modo di giocare nuovo: girare i cartelli di una mappa.
+- Prova dall'inizio ai tre finali, con quattro partite diverse; ogni carta ha almeno una soluzione e non si risolve da sola.
+- Scontri rigiocati 40 volte in automatico per difficoltà.
+- Non provata su un telefono vero.

@@ -25,7 +25,7 @@ Object.assign(ENEMIES, {
 });
 Object.assign(FIGHTS, {
   persiMp: { arena: 'bivioMp', noflee: 1, lieve: .82, foes: [['persoVMp', 5, 2], ['persoKMp', 5, 4]] },
-  zelmannMp: { lieve: .84, clemente: .84, arena: 'mulinoMp', noflee: 1, music: 'boss', foes: [['zelmannMp', 6, 3], ['bozzeMp', 5, 1], ['bozzeMp', 5, 5]], fasi: [
+  zelmannMp: { lieve: .84, clemente: .89, arena: 'mulinoMp', noflee: 1, music: 'boss', foes: [['zelmannMp', 6, 3], ['bozzeMp', 5, 1], ['bozzeMp', 5, 5]], fasi: [
     { at: .66, sfx: 'quake', dice: [['zelMp', 'Quel lago non era qui un minuto fa.'], ['wandaMp', 'Nemmeno lei.']] },
     { at: .33, sfx: 'smash', dice: [['zelMp', 'Una riga giusta. *Una*. È tutto quello che vi chiedo!'], ['corvoMp', 'Le righe giuste portano le persone dove le stanno aspettando.']] }] },
 });

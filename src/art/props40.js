@@ -1,6 +1,6 @@
 // Arredi di «Guado Secco». Hanno un nome che finisce in Mp (Mp0 il cartello).
 //   caminoMp (3x1) · lavagnaMp (2x1) la zuppa · scalaMp (1x1) si sale alla trave · tavolo40Mp (2x1) · gattoMp (1x1) Micio · uscioMp (2x1) lo zerbino · bivioMp0 (1x1) il cartello con due frecce
-//   banco40Mp (3x1) il tavolo delle mappe · lente40Mp (1x1) · tazzeMp (1x1) due tazze, una col piattino · rotoliMp (2x1) le carte vecchie · macinaMp (3x2) la macina · foglioMp la creatura di carta
+//   banco40Mp (3x1) il tavolo delle mappe · lente40Mp (1x1) · tazzeMp (1x1) due tazze, una col piattino · rotoliMp (2x1) le carte vecchie · macinaMp (3x2) la macina
 import { PROPS, FOOT, mk } from './props.js';
 const L = '#8a6242', S = '#523a2a', W = '#f0e8d8', R = '#b83434', K = '#33303c', P = '#a8a4a8', F = '#ffa23c';
 const gambe = (p, h) => { for (const [x, y] of h) p.cap(x, y, x, y + 14, 2, S); };
@@ -17,6 +17,5 @@ Object.assign(PROPS, {
   tazzeMp: () => mk(32, 36, p => { p.rect(3, 18, 26, 16, L, { bulge: .5 }); p.rect(6, 10, 8, 8, W, { bulge: .8 }); p.rect(18, 10, 8, 8, W, { bulge: .8 }); p.ell(22, 9, 6.6, 2.2, '#8ab0c8', { bulge: .4 }); }),
   rotoliMp: () => mk(54, 40, p => { p.rect(3, 26, 48, 12, S, { bulge: .5 }); for (const [x, y] of [[10, 22], [20, 23], [31, 22], [42, 23], [15, 15], [26, 15], [37, 15]]) { p.ell(x, y, 5.4, 4.8, '#e4d8bc', { bulge: .8 }); p.ell(x, y, 2, 1.8, '#a8966e'); } }),
   macinaMp: () => mk(84, 66, p => { p.ell(42, 46, 38, 16, P, { bulge: .5, tex: .7 }); p.ell(42, 38, 34, 13, '#bab6ba', { bulge: .4, tex: .6 }); p.ell(42, 24, 15, 19, '#8e8a92', { bulge: .8, tex: .7 }); p.ell(42, 24, 4, 5, S); p.cap(42, 24, 76, 16, 2.6, L); p.ell(24, 40, 7, 2.4, W); }),
-  foglioMp: () => mk(40, 48, p => { p.poly([[8, 6], [30, 3], [35, 34], [12, 40]], W, { bulge: .3, tex: .3 }); p.poly([[30, 3], [34, 9], [27, 10]], '#c8bca4'); for (const y of [12, 18, 24, 30]) p.cap(13, y, 28, y - 2, .8, y === 18 ? R : K); p.cap(12, 14, 30, 26, 1.4, R); p.ell(17, 21, 1.8, 2.2, R, { em: .5 }); p.ell(26, 20, 1.8, 2.2, R, { em: .5 }); }),
 });
 Object.assign(FOOT, { caminoMp: [3, 1], lavagnaMp: [2, 1], scalaMp: [1, 1], tavolo40Mp: [2, 1], gattoMp: [1, 1], uscioMp: [0, 0], bivioMp0: [1, 1], banco40Mp: [3, 1], lente40Mp: [1, 1], tazzeMp: [1, 1], rotoliMp: [2, 1], macinaMp: [3, 2] });
