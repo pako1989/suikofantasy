@@ -12,7 +12,7 @@ Con l'autore si parla **senza spoiler**, anche in pull request, commit e documen
 
 ## Prima di scrivere
 
-- **Un'idea di gioco sua**: ogni storia ha un modo di giocare che le altre non hanno, legato a quello che racconta.
+- **Prima si riusa**: guardare gli schermi di gioco che ci sono già (tabella di `CLAUDE.md`) e prendere quello che sta bene con quello che si racconta, con schemi nuovi. Un modo di giocare nuovo si fa solo quando serve davvero alla storia; va bene anche una storia di sole scene e scontri.
 - **Un'atmosfera a turno**: malinconica, mistero, avventura, guerra e famiglia, allegra. Guardare le ultime uscite e cambiare.
 - Tre finali decisi dalle scelte, nessun punteggio mostrato. Meglio se perdere non ferma la storia.
 - Almeno un colpo di scena preparato: gli indizi si devono poter ritrovare rileggendo.

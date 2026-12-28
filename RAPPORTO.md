@@ -702,3 +702,9 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Schermo nuovo: una mossa sola muove due persone, una allo specchio. La prova controlla che ogni schema si risolva, che la via più corta sia quella dichiarata e che lo schermo si usi con pulsanti, trascinamenti e tasti, su tre misure.
 - Scene guardate in foto, in verticale e in orizzontale: spostate le persone che finivano nel fuoco, dietro un tavolo e dietro i cartelli.
 - Limiti: chi ha già superato quel punto del capitolo 4 lo trova solo in una partita nuova. Niente prova su un telefono vero.
+
+## 0.141.0: comprato e indossato
+
+- In bottega si tocca il volto di chi ci guadagna: si compra, lo indossa, e quello che portava torna nello zaino. Provato su tre schermi, anche senza corone.
+- Tolti genere, durata e i loro filtri da «Altre storie» e dall'atlante, chiesto dall'autore perché anticipavano troppo. La prova controlla che non tornino.
+- Limite: niente prova su un telefono vero.
