@@ -402,3 +402,10 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Quattro filmati nuovi, fra 24 e 28 secondi, controllati come il primo da `test/film.cjs`: coprono lo schermo nei due versi, finiscono con la loro musica, si saltano, si spengono e si rivedono.
 - Le immagini sono state create con un programma in locale, salvo cinque paesaggi fatti dall'autore. L'autore non le ha viste prima, per sua richiesta.
 - Non provati su un telefono vero.
+
+## 0.103.0: Il conto, per favore
+
+- Storia breve dopo un finale, con un modo di giocare nuovo: guardare una casa, poi scegliere tre frasi.
+- Prova dall'inizio ai tre finali, con discorsi diversi; salvataggi riaperti e persone in scena controllate.
+- Capo, 40 partite in automatico: in tre Normale 85%, Difficile 65%; in due Normale 90%, Difficile 63%.
+- Non provata su un telefono vero.
