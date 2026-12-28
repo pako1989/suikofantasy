@@ -37,6 +37,14 @@ nives n| Io sto bene.
 @wait 400
 | Il cavallo non si muove.`, poi: `| Il cavallo ha finito il giro e ricomincia. Davanti a Nives si ferma sempre un po' di più.` },
   // Otto pesi, uno no
+  // Ferrando ha trovato chi conta come lui
+  { inc: 'farina', id: 'ferrFa', look: 'cuoco', map: 'rocca', x: 28.4, y: 19.6, dir: 'down', se: () => cap(3) && !cap(4), dono: { pozione3: 2 },
+    txt: `| Ferrando pela rape accanto alla dispensa. Ha un quaderno nuovo, e in fondo a ogni pagina c'è una riga in più.
+cuoco n| Adesso in cucina comanda Fosco. Lui cuoce, io conto. Ognuno il suo mestiere.
+aren n| E il giorno in più?
+cuoco n| La prima sera è venuto da me con una padella in mano. «Manca una tazza», mi fa. Ho pensato: ecco, adesso lo dice.
+@wait 500
+cuoco f| Ne ha messa via un'altra lui. Adesso i giorni sono due.`, poi: `cuoco f| Rape anche domani. E, se proprio volete saperlo, anche dopodomani.` },
   { inc: 'pesi', id: 'egistoT', look: 'egisto', map: 'rocca', x: 17, y: 18.4, dir: 'left', se: () => cap(3) && !cap(4), dono: { pozione3: 2 },
     txt: () => `egisto n| Signori. Ufficio Pesi e Misure. Passavo.
 nives s| Dietro una cascata?
