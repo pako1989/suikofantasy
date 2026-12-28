@@ -49,6 +49,7 @@ export const GUIDE = {
   smemora: [['Raggiungi Uma sulla riva', ['lagoOb', 'umaOb']], ['Entra nella casa grande', ['sottovoceOb', 'scuolaS']]],
   trasloco: [['Guarda che cosa è rimasto a bordo', ['bordoTc', 'bruciatore']], ['Guarda che cosa è caduto a Mulinello', ['mulinelloTc', 'mulinoS']], ['Trova l\'erba da pallone', ['monteTc', 'erba']], ['Bussa alla porta della casetta', ['pratoTc', 'casetta']]],
   debito: [['Guarda la cavalla', ['bivioDb', 'pastoraDb']], ['Guarda la capanna', ['capannaDb', 'bereDb']], ['Guarda la cucina', ['casaDb', 'egidiaDb']]],
+  ese1: [['Guardati intorno a Ponteluce', ['cenereEs', 'rientro51']], ['Segui la pista nel bosco', ['boscoEs', 'rientro51']], ['Guarda la cascata prima', ['cascataEs', 'rientro51']]],
   scuse: [['Guarda che cosa fa il maestro in cortile', ['cortileSk', 'forma49']], ['Guarda che cosa fa il maestro in cucina', ['cucinaSk', 'forma49']], ['Guarda la sala grande', ['salaSk', 'forma49']]],
   zuppa: [['Guarda la cucina', ['cucinaFs', 'teresa']], ['Guarda il cortile', ['cortileFs', 'casaF44']], ['Guarda la cantina', ['cantinaFs', 'scala44']]],
   venerdi: [['La minestra è pronta', ['locVn', 'stufa']]],

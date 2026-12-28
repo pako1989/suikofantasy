@@ -27,7 +27,7 @@ Scegliere la prima voce aperta, farla, giocarla e guardarla su schermo da telefo
 Consigliate all'autore, in quest'ordine; si parte dopo la storia breve in corso, salvo che lui dica altro.
 
 1. **Fili fra le storie**: fatto nella 0.128.0.
-2. **Primo «E se...»**: un episodio breve in cui una scelta importante è andata diversamente. Separato: non tocca storia vera né salvataggi, si apre solo dopo averla finita.
+2. **Primo «E se...»**: fatto nella 0.129.0. Altri solo se l'autore li chiede.
 3. **Storia che raccoglie i fili**, per ultima.
 
 **Storia matura**: fatta nella 0.127.0.
@@ -35,6 +35,7 @@ Consigliate all'autore, in quest'ordine; si parte dopo la storia breve in corso,
 
 ## Fatto
 
+- 0.129.0: «E se fossi rimasto?», il primo «E se...», e i volti di «Contatevi».
 - 0.128.0: i fili fra le storie, dodici cose divise da riunire, sull'atlante.
 - 0.127.0: «Contatevi», storia nuova matura, con una fila da decidere ogni notte.
 - 0.126.0: atlante del mondo, dal titolo; volti di «Scusi il ritardo».
