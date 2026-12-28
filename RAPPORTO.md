@@ -625,3 +625,10 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Scontri misurati, 40 partite per misura, in due: Normale 100% e 80%; Difficile 48% e 58%.
 - Scene guardate in foto in verticale; chi parla è nello schermo anche in orizzontale. Le case guardate in tutti e due i versi: il riquadro di chi dorme copriva l'obiettivo, spostato.
 - Limiti: niente prova su un telefono vero.
+
+## 0.131.0: «Si riceve»
+
+- Incarico facoltativo nel capitolo 1, circa 3000 parole: sei visite, ognuna da capire guardando tre cose su cinque. Trama, battute esistenti e salvataggi non cambiano.
+- La prova lo gioca tre volte, in ordine diverso, con errori e con una pausa imposta dalla storia; controlla che ogni causa sbagliata sia smentita da qualcosa, che si paghi una volta sola e che dopo la storia riparta.
+- Lo schermo è provato toccando davvero i pulsanti, su tre misure.
+- Limiti: niente prova su un telefono vero.

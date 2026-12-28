@@ -22,6 +22,20 @@ aren n| Che cosa fa?
 | Una ragazza alza le spalle. «Conta. Ieri sera ne mancava uno, e si è messo a gridare finché non l'abbiamo trovato. Era nel fienile, che dormiva.»
 nives f| E io che ero convinta che fosse un egoista.
 | Priore si struscia contro Nives. Poi contro Aren. Due. Ci siete.`, poi: `| Priore vi passa accanto e si struscia. È già la terza volta. Si vede che il conto non gli torna.` },
+  // Il cavallo del dottore conosce il giro
+  { inc: 'visite', id: 'cavalloV', prop: 'cavalloEs', l: 'Guarda', seg: 1, map: 'rocca', x: 30.5, y: 22, se: () => F('consiglio1') && !cap(4), dono: { pozione2: 2 },
+    txt: `| Un cavallo marrone, fermo davanti a chi tossisce. Ha una borsa di cuoio legata alla sella, e l'aria di uno in orario.
+nives s| Aren. È il cavallo del dottore.
+aren s| Dietro una cascata?
+| Il cavallo fa due passi e si ferma davanti a una donna con uno scialle. Aspetta. Altri due passi, e si ferma davanti a un vecchio.
+nives n| Sta facendo il giro.
+| Nella borsa ci sono due boccette e un biglietto. «Io sono a letto con un ginocchio rotto. Lui le visite le conosce. Date retta a dove si ferma. Dott. Ansaldo.»
+nives f| Un collega.
+| Il cavallo riparte. Arriva davanti a Nives, e si ferma.
+aren f| Nives.
+nives n| Io sto bene.
+@wait 400
+| Il cavallo non si muove.`, poi: `| Il cavallo ha finito il giro e ricomincia. Davanti a Nives si ferma sempre un po' di più.` },
   // Otto pesi, uno no
   { inc: 'pesi', id: 'egistoT', look: 'egisto', map: 'rocca', x: 17, y: 18.4, dir: 'left', se: () => cap(3) && !cap(4), dono: { pozione3: 2 },
     txt: () => `egisto n| Signori. Ufficio Pesi e Misure. Passavo.
@@ -171,7 +185,7 @@ const vale = t => (SOSPESI.includes(t) ? indietro(t.inc) : fatto(t.inc)) && (t.a
 function chiave(t) { return t.id + (t.arrivo ? 5 : TRACCE.filter(q => q.id === t.id).indexOf(t)); }
 const parla = t => async C => {
   const k = chiave(t), L = S.flags.tracce ||= [], T = v => typeof v === 'function' ? v() : v; C.scene(); if (L.includes(k)) return D(C, T(t.poi));
-  await D(C, T(t.txt)); L.push(k); for (const o in t.dono || {}) C.give(o, t.dono[o]); C.save(); const e = C.W.get(t.id); if (e) e.segno = 0;
+  await D(C, T(t.txt)); L.push(k); for (const o in t.dono || {}) C.give(o, t.dono[o]); C.save(); const e = C.W.get(t.id) || t.prop && C.W.stage.prop(t.id); if (e) e.segno = 0;
 };
 // Quante persone aiutate sono arrivate da sole, nel capitolo 5
 export const arrivati = () => new Set(TRACCE.filter(t => t.arrivo && vale(t)).map(t => t.inc)).size;
@@ -197,5 +211,5 @@ STORY.npcs = m => {
   for (const t of TUTTE) if (!t.prop && t.map === m && vale(t)) L.push({ look: t.look, id: t.id, x: t.x, y: t.y, dir: t.dir, talk: parla(t), segno: !t.muto && !(S.flags.tracce || []).includes(chiave(t)), ...t.n });
   return L;
 };
-STORY.dress = (m, W) => { una.dress(m, W); if (S.storia) return; for (const t of TRACCE) if (t.prop && t.map === m && vale(t)) W.stage.addProp(t.prop, t.x, t.y, { id: t.id }).act = { l: t.l, run: parla(t) }; };
+STORY.dress = (m, W) => { una.dress(m, W); if (S.storia) return; for (const t of TUTTE) if (t.prop && t.map === m && vale(t)) { const p = W.stage.addProp(t.prop, t.x, t.y, { id: t.id }); p.act = { l: t.l, run: parla(t) }; if (t.seg) p.segno = !(S.flags.tracce || []).includes(chiave(t)); } };
 
