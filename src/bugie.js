@@ -3,7 +3,7 @@
 //   con segna ('Mente', 'Vera') si toccano le frasi e se ne segnano `quante`: sel è la lista degli id. Senza, ogni persona ha più frasi e se ne sceglie una: sel è { id: numero }
 //   no(sel): la frase che spiega perché non torna, o null se torna
 // → { voto: 2 al primo colpo, 1 dopo, 0 se in tre volte non torna, sel }. Non c'è sconfitta: lo racconta la storia. Nelle prove decide auto.bugie(q).
-import { ui, el, auto } from './ui.js';
+import { ui, el, auto, smetti } from './ui.js';
 import { Input } from './input.js';
 import { Audio } from './audio.js';
 const VOLTE = 3, gruppi = (L, n) => n === 0 ? [[]] : L.length < n ? [] : [...gruppi(L.slice(1), n - 1).map(r => [L[0], ...r]), ...gruppi(L.slice(1), n)];
@@ -24,6 +24,6 @@ export function bugie(q) {
     const tocca = k => { if (fine) return; dice = ''; if (!q.segna) sel[k] = (sel[k] + 1) % q.voci.find(v => v.id === k).t.length; else if (sel.includes(k)) sel = sel.filter(j => j !== k); else sel = [...sel, k].slice(-q.quante); Audio.sfx('passo'); disegna(); d.querySelector(`[data-id=${k}]`).focus({ preventScroll: true }); };
     const chiude = async voto => { fine = true; d.classList.add('fatto'); await new Promise(r => setTimeout(r, voto ? 700 : 1500)); Input.onOk = okP; Input.onMenu = menuP; d.remove(); res({ voto, sel }); };
     $('.giu').onclick = () => { if (fine || $('.giu').disabled) return; const no = q.no(sel); volte++; if (!no) { dice = 'Torna.'; Audio.sfx('ok'); disegna(); return chiude(volte === 1 ? 2 : 1); } Audio.sfx('no'); dice = volte < VOLTE ? `${no} (${volte} su ${VOLTE})` : no; disegna(); if (volte >= VOLTE) chiude(0); };
-    Input.onOk = () => $('.giu').click(); Input.onMenu = () => {}; disegna();
+    const esce = () => { if (fine) return; fine = true; Input.onOk = okP; Input.onMenu = menuP; d.remove(); res(null); }; smetti(d, q, esce); if (q.smetti) $('.giu').textContent = 'Sono questi'; Input.onOk = () => $('.giu').click(); Input.onMenu = () => { if (q.smetti) esce(); }; disegna();
   });
 }

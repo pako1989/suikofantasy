@@ -65,3 +65,5 @@ export const ui = {
   },
   async card(title, text, ms = 3200) { if (auto.on) return; const c = el('div', '#cap', `<p>${esc(text || '')}</p><h1>${esc(title)}</h1>`, root); await Promise.race([wait(ms), new Promise(r => { setTimeout(() => c.onclick = r, 500); })]); c.style.transition = 'opacity .6s'; c.style.opacity = 0; await wait(600); c.remove(); },
 };
+// Il pulsante per smettere un rompicapo, solo dove si gioca per gioco (il tavolo della Rocca): chi lo usa risponde null
+export const smetti = (d, q, f) => { if (q.smetti) el('button', 'btn smetti', 'Smetti', d).onclick = f; };

@@ -440,3 +440,11 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Scontri rigiocati 40 volte in automatico per difficoltà: capo vinto il 98% a Normale e il 40% a Difficile, il primo scontro il 100% e il 78%.
 - Schermate guardate in verticale, in orizzontale e su un telefono piccolo.
 - Volti classici provvisori. Non provata su un telefono vero.
+
+## 0.108.0: il tavolo si allarga
+
+- Dodici schemi nuovi al tavolo dei rompicapi, per quattro giochi già presenti in altre storie: nessuno schermo nuovo da imparare e niente trama.
+- La prova `tavolo` risolve tutti e ventiquattro gli schemi e controlla che il meglio dichiarato sia davvero il meglio; per le bugie, che la risposta sia una sola.
+- In quei quattro giochi c'è un pulsante «Smetti», solo al tavolo. Schermate guardate in verticale e in orizzontale.
+- Chi aveva già finito i primi dodici schemi tiene il suo premio; per quelli nuovi ce n'è un altro.
+- Non provata su un telefono vero.

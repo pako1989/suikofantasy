@@ -3,7 +3,7 @@
 //   nodi: posti sulla carta (x 0-10, y 0-7; n il nome; t 'paese' o 'guado'); vie: dove porta ogni posto, la prima è quella segnata adesso; gira: i cartelli che si possono girare (hanno due vie)
 //   le due colonne fanno un tratto per volta, insieme. male: posti dove non devono passare. Chi arriva in fondo si ferma.
 // → { girati: [id], incontro: id o null, paese: [id], fine: { a, b } }. Non c'è sconfitta: si parte quando si vuole, e che cosa succede lo racconta la storia. Nelle prove decide auto.bivi(q).
-import { ui, el, auto } from './ui.js';
+import { ui, el, auto, smetti } from './ui.js';
 import { Input } from './input.js';
 import { Audio } from './audio.js';
 export function marcia(q, girati = []) {
@@ -33,6 +33,6 @@ export function bivi(q) {
     const segui = async () => { const m = marcia(q, g); occupa = 1; for (let i = 0; i < m.A.length; i++) { $('.stato').dataset.t = i ? `Tratto ${i}` : 'In marcia'; disegna({ a: m.A[i], b: m.B[i] }); Audio.sfx('passo'); await w(420); } $('.stato').dataset.t = m.incontro ? 'Qui si incontrano.' : m.paese.length ? `Passano da ${N[m.paese[0]].n}.` : 'Non si incontrano mai.'; disegna({ a: m.A.at(-1), b: m.B.at(-1) }); Audio.sfx(m.incontro || m.paese.length ? 'no' : 'ok'); occupa = 0; return m; };
     $('.prova').onclick = () => { if (!occupa && !fine) segui(); };
     $('.via').onclick = async () => { if (occupa || fine) return; fine = true; d.classList.add('fatto'); await w(450); Input.onOk = okP; Input.onMenu = menuP; d.remove(); res(marcia(q, g)); };
-    Input.onOk = () => $('.via').click(); Input.onMenu = () => {}; disegna();
+    const esce = () => { if (fine || occupa) return; fine = true; Input.onOk = okP; Input.onMenu = menuP; d.remove(); res(null); }; smetti($('.giu'), q, esce); if (q.smetti) $('.via').textContent = 'Ecco fatto'; Input.onOk = () => $('.via').click(); Input.onMenu = () => { if (q.smetti) esce(); }; disegna();
   });
 }

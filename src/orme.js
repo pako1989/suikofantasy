@@ -4,7 +4,7 @@
 //   t: 'lupo' | 'cane' | 'volpe' | 'bimba' | 'stivale'; o: { fondo, vecchio, striscia, tacco }: più pesante, mezza coperta, zampa che striscia, tacco consumato
 //   vento: caselle dove la neve ha coperto tutto. dice: che cosa si capisce mettendoci il piede
 // → { voto: 2 senza mai sbagliare, 1 se si arriva, 0 se finisce la luce, passi, errori }. Non c'è sconfitta: lo racconta la storia. Nelle prove decide auto.orme(q).
-import { ui, el, auto } from './ui.js';
+import { ui, el, auto, smetti } from './ui.js';
 import { Input } from './input.js';
 import { Audio } from './audio.js';
 const K = 40, c = v => v * K + K / 2;
@@ -38,6 +38,6 @@ export function orme(q) {
       if (giusta.has(k)) dice = vento.has(k) ? 'Qui il vento ha coperto tutto. Guarda più in là.' : ''; else { if (nuova) { errori++; Audio.sfx('no'); } const p = q.piste.slice(1).find(p => caselle(p.via).some(s => String(s) === k)); dice = vento.has(k) ? 'Neve portata dal vento. Sotto non c\'è niente.' : p ? p.dice : 'Neve pulita. Di qui non è passato nessuno.'; }
       if (k === fine) { dice = 'Eccola.'; Audio.sfx('ok'); disegna(); return chiude(errori ? 1 : 2); } if (luce <= 0) { dice = 'Non si vede più niente.'; disegna(); return chiude(0); } disegna();
     };
-    const DIR = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] }, tasti = e => { const v = DIR[e.key]; if (v) { e.preventDefault(); va(x + v[0], y + v[1]); } }; addEventListener('keydown', tasti); Input.onOk = () => {}; Input.onMenu = () => {}; disegna();
+    const DIR = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] }, tasti = e => { const v = DIR[e.key]; if (v) { e.preventDefault(); va(x + v[0], y + v[1]); } }; addEventListener('keydown', tasti); const esce = () => { if (chiusa) return; chiusa = true; Input.onOk = okP; Input.onMenu = menuP; removeEventListener('keydown', tasti); d.remove(); res(null); }; Input.onOk = () => {}; Input.onMenu = () => { if (q.smetti) esce(); }; smetti($('.testo'), q, esce); disegna();
   });
 }
