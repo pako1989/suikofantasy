@@ -12,7 +12,7 @@ async function metti(L, passo) {
   await Promise.all(Array.from({ length: 5 }, async () => { while (i < Q.length) { const u = Q[i++]; try { if (!await m.match(u)) await m.add(u); } catch { persi++; } passo?.(++fatti / Q.length); } }));
   return persi;
 }
-export const tutto = () => [...Object.entries(ANIME).flatMap(([n, L]) => ['', ...L].map(u => `ritratti/${n}${u ? '_' + u : ''}.webp`)), ...Object.keys(TRACKS).map(n => `audio/${n}.mp3`), ...Object.keys(ILLUSTRAZIONI).map(n => `quadri/${n}.webp`), ...Object.keys(ILLUSTRAZIONI).filter(n => n.startsWith('a_')).map(n => `quadri/c_${n.slice(2)}.webp`), ...IMMAGINI, ...filmatiImg()];
+export const tutto = () => [...Object.entries(ANIME).flatMap(([n, L]) => ['', ...L].map(u => `ritratti/${n}${u ? '_' + u : ''}.webp`)), ...Object.keys(TRACKS).map(n => `audio/${n}.mp3`), ...Object.keys(ILLUSTRAZIONI).map(n => `quadri/${n}.webp`), ...Object.keys(ILLUSTRAZIONI).filter(n => n.startsWith('a_')).map(n => `quadri/c_${n.slice(2)}.webp`), 'quadri/mondo.webp', ...IMMAGINI, ...filmatiImg()];
 export const mancano = async () => { const m = await caches.open(MEDIA), ho = new Set((await m.keys()).map(q => new URL(q.url).pathname)); return tutto().filter(u => !ho.has(new URL(u, location.href).pathname)).length; };
 // Una versione nuova già scaricata, che aspetta. Se la pagina è già quella nuova subentra in silenzio, altrimenti si propone nel titolo.
 // Se era già pronta all'apertura ci pensa index.html, prima di caricare il resto

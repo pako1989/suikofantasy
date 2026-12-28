@@ -2,12 +2,13 @@
 // Le voci si ricavano dai fatti già salvati (S.flags, S.roster, S.met, S.chat): anche una partita vecchia le ritrova tutte.
 // Condizioni: 'a&b|c' = (a e b) oppure c. !x non successo · k=v valore · r:x è nel gruppo o c'è stato · m:x ci si è parlato · c:x conversazione al cristallo · v:x voce ascoltata
 import { S } from '../state.js';
-const uno = t => {
-  if (t[0] === '!') return !uno(t.slice(1)); const [a, b] = t.split(':');
+const uno = (t, S) => {
+  if (t[0] === '!') return !uno(t.slice(1), S); const [a, b] = t.split(':');
   if (b) return a === 'r' ? !!(S.roster?.[b] || S.flags.tenuti?.[b]) : a === 'm' ? S.met?.[b] !== undefined : a === 'c' ? !!S.chat?.[b] : (S.flags.voci4 || []).includes(b);
   const [k, v] = t.split('='); return v === undefined ? !!S.flags[k] : String(S.flags[k]) === v;
 };
-export const vale = c => !c || c.split('|').some(g => g.split('&').every(uno));
+// Di solito si guarda la partita in corso; l'atlante legge quelle salvate
+export const vale = (c, d = S) => !c || c.split('|').some(g => g.split('&').every(t => uno(t, d)));
 export const GRUPPI = ['Compagni', 'Forte Falco e Ponteluce', 'Impero di Kharsa', 'Lega di Valmora', 'Incontri sulla strada'];
 const [, PONTE, KHARSA, LEGA, STRADA] = GRUPPI;
 // [id, gruppo di chi non è un compagno, aspetto, nome, mestiere, quando compare, righe]. Riga: testo, oppure [quando, testo]
