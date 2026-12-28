@@ -103,6 +103,7 @@ Scegliere la prima voce aperta, farla, giocarla e guardarla su schermo da telefo
 - 0.113.0: nove schemi nuovi al tavolo dei rompicapi, e un posto in più a «Venerdì da Brando».
 - 0.114.0: «Sotto la terza asse», storia nuova aperta a tutti: mistero e famiglia, con cose da nascondere in un'epoca perché arrivino in un'altra.
 - 0.115.0: «A primavera», storia breve su un compagno di viaggio.
+- 0.116.0: tre schemi nuovi al tavolo dei rompicapi, e un posto in più a «Venerdì da Brando».
 - Poi, in quest'ordine: altre storie brevi su un personaggio, da aprire dopo la fine, come La Capitana e Trenta sere (idea dell'autore).
 
 ## Piano dell'autore (27 dicembre 2026)

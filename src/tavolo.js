@@ -13,11 +13,12 @@ import { bugie } from './bugie.js';
 import { manovra } from './manovra.js';
 import { assaggio } from './assaggio.js';
 import { spende } from './spende.js';
+import { fardire } from './fardire.js';
 import { GIOCHI, SCHEMI, cisono, migliore, segna } from './data/tavolo.js';
 // Dal risultato di ogni gioco al numero da ricordare (meno è meglio); undefined se non è riuscito, null se si smette
-const CONTA = { orme: r => r.voto ? r.errori : undefined, lanterna: r => r.arenate.length, bivi: r => r.incontro || r.paese.length ? undefined : r.girati.length, bugie: r => r.voto ? 2 - r.voto : undefined, manovra: r => r.v === 2 ? r.mosse : undefined, assaggio: r => r.v === 2 ? r.prove : undefined, spende: r => r.v === 2 ? r.spese : undefined };
+const CONTA = { orme: r => r.voto ? r.errori : undefined, lanterna: r => r.arenate.length, bivi: r => r.incontro || r.paese.length ? undefined : r.girati.length, bugie: r => r.voto ? 2 - r.voto : undefined, manovra: r => r.v === 2 ? r.mosse : undefined, assaggio: r => r.v === 2 ? r.prove : undefined, spende: r => r.v === 2 ? r.spese : undefined, fardire: r => r.v === 2 ? r.passi.length : undefined };
 let dopo = ''; // che cosa hanno capito gli altri, in «Poche parole»
-export const gioca = async s => { if (s.g === 'pesa') return pesa(...s.q); const r = await { specchi, barche, stelle, orme, lanterna, bivi, bugie, manovra, assaggio, spende }[s.g](CONTA[s.g] ? { ...s.q, smetti: 1 } : s.q); dopo = s.g === 'spende' && r ? r.senso?.r || s.q.no : ''; return r && CONTA[s.g] ? CONTA[s.g](r) : r; };
+export const gioca = async s => { if (s.g === 'pesa') return pesa(...s.q); const r = await { specchi, barche, stelle, orme, lanterna, bivi, bugie, manovra, assaggio, spende, fardire }[s.g](CONTA[s.g] ? { ...s.q, smetti: 1 } : s.q); dopo = s.g === 'spende' && r ? r.senso?.r || s.q.no : ''; return r && CONTA[s.g] ? CONTA[s.g](r) : r; };
 export async function tavolo() {
   if (auto.on) { for (const s of cisono()) { auto.log?.('', s.nota); const n = await gioca(s); if (n !== null && n !== undefined) segna(s, n); } return; }
   let su = 0;

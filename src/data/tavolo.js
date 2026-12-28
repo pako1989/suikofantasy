@@ -1,4 +1,4 @@
-// Il tavolo dei rompicapi alla Rocca, dal capitolo 2: trentatré schemi: dodici per i giochi già visti negli incarichi, dodici (tavolo2.js) e nove (tavolo3.js) per quelli nati nelle altre storie. Facoltativo, si rifanno quanto si vuole.
+// Il tavolo dei rompicapi alla Rocca, dal capitolo 2: trentasei schemi: dodici per i giochi già visti negli incarichi, dodici (tavolo2.js) e dodici (tavolo3.js) per quelli nati nelle altre storie. Facoltativo, si rifanno quanto si vuole.
 // Schermo in src/tavolo.js, prova test/tavolo.cjs. S.flags.tavolo[id]: il risultato migliore. `da`: il capitolo da cui c'è; `top`: il meglio che si può fare. Per aggiungerne uno: una voce qui.
 import { STORY, D } from './story.js';
 import { S, give } from '../state.js';
