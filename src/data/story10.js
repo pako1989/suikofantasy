@@ -7,6 +7,7 @@ import { ui } from '../ui.js';
 import { CHATS } from './chats.js';
 import { DUELS } from '../duel.js';
 import { chiudi } from './storie.js';
+import { rotta as bis } from './bis.js';
 
 export const PALCHI10 = {};
 const palco = (C, id) => PALCHI10[id](C);
@@ -222,7 +223,7 @@ export async function carta(C) {
   await D(C, n === 1 ? `| Sulla carta, qualcuno ha disegnato la tempesta come una signora con il cappello. A nord del cappello ci sono due segni a matita.` : `gegio n| Due luci, capitano. Cioè, una luce che non c'è e una terra che non c'era.\n| Due segni nuovi, a matita. Oltre, solo il nero.`);
   const r = await C.choose(n === 1 ? 'Dove si passa? L\'altra strada, stanotte, si chiude.' : 'C\'è vento per una deviazione sola.', [...L.map(k => `${SOSTE[k].t}. ${SOSTE[k].d}`), 'Non ancora']); if (r > 1) return null;
   const k = L[r]; rotta(C, k);
-  await D(C, { mercato: `dragan n| Al mercato. Lassù si trova tutto. Anche quello che ti hanno rubato la settimana prima.\nbice n| Specialmente quello.`, relitto: `bice n| La Santa Pazienza. È sparita sette anni fa.\ndragan n| Allora è ora che qualcuno vada a vedere perché è in ritardo.`, faro: `dragan n| Un faro spento. O il guardiano dorme, o ha bisogno.\nbice n| O ha finito l'olio.\ndragan n| Nessuno finisce l'olio in un faro, Bice.\n| Quella sera il capitano sbagliò una cosa sola. Era questa.`, balena: `gegio n| Capitano, ieri lì c'era il cielo.\ndragan n| Allora stanotte ci sarà un po' meno affollato.\nlivia n| Non ha senso.\ndragan f| Stia con noi ancora un paio d'ore.` }[k]);
+  await D(C, { mercato: `dragan n| Al mercato. Lassù si trova tutto. Anche quello che ti hanno rubato la settimana prima.\nbice n| Specialmente quello.`, relitto: `bice n| La Santa Pazienza. È sparita sette anni fa.\ndragan n| Allora è ora che qualcuno vada a vedere perché è in ritardo.`, faro: `dragan n| Un faro spento. O il guardiano dorme, o ha bisogno.\nbice n| O ha finito l'olio.\ndragan n| Nessuno finisce l'olio in un faro, Bice.\n| Quella sera il capitano sbagliò una cosa sola. Era questa.`, balena: `gegio n| Capitano, ieri lì c'era il cielo.\ndragan n| Allora stanotte ci sarà un po' meno affollato.\nlivia n| Non ha senso.\ndragan f| Stia con noi ancora un paio d'ore.` }[k]); if (n === 1) await bis(C);
   return k;
 }
 // ---------------------------------------------------------------- A bordo: c'è tempo per una cosa sola

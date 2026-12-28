@@ -1,4 +1,4 @@
-// Avvicinarsi a una bestia che ha paura, leggendo come sta. Lo usa «Prima mangiano le bestie».
+// Avvicinarsi a una bestia che ha paura, leggendo come sta. Lo usano «Prima mangiano le bestie» e «A primavera» (bis.js), con figura, gesti e frasi sue.
 // governo({ titolo, dice, eta: 1-3, d: passi, p: paura 0-3, v: voglia 0-2, mosse, secchi }) → 'mano' (si lascia toccare), 'corda' (la si tira a sé), 'libero' (la si scioglie)
 //   La paura si legge dalle orecchie e dalle ali, la voglia dalla coda: a parole non si dicono mai. Se finisce il tempo restano solo le altre due strade.
 //   Nelle prove decide auto.governo; se manca, si fa la strada migliore.
@@ -20,7 +20,7 @@ const mossa = (s, g) => { const n = gesto(s, g); return n.d <= 0 && n.p > 1 ? { 
 export function soluzione(q) {
   const L = [[q, []]], visti = new Set(); while (L.length) { const [s, f] = L.shift(); if (presa(s)) return f; if (!s.mosse) continue; for (const g of Object.keys(GESTI)) if (puo(s, g)) { const n = mossa(s, g), k = [n.d, n.p, n.v, n.mosse, n.secchi].join(); if (!visti.has(k)) { visti.add(k); L.push([n, [...f, g]]); } } } return null;
 }
-const DICE = {
+const FRASI = {
   scatta: 'Un balzo indietro. Troppo presto.', tocca: 'È caldo. Sotto la mano fa un rumore da pentola.', resta: 'Resta dov\'è. Ti misura.', calma: 'Respira. Respiri anche tu.', noia: 'Si guarda una zampa. Si sta annoiando.',
   annusa: 'Il muso va dentro il secchio. Un occhio resta fuori.', viene: 'Non lo vedi, ma senti la paglia: è venuto lui.', guarda: 'Non lo vedi, ma ha smesso di masticare. Ti sta guardando.',
 };
@@ -36,17 +36,17 @@ export function figura({ eta, p, v }) {
     <g transform="translate(92 ${p >= 2 ? 92 : 82})"><g transform="rotate(${or} 22 -14)"><path d="M14 -14C18 -42 34 -50 40 -52 42 -34 38 -18 30 -8Z" fill="${s}"/></g><path d="M-44 14C-46 -4 -26 -10 -14 -20 4 -34 34 -26 36 0 38 24 14 34 -10 32 -30 32 -42 28 -44 14Z" fill="${c}"/><path d="M-43 16C-30 24 -12 22 0 14" fill="none"/><g transform="rotate(${or * .8} -4 -20)"><path d="M-10 -20C-12 -44 0 -54 6 -58 12 -42 10 -28 4 -18Z" fill="${c}"/></g><circle cx="-36" cy="6" r="1.800" fill="${o}"/><g transform="translate(-6 -2)" fill="${o}" stroke="none"><ellipse rx="10" ry="11" fill="#ffd25e"/>${occhio}</g></g></g></svg>`;
 }
 export function governo(q) {
-  const { titolo, dice, eta = 1 } = q; if (auto.on) { auto.log?.('', [titolo, dice, ...Object.values(DICE)].join('\n')); return Promise.resolve(auto.governo ? auto.governo(q) : 'mano'); }
+  const { titolo, dice, eta = 1 } = q, DICE = { ...FRASI, ...q.frasi }, GESTI_ = { ...GESTI, ...q.gesti }, disegno = q.figura || figura; if (auto.on) { auto.log?.('', [titolo, dice, ...Object.values(DICE)].join('\n')); return Promise.resolve(auto.governo ? auto.governo(q) : 'mano'); }
   return new Promise(res => {
     let s = { d: q.d, p: q.p, v: q.v, mosse: q.mosse, secchi: q.secchi || 0 }, fine = false; const okP = Input.onOk, menuP = Input.onMenu;
-    const d = el('div', '#governo win', `<b>${titolo}</b><p>${dice}</p><div class="stalla"><div class="bestia"></div><div class="mano" aria-hidden="true"></div></div><p class="voce" aria-live="polite"></p><div class="stato"></div><div class="gesti"></div><div class="altre"></div>`, ui.root), $ = x => d.querySelector(x);
+    const d = el('div', '#governo win' + (q.fuori ? ' fuori' : ''), `<b>${titolo}</b><p>${dice}</p><div class="stalla"><div class="bestia"></div><div class="mano" aria-hidden="true"></div></div><p class="voce" aria-live="polite"></p><div class="stato"></div><div class="gesti"></div><div class="altre"></div>`, ui.root), $ = x => d.querySelector(x);
     const esci = r => { if (fine) return; fine = true; d.classList.add('fatto'); Audio.sfx(r === 'mano' ? 'heal' : r === 'corda' ? 'slash' : 'wind'); setTimeout(() => { Input.onOk = okP; Input.onMenu = menuP; d.remove(); res(r); }, r === 'mano' ? 1300 : 500); };
-    const B = Object.entries(GESTI).map(([g, n]) => { const b = el('button', 'btn', n, $('.gesti')); b.onclick = () => { if (fine) return; s = mossa(s, g); Audio.sfx(s.come === 'scatta' ? 'no' : 'passo'); disegna(DICE[s.come]); if (presa(s)) esci('mano'); }; return [g, b]; });
-    for (const [n, r] of [['Tira la corda', 'corda'], ['Togli la corda', 'libero']]) { const b = el('button', 'btn', n, $('.altre')); b.onclick = () => { Audio.sfx('ok'); esci(r); }; }
+    const B = Object.entries(GESTI_).map(([g, n]) => { const b = el('button', 'btn', n, $('.gesti')); b.onclick = () => { if (fine) return; s = mossa(s, g); Audio.sfx(s.come === 'scatta' ? 'no' : 'passo'); disegna(DICE[s.come]); if (presa(s)) esci('mano'); }; return [g, b]; });
+    for (const [n, r] of [[q.altre?.[0] || 'Tira la corda', 'corda'], [q.altre?.[1] || 'Togli la corda', 'libero']]) { const b = el('button', 'btn', n, $('.altre')); b.onclick = () => { Audio.sfx('ok'); esci(r); }; }
     const disegna = t => {
-      const D = Math.max(0, s.d); $('.bestia').innerHTML = figura({ eta, p: s.p, v: s.v }); $('.bestia').className = `bestia ${s.come || ''}`; $('.stalla').style.setProperty('--d', D); $('.voce').textContent = t;
-      $('.stato').textContent = presa(s) ? '' : s.mosse ? `${D === 1 ? 'Un passo' : D + ' passi'} · ${s.mosse === 1 ? 'resta un momento' : `restano ${s.mosse} momenti`} di luce` : 'Si è fatto buio. Ora o la corda, o niente corda.';
-      for (const [g, b] of B) { b.disabled = !s.mosse || !puo(s, g); if (g === 'secchio') b.textContent = `Il secchio${s.secchi ? '' : ' (vuoto)'}`; }
+      const D = Math.max(0, s.d); $('.bestia').innerHTML = disegno({ eta, p: s.p, v: s.v }); $('.bestia').className = `bestia ${s.come || ''}`; $('.stalla').style.setProperty('--d', D); $('.voce').textContent = t;
+      $('.stato').textContent = presa(s) ? '' : s.mosse ? `${D === 1 ? 'Un passo' : D + ' passi'} · ${s.mosse === 1 ? 'resta un momento' : `restano ${s.mosse} momenti`} ${q.tempo?.[0] || 'di luce'}` : q.tempo?.[1] || 'Si è fatto buio. Ora o la corda, o niente corda.';
+      for (const [g, b] of B) { b.disabled = !s.mosse || !puo(s, g); if (g === 'secchio') b.textContent = `${GESTI_.secchio}${s.secchi ? '' : q.gesti ? ' (finita)' : ' (vuoto)'}`; }
     };
     Input.onOk = () => {}; Input.onMenu = () => {}; disegna('Guarda le orecchie. Guarda la coda.');
   });

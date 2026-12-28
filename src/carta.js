@@ -28,7 +28,7 @@ export function soluzione(q, vuole = []) {
   return passo(da, h - 1, 4, {}, q.tessere);
 }
 const VIE = { dritto: 'M50 -4C46 25 55 70 50 104', curva: 'M50 -4C50 40 62 50 104 50', trivio: 'M50 -4C46 25 55 70 50 104M50 50C70 47 85 54 104 50' };
-const SEGNI = { monte: 'M14 78L40 26L56 56L66 40L88 78M34 40L40 50L46 40', acqua: 'M14 36Q26 26 38 36T62 36T86 36M14 54Q26 44 38 54T62 54T86 54M14 72Q26 62 38 72T62 72T86 72', bosco: 'M30 70V56M30 56L16 56L30 30L44 56ZM68 76V62M68 62L54 62L68 36L82 62Z' };
+const SEGNI = { nube: 'M22 66Q8 64 12 50T32 42Q38 26 54 32T72 44Q92 44 88 58T70 66Z M46 72L38 88M62 72L54 88', monte: 'M14 78L40 26L56 56L66 40L88 78M34 40L40 50L46 40', acqua: 'M14 36Q26 26 38 36T62 36T86 36M14 54Q26 44 38 54T62 54T86 54M14 72Q26 62 38 72T62 72T86 72', bosco: 'M30 70V56M30 56L16 56L30 30L44 56ZM68 76V62M68 62L54 62L68 36L82 62Z' };
 const via = ([k, r], cls = '') => `<svg viewBox="0 0 100 100" class="${cls}" aria-hidden="true"><g transform="rotate(${r * 90} 50 50)"><path class="bordo" d="${VIE[k]}"/><path class="passi" d="${VIE[k]}"/></g></svg>`;
 export function carta(q) {
   const { titolo, dice, w, h, da, a, posti, muri = [], fisse = {} } = q;

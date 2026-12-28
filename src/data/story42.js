@@ -4,6 +4,7 @@
 import { S } from '../state.js';
 import { D } from './story.js';
 import { chiudi, storia } from './storie.js';
+import { orme as bis } from './bis.js';
 import { orme } from '../orme.js';
 
 export const PALCHI42 = {};
@@ -136,7 +137,7 @@ async function porta(C) {
     @wait 500
     | Lui non lo sa. Prende il cappello, lo rigira, esce di corsa. Dimentica gli stivali.
     zitaRn t| Tieni. È la sua coperta. Quella del biglietto. Se la trovi fredda, scaldala. Se la trovi calda...
-    runaRn n| La ringrazio il lupo.`);
+    runaRn n| La ringrazio il lupo.`); await bis(C);
 }
 // ---------------------------------------------------------------- 3. La tana
 const conto = () => (S.flags.pisteRn || []).reduce((a, b) => a + b, 0);

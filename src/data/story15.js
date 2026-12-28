@@ -5,6 +5,7 @@ import { D, F, set } from './story.js';
 import { ui } from '../ui.js';
 import { CHATS } from './chats.js';
 import { chiudi, storia } from './storie.js';
+import { torneo as bis } from './bis.js';
 
 export const PALCHI15 = {};
 const palco = (C, id) => PALCHI15[id](C);
@@ -162,7 +163,7 @@ export async function quarti(C) {
     dodo d| Vado io. Tengo gli occhi aperti.
     | Dodo e la sua avversaria si guardano. Lui le fa cenno di passare prima. Lei fa cenno di no, prego, prima lei. Vanno avanti sei minuti. Alla fine lei inciampa nel mantello, lui la prende al volo, e l'arbitro, commosso, gli dà il punto.
     bruna n| Uno a uno.
-    | La terza maschera si fa avanti. Non dice niente. Muove solo le mani.`);
+    | La terza maschera si fa avanti. Non dice niente. Muove solo le mani.`); await bis(C);
   const r = await C.duel('mutaJ'); C.music('ninna');
   await D(C, vinto(r) ? `| L'ultima finta. La maschera bianca vola via, rotola sulla sabbia, si ferma.` : `| Bruna finisce lunga sulla sabbia. Ma cadendo ha agganciato un laccio, e la maschera bianca viene via con lei. L'arbitro guarda il regolamento: chi perde la maschera, perde.`);
   await D(C, `@wait 500

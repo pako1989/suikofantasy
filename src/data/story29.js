@@ -5,6 +5,7 @@ import { D, F, set, turns } from './story.js';
 import { portraitURL } from '../art/portraits.js';
 import { CHATS } from './chats.js';
 import { chiudi, storia } from './storie.js';
+import { carovana as bis } from './bis.js';
 
 export const PALCHI29 = {};
 const palco = (C, id) => PALCHI29[id](C);
@@ -209,7 +210,7 @@ export async function falo(C) {
     ambraCv n| Sapevo contare benissimo.`);
   if (await C.choose('Sirio ha smesso di giocare con la bacchetta.', ['«Adesso tocca a te. Il diploma è vero?»', 'Restare in silenzio'])) await D(C, `| Restano zitti. Zia, da dentro, sospira. È un sospiro di trecento anni, e dura un bel po'.\nsirioCv n| Il diploma l'ho scritto io. Così siamo pari.`);
   else await D(C, `sirioCv n| No. L'ho scritto io, una notte, a lume di candela. Ho finito l'inchiostro alla seconda B.\nambraCv f| L'avevo capito.\nsirioCv n| Però la bacchetta trema davvero. È quello che mi fa paura. Ho passato la vita a farla tremare per finta, e adesso non riesco a *fermarla*.`);
-  set('segretoCv');
+  await bis(C); set('segretoCv');
 }
 export async function arrivoRelitto(C) {
   await palco(C, 'relittoArr'); C.music('rovine'); await C.fade(0, 900);

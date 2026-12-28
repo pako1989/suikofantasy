@@ -1,5 +1,5 @@
 // Chi è passato di qui, dall'odore. La usa l'incarico «Un giorno in più» (data/incarichi11.js).
-// q: { titolo, dice, gente: { id: { n: 'nome', o: ['tre', 'odori', 'suoi'] } }, sente: ['odori rimasti'], strano: 'odore che non è di nessuno', quanti: quante persone, lavato: quanti odori ha portato via l'acqua, fatto }
+// q: { titolo, dice, gente: { id: { n: 'nome', o: ['tre', 'odori', 'suoi'] } }, sente: ['odori rimasti'], strano: 'odore che non è di nessuno', quanti: quante persone, dove e tasto: le due scritte dello schermo, lavato: quanti odori ha portato via l'acqua, fatto }
 //   Sono passate le persone i cui odori, messi insieme, fanno quelli rimasti: niente che manchi, niente di troppo (salvo quelli lavati). Chi sbaglia sa che cosa non torna.
 // → { v: 0-2, errori }: 2 al primo colpo, 1 al secondo, 0 dopo. Nelle prove decide auto.naso(q), che restituisce quanti errori fare.
 import { ui, el, auto } from './ui.js';
@@ -23,12 +23,12 @@ export function naso(q) {
   if (auto.on) { auto.log?.('', testi.join('\n')); const n = auto.naso ? auto.naso(q) : 0; return Promise.resolve({ v: voto(n), errori: n }); }
   return new Promise(res => {
     let sel = [], errori = 0, dice = q.dice, fine = 0; const okP = Input.onOk, menuP = Input.onMenu, odore = o => `<i class="od" style="--o:${COLORI[o] || '#f4f0e4'}">${o}</i>`;
-    const d = el('div', '#naso win', `<div class="sin"><b>${q.titolo}</b><div class="terra"><small>Per terra</small>${q.sente.map(odore).join('')}${q.strano ? odore(q.strano) : ''}</div><p class="dice" aria-live="polite"></p><p class="conta"></p></div><div class="des"><div class="gente"></div><button class="btn ok"></button></div>`, ui.root), $ = s => d.querySelector(s);
+    const d = el('div', '#naso win', `<div class="sin"><b>${q.titolo}</b><div class="terra"><small>${q.dove || 'Per terra'}</small>${q.sente.map(odore).join('')}${q.strano ? odore(q.strano) : ''}</div><p class="dice" aria-live="polite"></p><p class="conta"></p></div><div class="des"><div class="gente"></div><button class="btn ok"></button></div>`, ui.root), $ = s => d.querySelector(s);
     const chiudi = () => { Input.onOk = okP; Input.onMenu = menuP; d.remove(); res({ v: voto(errori), errori }); };
     const disegna = () => {
       $('.dice').innerHTML = dice; $('.conta').textContent = fine ? '' : `${sel.length} su ${q.quanti}${q.lavato ? ' · manca un odore, lavato via' : ''}`;
       for (const b of d.querySelectorAll('.pers')) { const s = sel.includes(b.dataset.k); b.classList.toggle('si', s); b.setAttribute('aria-pressed', s); b.disabled = !!fine; }
-      $('.ok').textContent = fine ? 'Continua' : 'Sono passati loro'; $('.ok').disabled = !fine && sel.length !== q.quanti;
+      $('.ok').textContent = fine ? 'Continua' : q.tasto || 'Sono passati loro'; $('.ok').disabled = !fine && sel.length !== q.quanti;
     };
     for (const k in q.gente) { const g = q.gente[k], b = el('button', 'pers', `<img alt="" src="${ritratto(k, 'n')}"><span><b>${g.n}</b>${g.o.map(odore).join('')}</span>`, $('.gente')); b.dataset.k = k; b.onclick = () => { sel = sel.includes(k) ? sel.filter(x => x !== k) : sel.length < q.quanti ? [...sel, k] : [...sel.slice(1), k]; Audio.sfx('ok'); disegna(); }; }
     $('.ok').onclick = () => {
