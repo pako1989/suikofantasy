@@ -615,5 +615,5 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - La prova gioca quattro partite, controlla che ogni rapporto abbia una sola soluzione e che i finali arrivino tutti e tre.
 - Scontri misurati, 40 partite per misura: a Normale vittorie dall'85% al 100%; a Difficile dal 40% al 55%, salvo il primo scontro comune, sempre vinto.
 - Scene guardate in foto. Corretti due incontri in cui chi parlava era lontano o assente, e chi stava fuori dallo schermo o coperto.
-- Integrati i dieci volti di «Contatevi» mandati dall'autore.
-- Limiti: tre volti ancora classici; niente prova su un telefono vero.
+- Integrati i dieci volti di «Contatevi» e i tre di questa storia, mandati dall'autore.
+- Limiti: niente prova su un telefono vero.
