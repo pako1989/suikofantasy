@@ -48,6 +48,7 @@ export const GUIDE = {
   carovana: [[/poi vai da Zia/, m => [m, 'zia']], ['Riprendi fiato', ['lampadaCv', 'lampadaCv']]],
   smemora: [['Raggiungi Uma sulla riva', ['lagoOb', 'umaOb']], ['Entra nella casa grande', ['sottovoceOb', 'scuolaS']]],
   trasloco: [['Guarda che cosa è rimasto a bordo', ['bordoTc', 'bruciatore']], ['Guarda che cosa è caduto a Mulinello', ['mulinelloTc', 'mulinoS']], ['Trova l\'erba da pallone', ['monteTc', 'erba']], ['Bussa alla porta della casetta', ['pratoTc', 'casetta']]],
+  faro: [['Prepara la lampada', ['capoFa', 'nido']], ['Sali alla lampada e accendi', ['cucinaFa', 'scala']], ['Torna alla lampada quando', ['cucinaFa', 'scala']]],
   muro: [['Fai un lavoro e parla con la gente, poi chiudi il cancello', ['cortileMu', 'cancello']], ['Parla con Mosè nello stanzone, poi chiudi il cancello', ['stanzoneMu', 'moseMu']], ['Prepara il forte, poi vai al cancello', ['cortileMu', 'cancello']]],
   drago: [['Fai il giro, poi il fieno nella mangiatoia vecchia', ['stallaDr', 'mangiatoia']], ['Pastina è salito sulla trave: fallo scendere', ['stallaNDr', 'trave']], ['Porta Pastina a camminare sulla collina', ['collinaDr', 'perla']], ['Ascolta chi è arrivato, poi sali da Pastina', ['collinaDr', 'secchio']]],
   carta: [['Guardati intorno, poi disegna', ['spiaggiaCb', 'tavolo']], ['Controlla la carta', ['sorgenteCb', 'tavolo']], ['Disegna la strada per la valle', ['sorgenteCb', 'tavolo']], ['Parla con chi vive nella valle', ['costanzaCb', 'ottavio']], ['È mattina. Disegna con Nuccio', ['costanzaCb', 'tavolo']]],

@@ -152,6 +152,10 @@ A('muro', 'Non aprite a nessuno', 'brina', { strati: [
   [.05, q => q.cielo([0, '#1c2848'], [.6, '#4a6488'], [1, '#a8bccc']).nubi(5, q.O * .3, q.O * .7, '#6a7c98', .4, .8)],
   [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#c8dcea'); cose(q, [['portoneMu', 0, 14, 1]]); chi(q, [['toscaMu', -8, 52, 'up0']], { s: 1 }); }],
 ], vivo: [] }, 'Forte Zero è alla fine della strada. Ci mandano trenta soldati per volta. Non i migliori.', 'Il comandante è uscito quattro notti fa. Ha lasciato un foglio: «Quando fa buio, non aprite a nessuno. Nemmeno a me.»', 'Tosca Fermo è qui per aver aperto una porta.');
+A('faro', 'L\'ultimo giro di luce', 'lume', { strati: [
+  [.05, q => q.cielo([0, '#14203c'], [.6, '#5a5a86'], [1, '#d89a78']).nubi(5, q.O * .3, q.O * .7, '#8a7a94', .4, .8)],
+  [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#4a6a4a'); cose(q, [['faroD1', 10, 14, 1]]); chi(q, [['elviraFa', -20, 52, 'up0']], { s: 1 }); }],
+], vivo: [] }, 'A Capo Tacito il faro si accende da quarant\'anni alla stessa ora, e lo accende la stessa persona.', 'Al porto nuovo hanno messo quattordici boe. È arrivato un foglio: domani, al sorgere del sole, si spegne.', 'Prima di domani, però, c\'è una notte intera.');
 A('latta', 'Trenta sere', 'ninna', { strati: [
   [.05, q => q.cielo([0, '#10142c'], [.6, '#2c3a62'], [1, '#6a7898']).nubi(4, q.O * .3, q.O * .6, '#4a5880', .35, .8)],
   [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#3a3228'); cose(q, [['rottamiLt', -40, 10, 1], ['rottamiLt', 42, 8, 1]]); chi(q, [['latta', -14, 50, 'down0'], ['teo', 26, 52, 'side0']], { s: 1 }); }],
