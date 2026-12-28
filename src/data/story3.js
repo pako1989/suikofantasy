@@ -334,6 +334,7 @@ async function circo(C) {
 }
 // ---------------------------------------------------------------- 10. Il piano
 async function consiglio3(C) {
+  C.inArrivo('ballo');
   await palco(C, 'piano'); C.music('consiglio');
   await G(C, `| Ottavia ha disegnato il palazzo sul ponte della nave, col gesso. Dragan le ha chiesto due volte di non calpestare la sua cabina.
     ottavia n| Un'isola rotonda. Un salone rotondo. Cento specchi, tutti in cerchio. Kharsa entra da nord, Valmora da sud. A mezzanotte si firma al centro.
@@ -349,6 +350,7 @@ async function consiglio3(C) {
 }
 // ---------------------------------------------------------------- 11. Il ballo
 async function ballo(C) {
+  await C.filmato('ballo');
   await palco(C, 'ballo'); C.music('valzer'); await C.fade(0, 1400);
   await G(C, `| Cento specchi in cerchio, alti fino al soffitto. Mille candele, che diventano centomila. Rosso da una parte, verde dall'altra, e in mezzo un pavimento vuoto che nessuno ha il coraggio di attraversare per primo.
     brando n| Questo colletto mi vuole morto.
