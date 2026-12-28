@@ -6,10 +6,10 @@ const { chromium } = require('playwright');
   const p = await b.newPage({ viewport: { width: 412, height: 860 }, hasTouch: true, isMobile: true }); p.on('pageerror', e => ko(e.stack)); p.on('console', m => m.type() === 'error' && ko(m.text()));
   await p.goto('http://localhost:8123/#prova'); await p.waitForFunction('window.ok', null, { timeout: 60000 });
   const r = await p.evaluate(async () => {
-    const { S, g, auto, STORY } = window.G, W = g.world, st = await import('/src/state.js'), { CHATS, chatsNow } = await import('/src/data/chats.js'), { INCONTRI } = await import('/src/data/chats6.js'), { CHARS } = await import('/src/data/chars.js'), { LOOKS } = await import('/src/data/looks.js');
+    const { S, g, auto, STORY } = window.G, W = g.world, st = await import('/src/state.js'), { CHATS, chatsNow } = await import('/src/data/chats.js'), { INCONTRI: I6 } = await import('/src/data/chats6.js'), { INCONTRI2 } = await import('/src/data/chats7.js'), INCONTRI = [...I6, ...INCONTRI2], { CHARS } = await import('/src/data/chars.js'), { LOOKS } = await import('/src/data/looks.js');
     const err = [], no = (c, t) => { if (!c) err.push(t); }, detti = []; auto.on = true; auto.muto = 1; auto.err = e => err.push(e.stack); auto.log = (n, t) => detti.push(t);
     const TUTTI = ['nives', 'brando', 'zaira', 'latta', 'runa', 'goran', 'fosco', 'ottavia', 'kasimir', 'ione', 'celeste', 'dragan', 'saya', 'selene', 'amalia', 'milo', 'vera', 'oreste', 'corvo', 'ilaria'];
-    const FASI = ['cap2', 'cap3', 'cap4', 'cento', 'cap5', 'ilaria5'];
+    const FASI = ['cap2', 'cap3', 'cap4', 'cento', 'cap5', 'ilaria5', 'fine2', 'fine3', 'oreste', 'melaSalva'];
     const nuova = f => { st.newGame(); for (const k of TUTTI) if (!S.roster[k]) st.addMember(k, 20); S.party = ['aren', 'nives', 'brando', 'zaira']; for (const k of FASI.slice(0, f)) S.flags[k] = 1; };
     const id = new Set(); for (const c of CHATS) { no(!id.has(c.id), 'due conversazioni con lo stesso nome: ' + c.id); id.add(c.id); }
     // Una alla volta: chiuse all'inizio, aperte dopo, mai senza uno dei due; ascoltate al falò restano segnate

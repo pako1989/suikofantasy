@@ -538,3 +538,9 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - `tools/occhio.cjs` trova da solo persone doppie e persone nel fuoco.
 - La prova `aiuti` era scaduta durante la suite della 0.118.0, con quattro prove insieme: disegnava il mondo anche quando non servivano immagini. Alleggerita, ora dura mezzo minuto.
 - Limiti: i movimenti fra una battuta e l'altra non si vedono nelle foto. Non provata su un telefono vero.
+
+## 0.120.0: capitoli 3, 4 e 5, e dieci conversazioni
+
+- Circa 400 scene dei tre capitoli fotografate e guardate, in verticale e in orizzontale. Corretti: persone coperte da banchi, lampioni e compagni; chi al cristallo finiva seduto lontano, sul ponte, quando intorno c'era molta gente. Nessuna battuta esistente cambiata.
+- Dieci conversazioni facoltative nuove, circa 1500 parole, per i compagni con meno spazio. Non cambiano scelte, finali o salvataggi: si aprono anche in una partita già avviata.
+- Limiti: i movimenti fra una battuta e l'altra non si vedono nelle foto. Non provata su un telefono vero.

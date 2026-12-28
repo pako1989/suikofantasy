@@ -6,7 +6,7 @@ Senza spoiler. Una versione alla volta, piccola e provata. Criterio: il gioco de
 
 Indicazione dell'autore del 28 dicembre 2026: migliorare quello che c'è. Niente storie nuove, salvo che le chieda lui.
 
-1. **Storia principale, scena per scena**: un capitolo per versione con `tools/scene.cjs`. Fatti i primi due; restano dal terzo al quinto. Le battute non si cambiano.
+1. **Storia principale, scena per scena**: un capitolo per versione con `tools/scene.cjs`. Fatto per tutti e cinque i capitoli (0.117.0, 0.119.0, 0.120.0). Dove un personaggio ha poco spazio si può solo aggiungere, con parti facoltative; le battute esistenti non si cambiano.
 2. **Storie più vecchie** del titolo: stesso lavoro su inquadrature, movimento e ritmo.
 3. **Primi minuti, menu e scontri** sul telefono.
 4. **Fluidità**.
@@ -24,6 +24,7 @@ Scegliere la prima voce aperta, farla, giocarla e guardarla su schermo da telefo
 
 ## Fatto
 
+- 0.120.0: capitoli 3, 4 e 5 rivisti scena per scena; dieci conversazioni facoltative nuove.
 - 0.119.0: capitolo 2 rivisto scena per scena.
 - 0.118.0: parole da toccare nei dialoghi, riassunto alla ripresa, dialoghi che vanno avanti da soli, cambio di squadra dopo una sconfitta. Tutti i volti richiesti sono arrivati.
 - 0.23.0: Il Crepuscolo delle Corone riscritto da zero.
