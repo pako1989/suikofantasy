@@ -464,3 +464,10 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Scontri rigiocati 40 volte in automatico per difficoltà: capo vinto il 100% a Normale e il 50% a Difficile, il primo scontro sempre.
 - Schermate guardate in verticale, in orizzontale e su un telefono piccolo. Il controllo automatico ha trovato una scritta poco leggibile, corretta.
 - Volti classici provvisori. Non provata su un telefono vero.
+
+## 0.111.0: Venerdì da Brando
+
+- Una serata senza scontri, che si apre dopo aver finito alcune storie brevi. Chi c'è e che cosa dice dipende da quali storie sono finite e con quale finale.
+- Provata sei volte: con due, tre e sei ospiti, con tutti i finali, con brindisi diversi, con tutte le conversazioni in due.
+- Per chi aveva finito quelle storie prima di questa versione vale l'ultimo dei finali già segnati: il gioco prima non teneva l'ordine.
+- Schermate guardate in verticale e in orizzontale. Nessun volto nuovo. Non provata su un telefono vero.

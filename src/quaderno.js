@@ -5,6 +5,7 @@ import { nomiDr, SEI as SEIDR, STAGIONI as STAGIONIDR, stagione as stagioneDr } 
 import { REGGE as REGGEMU, saMu, OPERE as OPEREMU, fatta as fattaMu, gelati as gelatiMu, giornoMu } from './data/story36.js';
 import { INDIZI38, MARI as MARI38, indizio as indizioFa } from './data/story38.js';
 import { NOTE40 } from './data/story40.js';
+import { frasi as frasiVn } from './data/story45.js';
 import { COSE44, PENTOLE, giornoFs, vistoFs } from './data/story44.js';
 import { COLLOQUI, SERE, dettoGf, borsaGf, giornoGf } from './data/story43.js';
 import { COSE42, PISTE42, tappaRn } from './data/story42.js';
@@ -114,6 +115,9 @@ const PAGINE = {
   faro(carta) {
     const L = Object.keys(INDIZI38).filter(indizioFa), n = S.flags.naviFa || { salve: [], arenate: [] }, nomi = k => MARI38.flatMap(m => m.navi).filter(v => n[k].includes(v.id)).map(v => [v.n, k === 'salve' ? 'Passata. Tre colpi di corno.' : 'Parcheggiata sugli scogli. Tutti salvi, e bagnati.']);
     carta(`L'inventario di Nico: ${n.salve.length + n.arenate.length} navi`, voci([...nomi('salve'), ...nomi('arenate')]) || '<p>Ancora nessuna.</p>'); carta('Cose che non tornano', voci(L.map(k => INDIZI38[k])) || '<p>Per ora torna tutto.</p>');
+  },
+  venerdi(carta) {
+    const F = frasiVn(); carta('Le tre frasi', `<p>Quelle che si possono dire a tavola. Parlando con gli ospiti ne arrivano altre.</p>${Object.values(F).map(q => `<p>${esc(q.t)}</p>`).join('')}`);
   },
   zuppa(carta) {
     const E = ['Buona. Ma era un\'altra zuppa.', 'Ci siamo quasi.', 'È lei. Ma manca qualcosa.'];
