@@ -135,7 +135,7 @@ async function sera2(C) {
     seleneSl s| ...*Lei* lo sa.
     nandoSl t| Dal primo giorno. Ma il paese le aveva già scritto la prima lettera. Erano così contenti di avercela fatta. Non se l'è sentita di dirglielo.
     seleneSl s| Loro mentono a lei. Lei mente a loro.
-    nandoSl f| Tutti i giovedì. E la minestra la porta Nunzia.
+    nandoSl f| Tutti i giovedì. Poi mi porta la minestra avanzata, e mi racconta che cosa sto facendo in capitale.
     @wait 500
     | Selene si siede sul gradino. È la prima volta che le capita un reato dove la vittima è d'accordo.
     seleneSl t| Mio fratello mi scriveva. Non spediva. Io andavo in giro per l'Impero a chiedere dov'era, e nessuno aveva il coraggio di mentirmi.
@@ -194,8 +194,11 @@ async function giorno3(C) {
     ginoSl t| ...Ti è piaciuta?
     | Poi si voltano tutti verso Selene. È una cosa che la gente fa spesso. Di solito, però, ha paura.
     nandoSl n| Allora? Dove vado?`);
-  const r = await C.choose('Nando aspetta una risposta. Una vera.', DOVE); S.flags.doveSl = r;
-  await D(C, [`seleneSl n| Bussi due volte. Sua madre ci sente benissimo. È solo cieca quando le conviene.`, `seleneSl n| È una menzogna, ed è la prima che dico in vita mia. Ne abbia cura.`][r]);
+  if (!v) await D(C, `| Selene guarda la pozzanghera. Il registro è bagnato, ma prima di cadere l'hanno letto in tre.
+    seleneSl t| Lontano. Qui la cercheranno ancora.
+    nandoSl n| Quanto lontano?
+    seleneSl n| Dove parlano strano.`);
+  const r = v ? await C.choose('Nando aspetta una risposta. Una vera.', DOVE) : 2; S.flags.doveSl = r; if (v) await D(C, [`seleneSl n| Bussi due volte. Sua madre ci sente benissimo. È solo cieca quando le conviene.`, `seleneSl n| È una menzogna, ed è la prima che dico in vita mia. Ne abbia cura.`][r]);
   await C.fade(1, 900); await finale(C);
 }
 
