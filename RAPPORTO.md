@@ -617,3 +617,11 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Scene guardate in foto. Corretti due incontri in cui chi parlava era lontano o assente, e chi stava fuori dallo schermo o coperto.
 - Integrati i dieci volti di «Contatevi» e i tre di questa storia, mandati dall'autore.
 - Limiti: niente prova su un telefono vero.
+
+## 0.130.0: «Cose spaiate», capitolo 1
+
+- Primo di cinque capitoli di un nuovo seguito: circa 3000-3500 parole a partita, tre case, due scontri, tre finali, due mondi.
+- La prova gioca tre partite e controlla che ogni cosa abbia un posto solo, che ogni posto sbagliato abbia un indizio che lo spiega, che da fermi non si faccia rumore, che muovendosi al momento sbagliato sì, e che al quarto scricchiolio non si possa più guardare.
+- Scontri misurati, 40 partite per misura, in due: Normale 100% e 80%; Difficile 48% e 58%.
+- Scene guardate in foto in verticale; chi parla è nello schermo anche in orizzontale. Le case guardate in tutti e due i versi: il riquadro di chi dorme copriva l'obiettivo, spostato.
+- Limiti: niente prova su un telefono vero.

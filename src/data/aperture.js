@@ -160,6 +160,10 @@ A('debito', 'A primavera', 'speranza', { strati: [
   [.05, q => q.cielo([0, '#a8c8e8'], [.6, '#e8d8c8'], [1, '#f4e8c8']).nubi(4, q.O * .3, q.O * .7, '#ffffff', .4, .8)],
   [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#7aa85a'); cose(q, [['peroDb', 14, 30, 1]]); chi(q, [['oreste', -28, 54, 'down0']], { s: 1 }); }],
 ], vivo: [] }, 'Sotto un pero, a un incrocio, un vecchio cavaliere ha tenuto il posto a un amico per quarant\'anni.', 'L\'amico gli doveva undici monete e un cavallo.', 'Stamattina, legata al pero, c\'è una cavalla.');
+A('spai1', 'Cose spaiate', 'ninna', { strati: [
+  [.05, q => q.cielo([0, '#141c3c'], [.6, '#34487a'], [1, '#8a94b8']).stelle(36)],
+  [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#3a4a3a'); cose(q, [['saccoCs', 16, 50, 1]]); chi(q, [['zaira', -20, 54, 'up0']], { s: 1 }); }],
+], vivo: [] }, 'A Ponteluce, una domenica mattina, a tutti manca la metà di qualcosa. Un orecchino, uno stivale, un guanto.', 'In paese c\'è una persona sola che apre i lucchetti senza chiave. Ha smesso.', 'Si è appena svegliata accanto a un sacco che non ha mai visto.');
 A('ese1', 'E se fossi rimasto?', 'triste', { strati: [
   [.05, q => q.cielo([0, '#1c1a30'], [.5, '#4a2c3c'], [.85, '#a8543c'], [1, '#e89a58']).nubi(9, q.O * .2, q.O * .7, '#2c2438', .5, .8)],
   [.3, q => { tetti(q, 14, 20, 26, '#2a2030', '#ffb060', 26); }],
