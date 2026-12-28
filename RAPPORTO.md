@@ -559,3 +559,11 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Spostate persone coperte in dieci storie: `mostro`, `fantasmi`, `giallo`, `dopo1`, `dopo5`, `posta`, `fratelli`, `centralino`, `conti`, `zuppa`. Nessuna battuta cambiata.
 - Prove: `vere` per tutte e dieci, più la suite completa.
 - Limiti: le foto sono una battuta ogni 7-9, quindi un difetto breve può essere sfuggito. Le altre storie non sono state riguardate in orizzontale.
+
+## 0.123.0: i primi passi
+
+- Rigiocato l'inizio con tocchi veri a 412×860 e 860×390: nessuno diceva come si cammina, né a che cosa serve il pulsante in basso a destra. Ora lo dice `src/passi.js`, solo a chi resta fermo.
+- Caselle dove ci si può muovere: azzurro più pieno e bordo attorno alla zona. Guardate sulla sabbia al sole, a 412×860, 860×390 e 667×375.
+- Comandi del turno in orizzontale: righe piene, senza un pulsante solo in fondo.
+- Caselle guardate anche in altre undici arene (teatro, neve, prato, pietra, spiaggia).
+- Limiti: niente prova su un telefono vero.
