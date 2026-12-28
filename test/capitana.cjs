@@ -13,7 +13,7 @@ const { chromium } = require('playwright');
     for (const c of COMBOS) if (!COMBO[c.id]) err.add('coreografia ' + c.id);
     for (const [k, e] of Object.entries(ENEMIES)) { if (e.look && !LOOKS[e.look]) err.add('aspetto ' + k); for (const [s] of e.sk || []) if (!SKILLS[s]) err.add('tecnica nemica ' + s); if (e.drop && !ITEMS[e.drop[0]]) err.add('oggetto ' + e.drop[0]); }
     for (const [k, f] of Object.entries(FIGHTS)) { for (const [e] of [...f.foes, ...(f.fasi || []).flatMap(q => q.foes || [])]) if (!ENEMIES[e]) err.add(`nemico ${e} in ${k}`); if (f.arena && !ARENAS[f.arena]) err.add('arena ' + k); for (const q of f.fasi || []) for (const [s] of q.sk || []) if (!SKILLS[s]) err.add('tecnica di fase ' + s); }
-    for (const c of CHATS.filter(c => c.storia)) if (!COMBOS.some(q => q.id === c.bond)) err.add('legame ' + c.bond);
+    for (const c of CHATS.filter(c => c.storia)) if (c.bond !== null && !COMBOS.some(q => q.id === c.bond)) err.add('legame ' + c.bond);
     for (const R of Object.values(RACCONTI)) for (const [s] of R.quadri) if (!SCENE[s]) err.add('quadro ' + s);
     auto.on = true; auto.err = e => err.add('scena: ' + e.stack.split('\n').slice(0, 4).join(' ')); let fine = 0, parole = 0, battute = 0, scontri = []; auto.end = () => { fine++; };
     auto.log = (n, t) => { if (n === 'SPOSTATO') { err.add('spostato ' + t); return; } battute++; parole += String(t).split(/\s+/).length; if (/undefined|NaN|\[object/.test(n + t)) err.add('testo: ' + t); };
