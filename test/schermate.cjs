@@ -17,6 +17,8 @@ const { chromium } = require('playwright'), foto = process.argv[2] === 'foto' &&
         if (e.clientWidth && !e.matches('.logo') && !e.querySelector('input[type=range]') && !(e instanceof SVGElement) && !/auto|scroll/.test(c.overflowX) && e.scrollWidth > e.clientWidth + 2) L.add(`testo che non ci sta: ${chi} ${e.scrollWidth} in ${e.clientWidth}`);
         if (e.tagName === 'IMG' && e.getAttribute('src') && e.complete && !e.naturalWidth) L.add(`immagine rotta: ${e.src.slice(0, 90)}`);
         if (e.tagName === 'BUTTON' && r.height < 32) L.add(`pulsante basso: ${chi} ${Math.round(r.height)}`);
+        // Titolo e nota attaccati, come «giro largoLa mano»: un <small> in riga subito dopo una parola
+        for (const q of e.querySelectorAll(':scope > small, :scope > span > small')) if (getComputedStyle(q).display === 'inline' && q.previousSibling?.nodeType === 3 && /\S$/.test(q.previousSibling.textContent) && /^[A-ZÀ-Ú]/.test(q.textContent)) L.add(`parole attaccate: ${chi}`);
         if (/undefined|NaN|\[object/.test(t)) L.add(`parola sbagliata: ${chi}`);
         // Contrasto del testo con quello che ha dietro: 4,5 a 1, oppure 3 a 1 se è grande. I pulsanti spenti e il testo sopra un'immagine non contano
         if ([...e.childNodes].some(q => q.nodeType === 3 && q.textContent.trim()) && !e.closest(':disabled, svg')) {

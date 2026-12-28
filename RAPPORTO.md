@@ -567,3 +567,11 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Comandi del turno in orizzontale: righe piene, senza un pulsante solo in fondo.
 - Caselle guardate anche in altre undici arene (teatro, neve, prato, pietra, spiaggia).
 - Limiti: niente prova su un telefono vero.
+
+## 0.124.0: chi parla si vede
+
+- Nuovo controllo automatico su tutte le storie e sulla storia principale, in verticale e in orizzontale: posizione di chi parla sullo schermo a ogni battuta.
+- Trovati e corretti: compagni con una copia al posto di lavoro, invisibili durante la conversazione al cristallo; persone sostituite da un'altra figura, che l'inquadratura non seguiva; scene con chi parla a 10-12 caselle.
+- Restano fuori dallo schermo, per scelta, le voci mentre si guarda altro (una nave in arrivo, un panorama).
+- `test/schermate.cjs` segnala anche le parole attaccate; senza la correzione della scheda Lettere fallisce.
+- Prestazioni: 28-37 chiamate di disegno per fotogramma, 0,1-0,4 ms di calcoli; geometrie, immagini e memoria ferme dopo 60 mappe e 8 scontri. Misurato su computer, non su un telefono.

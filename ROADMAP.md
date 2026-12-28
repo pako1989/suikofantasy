@@ -4,7 +4,7 @@ Senza spoiler. Una versione alla volta, piccola e provata. Criterio: il gioco de
 
 ## Prossime versioni, in ordine
 
-Indicazione dell'autore del 28 dicembre 2026: migliorare quello che c'è. Niente storie nuove, salvo che le chieda lui.
+Indicazione dell'autore del 28 dicembre 2026: migliorare quello che c'è. Niente storie nuove, salvo che le chieda lui. Lo stesso giorno ha chiesto **altre storie brevi sui compagni**: mancano sette compagni, una storia per volta.
 
 1. **Storia principale, scena per scena**: un capitolo per versione con `tools/scene.cjs`. Fatto per tutti e cinque i capitoli (0.117.0, 0.119.0, 0.120.0). Dove un personaggio ha poco spazio si può solo aggiungere, con parti facoltative; le battute esistenti non si cambiano.
 2. **Storie del titolo**: fatto in verticale per tutte (0.121.0, 0.122.0); in orizzontale restano da guardare quelle non elencate in `RAPPORTO.md`.
@@ -24,6 +24,7 @@ Scegliere la prima voce aperta, farla, giocarla e guardarla su schermo da telefo
 
 ## Fatto
 
+- 0.124.0: chi parla è sempre nello schermo; compagni seduti davvero al cristallo; memoria e calcoli misurati.
 - 0.123.0: primi passi per chi comincia, caselle dello scontro più leggibili, comandi in righe piene in orizzontale.
 - 0.122.0: storie 16-48 riviste scena per scena in verticale; persone coperte spostate in dieci storie.
 - 0.121.0: sette scene al buio corrette in cinque storie a parte; storie 6-10 e 13-15 riviste scena per scena.
