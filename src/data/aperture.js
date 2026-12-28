@@ -160,6 +160,11 @@ A('debito', 'A primavera', 'speranza', { strati: [
   [.05, q => q.cielo([0, '#a8c8e8'], [.6, '#e8d8c8'], [1, '#f4e8c8']).nubi(4, q.O * .3, q.O * .7, '#ffffff', .4, .8)],
   [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#7aa85a'); cose(q, [['peroDb', 14, 30, 1]]); chi(q, [['oreste', -28, 54, 'down0']], { s: 1 }); }],
 ], vivo: [] }, 'Sotto un pero, a un incrocio, un vecchio cavaliere ha tenuto il posto a un amico per quarant\'anni.', 'L\'amico gli doveva undici monete e un cavallo.', 'Stamattina, legata al pero, c\'è una cavalla.');
+A('ese1', 'E se fossi rimasto?', 'triste', { strati: [
+  [.05, q => q.cielo([0, '#1c1a30'], [.5, '#4a2c3c'], [.85, '#a8543c'], [1, '#e89a58']).nubi(9, q.O * .2, q.O * .7, '#2c2438', .5, .8)],
+  [.3, q => { tetti(q, 14, 20, 26, '#2a2030', '#ffb060', 26); }],
+  [1, q => { acqua(q, 14, '#2c3450', '#8a5a50'); q.riq(0, q.O + 2, q.W, 8, '#5a3f32').riq(0, q.O - 10, q.W, 2, '#6a4a38'); }],
+], vivo: [] }, 'La notte in cui bruciò Ponteluce, sul ponte c\'erano un ragazzo e la sua capitana. Lui alzò la spada. È andata così.', 'Ma prima di questo mondo ce ne sono stati altri. E in uno, uno solo, la spada lui la posò per terra.', 'Questo «E se...» non cambia la tua storia. È successo, e poi la campana ha suonato.');
 A('fila', 'Contatevi', 'brina', { strati: [
   [.05, q => q.cielo([0, '#0e1630'], [.6, '#26365c'], [1, '#6a80a0']).stelle(40)],
   [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#c8d4e4'); cose(q, [['sassiFl', 30, 24, 1]]); chi(q, [['tulliaFl', -20, 50, 'up0']], { s: 1 }); }],

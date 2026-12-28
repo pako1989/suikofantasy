@@ -92,6 +92,12 @@ const { chromium } = require('playwright'), foto = process.argv[2] === 'foto' &&
       const tocca = L => p.evaluate(L => { const v = document.querySelectorAll('#spende .parola'); for (const i of L) v[i].click(); }, L), altre = n ? [...Array(24).keys()].filter(i => !via.includes(i)) : [0, 1, 2, 3].filter(i => !via.includes(i));
       await tocca([...via, ...altre]); await vedi('parole ' + n + ', borsa vuota'); await tocca(altre.slice(0, (n ? 24 : 4) - via.length)); await p.click('#spende .via'); await p.waitForFunction(() => window.spR && !document.querySelector('#spende'), null, { timeout: 5000 }).catch(() => out.add('parole: non chiude ' + n)); if (await p.evaluate(() => window.spR?.v) !== 2) out.add('parole: senso sbagliato ' + n);
     }
+    // Il rapporto: vuoto, tre righe su quattro, completo; poi si firma
+    for (const n of [0, 1, 2]) {
+      const via = await p.evaluate(async n => { const { S, auto } = window.G, R = await import('/src/data/story51.js'), { rapporto, soluzioni } = await import('/src/rapporto.js'); S.flags.saEs = [2, 2, 2]; const q = R.schema51(n); auto.on = false; window.raR = null; rapporto(q).then(r => { window.raR = r; }); return Object.entries(soluzioni(q)[0]); }, n); await vedi('rapporto ' + n);
+      for (const [i, [k, c]] of via.entries()) { await p.evaluate(([k, c]) => { document.querySelector(`#rapporto [data-k="${k}"]`).click(); document.querySelector(`#rapporto [data-c="${c}"]`).click(); }, [k, c]); if (i > 1) await vedi(`rapporto ${n}, ${i + 1} righe`); }
+      await p.click('#rapporto .via'); await p.waitForFunction(() => window.raR && !document.querySelector('#rapporto'), null, { timeout: 5000 }).catch(() => out.add('rapporto: non chiude ' + n)); if (await p.evaluate(() => window.raR?.v) !== 2) out.add('rapporto: voto sbagliato ' + n);
+    }
     // Le orme: un passo giusto, uno sbagliato, poi fino in fondo
     for (const n of [0, 1, 2]) {
       const via = await p.evaluate(async n => { const { auto } = window.G, R = await import('/src/data/story42.js'), { orme, soluzione } = await import('/src/orme.js'), q = R.PISTE42[n]; auto.on = false; window.orR = null; orme({ ...q, sa: Object.values(R.COSE42[n]).map(v => v[0]) }).then(r => { window.orR = r; }); return soluzione(q); }, n); await vedi('orme ' + n);

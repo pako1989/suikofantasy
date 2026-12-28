@@ -608,3 +608,12 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Tutte le cose guardate in foto nel loro posto: quattro erano coperte da un tetto o da un vagone, spostate.
 - Corretto anche: con la tastiera l'atlante poteva spostarsi due volte e mostrare il luogo sbagliato.
 - Limiti: niente prova su un telefono vero.
+
+## 0.129.0: «E se fossi rimasto?»
+
+- Primo «E se...»: episodio breve, circa 3200 parole, tre giorni, tre scontri, tre finali. Non legge né scrive niente della storia principale.
+- La prova gioca quattro partite, controlla che ogni rapporto abbia una sola soluzione e che i finali arrivino tutti e tre.
+- Scontri misurati, 40 partite per misura: a Normale vittorie dall'85% al 100%; a Difficile dal 40% al 55%, salvo il primo scontro comune, sempre vinto.
+- Scene guardate in foto. Corretti due incontri in cui chi parlava era lontano o assente, e chi stava fuori dallo schermo o coperto.
+- Integrati i dieci volti di «Contatevi» e i tre di questa storia, mandati dall'autore.
+- Limiti: niente prova su un telefono vero.
