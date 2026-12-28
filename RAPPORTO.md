@@ -389,3 +389,10 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Il filmato dura 24 secondi. La prova controlla che il quadro copra lo schermo in verticale e in orizzontale, che filmato e musica finiscano insieme, che si possa saltare, spegnere e rivedere, e che senza immagini la storia vada avanti.
 - Due immagini su cinque sono provvisorie: il limite giornaliero gratuito del sito che le crea era finito.
 - Non provato su un telefono vero. Le singole inquadrature sono state controllate con le misure, non a occhio in tutti i momenti.
+
+## 0.101.0: L'ultimo giro di luce
+
+- Circa 2000-2400 parole a partita, 4800 in tutto: più corta delle storie 6-10, per scelta. Tutta in una notte.
+- I tre schemi del mare sono stati cercati da un programma: il risolutore controlla che si possano salvare tutte le navi, e che al buio non basti.
+- Capi misurati in automatico, 40 partite: a Normale 95% e 100%, a Difficile 55% tutti e due.
+- Undici ritratti classici e apertura a pixel, provvisori. Non provata su un telefono vero.
