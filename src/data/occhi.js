@@ -80,6 +80,20 @@ const dimentica = async (C, n) => { C.obj(['', 'Spazza fino alla porta', 'Spazza
   jun f| Ecco. Questo è quello che mi fa alzare.`); C.obj('Vai alla porta in fondo'); } };
 const cerca = async (C, n) => { if (n === 3) { await D(C, `vera n| Fonti di calore: esaurite. Resta il metodo di sempre.\n| Guarda la scrivania. Le mani le ha già in tasca, e non ricorda di avercele messe.`); C.obj('Prendi una pietra dalla scrivania'); } };
 const guarda = async (C, n) => { if (n === 3) { await D(C, `| Ha guardato tutto. Resta la tavola.`); C.obj('Siediti a tavola'); } };
+// Zaira: con chi non si ruba
+const tasche = async (C, n) => { if (n === 3) { await D(C, `| Tre borse aperte. Tre borse richiuse. In tanti anni di mestiere, una mattina così misera non le era mai capitata.
+  zaira n| Quattro bocche. E io qui a fare beneficenza.
+  | Dalla strada a ovest arrivano dei passi. Stivali da soldato. Una borsa che suona a ogni passo.
+  zaira g| Oh, tesoro.`); C.obj('Vai incontro a chi arriva, in piazza'); } };
+// Celeste: qualcosa che le altre volte non ha detto
+const nuova = async (C, n) => { if (n === 3) { await D(C, `| Tre cose piccole. Nessuna fa rumore. Forse è per quello che stavolta le hanno ascoltate.
+  celeste n| Bene. Adesso si torna a sedere.`); C.obj('Torna alla tua panca, oltre il ponte'); } };
+// Mela: senza farsi vedere a non toccare niente
+const mani = async (C, n) => { if (n === 3) { await D(C, `| Tre volte. Non se n'è accorto nessuno. O se ne sono accorti, e hanno avuto la gentilezza di guardare da un'altra parte.
+  mela n| Va bene. Adesso lui.`); C.obj('Vai da Milo, vicino al carro giallo'); } };
+// Oreste: il posto occupato
+const occupato = async (C, n) => { if (n === 3) { await D(C, `| Il sole tocca la punta del pero. Per oggi la strada è finita.
+  oreste n| Nessuna novità, Leandro. Ti faccio rapporto.`); C.obj('Torna sull\'attenti, davanti alla tomba'); } };
 export const OCCHI = [
   { id: 'brando', cap: 1, chi: 'brando', di: 'Brando', t: 'Il sacco', quando: 'La sera della festa delle lanterne', se: 'fuocoVisto', map: copia('ponteluceOc', 'ponteluce'), x: 17.4, y: 23.4, dir: 'up', env: 'festa', music: 'festa',
     inizio: C => D(C, `| La sera della festa. Aren è sul ponte da un pezzo, con Ione. Questo lui lo sa già.
@@ -825,6 +839,276 @@ export const OCCHI = [
           | In quella casa la minestra fuma ancora. Da stanotte, per quattro.`); return 'fine'; });
     },
     gente: () => {} },
+  { id: 'zaira', cap: 1, chi: 'zaira', di: 'Zaira', t: 'La metà', quando: 'A Ponteluce, la mattina del furto', se: 'zairaFine&r:zaira', map: 'ponteluceOc', x: 21, y: 25.4, dir: 'up', env: 'giorno', music: 'villaggio',
+    inizio: C => D(C, `| La mattina in cui a Ponteluce arrivò un ragazzo con la sciarpa rossa, Zaira Nott era già al lavoro da due ore.
+      | Fino a quel momento aveva guadagnato una mela. Era bacata.
+      zaira n| Quattro bocche. Una pagnotta grande, sei monete. Per arrivare a domenica, quaranta.
+      zaira g| Coraggio, Ponteluce. Fammi vedere le tasche.`), obj: 'Trova una borsa da alleggerire: provane tre',
+    gente: N => {
+      N('donna', 18.7, 14, 'down', dice('sara', `| Borsa di tela, fibbia rotta, legata con lo spago. Sara guarda la strada della miniera. Le si potrebbe portare via anche lo scialle.
+        | Due dita. La borsa è aperta. Dentro ci sono undici monete, avvolte una per una nella carta, perché non facciano rumore. Come fa chi non vuole che in casa si sappia quante ne restano.
+        zaira n| ...
+        | Le due dita tornano indietro. Già che ci sono, rifanno il nodo allo spago. Meglio di prima.
+        donna s| Oh! Mi scusi, non l'avevo vista.
+        zaira f| Non mi vede mai nessuno, tesoro. Tenga stretta la borsa. Qui in giro c'è gente pessima.`, '| Il nodo tiene. Nessuno lo aprirà senza sudare. Zaira è un po\' offesa con se stessa.', tasche));
+      N('contadino', 41.6, 28.8, 'down', dice('ugo', `contadino n| Bella giornata, signorina. Le piacciono le zucche?
+        zaira f| Da impazzire.
+        | Gli gira intorno mentre lui spiega le zucche. Tasca destra: semi. Tasca sinistra: semi. Taschino: un seme solo, più grande, incartato.
+        contadino f| Quello è per la gara. È segreto.
+        | Zaira si guarda la mano. Il seme è già fra le sue dita. Lui l'ha vista, e non gli è neanche passato per la testa che fosse un furto.
+        zaira s| ...Volevo vederlo da vicino.
+        contadino r| Lo dicono tutti!
+        | Glielo rimette nel taschino. È la cosa più difficile che abbia fatto in tutta la settimana.`, 'contadino f| Venga alla gara! Per ora siamo in uno.', tasche));
+      N('mercante', 11.5, 20.9, 'down', dice('ada', `| Ada ha la cassa sotto il banco, il lucchetto sulla cassa e la chiave al collo. Zaira ci mette quanto uno starnuto.
+        | Nella cassa c'è un quaderno. «Berto, debito: niente. Vedova Lisi, debito: niente. Vedova Renna, debito: niente.» Due pagine di niente, tutte con la data del crollo.
+        zaira n| E questa sarebbe quella che trucca la pesa.
+        | Richiude. Il lucchetto scatta. Ada non si gira neanche.
+        mercante n| Manca qualcosa?
+        zaira s| ...No.
+        mercante n| Allora prendi una pagnotta. Quella di ieri. Quella di oggi la paghi.
+        | Zaira prende la pagnotta. Sul banco lascia la mela bacata. Regola numero due: i debiti si pagano.`, 'mercante n| Quella di ieri te l\'ho già data. Quella di domani non c\'è ancora.', tasche));
+      N('celeste', 38.9, 23.2, 'right', dice('celeste', `celeste n| La mano sinistra ce l'hai più fredda, cara. Io quella la terrei in tasca.
+        zaira s| Quale mano?
+        celeste f| Quella che è già nella mia borsa. Ci sono solo i ferri da maglia. Attenta che pungono.
+        zaira n| Ahi.
+        celeste n| Te l'avevo detto. Fra poco arriva uno con la borsa pesante e il passo leggero a destra. Quello non ti rincorre per arrabbiarsi.
+        zaira g| Allora per cosa?
+        celeste c| Ah, non lo sa neanche lui.`, 'celeste n| Hai ancora la mano fredda. Trovati dei guanti. O qualcuno.', tasche), SED);
+      N('fabbro', 7.8, 27.4, 'left', '| Mina sta affilando un\'ascia. Zaira ha una regola anche per questo, e non serve numerarla.');
+    },
+    zone: () => [{ x: 8, y: 16, w: 12, h: 5, if: () => !F('via'), run: async C => {
+      if ((S.flags.fatte || []).length < 3) return;
+      set('via'); C.place('zaira', 15.6, 18.4, 'left'); C.spawn('aren', 5, 18.4, 'right', { id: 'arenL' }); C.spawn('nives', 3.8, 19, 'right', { id: 'nivesL' }); C.spawn('brando', 3.4, 17.8, 'right', { id: 'brandoL' }); C.cam(12, 18, 900); await Promise.all([C.walk('arenL', 11.4, 18.4, 60), C.walk('nivesL', 9.8, 19.2, 60), C.walk('brandoL', 9.6, 17.6, 60)]);
+      await D(C, `| Uno grosso, che guarda le mani di tutti. Una con le bende, che guarda le facce. In mezzo un ragazzo che guarda il paese come se dovesse disegnarlo.
+        | Tasca destra, cordino, nessun nodo. Chi è che non fa un nodo?
+        zaira n| Uno a cui non hanno mai preso niente. Oppure uno a cui hanno già preso tutto.`); C.sfx('passo'); await C.walk('zaira', 12.4, 18.2, 150); C.sfx('hit'); C.shake(.3);
+      await D(C, `zaira s| Oh! Scusa, tesoro. Andavo di fretta.
+        aren n| Figurati. Tutto bene?
+        | È questo che la frega. Non lo dice per educazione. Lo chiede, e poi aspetta la risposta.
+        | Ha già tutta la borsa nella manica. Un respiro. Le dita la dividono da sole, a peso, e metà torna nella tasca da cui è venuta.
+        zaira g| Adesso sì.`); await C.walk('zaira', 14.4, 24.6, 170);
+      await C.fade(1, 700); for (const k of ['arenL', 'nivesL', 'brandoL']) C.remove(k); C.place('zaira', 21.4, 27.4, 'right'); C.pose('zaira', 'sit'); C.spawn('orfanoP', 22.9, 27.6, 'left', { id: 'orf1' }); C.spawn('orfanoP', 22.4, 28.6, 'up', { id: 'orf2' }); C.music('ninna'); await C.cam(21.6, 26.4, 0); await C.fade(0, 900);
+      await D(C, `| Il vecchio cimitero, vicino al fiume. Due sono venuti. Gli altri due hanno la tosse, e le loro parti vanno tenute da conto.
+        | Quattro parti. Zaira le misura con il dito, le confronta, toglie una briciola da qui, la mette di là.
+        orfanoP n| E la tua?
+        zaira n| Ho già mangiato.
+        | Il bambino la guarda. A otto anni ha già sentito quella frase, la sera, in cucina, da sua madre.
+        | Spezza il suo pezzo. Non è bravo: gli viene una metà grande e una piccola. Le dà quella grande.
+        zaira t| ...Così non si fa. Non sono uguali.
+        orfanoP n| Lo so.
+        | Quel giorno la regola numero tre non c'era ancora.
+        | Potrebbe essere già sul tetto del mulino. Potrebbe essere già in un altro paese. Invece si volta a guardare la strada: dalla piazza fino a lì, ogni dieci passi, c'è una crosta di pane.
+        zaira s| Che distrazione.
+        | Non era mai stata distratta in vita sua. Si rimise a dividere, con le spalle alla strada, e aspettò di essere trovata.`); return 'fine'; } }] },
+  { id: 'celeste', cap: 1, chi: 'celeste', di: 'Celeste', t: 'La centesima', quando: 'La sera della festa delle lanterne', se: 'cento&celeste', map: 'ponteluceOc', x: 36, y: 19, dir: 'left', env: 'festa', music: 'festa',
+    inizio: (C, P) => D(C, `| Celeste la festa non la vede. La conosce a memoria. Fra poco il violino sbaglia la terza nota. Fra poco cade un bicchiere.
+      @sfx vetro
+      celeste c| Ecco.
+      | Novantanove volte, questa sera. Alla decima ha gridato, e l'hanno messa a letto. Alla trentesima ha detto a tutti di scappare: qualcuno le ha portato la minestra.
+      | Può anche darsi che sia soltanto una vecchia che sbaglia i conti.
+      ${P.biscotti ? 'celeste n| Però stamattina un ragazzo mi ha promesso dei biscotti. Questa non c\'era mai stata.' : 'celeste n| Però stamattina la ragazza delle bende mi ha sistemato lo scialle, prima di andare via. Questa non c\'era mai stata.'}
+      celeste d| Allora, su. Diciamo anche noi qualcosa di nuovo.`), obj: 'Parla con tre persone della festa: cose piccole, mai dette prima',
+    gente: N => {
+      N('oste', 14, 21.4, 'down', dice('oste', `celeste n| Gualtiero. La porta di dietro della locanda.
+        oste f| Che cos'ha?
+        celeste n| Due botti davanti.
+        oste n| Stanno lì da vent'anni, nonna.
+        celeste n| E da vent'anni io ci sbatto lo stinco. Stasera è festa. Fammi un regalo.
+        | Le altre volte gli aveva detto perché. Le altre volte le botti erano rimaste lì.
+        oste r| E va bene! Tanto una è vuota, e l'altra la vuotiamo adesso!
+        | Si sente rotolare. Una. Poi l'altra. Dietro, una porta che nessuno apriva più fa un giro intero sui cardini.
+        celeste f| Senti che bel rumore.`, 'oste f| Spostate, nonna! Adesso si passa anche in tre!', nuova));
+      N('minatore', 11, 18.4, 'left', dice('berto', `minatore r| Nonna! Beve con noi?
+        celeste n| Dopo. Dormite al mulino, voi undici?
+        minatore n| C'è posto solo lì. Alla locanda sono pieni.
+        | Lo sa. Una volta li ha convinti a dormire altrove, e nel mulino ci si sono messi altri. Il mulino non resta mai vuoto. È la cosa che le toglie il sonno.
+        celeste n| I picconi dove li avete lasciati?
+        minatore n| Fuori, sotto la tettoia. Perché?
+        celeste n| Porta male, lasciarli fuori la notte della festa. Mettiteli accanto al letto.
+        minatore s| Mai sentita, questa.
+        celeste c| Per forza. È nuova.
+        | Lui ride. Poi, siccome è un minatore e certe cose non le sfida, va a prenderli.`, 'minatore n| Undici picconi, undici letti. Contenta? Mi sembra di dormire con mia suocera.', nuova));
+      N('bimba', 25.4, 19.4, 'down', dice('lina', `bimba n| Nonna, mi allacci le scarpe? Tanto non ci vedi, fai prima.
+        celeste n| Fa' tu. Io ti guardo.
+        bimba s| Ma non puoi!
+        celeste f| E allora chiudi gli occhi anche tu, che siamo pari.
+        | Due laccetti. Un'orecchia di coniglio, poi l'altra. La prima volta viene un groviglio. La seconda, qualcosa. La terza regge.
+        celeste n| Brava. Adesso sai farlo anche al buio.
+        bimba n| E a che serve, al buio?
+        celeste c| Se ti svegli e hai voglia di correre.
+        bimba d| Allora stanotte ci dormo.
+        celeste f| Con le scarpe? Che scandalo. Non dirlo a nessuno.`, 'bimba r| Guarda! Cioè, senti! Doppio nodo!', nuova));
+      N('teo', 21, 16.6, 'right', dice('teo', `teo n| Signora, lei cammina senza bastone. Come fa a sapere dove sono le cose?
+        celeste n| Le ho già urtate tutte.
+        teo n| Funziona anche per le miniere?
+        celeste n| Funziona per tutto, ma ci vuole tanto tempo. Quel tuo armadio di ferro, la sera, dove lo metti?
+        teo n| Latta? Vicino alla porta. Così se piove...
+        celeste n| Mettilo dalla parte del letto.
+        | Una voce bassa, di lamiera.
+        latta n| CONCORDO.
+        teo s| Latta! Da quando dai ragione agli sconosciuti?`, 'latta n| POSIZIONE NOTTURNA: AGGIORNATA.', nuova));
+      N('latta', 22.4, 16.8, 'left', 'latta n| LA SIGNORA HA CONTATO I PASSI FINO A ME PRIMA CHE MI MUOVESSI. NON HO SPIEGAZIONI. HO CONSERVATO IL DATO.');
+      N('donna', 12, 15.4, 'down', '| Sara sta accendendo una lanterna per ogni persona che manca. Celeste sente la carta, uno sfrigolio, poi il calore. Le conta. Non dice quante ne serviranno domani.');
+    },
+    arredi: st => { for (const [x, y] of [[10, 13], [18, 13], [12, 24], [24.4, 17.2], [30.4, 17.2]]) st.addProp('corda', x, y); for (const [x, y] of [[11.5, 14.6], [20, 19], [34, 19.6]]) st.addProp('lanterna', x, y); },
+    zone: () => [{ x: 34, y: 17, w: 5, h: 4, if: () => !F('via') && (S.flags.fatte || []).length >= 3, run: async C => {
+      set('via'); C.place('celeste', 37.4, 19.2, 'left'); C.pose('celeste', 'sit'); C.spawn('aren', 31, 18.6, 'right', { id: 'arenL' }); await C.cam(36.4, 18.4, 900); await C.walk('arenL', 35.8, 19, 55);
+      await D(C, `| Leggero a destra, pesante a sinistra. Viene dal ponte. È solo.
+        celeste n| Hai il mantello scucito, ragazzo. Dammi qua.
+        aren s| Come fa a...
+        celeste n| Fa un verso, quando cammini. Siediti. Ho l'ago.
+        | Non è vero che è scucito. Cioè, un pochino. Quanto basta.
+        | Le mani di Celeste cercano l'orlo. Poi cercano la tasca. Il medaglione è lì, dove l'ha messo stamattina: tante tacche piccole, a gruppi di nove. I giorni in cui ha sperato.
+        aren n| Lei non ha paura, stanotte? Dicono tutti che c'è una bell'aria.
+        celeste n| E tu?
+        aren n| Un po'. Non so perché.
+        | L'ago gratta il ferro, una volta sola, in fondo all'ultimo gruppo. La musica copre il rumore.
+        celeste f| Ecco fatto. Tiene.
+        aren f| Non si vede neanche dov'era.
+        celeste c| È così che si capisce se è venuto bene.`); await C.walk('arenL', 30, 18.4, 55); await C.fade(1, 900); C.remove('arenL'); C.pose('celeste', null); C.env('notte'); C.music('ninna'); C.place('celeste', 43, 25.6, 'left'); await C.cam(42, 24.4, 0); await C.fade(0, 900);
+      await D(C, `| Terza casa dopo il ponte. La festa è finita. Celeste non va a letto: è inutile, e il letto è freddo.
+        | Apre la porta e ci mette contro una sedia, perché non si chiuda. Prende dalla credenza una tazza.
+        | Si ferma. In novantanove volte ne ha sempre presa una.
+        celeste n| ...
+        | Ne prende due.
+        | Poi si siede accanto alla porta aperta, con le mani in grembo, e ascolta la strada.
+        | Leggero a destra, pesante a sinistra. Quel passo, di notte, è sempre andato verso il mulino. Lei non glien'ha mai voluto.
+        celeste c| Vediamo.`); return 'fine'; } }] },
+  { id: 'mela', cap: 3, chi: 'mela', di: 'Mela', t: 'Il secondo paio di scarpe', quando: 'Al Circo Serafini, la sera dei bagagli', se: 'fine3&milo', map: copia('circoOc', 'circo'), x: 13.5, y: 13, dir: 'down', env: 'circo', music: 'ninna',
+    inizio: C => D(C, `| La sera in cui i gemelli Serafini lasciarono il tendone, tutti davano una mano con i bagagli.
+      | Mela no. Mela stava sempre un passo più in là, sorrideva, e diceva grazie un attimo prima.
+      mela n| È un numero anche questo. Il più lungo che faccio.
+      mela f| Dieci anni, tutte le sere. Senza rete.`), obj: 'Aiuta con i bagagli senza farti scoprire: tre volte',
+    gente: N => {
+      N('fosco', 19, 12, 'left', dice('fosco', `| Fosco sta lavando le scodelle in un secchio. Ce n'è una che non ha ancora lavato.
+        fosco n| Signorina. Mi sono permesso di scaldarla di nuovo.
+        | È piena fino all'orlo. Il vapore le passa davanti alla faccia. Poi, piano, attraverso.
+        mela f| Che bel colore. Sembra il tendone quando è quasi buio.
+        fosco n| E il sapore?
+        mela n| ...
+        mela n| Lei quante persone ha visto non mangiare, signor Fosco?
+        fosco c| Molte, signorina.
+        mela n| E alla fine che cosa ha fatto?
+        | Fosco posa la scodella sulla cassa. Raddrizza il cucchiaio, dalla parte di chi dovrebbe prenderlo.
+        fosco n| Ho apparecchiato lo stesso.`, 'fosco n| È sempre lì, signorina. Non ha fretta neanche lei.', mani));
+      N('runa', 8.4, 12.6, 'right', dice('runa', `| Il lupo la vede arrivare. Abbassa le orecchie, si sdraia, mette il muso a terra.
+        runa n| Tu non hai odore.
+        mela n| Lo so.
+        runa n| Hai la voce, le scarpe, la sciarpa che si muove. Odore no.
+        | Mela guarda dall'altra parte del tendone. Milo sta litigando con un baule.
+        mela t| Glielo dirai?
+        runa n| Io non so mentire.
+        runa n| Però so stare zitta. È diverso. Me l'ha insegnato il bosco.
+        mela n| Perché fa così? Il lupo.
+        runa n| Lo fa per quelli del branco che non sono tornati. Quando, invece, tornano.
+        | Mela avvicina una mano fra le orecchie grigie. Non arriva a toccare niente. Grigio chiude gli occhi lo stesso.`, '| Grigio muove la coda, una volta sola, senza alzare il muso.', mani));
+      N('amalia', 17.6, 15, 'left', dice('amalia', `amalia d| Ferma lì! I costumi per il ballo. Braccia in fuori, che prendo le misure.
+        | Ha in mano un metro da sarta. Un metro da sarta si mette *intorno*.
+        mela r| Le stesse di Milo! Siamo identici!
+        amalia n| Cara, ho vestito tre compagnie. I gemelli non sono mai identici. Uno dei due mente sempre sulla vita.
+        mela g| Allora mento io. Un dito di meno.
+        | Amalia fa un passo avanti con il metro. Mela ne fa uno indietro. Un altro avanti. Un altro indietro. Da fuori è quasi un valzer.
+        amalia s| Ma lei balla benissimo!
+        mela f| Vede? Mi vesta di qualcosa che gira. Così guardano quello.
+        | Amalia ci pensa. Poi arrotola il metro e scrive sul taccuino: «Qualcosa che gira».`, 'amalia f| Seta. Una nuvola di seta. Non si vedrà nemmeno dove finisce lei e dove comincia.', mani));
+    },
+    arredi: st => { const p = st.addProp('cassa', 10.6, 8.4, { id: 'cassaMe' }); p.act = { l: 'Guarda', run: dice('manifesti', `| Nella cassa ci sono i manifesti vecchi. «I gemelli Serafini, anni otto.» «Anni undici.» «Anni quindici.»
+        | Milo ogni volta è più alto. Lei anche. Il disegnatore non lo sapeva, ma quella è la parte difficile: la sera del compleanno, prima di dormire, si pensa a com'era il suo mento al mattino, e si cresce uguale.
+        | Un anno se n'è dimenticata. Per due giorni Milo è stato il gemello alto. Era felicissimo.
+        mela r| Gliel'ho lasciato fino alla domenica.`, '| «Anni quindici.» Ha sbagliato il naso, quella volta. Nessuno ha detto niente.', mani) }; },
+    zone: () => [{ x: 3, y: 9, w: 6, h: 3, if: () => !F('via') && (S.flags.fatte || []).length >= 3, run: async C => {
+      set('via'); C.scene(); await C.fade(1, 600); C.W.ents.filter(e => ['fosco', 'runa', 'amalia'].includes(e.id)).map(e => e.id).forEach(k => C.remove(k)); C.place('mela', 7.8, 10, 'left'); C.spawn('milo', 6.2, 10, 'right', { id: 'miloL', pose: 'sit', nopet: 1 }); C.music('triste'); await C.cam(7.4, 10, 0); await C.fade(0, 900);
+      await D(C, `| Il carro giallo è quasi carico. Milo ha due paia di scarpe sulle ginocchia. Le sue hanno i buchi. Le altre no.
+        milo n| Ma come fai? Dieci anni di sabbia, e le tue sono nuove.
+        mela n| Cado meno di te.
+        milo r| Bugiarda! Non cadi mai!
+        | Le avvolge nella carta, una per una, con attenzione. Quelle di lei. Le sue le butta nel baule.
+        milo n| Senti. Quelli lì hanno i letti. Fermi. Uno scricchiola.
+        mela n| Prendi quello.
+        milo n| E se non siamo capaci? A stare fermi, dico.
+        | Ecco. Adesso. È una frase corta, l'ha provata tante volte: comincia con «Milo» e finisce con «mai».
+        mela n| Milo.
+        milo n| Eh.
+        mela n| Devo dirti una cosa.
+        | Lui la guarda. Ha ancora la carta in mano. La mano trema un poco. Lei conta fino a tre.
+        | Uno. Due.
+        milo n| È brutta?
+        | Tre. La mano si è fermata.
+        mela f| Hai messo il cappello nel baule delle padelle.
+        milo s| Il cappello! No!`); await C.fade(1, 700); C.place('mela', 7.3, 10.1, 'left'); C.pose('mela', 'sit'); C.music('ninna'); await C.fade(0, 900);
+      await D(C, `| Si è addormentato seduto, con la schiena contro la ruota e il cappello in testa. Una mano è rimasta aperta, a metà, come per la presa.
+        | Mela ci mette sopra la sua. Non proprio sopra. Un dito più in alto, dove il calore arriva ancora.
+        mela n| Dopo il ballo. Te lo dico dopo il ballo.
+        | Resta così finché non si spengono le torce. È stancante, tenere una mano ferma nell'aria tutta la notte. Lo sanno solo gli acrobati.
+        | Da lontano, passando con la lanterna, Fosco li vide e pensò che si tenessero per mano. Non corresse mai quel pensiero.`); return 'fine'; } }] },
+  { id: 'oreste', cap: 4, chi: 'oreste', di: 'Oreste', t: 'È occupato', quando: 'Al Bivio di Sant\'Orso, l\'ultimo giorno da solo', se: 'oreste&r:oreste', map: copia('bivioOc', 'bivio'), x: 27.6, y: 13.8, dir: 'down', env: 'bivio', music: 'triste',
+    inizio: C => D(C, `| Quarant'anni fanno quattordicimilaseicento mattine, contando i bisestili. Ser Oreste di Valdombra li conta. Leandro non l'avrebbe mai fatto.
+      oreste d| Buongiorno, Leandro. Alba regolare. Ginocchio: pioggia entro sera.
+      | Il pero non risponde. È secco da trent'anni. Il posto accanto alla tomba è spazzato.
+      oreste n| Riepilogo degli ordini. Uno: tenere il posto. Due: non c'è il due.`), obj: 'Fai il giro del bivio: tre persone, tre volte la stessa risposta',
+    gente: N => {
+      N('pastora', 31.6, 15, 'left', dice('pastora', `pastora n| Formaggio. È quello buono. Si sieda, almeno mentre mangia.
+        oreste n| Grazie, mangio in piedi.
+        | La pastora guarda la pietra liscia. Sua madre portava il formaggio prima di lei. Lei ha imparato la strada a sei anni, tenendo il cestino.
+        pastora t| Ser Oreste. Ho una stanza in più. C'è una finestra da questa parte. Se arriva qualcuno, lo vede anche da lì.
+        | È una buona stanza. Il cavaliere ci ha pensato, d'inverno. Più di una volta.
+        oreste n| E chi arriva, signora, che cosa vede? Una finestra.
+        pastora n| E adesso che cosa vede?
+        oreste f| Uno in ritardo sulla cena per colpa sua. Lo farebbe ridere moltissimo.`, 'pastora n| La stanza c\'è anche domani. Lo dico per la stanza.', occupato));
+      N('viandanteB', 24, 18, 'up', dice('viandante', `viandanteB n| Scusi, lì sotto il pero c'è posto? Ho i piedi che gridano.
+        oreste d| È occupato.
+        | La donna guarda. C'è l'erba. C'è l'ombra. Basta.
+        viandanteB n| Da chi?
+        oreste n| Da un mio amico. Si è allontanato un momento.
+        | Di solito a questo punto fanno la faccia. La faccia dolce. Il cavaliere stringe i baffi e si prepara.
+        viandanteB n| Ah. E torna?
+        | Non gliel'aveva mai chiesto nessuno così, come si chiede di uno che è andato a prendere l'acqua.
+        oreste s| ...Mi deve un cavallo. Quindi direi di no.
+        viandanteB f| Allora mi metto da quest'altra parte.
+        | Si siede lontano due braccia dal posto vuoto. Prima di andarsene, lo saluta.`, 'viandanteB n| Il suo amico è uno silenzioso. Mi piace.', occupato));
+      N('carrettiereB', 18, 18.8, 'right', dice('carrettiere', `carrettiereB n| Nonno, facciamo un affare. Su quella pietra non c'è scritto niente. È bella, liscia. Quanto vuole?
+        oreste d| In guardia.
+        carrettiereB s| Ma stavo solo...
+        oreste d| In guardia, prego!
+        | Dura tre secondi. Il cappello del carrettiere finisce in un barile, senza un graffio, dalla parte giusta.
+        carrettiereB n| È vero quello che dicono, allora. È matto.
+        oreste n| È possibile. Ma il nome su quella pietra non ce lo metto io.
+        carrettiereB n| E perché?
+        oreste t| Perché se lo scrivo io, giovanotto, è la parola di un vecchio. Deve dirlo un altro. Allora è vero.`, 'carrettiereB n| Il cappello lo prendo dopo. Con calma. Quando lei guarda di là.', occupato));
+    },
+    arredi: st => { const p = st.props.find(q => q.k === 'cartello'); if (p) { p.o.id = 'cartelloOr'; p.act = { l: 'Leggi', run: dice('cartelloOr', `| Quattro frecce. Tre le ha girate il vento. Dietro il palo, dove non guarda nessuno, inciso con la punta di un pugnale: «Torno subito.»
+        | L'ha scritto lui, il terzo anno, imitando la calligrafia di Leandro. Voleva vedere che effetto faceva.
+        | Faceva un effetto orribile. Non l'ha più guardato per dieci anni. Poi una mattina ha trovato un cane che ci dormiva sotto, e gli è sembrato meno grave.
+        oreste c| La erre è sbagliata. Leandro non ha mai finito una lettera in vita sua.`, '| «Torno subito.» Il legno è diventato grigio anche dentro le lettere.', occupato) }; } },
+    zone: () => [{ x: 24, y: 12, w: 7, h: 4, if: () => !F('via') && (S.flags.fatte || []).length >= 3, run: async C => {
+      set('via'); await C.fade(1, 600); C.W.ents.filter(e => ['pastora', 'viandanteB', 'carrettiereB'].includes(e.id)).map(e => e.id).forEach(k => C.remove(k)); C.place('oreste', 27.6, 13.8, 'up'); C.env('pioggiaLt'); C.music('ninna'); await C.cam(28, 13, 0); await C.fade(0, 900);
+      await D(C, `oreste d| Rapporto della sera! Passanti: sette. Carri: rossi due, verdi tre. Hanno chiesto di te in...
+        oreste n| ...in zero. Ma una ti ha salutato.
+        | Comincia a piovere. Il ginocchio aveva ragione. Il cavaliere si mette sull'attenti, si liscia i baffi, e dice la buonanotte come ogni sera.
+        oreste n| Buonanotte...
+        | Si ferma.
+        oreste s| Buonanotte...
+        | Non c'è.
+        | Ce l'ha avuto in bocca quattordicimilaseicento volte. Cerca dove sta di solito, e c'è un buco, liscio, come la pietra.
+        @shake .2
+        oreste t| No. No, no. Un momento solo. Era qui.
+        | Il giorno di Colle Ferro l'avevano dimenticato tutti in una notte. Lui no. Lui ci sta mettendo quarant'anni, ma ci sta arrivando.`);
+      await D(C, `oreste a| In guardia!
+        | Lo grida al pero, alla pioggia, a nessuno. Tira fuori la spada. Se la testa non lo sa, lo chiederà al resto.
+        @sfx slash ; pose oreste -
+        | Primo affondo. Il gomito alto: quello glielo correggeva sempre qualcuno.
+        @sfx slash
+        | Secondo. La parata bassa, per via di uno che barava alle ginocchia.
+        | Terzo. Davanti a lui non c'è nessuno, e quel nessuno tiene male il piede sinistro. Troppo aperto. Glielo diceva sempre. Glielo gridava attraverso il cortile, davanti a tutti, col piede sinistro, sempre col piede sinistro...
+        oreste d| LEANDRO! IL PIEDE!`); C.sfx('bell'); await C.wait(700);
+      await D(C, `| Resta lì, con la spada in aria e l'acqua nei baffi.
+        oreste t| ...Leandro.
+        oreste f| Leandro, Leandro, Leandro. Eccoti. Disgraziato.
+        | Quella notte non dormì. Lo ripeté fino al mattino, piano, per non consumarlo.
+        | All'alba smise di piovere. In fondo alla strada c'era della gente. Davanti a tutti veniva un ragazzo con una sciarpa rossa.
+        | Oreste si aggiustò l'elmo. Lo guardò camminare e si accorse di una cosa sciocca, di quelle che non si raccontano, perché ti credono già matto.
+        | Il piede sinistro. Lo teneva troppo aperto.
+        oreste d| Alt!`); return 'fine'; } }] },
 ];
 export const occhio = id => OCCHI.find(o => o.id === id);
 export const compagni = R => Object.keys(R).filter(k => CHARS[k]);
@@ -832,6 +1116,43 @@ export const compagni = R => Object.keys(R).filter(k => CHARS[k]);
 // Al falò, dopo aver rivissuto un momento: una riga in più con chi c'era
 const visto = (id, chi) => () => (S.occhi || []).includes(id) && !!S.roster[chi];
 CHATS.push(
+  { id: 'ocZaira', t: 'Una crosta ogni dieci passi', who: ['zaira'], if: visto('zaira', 'zaira'), txt: `aren n| Zaira. Quella volta della borsa. Ti abbiamo trovata in dieci minuti.
+zaira n| Avete avuto fortuna.
+aren n| C'era una fila di croste di pane.
+zaira n| Piccioni.
+aren n| Una ogni dieci passi.
+| Zaira fa girare la moneta fra le dita. La moneta sbaglia un giro.
+zaira g| Piccioni precisi.
+aren f| Devo ringraziarli?
+zaira f| Lascia stare, tesoro. Si montano la testa.` },
+  { id: 'ocCeleste', t: 'La seconda tazza', who: ['celeste'], if: visto('celeste', 'celeste'), txt: `aren n| Quella notte, la porta di casa sua era aperta. Sul tavolo c'erano due tazze.
+celeste n| Ah sì?
+aren n| Aspettava qualcuno?
+celeste c| No, caro. Non aspettavo. È una parola grossa.
+| Tende le mani verso il fuoco. Trova una tazza. Dentro c'è qualcosa di caldo, che qualcuno le ha messo lì senza dirlo.
+celeste n| Diciamo che avevo lavato una tazza in più.
+aren f| E poi non l'abbiamo bevuto, il tè.
+celeste r| Bruciava la casa! Era troppo caldo!` },
+  { id: 'ocMela', t: 'Un buco nella suola', who: ['milo'], if: () => visto('mela', 'milo')() && !!S.flags.melaSalva, txt: `mela n| Milo. Ho rotto una scarpa.
+| La alza per farla vedere. C'è un buco nella suola. Piccolo, tondo, vicino al dito grosso.
+milo s| Fammi vedere.
+| La guarda da tutte le parti. Ci passa un dito. Poi si volta, e per un po' si occupa moltissimo del fuoco.
+mela n| Sei arrabbiato? Le avevi incartate per dieci anni.
+milo t| No.
+milo r| È un buco bellissimo.
+aren n| Si può aggiustare.
+milo a| NON TOCCARLO!` },
+  { id: 'ocOreste', t: 'Senza un motivo', who: ['oreste'], if: visto('oreste', 'oreste'), txt: `oreste n| Giovanotto. Le chiedo un favore strano.
+aren n| Dica.
+oreste n| Ogni tanto, senza un motivo, mi chieda come si chiamava il mio amico.
+| Aren non chiede perché. Guarda la strada, poi il fuoco, poi si sistema gli stivali.
+aren n| Come si chiamava il suo amico?
+oreste f| Leandro.
+aren n| E com'era?
+oreste r| Pessimo! Un piede così aperto che ci passava un carro!
+| Passa un minuto.
+aren n| Ser Oreste? Come si chiamava?
+oreste f| ...Leandro. Grazie. Così va benissimo.` },
   { id: 'ocBrando', t: 'Il ragù', who: ['brando'], bond: 'maglio', if: visto('brando', 'brando'), txt: `aren n| Brando. Quella notte. Com'è che eri già vestito?
 brando s| ...Quale notte?
 aren n| Lo sai.

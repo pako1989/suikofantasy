@@ -93,6 +93,7 @@ Scegliere la prima voce aperta, farla, giocarla e guardarla su schermo da telefo
 - 0.92.0: copertine, generi e filtri in «Altre storie», acquisti a cinque, suggerimenti che spariscono.
 - 0.93.0: Prima mangiano le bestie, storia nuova di guerra e famiglia con una creatura da crescere.
 - 0.105.0: Mentono tutti, storia breve su un personaggio dopo la fine.
+- Fatto nella 0.106.0: altre quattro scene riviste nella storia principale, con le loro conversazioni al falò.
 - Poi, in quest'ordine: altre storie brevi su un personaggio, da aprire dopo la fine, come La Capitana e Trenta sere (idea dell'autore).
 
 ## Piano dell'autore (27 dicembre 2026)

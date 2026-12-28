@@ -425,3 +425,10 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - La suite ha trovato un difetto della 0.96.0: ogni tanto un nemico cambiava idea all'ultimo e aiutava i suoi senza averlo annunciato. Succedeva in 4 prove su 24. Corretto.
 - La prova `riaperta` è fallita una volta per tempo scaduto, con quattro prove insieme: limite portato da 8 a 30 secondi.
 - Volti classici provvisori. Non provata su un telefono vero.
+
+## 0.106.0: altre quattro scene riviste
+
+- Quattro momenti della storia principale rivissuti da un altro personaggio (diciotto in tutto) e quattro conversazioni al falò. Le battute già esistenti non cambiano.
+- Prova `occhi`: tutti e diciotto dall'inizio alla fine in quattro partite diverse, con la partita vera che torna identica.
+- Schermate delle scene finali guardate in verticale e in orizzontale: corretti una posizione, una figura doppia e una pioggia che si leggeva ma non si vedeva.
+- Non provata su un telefono vero.
