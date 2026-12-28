@@ -16,13 +16,13 @@ const pal = o => palco({ ...o, buio: 1, prima: Z => { for (const e of Z.W.ents) 
 // Chi si è incagliato sta in cucina; gli altri no
 const seVero = L => L.filter(([k, , , , nave]) => !nave || arenata(nave)).map(([k, x, y, d]) => [k, x, y, d]);
 const CUCINA = { map: 'cucinaFa', x: 8.4, y: 9.4, dir: 'up', cam: [8.6, 7.4] }, DUE = [['nicoFa', 11, 8.8, 'left'], ['uldFa', 5.4, 8.4, 'right']];
-const PRIMI = [['primoFa', 4, 6.4, 'right', 'fratelli'], ['secFa', 4, 9.8, 'right', 'fratelli'], ['irideFa', 12.4, 7.4, 'left', 'posta']];
-const SECONDI = [...PRIMI, ['bettaFa', 12.8, 9.8, 'left', 'sposa'], ['tullioFa', 6.6, 5.2, 'down', 'zattera']];
+const PRIMI = [['primoFa', 5.4, 6.4, 'right', 'fratelli'], ['secFa', 5.6, 10.2, 'right', 'fratelli'], ['irideFa', 11.8, 6.6, 'left', 'posta']];
+const SECONDI = [...PRIMI, ['bettaFa', 11.6, 10.2, 'left', 'sposa'], ['tullioFa', 6.8, 5.2, 'down', 'zattera']];
 const cucina = L => C => pal({ ...CUCINA, env: 'internoN', cast: [...DUE, ...seVero(L)] })(C), LAMPADA = { map: 'lampadaFa', x: 8, y: 9, dir: 'up', cam: [8, 7.6], cast: [['nicoFa', 10.4, 8.8, 'left'], ['uldFa', 5.6, 9.2, 'right']] };
 Object.assign(PALCHI38, {
   cucina: pal({ ...CUCINA, cast: DUE }), cucina2: cucina(PRIMI), cucina3: C => pal({ ...CUCINA, env: 'internoN', cast: [...DUE, ...seVero(SECONDI), ['signFa', 8.4, 5.4, 'down']] })(C),
   lampada: pal(LAMPADA), lampadaN: pal({ ...LAMPADA, env: 'grigio' }),
-  punta: pal({ map: 'puntaFa', x: 13, y: 12, dir: 'up', cam: [13, 9.8], cast: [['nicoFa', 14.8, 12.6, 'up'], ['uldFa', 11.2, 12.6, 'up'], ['comareFa', 13, 8.8, 'down'], ['raccFa', 10.6, 8.6, 'down', { id: 'r1' }], ['raccFa', 15.4, 8.6, 'down', { id: 'r2' }]] }),
+  punta: pal({ map: 'puntaFa', x: 13, y: 12.4, dir: 'up', cam: [13, 10], cast: [['nicoFa', 14.8, 12.6, 'up'], ['uldFa', 11.2, 12.6, 'up'], ['comareFa', 13, 9.6, 'down'], ['raccFa', 10.6, 8.6, 'down', { id: 'r1' }], ['raccFa', 15.4, 8.6, 'down', { id: 'r2' }]] }),
   alba: pal({ map: 'capoFa', env: 'alba', x: 21, y: 13.4, dir: 'right', cam: [21.6, 13], cast: [['nicoFa', 19.2, 12.6, 'right'], ['uldFa', 19.6, 14.8, 'right'], ['signFa', 23.2, 13.2, 'left'], ['irideFa', 24.4, 11.8, 'left'], ['bettaFa', 24.6, 14.6, 'left'], ['tullioFa', 18.6, 11, 'right'], ['primoFa', 22.6, 15.6, 'up'], ['secFa', 20.8, 16.2, 'up']] }),
   dopo: pal({ ...LAMPADA, cast: [['nicoFa', 10.4, 8.8, 'left']] }),
   scoglio: pal({ map: 'scoglioFa', x: 13.4, y: 11.4, dir: 'up', cam: [13, 10], cast: [['elmoFa', 12.4, 9.4, 'down'], ['uldFa', 11.4, 12.8, 'up'], ['nicoFa', 15.2, 12.4, 'up']] }),
