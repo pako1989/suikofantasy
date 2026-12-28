@@ -662,3 +662,12 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Schermo nuovo, il fiuto: la prova controlla che ogni posto abbia una risposta sola e che ogni errore sia spiegato.
 - Si può cominciare solo dopo l'arrivo di una certa compagna e prima di un certo punto del capitolo: chi l'ha già superato non lo trova.
 - Limite: niente prova su un telefono vero.
+
+## 0.136.0: «Cose spaiate», capitolo 4
+
+- Il gioco nuovo è uno sportello: le risposte dei clienti lasciano una scheda sola su otto. La prova controlla che le domande tutte insieme bastino, che nessuna basti da sola e che ogni errore sia spiegato.
+- Chi racconta la storia cambia secondo il finale della storia principale: le due versioni sono state giocate tutte e due, con cinque giri della prova.
+- Scontri misurati, quaranta partite per misura, tre volte: il primo è vinto al 90-100% a Normale e al 53-70% a Difficile, il capo al 95% circa e al 63-70%. Le vittorie oscillano di qualche punto da una misura all'altra.
+- Una scena si giocava a schermo nero: trovata da `test/buio.cjs` e corretta prima dell'uscita.
+- La prova del capitolo 1 (`test/spai1.cjs`) falliva ogni tanto per caso: chi camminava si spostava meno di quanto serve per fare rumore. Corretta la prova, il gioco è lo stesso.
+- Limiti: otto volti classici provvisori, in attesa di quelli dell'autore. Niente prova su un telefono vero.

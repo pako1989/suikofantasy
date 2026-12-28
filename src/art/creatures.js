@@ -248,6 +248,15 @@ const D = {
     for (const [L, w, c1, c2, k] of [[56, 11, '#7a8ab8', '#4a587e', .785], [76, 15, '#e8eef8', '#c83c46', 0]]) for (let i = 0; i < 4; i++) { const a = i * 1.571 + k + g; p.poly([pt(a, L), pt(a + .8, w), [X, Y]], c1, { bulge: .4 }); p.poly([pt(a, L), pt(a - .8, w), [X, Y]], c2, { bulge: .4 }); }
     p.ell(X, Y, 25, 25, o, { bulge: .6 }); p.ell(X, Y, 20, 20, n); for (const s of [-1, 1]) { p.ell(X + s * 8, Y - 3, 4.4, t === 2 ? 2 : 6, '#a8d8ff', { em: .9 }); p.ell(X + s * 8 + (t ? 1.6 : -1.6), Y - 3, 1.6, 2.4, n); } p.cap(X - 7, Y + 9, X + 7, Y + 9 + (t === 2 ? 3 : 0), 1.5, '#a8d8ff', { em: .6 }); return foglio;
   },
+  // Cose spaiate, capitolo 4: una lettera piegata a uccello, e la pila di tutte quelle senza risposta
+  sollecitoUf(t) { const p = new Pix(62, 58), b = [0, 3, -3][t], a = [-9, 6, -14][t], c = '#f4ecd8', d = '#d0c4a8', r = '#c83c46'; p.ell(31, 54, 13, 2.2, '#3a3448', { em: .05 }); p.poly([[30, 30 + b], [4, 24 + b + a], [22, 40 + b]], d, { bulge: .3 }); p.poly([[32, 30 + b], [58, 22 + b + a], [40, 40 + b]], c, { bulge: .3 }); p.poly([[31, 24 + b], [43, 38 + b], [31, 46 + b], [19, 38 + b]], c, { bulge: .5 }); p.poly([[31, 46 + b], [40, 52 + b], [24, 52 + b]], d); p.poly([[31, 27 + b], [38, 16 + b], [42, 22 + b]], c, { bulge: .3 }); p.poly([[41, 17 + b], [51, 20 + b], [41, 22 + b]], r); p.ell(39, 19 + b, 1.3, 1.5, '#1e1826'); for (const y of [34, 38]) p.cap(25, y + b, 37, y + b, .7, '#6a7284'); p.rect(27, 40 + b, 9, 3, r); return p; },
+  praticaUf(t) {
+    const foglio = new Pix(122, 134), p = ridotta(foglio, .76), b = [0, 2, -4][t], a = t === 2 ? 14 : 0, c = '#f0e6ce', d = '#cfc0a0', q = '#a89a80', r = '#c83c46', n = '#1a1626', L = '#8a5a3a', z = '#8ac4f4';
+    p.ell(80, 168, 64, 5, '#14121c', { em: .05 }); for (let i = 0; i < 17; i++) { const y = 158 - i * 7.4, w = 54 - i * 1.4 + (i * 7 % 5), k = (i * 11 % 9) - 4 + (i > 8 ? b : 0); p.rect(80 - w + k, y + b * i / 17, w * 2, 8, [c, d, '#e4d8bc', '#dfe6ee'][i % 4], { bulge: .2 }); p.cap(80 - w + k + 4, y + 6 + b * i / 17, 80 + w + k - 4, y + 6 + b * i / 17, .7, q); }
+    for (const s of [-1, 1]) { const X = 80 + s * 56, Y = 88 + b - (s > 0 ? a : -a * .3); p.cap(80 + s * 44, 96 + b, X + s * 8, Y, 5, d, { r2: 4 }); p.rect(X + s * 8 - 5, Y - 4, 10, 18, L, { bulge: .7 }); p.ell(X + s * 8, Y - 7, 6, 5, L, { bulge: .8 }); p.rect(X + s * 8 - 11, Y + 13, 22, 7, r, { bulge: .3 }); }
+    for (const s of [-1, 1]) { p.ell(80 + s * 17, 62 + b, 9, t === 2 ? 4 : 9, n); p.ell(80 + s * 17, 62 + b, 5, t === 2 ? 2 : 5, z, { em: 1 }); } p.rect(62, 80 + b, 36, 12 + a * .6, n); for (let i = 0; i < 4; i++) p.rect(65 + i * 8.4, 80 + b, 5, 5, c); p.poly([[80, 70 + b], [104, 118 + b], [92, 124 + b], [78, 94 + b]], '#4f7fb8', { bulge: .3 });
+    for (const [x, y, g] of [[46, 22, -.4], [80, 14, .2], [112, 24, .5]]) p.poly([[x - 9, y + 12 + b], [x + 9 * g + 8, y + 14 + b], [x + 10, y - 8 + b], [x - 6, y - 6 + b]], c, { bulge: .2 }); return foglio;
+  },
 };
 export const CREATURES = Object.keys(D);
 export function creatureFrames(n) { const o = {}; ['idle', 'idle2', 'hit'].forEach((k, i) => o[k] = D[n](i).outline(.28, .8)); return o; }
