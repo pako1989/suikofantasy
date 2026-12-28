@@ -9,7 +9,7 @@ export function discorso({ titolo, dice, max = 3, visto = [], voci }) {
   if (auto.on) { auto.log?.('', [titolo, dice, ...visto, ...tutti.map(k => voci[k].t)].join('\n')); return Promise.resolve((auto.discorso ? auto.discorso(tutti, max) : tutti.slice(0, max)).filter(k => voci[k]).slice(0, max)); }
   return new Promise(res => {
     let fila = [], fine = false; const okP = Input.onOk, menuP = Input.onMenu;
-    const d = el('div', '#discorso win', `<b>${titolo}</b><p>${dice}</p>${visto.length ? `<ul class="visto">${visto.map(v => `<li>${v}</li>`).join('')}</ul>` : ''}<ol class="fila" aria-live="polite"></ol><div class="pezzi"></div><button class="btn k giu">Bussa</button>`, ui.root), $ = s => d.querySelector(s);
+    const d = el('div', '#discorso win', `<b>${titolo}</b><p>${dice}</p>${visto.length ? `<ul class="indizi">${visto.map(v => `<li>${v}</li>`).join('')}</ul>` : ''}<ol class="fila" aria-live="polite"></ol><div class="pezzi"></div><button class="btn k giu">Bussa</button>`, ui.root), $ = s => d.querySelector(s);
     const B = tutti.map(k => { const b = el('button', 'pezzo', voci[k].t, $('.pezzi')); b.dataset.id = k; b.onclick = () => { if (fine) return; const a = fila.includes(k); if (!a && fila.length >= max) return Audio.sfx('no'); fila = a ? fila.filter(j => j !== k) : [...fila, k]; Audio.sfx(a ? 'passo' : 'ok'); disegna(); }; return b; });
     const disegna = () => {
       $('.fila').innerHTML = Array.from({ length: max }, (_, i) => `<li class="${fila[i] ? 'si' : ''}">${fila[i] ? voci[fila[i]].t : '...'}</li>`).join('');
