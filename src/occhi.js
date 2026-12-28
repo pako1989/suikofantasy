@@ -15,7 +15,7 @@ const riempi = o => { for (const k in S) delete S[k]; Object.assign(S, o); };
 // Parte da dentro una scena (C). Quando la scena finisce i comandi sono di chi si guida nel ricordo
 export async function rivivi(C, id) {
   const o = occhio(id), W = C.W; C.save(); foto = JSON.stringify(S); const v = JSON.parse(foto); tempo = v.time;
-  const P = { detto: v.flags.detto, duello: v.flags.duello, cella: v.flags.kasimirCella, compagni: compagni(v.roster), casa: v.flags.casaScelta, ione: v.flags.vigiliaIone, grande: !!v.flags.ilaria5 }; await C.fade(1, 600); await C.card(o.t, `Secondo ${o.di} · ${o.quando}`, 3200);
+  const P = { detto: v.flags.detto, duello: v.flags.duello, cella: v.flags.kasimirCella, compagni: compagni(v.roster), casa: v.flags.casaScelta, ione: v.flags.vigiliaIone, grande: !!v.flags.ilaria5, biscotti: v.flags.biscotti }; await C.fade(1, 600); await C.card(o.t, `Secondo ${o.di} · ${o.quando}`, 3200);
   riempi({ v: v.v, partita: v.partita + 'r', storia: 'occhi', eroe: o.chi, diff: v.diff, map: o.map, flags: { ricordo: id, P }, party: [o.chi], roster: {}, items: {}, gold: 0, time: v.time, chests: {}, met: {}, bond: {}, chat: {}, obj: '' });
   W.enter(o.map, o.x, o.y, o.dir, true); C.env(o.env); C.post('sepia', .28); C.scene(); C.music(o.music); await C.fade(0, 900); await o.inizio(C, P); C.obj(o.obj);
 }
