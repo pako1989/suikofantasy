@@ -24,6 +24,14 @@ egisto n| Era scoppiato il mondo. Come giustificazione l'ho già accettata per m
 egisto n| Una pratica aperta non si può chiudere, e una pesa sotto verifica non si può sequestrare. Così la signora Ada continua a vendere.
 nives n| Da quando lo sapeva, che era falsa?
 egisto f| Io non so niente, signorina. Ho perso gli occhiali.`, poi: `egisto n| «Verifica in corso.» È la frase più gentile che la legge mi permetta di scrivere.` },
+  { inc: 'ruota', id: 'amedeoS', look: 'amedeoP', map: 'rocca', x: 9.4, y: 21.6, dir: 'left', se: () => F('consiglio1') && !cap(4), dia: 'Amedeo ha scoperto da solo chi fermava la ruota. Gli è bastata una candela.',
+    txt: `amedeoP n| Voi. Poi l'ho trovato, quello che fermava la ruota.
+aren t| Non siamo più passati. Mi dispiace.
+amedeoP n| Ero io.
+@wait 400
+amedeoP n| L'ultima notte mi sono svegliato in fondo alla scala, con la candela in mano. Ho pensato: guarda che stupido. Poi ho sentito i cavalli sulla strada. Con la ruota accesa non li avrei sentiti.
+nives s| È così che è uscito in tempo?
+amedeoP f| Io, e chi dormiva lungo il fiume. Li ho chiamati uno per uno. Mia moglie diceva che un'ora di silenzio non ha mai fatto male a nessuno.`, poi: `amedeoP n| Questa l'ho fatta con un coperchio e sei cucchiai. Gira. Non serve a niente. Anche l'altra.` },
   { inc: 'lana', id: 'zitaS', look: 'zita', n: { name: 'Nonna Zita' }, map: 'rocca', x: 26, y: 22, dir: 'left', se: () => cap(4), dia: 'La coperta è cresciuta lo stesso: ognuno ci ha messo qualcosa di suo.',
     txt: () => `aren t| Nonna Zita. La lana. ${F('l_brina') || F('l_varco') || F('l_porto') ? 'Ne avevo trovata un po\'. Poi è successo tutto, e me la sono dimenticata nello zaino.' : 'Avevo detto che ci pensavo io.'}
 zita n| E ci hai pensato. Adesso guarda.

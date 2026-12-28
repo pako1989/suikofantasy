@@ -13,6 +13,8 @@ process.chdir(path.join(__dirname, '..'));
   const K = await p.evaluate(async () => { const { MAPS } = window.G, c = await import('/src/data/chars.js'), l = await import('/src/data/looks.js'), a = await import('/src/art/props.js'); return { mappa: Object.keys(MAPS), nemico: Object.keys(c.ENEMIES), scontro: Object.keys(c.FIGHTS), oggetto: Object.keys(c.ITEMS), abilità: Object.keys(c.SKILLS), aspetto: Object.keys(l.LOOKS), arredo: Object.keys(a.PROPS) }; }); await b.close();
   // Conta un nome fra virgolette, in una battuta («nome umore|»), in un comando «@» o dopo un punto; la riga che lo definisce («nome: …») non conta. I nomi dei suoni sono un'altra cosa
   const righe = tutto.replace(/sfx(\(|: )'\w+'/g, '').split('\n');
+  // Due arredi con lo stesso nome si coprono a vicenda, senza errori
+  const nomi = {}, ART = require('path').join(__dirname, '../src/art'); for (const f of require('fs').readdirSync(ART).filter(f => /^props/.test(f))) for (const m of require('fs').readFileSync(ART + '/' + f, 'utf8').matchAll(/^ {2}(\w+): (?:\(.*?\) => |mondo\()/gm)) { if (nomi[m[1]]) ko(`arredo due volte: ${m[1]} (${nomi[m[1]]}, ${f})`); nomi[m[1]] = f; }
   for (const k in K) for (const id of K[k]) if (!(k === 'arredo' && SCORTA.includes(id)) && !righe.some(t => t.includes(id) && new RegExp(`['"\`]${id}['"\`]|\\b${id} [nfratsdcg]\\||@\\w+ [^\\n]*\\b${id}\\b|(LOOKS|ITEMS|SKILLS|PROPS|MAPS|ENEMIES|FIGHTS)\\.${id}\\b(?! *= )`).test(t))) ko(`${k} mai usato: ${id}`);
   console.log(Object.entries(K).map(([k, L]) => `${k} ${L.length}`).join(', ') + `, file ${visti.size}`); console.log(bad ? bad + ' errori' : 'Tutto a posto'); process.exit(bad ? 1 : 0);
 })().catch(e => { console.log('ERRORE', e); process.exit(1); });

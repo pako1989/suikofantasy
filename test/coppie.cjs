@@ -18,7 +18,9 @@ const { chromium } = require('playwright');
       // Fermarlo: guardia, ritardo, abbattimento, dell'uno o dell'altro
       for (const chi of ['g', 'm']) for (const come of ['guardia', 'ritardo', 'giu']) { const z = prepara(d, L[0]), v = z[chi], e = [], er = z.c.alive(0)[0]; if (come === 'guardia') z.c.incrina(e, v, v.gd); if (come === 'ritardo') { v.pv = v.maxPv = 99999; z.c.hurt(e, er, v, { pow: .1, delay: 5 }); } if (come === 'giu') { v.pv = 1; z.c.hurt(e, er, v, { pow: 2 }); } no(!z.c.casts.length && !z.g.casting && !z.m.casting && z.c.fermate === 1 && e.some(q => q.t === 'stop'), `${d.id}: ${come} su ${chi} non lo ferma`); }
       // Senza spostarsi fa male, ma non abbatte da solo chi sta bene
-      const lv = Math.max(4, ENEMIES[d.di[0]].lv), z = prepara(d, L[0], lv), t = z.c.targets(z.c.casts[0].cell, 1, 0), v = t[0]; z.c.resolveCast(z.c.casts.pop()); const q2 = 1 - v.pv / v.maxPv; no(q2 > .08 && q2 < .75, `${d.id}: danno ${Math.round(q2 * 100)}% dei PV a ${v.id}`); err.out = (err.out || []).concat(`${d.name}: ${Math.round(q2 * 100)}% PV (${v.id}, livello ${lv})`);
+      // Cento colpi: quello tipico sta sotto il 60% dei PV, e neanche il peggiore, con un critico, abbatte
+      const lv = Math.max(4, ENEMIES[d.di[0]].lv), Q = []; let chi = ''; for (let i = 0; i < 100; i++) { const z = prepara(d, L[0], lv), v = z.c.targets(z.c.casts[0].cell, 1, 0)[0]; chi = v.id; z.c.resolveCast(z.c.casts.pop()); Q.push(1 - v.pv / v.maxPv); } Q.sort((a, b) => a - b);
+      const P = [Q[0], Q[50], Q[99]].map(q => Math.round(q * 100)); no(P[0] > 8 && P[1] < 60 && P[2] < 90, `${d.id}: danno ${P.join('/')}% dei PV a ${chi}`); err.out = (err.out || []).concat(`${d.name}: ${P[1]}% PV, al massimo ${P[2]}% (${chi}, livello ${lv})`);
     }
     // Dove non deve esserci
     nuova(12); S.storia = 'zaira'; let c = new Core('ladri'); c.turn = 9; no(!c.coppia(c.alive(1)[0]), 'compare in una storia a parte'); S.storia = undefined; c = new Core('allenaR'); c.turn = 9; no(!c.coppia(c.alive(1)[0]), 'compare in uno scontro con obiettivo'); c = new Core('ladri'); no(!c.coppia(c.alive(1)[0]), 'compare al primo turno');
