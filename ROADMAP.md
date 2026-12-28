@@ -35,6 +35,7 @@ Consigliate all'autore, in quest'ordine; si parte dopo la storia breve in corso,
    - Capitolo 3: fatto nella 0.134.0.
    - Un incarico facoltativo con un'altra compagna, nel capitolo 2: fatto nella 0.135.0.
    - Capitolo 4: fatto nella 0.136.0.
+   - Capitolo 5: fatto nella 0.138.0. Il seguito è completo.
    - Una versione di migliorie, poi il capitolo 5.
 
 **Storia matura**: fatta nella 0.127.0.
@@ -42,6 +43,7 @@ Consigliate all'autore, in quest'ordine; si parte dopo la storia breve in corso,
 
 ## Fatto
 
+- 0.138.0: Cose spaiate, capitolo 5 di 5, con le sere raccontate in due; diciotto volti dell'autore.
 - 0.137.0: sei schemi al tavolo, elenco a gruppi, nono posto a «Venerdì da Brando».
 - 0.136.0: Cose spaiate, capitolo 4, con lo sportello.
 - 0.135.0: Un giorno in più, incarico facoltativo nel capitolo 2.

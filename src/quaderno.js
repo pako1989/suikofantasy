@@ -13,6 +13,7 @@ import { COSE48, tappaDb, vistoDb } from './data/story48.js';
 import { COSE49, FORME, giornoSk, vistoSk } from './data/story49.js';
 import { MEZZE, STRISCE53, trovato, fattaDl, intera53 } from './data/story53.js';
 import { COSE54, visto as vistoNs } from './data/story54.js';
+import { COSE56, SERE56, visto as vistoPa, luci as luciPa, GIA as GIA56 } from './data/story56.js';
 import { COSE55, CLIENTI, visto as vistoUf, luci as luciUf } from './data/story55.js';
 import { CASE52, ORDINE52, SCRICCHIOLII, messi, fatta } from './data/story52.js';
 import { COSE51, TITOLI51, DARIO51, giornoEs, vistoEs, saEs } from './data/story51.js';
@@ -153,6 +154,12 @@ const PAGINE = {
   spai1(carta) {
     const visti = S.flags.vistiCs || {}, chiaro = t => t.split('\n')[0].replace(/^\| /, '').replace(/\*/g, '');
     for (const k of ORDINE52) { const q = CASE52[k], m = messi(k), V = Object.keys(visti[k] || {}), n = S.flags.rumoriCs?.[k] || 0; carta(`Da ${q.nome}${fatta(k) ? ': fatto' : ''}`, `<p>${Object.entries(q.cose).map(([c, o]) => `<b>${esc(o.n[0].toUpperCase() + o.n.slice(1))}</b>: ${m[c] ? 'posa qui: ' + esc(q.posti[m[c]].l) : 'ancora in tasca'}.`).join('<br>')}</p>${V.length ? V.map(p => `<p><b>${esc(q.posti[p].l[0].toUpperCase() + q.posti[p].l.slice(1))}</b><br>${esc(chiaro(q.posti[p].t))}</p>`).join('') : ''}${n ? `<p><i>Scricchiolii: ${n} su ${SCRICCHIOLII}.</i></p>` : ''}`); }
+  },
+  spai5(carta) {
+    const E = ['Raccontate con molta confusione', 'Una o due erano fuori posto', 'Combaciano tutte'], z = S.flags.serePa || {}, L = Object.keys(COSE56).filter(vistoPa), p = t => esc(t).replace(/\*(.+?)\*/g, '<i>$1</i>');
+    for (const k in SERE56) if (k in z) { const q = SERE56[k]; carta(q.titolo, Object.keys(q.va).map(a => `<p><b>${esc(q.na)}</b> ${p(q.A[a].t)}<br><b>${esc(q.nb)}</b> ${p(q.B[q.va[a]].t)}</p>`).join('') + `<p><i>${E[z[k]]}.</i></p>`); }
+    if (L.length) carta('Da Brando', `<p>${L.map(k => esc(GIA56[k]())).join('<br>')}</p>`);
+    carta('Il pannello', `<p>Trenta lampadine, una per sera. Accese: ${luciPa()}. Tornano, se una sera la raccontano in due.</p>`);
   },
   spai4(carta) {
     const N = { quadro: 'Trenta lampadine. Ogni volta che si trova qualcosa, se ne spegne una.', guanti: 'Due guanti bianchi. Uno, prima o poi, si perde.', tavola: 'Una tavola per due. Alle otto si chiude, qualunque cosa succeda.', spago: 'I fiocchi hanno un\'orecchia sola. L\'altra è di chi lo apre.', lampada: 'La lampada è un\'ecolite. Se la si usa, dimentica. Bisognerebbe chiedere.', non: 'Il cassetto più vecchio: «Non che ti importi». Manca la risposta.' }, E = ['Ci siamo arrivati, con il giro lungo', 'Trovato', 'Trovato al primo colpo'], z = S.flags.sportUf || {}, L = Object.keys(COSE55).filter(vistoUf), C = Object.keys(CLIENTI).filter(k => k in z);

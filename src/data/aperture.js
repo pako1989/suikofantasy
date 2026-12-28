@@ -176,6 +176,10 @@ A('spai4', 'Cose spaiate', 'memoria', { strati: [
   [.05, q => q.cielo([0, '#1c1a34'], [.6, '#3a3458'], [1, '#6a5a78'])],
   [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#4a3228'); for (let i = 0; i < 9; i++) for (let j = 0; j < 9; j++) q.riq(3 + i * q.W / 9, j * (q.O / 9) + 2, q.W / 9 - 5, q.O / 9 - 4, (i + j) % 3 ? '#6a4632' : '#7a5238'); chi(q, [['vera', 0, 54, 'up0']], { s: 1 }); }],
 ], vivo: [] }, 'Dietro la porta azzurra c\'è un ufficio. Cassetti fino al soffitto, sedie spaiate, una grata.', 'Chi arriva allo sportello ha perso metà di qualcosa. Che cosa, non lo sa mai dire.', 'Cercavano una supplente. È arrivata Vera, con il tè in una scarpa.');
+A('spai5', 'Cose spaiate', 'ninna', { strati: [
+  [.05, q => q.cielo([0, '#2a2038'], [.6, '#5a3a48'], [1, '#a8683e'])],
+  [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#6a4632'); chi(q, [['vera', -18, 54, 'down0'], ['teo', 14, 56, 'down0']], { s: 1 }); }],
+], vivo: [] }, 'Vera è tornata con una busta azzurra. Il fiocco ha un\'orecchia sola: l\'altra è di chi lo apre.', 'È per Teo. Dentro c\'è la risposta a una cosa che lui, tanto tempo fa, aveva detto per finta.', 'Va aperta stasera, alle otto, a tavola. Prima bisogna che ci siano tutti.');
 A('ese1', 'E se fossi rimasto?', 'triste', { strati: [
   [.05, q => q.cielo([0, '#1c1a30'], [.5, '#4a2c3c'], [.85, '#a8543c'], [1, '#e89a58']).nubi(9, q.O * .2, q.O * .7, '#2c2438', .5, .8)],
   [.3, q => { tetti(q, 14, 20, 26, '#2a2030', '#ffb060', 26); }],
