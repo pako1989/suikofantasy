@@ -513,5 +513,5 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 
 ## 0.117.0: volti di «Sotto la terza asse»
 
-- Dodici volti anime mandati dall'autore, tutti nello stesso stile.
+- Dodici volti anime mandati dall'autore, tutti nello stesso stile, e tre in «A primavera».
 - Non provata su un telefono vero.
