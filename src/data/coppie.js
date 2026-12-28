@@ -1,4 +1,4 @@
-// Colpi in due dei nemici comuni, solo nella storia principale: il primo della coppia (`di`) guida, l'altro lo aiuta. Regole in battle-core.js (`coppia()`), prova test/coppie.cjs.
+// Colpi in due dei nemici comuni, nella storia principale e, con `st: 1`, nelle storie a parte: il primo della coppia (`di`) guida, l'altro lo aiuta. Regole in battle-core.js (`coppia()`), prova test/coppie.cjs.
 // Una volta per scontro si preparano insieme e segnano a terra dove cadrà il colpo. Si ferma abbattendo uno dei due, spezzandogli la guardia o ritardandolo; oppure ci si sposta.
 export const COPPIE = [
   { id: 'cpBanditi', di: ['bandito', 'bandito'], name: 'Uno Davanti, Uno Dietro', pow: 3.4, fx: 'slash' },
@@ -19,4 +19,11 @@ export const COPPIE = [
   { id: 'cpFilo', di: ['senzafilo', 'spolaN'], name: 'Nodo Stretto', pow: 1.9, el: 'tempo', fx: 'time' },
   { id: 'cpAgo', di: ['agone', 'spolaN'], name: 'Punto Fitto', pow: 1.45, fx: 'slash' },
   { id: 'cpCuci', di: ['agone', 'senzafilo'], name: 'Taglia e Cuci', pow: 1.45, el: 'tempo', fx: 'time' },
+  // Nelle storie a parte (`st`)
+  { id: 'cpSaccoDr', di: ['sgherroDr', 'sgherroDr'], name: 'Rete e Sacco', pow: 3.6, fx: 'slash', st: 1 },
+  { id: 'cpFantiU', di: ['fanteRU', 'fanteVU'], name: 'Per Sbaglio, Insieme', pow: 3.6, fx: 'slash', st: 1 },
+  { id: 'cpPersiMp', di: ['persoKMp', 'persoVMp'], name: 'L\'Ultimo Ordine', pow: 2.4, fx: 'shot', st: 1 },
+  { id: 'cpRequisAs', di: ['requisAs', 'requisAs'], name: 'Requisito Due Volte', pow: 3.6, fx: 'slash', st: 1 },
+  { id: 'cpLupiT', di: ['lupoT', 'lupoT'], name: 'Uno per Rotaia', pow: 3.6, fx: 'slash', st: 1 },
+  { id: 'cpVistoNs', di: ['dogKNs', 'dogVNs'], name: 'Visto e Timbrato', pow: 1.6, fx: 'smash', st: 1 },
 ];

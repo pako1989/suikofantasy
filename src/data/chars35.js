@@ -56,7 +56,7 @@ const FINE = { arena: 'stradeDr', noflee: 1, music: 'boss', fasi: [
   { at: .33, sfx: 'quake', dice: [['gelsaDr', 'È vuota. Sta cercando qualcuno da mettere dentro.'], ['santeDr', 'Guarda le briglie, non gli occhi. Gli occhi non ci sono.']], sk: [['tuttiDr', .28], ['avantiDr', .24], ['fuocoDr', .24]] }] };
 Object.assign(FIGHTS, {
   lupiDr: { arena: 'cortileDr', foes: [['lupoDr', 5, 1], ['lupoDr', 6, 4]], noflee: 1 },
-  razziaDr: { arena: 'neveDr', foes: [['sgherroDr', 5, 0], ['sgherroDr', 6, 2], ['sgherroDr', 6, 4], ['sgherroDr', 5, 6]], noflee: 1 },
+  razziaDr: { arena: 'cortileLDr', foes: [['sgherroDr', 7, 0], ['sgherroDr', 7, 2], ['sgherroDr', 7, 3], ['sgherroDr', 7, 5]], campo: { w: 12, muri: [[5, 0], [5, 1], [5, 4], [5, 5]], alto: [[2, 1], [3, 1]] }, noflee: 1 },
   braceDr: { arena: 'selleriaDr', noflee: 1, music: 'boss', foes: [['braceDr', 5, 3], ['sgherroDr', 4, 1], ['sgherroDr', 4, 5]], fasi: [{ at: .5, sfx: 'knock', dice: [['braceDr', 'Non gli faccio male. Gli insegno a *stare*.'], ['gelsaDr', 'Ci sta già. È lei che si muove troppo.']], foes: [['sgherroDr', 6, 0]] }] },
   bardaturaDr: { ...FINE, foes: [['bardaturaDr', 5, 2]] },
 });

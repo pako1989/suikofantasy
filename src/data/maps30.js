@@ -1,5 +1,5 @@
 // Mappe e campi di battaglia di «Due fratelli, due bandiere». Hanno tutte un nome che finisce in Fb.
-import { M, MAPS, ARENAS, arena } from './maps.js';
+import { M, MAPS, ARENAS, arena, largo, muro } from './maps.js';
 import '../art/props30.js';
 const AL = ['albero', 'albero2', 'pino', 'albero3', 'pino2'];
 Object.assign(MAPS, {
@@ -18,9 +18,6 @@ Object.assign(MAPS, {
   ponteFb: { name: 'Il ponte, da tutte e due le parti', fuori: 'mare', theme: 'terra', env: 'mattina', music: 'legame', build: () => new M(35, 19, '~').rect(0, 5, 7, 11, '.').rect(28, 5, 7, 11, '.').rect(5, 9, 11, 3, 'b').rect(19, 9, 11, 3, 'b').put(['bandieraAFb', 3, 7], ['bandieraVFb', 31, 7], ['legnaFb', 4, 13.6], ['legnaFb', 30.4, 13.6], ['albero', 1.6, 7]).out() },
   rivaFineFb: { name: 'Guado, più su', theme: 'terra', env: 'mattina', music: 'speranza', build: () => { const m = new M(33, 25, 'T'); m.blob(16, 15, 14, 8.6, '.').path([[4, 15], [28, 15]], 2, ',').rect(0, 0, 33, 7, '~').rect(13, 5, 7, 4, 'b').path([[16, 9], [16, 15]], 2, ','); m.forest([...AL, 'rosa'], 6, .6); return m.put(['casa', 7, 13], ['casa2', 26, 13], ['campanaFb', 12.4, 10.6], ['pietraFb', 20.6, 11.4, { id: 'pietraFb' }], ['paloFb', 16.4, 6], ['orto', 24.6, 18]).out(); } },
 });
-// Un campo largo: come arena(), ma con quante colonne si vuole. Le caselle dello scontro cominciano a 3,5
-const largo = (w, theme, env, base, deco, wood) => ({ theme, env, fuori: wood ? undefined : 'mare', build: () => { const W = w + 7, m = new M(W, 14, base); if (wood) m.rect(0, 0, W, 3, 'T').rect(0, 11, W, 3, 'T').rect(0, 0, 2, 14, 'T').rect(W - 2, 0, 2, 14, 'T'); else m.rect(0, 0, W, 3, '~').rect(0, 12, W, 2, '~'); deco(m); if (wood) m.forest(wood, 5, .6, '.'); return m.out(); } });
-const muro = (k, L) => L.map(([x, y]) => [k, 3.5 + x, 5 + y - .1]);
 Object.assign(ARENAS, {
   rivaFb: arena('terra', 'mattina', '.', m => m.rect(0, 0, 16, 3, '~').blob(8, 7, 5, 3, ',').put(['picchettoFb', 3, 3.8], ['picchettoFb', 12.4, 3.8]), AL, '.'),
   boscoFb: arena('terra', 'foresta', '.', m => m.rect(2, 5, 12, 3, ',').put(['roccia', 3, 3.8], ['cespuglio', 12.4, 3.9]), AL, '.'),

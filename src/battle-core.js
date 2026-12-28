@@ -99,9 +99,9 @@ export class Core {
   ferma(ev, v) {
     for (const c of this.casts.filter(q => q.u === v || q.mate === v)) { this.casts.splice(this.casts.indexOf(c), 1); c.u.casting = null; if (c.mate) { c.mate.casting = null; this.fermate++; } ev.push({ t: 'stop', c }); const w = v.pv > 0 ? v : c.mate && (c.u === v ? c.mate : c.u); if (w && w.pv > 0) ev.push({ t: 'txt', u: w, s: 'Interrotto!' }); } v.casting = null;
   }
-  // Un colpo in due: una volta per scontro, dopo i primi turni, se c'è un compagno adatto e libero. Niente nella storia a parte, con i capi e negli scontri con un obiettivo
+  // Un colpo in due: una volta per scontro, dopo i primi turni, se c'è un compagno adatto e libero. Nelle storie a parte solo quelli con `st`; mai con i capi e negli scontri con un obiettivo
   // Che cosa fa per i suoi (data/ruoli.js). Due volte per tipo di nemico in uno scontro, così non si allunga all'infinito
-  parte(u) { return u.side === 1 && u.foe && !u.boss && !S.storia && !this.f.tut && !this.meta && RUOLI[u.kind] || null; }
+  parte(u) { return u.side === 1 && u.foe && !u.boss && !this.f.tut && !this.meta && (!S.storia || RUOLI[u.kind]?.st) && RUOLI[u.kind] || null; }
   ruolo(u) {
     const r = this.parte(u); if (!r?.id || (this.usati[u.kind] || 0) + this.alive(1).filter(q => q !== u && q.kind === u.kind && q.piano?.id === r.id).length >= 2) return null; // conta anche chi l'ha già annunciata
     const sk = SKILLS[r.id], L = this.alive(1).filter(q => q !== u && !q.rotta && this.d(u, q) <= sk.range), q = v => v.pv / v.maxPv;
@@ -111,9 +111,9 @@ export class Core {
   // Un colpo su un solo bersaglio lo prende chi gli si è messo davanti, se è ancora in piedi e in guardia. Una volta sola
   copre(ev, v, area) { const q = v.copre; if (!q || area) return v; v.copre = null; if (q.pv <= 0 || q.rotta || this.d(q, v) > 1) return v; ev.push({ t: 'txt', u: v, s: 'Coperto' }); return q; }
   coppia(u) {
-    if (u.side !== 1 || this.duo || S.storia || this.f.meta || this.f.tut || this.turn < 4 || this.units.some(q => q.boss)) return null;
+    if (u.side !== 1 || this.duo || this.f.meta || this.f.tut || this.turn < 4 || this.units.some(q => q.boss)) return null;
     const libero = q => q.pv > 0 && !q.casting && !q.rotta && !q.salta;
-    for (const d of COPPIE) { if (!d.di.includes(u.kind) || !libero(u)) continue; const altro = d.di[0] === u.kind ? d.di[1] : d.di[0], m = this.alive(1).find(q => q !== u && q.kind === altro && libero(q)); if (!m) continue; const cell = this.alive(0).map(v => ({ v, n: this.targets(v, 1, 0).length + this.rand() * .5 })).sort((a, b) => b.n - a.n)[0]?.v; if (cell) return { k: 'coppia', d, mate: m, target: cell }; }
+    for (const d of COPPIE) { if (S.storia && !d.st || !d.di.includes(u.kind) || !libero(u)) continue; const altro = d.di[0] === u.kind ? d.di[1] : d.di[0], m = this.alive(1).find(q => q !== u && q.kind === altro && libero(q)); if (!m) continue; const cell = this.alive(0).map(v => ({ v, n: this.targets(v, 1, 0).length + this.rand() * .5 })).sort((a, b) => b.n - a.n)[0]?.v; if (cell) return { k: 'coppia', d, mate: m, target: cell }; }
     return null;
   }
   // `ruba` in una tecnica: chi viene colpito dimentica una mossa per tre turni, una sola alla volta e mai l'unica. `ridai` in una cura gliela rende
