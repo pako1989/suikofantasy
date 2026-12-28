@@ -25,5 +25,6 @@ export const COPPIE = [
   { id: 'cpPersiMp', di: ['persoKMp', 'persoVMp'], name: 'L\'Ultimo Ordine', pow: 2.4, fx: 'shot', st: 1 },
   { id: 'cpRequisAs', di: ['requisAs', 'requisAs'], name: 'Requisito Due Volte', pow: 3.6, fx: 'slash', st: 1 },
   { id: 'cpLupiT', di: ['lupoT', 'lupoT'], name: 'Uno per Rotaia', pow: 3.6, fx: 'slash', st: 1 },
+  { id: 'cpFantiVq', di: ['fanteVq', 'scudoVq'], name: 'Passo Doppio', pow: 3.2, fx: 'slash', st: 1 },
   { id: 'cpVistoNs', di: ['dogKNs', 'dogVNs'], name: 'Visto e Timbrato', pow: 1.6, fx: 'smash', st: 1 },
 ];

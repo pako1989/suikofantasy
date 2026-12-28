@@ -44,6 +44,7 @@ Consigliate all'autore, in quest'ordine; si parte dopo la storia breve in corso,
 ## Fatto
 
 - 0.142.0: campi grandi, acqua che sale, nemici che si aiutano e colpi in due usati anche in scontri che c'erano già.
+- 0.144.0: Spade di legno, storia nuova d'avventura con cinque battaglie su campo largo, senza giochi nuovi. Volti e apertura dell'autore.
 - 0.143.0: dieci giochi usati una volta sola tornano in dieci storie che c'erano già.
 - 0.141.0: in bottega si compra e si indossa in un tocco; genere e durata delle storie non si mostrano più, chiesto dall'autore.
 - 0.140.0: Senza rete, incarico facoltativo del capitolo 4 con il numero in due; più spazio a due compagni che parlavano poco.

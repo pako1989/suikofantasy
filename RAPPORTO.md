@@ -722,3 +722,17 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Nuova prova `test/bis.cjs`: risolve ogni schema, legge le battute di ogni esito, misura gli schermi su tre misure e ne gioca sette con i pulsanti. Le dieci storie rigiocate per intero.
 - Scene e schermi guardati in foto; gli schermi anche in orizzontale.
 - Limiti: chi è a metà di una di queste storie e ha già passato quel punto lo trova solo ricominciandola. Niente prova su un telefono vero.
+
+## 0.144.0: Spade di legno
+
+**Fatto**
+- Storia nuova d'avventura, aperta dal titolo: cinque scontri su campo largo, quattro personaggi, tre finali. Nessun modo di giocare nuovo. Tredici volti e immagine d'apertura dell'autore.
+- Le scelte cambiano gli scontri: chi si affronta, quanti turni si hanno, con quali spade.
+
+**Prove**
+- `test/legno.cjs`: quattro partite con scelte diverse, anche con scontri veri a tre difficoltà. Misure: Normale 100% nei due capi, Difficile fra il 50 e il 90% circa.
+- Salvataggi riaperti a ogni passo, chi parla sempre nello schermo, scene e campi guardati in foto in verticale e in orizzontale.
+
+**Limiti**
+- Due scontri a Difficile si vincono sempre in automatico, ma con poca vita rimasta.
+- Nessuna prova su un telefono vero.

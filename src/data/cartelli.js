@@ -2,6 +2,7 @@
 import { S } from '../state.js';
 import { STORY, D } from './story.js';
 export const CARTELLI = {
+  campoMVq: ['| «SEGHERIA». Sotto, più nuovo: «chiusa». Sotto ancora, con la vernice color frassino, un\'impronta di pollice.'],
   bivioDb: [`| Quattro frecce. Qualcuno le ha rimesse dritte tutte e quattro. Dietro il palo c'è ancora inciso «*Torno subito*».\n| Sotto, con un'altra mano, fresco: «*Anch'io*». La mano è quella della pastora.`],
   fioreDb: ['| Quattro frecce, tutte dritte. Una indica il pero. Ieri non c\'era.'],
   stradaOb: [`| «SOTTOVOCE, trecento metri». Sotto, con un gesso: «È più vicino di quanto sembra».`],
