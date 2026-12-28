@@ -20,6 +20,7 @@ export const RUOLI = {
   guardiaMZ: { k: 'copre', id: 'copreR', st: 1 }, contabileZ: { k: 'cura', id: 'prorogaR', st: 1 },
   persoVMp: { k: 'cura', id: 'bendeR', st: 1 }, persoKMp: { k: 'copre', id: 'copreR', st: 1 },
   requisAs: { k: 'copre', id: 'copreR', st: 1 }, sciacalloAs: { k: 'incita', id: 'addossoR', st: 1 }, sgherroDr: { k: 'incita', id: 'pagaR', st: 1 },
+  scudoVq: { k: 'copre', id: 'copreR', st: 1 }, bendaVq: { k: 'cura', id: 'bendeR', st: 1 },
   guardiaEs: { k: 'cura', id: 'bendeR', st: 1 }, dogKNs: { k: 'copre', id: 'copreR', st: 1 }, dogVNs: { k: 'cura', id: 'prorogaR', st: 1 },
 };
 export const DETTO = { cura: ['Cura', 'Rimette in piedi i compagni feriti. La cura si prepara: si interrompe spezzandogli la guardia o ritardandolo.'], copre: ['Protegge', 'Si mette davanti a un compagno ferito e prende il colpo al posto suo. I colpi ad area lo scavalcano.'], incita: ['Incita', 'Rende più forte l\'attacco di un compagno.'], arretra: ['Arretra', 'Con pochi PV si tiene lontano: conviene raggiungerlo o colpirlo da distante.'] };

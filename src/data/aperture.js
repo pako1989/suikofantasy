@@ -185,6 +185,10 @@ A('ese1', 'E se fossi rimasto?', 'triste', { strati: [
   [.3, q => { tetti(q, 14, 20, 26, '#2a2030', '#ffb060', 26); }],
   [1, q => { acqua(q, 14, '#2c3450', '#8a5a50'); q.riq(0, q.O + 2, q.W, 8, '#5a3f32').riq(0, q.O - 10, q.W, 2, '#6a4a38'); }],
 ], vivo: [] }, 'La notte in cui bruciò Ponteluce, sul ponte c\'erano un ragazzo e la sua capitana. Lui alzò la spada. È andata così.', 'Ma prima di questo mondo ce ne sono stati altri. E in uno, uno solo, la spada lui la posò per terra.', 'Questo «E se...» non cambia la tua storia. È successo, e poi la campana ha suonato.');
+A('legno', 'Spade di legno', 'villaggio', { strati: [
+  [.05, q => q.cielo([0, '#7ab0d0'], [.6, '#bcdce0'], [1, '#f0e8c0'])],
+  [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#7a9a50'); cose(q, [['flagVq', -40, 30, 1], ['flagLVq', 44, 30, 1]]); chi(q, [['bertaVq', 0, 54, 'down0']], { s: 1 }); }],
+], vivo: [] }, 'Ogni sette anni Valdiqua e Valdilà si fanno la guerra. Tre bandiere, tre giorni, spade di legno.', 'Alle sei si smette, anche se si sta vincendo. Chi vince tiene la chiave del ponte.', 'Le spade le fa Berta, per tutti e due. E chi fa le spade, dice la regola, non gioca.');
 A('fila', 'Contatevi', 'brina', { strati: [
   [.05, q => q.cielo([0, '#0e1630'], [.6, '#26365c'], [1, '#6a80a0']).stelle(40)],
   [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#c8d4e4'); cose(q, [['sassiFl', 30, 24, 1]]); chi(q, [['tulliaFl', -20, 50, 'up0']], { s: 1 }); }],
