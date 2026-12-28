@@ -4,6 +4,7 @@ import { CARTE as CARTECB, strada as stradaCb } from './data/story34.js';
 import { nomiDr, SEI as SEIDR, STAGIONI as STAGIONIDR, stagione as stagioneDr } from './data/story35.js';
 import { REGGE as REGGEMU, saMu, OPERE as OPEREMU, fatta as fattaMu, gelati as gelatiMu, giornoMu } from './data/story36.js';
 import { INDIZI38, MARI as MARI38, indizio as indizioFa } from './data/story38.js';
+import { NOTE40 } from './data/story40.js';
 import { RICORDI as RICORDILT, SERE as SERELT, POSTI as POSTILT, seraLt } from './data/story37.js';
 import { NOTA33, saCheCrede, notte as notteLz } from './data/story33.js';
 const F33 = k => S.flags[k];
@@ -109,6 +110,11 @@ const PAGINE = {
   faro(carta) {
     const L = Object.keys(INDIZI38).filter(indizioFa), n = S.flags.naviFa || { salve: [], arenate: [] }, nomi = k => MARI38.flatMap(m => m.navi).filter(v => n[k].includes(v.id)).map(v => [v.n, k === 'salve' ? 'Passata. Tre colpi di corno.' : 'Parcheggiata sugli scogli. Tutti salvi, e bagnati.']);
     carta(`L'inventario di Nico: ${n.salve.length + n.arenate.length} navi`, voci([...nomi('salve'), ...nomi('arenate')]) || '<p>Ancora nessuna.</p>'); carta('Cose che non tornano', voci(L.map(k => INDIZI38[k])) || '<p>Per ora torna tutto.</p>');
+  },
+  guado(carta) {
+    const M = S.flags.marceMp || [], G = ['Le pattuglie', 'I convogli', 'Le colonne'], E = ['Si sono incontrati.', 'Sono passati da Sant\'Orsola.', 'Si sono persi.'], n = S.flags.notaMp;
+    carta('Mappe vendute', voci(M.map((v, i) => [G[i], E[v]])) || '<p>Due, per ora. Sbagliate tutte e due.</p>');
+    if (n !== undefined) carta('In fondo al foglio', '<p>«Fonte attendibile.»</p><p>«Fonte stanca. Il ponte di sotto non regge i carri. E "affluente" ha due effe.»</p>' + (n < 2 ? `<p>${NOTE40[n]}</p>` : '<p style="opacity:.7">Il bordo è piegato.</p>'));
   },
   conti(carta) {
     const N = { amalia: 'Amalia, il forno', gervaso: 'Gervaso, la sedia', dario: 'Dario, la giacca', nella: 'La cucina' }, C = ['Chiusa.', 'Socchiusa.', 'Aperta.'], L = Object.keys(N).filter(k => S.flags.porteBu?.[k] !== undefined);

@@ -1,0 +1,21 @@
+// Arredi di «Guado Secco». Hanno un nome che finisce in Mp (Mp0 il cartello).
+//   caminoMp (3x1) · lavagnaMp (2x1) la zuppa · scalaMp (1x1) si sale alla trave · tavolo40Mp (2x1) · gattoMp (1x1) Micio · uscioMp (2x1) lo zerbino · bivioMp0 (1x1) il cartello con due frecce
+//   banco40Mp (3x1) il tavolo delle mappe · lente40Mp (1x1) · tazzeMp (1x1) due tazze, una col piattino · rotoliMp (2x1) le carte vecchie · macinaMp (3x2) la macina
+import { PROPS, FOOT, mk } from './props.js';
+const L = '#8a6242', S = '#523a2a', W = '#f0e8d8', R = '#b83434', K = '#33303c', P = '#a8a4a8', F = '#ffa23c';
+const gambe = (p, h) => { for (const [x, y] of h) p.cap(x, y, x, y + 14, 2, S); };
+Object.assign(PROPS, {
+  caminoMp: () => mk(84, 66, p => { p.rect(4, 10, 76, 52, P, { bulge: .3, tex: .8 }); p.rect(0, 6, 84, 8, S, { bulge: .5 }); p.rect(20, 26, 44, 36, '#1e1618'); p.cap(28, 58, 56, 58, 3, S); p.ell(42, 50, 11, 10, F, { em: .9 }); p.ell(42, 53, 6, 6, '#ffe08a', { em: 1 }); p.ell(12, 3, 4, 3, W); p.ell(70, 3, 5, 3, '#6a7a8a'); }),
+  lavagnaMp: () => mk(52, 44, p => { p.rect(2, 4, 48, 32, S, { bulge: .4 }); p.rect(5, 7, 42, 26, '#26342f'); for (const [x0, y0, x1, y1] of [[11, 13, 19, 13], [19, 13, 11, 23], [11, 23, 19, 23], [23, 13, 23, 22], [23, 23, 28, 23], [28, 13, 28, 22], [32, 13, 32, 23], [38, 23, 41, 13], [41, 13, 44, 23]]) p.cap(x0, y0, x1, y1, .8, W); p.ell(34, 15, 3, 3, W); }),
+  scalaMp: () => mk(28, 62, p => { p.cap(7, 60, 9, 3, 1.8, L); p.cap(21, 60, 19, 3, 1.8, L); for (let y = 10; y < 58; y += 9) p.cap(8, y, 20, y, 1.5, S); }),
+  tavolo40Mp: () => mk(56, 40, p => { gambe(p, [[7, 20], [49, 20]]); p.rect(2, 8, 52, 14, L, { bulge: .4, tex: .5 }); p.ell(18, 13, 6, 3.4, '#6a7a8a', { bulge: .5 }); p.ell(18, 12, 4.4, 2, '#d88a3a'); p.rect(32, 9, 14, 8, W, { tex: .3 }); p.cap(35, 13, 42, 12, .7, R); }),
+  gattoMp: () => mk(28, 24, p => { p.ell(14, 16, 9, 6.5, '#8a8690', { bulge: 1 }); p.ell(7, 11, 5, 4.6, '#96929c', { bulge: 1 }); p.poly([[3, 9], [4, 3], [8, 7]], '#8a8690'); p.poly([[7, 7], [11, 3], [11, 9]], '#8a8690'); p.cap(21, 19, 26, 14, 1.8, '#7a7680'); p.ell(5.4, 11, .9, 1.1, '#e8d25a', { em: .4 }); p.ell(9, 11, .9, 1.1, '#e8d25a', { em: .4 }); }),
+  uscioMp: () => mk(52, 22, p => { p.rect(4, 6, 44, 13, '#6a5a4a', { tex: .7 }); p.rect(7, 9, 38, 7, '#7e6c58', { tex: .5 }); p.ell(14, 11, 5, 2, '#e8eef4'); }),
+  bivioMp0: () => mk(48, 60, p => { p.cap(24, 58, 24, 5, 2.4, S); p.poly([[23, 8], [6, 9], [1, 14], [6, 19], [23, 18]], L, { bulge: .3, tex: .5 }); p.poly([[25, 21], [41, 20], [47, 25], [41, 30], [25, 31]], '#9a7250', { bulge: .3, tex: .5 }); p.cap(8, 14, 19, 13, .8, K); p.cap(29, 26, 40, 25, .8, K); p.ell(24, 4, 5, 2.4, '#eef4fa'); p.ell(24, 57, 9, 3, '#eef4fa'); }),
+  banco40Mp: () => mk(82, 46, p => { gambe(p, [[8, 26], [74, 26]]); p.rect(2, 12, 78, 16, L, { bulge: .4, tex: .5 }); p.poly([[14, 13], [58, 11], [62, 24], [16, 25]], W, { tex: .3 }); p.cap(20, 18, 32, 15, .7, K); p.cap(32, 15, 40, 21, .7, K); p.cap(40, 21, 54, 17, .7, R); p.rect(66, 8, 7, 9, K, { bulge: .8 }); p.cap(69, 9, 74, 0, .9, W); p.ell(9, 13, 3, 4, F, { em: .8 }); }),
+  lente40Mp: () => mk(30, 38, p => { p.rect(3, 22, 24, 14, S, { bulge: .5 }); p.rect(5, 17, 20, 6, '#7a4a5a', { bulge: .4 }); p.ell(13, 10, 8, 8, '#8a7a4a', { bulge: .4 }); p.ell(13, 10, 6, 6, '#cfe8f0', { em: .3 }); p.cap(19, 15, 26, 20, 2, '#c86a4a'); }),
+  tazzeMp: () => mk(32, 36, p => { p.rect(3, 18, 26, 16, L, { bulge: .5 }); p.rect(6, 10, 8, 8, W, { bulge: .8 }); p.rect(18, 10, 8, 8, W, { bulge: .8 }); p.ell(22, 9, 6.6, 2.2, '#8ab0c8', { bulge: .4 }); }),
+  rotoliMp: () => mk(54, 40, p => { p.rect(3, 26, 48, 12, S, { bulge: .5 }); for (const [x, y] of [[10, 22], [20, 23], [31, 22], [42, 23], [15, 15], [26, 15], [37, 15]]) { p.ell(x, y, 5.4, 4.8, '#e4d8bc', { bulge: .8 }); p.ell(x, y, 2, 1.8, '#a8966e'); } }),
+  macinaMp: () => mk(84, 66, p => { p.ell(42, 46, 38, 16, P, { bulge: .5, tex: .7 }); p.ell(42, 38, 34, 13, '#bab6ba', { bulge: .4, tex: .6 }); p.ell(42, 24, 15, 19, '#8e8a92', { bulge: .8, tex: .7 }); p.ell(42, 24, 4, 5, S); p.cap(42, 24, 76, 16, 2.6, L); p.ell(24, 40, 7, 2.4, W); }),
+});
+Object.assign(FOOT, { caminoMp: [3, 1], lavagnaMp: [2, 1], scalaMp: [1, 1], tavolo40Mp: [2, 1], gattoMp: [1, 1], uscioMp: [0, 0], bivioMp0: [1, 1], banco40Mp: [3, 1], lente40Mp: [1, 1], tazzeMp: [1, 1], rotoliMp: [2, 1], macinaMp: [3, 2] });

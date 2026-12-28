@@ -48,6 +48,7 @@ export const GUIDE = {
   carovana: [[/poi vai da Zia/, m => [m, 'zia']], ['Riprendi fiato', ['lampadaCv', 'lampadaCv']]],
   smemora: [['Raggiungi Uma sulla riva', ['lagoOb', 'umaOb']], ['Entra nella casa grande', ['sottovoceOb', 'scuolaS']]],
   trasloco: [['Guarda che cosa è rimasto a bordo', ['bordoTc', 'bruciatore']], ['Guarda che cosa è caduto a Mulinello', ['mulinelloTc', 'mulinoS']], ['Trova l\'erba da pallone', ['monteTc', 'erba']], ['Bussa alla porta della casetta', ['pratoTc', 'casetta']]],
+  guado: [['Aspetta la notte', ['tavMp', 'esci']], ['Guarda la tenda', () => ['tendaMp', ['lente', 'tazza', 'paesi'].find(q => !S.flags.vistiMp?.[q]) || 'mappa']]],
   conti: [['Porta l\'invito', ['locBu', 'esci']], ['Guardati intorno, poi bussa', () => { const m = ['casaABu', 'casaGBu', 'casaDBu'][S.flags.giornoBu || 0], k = [['medaglia', 'vaso', 'scarpina'], ['sedia', 'lettera', 'vicina'], ['giacca', 'borsa', 'palo']][S.flags.giornoBu || 0].find(q => !S.flags.vistiBu?.[q]); return [m, k || 'uscio']; }]],
   faro: [['Prepara la lampada', ['capoFa', 'nido']], ['Sali alla lampada e accendi', ['cucinaFa', 'scala']], ['Torna alla lampada quando', ['cucinaFa', 'scala']]],
   muro: [['Fai un lavoro e parla con la gente, poi chiudi il cancello', ['cortileMu', 'cancello']], ['Parla con Mosè nello stanzone, poi chiudi il cancello', ['stanzoneMu', 'moseMu']], ['Prepara il forte, poi vai al cancello', ['cortileMu', 'cancello']]],

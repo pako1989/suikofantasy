@@ -156,6 +156,10 @@ A('faro', 'L\'ultimo giro di luce', 'lume', { strati: [
   [.05, q => q.cielo([0, '#14203c'], [.6, '#5a5a86'], [1, '#d89a78']).nubi(5, q.O * .3, q.O * .7, '#8a7a94', .4, .8)],
   [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#4a6a4a'); cose(q, [['faroD1', 10, 14, 1]]); chi(q, [['elviraFa', -20, 52, 'up0']], { s: 1 }); }],
 ], vivo: [] }, 'A Capo Tacito il faro si accende da quarant\'anni alla stessa ora, e lo accende la stessa persona.', 'Al porto nuovo hanno messo quattordici boe. È arrivato un foglio: domani, al sorgere del sole, si spegne.', 'Prima di domani, però, c\'è una notte intera.');
+A('guado', 'Guado Secco', 'sogno', { strati: [
+  [.05, q => q.cielo([0, '#141c38'], [.6, '#34456a'], [1, '#8a9ab4']).stelle(50)],
+  [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#c8d4e0'); cose(q, [['bivioMp0', 8, 22, 1]]); chi(q, [['corvo', -18, 52, 'up0']], { s: 1 }); }],
+], vivo: [] }, 'C\'è una taverna in mezzo a due eserciti. Ci cenano tutti e due, e si lamentano della stessa zuppa.', 'Sulla trave sopra il camino vive un uomo col becco. Vende mappe a chi le paga.', 'Da ieri le disegna sbagliate.');
 A('conti', 'Il conto, per favore', 'villaggio', { strati: [
   [.05, q => q.cielo([0, '#1c1c40'], [.6, '#6a4a6a'], [1, '#e8a868']).stelle(40)],
   [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#4a5a3a'); cose(q, [['locanda', 6, 12, 1], ['lampione', -58, 24, 1]]); chi(q, [['brando', -20, 50, 'up0']], { s: 1 }); }],
