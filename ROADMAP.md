@@ -30,7 +30,7 @@ Consigliate all'autore, in quest'ordine; si parte dopo la storia breve in corso,
 2. **Primo «E se...»**: fatto nella 0.129.0. Altri solo se l'autore li chiede.
 3. **Storia che raccoglie i fili**, approvata: cinque capitoli, uno per versione, dopo «Il mondo dopo». Alternati a versioni di migliorie.
    - Capitolo 1: fatto nella 0.130.0.
-   - Una giornata facoltativa con un compagno nel capitolo 1 della storia principale (0.131.0).
+   - Una giornata facoltativa con un compagno nel capitolo 1 della storia principale: fatta nella 0.131.0.
    - Capitoli 2-5, con una versione di migliorie fra l'uno e l'altro.
 
 **Storia matura**: fatta nella 0.127.0.
@@ -38,6 +38,7 @@ Consigliate all'autore, in quest'ordine; si parte dopo la storia breve in corso,
 
 ## Fatto
 
+- 0.131.0: Si riceve, pomeriggio facoltativo nel capitolo 1.
 - 0.130.0: Cose spaiate, capitolo 1 di 5.
 - 0.129.0: «E se fossi rimasto?», il primo «E se...», e i volti di «Contatevi».
 - 0.128.0: i fili fra le storie, dodici cose divise da riunire, sull'atlante.

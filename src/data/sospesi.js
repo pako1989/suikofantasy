@@ -16,6 +16,16 @@ aren n| Con quello che ne restava.
 @wait 400
 nives f| Nonna Zita dice che di notte ha seguito il filo, e l'ha trovato lei. Senza, avrebbe preso l'altra strada.
 | Priore si lecca una zampa. Era il suo piano dall'inizio.`, poi: `| Priore dorme. Il filo rosso adesso è legato alla cassa, così la cassa non scappa.` },
+  { inc: 'visite', id: 'cavalloS', prop: 'cavalloEs', l: 'Guarda', seg: 1, map: 'rocca', x: 30.5, y: 22, se: () => F('consiglio1') && !cap(4), dia: 'Nives ha finito da sola il giro delle visite, di notte, lungo la strada. L\'ha accompagnata un cavallo.',
+    txt: `| Un cavallo marrone, che non è legato a niente. Dalla sella pende un foglio con dei nomi, scritto da Gualtiero: «Da visitare». Sono tutti sbarrati, tranne l'ultimo.
+aren t| Il giro. L'avevamo lasciato a metà.
+nives n| L'ho finito io, sulla strada. Non dormiva nessuno, tanto.
+aren n| E lui?
+nives f| È il cavallo del dottore. Mi veniva dietro. A un certo punto ha cominciato a fermarsi prima che lo dicessi io.
+@wait 400
+aren n| E l'ultimo nome?
+nives n| È il mio. Quello può aspettare.
+| Il cavallo, piano, le appoggia il muso sulla spalla. Non sembra d'accordo.`, poi: `| Il cavallo ha finito il giro e ricomincia. Davanti a Nives si ferma sempre un po' di più.` },
   { inc: 'pesi', id: 'egistoS', look: 'egisto', map: 'rocca', x: 17, y: 18.4, dir: 'left', se: () => cap(3) && !cap(4), dia: 'Egisto non ha mai scritto il verbale. I pesi, dopo l\'incendio, erano l\'ultimo dei problemi.',
     txt: `egisto n| Voi. Quelli dei pesi.
 aren t| Signor Egisto. Quella volta non siamo tornati.

@@ -253,6 +253,8 @@ ilaria f| ...Quella è scorretta.`]);
 // ---------------------------------------------------------------- Le voci lungo la strada
 const fatto = id => S.flags['i_' + id] === 2, prima = c => !F(c);
 export const VOCI = [
+  { id: 'v43', chi: 'nives', map: 'ponteluce', se: () => F('villaggioVisto') && !S.flags.i_visite && prima('sera') && prima('cap2') && (!F('minieraOk') || F('teo')), t: 'L\'oste, sulla porta, gira la testa da una parte sola. Mi piacerebbe dargli un\'occhiata.' },
+  { id: 'v44', chi: 'nives', map: 'rovine', se: () => fatto('visite') && prima('ione'), t: 'Berto adesso sarà a casa. Chissà se gliel\'ha già detto.' },
   { id: 'v1', chi: 'nives', map: 'miniera', se: () => fatto('gatto'), t: 'Se c\'è un altro gatto, stavolta ci parli tu.' },
   { id: 'v2', chi: 'brando', map: 'ponteluce', se: () => fatto('pesi') && prima('fuoco'), t: 'Da quando la pesa è a posto, qui mi danno sempre due uova in più. Non chiedo.' },
   { id: 'v3', chi: 'zaira', map: 'ponteluce', se: () => F('zairaFine') && prima('fuoco'), t: 'Sai che è la prima città dove entro dalla porta?' },
