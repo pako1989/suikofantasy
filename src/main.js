@@ -105,8 +105,10 @@ import { Input, initInput } from './input.js';
 import { ui, el, auto } from './ui.js';
 import { Audio } from './audio.js';
 import { ambiente } from './suoni.js';
-import { openMenu, menuOpen, chiudiMenu, pannello, openShop, opzioni } from './menu.js';
+import { openMenu, preparati, menuOpen, chiudiMenu, pannello, openShop, opzioni } from './menu.js';
 import { riporta } from './ripresa.js';
+import { ripasso } from './ripasso.js';
+import { consiglio, puoCambiare, conRiserve } from './sconfitta.js';
 import { carica, altreStorie, ricomincia, ultimoDiTutti, riassunto, cisono } from './salvataggi.js';
 import { racconta, atlante, attivo } from './quadri.js';
 import { T, wait, clamp } from './util.js';
@@ -134,11 +136,11 @@ g.fissa = () => { if (auto.on || g.mode !== 'world' || !g.world.hero || g.world.
 document.addEventListener('visibilitychange', () => { if (document.hidden) g.fissa(); }); addEventListener('pagehide', () => g.fissa());
 // Un combattimento. Nelle scene di storia la sconfitta permette di riprovare subito.
 g.battle = async (id, o = {}) => {
-  const snap = JSON.stringify([S.roster, S.items, S.gold]);
+  let snap = JSON.stringify([S.roster, S.items, S.gold]);
   for (;;) {
     if (!o.quick) await g.fade(1, 260); const b = g.battleV = new Battle(g, id, o); g.mode = 'battle'; Input.on = false; ui.showHud(false); ui.bars(false); const r = await b.start(); 
     if (r === 'lose' && !o.noretry) {
-      await g.fade(1, 500); const easy = (S.diff ?? 1) > 0, L = ['Riprova lo scontro', 'Torna al titolo']; if (easy) L.push(`Riprova in modalità ${DIFF[S.diff - 1 || 0].n}`); const n = auto.on ? 0 : await ui.choose(b.core.squadra().length && b.core.meta?.perso || 'Il gruppo è caduto.', L); if (n === 2) S.diff = (S.diff ?? 1) - 1; auto.lose?.(id); if (n === 1) { location.reload(); return new Promise(() => {}); } const [ro, it, go] = JSON.parse(snap); S.roster = ro; S.items = it; S.gold = go; healAll(); continue;
+      await g.fade(1, 500); const aiuto = consiglio(b), L = [['Riprova lo scontro']]; if (puoCambiare(b)) L.push([conRiserve() ? 'Cambia squadra ed equipaggiamento' : 'Cambia equipaggiamento', 'cambia']); if ((S.diff ?? 1) > 0) L.push([`Riprova in modalità ${DIFF[S.diff - 1 || 0].n}`, 'facile']); L.push(['Torna al titolo', 'titolo']); const n = auto.on ? auto.dopo?.(aiuto, L) : L[await ui.choose((b.core.squadra().length && b.core.meta?.perso || 'Il gruppo è caduto.') + (aiuto ? `\n${aiuto}` : ''), L.map(q => q[0]))][1]; if (n === 'facile') S.diff = (S.diff ?? 1) - 1; auto.lose?.(id); if (n === 'titolo') { location.reload(); return new Promise(() => {}); } const [ro, it, go] = JSON.parse(snap); S.roster = ro; S.items = it; S.gold = go; healAll(); if (n === 'cambia') { await g.fade(0, 200); await preparati(g, conRiserve()); await g.fade(1, 200); snap = JSON.stringify([S.roster, S.items, S.gold]); } continue;
     }
     g.mode = 'world'; g.battleV = null; await g.fade(1, 200); if (!o.story) await g.fade(0, 280); return r;
   }
@@ -154,7 +156,7 @@ g.riprendi = async k => { const d = peek(k); if (!d) return; g.keep(); save('aut
 // Il tasto Indietro del telefono chiude quello che è aperto; per uscire dal gioco va premuto due volte
 function indietro() {
   let guardia = !!history.state?.gioco; addEventListener('pointerup', () => { if (!guardia) { guardia = true; history.pushState({ gioco: 1 }, ''); } });
-  addEventListener('popstate', () => { guardia = !!history.state?.gioco; if (guardia) return; const r = $('#rileggi header > .btn'); if (r) r.click(); else if (menuOpen()) { if (!$('#scelte')) chiudiMenu(); } else ui.toast('Premi ancora Indietro per uscire dal gioco.'); });
+  addEventListener('popstate', () => { guardia = !!history.state?.gioco; if (guardia) return; const r = $('#parola') || $('#ripasso .btn') || $('#rileggi header > .btn'); if (r) r.click(); else if (menuOpen()) { if (!$('#scelte')) chiudiMenu(); } else ui.toast('Premi ancora Indietro per uscire dal gioco.'); });
 }
 // --- titolo ---
 function title() {
@@ -162,7 +164,7 @@ function title() {
   const t = el('div', '#titolo', '<div class="logo"><small>Suikofantasy</small>Il Centesimo Rintocco</div>', ui.root), m = el('div', 'm', '', t); el('footer', '', `Tutti e cinque i capitoli · Con le cuffie è meglio<span class="ver">Versione ${VERSION} · ${DATE}</span>`, t);
   const B = (n, f, p = m) => { const b = el('button', 'win', n, p); b.onclick = () => { Audio.sfx('ok'); f(); }; };
   const go = async f => { m.style.pointerEvents = 'none'; await g.fade(1, 600); t.remove(); g.titleS.free(); g.titleS = null; g.mode = 'world'; f(); };
-  const resume = k => go(async () => { riprendi(k); g.world.enter(S.map, S.x, S.y, S.dir); if (riporta(g.world) === 'fine') { await ui.card('Questa storia è finita', 'Per rigiocarla, cercala in «Altre storie»', 3600); return g.theEnd(); } if (!g.world.lock) ui.showHud(true); g.fade(0, 500); });
+  const resume = k => go(async () => { const quando = peek(k)?.when; riprendi(k); await ripasso(quando); g.world.enter(S.map, S.x, S.y, S.dir); if (riporta(g.world) === 'fine') { await ui.card('Questa storia è finita', 'Per rigiocarla, cercala in «Altre storie»', 3600); return g.theEnd(); } if (!g.world.lock) ui.showHud(true); g.fade(0, 500); });
   const apri = (n, f) => { const p = pannello(n, main => f(main, h => (...a) => { p.close(); h(...a); }), tasti); };
   const mostraCarica = id => apri('Carica partita', (main, via) => carica(main, via(resume), id));
   // I tasti si rifanno quando si chiude una schermata: nel frattempo un salvataggio può essere nato o sparito

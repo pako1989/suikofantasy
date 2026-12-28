@@ -14,6 +14,7 @@ import { lettereD, LETTERE } from './data/postina.js';
 import { LIBRI, letto, letti } from './data/libri.js';
 import { sfoglia } from './libro.js';
 import { mappe } from './mappe.js';
+import { delCapitolo } from './data/finqui.js';
 import { RACCONTI } from './data/racconti.js';
 import { FILMATI, filmatoStoria } from './filmato.js';
 import { racconta, anteprima, sprite } from './quadri.js';
@@ -41,6 +42,7 @@ export function diario(main, g) {
   const righe = (v, prima) => v.righe.map((t, i) => `<p${i >= prima && prima ? ' class="nuova"' : ''}>${esc(t)}</p>`).join('');
   function storia() {
     el('div', 'card win full', `<div class="sp"><h3>Obiettivo</h3><p>${esc(S.obj || 'Nessuno')}</p></div>`, main);
+    const Q = delCapitolo(); if (Q.length) el('div', 'card win full', `<div class="sp"><h3>Fin qui</h3>${Q.map(t => `<p>${esc(t)}</p>`).join('')}</div>`, main);
     incarichi();
     const r = el('div', 'full racconti', '<h4>Racconti illustrati</h4>', main); for (const k in RACCONTI) if (vale(RACCONTI[k].se)) { const R = RACCONTI[k], b = tasto(`<span>${esc(R.t)}<small>${esc(R.sotto || 'Prima di cominciare')}</small></span>`, 'win', async () => { const m = Audio.current; await racconta(k); Audio.music(m); }, r); b.prepend(anteprima(k)); }
     const V = Object.entries(FILMATI).filter(([, f]) => vale(f.se)); if (V.length) { const q = el('div', 'full racconti occhi', '<h4>Filmati</h4>', main); for (const [k, f] of V) tasto(`<span>${esc(f.t)}<small>${esc(f.sotto)}</small></span>`, 'win', async () => { const m = Audio.current; await filmatoStoria(k, 1); Audio.music(m); }, q); }

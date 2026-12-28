@@ -522,3 +522,11 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Corretti: persone nascoste dietro la porta delle rovine (la scena più colpita), dietro il pozzo della piazza e dentro il fuoco del bosco; inquadrature del cimitero e della miniera; più movimento in ufficio e al campo d'allenamento. Nessuna battuta cambiata.
 - Cinque volti dell'autore per «Il conto, per favore».
 - Limiti: foto a gioco fermo, in verticale e in orizzontale; i movimenti fra una battuta e l'altra non si vedono. Non provato su un telefono vero.
+
+## 0.118.0: quattro strumenti per seguire la storia
+
+- Parole toccabili, riassunto alla ripresa, dialoghi che vanno avanti da soli, consiglio e cambio di squadra dopo una sconfitta.
+- Prova nuova `test/aiuti.cjs` su tre misure di schermo: apertura e chiusura della scheda senza far avanzare il dialogo, parole mai segnate prima di conoscerle, tempi, riassunto più lungo dentro lo schermo, scontro che riparte con la squadra nuova.
+- Il riassunto usa le stesse condizioni delle voci del Diario: non dice niente che non si sia già visto.
+- Sedici volti dell'autore: con questi non ne manca nessuno di quelli richiesti.
+- Limiti: il ritmo di «Auto» è una stima, da regolare quando qualcuno ci gioca. Non provata su un telefono vero.
