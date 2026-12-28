@@ -110,6 +110,11 @@ const PAGINE = {
     const L = Object.keys(INDIZI38).filter(indizioFa), n = S.flags.naviFa || { salve: [], arenate: [] }, nomi = k => MARI38.flatMap(m => m.navi).filter(v => n[k].includes(v.id)).map(v => [v.n, k === 'salve' ? 'Passata. Tre colpi di corno.' : 'Parcheggiata sugli scogli. Tutti salvi, e bagnati.']);
     carta(`L'inventario di Nico: ${n.salve.length + n.arenate.length} navi`, voci([...nomi('salve'), ...nomi('arenate')]) || '<p>Ancora nessuna.</p>'); carta('Cose che non tornano', voci(L.map(k => INDIZI38[k])) || '<p>Per ora torna tutto.</p>');
   },
+  conti(carta) {
+    const N = { amalia: 'Amalia, il forno', gervaso: 'Gervaso, la sedia', dario: 'Dario, la giacca', nella: 'La cucina' }, C = ['Chiusa.', 'Socchiusa.', 'Aperta.'], L = Object.keys(N).filter(k => S.flags.porteBu?.[k] !== undefined);
+    carta('Le porte', voci(L.map(k => [N[k], C[S.flags.porteBu[k]]])) || '<p>Nessuna, per ora. Gli inviti sono ancora nella farina.</p>');
+    carta('Il conto', '<p>Nove famiglie, undici anni, tremilanovecentosessanta corone. Pagate, tutte. Senza una ricevuta.</p>');
+  },
   latta(carta) {
     const L = S.flags.casLt || [], n = seraLt();
     carta(`Sera ${SERELT[n]} di 30`, '<p>Dentro è tutto acceso. Fuori non lo sa nessuno.</p>');

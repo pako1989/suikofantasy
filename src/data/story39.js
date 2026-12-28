@@ -192,7 +192,7 @@ export const sere = [async C => {
 }];
 // ---------------------------------------------------------------- Venerdì
 export async function venerdi(C) {
-  await palco(C, 'sera'); C.music('festaP'); await C.fade(0, 1200); const n = aperte(), v = k => portaBu(k) === 2;
+  await palco(C, 'sera'); C.music('festa'); await C.fade(0, 1200); const n = aperte(), v = k => portaBu(k) === 2;
   await D(C, `| Venerdì. ${n === 3 ? 'Alle sette i tavoli sono pieni. Qualcuno ha dovuto litigare per quello storto.' : n ? 'Alle sette c\'è gente. Non tutta quella che Brando aveva contato, e più di quanta sperava.' : 'Alle sette ci sono due banditi con due sedie, e un gatto.'}
     ${v('amalia') ? 'amaliaBu n| Il pane è mio. Se la minestra non regge, mangiate quello.' : '| Sul davanzale di fuori qualcuno ha lasciato una pagnotta. Senza biglietto.'}
     ${v('gervaso') ? 'gervasoBu f| Sento dodici tavoli. Uno balla.\nbrando f| Quello è suo.' : '| Vicino al fuoco c\'è una sedia vuota, girata dalla parte giusta.'}
@@ -269,3 +269,14 @@ async function finale(C) {
   const f = versoBu(); await palco(C, f === 3 ? 'vuota' : 'notte'); await C.fade(0, 900); await D(C, FINI[f]); await C.fade(1, 1200);
   chiudi('conti', f - 1); S.obj = ''; S.flags.finita = 1; await C.narr(`«${storia('conti').fini[f - 1]}»`); C.save(); C.theEnd();
 }
+// ---------------------------------------------------------------- Di giorno, nella locanda
+export const OBIETTIVI39 = { sala: 'Porta l\'invito: esci dalla locanda', casa: 'Guardati intorno, poi bussa' };
+const T3 = (...L) => C => D(C, L[Math.min(giornoBu(), L.length - 1)]);
+export const nella = T3(`nellaBu n| Nove piatti in quattro giorni. Sto migliorando: il primo giorno erano quattro.\nbrando n| E se la vedova non apre?\nnellaBu n| Prima guardi la casa. La gente mette fuori quello che non riesce a dire.`, `nellaBu n| Oggi c'è il vecchio. Alla gente che non vede non si può fare la faccia dispiaciuta.\nbrando n| E che cosa si fa?\nnellaBu n| Si dice.`, `nellaBu n| Il ragazzo ha diciannove anni. A quell'età, se uno dice «non farlo», uno lo fa due volte.\nbrando n| Tu ne hai sedici.\nnellaBu n| Appunto. Io lo faccio tre.`);
+export const COSE39 = {
+  muro: T3(`| Nove tacche, col gesso. Le prime quattro sono storte. Le altre cinque sono fatte meglio: ha preso la mano, coi piatti e col gesso.`, `| Dieci tacche. Accanto alla decima c'è scritto «colpa del registro».`, `| Dodici tacche. Sotto, piccolo: «uno per bandito».`),
+  barattolo: C => D(C, `| Il barattolo della farina. Dentro ci sono cinque inviti e un foglio a parte. Sul foglio c'è solo il ricciolo dell'iniziale: una O, lasciata aperta.\nbrando t| Quella la finisco dopo.`),
+  storto: C => D(C, `| Il tavolo storto. Una biglia ci metterebbe quattro secondi a cadere.\nbrando n| Tre e mezzo. L'ho misurato.`),
+  stufa: C => D(C, `| La minestra di prova. È senza sale. Ogni volta Brando dice che ce l'ha messo.`),
+  banco: C => D(C, `| Agnese, Rosa e Tommaso, in fila sul bancone. Agnese è umida: Brando l'ha lavata di nuovo.`),
+};
