@@ -502,3 +502,10 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Scontri rigiocati 40 volte in automatico per difficoltà: capo sempre vinto a Normale, 48% a Difficile.
 - Schermate guardate in verticale e in orizzontale.
 - Volti classici provvisori. Non provata su un telefono vero.
+
+## 0.116.0: tre schemi «Far dire» e un ospite in più
+
+- Tavolo dei rompicapi: trentasei schemi. La prova li risolve tutti e controlla che ogni argomento si possa aprire e che resti qualche domanda di margine.
+- «Venerdì da Brando»: otto ospiti, sette conversazioni a due nuove, provate con tutti i finali.
+- La suite della 0.115.0 aveva trovato un cartello senza testo, corretto prima dell'unione.
+- Non provata su un telefono vero.

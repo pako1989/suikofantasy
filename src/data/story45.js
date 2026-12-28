@@ -1,4 +1,4 @@
-// Venerdì da Brando: dialoghi, brindisi e finali. ATTENZIONE: contiene la fine di otto storie brevi, e viene dopo la storia principale.
+// Venerdì da Brando: dialoghi, brindisi e finali. ATTENZIONE: contiene la fine di nove storie brevi, e viene dopo la storia principale.
 // Una sera sola. A tavola c'è chi ha già la sua storia finita (OSPITI), e parla secondo l'ultimo finale visto (come()). Chi manca è una sedia vuota, senza dire di chi.
 // Prima si parla con tutti, poi si servono i piatti e Brando dice tre frasi (discorso.js): ognuna è di qualcuno, e gli torna indietro. Le parole di due ospiti insieme stanno in COPPIE45.
 import { S } from '../state.js';
@@ -9,12 +9,12 @@ import { discorso } from '../discorso.js';
 
 export const PALCHI45 = {};
 const palco = (C, id) => PALCHI45[id](C);
-export const OSPITI = { corvo: 'guado', selene: 'bugie', runa: 'orme', goran: 'fabbro', fosco: 'zuppa', latta: 'latta', ottavia: 'esame' }; const TUTTI = Object.keys(OSPITI).length; // chi, e la sua storia
+export const OSPITI = { corvo: 'guado', selene: 'bugie', runa: 'orme', goran: 'fabbro', fosco: 'zuppa', latta: 'latta', ottavia: 'esame', oreste: 'debito' }; const TUTTI = Object.keys(OSPITI).length; // chi, e la sua storia
 // L'ultimo finale visto. Chi aveva finito prima che si tenesse il conto ha solo l'elenco: vale il più lontano
 export const come = id => { const v = visti(), q = Object.keys(v.fini?.[id] || {}).map(Number); return v.ultimo?.[id] ?? (q.length ? Math.max(...q) : 0); };
 export const presenti = () => S.flags.tavolaVn || Object.keys(OSPITI).filter(k => finita(OSPITI[k]));
 export const sentito = k => !!S.flags.sentitiVn?.[k], pronti = () => presenti().every(sentito);
-const CONTO = ['zero', 'uno', 'due', 'tre', 'quattro', 'cinque', 'sei', 'sette'];
+const CONTO = ['zero', 'uno', 'due', 'tre', 'quattro', 'cinque', 'sei', 'sette', 'otto'];
 const f = k => come(OSPITI[k] || k);
 
 // ---------------------------------------------------------------- Prima di cena
@@ -27,10 +27,10 @@ export async function apertura(C) {
     nellaBu n| È una frana con la tovaglia.
     ${['| Nella ha smesso di essere in prova. Lo ha deciso sua madre, che è arrivata un venerdì, ha assaggiato la minestra, e si è messa il grembiule senza dire una parola.\n    nellaBu n| Oggi mia madre è a comprare il sale. Ne ha preso tanto. Dice che è per *lei*.', '| Il muro dei piatti rotti è alla terza colonna. Nella ha cominciato a rompere quelli brutti per primi.\n    nellaBu n| È una strategia.', '| Sotto le tacche dei piatti rotti c\'è un nome, scritto col gesso da una mano grande. Nella non l\'ha cancellato. Ha solo raddrizzato la prima O.\n    nellaBu n| Sono tornata per il gessetto. Che sia chiaro.\n    brando n| Chiarissimo.'][come('conti')]}
     @wait 400
-    nellaBu n| Sette sedie. Quanti hanno risposto?
+    nellaBu n| Otto sedie. Quanti hanno risposto?
     brando n| ${n === TUTTI ? 'Tutti.' : CONTO[n][0].toUpperCase() + CONTO[n].slice(1) + '.'}
     nellaBu ${n === TUTTI ? 's| Tutti *tutti*?' : `n| E ${vuote === 1 ? 'l\'altra' : `le altre ${CONTO[vuote]}`}?`}
-    brando ${n === TUTTI ? 't| Tutti. Ho riletto sette volte. Poi ho bruciato la minestra.' : 'n| Le lascio. Una sedia mangia poco.'}`);
+    brando ${n === TUTTI ? 't| Tutti. Ho riletto otto volte. Poi ho bruciato la minestra.' : 'n| Le lascio. Una sedia mangia poco.'}`);
   await C.fade(1, 600); await palco(C, 'arrivi'); C.sfx('door'); await C.fade(0, 900);
   for (const k of presenti()) await D(C, ARRIVA[k]);
   await D(C, `nellaBu n| La minestra vuole ancora un quarto d'ora.
@@ -69,6 +69,11 @@ const ARRIVA = {
     brando n| Hai detto il contrario.
     ottavia f| Come ipotesi.
     | Aspetta un secondo. Brando applaude. Lo fa sempre, con lei, e sempre come se fosse la prima volta.`,
+  oreste: `@sfx knock ; wait 300
+    oreste d| Permesso! Ser Oreste di Valdombra, per servirvi, e una signora che resta fuori per scelta sua!
+    | Alla finestra compare una testa grigia. Guarda la minestra. Poi, con più interesse, le tende.
+    brando n| La signora mangia?
+    oreste n| Ha già cominciato.`,
 };
 
 // ---------------------------------------------------------------- Quello che racconta ognuno, e quello che posa in tavola. Secondo il suo finale
@@ -80,6 +85,7 @@ export const PORTA = {
   fosco: () => [['fosco n| Un vasetto. Non annusarlo.\n| Troppo tardi.\nbrando a| Che *roba* è?!\nfosco n| Ruta. Serve in una zuppa. Una famiglia crede che ci vada il rosmarino, e io gliel\'ho lasciato credere.\nbrando n| E ti pesa?\nfosco t| La sera, prima di servire, assaggio dalla scodella di tutti. Dicono che sono goloso.\nfosco n| Tu puoi pensarlo. Ma a voce alta di\' «goloso».', 'fosco n| Una scodella.\nbrando n| Ne ho dodici.\nfosco n| Hai dodici piatti fondi. Questa è la quinta di un servizio da quattro. Me la fanno trovare al mio posto ogni lunedì.\nfosco t| Lunedì scorso non c\'era. L\'aveva presa il bambino, per il gatto. Mi hanno chiesto scusa in tre.\nfosco f| Non mi avevano mai chiesto scusa per una scodella. Me la sono fatta prestare per farvela vedere.', 'fosco n| Una finestra.\nbrando s| Hai portato una *finestra*?\nfosco n| Un pezzo. La maniglia. L\'hanno cambiata, perché chiudeva troppo bene.\n| La posa sulla tavola. È di ottone, consumata da una parte sola.\nfosco t| Ne sono entrati altri due. Una mangia in piedi. L\'altro ha chiesto se poteva lavare i piatti, e ha pianto lavandoli.\nfosco f| Zaira ci va la domenica. Bussa *alla porta*. Non l\'avevo mai vista farlo.'][f('fosco')], 'vasetto'],
   latta: () => [['latta n| UNA TAZZA È MIA. UNA TAZZA È SUA.\n| Le posa vicine. Gira i manici nella stessa direzione.\nbrando t| E la coperta?\nlatta n| LA PORTO SEMPRE. C\'È CORRENTE.\nbrando n| Stasera la stufa va a tutta, Latta.\nlatta n| LO SO. SULLA COPERTA LUI DICEVA: «CAPITA». LA TENGO PER QUANDO CAPITA.', 'latta n| UNA TAZZA È MIA. UNA TAZZA È SUA.\n| Dentro la seconda c\'è un cacciavite.\nbrando n| Quello è...\nlatta n| CORRETTO. LO CERCAVA OGNI MATTINA. ERA SEMPRE NELLA SUA MANO.\nlatta t| ADESSO È SEMPRE NELLA MIA. NON L\'HO ANCORA PERSO. CI STO PROVANDO.\nbrando s| A *perderlo*?\nlatta n| PER CERCARLO.', 'latta n| UNA TAZZA È MIA. UNA TAZZA È SUA.\n| Versa il caffelatte in tutte e due. Poi si volta verso Brando.\nlatta n| NE VUOI?\nbrando f| No, grazie. Ceno fra poco.\nlatta n| VA BENE. È LA FRASE CHE MI PIACE DIRE. LE RISPOSTE VANNO BENE TUTTE.'][f('latta')], 'tazze'],
   ottavia: () => [['ottavia n| Una torre.\n| È di legno, piccola, col bordo mangiato da un topo o da un pensiero.\nottavia n| Gioco a scacchi per lettera con una bambina di undici anni. Alla nona mossa mi lascia la torre scoperta. Crede che non me ne accorga.\nbrando n| E tu la prendi?\nottavia t| Lascio scoperta la mia. Sono otto mesi che nessuna delle due vince.\nottavia f| È la partita migliore della mia vita. Non posso pubblicarla.', 'ottavia n| Una banderuola. L\'ho raddrizzata per tre giorni, su un mulino. Poi me l\'hanno spedita.\nbrando n| È storta.\nottavia n| Era dritta. L\'hanno piegata loro, prima di spedirla: settantadue uomini. Dicono che dritta non la riconoscevano.\nbrando n| E segna il vento?\nottavia f| Segna quello dell\'anno scorso. È utilissima, se si vuole capire dove si è sbagliato.', 'ottavia n| Un compito in classe. Il mio.\n| In alto c\'è un voto. È in rosso, ed è scritto con la calligrafia di una bambina.\nbrando s| Insufficiente?\nottavia n| Il lunedì correggo io, il martedì correggono loro. Dicono che ho dimenticato di chiedere come si chiamavano.\nbrando n| E avevano ragione?\nottavia t| Tutti e trenta. È stata una giornata orribile.\nottavia f| Domenica non vedevo l\'ora che tornasse martedì.'][f('ottavia')], 'torre'],
+  oreste: () => [['oreste n| Un ramo di pero.\n| Ha undici gemme, e una è già aperta. Qualcuno ci ha legato intorno uno spago, con un nodo da arciere.\noreste n| Il giovedì siamo in quattro, sotto quell\'albero. La signora porta lo stufato. Berengario conta le frecce ad alta voce, e adesso il conto torna.\nbrando n| E il posto accanto?\noreste t| Lo spazzo ancora. Poi ci si siede chi arriva.\noreste f| Ieri un cane. Educatissimo.', 'oreste n| Un quaderno. Non l\'ho scritto io.\n| Ogni pagina ha una calligrafia diversa. Un fratello. Un\'amica. Uno che fischiava. Accanto a un nome c\'è il disegno di un paio di scarpe.\nbrando n| E tu che cosa fai?\noreste n| Reggo l\'inchiostro. E parlo del tempo.\noreste t| La gente dice: non mi ricordo più niente. Poi le si chiede se pioveva.\noreste f| Pioveva quasi sempre.', 'oreste n| Un battente. Di Valdombra.\n| È di ferro, a forma di mano, lucido per l\'uso.\noreste n| Ogni venerdì busso, e la signora apre, e mi dice: lei deve essere un amico di mio figlio.\nbrando n| Ogni *venerdì*?\noreste f| Le viene sempre meglio. L\'ultima volta ha aggiunto: e com\'è cresciuto!\noreste t| Oggi le ho detto che facevo tardi. Mi ha prestato il battente. Così, dice, mi ricordo di tornare.'][f('oreste')], 'pero'],
 };
 // Le frasi che Brando può dire a tavola. Quelle degli ospiti si imparano ascoltandoli; le sue ce le ha già, e si sente
 const SUE = {
@@ -95,10 +101,11 @@ const FRASE = {
   fosco: { t: '«Uno in più si trova sempre. Basta non chiudere bene.»', r: `| Fosco non dice niente. Si alza, va alla finestra, la socchiude di due dita, e torna a sedersi.\nnellaBu n| Entra freddo.\nfosco f| Sì. È lì per quello.` },
   latta: { t: '«Chiedete sempre: hai già cenato?»', r: `| L'automa posa la tazza. Gli occhi si accendono un po' di più.\nlatta n| QUATTRO COPIE. E ADESSO UNA QUI.\nlatta f| STO CONTANDO CHI ASCOLTAVA. TUTTI. È UN BUON POSTO DOVE METTERLA.` },
   ottavia: { t: '«Contateli prima. E contateli dopo.»', r: `| Ottavia posa il bicchiere. Poi fa una cosa che non ha mai fatto: aspetta un secondo, e l'applauso lo comincia lei.\nbrando s| È per me?\nottavia n| Era giusta. Non ho niente da aggiungere.\n| Sta zitta quasi un minuto. Qualcuno, preoccupato, le versa dell'acqua.` },
+  oreste: { t: '«È occupato? No. Prego.»', r: `| Ser Oreste si alza. Ci mette un po', per via del ginocchio. Si mette sull'attenti davanti a un oste col mestolo.\noreste t| Quarant'anni ho risposto l'altra cosa.\nbrando n| Lo so.\noreste f| Questa è più corta. E ci sta più gente.` },
 };
 export const frasi = () => ({ ...Object.fromEntries(['nella', ...presenti()].filter(sentito).map(k => [k, FRASE[k]])), ...SUE });
 
-// ---------------------------------------------------------------- Due ospiti insieme. Ventuno coppie, una volta sola
+// ---------------------------------------------------------------- Due ospiti insieme. Ventotto coppie, una volta sola
 export const COPPIE45 = {
   'corvo selene': `selene n| Nove anni fa ho comprato una mappa. Dodici corone. Ho camminato un giorno intero verso un ponte.\ncorvo n| E il ponte?\nselene n| Era un lago.\ncorvo n| ...Bello?\nselene c| Molto. È la cosa peggiore che posso dire di quella mappa.`,
   'corvo runa': `runa n| Hai girato la casa tre volte, prima di entrare.\ncorvo s| Non ho lasciato impronte.\nruna n| No. Hai lasciato i posti dove non volevi lasciarle.\n| Corvo ci pensa per tutta la sera. A un certo punto prende appunti.`,
@@ -120,11 +127,18 @@ export const COPPIE45 = {
   'ottavia runa': `runa n| Perché ti fermi, dopo che hai parlato?\nottavia s| Non mi fermo.\nruna n| Un secondo. Sempre. Lo fa anche Grigio, quando porta un osso. Aspetta che gli si dica «bravo».\n| Ottavia cerca un'obiezione. Ne trova tre, tutte deboli.\nruna f| Brava.\n| Ci vuole molto più di un secondo, prima che riesca a rispondere.`,
   'goran ottavia': `| Ottavia parla da undici minuti. Si è già fatta due obiezioni da sola, e le ha vinte tutte e due.\nottavia n| ...e quindi, per necessità, il ponte regge. Lei che cosa ne pensa?\ngoran n| No.\n| Lei rifà i conti sul tovagliolo. Una volta, due. Poi piega il tovagliolo e se lo mette in tasca.\nottavia n| Undici minuti li avrei voluti sapere prima.`,
   'fosco ottavia': `fosco n| Lei ha studiato i veleni?\nottavia n| Quarantadue. A memoria.\nfosco n| Quarantatré.\nottavia s| Qual è il quarantatreesimo?\n| Fosco guarda la pentola di Brando. Poi guarda lei. Non dice niente, da gran signore.`,
+  'corvo oreste': `corvo n| A Colle Ferro dovevo esserci. Avevo il raffreddore. Mi sono addormentato.\n| Oreste posa il cucchiaio. Lo guarda a lungo.\noreste n| Giovanotto. Quel giorno c'erano quattromila uomini svegli, e nessuno ha visto niente.\ncorvo t| Avrei dovuto...\noreste f| Dovrebbe mettersi una sciarpa.`,
+  'oreste selene': `selene n| Lei per quarant'anni ha dichiarato sempre la stessa cosa. Senza variazioni.\noreste n| Una. Il quinto anno ho detto «forse».\nselene n| E poi?\noreste n| Poi ho chiesto scusa e l'ho tolto.\n| Selene chiude il taccuino, che era aperto per abitudine.\nselene c| Il testimone più attendibile che abbia mai incontrato, e nel fascicolo c'era scritto «matto».`,
+  'oreste runa': `runa n| La tua cavalla dice che non sai fare i nodi.\noreste s| Lo dice *lei*?\nruna n| Ogni notte si slega, fa un giro, e si rilega. Così non ci resti male.\n| Oreste guarda la finestra. La finestra mastica.\noreste f| Anche lui non sapeva farli.`,
+  'goran oreste': `| Goran si toglie una cosa di tasca e la mette davanti a Oreste. È una lastrina di pietra. Liscia.\noreste s| Non c'è scritto niente.\ngoran n| No.\n| Ci pensa. Con Goran bisogna aspettare, e Oreste è molto bravo ad aspettare.\ngoran n| È per dopo. Tra molto.\noreste f| La voglio storta anch'io.`,
+  'fosco oreste': `fosco n| Le verdure le ha spinte sotto il pane.\noreste d| Calunnie!\nfosco n| Sono un professionista. So come si nasconde una cosa in un piatto.\n| Pausa. Oreste sposta il pane. Le carote sono in fila, sull'attenti.\noreste n| ...Aspettavano rinforzi.`,
+  'latta oreste': `latta n| IL TUO GINOCCHIO E IL MIO FANNO LA STESSA NOTA. UN FA.\noreste s| Il mio prevede la pioggia.\nlatta n| IL MIO LA TEME.\n| Si guardano le ginocchia. Poi si alzano e si siedono, tre volte, a tempo. È quasi musica.`,
+  'oreste ottavia': `ottavia n| Il suo amico invisibile, a scacchi, mi ha battuta quattro volte.\noreste n| Era imbattibile. Barava.\nottavia s| *Barava?* E lei non me l'ha detto?\noreste n| Signora, lei sosteneva che non esistesse.\n| Ottavia apre la bocca. Conta fino a tre. La richiude.\nottavia t| ...Che peccato. Avrei voluto la rivincita.`,
   'latta ottavia': `latta n| HO GIOCATO LA NOSTRA PARTITA DI SCACCHI MENTRE TI SEDEVI. TUTTE LE VERSIONI.\nottavia f| E chi vince?\nlatta n| IN QUASI TUTTE, IO. MA CE N'È UNA IN CUI RIDI. HO SCELTO QUELLA.\n| Ottavia si aggiusta gli occhiali. Ci mette molto, per occhiali così piccoli.\nottavia t| Allora muovi per primo, vigliacco.`,
 };
 const chiave = (a, b) => [a, b].sort().join(' ');
 export const coppiaPer = k => presenti().filter(j => j !== k && sentito(j)).map(j => chiave(j, k)).find(q => COPPIE45[q] && !S.flags.coppieVn?.[q]);
-const TACE = { corvo: 'corvo n| Tutto regolare. Lo dico io, quindi controllate.', selene: 'selene n| Ho riposato dodici minuti a occhi aperti. Vada pure.', runa: 'runa n| Grigio dice: quando si mangia?', goran: '| Goran annuisce. È una conversazione intera.', fosco: 'fosco n| La minestra. Io la guardo da qui. Lei lo sente.', latta: 'latta n| ASPETTO. SONO BRAVISSIMO.', ottavia: 'ottavia n| Ho una teoria sulla minestra. La dico dopo, così ho ragione a stomaco pieno.' };
+const TACE = { corvo: 'corvo n| Tutto regolare. Lo dico io, quindi controllate.', selene: 'selene n| Ho riposato dodici minuti a occhi aperti. Vada pure.', runa: 'runa n| Grigio dice: quando si mangia?', goran: '| Goran annuisce. È una conversazione intera.', fosco: 'fosco n| La minestra. Io la guardo da qui. Lei lo sente.', latta: 'latta n| ASPETTO. SONO BRAVISSIMO.', oreste: 'oreste n| Il ginocchio dice minestra entro un quarto d\'ora.', ottavia: 'ottavia n| Ho una teoria sulla minestra. La dico dopo, così ho ragione a stomaco pieno.' };
 // Chi è a tavola, quando gli si parla: prima la sua storia, poi quelle in due, poi una battuta
 export const parla = k => async C => {
   if (!sentito(k)) { await D(C, PORTA[k]()[0]); (S.flags.sentitiVn ||= {})[k] = 1; C.sfx('ok'); return; }
@@ -160,9 +174,9 @@ async function finale(C) {
     | Prende il gessetto. Sul muro, dall'altra parte rispetto ai piatti rotti, fa una colonna nuova. ${n === 1 ? 'Una tacca' : CONTO[n][0].toUpperCase() + CONTO[n].slice(1) + ' tacche'}, e poi lo spazio per ${TUTTI - n === 1 ? 'un\'altra' : `altre ${CONTO[TUTTI - n]}`}.
     nellaBu n| Venerdì prossimo?
     brando f| È sempre venerdì, qui. Basta apparecchiare.` : `| Nella conta le sedie. Le riconta. Va al muro, controlla le tacche, e torna.
-    nellaBu s| Sono otto.
-    brando n| Sette.
-    nellaBu n| Sette c'erano. Una l'ha messa lei. Adesso. L'ho vista.
+    nellaBu s| Sono nove.
+    brando n| Otto.
+    nellaBu n| Otto c'erano. Una l'ha messa lei. Adesso. L'ho vista.
     @wait 600
     brando t| Una volta me ne sono andato senza gridare. Da allora, ogni sera, ne metto una per chi non mi ha sentito.
     nellaBu n| E se non viene nessuno?

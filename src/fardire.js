@@ -2,7 +2,7 @@
 // q: { titolo, dice, chi: 'look di chi parla', meta: 'che cosa deve dire', pazienza, da: ['argomenti all\'inizio'], quasi: ['argomenti a cui basta arrivare'], sa: ['che cosa si è notato'], v: { id: { n: 'come si nomina', r: [{ dopo: 'argomento di prima', t: 'risposta', apre: ['argomenti nuovi'], fine: 1 }] } } }
 //   Vale la prima risposta il cui «dopo» è l'argomento appena toccato, altrimenti quella senza «dopo». Ogni domanda costa un po' di pazienza.
 // → { v: 0-2, passi: [id] }: 2 l'ha detto, 1 ci è arrivato vicino, 0 no (anche se lo si dice al posto suo). soluzione(q) dà la via più corta. Nelle prove decide auto.fardire(q), che restituisce la fila degli argomenti.
-import { ui, el, auto } from './ui.js';
+import { ui, el, auto, smetti } from './ui.js';
 import { Input } from './input.js';
 import { Audio } from './audio.js';
 import { portraitURL as ritratto } from './art/portraits.js';
@@ -23,13 +23,13 @@ export function fardire(q) {
     const disegna = () => {
       const resta = q.pazienza - fatti.length; $('.bocca').innerHTML = (prima ? `<small>${q.v[prima].n}</small>` : '') + bello(dice); $('.paz').innerHTML = `<span>Pazienza</span>${Array.from({ length: q.pazienza }, (_, i) => `<i class="${i < resta ? 'si' : ''}"></i>`).join('')}`; $('.paz').setAttribute('aria-label', `Pazienza rimasta: ${resta} su ${q.pazienza}`);
       $('.temi').replaceChildren(...aperti.map(id => { const b = el('button', 'tema' + (usati.has(id) ? ' usato' : '') + (id === prima ? ' ora' : ''), q.v[id].n); b.dataset.k = id; b.disabled = !!fine; b.onclick = () => chiedi(id); return b; }));
-      $('.ok').hidden = !fine; $('.tu').hidden = !!fine; $('.tu').textContent = vago ? 'Sicuro? Lo dici tu' : 'Dillo tu';
+      $('.ok').hidden = !fine; $('.tu').hidden = !!fine || !!q.smetti; $('.tu').textContent = vago ? 'Sicuro? Lo dici tu' : 'Dillo tu';
     };
     const chiedi = id => {
       if (fine) return; vago = false; const r = risposta(q, id, prima); fatti.push(id); usati.add(id); dice = r.t; for (const a of r.apre || []) if (!aperti.includes(a)) aperti.push(a); prima = id;
       if (r.fine) { fine = 2; Audio.sfx('bell'); d.classList.add('fatto'); } else if (fatti.length >= q.pazienza) { fine = 1; dice += `<em>${q.basta}</em>`; Audio.sfx('time'); } else Audio.sfx(r.apre?.length ? 'ok' : 'passo'); disegna();
     };
     $('.tu').onclick = () => { if (!vago) { vago = true; disegna(); return; } Audio.sfx('no'); chiudi({ v: 0, passi: fatti, detto: 1 }); }; $('.ok').onclick = () => chiudi(gioca(q, fatti));
-    Input.onOk = () => { const b = document.activeElement; if (d.contains(b)) b.click(); }; Input.onMenu = () => {}; disegna();
+    smetti($('.fondo'), q, () => chiudi(null)); Input.onOk = () => { const b = document.activeElement; if (d.contains(b)) b.click(); }; Input.onMenu = () => {}; disegna();
   });
 }
