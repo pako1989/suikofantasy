@@ -655,3 +655,10 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Persone e luoghi vengono da storie già presenti: i loro testi sono stati riletti prima di scrivere, e le mappe sono copie di quelle di allora con qualche arredo in più.
 - Scontri misurati, quaranta partite per misura, due volte: il primo è vinto all'80% circa a Normale e al 40% circa a Difficile, il capo al 70-80% e al 35-50%. Le vittorie oscillano di qualche punto da una misura all'altra.
 - Limite: niente prova su un telefono vero.
+
+## 0.135.0: «Un giorno in più»
+
+- Parte da una frase che nel capitolo 2 c'era già e che non era mai stata spiegata. Nessuna battuta esistente è cambiata.
+- Schermo nuovo, il fiuto: la prova controlla che ogni posto abbia una risposta sola e che ogni errore sia spiegato.
+- Si può cominciare solo dopo l'arrivo di una certa compagna e prima di un certo punto del capitolo: chi l'ha già superato non lo trova.
+- Limite: niente prova su un telefono vero.

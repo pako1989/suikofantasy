@@ -3,9 +3,11 @@
 //   cavalV (1x1) il cavalletto con la carta delle stelle
 //   cippoB (1x1) la pietra di confine, tonda, con una scritta che gira · pesaP (1x1) la bilancia da viaggio, sul suo tavolino · picconiB (2x1) la rastrelliera dei picconi · sugheroB (2x1) la bacheca della Rocca
 import { PROPS, FOOT, LIGHTS, mk } from './props.js';
+//   ciotolaFa (1x1) la scodella coperta, su una cassa
 //   quadroCh (1x1) l'asse con le chiavi · chiodoCh (1x1) una chiave appesa a un palo · portaCh (1x1) una porta in piedi da sola
 const chiave = (p, x, y, q) => { p.ell(x, y, 3, 3, q, { bulge: .8 }); p.ell(x, y, 1.2, 1.2, '#3a2c28'); p.rect(x - 1, y + 2.6, 2, 8, q, { bulge: .6 }); p.rect(x + 1, y + 7, 2.4, 1.6, q); p.rect(x + 1, y + 9.6, 2, 1.4, q); };
 Object.assign(PROPS, {
+  ciotolaFa: () => mk(38, 34, p => { p.rect(5, 16, 28, 16, '#7a5638', { bulge: .5, tex: .3 }); p.rect(5, 16, 28, 2.4, '#a07850', { bulge: .5 }); p.ell(19, 13, 13, 6, '#b0703c', { bulge: .8 }); p.ell(19, 9.6, 11.6, 6, '#f0e8d8', { bulge: .8 }); for (const x of [11, 17, 23]) p.rect(x, 6, 2, 9, '#b84a3c'); }),
   quadroCh: () => mk(52, 48, p => { for (const x of [7, 42]) p.rect(x, 26, 3.6, 20, '#4e3626', { bulge: .5 }); p.rect(3, 6, 46, 22, '#80593a', { bulge: .5, tex: .3 }); p.rect(3, 6, 46, 3, '#a07850', { bulge: .5 }); ['#c8ccd6', '#d8b45c', '#a8b0c0', '#6a6660', '#e8d8a0'].forEach((q, i) => chiave(p, 9 + i * 8.6, 13, q)); }),
   chiodoCh: () => mk(24, 46, p => { p.ell(12, 43, 7, 2.2, '#2a2630'); p.rect(10, 20, 4, 23, '#6a4c38', { bulge: .7, tex: .3 }); p.rect(2, 3, 20, 20, '#8a6242', { bulge: .4, tex: .2 }); p.rect(2, 3, 20, 2.4, '#b08a60', { bulge: .4 }); chiave(p, 11, 9, '#f0e0a8'); }),
   portaCh: () => mk(42, 66, p => { p.rect(3, 4, 36, 60, '#7a5638', { bulge: .5, tex: .3 }); p.rect(8, 9, 26, 55, '#4f6f9a', { bulge: .4, tex: .2 }); for (const y of [13, 38]) p.rect(12, y, 18, 20, '#3f5a80', { bulge: .3 }); p.ell(29.6, 36, 2.2, 2.2, '#e0b858', { bulge: .8 }); p.rect(3, 61, 36, 4, '#a08468', { bulge: .4 }); }),
@@ -20,4 +22,4 @@ Object.assign(PROPS, {
   sugheroB: () => mk(60, 58, p => { for (const x of [6, 50]) p.rect(x, 8, 4, 48, '#4e3626', { bulge: .5 }); p.rect(1, 4, 58, 34, '#6a4a34', { bulge: .4 }); p.rect(4, 7, 52, 28, '#b08454', { tex: .5 }); for (const [x, y, w, h, c] of [[7, 9, 13, 11, '#f4ead2'], [23, 11, 12, 13, '#e8dcc0'], [39, 9, 14, 10, '#d8e4ee'], [10, 23, 15, 9, '#e8dcc0'], [38, 22, 12, 11, '#f4ead2']]) { p.rect(x, y, w, h, c); for (let k = 3; k < h - 2; k += 3) p.rect(x + 2, y + k, w - 5, 1, '#8a7a6a'); p.ell(x + w / 2, y + 1, 1.300, 1.300, '#b8323a', { em: .2 }); } }),
 });
 Object.assign(LIGHTS, { chiattaP: [[1, .8, .45], 70, .6, 24] });
-Object.assign(FOOT, { quadroCh: [1, 1], chiodoCh: [1, 1], portaCh: [1, 1], catenaP: [1, 1], chiattaP: [4, 1], cavalV: [1, 1], cippoB: [1, 1], pesaP: [1, 1], picconiB: [2, 1], sugheroB: [2, 1], rompicapoB: [2, 1] });
+Object.assign(FOOT, { ciotolaFa: [1, 1], quadroCh: [1, 1], chiodoCh: [1, 1], portaCh: [1, 1], catenaP: [1, 1], chiattaP: [4, 1], cavalV: [1, 1], cippoB: [1, 1], pesaP: [1, 1], picconiB: [2, 1], sugheroB: [2, 1], rompicapoB: [2, 1] });

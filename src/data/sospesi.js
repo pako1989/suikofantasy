@@ -16,6 +16,16 @@ aren n| Con quello che ne restava.
 @wait 400
 nives f| Nonna Zita dice che di notte ha seguito il filo, e l'ha trovato lei. Senza, avrebbe preso l'altra strada.
 | Priore si lecca una zampa. Era il suo piano dall'inizio.`, poi: `| Priore dorme. Il filo rosso adesso è legato alla cassa, così la cassa non scappa.` },
+  { inc: 'farina', id: 'ferrFs', look: 'cuoco', map: 'rocca', x: 28.4, y: 19.6, dir: 'down', se: () => cap(3) && !cap(4), dia: 'Il mezzo sacco di farina è tornato al suo posto. Ferrando dice che i sacchi sono strani.',
+    txt: `| Ferrando pela rape accanto alla dispensa.
+aren n| La farina. Non abbiamo mai scoperto chi...
+cuoco n| No. È tornata.
+aren s| Da sola?
+cuoco n| I sacchi sono strani.
+| Una rapa. Due rape. Ferrando guarda la cascata un momento di troppo.
+cuoco n| Il lupo mi fissa.
+aren f| Fissa tutti.
+cuoco t| Me un po' di più.`, poi: `cuoco n| Rape anche domani. Non chiedetemi di dopodomani.` },
   { inc: 'visite', id: 'cavalloS', prop: 'cavalloEs', l: 'Guarda', seg: 1, map: 'rocca', x: 30.5, y: 22, se: () => F('consiglio1') && !cap(4), dia: 'Nives ha finito da sola il giro delle visite, di notte, lungo la strada. L\'ha accompagnata un cavallo.',
     txt: `| Un cavallo marrone, che non è legato a niente. Dalla sella pende un foglio con dei nomi, scritto da Gualtiero: «Da visitare». Sono tutti sbarrati, tranne l'ultimo.
 aren t| Il giro. L'avevamo lasciato a metà.

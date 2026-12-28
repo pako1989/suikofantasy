@@ -33,6 +33,7 @@ Consigliate all'autore, in quest'ordine; si parte dopo la storia breve in corso,
    - Una giornata facoltativa con un compagno nel capitolo 1 della storia principale: fatta nella 0.131.0.
    - Capitolo 2: fatto nella 0.132.0.
    - Capitolo 3: fatto nella 0.134.0.
+   - Un incarico facoltativo con un'altra compagna, nel capitolo 2: fatto nella 0.135.0.
    - Capitoli 4 e 5, con una versione di migliorie fra l'uno e l'altro.
 
 **Storia matura**: fatta nella 0.127.0.
@@ -40,6 +41,7 @@ Consigliate all'autore, in quest'ordine; si parte dopo la storia breve in corso,
 
 ## Fatto
 
+- 0.135.0: Un giorno in più, incarico facoltativo nel capitolo 2.
 - 0.134.0: Cose spaiate, capitolo 3 di 5.
 - 0.133.0: durata delle storie, «Scegli tu per me», tre rompicapi in più al tavolo.
 - 0.132.0: Cose spaiate, capitolo 2 di 5.
