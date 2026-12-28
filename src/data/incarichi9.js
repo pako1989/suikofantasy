@@ -79,7 +79,7 @@ const mina = affida('chiavi', `| Un'asse con cinque chiodi. A ogni chiodo è app
   () => `fabbro n| Guarda le mani, non le facce. Uno che porta vassoi. Uno che perde le cose. Una che conta tutto due volte.`, () => date() === 3, fine5, C => D(C, F('k_muro') ? `| Un'asse con cinque chiodi vuoti. Mina ci ha già appeso una lima, un grembiule e un cipollotto di Ada.` : `| Un'asse con cinque chiodi vuoti.\nfabbro n| Non buttarla. Mi servirà per le prossime.`));
 VESTI.push((m, W) => {
   if (m !== 'rocca' || S.storia || !F('cap5')) return; const st = W.stage; if (!aperto5() && !stato('chiavi')) return;
-  const p = st.prop('quadroCh') || st.addProp('quadroCh', 14, 18, { id: 'quadroCh' }); p.act = { l: 'Guarda', run: aperto5() ? mina : C => D(C, `| Un'asse con cinque chiodi.`) }; p.segno = aperto5() && (!stato('chiavi') || corso('chiavi') && date() === 3) ? 1 : 0;
+  const p = st.prop('quadroCh') || st.addProp('quadroCh', 12.2, 15.8, { id: 'quadroCh' }); p.act = { l: 'Guarda', run: aperto5() ? mina : C => D(C, `| Un'asse con cinque chiodi.`) }; p.segno = aperto5() && (!stato('chiavi') || corso('chiavi') && date() === 3) ? 1 : 0;
   if (F('k_muro') && !st.prop('chiodoCh')) st.addProp('chiodoCh', 19.7, 26.4, { id: 'chiodoCh' }).act = { l: 'Guarda', run: C => D(C, `| Un chiodo, una chiave corta. Il dente di mezzo è più basso degli altri. Qualcuno passando l'ha lucidata.`) };
 });
 
