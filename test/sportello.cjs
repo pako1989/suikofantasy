@@ -1,0 +1,27 @@
+// Prova dello sportello (src/sportello.js e CLIENTI in src/data/story55.js): le risposte lasciano una scheda sola, nessuna domanda basta da sola, chi sbaglia sa perché, e lo schermo si usa davvero.
+// Uso: python3 -m http.server 8123 & node test/sportello.cjs [cartella per le foto]
+const { chromium } = require('playwright');
+(async () => {
+  const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), foto = process.argv[2], err = [];
+  await Promise.all([['verticale', 412, 860], ['orizzontale', 860, 390], ['stretto', 360, 640]].map(async ([n, w, h]) => {
+    const p = await b.newPage({ viewport: { width: w, height: h } }); p.on('pageerror', e => err.push(n + ' ' + e.message)); await p.goto('http://localhost:8123/#prova'); await p.waitForFunction('window.ok', null, { timeout: 60000 }); await p.waitForFunction(() => !document.querySelector('#carica'), null, { timeout: 30000 }).catch(() => {});
+    if (n === 'verticale') err.push(...await p.evaluate(async () => {
+      const { CLIENTI } = await import('/src/data/story55.js'), { bastano, restano, smentita } = await import('/src/sportello.js'), o = [];
+      for (const k in CLIENTI) { const q = CLIENTI[k], K = Object.keys(q.schede), B = bastano(q), tutte = restano(q, [...q.domande.keys()]); if (tutte.join() !== q.giusta) o.push(`${k}: restano ${tutte}`); if (!B.length || B[0].length !== q.par || q.par < 2) o.push(`${k}: bastano ${JSON.stringify(B)}`); if (K.length !== 8) o.push(`${k}: ${K.length} schede`);
+        for (const [i, d] of q.domande.entries()) { for (const x of d.si) if (!q.schede[x]) o.push(`${k}: scheda ${x}`); if (d.si.length === 8 || !d.no || !d.r) o.push(`${k}: domanda inutile ${i}`); } for (const x of K) if (x !== q.giusta && smentita(q, x, []) === undefined) o.push(`${k}: niente smentisce ${x}`); const tt = K.map(x => q.schede[x].t.length); if (tt.some(x => x !== 3)) o.push(`${k}: tratti`); }
+      return o;
+    }));
+    const misura = async t => { const f = await p.evaluate(() => { const d = document.querySelector('#sportello'), o = [], q = d.getBoundingClientRect(); if (q.left < 0 || q.right > innerWidth + 1 || q.top < 0 || q.bottom > innerHeight + 1) o.push('riquadro fuori dallo schermo'); if (d.scrollHeight > d.clientHeight + 1) o.push('si deve scorrere: ' + (d.scrollHeight - d.clientHeight)); for (const e of d.querySelectorAll('button')) { const r = e.getBoundingClientRect(); if (!r.width) o.push('largo zero'); if (r.right > q.right + 1 || r.bottom > q.bottom + 1 || e.scrollWidth > e.clientWidth + 1) o.push('esce: ' + e.textContent); if (r.height < 44) o.push('basso: ' + e.textContent); } const i = d.querySelector('img'); if (!i.naturalWidth) o.push('volto mancante'); return o; }); for (const x of f) err.push(`${n} ${t}: ${x}`); if (foto) await p.screenshot({ path: `${foto}/sportello_${n}_${t}.png` }); };
+    const testo = s => p.$eval('#sportello ' + s, e => e.textContent), scheda = k => p.click(`#sportello .scheda[data-k="${k}"]`);
+    for (const [k, errori] of [['achille', 0], ['livio', 1], ['rosso', 2]]) {
+      const q = await p.evaluate(async k => { window.G.auto.on = false; const { sportello, bastano } = await import('/src/sportello.js'), { CLIENTI } = await import('/src/data/story55.js'), q = CLIENTI[k]; window.esito = null; window.okPrima = window.G.Input.onOk; sportello(q).then(r => { window.esito = r; }); return { giusta: q.giusta, tutte: Object.keys(q.schede), basta: bastano(q)[0] }; }, k);
+      await p.waitForFunction(() => document.querySelector('#sportello img')?.naturalWidth, null, { timeout: 8000 }).catch(() => {}); await misura(k); if (!await p.$eval('#sportello .ok', e => e.disabled)) err.push(n + ': si risponde con otto schede');
+      const lascia = async x => { for (const y of q.tutte) { const g = await p.$eval(`#sportello .scheda[data-k="${y}"]`, e => e.classList.contains('giu')); if (y === x && g) await scheda(y); } for (const y of q.tutte) if (y !== x && !await p.$eval(`#sportello .scheda[data-k="${y}"]`, e => e.classList.contains('giu'))) await scheda(y); };
+      for (const i of q.basta) { await p.click(`#sportello .dom[data-i="${i}"]`); if (!/«/.test(await testo('.dice'))) err.push(`${n} ${k}: non risponde`); }
+      const altre = q.tutte.filter(x => x !== q.giusta); for (let e = 0; e < errori; e++) { await lascia(altre[e]); await p.click('#sportello .ok'); if (await p.$('#sportello.fatto') || !(await testo('.dice em').catch(() => ''))) err.push(`${n} ${k}: errore non spiegato`); await misura(`${k}-errore${e}`); }
+      await lascia(q.giusta); await scheda(q.giusta); if (await p.$eval(`#sportello .scheda[data-k="${q.giusta}"]`, e => e.classList.contains('giu'))) err.push(n + ': si abbassa anche l\'ultima'); await p.click('#sportello .ok'); if (!await p.$('#sportello.fatto')) err.push(`${n} ${k}: non finisce`); await misura(k + '-fatto'); await p.click('#sportello .ok'); await p.waitForFunction(() => window.esito, null, { timeout: 4000 }).catch(() => {});
+      const r = await p.evaluate(() => [window.esito?.v, window.esito?.errori, !!document.querySelector('#sportello'), window.G.Input.onOk === window.okPrima]); if (r.join() !== `${2 - errori},${errori},false,true`) err.push(`${n} ${k}: ${r}`);
+    }
+  }));
+  console.log(err.length ? 'PROBLEMI\n' + [...new Set(err)].join('\n') : 'Nessun problema'); await b.close(); process.exit(err.length ? 1 : 0);
+})();

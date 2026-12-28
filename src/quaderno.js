@@ -13,6 +13,7 @@ import { COSE48, tappaDb, vistoDb } from './data/story48.js';
 import { COSE49, FORME, giornoSk, vistoSk } from './data/story49.js';
 import { MEZZE, STRISCE53, trovato, fattaDl, intera53 } from './data/story53.js';
 import { COSE54, visto as vistoNs } from './data/story54.js';
+import { COSE55, CLIENTI, visto as vistoUf, luci as luciUf } from './data/story55.js';
 import { CASE52, ORDINE52, SCRICCHIOLII, messi, fatta } from './data/story52.js';
 import { COSE51, TITOLI51, DARIO51, giornoEs, vistoEs, saEs } from './data/story51.js';
 import { COSE50, REGOLE50, TUTTI50, attoFl, vistoFl, vivo, sai } from './data/story50.js';
@@ -152,6 +153,12 @@ const PAGINE = {
   spai1(carta) {
     const visti = S.flags.vistiCs || {}, chiaro = t => t.split('\n')[0].replace(/^\| /, '').replace(/\*/g, '');
     for (const k of ORDINE52) { const q = CASE52[k], m = messi(k), V = Object.keys(visti[k] || {}), n = S.flags.rumoriCs?.[k] || 0; carta(`Da ${q.nome}${fatta(k) ? ': fatto' : ''}`, `<p>${Object.entries(q.cose).map(([c, o]) => `<b>${esc(o.n[0].toUpperCase() + o.n.slice(1))}</b>: ${m[c] ? 'posa qui: ' + esc(q.posti[m[c]].l) : 'ancora in tasca'}.`).join('<br>')}</p>${V.length ? V.map(p => `<p><b>${esc(q.posti[p].l[0].toUpperCase() + q.posti[p].l.slice(1))}</b><br>${esc(chiaro(q.posti[p].t))}</p>`).join('') : ''}${n ? `<p><i>Scricchiolii: ${n} su ${SCRICCHIOLII}.</i></p>` : ''}`); }
+  },
+  spai4(carta) {
+    const N = { quadro: 'Trenta lampadine. Ogni volta che si trova qualcosa, se ne spegne una.', guanti: 'Due guanti bianchi. Uno, prima o poi, si perde.', tavola: 'Una tavola per due. Alle otto si chiude, qualunque cosa succeda.', spago: 'I fiocchi hanno un\'orecchia sola. L\'altra è di chi lo apre.', lampada: 'La lampada è un\'ecolite. Se la si usa, dimentica. Bisognerebbe chiedere.', non: 'Il cassetto più vecchio: «Non che ti importi». Manca la risposta.' }, E = ['Ci siamo arrivati, con il giro lungo', 'Trovato', 'Trovato al primo colpo'], z = S.flags.sportUf || {}, L = Object.keys(COSE55).filter(vistoUf), C = Object.keys(CLIENTI).filter(k => k in z);
+    if (C.length) carta('Allo sportello', C.map(k => { const q = CLIENTI[k]; return `<p><b>${esc(q.titolo)}</b><br>Mancava: ${esc(q.schede[q.giusta].n.toLowerCase())}. ${E[z[k]]}.</p>`; }).join(''));
+    if (L.length) carta('L\'ufficio', `<p>${L.map(k => esc(N[k])).join('<br>')}</p>`);
+    if (C.length) carta('Il pannello', `<p>Luci accese: ${luciUf()} su trenta.</p>`); else carta('La supplente', '<p>Numero dodici. Una visiera verde, il tè in una scarpa, e una scheda con un errore di trentatré anni.</p>');
   },
   spai3(carta) {
     const T = ['Il Mercato delle Nuvole', 'I Sei Pini', 'L\'Ancora Asciutta', 'Treluci'], N = { banco: 'Trentanove chiodi pagati, uno restituito. Un sette con la coda.', ormeggio: 'Una nave fatta con due barche. In coda, un peso tondo.', pallone: 'Una donna con gli occhiali cerca uno che racconta fandonie.', elenco: '«Causa: il vento.»', cima: 'Ieri qualcuno si è appeso allo stesso ramo.', fuoco: 'Quattro posti nella neve, e un quinto lasciato vuoto.', sedia: 'Un bicchiere pieno fino all\'orlo, davanti a una sedia vuota.', lettera: 'Una lettera tornata indietro undici volte.', registro: 'Una riga ogni giovedì. Il conto è ancora aperto.', cantina: 'Una forma per anno. «Per la nave che è tornata indietro.»', libri: 'Ogni febbraio, una cassa di libri senza mittente.', lapide: 'Navi di gesso, tutte girate dalla stessa parte.' }; let n = 0;
