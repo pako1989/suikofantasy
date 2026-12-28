@@ -51,6 +51,7 @@ export const GUIDE = {
   debito: [['Guarda la cavalla', ['bivioDb', 'pastoraDb']], ['Guarda la capanna', ['capannaDb', 'bereDb']], ['Guarda la cucina', ['casaDb', 'egidiaDb']]],
   spai1: [['Rimetti a posto la refurtiva', () => primo([['ada', 6, 13], ['ugo', 44, 15], ['mina', 6.4, 27]].map(([k, x, y]) => [() => !S.flags.fatteCs?.[k], x, y]), 'ponteCs')], ['Torna da Brando', ['ponteCs', 'brando']]],
   spai2: [['Porta le strisce a Gemma', ['postaQuaDl', 'gemmaDl']], ['Porta il pane', () => !S.flags.panDl?.irmaDl ? ['daDl', 'irmaDl'] : !S.flags.panDl?.ninoDl ? ['daDl', 'ninoDl'] : ['postaDaDl', 'otmarDl']], ['Torna allo sportello', ['postaDaDl', 'grataDl']]],
+  spai5: [['Quando vuoi, di\' a Zaira', ['locPa', 'zaira']], ['Quando vuoi, parla con il capitano', ['locPa', 'dragan']], ['Genoveffa è arrivata', ['locPa', 'genoLt']]],
   spai4: [['Quando vuoi, di\' all\'impiegata', ['salaUf', 'doraUf']], ['Bussa alla grata', ['salaUf', 'grata']]],
   spai3: [['Quando sei pronto, torna da Marfa', ['treNs', 'marfa']]],
   ese1: [['Guardati intorno a Ponteluce', ['cenereEs', 'rientro51']], ['Segui la pista nel bosco', ['boscoEs', 'rientro51']], ['Guarda la cascata prima', ['cascataEs', 'rientro51']]],

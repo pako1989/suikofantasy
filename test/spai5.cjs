@@ -1,0 +1,40 @@
+// Prova di «Cose spaiate», capitolo 5: sei partite fino ai tre finali, nei due mondi, le sere raccontate bene e male, Quaderno, testi e riferimenti.
+// Uso: python3 -m http.server 8123 & node test/spai5.cjs [vere [0|1|2] [giro]]   («vere» combatte davvero gli scontri, senza animazioni)
+const { chromium } = require('playwright');
+(async () => {
+  const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), p = await b.newPage({ viewport: { width: 412, height: 860 } });
+  let bad = 0; p.on('pageerror', e => { bad++; console.log('ERRORE', e.stack); }); p.on('console', m => { if (m.type() === 'error') { bad++; console.log('ERRORE', m.text()); } });
+  await p.goto('http://localhost:8123/#prova'); await p.waitForFunction('window.ok', null, { timeout: 25000 });
+  const out = await p.evaluate(async ([vere, diff, solo]) => {
+    const { mira } = await import('/test/mira.js'), { g, S, auto, STORY, T } = window.G, W = g.world, st = await import('/src/state.js'), { inizio, finita, finiVisti } = await import('/src/data/storie.js'), { FIGHTS, ITEMS } = await import('/src/data/chars.js'), { LOOKS } = await import('/src/data/looks.js'), { TRACKS } = await import('/src/data/music.js'), { MAPS } = await import('/src/data/maps.js'), { ENVS } = await import('/src/data/envs.js'), R = await import('/src/data/story56.js'), { quaderno } = await import('/src/quaderno.js');
+    const err = new Set(), res = [], OK = 'nfratsdcg'; for (const [k, m] of Object.entries(MAPS)) if (/Pa$/.test(k)) { if (!ENVS[m.env]) err.add('atmosfera ' + k); if (m.music && !TRACKS[m.music]) err.add('musica ' + k); for (const c of m.chests || []) if (!ITEMS[c[3]]) err.add('forziere ' + c[3]); }
+    auto.on = true; auto.err = e => err.add('scena: ' + e.stack.split('\n').slice(0, 4).join(' ')); let fine = 0, parole = 0, scontri = []; auto.end = () => { fine++; };
+    auto.log = (n, t) => { if (n === 'SPOSTATO') { err.add('spostato ' + t); return; } parole += String(t).split(/\s+/).length; if (/undefined|NaN|\[object/.test(n + t)) err.add('testo: ' + t); };
+    const vb = g.battle.bind(g); g.battle = async (id, o) => { if (!FIGHTS[id]) err.add('scontro ' + id); const r = vere ? await vb(id, o) : 'win'; scontri.push(id + (vere ? `(${r || ''} ${S.party.map(k => k.slice(0, 2) + S.roster[k].lv + ':' + Math.round(S.roster[k].pv / st.stats(k).pv * 100)).join('/')})` : '')); return r; };
+    const add = W.add.bind(W); W.add = n => { if (!n.cre && !n.spr && !LOOKS[n.look]) err.add('comparsa ' + n.look); return add(n); };
+    const passa = (x, y, r = 1) => { const q = 12, h = W.hero, V = [[1, 0], [-1, 0], [0, 1], [0, -1]], s = [Math.round(h.x / q), Math.round(h.y / q)], L = [s], vis = new Set([s.join()]); while (L.length) { const [i, j] = L.shift(); if (Math.hypot(i * q / T - x - .5, j * q / T - y - .5) <= r) return true; for (const [a, c] of V) { const k = [i + a, j + c]; if (!vis.has(k.join()) && W.free(k[0] * q, k[1] * q, h)) { vis.add(k.join()); L.push(k); } } } return false; };
+    const vai = (n, x, y, r) => { if (!passa(x, y, r)) err.add(`non si arriva a ${n} in ${W.map}`); };
+    const parla = async (id, volte = 1) => { const e = W.ents.find(q => (q.id === id || q.look === id) && q.talk); if (!e) { err.add(`manca ${id} in ${W.map}`); return; } vai('persona ' + id, e.x / T - .5, e.y / T - .5, 2); if (!mira(W, e)) err.add(`Azione non prende ${id} in ${W.map}`); for (let i = 0; i < volte; i++) await W.run(e.talk); };
+    const usa = async (id, r = 2.8) => { const e = W.stage.prop(id); if (!e?.act) { err.add('niente da toccare: ' + id + ' in ' + W.map); return; } vai(id, e.x / T - .5, e.y / T - .3, r); if (!mira(W, e)) err.add(`Azione non prende ${id} in ${W.map}`); await W.run(e.act.run); };
+    const pagina = () => { const m = document.createElement('div'); quaderno(m); if (/undefined|NaN/.test(m.textContent)) err.add('quaderno: ' + m.textContent.slice(0, 200)); return m.textContent; };
+    for (const k in R.COSE56) if (!R.GIA[k]) err.add('niente da rileggere: ' + k);
+    const G = [{ m: 'venti', err: 0, fine: 2 }, { m: 'silenzio', gira: 1, err: 0, fine: 2 }, { m: 'venti', salta: 1, err: 4, fine: 0 }, { m: 'silenzio', err: 1, fine: 1 }, { m: 'silenzio', salta: 1, err: 3, fine: 0 }, { m: 'venti', gira: 1, err: 2, fine: 1 }], { scrivi, visti } = await import('/src/data/finali.js'), chi = { 0: 'zaira', 1: 'dragan', 2: 'genoLt' };
+    for (const vario of solo < 0 ? [0, 1, 2, 3, 4, 5] : [solo]) {
+      const v = G[vario]; let ora = 1, opzioni = 0; fine = parole = 0; scontri = []; localStorage.setItem('suikofantasy.auto', 'intatto'); scrivi({ ...visti(), f: { [v.m]: 1 }, spaiate: vario % 2 ? { c1: 0, c2: vario % 3, c3: vario % 3, c4: 2 } : undefined });
+      auto.appaia = () => v.err;
+      auto.pick = (q, l) => /difficolt/.test(q || '') ? diff : /Una busta azzurra/.test(q || '') ? (opzioni = l.length, v.fine) : ora;
+      const casa = n => { if (W.map !== 'locPa') err.add(`${n}: ${W.map}`); if (!W.free(W.hero.x, W.hero.y, W.hero)) err.add('arrivo ostruito ' + n); if (S.party.join() !== 'teoPa' || Object.keys(S.roster).join() !== 'teoPa') err.add(`gruppo ${n}: ${S.party}`); pagina(); };
+      const gente = async () => { for (const id of ['brando', 'vera', 'doraX', 'latta', 'bice', 'nives', 'sinPa']) if (W.ents.some(e => e.id === id && e.talk)) await parla(id, 2); };
+      const luci = (n, k) => { if (R.luci() !== n) err.add(`luci ${R.luci()} invece di ${n}`); if (W.stage.prop('quadro')?.k !== k) err.add('pannello ' + W.stage.prop('quadro')?.k); };
+      await inizio(g, 'spai5'); casa('mattina'); luci(9, 'quadroPa1'); await gente(); await parla('zaira'); if (scontri.length) err.add('troppo presto');
+      for (const a of [0, 1]) { let L = R.visteDi(a); if (v.gira) L = [...L].reverse(); if (v.salta) L = L.slice(0, a ? 2 : 3); for (const k of L) { await usa(k); await usa(k); } ora = 1; await parla(chi[a]); if (R.atto() !== a) err.add('avanti senza volerlo'); ora = 0; await parla(chi[a]); if (R.atto() !== a + 1) err.add(`atto ${R.atto()}`); casa('dopo ' + a); luci(a ? 23 : 16, a ? 'quadroPa3' : 'quadroPa2'); await gente(); for (const k in R.COSE56) if (R.COSE56[k].a <= a) await usa(k); }
+      ora = 1; await parla('genoLt'); if (fine) err.add('fine senza volerlo'); ora = 0; await parla('genoLt');
+      if (scontri.length !== 2) err.add('scontri ' + scontri); if (R.ferme() !== v.err <= 2) err.add('luci ferme'); if (opzioni !== (v.err <= 2 ? 3 : 2)) err.add('scelte finali ' + opzioni); if (R.luci() !== 30) err.add('non sono trenta');
+      if (fine !== 1) err.add('fine ' + fine); if (!finita('spai5') || !finiVisti('spai5')[v.fine]) err.add('non segna la fine'); if (visti().spaiate?.c5 !== v.fine || visti().spaiate.mondo !== v.m || (vario % 2 && visti().spaiate.c4 !== 2)) err.add('non ricorda il capitolo'); if (localStorage.getItem('suikofantasy.auto') !== 'intatto') err.add('ha toccato il salvataggio del gioco'); if (!st.peek('spai5.auto')) err.add('nessun salvataggio della storia');
+      if (!/Sere di latta/i.test(pagina())) err.add('il Quaderno non ha le sere'); res.push(`${vario}: ${parole} parole, ${v.m}, scontri ${scontri.join(' ')}`);
+    }
+    for (const f of ['story56', 'scene56', 'chars56']) { const t = await (await fetch(`/src/data/${f}.js`)).text(); for (const m of t.matchAll(/(?:^\s*|`|'|\\n)([a-zA-Z]\w*) (\w)\| /gm)) { if (!OK.includes(m[2])) err.add(`${f}: espressione ${m[1]} ${m[2]}`); if (!LOOKS[m[1]]) err.add(`${f}: parla ${m[1]}`); if (/^latta(Uf)?$/.test(m[1]) && /[a-zà-ù]{3}/.test(t.slice(m.index + m[0].length).split(/\n|\\n|`|\$|'\)/)[0])) err.add(`${f}: Latta parla in minuscolo`); } for (const m of t.matchAll(/music\('(\w+)/g)) if (!TRACKS[m[1]]) err.add(`${f}: musica ${m[1]}`); if (/—/.test(t)) err.add(`${f}: lineetta`); }
+    return { res, err: [...err] };
+  }, [process.argv[2] === 'vere', +(process.argv[3] ?? 1), +(process.argv[4] ?? -1)]).catch(e => ({ res: [], err: [e.stack] }));
+  console.log(out.res.join('\n')); console.log(out.err.length ? 'PROBLEMI\n' + out.err.join('\n') : 'Nessun problema'); await b.close(); process.exit(bad || out.err.length ? 1 : 0);
+})();

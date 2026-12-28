@@ -679,3 +679,12 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Controllato in orizzontale, in tutte le storie, che chi parla sia nello schermo: corretta un'inquadratura in «Rotta Malanotte», rimasta lontana dall'equipaggio dopo uno scontro. Le altre segnalazioni sono voci da lontano, volute, o dipendono da dove la prova mette chi guida.
 - Un posto in più a «Venerdì da Brando», con otto conversazioni a due. Provata con ogni finale della storia breve da cui viene.
 - Limite: niente prova su un telefono vero.
+
+## 0.138.0: Cose spaiate, capitolo 5
+
+- Il seguito in cinque capitoli è finito. Il quinto riunisce tutti in un posto solo, in tre momenti, con tre finali; il terzo si apre solo a chi ha messo insieme bene le sere.
+- Schermo nuovo: la stessa sera raccontata da due persone. La prova controlla che ci sia un modo solo di metterle insieme, che ogni errore sia spiegato e che un ricordo in più non sia di nessuno. Uno dei tre schemi aveva due soluzioni: corretto prima di uscire.
+- Prova della storia: sei partite, nei due mondi, fino ai tre finali, con e senza le scelte dei capitoli prima; anche con gli scontri combattuti davvero, a ogni difficoltà.
+- Capo misurato e reso più abbordabile: alla prima misura a Normale si vinceva una volta su venti. Le misure sono di 40 partite, quindi con qualche punto di oscillazione.
+- Diciotto volti anime mandati dall'autore.
+- Limite: niente prova su un telefono vero.
