@@ -23,7 +23,7 @@ Object.assign(ENEMIES, {
 });
 Object.assign(FIGHTS, {
   cercaSl: { arena: 'sentieroSl', noflee: 1, lieve: .82, foes: [['cercaSl', 5, 2], ['cercaSl', 5, 4]] },
-  orlacSl: { lieve: .84, clemente: .89, arena: 'piazzaSl', noflee: 1, music: 'boss', foes: [['orlacSl', 6, 3], ['cercaSl', 5, 1], ['cercaSl', 5, 5]], fasi: [
+  orlacSl: { lieve: .84, clemente: .93, arena: 'piazzaSl', noflee: 1, music: 'boss', foes: [['orlacSl', 6, 3], ['cercaSl', 5, 1], ['cercaSl', 5, 5]], fasi: [
     { at: .66, sfx: 'quake', dice: [['orlacSl', 'Un\'inquisitrice che protegge un disertore. Quanto mi daranno per lei?'], ['seleneSl', 'In triplice copia.']] },
     { at: .33, sfx: 'smash', dice: [['orlacSl', 'Mentite tutti! Tutto il paese!'], ['nandoSl', 'Sì. Ma con affetto.']] }] },
 });

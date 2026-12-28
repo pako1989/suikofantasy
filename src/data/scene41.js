@@ -26,11 +26,11 @@ Object.assign(PALCHI41, {
   scende: pal({ map: 'pietraSl', env: 'grigio', x: 18, y: 16.4, dir: 'right', cam: [18.2, 16.6], cast: [...FILA, ['orlacSl', 20.6, 16.2, 'left'], ['nandoSl', 19.4, 18, 'up']] }),
   dopo: pal({ map: 'pietraSl', env: 'mattina', x: 18, y: 16.4, dir: 'right', cam: [18.2, 16.6], cast: [...FILA, ['orlacSl', 21, 15.6, 'left'], ['nandoSl', 19.8, 17.4, 'left']] }),
   casa: pal({ map: 'pietraSl', env: 'mattina', x: 18, y: 16.4, dir: 'right', cam: [18.2, 16.6], cast: [...FILA, ['nandoSl', 19.8, 17.4, 'left']] }),
-  giovedi: pal({ map: 'cucinaSl', env: 'internoN', x: 4.6, y: 6.4, dir: 'right', cam: [8.4, 9], cast: TAVOLA }),
-  tavola: pal({ map: 'cucinaSl', env: 'internoN', x: 4.6, y: 6.4, dir: 'right', cam: [8.4, 9], cast: [...TAVOLA, ['nandoSl', 8.4, 6.4, 'right']] }),
-  giovedi2: pal({ map: 'cucinaSl', env: 'internoN', x: 4.6, y: 6.4, dir: 'right', cam: [8.4, 9], cast: TAVOLA, prima: Z => { Z.W.hero.hidden = true; } }),
+  giovedi: pal({ map: 'cucinaSl', env: 'internoN', x: 5.8, y: 6.6, dir: 'right', cam: [8.4, 9], cast: TAVOLA }),
+  tavola: pal({ map: 'cucinaSl', env: 'internoN', x: 5.8, y: 6.6, dir: 'right', cam: [8.4, 9], cast: [...TAVOLA, ['nandoSl', 8.4, 6.4, 'right']] }),
+  giovedi2: pal({ map: 'cucinaSl', env: 'internoN', x: 5.8, y: 6.6, dir: 'right', cam: [8.4, 9], cast: TAVOLA, prima: Z => { Z.W.hero.hidden = true; } }),
   addio: pal({ map: 'pietraSl', env: 'alba', x: 19.8, y: 17.6, dir: 'left', cam: [18.2, 16.6], cast: [['filoSl', 16.4, 16.4, 'right'], ['nandoSl', 18.2, 16.6, 'left']] }),
-  posta: pal({ map: 'cucinaSl', env: 'interno', x: 4.6, y: 6.4, dir: 'right', cam: [8.4, 9], cast: TAVOLA, prima: Z => { Z.W.hero.hidden = true; } }),
+  posta: pal({ map: 'cucinaSl', env: 'interno', x: 5.8, y: 6.6, dir: 'right', cam: [8.4, 9], cast: TAVOLA, prima: Z => { Z.W.hero.hidden = true; } }),
 });
 const LIBERO = ['pietraSl', 18, 17, 'down'];
 const scena = (run, dopo) => async C => {
