@@ -44,8 +44,7 @@ STORY.dress = (m, W) => {
     const n = tappaDb(), P = (id, l, t) => { const p = W.stage.prop(id); if (p) p.act = { l, run: typeof t === 'string' ? C => D(C, t) : t }; }; S.obj = OBIETTIVI48[n];
     for (const k in COSE48[n]) if (k !== 'zoccoli') P(k, k === 'collina' ? 'Esci' : COSE48[n][k][0], guarda(k));
     if (!n) { P('tomba48', 'Guarda', `| La lapide. Non è più liscia.
-      oresteDb n| Ti hanno portato un cavallo, Leandro. Vero. Mangia. Credevo che l'avresti voluto sapere.`); P('cartello48', 'Leggi', `| Quattro frecce. Qualcuno le ha rimesse dritte tutte e quattro. Dietro il palo c'è ancora inciso «*Torno subito*».
-      | Sotto, con un'altra mano, fresco: «*Anch'io*». La mano è quella della pastora.`); }
+      oresteDb n| Ti hanno portato un cavallo, Leandro. Vero. Mangia. Credevo che l'avresti voluto sapere.`); }
     if (n) P('finestra48', 'Guarda', n === 1 ? `| Due occhi, grandi come scudi, guardano dentro. Quando Oreste si avvicina, è solo la luna. Due lune.
       oresteDb n| ...Buonasera.` : `| Primavera ha finito il basilico. Adesso valuta le tende.
       oresteDb n| Signora. Siamo ospiti.
