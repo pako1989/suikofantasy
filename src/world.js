@@ -139,7 +139,7 @@ export class World {
     if (ay < -.4) for (const o of d.doors || []) if (Math.abs(h.x - px(o.x)) < 13 && Math.floor(ty) === o.y + 1 && ty % 1 < .42) { this.entra(o); return; }
     for (const z of STORY.zones[this.map] || []) if (inR(z) && (!z.if || z.if())) { this.run(z.run); return; }
   }
-  entra(o) { if (o.to && STORY.closed?.(this.map)) this.doorAct({ y: o.y, act: 'chiuso' }); else if (o.to) this.go(o); else this.doorAct(o); }
+  entra(o) { if (S.storia === 'giro') this.run(STORY.exit(this.map, o.to)); else if (o.to && STORY.closed?.(this.map)) this.doorAct({ y: o.y, act: 'chiuso' }); else if (o.to) this.go(o); else this.doorAct(o); }
   // Chi spinge contro lo stipite scivola verso la porta
   accosta(v) { const h = this.hero; for (const o of MAPS[this.map].doors || []) { const d = px(o.x) - h.x; if (Math.floor(h.y / T) === o.y + 1 && Math.abs(d) < 34) { const s = Math.sign(d) * Math.min(Math.abs(d), v * .8); if (this.free(h.x + s, h.y, h)) h.x += s; return; } } }
   doorAct(o) { this.hero.y += 5; this.run(async C => { await STORY.shop(o.act, C); }); }

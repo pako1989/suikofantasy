@@ -600,3 +600,11 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Capi misurati con il gruppo che si ha in quel momento.
 - Tutte le scene guardate in foto, in verticale e in orizzontale. Prima della correzione il lago sembrava terra scura e in fila gli ultimi restavano fuori dallo schermo.
 - Limiti: dieci volti ancora classici; niente prova su un telefono vero.
+
+## 0.128.0: i fili fra le storie
+
+- Dodici cose divise in due, in ventiquattro storie. La prova le cerca tutte nei due versi, controlla che si raggiungano a piedi, che non stiano addosso a nessuno e che il racconto arrivi solo con la seconda metà.
+- La passeggiata dall'atlante è provata nei ventiquattro luoghi: nessuno in giro, la cosa si raggiunge, nessun salvataggio cambia.
+- Tutte le cose guardate in foto nel loro posto: quattro erano coperte da un tetto o da un vagone, spostate.
+- Corretto anche: con la tastiera l'atlante poteva spostarsi due volte e mostrare il luogo sbagliato.
+- Limiti: niente prova su un telefono vero.

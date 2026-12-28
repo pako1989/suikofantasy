@@ -9,6 +9,8 @@ import { visti } from './data/finali.js';
 import { MONDO, DOVE, vale } from './data/diario.js';
 import { LUOGHI, ADESSO } from './data/mondo.js';
 import { ultimo, fini, tasti } from './salvataggi.js';
+import { FILI } from './data/fili.js';
+import { trovati, teso, tesi, capiDi } from './fili.js';
 const W = 1600, H = 1200, VOCE = Object.fromEntries(MONDO.map(m => [m[0], m]));
 // --- I disegni: case, torri e il resto, coi colori dati dallo stato del luogo (classi kmu, kt1, kt2, lu nello stile)
 const P = (d, c = '') => `<path class="${c}" d="${d}"/>`, casa = (x, y, w, t = 'kt1') => P(`M${x - w / 2} ${y}v${-w * .55}h${w}v${w * .55}z`, 'kmu') + P(`M${x - w * .66} ${y - w * .52}L${x} ${y - w * 1.12}L${x + w * .66} ${y - w * .52}z`, t) + P(`M${x - 2.5} ${y - 1}v-6h5v6z`, 'lu');
@@ -48,6 +50,11 @@ const svg = (d, c, w, h) => `<svg class="${c}" viewBox="0 0 ${w} ${h}" aria-hidd
 export function mappamondo(main, o) {
   main.classList.add('atl'); const L = luoghi(), noti = L.filter(l => l.noto), accesi = L.filter(l => l.stato === 'acceso').length;
   const vista = el('div', 'atv', '', main), foglio = el('div', 'atf', '<img alt="" draggable="false" src="quadri/mondo.webp">', vista), B = {}; let z = 1, x = 0, y = 0, scelto = null, scheda = null, sotto = 0;
+  // I fili fra le storie: teso fra due luoghi quando si sono trovate le due metà, un capo che pende quando se ne è trovata una
+  const sede = s => L.find(l => l.storie.some(q => q.s.id === s)); foglio.insertAdjacentHTML('beforeend', svg(FILI.map(f => {
+    const [a, b] = f.capi.map(c => sede(c.s)), t = trovati(f.id); if (t[0] && t[1]) { const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, k = Math.min(60, Math.hypot(a.x - b.x, a.y - b.y) * .16); return `<g class="teso" data-f="${f.id}">${[0, 1].map(() => `<path d="M${a.x} ${a.y + 4}Q${mx} ${my + k} ${b.x} ${b.y + 4}"/>`).join('')}</g>`; }
+    const l = t[0] ? a : t[1] ? b : null; return l ? `<g class="lento" data-f="${f.id}"><path d="M${l.x + 10} ${l.y + 6}q24 10 20 30t14 26q10 4 12-6"/><rect x="${l.x + 50}" y="${l.y + 52}" width="15" height="10" rx="2"/></g>` : '';
+  }).join(''), 'fil', W, H));
   for (const l of L) {
     const b = B[l.id] = el('button', `lgo ${l.stato}`, l.noto ? svg(DISEGNI[l.disegno], 'dis', 64, 60) + (l.segno ? svg(P(SEGNI[l.segno]), 'sgn', 24, 24) : '') + (l.qui ? '<i class="qlg">Aren è qui</i>' : '') + `<b>${esc(l.nome)}</b>` : '?', foglio);
     b.style.left = l.x + 'px'; b.style.top = l.y + 'px'; b.setAttribute('aria-label', l.noto ? `${l.nome}, ${{ acceso: 'storia finita', corso: 'storia cominciata', visto: 'luogo già visto', matita: 'storia da giocare' }[l.stato]}` : 'Un posto che non conosci ancora'); b.onclick = () => { if (!mosso) apri(l); }; b.onfocus = () => { if (b.matches(':focus-visible')) porta(l.x, l.y); };
@@ -67,10 +74,11 @@ export function mappamondo(main, o) {
     dita.set(e.pointerId, n);
   });
   const via = e => { dita.delete(e.pointerId); if (!dita.size) setTimeout(() => { mosso = false; }, 0); }; vista.addEventListener('pointerup', via); vista.addEventListener('pointercancel', via);
+  vista.onscroll = () => { vista.scrollLeft = vista.scrollTop = 0; }; // il browser sposta da solo quello che prende il fuoco: qui lo fa la carta
   vista.addEventListener('wheel', e => { e.preventDefault(); zoom(e.deltaY < 0 ? 1.15 : 1 / 1.15, ...punto(e)); }, { passive: false }); vista.onclick = e => { if (!mosso && !e.target.closest('.lgo')) chiudi(); };
   // --- In alto a destra i pulsanti, in alto a sinistra la legenda: lontano dal pollice
   const T = el('div', 'arnesi', '', main), arnese = (t, n, f) => { const b = el('button', 'btn', t, T); b.setAttribute('aria-label', n); b.onclick = () => { Audio.sfx('ok'); f(b); }; return b; }; arnese('+', 'Ingrandisci', () => { const [w, h] = misura(); zoom(1.35, w / 2, h / 2); }); arnese('−', 'Rimpicciolisci', () => { const [w, h] = misura(); zoom(1 / 1.35, w / 2, h / 2); });
-  const G = el('div', 'leg', '', main), aperta = () => opts.legenda === undefined ? innerHeight > 520 : !!opts.legenda, legenda = () => { G.innerHTML = ''; const b = el('button', '', aperta() ? 'Nascondi' : 'Legenda', G); b.setAttribute('aria-expanded', aperta()); b.onclick = () => { opts.legenda = aperta() ? 0 : 1; saveOpts(); Audio.sfx('ok'); legenda(); }; if (aperta()) el('p', '', `<span><i class="a"></i>storia finita</span><span><i class="c"></i>cominciata</span><span><i class="m"></i>da giocare</span><span><i class="i">?</i>da scoprire</span><b>Luoghi scoperti ${noti.length} su ${L.length}<br>Luoghi accesi ${accesi}</b>`, G); }; legenda();
+  const filati = FILI.some(f => trovati(f.id).some(Boolean)); const G = el('div', 'leg', '', main), aperta = () => opts.legenda === undefined ? innerHeight > 520 : !!opts.legenda, legenda = () => { G.innerHTML = ''; const b = el('button', '', aperta() ? 'Nascondi' : 'Legenda', G); b.setAttribute('aria-expanded', aperta()); b.onclick = () => { opts.legenda = aperta() ? 0 : 1; saveOpts(); Audio.sfx('ok'); legenda(); }; if (aperta()) el('p', '', `<span><i class="a"></i>storia finita</span><span><i class="c"></i>cominciata</span><span><i class="m"></i>da giocare</span><span><i class="i">?</i>da scoprire</span><b>Luoghi scoperti ${noti.length} su ${L.length}<br>Luoghi accesi ${accesi}${filati ? `<br>Fili tesi ${tesi()} su ${FILI.length}` : ''}</b>`, G); }; legenda();
   // --- La scheda di un luogo
   function chiudi() { scheda?.remove(); scheda = null; if (sotto) { sotto = 0; metti(); } if (scelto) B[scelto.id].classList.remove('sel'); scelto = null; }
   function apri(l, n) {
@@ -90,6 +98,11 @@ export function mappamondo(main, o) {
     dice(fatta ? qualeFinale(s.id) : 0);
     // I finali già visti si toccano: il luogo racconta com'è dopo ognuno
     if (fatta) { const f = fini(s, c), Q = f ? [...f.querySelectorAll('span')] : []; if (s.fini && finiVisti(s.id).filter(Boolean).length > 1) Q.forEach((q, n) => { if (!finiVisti(s.id)[n]) return; const b = document.createElement('button'); b.textContent = q.textContent; q.replaceWith(b); b.classList.toggle('on', n === qualeFinale(s.id)); b.onclick = () => { Audio.sfx('ok'); f.querySelectorAll('button').forEach(k => k.classList.toggle('on', k === b)); dice(n); }; }); }
+    for (const { f, c: q, i } of capiDi(s.id)) {
+      const t = trovati(f.id); if (teso(f.id)) { const r = el('div', 'filo', `<b>${esc(f.nome)}</b>`, c), z = el('button', 'btn', 'Leggi', r); z.setAttribute('aria-expanded', false); z.onclick = () => { Audio.sfx('ok'); const p = r.querySelector('p'); if (p) p.remove(); else el('p', '', esc(f.teso).replace(/\n/g, '<br>'), r); z.textContent = p ? 'Leggi' : 'Chiudi'; z.setAttribute('aria-expanded', !p); }; }
+      else if (t[i]) el('div', 'filo', `Un filo comincia qui. «${esc(q.c)}»`, c);
+      else if (fatta) { const r = el('div', 'filo', 'Qui è rimasta una cosa con uno spago azzurro.', c); if (o.passeggia) { const z = el('button', 'btn', 'Vai a cercarla', r); z.onclick = () => { Audio.sfx('ok'); o.passeggia(s.id); }; } }
+    }
     tasti(s, c, o);
   }
   // Si comincia da dove si è giocato per ultimo, altrimenti da Ponteluce

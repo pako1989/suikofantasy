@@ -1,0 +1,54 @@
+// I fili fra le storie: cose che vanno in due, divise, una metà in una storia e l'altra metà in un'altra. Ognuna ha uno spago azzurro e un cartellino dell'Ufficio Cose Spaiate.
+// Un capo: s storia, m mappa, x, y, o arredo, t che cosa si vede, c il cartellino (dice dove cercare l'altra metà). teso: la scena breve quando si trova la seconda, in qualunque ordine.
+// Niente premi. Chi ha finito una storia può tornarci a piedi dall'atlante, senza rigiocarla (src/fili.js). Prova: test/fili.cjs
+export const FILI = [
+  { id: 'guanti', nome: 'Due guanti rossi', capi: [
+    { s: 'nord', m: 'stazioneT', x: 35, y: 13, o: 'guantoSx', t: 'Un guanto da bambina, rosso, il sinistro. Qualcuno l\'ha appeso all\'altezza giusta: quella di una bambina.', c: 'Manca il destro. L\'ultima volta viaggiava per posta.' },
+    { s: 'posta', m: 'postaPo', x: 14, y: 6, o: 'guantoDx', t: 'Un guanto rosso, piccolo, il destro. Esce da una busta strappata: «Alla bambina del treno».', c: 'Manca il sinistro. Chiedere dove i treni si fermano per la neve.' },
+  ], teso: 'Due guanti rossi, finalmente. A guardarli bene non sono uguali: il destro è rifatto a mano, punto per punto, da qualcuno che l\'altro se lo ricordava soltanto.\nNel pollice c\'è un biglietto arrotolato. «Non l\'ho trovato. Ne ho fatto uno. Così quello che è rimasto non si sente solo.»' },
+  { id: 'scacchi', nome: 'L\'alfiere e la scacchiera', capi: [
+    { s: 'muro', m: 'cortileMu', x: 36, y: 10, o: 'alfiereSolo', t: 'Un alfiere bianco, di legno, infilato nella neve. Sta dritto come una sentinella.', c: 'Manca la scacchiera. È su un fiume, e la partita non è finita.' },
+    { s: 'fratelli', m: 'campoFb', x: 13, y: 13, o: 'scacchieraSola', t: 'Una scacchiera da viaggio. Al posto di un alfiere bianco c\'è un bottone. Accanto, un elenco di mosse scritto da due mani diverse: una ogni due mesi.', c: 'Manca l\'alfiere. È partito con un soldato, verso il ghiaccio.' },
+  ], teso: 'La partita andava per lettera. Il Bianco stava in un forte, il Nero sul fiume. L\'ultima mossa del Bianco: «Alfiere in casa mia. Vieni a prendertelo».\nDopo un anno di righe vuote, il Nero ha scritto: «Abbandono. Arrivo».' },
+  { id: 'tazza', nome: 'La tazza e il piattino', capi: [
+    { s: 'coperto', m: 'trattCu', x: 8, y: 7, o: 'piattinoSolo', t: 'Un piattino azzurro col bordo d\'oro. Tutte le tazze della trattoria, per lui, sono troppo grandi o troppo piccole.', c: 'Manca la tazza. È in viaggio, e viaggia per aria.' },
+    { s: 'trasloco', m: 'villaTc', x: 11, y: 9, o: 'tazzaSola', t: 'Una tazzina azzurra col bordo d\'oro, avvolta in tre coperte. Sul pacco: «FRAGILE. Il resto del servizio lo è di più».', c: 'Manca il piattino. È rimasto a servire su un passo di montagna.' },
+  ], teso: 'Era un servizio da due. Quando si separarono lui tenne le tazze e lei i piattini: così, per bere un caffè, avrebbero dovuto vedersi.\nSotto il piattino c\'è il conto delle volte, a matita. Trentuno. Poi, con la scrittura di una bambina: «Trentadue. Oggi il nonno l\'ha bevuto con me».' },
+  { id: 'scatola', nome: 'La scatola e la sua chiave', capi: [
+    { s: 'ricordi', m: 'viaW', x: 19, y: 15, o: 'scatolaChiusa', t: 'Una scatola di latta, chiusa a chiave. A scuoterla non fa nessun rumore. Ma lo fa molto bene.', c: 'Manca la chiave. È in una città dove le serrature si aprono senza.' },
+    { s: 'zaira', m: 'altarivaZ', x: 21, y: 8, o: 'chiaveSola', t: 'Una chiave piccola, appesa a un chiodo in mezzo alla strada. I ladri di Altariva ci passano davanti da anni. Rubare una cosa che non apre niente porta male.', c: 'Manca la scatola. È dove si vendono materassi.' },
+  ], teso: 'La chiave gira. Dentro non c\'è niente, e sul fondo una riga: «Qui c\'era la paura del buio di mia figlia. Gliel\'ho tenuta io, finché non è stata grande».\nSotto, con un\'altra scrittura: «L\'ho riaperta. Mi serviva la scatola. Adesso una figlia ce l\'ho anch\'io».' },
+  { id: 'lampada', nome: 'La domanda e la risposta', capi: [
+    { s: 'testimone', m: 'moloTe', x: 14, y: 6, o: 'bottigliaSola', t: 'Una bottiglia, legata al molo perché non scappi. Dentro, un foglio asciutto: «Se è sì, accendila due volte. Guarderò tutte le notti».', c: 'Manca la risposta. Cercare dove una luce gira.' },
+    { s: 'faro', m: 'cucinaFa', x: 10, y: 5, o: 'quadernoSolo', t: 'Un vecchio quaderno di servizio. Una riga è sottolineata: «Stanotte la lampada si è accesa due volte. Guasto? Nessun guasto».', c: 'Manca la domanda. Era per il mare, ed è finita in un lago.' },
+  ], teso: 'Lui guardava da una barca. Lei accese due volte, e quella notte c\'era la nebbia.\nLo rifece la notte dopo, e quella dopo ancora. Nel quaderno ci sono quattrocento «nessun guasto», tutti uguali. Poi la scrittura cambia: «Stanotte ho acceso io. Lei dice che la faccio girare troppo in fretta».' },
+  { id: 'focaccia', nome: 'Una ricetta in due pezzi', capi: [
+    { s: 'recita', m: 'quinteSp', x: 23, y: 9, o: 'ricettaSopra', t: 'Mezza pagina strappata, unta. «Focaccia dei giorni di festa. Farina, acqua, sale, olio. Impastare cantando. È importante cantare.» Poi lo strappo.', c: 'Manca la metà di sotto. Cercare fra le tende di un torneo.' },
+    { s: 'torneo', m: 'piazzaJ', x: 9, y: 8, o: 'ricettaSotto', t: 'Mezza pagina strappata, unta. «...e per nessun motivo, MAI, aprire il forno prima di aver finito la canzone.»', c: 'Manca la metà di sopra. È finita a teatro.' },
+  ], teso: 'Intera, la ricetta dice tutto meno una cosa: quale canzone. Sul bordo sei persone hanno scritto sei titoli diversi, e accanto a ognuno «venuta bene».\nIn fondo, la scrittura più vecchia: «Al forno non importa. Era per farvi restare in cucina con me».' },
+  { id: 'disegno', nome: 'Due che si salutano', capi: [
+    { s: 'borgo', m: 'borgoQ', x: 11, y: 9, o: 'disegnoSx', t: 'Mezzo disegno a carboncino: una barca, un uomo che saluta. Saluta qualcuno che sta dalla parte strappata.', c: 'Manca l\'altra metà. È dove il mare non c\'è più.' },
+    { s: 'carovana', m: 'ultimaCv', x: 24, y: 6, o: 'disegnoDx', t: 'Mezzo disegno a carboncino: un molo, una donna che saluta. Il molo c\'è ancora. Finisce nella sabbia.', c: 'Manca l\'altra metà. È in un paese che vende sale.' },
+  ], teso: 'Accostate, le due metà mostrano una cosa che da sole non avevano: in mezzo c\'è un bambino, metà per parte, per mano a tutti e due.\nDietro: «Così ne abbiamo un pezzo per uno. Il mare si ritira. Tu torna». E sotto, trent\'anni dopo, una parola sola: «Eccomi».' },
+  { id: 'campana', nome: 'Una campana e la sua voce', capi: [
+    { s: 'drago', m: 'cambiataDr', x: 25, y: 9, o: 'campanaMuta', t: 'Una campana da mucca, grossa e muta. Il batacchio non c\'è. Al suo posto, una volta, ci ha dormito un uccellino.', c: 'Manca il batacchio. È salito su un passo, in tasca a un soldato.' },
+    { s: 'fila', m: 'casermaFl', x: 17, y: 6, o: 'batacchioSolo', t: 'Un batacchio di campana, consumato da una parte sola. Sta fra le gavette come se fosse di qualcuno.', c: 'Manca la campana. È dove si incrociano tre strade.' },
+  ], teso: 'La mucca si chiamava Domenica. Quando passarono a prendere le bestie per la guerra, il ragazzo le tolse il batacchio, così nel bosco non la sentivano.\nNon la trovarono. Presero lui. Adesso la campana suona di nuovo, un poco stonata, e da qualche parte una mucca molto vecchia alza la testa.' },
+  { id: 'occhiali', nome: 'Un paio di occhiali', capi: [
+    { s: 'fantasmi', m: 'viaR', x: 21, y: 14, o: 'lenteSola', t: 'Una lente rotonda, senza montatura. A guardarci dentro, Fumogrigio sembra quasi pulita.', c: 'Manca la montatura. È rimasta a scuola.' },
+    { s: 'mostro', m: 'scuolaY', x: 16, y: 8, o: 'montaturaSola', t: 'Una montatura di metallo con una lente sola. Qualcuno l\'ha portata così per anni: le stanghette sono lucide.', c: 'Manca una lente. Cercare dove c\'è troppo fumo per accorgersene.' },
+  ], teso: 'Un maestro aveva dato una delle sue lenti a un alunno che non vedeva la lavagna. «Una per uno. Tu guardi le lettere, io guardo voi.»\nL\'alunno è diventato occhialaio, nella città del fumo. Nella custodia ci sono due lenti nuove e il conto: «Già pagato. Quella volta».' },
+  { id: 'bussola', nome: 'La bussola che non segna il nord', capi: [
+    { s: 'carta', m: 'ufficioCb', x: 17, y: 8, o: 'bussolaVuota', t: 'Una bussola senza ago. In ufficio la usano lo stesso: «Almeno questa non ha mai sbagliato».', c: 'Manca l\'ago. È a un mercato, fra le nuvole.' },
+    { s: 'rotta', m: 'mercatoD', x: 8, y: 13, o: 'agoSolo', t: 'Un ago da bussola su un cuscinetto di velluto. Non è in vendita. «Non segna il nord. L\'ho provato in tre porti. Segna sempre la stessa casa.»', c: 'Manca la bussola. È dove si disegnano le carte.' },
+  ], teso: 'Rimontata, la bussola fa tre giri e si ferma. Non è il nord. Sul vetro, inciso piccolo: «A mio fratello, che si perde».\nUna bussola così ha un difetto solo: funziona finché in quella casa c\'è qualcuno che lascia la luce accesa. Punta ancora dritta.' },
+  { id: 'romanzo', nome: 'Il libro e la sua ultima pagina', capi: [
+    { s: 'smemora', m: 'sottovoceOb', x: 15, y: 12, o: 'libroSenza', t: 'Un romanzo con le orecchie, «Il delitto del vaso cinese». Manca l\'ultima pagina. Sul bordo, in tante scritture: «È stata la zia», «È stato il cuoco», «È stato il vaso».', c: 'Manca il finale. È in una villa, sopra le nuvole.' },
+    { s: 'giallo', m: 'atrioGi', x: 3, y: 8, o: 'paginaSola', t: 'Una pagina sola, la duecentododici. Comincia così: «...e dunque, signori, il colpevole non può essere che»', c: 'Manca il libro. È in un paese dove si perdono le parole.' },
+  ], teso: 'La pagina torna al suo posto. «...il colpevole non può essere che uno di noi. Buonanotte.» Fine.\nSenza quella pagina, un paese intero ha scelto un colpevole diverso ogni inverno. La biblioteca ci ha messo un timbro: «Non aggiustare. Funziona meglio così».' },
+  { id: 'carillon', nome: 'La ballerina e la sua musica', capi: [
+    { s: 'centralino', m: 'paeseLz', x: 22, y: 8, o: 'rulloSolo', t: 'Il rullo di un carillon, coi suoi puntini d\'ottone. Passandoci sopra il dito, la canzone si sente con la pelle.', c: 'Manca la scatola. È in una casa vuota, a Tre Carpini.' },
+    { s: 'casa', m: 'casa0As', x: 15, y: 7, o: 'ballerinaMuta', t: 'La scatola di un carillon, senza la musica. Se la si spinge, la ballerina gira lo stesso. In silenzio, con molta dignità.', c: 'Manca la musica. È in un paese dove tutto passa per un filo.' },
+  ], teso: 'Il rullo entra al suo posto, la ballerina si raddrizza, e la musica ricomincia da metà: da dove si era fermata.\nUna bambina l\'aveva smontato per vedere dove stava la canzone. Quando andò lontano portò con sé il rullo. La domenica telefonava a suo padre, girava il rullo col dito vicino alla cornetta, e lui faceva ballare la ballerina.' },
+];
+export const APPAIATO = 'Il cartellino è già girato. Dietro c\'è scritto: «Appaiato. Grazie».';

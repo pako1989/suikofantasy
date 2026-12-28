@@ -102,6 +102,7 @@ import './data/scene50.js';
 import { inRicordo, esci, allaccia } from './occhi.js';
 import { inizio } from './data/storie.js';
 import './data/camei.js'; // dopo tutte le storie: aggiunge ai loro abitanti
+import { lega, inGiro, congeda, passeggia } from './fili.js';
 import { nuovaPiu, prologoPiu } from './data/plus.js';
 import { S, newGame, addMember, load, peek, save, opts, saveOpts, riprendi, conserva, healAll, DIFF } from './state.js';
 import { Input, initInput } from './input.js';
@@ -116,7 +117,7 @@ import { mappamondo } from './mappamondo.js';
 import { carica, altreStorie, ricomincia, ultimoDiTutti, riassunto, cisono } from './salvataggi.js';
 import { racconta, atlante, attivo } from './quadri.js';
 import { T, wait, clamp } from './util.js';
-allaccia();
+lega(); allaccia();
 const $ = s => document.querySelector(s);
 const g = { mode: 'title', shakeK: opts.shake, autoK: opts.regola?.[0] === VERSION && Date.now() - opts.regola[2] < 2592e5 ? opts.regola[1] : 3, r: null, atlas: null, world: null, battleV: null, fadeV: 1, icons: {} };
 g.quality = () => { const k = Math.min(opts.q, g.autoK); if (g.r.k !== k) { g.r.k = k; g.r.resize(); } };
@@ -154,7 +155,7 @@ g.shop = (id) => openShop(g, id);
 g.theEnd = () => { auto.end?.(); if (auto.on) return; location.reload(); };
 // --- comandi ---
 g.okFn = () => { if (g.mode === 'world' && !menuOpen()) g.world.ok(); };
-g.menuFn = async () => { if (menuOpen()) { if (!$('#scelte')) chiudiMenu(); return; } if (g.mode !== 'world') return; if (g.world.lock) return; if (inRicordo()) return esci(g.world); g.world.lock++; ui.showHud(false); g.inMenu = 1; await openMenu(g); g.inMenu = 0; g.world.segnaDiario(); g.world.lock--; ui.showHud(true); };
+g.menuFn = async () => { if (menuOpen()) { if (!$('#scelte')) chiudiMenu(); return; } if (g.mode !== 'world') return; if (g.world.lock) return; if (inRicordo()) return esci(g.world); if (inGiro()) return congeda(g.world); g.world.lock++; ui.showHud(false); g.inMenu = 1; await openMenu(g); g.inMenu = 0; g.world.segnaDiario(); g.world.lock--; ui.showHud(true); };
 // Carica un altro salvataggio della stessa storia senza passare dal titolo. Il menu si è appena chiuso: si aspetta che lasci i comandi
 g.riprendi = async k => { const d = peek(k); if (!d) return; g.keep(); save('auto'); await wait(0); g.world.lock++; ui.showHud(false); await g.fade(1, 400); ui.log.length = ui.vicini.length = 0; const p = g.r.post; p.sepia = p.wave = 0; riprendi(k, d, 1); g.world.lock = 0; g.world.lastArea = null; g.world.enter(S.map, S.x, S.y, S.dir); if (!g.world.lock) ui.showHud(true); g.fade(0, 500); };
 // Il tasto Indietro del telefono chiude quello che è aperto; per uscire dal gioco va premuto due volte
@@ -176,7 +177,7 @@ function title() {
     m.innerHTML = ''; const u = ultimoDiTutti(); if (!u && !opts.letta) tuttoLetto(); if (u) B(`Continua<small>${riassunto(u)}</small>`, () => resume(u.k));
     B('Nuova partita', async () => { let piu = 0; if (nuovaPiu()) { const n = await ui.choose('Nuova partita + ricomincia dall\'inizio con livelli, armi, corone e oggetti dell\'ultima partita finita. Anche i nemici saranno più forti.', ['Nuova partita', 'Nuova partita +', 'Annulla'], { menu: 1 }); if (n === 2) return; piu = n; } if (await ricomincia()) go(() => begin(piu)); });
     if (cisono()) B('Carica partita', () => mostraCarica(u?.storia));
-    const storie = (n, f) => () => apri(n, (main, via) => f(main, { vai: via(resume), comincia: via(id => go(() => inizio(g, id))), salvataggi: via(mostraCarica) })), q = el('div', 'due coppia', '', m); B('Altre storie', storie('Altre storie', altreStorie), q); B('Atlante', storie('Atlante', mappamondo), q);
+    const storie = (n, f) => () => apri(n, (main, via) => f(main, { vai: via(resume), comincia: via(id => go(() => inizio(g, id))), passeggia: via(id => go(() => passeggia(g, id))), salvataggi: via(mostraCarica) })), q = el('div', 'due coppia', '', m); B('Altre storie', storie('Altre storie', altreStorie), q); B('Atlante', storie('Atlante', mappamondo), q);
     const r = el('div', 'due', '', m); B('Introduzione', async () => { await racconta('intro'); Audio.music('titolo'); }, r); B('Filmato', async () => { await filmato(); Audio.music('titolo'); }, r); B(`Novità${daLeggere() ? ' <sup aria-label="da leggere"></sup>' : ''}`, () => apri('Novità', main => novitaVersioni(main)), r); B('Opzioni', () => apri('Opzioni', main => opzioni(g, main)), r);
     if (nuova()) B(`Aggiorna il gioco<small>È pronta la versione ${nuova()}. I salvataggi restano.</small>`, aggiorna);
   };
