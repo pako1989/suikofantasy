@@ -510,3 +510,8 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - La suite della 0.115.0 aveva trovato un cartello senza testo, corretto prima dell'unione.
 - Non provata su un telefono vero.
 - Tredici volti anime mandati dall'autore: otto in «Mentono tutti», cinque in «Una parola l'una».
+
+## 0.117.0: volti di «Sotto la terza asse»
+
+- Dodici volti anime mandati dall'autore, tutti nello stesso stile.
+- Non provata su un telefono vero.
