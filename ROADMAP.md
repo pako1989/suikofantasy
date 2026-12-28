@@ -24,6 +24,7 @@ Scegliere la prima voce aperta, farla, giocarla e guardarla su schermo da telefo
 
 ## Fatto
 
+- 0.123.0: primi passi per chi comincia, caselle dello scontro più leggibili, comandi in righe piene in orizzontale.
 - 0.122.0: storie 16-48 riviste scena per scena in verticale; persone coperte spostate in dieci storie.
 - 0.121.0: sette scene al buio corrette in cinque storie a parte; storie 6-10 e 13-15 riviste scena per scena.
 - 0.120.0: capitoli 3, 4 e 5 rivisti scena per scena; dieci conversazioni facoltative nuove.
