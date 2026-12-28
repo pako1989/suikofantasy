@@ -432,3 +432,11 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Prova `occhi`: tutti e diciotto dall'inizio alla fine in quattro partite diverse, con la partita vera che torna identica.
 - Schermate delle scene finali guardate in verticale e in orizzontale: corretti una posizione, una figura doppia e una pioggia che si leggeva ma non si vedeva.
 - Non provata su un telefono vero.
+
+## 0.107.0: Dove finiscono i passi
+
+- Storia breve dopo un finale, con un modo di giocare nuovo: seguire una pista di orme fra tante, leggendo com'è fatta.
+- Prova dall'inizio ai tre finali, con quattro partite diverse; per ogni pista la prova controlla che la luce basti e che le piste false siano diverse da quella vera.
+- Scontri rigiocati 40 volte in automatico per difficoltà: capo vinto il 98% a Normale e il 40% a Difficile, il primo scontro il 100% e il 78%.
+- Schermate guardate in verticale, in orizzontale e su un telefono piccolo.
+- Volti classici provvisori. Non provata su un telefono vero.
