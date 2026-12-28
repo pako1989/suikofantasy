@@ -530,3 +530,11 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Il riassunto usa le stesse condizioni delle voci del Diario: non dice niente che non si sia già visto.
 - Sedici volti dell'autore: con questi non ne manca nessuno di quelli richiesti.
 - Limiti: il ritmo di «Auto» è una stima, da regolare quando qualcuno ci gioca. Non provata su un telefono vero.
+
+## 0.119.0: capitolo 2, scena per scena
+
+- Circa 140 scene fotografate e guardate, in verticale e in orizzontale.
+- Corretti: una persona presente due volte nella stessa scena, il protagonista dentro il falò, compagni coperti da alberi, totem e fuoco, due persone sovrapposte. Nessuna battuta cambiata.
+- `tools/occhio.cjs` trova da solo persone doppie e persone nel fuoco.
+- La prova `aiuti` era scaduta durante la suite della 0.118.0, con quattro prove insieme: disegnava il mondo anche quando non servivano immagini. Alleggerita, ora dura mezzo minuto.
+- Limiti: i movimenti fra una battuta e l'altra non si vedono nelle foto. Non provata su un telefono vero.
