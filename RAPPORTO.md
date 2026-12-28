@@ -544,3 +544,11 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Circa 400 scene dei tre capitoli fotografate e guardate, in verticale e in orizzontale. Corretti: persone coperte da banchi, lampioni e compagni; chi al cristallo finiva seduto lontano, sul ponte, quando intorno c'era molta gente. Nessuna battuta esistente cambiata.
 - Dieci conversazioni facoltative nuove, circa 1500 parole, per i compagni con meno spazio. Non cambiano scelte, finali o salvataggi: si aprono anche in una partita già avviata.
 - Limiti: i movimenti fra una battuta e l'altra non si vedono nelle foto. Non provata su un telefono vero.
+
+## 0.121.0: sette scene al buio, e le storie più vecchie
+
+- Trovato rivedendo le storie più vecchie: in cinque storie a parte (6, 18, 30, 32, 33) sette scene si svolgevano a schermo nero, alcune fin dalla prima uscita. Le prove non se ne accorgevano perché non guardano lo schermo.
+- Controllate con lo strumento 43 prove, giocate dall'inizio alla fine: il resto delle battute a schermo nero è voluto (titoli dei finali, mattine che passano, occhi chiusi). Le segnalazioni nella storia principale dipendono dalla prova, che prosegue dove il gioco vero si ricarica.
+- Nuova prova `test/buio.cjs`: segnala sei dei sette casi nella versione precedente e nessuno in questa. Il settimo (storia 18) non passava da `palco()`: lo trova solo `tools/occhio.cjs`.
+- Storie 6-10 e 13-15 guardate in foto (circa 70-110 scene ciascuna): spostate una quindicina di persone. In orizzontale guardate le storie 6-9. Nessuna battuta cambiata.
+- Limiti: restano da rivedere in foto le storie dalla 16 in poi. Non provata su un telefono vero.

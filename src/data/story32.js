@@ -59,7 +59,7 @@ export async function prologo(C) {
     isauraTc f| Io ho detto dove. Non ho detto che ho pensato a tutto.
     @sfx knock ; shake .3
     bolliTc a| *In nome della Legge, del Catasto e del Regolamento Aereo!* Fermi con quel divano!`);
-  await palco(C, 'ufficiali'); await D(C, `| Il cancello si apre da solo, per paura. Entrano in quattro, con i timbri alla cintura. Davanti c'è una donna alta, con un cappello pieno di marche da bollo.
+  await palco(C, 'ufficiali'); await C.fade(0, 500); await D(C, `| Il cancello si apre da solo, per paura. Entrano in quattro, con i timbri alla cintura. Davanti c'è una donna alta, con un cappello pieno di marche da bollo.
     bolliTc d| Clorinda Bolli, Ufficiale Giudiziario Superiore. Tutto quello che esce da questa villa appartiene all'erede. Ho qui l'elenco.
     lambertoTc f| Sarei io! Buongiorno. Lamberto. Nipote. Unico. Dispiaciutissimo per la zia.
     isauraTc c| Non sei mai venuto a trovarla. Nemmeno per sbaglio.
@@ -193,7 +193,7 @@ async function abbordaggio(C) {
     zanobiTc a| Quella bestia mi ha rubato la sciarpa, il posto e la merenda. *È la MIA oca!* Chi la tocca, vola!`);
   if (aBordo('nonno')) await D(C, `| Nilla molla la corda della statua. Il nonno del conte scivola lungo il ponte, col dito in avanti, e porta con sé due praticanti fino alla rete.\nnillaTc f| Grazie, nonno!`);
   if (aBordo('vasca')) await D(C, `| Isaura si siede nella vasca da bagno, e si tira sopra il coperchio dei panni.\nisauraTc n| Fate pure. Io qui ho già resistito a due guerre.`);
-  await C.battle(aBordo('nonno') ? 'bolliDueTc' : 'bolliTc'); await palco(C, 'dopoAbbordaggio'); await D(C, `bolliTc t| Ho finito l'inchiostro. Non mi era mai successo.
+  await C.battle(aBordo('nonno') ? 'bolliDueTc' : 'bolliTc'); await palco(C, 'dopoAbbordaggio'); await C.fade(0, 700); await D(C, `bolliTc t| Ho finito l'inchiostro. Non mi era mai successo.
     nillaTc n| Ufficiale. Lei vuole l'oca, o vuole la Legge?
     bolliTc s| ...Nessuno me l'aveva mai chiesto separato.
     lambertoTc a| Che cosa state *facendo?* Timbratela!

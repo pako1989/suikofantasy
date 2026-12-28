@@ -24,6 +24,7 @@ Scegliere la prima voce aperta, farla, giocarla e guardarla su schermo da telefo
 
 ## Fatto
 
+- 0.121.0: sette scene al buio corrette in cinque storie a parte; storie 6-10 e 13-15 riviste scena per scena.
 - 0.120.0: capitoli 3, 4 e 5 rivisti scena per scena; dieci conversazioni facoltative nuove.
 - 0.119.0: capitolo 2 rivisto scena per scena.
 - 0.118.0: parole da toccare nei dialoghi, riassunto alla ripresa, dialoghi che vanno avanti da soli, cambio di squadra dopo una sconfitta. Tutti i volti richiesti sono arrivati.

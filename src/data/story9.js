@@ -710,7 +710,7 @@ export async function sera(C) {
     | «La piccola, un minuto.»
     | Aren alza gli occhi. La torre bianca è lì. È sempre stata lì.
     arenP c| «La grande, un giro.»
-    @arriva nivesP 34 14 right ; arriva brandoP 34.6 15.2 right ; walk nivesP 36 11.4 90 ; walk brandoP 36 12.6 90
+    @arriva nivesP 34 14 right ; arriva brandoP 34.6 15.2 right ; walk nivesP 36.2 13.4 90 ; walk brandoP 34.8 13.8 90
     nivesP d| Aren! Aren, che cosa fai con quella chiave? Aren, guardami! C'è la bambina!
     brandoP d| Fermati! Mi devi... ti devo un minuto! Te lo devo da dodici anni! PRENDILO!
     | È uno che ascolta le campane da lontano. Non li sente.`); await C.fade(1, 900);
