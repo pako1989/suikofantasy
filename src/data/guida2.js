@@ -48,6 +48,7 @@ export const GUIDE = {
   carovana: [[/poi vai da Zia/, m => [m, 'zia']], ['Riprendi fiato', ['lampadaCv', 'lampadaCv']]],
   smemora: [['Raggiungi Uma sulla riva', ['lagoOb', 'umaOb']], ['Entra nella casa grande', ['sottovoceOb', 'scuolaS']]],
   trasloco: [['Guarda che cosa è rimasto a bordo', ['bordoTc', 'bruciatore']], ['Guarda che cosa è caduto a Mulinello', ['mulinelloTc', 'mulinoS']], ['Trova l\'erba da pallone', ['monteTc', 'erba']], ['Bussa alla porta della casetta', ['pratoTc', 'casetta']]],
+  fabbro: [['Monta la prima porta', ['varco3Gf', 'diciannove']]],
   orme: [['Guardati intorno', ['selvaRn', 'pistaRn']], ['Gira per il paese', ['sottoRn', 'pistaRn']], ['Leggi la neve', ['notteRn', 'pistaRn']]],
   bugie: [['Guardati intorno', ['pietraSl', 'filomena']], ['Trova che cosa', ['pietraSl', 'orlacSl']]],
   guado: [['Aspetta la notte', ['tavMp', 'esci']], ['Guarda la tenda', () => ['tendaMp', ['lente', 'tazza', 'paesi'].find(q => !S.flags.vistiMp?.[q]) || 'mappa']]],
