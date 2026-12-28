@@ -5,6 +5,7 @@
 import { S } from '../state.js';
 import { D } from './story.js';
 import { chiudi, storia } from './storie.js';
+import { conti as bis } from './bis.js';
 import { discorso } from '../discorso.js';
 
 export const PALCHI39 = {};
@@ -173,7 +174,7 @@ export const sere = [async C => {
     nellaBu n| Il vecchio, com'è andata?
     brandoBu n| ${voltaP('gervaso')}.`);
 }, async C => {
-  await palco(C, 'cucina'); C.music('ninna'); await C.fade(0, 900);
+  await palco(C, 'cucina'); C.music('ninna'); await C.fade(0, 900); await bis(C);
   await D(C, `| Giovedì notte. La minestra di prova bolle. Dario: ${['«Buona fortuna con la minestra.»', '«Ci penso.»', '«A che ora?»'][portaBu('dario') || 0]}
     | Nella assaggia. Poi, sul bordo della pentola, batte col cucchiaio. Tre colpi.
     @sfx hit ; wait 260 ; sfx hit ; wait 260 ; sfx hit ; wait 700

@@ -5,6 +5,7 @@ import { D, F, set } from './story.js';
 import { ui } from '../ui.js';
 import { CHATS } from './chats.js';
 import { chiudi, storia } from './storie.js';
+import { mostro as bis } from './bis.js';
 
 export const PALCHI16 = {};
 const palco = (C, id) => PALCHI16[id](C);
@@ -124,7 +125,7 @@ export async function notte(C) {
     | Ha gridato troppo. Se ne accorge anche lui. Si guarda le mani, e se le mette in tasca.
     nivesG d| Bene. Abbiamo fino a stasera.
     cencia n| Per fare che cosa?
-    nivesG d| Una visita a domicilio.`);
+    nivesG d| Una visita a domicilio.`); await bis(C);
   set('giornoY'); C.obj('Sali nel bosco con Cencia e Ivo e trova la tana del cervo');
 }
 

@@ -6,6 +6,7 @@ import { STORY, D, F, set } from './story.js';
 import { ui } from '../ui.js';
 import { CHATS } from './chats.js';
 import { chiudi } from './storie.js';
+import { nord as bis } from './bis.js';
 
 export const PALCHI8 = {};
 const palco = (C, id) => { nomi(); return PALCHI8[id](C); };
@@ -483,7 +484,7 @@ async function bivio(C) {
     berta n| Io tengo vivo il fuoco.
     corradi n| E io... resto con i malati.
     pace n| Non ci sono malati.
-    corradi n| Non ancora.`);
+    corradi n| Non ancora.`); await bis(C);
   for (const k of ['arm', 'acc']) { const q = S.roster.corradi?.[k]; if (q) S.items[q] = (S.items[q] || 0) + 1; } C.leave('corradi'); delete S.roster.corradi; if (!S.roster.isabo) await C.join('isabo', Math.max(5, S.roster.emma.lv)); S.party = ['emma', 'duilio', 'isabo']; S.flags.fuoco = S.roster.berta; delete S.roster.berta; healAll(); C.give('ventaglioT'); set('fuori'); brucia(C, 1); C.obj('Segui i binari verso est, fino alla luce rossa');
 }
 

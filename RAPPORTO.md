@@ -715,3 +715,10 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Misurati prima e dopo con le stesse squadre, da 40 a 120 partite per scontro. A Normale le vittorie restano quasi uguali. A Difficile qualche scontro oscilla di 10-15 punti in su o in giù; il capo del valico resta com'era (26% e 26%, in automatico).
 - Campi guardati in foto, in verticale e in orizzontale.
 - Limiti: misure in automatico, non giocate da una persona. Niente prova su un telefono vero.
+
+## 0.143.0: giochi che tornano
+
+- Dieci giochi che si trovavano in un posto solo tornano in dieci storie già esistenti, con schemi e battute nuovi. Nessuna battuta di prima è cambiata; trama, finali e scontri restano gli stessi.
+- Nuova prova `test/bis.cjs`: risolve ogni schema, legge le battute di ogni esito, misura gli schermi su tre misure e ne gioca sette con i pulsanti. Le dieci storie rigiocate per intero.
+- Scene e schermi guardati in foto; gli schermi anche in orizzontale.
+- Limiti: chi è a metà di una di queste storie e ha già passato quel punto lo trova solo ricominciandola. Niente prova su un telefono vero.

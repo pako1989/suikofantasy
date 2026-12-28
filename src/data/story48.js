@@ -3,6 +3,7 @@
 import { S } from '../state.js';
 import { D } from './story.js';
 import { chiudi, storia } from './storie.js';
+import { debito as bis } from './bis.js';
 import { fardire } from '../fardire.js';
 
 export const PALCHI48 = {};
@@ -112,7 +113,7 @@ const bivio = async C => {
     oresteDb n| Le ho rovinato un giuramento. Le chiedo scusa.
     pastoraDb t| Lei chiede sempre le cose come se bussasse con la spada.
     | La cavalla, intanto, si è girata da sola verso la strada. Se una sa la strada, conviene andarle dietro.`);
-  await D(C, `@pose oresteDb -
+  await bis(C); await D(C, `@pose oresteDb -
     oresteDb d| Primavera! Al passo. Io vado a piedi: ci siamo appena conosciuti.
     @sfx passo ; wait 500
     | Fanno mezzo miglio. Poi, da dietro una siepe, escono tre signori molto gentili. Hanno corde, sacchi e un'opinione sui cavalli altrui.

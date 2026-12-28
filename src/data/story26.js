@@ -4,6 +4,7 @@ import { S, addMember, healAll } from '../state.js';
 import { D, F, set, turns } from './story.js';
 import { CHATS } from './chats.js';
 import { chiudi, storia } from './storie.js';
+import { recita as bis } from './bis.js';
 import { GUSTI, mostra, nascondi, reagisce } from '../platea.js';
 
 export const PALCHI26 = {};
@@ -244,6 +245,7 @@ export async function secondo(C) {
   C.music('teatro'); await palco(C, 'atto2'); C.sfx('bell'); await C.card('Atto secondo', 'Di notte il re si toglie la faccia.', 2600); await C.fade(0, 900); mostra(pub());
   if (F('pr_luna')) { S.flags.usate = (S.flags.usate || 0) + 1; C.prop('lunaSp', 17, 5.2); reagisce(pub(), { p: 2, l: 1 }); await D(C, `| La luna sale, piano, dondolando. Ha gli occhi storti. Tutta la sala trattiene il fiato per lei.`); }
   else await D(C, `| Nel copione c'è scritto «sorge la luna». Lapo attraversa il palco con una candela, dicendo «luna». Il pubblico lo accetta.`);
+  nascondi(); await bis(C); mostra(pub());
   await D(C, `celsoSp n| «La camera del re. Il re crede di essere solo.»
     taddeoSp n| Tutti mi guardano, di giorno. Guardano la corona, il mantello, il naso. Nessuno ha mai chiesto: «Lì dentro, chi c'è?»
     | Si passa una mano sul viso, come per sfilarselo.

@@ -7,6 +7,7 @@ import { ui } from '../ui.js';
 import { CHATS } from './chats.js';
 import { ADULTI } from './chars9.js';
 import { chiudi } from './storie.js';
+import { primo as bis } from './bis.js';
 
 export const PALCHI9 = {};
 const palco = (C, id) => { nomi(); return PALCHI9[id](C); };
@@ -413,7 +414,7 @@ export async function nascita(C) {
     | Due giri, e ne avanza abbastanza da farle anche da coperta. Ecco a che cosa serviva, tutta quella lunghezza.
     | Ione canta. È una cosa che le è rimasta addosso dalla torre. Tre note che salgono, due che scendono. L'ultima, scende.
     arenP n| Ne manca una. Anzi due. Io le campane le sento. Non finisce così.
-    ioneP c| Finisce con altre due. Però quelle si cantano con gli occhi chiusi. Un'altra volta.`);
+    ioneP c| Finisce con altre due. Però quelle si cantano con gli occhi chiusi. Un'altra volta.`); await bis(C);
   legame('accordoUP'); await C.fade(1, 1600); healAll();
 }
 export async function anno7(C) {
