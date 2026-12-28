@@ -2,6 +2,8 @@
 import { S } from '../state.js';
 import { STORY, D } from './story.js';
 export const CARTELLI = {
+  bivioDb: [`| Quattro frecce. Qualcuno le ha rimesse dritte tutte e quattro. Dietro il palo c'è ancora inciso «*Torno subito*».\n| Sotto, con un'altra mano, fresco: «*Anch'io*». La mano è quella della pastora.`],
+  fioreDb: ['| Quattro frecce, tutte dritte. Una indica il pero. Ieri non c\'era.'],
   stradaOb: [`| «SOTTOVOCE, trecento metri». Sotto, con un gesso: «È più vicino di quanto sembra».`],
   pianaAp: [`| «Ponteluce, sempre dritto. Se pende, siete arrivati.»
 | Sotto, a matita, con la grafia di un bambino: «Qui ci va un paese».`, `| «Di là il colle, di qua il bosco. Per la minestra seguite il naso.»

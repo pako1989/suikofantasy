@@ -1,0 +1,17 @@
+// Mappe e campi di battaglia di «A primavera». Hanno tutte un nome che finisce in Db.
+import { M, MAPS, ARENAS, arena } from './maps.js';
+import '../art/props48.js';
+const CAMPI = ['albero', 'albero2', 'cespuglio', 'albero'], via = { chests: [], exits: [] };
+const incrocio = pero => () => { const m = new M(30, 24, 'T'); m.rect(3, 4, 24, 16, '.').path([[3, 15], [26, 15]], 3, ',').path([[17, 6], [17, 19]], 3, ',').blob(10, 9, 4.4, 2.8, 'g').blob(23, 18, 2.6, 1.6, 'g').forest(CAMPI, 48, .5, '.'); return m.put([pero, 11, 9, { id: 'peroDb' }], ['tomba', 8.4, 10.2, { id: 'tomba48' }], ['bisacciaDb', 13.6, 9.6, { id: 'bisaccia' }], ['cartello', 14.6, 13, { id: 'cartello48' }], ['bancarella', 21, 12.4, { id: 'bancarella' }], ['barile', 23.6, 12], ['staccionata', 5, 13], ['staccionata', 6.1, 13], ['staccionata', 7.2, 13], ['fieno', 24, 8], ['fieno', 25.4, 8.6], ['sasso', 7, 18.4]).out(); };
+Object.assign(MAPS, {
+  bivioDb: { name: 'Il Bivio di Sant\'Orso', fuori: 'prato', theme: 'terra', env: 'mattina', music: 'speranza', ...via, build: incrocio('peroDb') },
+  fioreDb: { name: 'Il Bivio di Sant\'Orso', fuori: 'prato', theme: 'terra', env: 'giorno', music: 'speranza', ...via, build: incrocio('pero') },
+  capannaDb: { name: 'La capanna delle frecce', fuori: 'prato', theme: 'interno', env: 'internoN', music: 'memoria', ...via, build: () => new M(18, 14, '#').rect(1, 3, 16, 10, 'w').rect(6, 7, 6, 4, 'R').put(['puntaDb', 4, 4.4, { id: 'frecce' }], ['uscioDb', 9, 2.4, { id: 'collina', nofoot: 1 }], ['gufineDb', 12.4, 2.2, { id: 'finestra48', nofoot: 1 }], ['brandaDb', 15, 5, { id: 'branda' }], ['stufaDb', 2.6, 8.4], ['cassa', 16, 11.4], ['barile', 1.8, 11.6], ['lanterna', 14.8, 9]).out() },
+  colleDb: { name: 'Colle Ferro', fuori: 'prato', theme: 'terra', env: 'notte', music: 'cella', ...via, build: () => { const m = new M(28, 22, 'T'); m.rect(3, 4, 22, 14, '.').blob(14, 10, 6, 3, ',').blob(6, 16, 2.4, 1.4, 'g').blob(22, 15, 2.6, 1.6, 'g').forest(CAMPI, 49, .4, '.'); return m.put(['elmiDb', 15, 6.4], ['capannaDb', 6.4, 8.4], ['sasso', 20, 8], ['cespuglio', 23, 11], ['sasso', 9, 15]).out(); } },
+  casaDb: { name: 'La casa di Egidia', fuori: 'prato', theme: 'interno', env: 'interno', music: 'ninna', ...via, build: () => new M(19, 14, '#').rect(1, 3, 17, 10, 'w').rect(6, 8, 7, 4, 'R').put(['stufaDb', 6, 4], ['finestraDb', 10, 2.4, { id: 'finestra48', nofoot: 1 }], ['tavolaDb', 9.4, 8.4, { id: 'tavola' }], ['scalaDb', 16, 4.4, { id: 'scala' }], ['ganciDb', 3, 2.2, { id: 'gancio', nofoot: 1 }], ['sacchi', 1.9, 11.6], ['vaso', 17, 11], ['libreria', 13, 3.8]).out() },
+  sogliaDb: { name: 'Valdombra', fuori: 'prato', theme: 'terra', env: 'alba', music: 'speranza', ...via, build: () => { const m = new M(26, 22, 'T'); m.rect(3, 4, 20, 14, '.').path([[13, 9], [13, 17]], 3, ',').path([[3, 15], [22, 15]], 3, ',').blob(7, 10, 2.6, 1.6, 'g').forest(CAMPI, 50, .5, '.'); return m.put(['casa', 13, 9], ['orto', 18, 11], ['staccionata', 7, 12], ['staccionata', 8.1, 12], ['pozzo', 19.6, 7.6], ['barile', 9.6, 9]).out(); } },
+});
+Object.assign(ARENAS, {
+  stradaDb: arena('terra', 'giorno', '.', m => m.blob(8, 8, 5, 2.6, ',').put(['cartello', 4, 4], ['staccionata', 7, 4], ['staccionata', 8.1, 4], ['fieno', 12.6, 4]), CAMPI, '.'),
+  colleDb: arena('terra', 'notte', '.', m => m.blob(8, 8, 5, 2.6, ',').put(['elmiDb', 4, 4], ['sasso', 9, 3.8], ['capannaDb', 13, 4]), CAMPI, '.'),
+});

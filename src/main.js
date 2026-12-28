@@ -92,6 +92,7 @@ import './data/scene41.js';
 import './data/scene42.js';
 import './data/scene43.js';
 import './data/scene44.js';
+import './data/scene48.js';
 import './data/scene45.js';
 import './data/scene46.js';
 import './data/scene47.js';
