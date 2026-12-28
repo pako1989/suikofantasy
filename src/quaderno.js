@@ -5,6 +5,7 @@ import { nomiDr, SEI as SEIDR, STAGIONI as STAGIONIDR, stagione as stagioneDr } 
 import { REGGE as REGGEMU, saMu, OPERE as OPEREMU, fatta as fattaMu, gelati as gelatiMu, giornoMu } from './data/story36.js';
 import { INDIZI38, MARI as MARI38, indizio as indizioFa } from './data/story38.js';
 import { NOTE40 } from './data/story40.js';
+import { COSE44, PENTOLE, giornoFs, vistoFs } from './data/story44.js';
 import { COLLOQUI, SERE, dettoGf, borsaGf, giornoGf } from './data/story43.js';
 import { COSE42, PISTE42, tappaRn } from './data/story42.js';
 import { COSE41, VERBALI, giornoSl } from './data/story41.js';
@@ -113,6 +114,10 @@ const PAGINE = {
   faro(carta) {
     const L = Object.keys(INDIZI38).filter(indizioFa), n = S.flags.naviFa || { salve: [], arenate: [] }, nomi = k => MARI38.flatMap(m => m.navi).filter(v => n[k].includes(v.id)).map(v => [v.n, k === 'salve' ? 'Passata. Tre colpi di corno.' : 'Parcheggiata sugli scogli. Tutti salvi, e bagnati.']);
     carta(`L'inventario di Nico: ${n.salve.length + n.arenate.length} navi`, voci([...nomi('salve'), ...nomi('arenate')]) || '<p>Ancora nessuna.</p>'); carta('Cose che non tornano', voci(L.map(k => INDIZI38[k])) || '<p>Per ora torna tutto.</p>');
+  },
+  zuppa(carta) {
+    const E = ['Buona. Ma era un\'altra zuppa.', 'Ci siamo quasi.', 'È lei. Ma manca qualcosa.'];
+    for (let i = 0; i <= giornoFs(); i++) { const L = Object.entries(COSE44[i]).filter(([k]) => vistoFs(k)).map(([, v]) => v[0]), v = S.flags.pentFs?.[i]; carta(PENTOLE[i].titolo, `<p>${L.length ? L.join('<br>') : 'Ancora niente. Il fuoco è acceso.'}</p>${v === undefined ? '' : `<p><i>${i === 2 && v === 2 ? 'È lei.' : E[v]}</i></p>`}`); }
   },
   fabbro(carta) {
     const n = giornoGf(), G = ['Il primo giorno', 'Il secondo giorno', 'Il terzo giorno'], E = ['Dopo.', 'Quasi. Mancava una parola.', 'Detto.'];
