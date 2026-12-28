@@ -5,6 +5,8 @@ import { nomiDr, SEI as SEIDR, STAGIONI as STAGIONIDR, stagione as stagioneDr } 
 import { REGGE as REGGEMU, saMu, OPERE as OPEREMU, fatta as fattaMu, gelati as gelatiMu, giornoMu } from './data/story36.js';
 import { INDIZI38, MARI as MARI38, indizio as indizioFa } from './data/story38.js';
 import { NOTE40 } from './data/story40.js';
+import { FATTI as FATTI47, NASCOSTI, attoAs } from './data/story47.js';
+import { POSTI } from './nascondi.js';
 import { COSE46, giornoOt, vistoOt } from './data/story46.js';
 import { frasi as frasiVn } from './data/story45.js';
 import { COSE44, PENTOLE, giornoFs, vistoFs } from './data/story44.js';
@@ -116,6 +118,12 @@ const PAGINE = {
   faro(carta) {
     const L = Object.keys(INDIZI38).filter(indizioFa), n = S.flags.naviFa || { salve: [], arenate: [] }, nomi = k => MARI38.flatMap(m => m.navi).filter(v => n[k].includes(v.id)).map(v => [v.n, k === 'salve' ? 'Passata. Tre colpi di corno.' : 'Parcheggiata sugli scogli. Tutti salvi, e bagnati.']);
     carta(`L'inventario di Nico: ${n.salve.length + n.arenate.length} navi`, voci([...nomi('salve'), ...nomi('arenate')]) || '<p>Ancora nessuna.</p>'); carta('Cose che non tornano', voci(L.map(k => INDIZI38[k])) || '<p>Per ora torna tutto.</p>');
+  },
+  casa(carta) {
+    const T = ['Oggi, la sera', 'Sessant\'anni fa', 'Novant\'anni fa', 'Trent\'anni fa, la piena', 'Oggi, la notte', 'Trent\'anni fa, dopo'], sa = S.flags.saAs || {}, N = {}, E = ['Non è arrivata.', 'È arrivata, a modo suo.', 'È arrivata.'];
+    carta('Dove siamo', `<p>${T[attoAs()]}.</p><p><i>Le cose vanno solo avanti. Le parole vanno solo indietro. Quello che si è aperto resta com'è.</i></p>`);
+    for (const k in FATTI47) if (sa[k]) for (const p of FATTI47[k][0]) (N[p] ||= []).push(FATTI47[k][1]); carta('Che cosa si sa della casa', Object.entries(N).map(([p, L]) => `<p><b>${POSTI[p][0]}</b><br>${L.join('<br>')}</p>`).join('') || '<p>Ancora niente.</p>');
+    const H = S.flags.nascAs || []; if (H.length) carta('Che cosa è stato nascosto', H.map((v, i) => `<p><b>${NASCOSTI[i]().titolo}</b><br>${POSTI[S.flags.doveAs[i]][0]}. ${S.flags.trovAs?.[i] ? E[v] : 'Aspetta.'}</p>`).join(''));
   },
   esame(carta) {
     const G = ['Il primo giorno', 'Il secondo giorno', 'La notte'], E = ['Nessuno fuori.', 'Qualcuno è rimasto indietro.', 'Fuori tutti.'];

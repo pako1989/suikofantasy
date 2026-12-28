@@ -486,3 +486,11 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Pulsante «Smetti» nei tre giochi nuovi, solo al tavolo. La prova ora controlla anche i pulsanti tagliati e lo schermo in orizzontale: ne ha trovato uno, corretto.
 - «Venerdì da Brando» ha sette posti: riprovato con due, tre e sette ospiti e con tutti i finali. Chi aveva già fatto l'impresa con sei la conserva.
 - Non provata su un telefono vero.
+
+## 0.114.0: Sotto la terza asse
+
+- Storia nuova aperta a tutti, con un modo di giocare nuovo: nascondere una cosa in un'epoca perché arrivi in un'altra, ragionando su quello che la casa ha passato.
+- Prova dall'inizio ai tre finali, con cinque partite diverse; per ogni nascondiglio la prova controlla che il posto giusto sia uno solo e che ogni posto sbagliato si possa scartare guardandosi intorno.
+- Scontri rigiocati 40 volte in automatico per difficoltà: capo vinto fra il 93% e il 100% a Normale e fra il 45% e il 50% a Difficile; gli altri sempre a Normale, dall'88% in su a Difficile.
+- Schermate guardate in verticale, in orizzontale e su un telefono piccolo.
+- Volti classici provvisori. Non provata su un telefono vero.
