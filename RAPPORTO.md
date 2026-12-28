@@ -396,3 +396,9 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - I tre schemi del mare sono stati cercati da un programma: il risolutore controlla che si possano salvare tutte le navi, e che al buio non basti.
 - Capi misurati in automatico, 40 partite: a Normale 95% e 100%, a Difficile 55% tutti e due.
 - Undici ritratti classici e apertura a pixel, provvisori. Non provata su un telefono vero.
+
+## 0.102.0: un filmato per ogni capitolo
+
+- Quattro filmati nuovi, fra 24 e 28 secondi, controllati come il primo da `test/film.cjs`: coprono lo schermo nei due versi, finiscono con la loro musica, si saltano, si spengono e si rivedono.
+- Le immagini sono state create con un programma in locale, salvo cinque paesaggi fatti dall'autore. L'autore non le ha viste prima, per sua richiesta.
+- Non provati su un telefono vero.
