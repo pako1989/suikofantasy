@@ -1,0 +1,169 @@
+// Venerdì da Brando: dialoghi, brindisi e finali. ATTENZIONE: contiene la fine di sette storie brevi, e viene dopo la storia principale.
+// Una sera sola. A tavola c'è chi ha già la sua storia finita (OSPITI), e parla secondo l'ultimo finale visto (come()). Chi manca è una sedia vuota, senza dire di chi.
+// Prima si parla con tutti, poi si servono i piatti e Brando dice tre frasi (discorso.js): ognuna è di qualcuno, e gli torna indietro. Le parole di due ospiti insieme stanno in COPPIE45.
+import { S } from '../state.js';
+import { D } from './story.js';
+import { visti } from './finali.js';
+import { chiudi, storia, finita } from './storie.js';
+import { discorso } from '../discorso.js';
+
+export const PALCHI45 = {};
+const palco = (C, id) => PALCHI45[id](C);
+export const OSPITI = { corvo: 'guado', selene: 'bugie', runa: 'orme', goran: 'fabbro', fosco: 'zuppa', latta: 'latta' }; // chi, e la sua storia
+// L'ultimo finale visto. Chi aveva finito prima che si tenesse il conto ha solo l'elenco: vale il più lontano
+export const come = id => { const v = visti(), q = Object.keys(v.fini?.[id] || {}).map(Number); return v.ultimo?.[id] ?? (q.length ? Math.max(...q) : 0); };
+export const presenti = () => S.flags.tavolaVn || Object.keys(OSPITI).filter(k => finita(OSPITI[k]));
+export const sentito = k => !!S.flags.sentitiVn?.[k], pronti = () => presenti().every(sentito);
+const CONTO = ['zero', 'uno', 'due', 'tre', 'quattro', 'cinque', 'sei'];
+const f = k => come(OSPITI[k] || k);
+
+// ---------------------------------------------------------------- Prima di cena
+export async function apertura(C) {
+  S.flags.tavolaVn = presenti(); const n = presenti().length, vuote = 6 - n;
+  await palco(C, 'prima'); C.music('villaggio'); await C.fade(0, 1400);
+  await D(C, `| Un altro venerdì. Da Brando e basta. Tre tavoli sono stati spinti uno contro l'altro, e quello storto fa da capotavola.
+    nellaBu n| Balla tutta la fila.
+    brando f| È una tavolata viva.
+    nellaBu n| È una frana con la tovaglia.
+    ${['| Nella ha smesso di essere in prova. Lo ha deciso sua madre, che è arrivata un venerdì, ha assaggiato la minestra, e si è messa il grembiule senza dire una parola.\n    nellaBu n| Oggi mia madre è a comprare il sale. Ne ha preso tanto. Dice che è per *lei*.', '| Il muro dei piatti rotti è alla terza colonna. Nella ha cominciato a rompere quelli brutti per primi.\n    nellaBu n| È una strategia.', '| Sotto le tacche dei piatti rotti c\'è un nome, scritto col gesso da una mano grande. Nella non l\'ha cancellato. Ha solo raddrizzato la prima O.\n    nellaBu n| Sono tornata per il gessetto. Che sia chiaro.\n    brando n| Chiarissimo.'][come('conti')]}
+    @wait 400
+    nellaBu n| Sei sedie. Quanti hanno risposto?
+    brando n| ${n === 6 ? 'Tutti.' : CONTO[n][0].toUpperCase() + CONTO[n].slice(1) + '.'}
+    nellaBu ${n === 6 ? 's| Tutti *tutti*?' : `n| E ${vuote === 1 ? 'l\'altra' : `le altre ${CONTO[vuote]}`}?`}
+    brando ${n === 6 ? 't| Tutti. Ho riletto sei volte. Poi ho bruciato la minestra.' : 'n| Le lascio. Una sedia mangia poco.'}`);
+  await C.fade(1, 600); await palco(C, 'arrivi'); C.sfx('door'); await C.fade(0, 900);
+  for (const k of presenti()) await D(C, ARRIVA[k]);
+  await D(C, `nellaBu n| La minestra vuole ancora un quarto d'ora.
+    brando n| Allora faccio il giro.
+    nellaBu n| E poi, a tavola, tre frasi. L'oste le dice sempre.
+    brando s| Tre? *In fila?*
+    nellaBu f| Ascolti gli altri, prima. Così le ruba.`);
+}
+const ARRIVA = {
+  corvo: `| La porta si apre e non entra nessuno. Quando si richiude, c'è un uomo con un becco seduto sulla trave.
+    brando n| Scendi. La trave non è apparecchiata.
+    corvo n| Verificavo le uscite. Sono due e mezza.`,
+  selene: `@sfx hit ; wait 300
+    | Due colpi esatti. Entra una donna dritta come una riga. Guarda l'orologio, poi il cartello con gli orari, poi Brando.
+    selene n| L'invito dice «verso le otto». Verso, da che parte?
+    brando f| Da questa. Entra.`,
+  runa: `@sfx door ; wait 300
+    | Entra il freddo. Poi un muso grigio. Poi, attaccata al muso, una ragazza con una pelle sulle spalle.
+    runa n| Grigio dice che la tua porta è bassa.
+    brando n| È lui che è alto.
+    runa n| Anche questo, dice.`,
+  goran: `@sfx door ; wait 300
+    | La porta cigola. Smette. Quello che entra è grande quanto lo stipite, e ha già in mano la boccetta dell'olio.
+    goran n| Fatto.
+    brando f| Buonasera anche a te.`,
+  fosco: `| Fosco è in cucina. Nessuno l'ha sentito entrare. Ha già assaggiato la minestra, e ha una mano sugli occhi.
+    fosco n| Brando. Che cosa ti ha fatto, il sedano?
+    brando a| È un ospite. Gli ospiti stanno di *là*.`,
+  latta: `@sfx bolt ; wait 400
+    | Sulla soglia si ferma un automa. Si pulisce i piedi sullo stuoino. Uno. L'altro. Poi di nuovo il primo.
+    latta f| BUONASERA. HO PORTATO DUE TAZZE. NON BEVO.
+    brando t| ...Lo so, per chi è l'altra. Vieni.`,
+};
+
+// ---------------------------------------------------------------- Quello che racconta ognuno, e quello che posa in tavola. Secondo il suo finale
+export const PORTA = {
+  corvo: () => [`corvo n| ${['Ho portato un fico.\nbrando s| Un fico? A dicembre?\ncorvo n| Viene da un albero che a quell\'altezza non può vivere. Gliel\'abbiamo detto. Non ci ascolta.\ncorvo t| Tre anni che lo piantiamo. Quest\'anno ne ha fatto uno.\n| Lo posa in mezzo alla tavola. È grande come una noce, e molto brutto.\nbrando n| Chi lo mangia?\ncorvo n| Nessuno. È una prova.', 'Ho portato un nodo.\n| È uno spago da legna, legato in un modo che Brando non ha mai visto. Corvo lo posa sul piatto come se fosse di vetro.\ncorvo n| Ogni inverno lascio della legna in un posto. Ogni inverno ne trovo dell\'altra, legata così.\nbrando n| E chi è?\ncorvo n| Potrei scoprirlo in due giorni. È il mio mestiere.\nbrando n| E?\ncorvo f| Due giorni è pochissimo. Non ho mai trovato il tempo.', 'Ho portato una mappa. Vera.\nbrando s| Le fai anche *vere*?\n| Sei case, un pozzo, un fico. Il fico sembra un cavolo.\nbrando n| E questo dov\'è?\ncorvo t| Non c\'è più. Lo metto su tutte le carte. Così chi va in guerra, per un momento, si chiede chi ci abitava.\nbrando n| Funziona?\ncorvo n| Un capitano, uno solo, mi ha chiesto il nome della signora. L\'ho lasciato vincere a carte.'][f('corvo')]}`, 'fico'],
+  selene: () => [['selene n| Pane. Di Pietralenta. L\'ha fatto una signora che mente malissimo.\nbrando n| E l\'hai arrestata?\nselene n| Ho mangiato da lei. Sette volte.\nselene f| Il figlio è a casa. Ha ripreso a lamentarsi della minestra. Lei dice che è il rumore più bello che c\'è.\nbrando n| E tu dormi?\nselene n| Nove ore. Ieri dieci. Ho verificato: si può.', 'selene n| Una busta. Mi serve un francobollo.\nbrando n| Ancora il giovedì?\nselene n| Ogni giovedì. Oggi ho scritto che la gamba è guarita, che ha conosciuto una ragazza, e che lei gli fa la minestra troppo salata.\nselene t| Ho dovuto inventare la ragazza. Ci ho messo due ore. Le ho dato i capelli rossi.\nbrando n| E non ti fa male, dire bugie?\nselene n| Le dico a una persona sola. Lei sa che sono bugie. Io so che lo sa.\nselene c| Non trovo la parola, per questa cosa. Di sicuro non è «reato».', 'selene n| Una calza. La seconda è in viaggio.\nbrando s| *Una?*\nselene n| Il ragazzo ha scritto che ne ha perse due. Sua madre ne ha spedite due, da posti diversi. Il postino dice che così, se fermano il sacco, almeno un piede arriva.\nselene f| Ho controllato il percorso. È un buon sistema. L\'ho proposto all\'Impero.\nbrando n| E l\'Impero?\nselene n| Ha chiesto a che cosa servisse la calza.'][f('selene')], 'pane'],
+  runa: () => [['runa n| Un pezzo di slitta. Rossa.\n| È un listello dipinto, coi bordi arrotondati da tanti giri di carta vetrata.\nruna n| Oddo ne fa una nuova ogni anno. La piccola cresce. Le vecchie Grigio le mastica.\nbrando n| E lui, la zampa?\nruna t| Quando nevica gli fa male. Allora si sdraia, e la piccola gli ci si siede sopra.\nruna f| È un segreto: pesa troppo. Lui dice di no.', 'runa n| Un cuscino. Per terra, vicino alla stufa.\nbrando n| Per il lupo?\nruna n| Per Isa. Domani. Oggi ha la tosse. Grigio l\'ha contata tre volte ed è uscito malvolentieri.\nruna f| Poi il lupo sul cuscino ci va lui. Ma prima si dice che è per Isa.', 'runa n| Un osso.\n| È storto, e ha dei segni di denti molto piccoli.\nbrando n| ...Grazie.\nruna n| È in prestito. Grigio lo porta alla piccola, lei lo rimanda. Ogni volta torna un po\' più corto.\nruna t| La gente lascia le cose e se ne va. Questo invece va e viene.\nruna f| È la mia cosa preferita che puzza.'][f('runa')], 'osso'],
+  goran: () => [['goran n| Cardine.\n| Lo posa sul tavolo. È storto, e pulitissimo.\nbrando n| È per la mia porta?\ngoran n| No. Di Nela.\n| Lascia passare un po\' di tempo. Con Goran si impara a lasciarlo passare.\ngoran t| Viene a Natale. Resta due giorni. Poi tre.\nbrando n| E quest\'anno?\ngoran f| Ha chiesto un letto.', 'goran n| Chiodi. Li ha fatti lei.\n| Sono undici. Nove sono dritti.\nbrando f| Buoni!\ngoran n| Due no.\nbrando n| E perché li hai portati?\ngoran f| Sono i primi.', 'goran n| Mi hanno chiesto un discorso.\n| È la frase più lunga che gli abbia sentito dire dall\'estate. Brando si siede.\nbrando s| Un altro?\ngoran n| Per la ventesima porta. Ho detto di no.\nbrando n| E loro?\ngoran n| Hanno riso. Hanno scritto «no» sul muro. Con la data.\n| Posa sulla tavola un bicchiere scheggiato. È quello con cui hanno brindato.\ngoran f| È un bel no.'][f('goran')], 'cardine'],
+  fosco: () => [['fosco n| Un vasetto. Non annusarlo.\n| Troppo tardi.\nbrando a| Che *roba* è?!\nfosco n| Ruta. Serve in una zuppa. Una famiglia crede che ci vada il rosmarino, e io gliel\'ho lasciato credere.\nbrando n| E ti pesa?\nfosco t| La sera, prima di servire, assaggio dalla scodella di tutti. Dicono che sono goloso.\nfosco n| Tu puoi pensarlo. Ma a voce alta di\' «goloso».', 'fosco n| Una scodella.\nbrando n| Ne ho dodici.\nfosco n| Hai dodici piatti fondi. Questa è la quinta di un servizio da quattro. Me la fanno trovare al mio posto ogni lunedì.\nfosco t| Lunedì scorso non c\'era. L\'aveva presa il bambino, per il gatto. Mi hanno chiesto scusa in tre.\nfosco f| Non mi avevano mai chiesto scusa per una scodella. Me la sono fatta prestare per farvela vedere.', 'fosco n| Una finestra.\nbrando s| Hai portato una *finestra*?\nfosco n| Un pezzo. La maniglia. L\'hanno cambiata, perché chiudeva troppo bene.\n| La posa sulla tavola. È di ottone, consumata da una parte sola.\nfosco t| Ne sono entrati altri due. Una mangia in piedi. L\'altro ha chiesto se poteva lavare i piatti, e ha pianto lavandoli.\nfosco f| Zaira ci va la domenica. Bussa *alla porta*. Non l\'avevo mai vista farlo.'][f('fosco')], 'vasetto'],
+  latta: () => [['latta n| UNA TAZZA È MIA. UNA TAZZA È SUA.\n| Le posa vicine. Gira i manici nella stessa direzione.\nbrando t| E la coperta?\nlatta n| LA PORTO SEMPRE. C\'È CORRENTE.\nbrando n| Stasera la stufa va a tutta, Latta.\nlatta n| LO SO. SULLA COPERTA LUI DICEVA: «CAPITA». LA TENGO PER QUANDO CAPITA.', 'latta n| UNA TAZZA È MIA. UNA TAZZA È SUA.\n| Dentro la seconda c\'è un cacciavite.\nbrando n| Quello è...\nlatta n| CORRETTO. LO CERCAVA OGNI MATTINA. ERA SEMPRE NELLA SUA MANO.\nlatta t| ADESSO È SEMPRE NELLA MIA. NON L\'HO ANCORA PERSO. CI STO PROVANDO.\nbrando s| A *perderlo*?\nlatta n| PER CERCARLO.', 'latta n| UNA TAZZA È MIA. UNA TAZZA È SUA.\n| Versa il caffelatte in tutte e due. Poi si volta verso Brando.\nlatta n| NE VUOI?\nbrando f| No, grazie. Ceno fra poco.\nlatta n| VA BENE. È LA FRASE CHE MI PIACE DIRE. LE RISPOSTE VANNO BENE TUTTE.'][f('latta')], 'tazze'],
+};
+// Le frasi che Brando può dire a tavola. Quelle degli ospiti si imparano ascoltandoli; le sue ce le ha già, e si sente
+const SUE = {
+  sale: { t: '«Il sale ce l\'ho messo.»', r: `| Silenzio. Tutti assaggiano. Tutti guardano altrove.\nnellaBu n| Le voglio bene lo stesso.\nbrando a| L'*ho messo*!\n| Dal fondo della tavola qualcuno fa passare la saliera, di mano in mano, senza farsi vedere. La vedono tutti.` },
+  lungo: { t: '«Un discorso breve: nel lontano inverno del...»', r: `| Brando arriva fino alla seconda virgola. Nella gli mette in mano il mestolo.\nnellaBu n| Bellissimo. Si raffredda.` },
+};
+const FRASE = {
+  nella: { t: '«Ventuno piatti rotti. Nessuno era vuoto.»', r: `nellaBu s| ...L'ha contato anche lei?\nbrando n| Tutte le sere. Dopo che sei andata a letto.\nnellaBu t| Il quattordici era mezzo vuoto.\nbrando f| Mezzo *pieno*. Era il mio.` },
+  corvo: { t: '«Si può portare la legna senza sapere a chi.»', r: `| Corvo guarda la tavola. Il becco nasconde quasi tutto. Quasi.\ncorvo n| Fonte attendibile?\nbrando f| La migliore.\ncorvo f| Allora la metto agli atti.` },
+  selene: { t: '«Dormite. Domani provate a dormire un\'ora di più.»', r: `selene n| È un ordine?\nbrando n| È un brindisi.\nselene n| Ne prendo nota come ordine. Funziona meglio.\n| Scrive. Poi, sotto, disegna una casa. È storta, e sembra che ci stia bene qualcuno.` },
+  runa: { t: '«Quando torna, puzza. Fatelo entrare lo stesso.»', r: `| Sotto la tavola qualcosa di molto grosso si sposta, e tre persone perdono una scarpa.\nruna f| Dice che ha capito che è lui.\nruna f| Dice anche: grazie, tu.` },
+  goran: { t: '«Dopo è una parola lunga. Mangiamo adesso.»', r: `| Goran alza gli occhi dal piatto. Era già vuoto. Lo spinge avanti di un dito.\ngoran n| Ancora.\n| Di tutta la sera, è la parola che a Brando piace di più.` },
+  fosco: { t: '«Uno in più si trova sempre. Basta non chiudere bene.»', r: `| Fosco non dice niente. Si alza, va alla finestra, la socchiude di due dita, e torna a sedersi.\nnellaBu n| Entra freddo.\nfosco f| Sì. È lì per quello.` },
+  latta: { t: '«Chiedete sempre: hai già cenato?»', r: `| L'automa posa la tazza. Gli occhi si accendono un po' di più.\nlatta n| QUATTRO COPIE. E ADESSO UNA QUI.\nlatta f| STO CONTANDO CHI ASCOLTAVA. TUTTI. È UN BUON POSTO DOVE METTERLA.` },
+};
+export const frasi = () => ({ ...Object.fromEntries(['nella', ...presenti()].filter(sentito).map(k => [k, FRASE[k]])), ...SUE });
+
+// ---------------------------------------------------------------- Due ospiti insieme. Quindici coppie, una volta sola
+export const COPPIE45 = {
+  'corvo selene': `selene n| Nove anni fa ho comprato una mappa. Dodici corone. Ho camminato un giorno intero verso un ponte.\ncorvo n| E il ponte?\nselene n| Era un lago.\ncorvo n| ...Bello?\nselene c| Molto. È la cosa peggiore che posso dire di quella mappa.`,
+  'corvo runa': `runa n| Hai girato la casa tre volte, prima di entrare.\ncorvo s| Non ho lasciato impronte.\nruna n| No. Hai lasciato i posti dove non volevi lasciarle.\n| Corvo ci pensa per tutta la sera. A un certo punto prende appunti.`,
+  'corvo goran': `| Corvo apre una carta e indica un punto a nord, dove c'è scritto «nessuno».\ncorvo n| Questa è vecchia. Quanti siete, adesso?\ngoran n| Ventitré.\n| Lui cancella e corregge. Goran guarda la cifra asciugarsi.\ngoran n| Ventiquattro. In primavera.`,
+  'corvo fosco': `corvo n| Da che parte sei entrato?\nfosco n| Da che parte sei entrato tu?\n| Si guardano. È la conversazione più rilassata che abbiano avuto da settimane.`,
+  'corvo latta': `latta n| IL BECCO È UN FILTRO?\ncorvo n| È un'abitudine.\nlatta n| ANCHE IL MIO BRACCIO STORTO. POTREBBERO RADDRIZZARLO. POI CHI LO RICONOSCE.`,
+  'runa selene': `selene n| Lei non sa mentire. È vero?\nruna n| Sì.\nselene n| Come mi trova?\nruna n| Stanca. Però meno. Hai un occhio più riposato dell'altro.\n| Selene si guarda nel cucchiaio, prima da un lato, poi dall'altro.\nselene s| ...È esatto.`,
+  'goran selene': `| Selene controlla la sedia di Goran: quattro gambe, tutte alla stessa altezza.\nselene n| È l'unica dritta di tutta la sala.\ngoran n| L'ho limata.\nselene n| Quando?\ngoran n| Adesso.`,
+  'fosco selene': `| La prima scodella è davanti a loro. Selene aspetta che cominci Fosco. Fosco aspetta che cominci Selene.\nnellaBu n| Qual è il problema?\nselene n| Non mangio mai per prima.\nfosco n| Nemmeno io.\n| Vanno avanti così finché Nella infila un cucchiaio in tutte e due le scodelle. Poi li guarda male, da viva.`,
+  'latta selene': `latta n| LEI HA SCRITTO: «LICENZA». PER QUANTE ORE È STATA IN LICENZA?\nselene n| Quattro. Poi ho trovato qualcosa da fare.\nlatta n| ANCH'IO. TRENTA SERE. NON POTEVO MUOVERMI. È STATO IL PERIODO IN CUI HO LAVORATO DI PIÙ.`,
+  'goran runa': `| Goran e Runa sono seduti vicini. Nessuno dei due parla. Passano così due minuti, poi cinque.\nnellaBu n| Hanno litigato?\nruna s| No. Stiamo chiacchierando.\ngoran n| Sì.`,
+  'fosco runa': `| Un muso grigio è appoggiato sulle ginocchia di Fosco. Ha gli occhi di uno che non mangia da un secolo.\nfosco n| Ha già cenato?\nruna n| Due volte. Ma non sa mentire neanche lui: guarda la coda.\n| La coda batte. Un pezzo di formaggio, misteriosamente, cade.`,
+  'latta runa': `latta n| IL LUPO RUSSA A OTTANTA BATTITI AL MINUTO.\nruna f| Quando è contento.\nlatta n| HO REGISTRATO. SE UNA NOTTE LUI NON C'È, TE LO FACCIO SENTIRE.\n| Runa non dice niente. Poi si toglie la pelle dalle spalle, e la mette sulle spalle a lui. Non serve. Se la tiene.`,
+  'fosco goran': `fosco n| Cipolle?\ngoran n| Tante.\nfosco n| Quante è «tante»?\n| Goran apre una mano. Poi l'altra. Fosco lo guarda con un rispetto nuovo.`,
+  'goran latta': `| Quando l'automa si muove, il ginocchio sinistro fa tre note. Goran ha già la boccetta dell'olio in mano.\nlatta n| NO, GRAZIE. È UNA CANZONE.\n| Goran si ferma. Rimette il tappo.\ngoran n| Bella.`,
+  'fosco latta': `latta n| ANALISI DELLA MINESTRA. NESSUN VELENO.\n| Fosco smette di mescolare.\nfosco t| È il complimento più bello che mi abbiano fatto in ventidue anni.\nlatta n| NESSUN SALE, ANCHE.\nfosco n| Quello lo dicevamo dopo.`,
+};
+const chiave = (a, b) => [a, b].sort().join(' ');
+export const coppiaPer = k => presenti().filter(j => j !== k && sentito(j)).map(j => chiave(j, k)).find(q => COPPIE45[q] && !S.flags.coppieVn?.[q]);
+const TACE = { corvo: 'corvo n| Tutto regolare. Lo dico io, quindi controllate.', selene: 'selene n| Ho riposato dodici minuti a occhi aperti. Vada pure.', runa: 'runa n| Grigio dice: quando si mangia?', goran: '| Goran annuisce. È una conversazione intera.', fosco: 'fosco n| La minestra. Io la guardo da qui. Lei lo sente.', latta: 'latta n| ASPETTO. SONO BRAVISSIMO.' };
+// Chi è a tavola, quando gli si parla: prima la sua storia, poi quelle in due, poi una battuta
+export const parla = k => async C => {
+  if (!sentito(k)) { await D(C, PORTA[k]()[0]); (S.flags.sentitiVn ||= {})[k] = 1; C.sfx('ok'); return; }
+  const q = coppiaPer(k); if (!q) return D(C, TACE[k]); await D(C, COPPIE45[q]); (S.flags.coppieVn ||= {})[q] = 1;
+};
+export const nella = async C => {
+  if (!sentito('nella')) { await D(C, `nellaBu n| Ventuno. Più quello di ieri, che era già incrinato e non lo conto.\nbrando n| Li conti, e io li ricompro.\nnellaBu n| Se vuole smetto.\nbrando n| Di romperli?\nnellaBu f| Di contarli.`); (S.flags.sentitiVn ||= {}).nella = 1; return; }
+  const m = presenti().filter(k => !sentito(k)).length; return D(C, m ? `nellaBu n| ${m === 1 ? 'Ce n\'è ancora uno' : `Ce ne sono ancora ${CONTO[m]}`} che ha portato qualcosa. Si vede da come tiene${m === 1 ? '' : 'no'} le mani.` : 'nellaBu n| La minestra è pronta. La pentola è sulla stufa, le tre frasi sono sue.');
+};
+
+// ---------------------------------------------------------------- A tavola
+export async function cena(C) {
+  const n = presenti().length; await palco(C, 'cena'); C.music('ninna'); await C.fade(0, 900);
+  await D(C, `| ${n + 2} scodelle. Brando le riempie una per una, e a ognuna batte tre colpi di mestolo sul bordo della pentola.
+    @sfx hit ; wait 350 ; sfx hit ; wait 350 ; sfx hit ; wait 500
+    | In mezzo alla tavola c'è quello che hanno portato. Non si mangia quasi niente.
+    nellaBu n| Le tre frasi.
+    | Brando si alza. È la parte che gli viene peggio: gli tremano le ginocchia, e balla tutta la fila.`);
+  const V = frasi(), L = await discorso({ titolo: 'Tre frasi in piedi', dice: 'Quello che si è sentito prima di cena si può restituire. In quest\'ordine.', max: 3, voci: V, tasto: 'Alza il bicchiere' }); S.flags.detteVn = L;
+  for (const k of L) await D(C, `brando n| ${V[k].t.slice(1, -1)}\n${V[k].r}`);
+  const sue = L.filter(k => SUE[k]).length;
+  await D(C, sue ? `nellaBu n| ${sue === 2 ? 'Una su tre era buona.' : 'Due su tre erano buone.'}\nbrando n| È la mia media col sale.` : `| Nessuno applaude. Mangiano. Per un oste è molto meglio.\nnellaBu f| Le ha rubate tutte.\nbrando f| Erano le migliori della sala.`);
+  return finale(C);
+}
+async function finale(C) {
+  const n = presenti().length; await C.fade(1, 900); await palco(C, 'tardi'); C.music('memoria'); await C.fade(0, 1200);
+  await D(C, `| Tardi. La stufa è bassa. Se ne vanno uno alla volta, e ognuno, passando, raddrizza la propria sedia.
+    | Quello che hanno portato resta sulla tavola. Nella fa per toglierlo. Poi prende uno strofinaccio e ci spolvera intorno.
+    nellaBu n| E ${n < 6 ? 'le altre sedie' : 'le sedie'}?
+    brando n| Lasciale fuori.`);
+  await D(C, n < 6 ? `nellaBu n| ${6 - n === 1 ? 'Ne manca uno' : `Ne mancano ${CONTO[6 - n]}`}.
+    brando n| Non mancano. Arrivano.
+    | Prende il gessetto. Sul muro, dall'altra parte rispetto ai piatti rotti, fa una colonna nuova. ${n === 1 ? 'Una tacca' : CONTO[n][0].toUpperCase() + CONTO[n].slice(1) + ' tacche'}, e poi lo spazio per ${6 - n === 1 ? 'un\'altra' : `altre ${CONTO[6 - n]}`}.
+    nellaBu n| Venerdì prossimo?
+    brando f| È sempre venerdì, qui. Basta apparecchiare.` : `| Nella conta le sedie. Le riconta. Va al muro, controlla le tacche, e torna.
+    nellaBu s| Sono sette.
+    brando n| Sei.
+    nellaBu n| Sei c'erano. Una l'ha messa lei. Adesso. L'ho vista.
+    @wait 600
+    brando t| Una volta me ne sono andato senza gridare. Da allora, ogni sera, ne metto una per chi non mi ha sentito.
+    nellaBu n| E se non viene nessuno?
+    brando n| Si siede lei. Una sedia, dopo che ha retto per una vita, un po' se lo merita.
+    @wait 900 ; sfx hit ; wait 500 ; sfx hit ; wait 500 ; sfx hit ; wait 900
+    | Tre colpi. Vuol dire che è buona. Solo che questa volta vengono dalla porta.
+    | Fuori c'è qualcuno. Ha freddo, ha visto la luce, e non sa se è tardi.
+    brando f| Hai già cenato?
+    @sfx door ; wait 700
+    nellaBu f| Ventidue scodelle. Vado a romperne una per fare posto.`);
+  await C.fade(1, 1200); chiudi('venerdi', n === 6 ? 1 : 0); S.obj = ''; S.flags.finita = 1; await C.narr(n === 6 ? `«${storia('venerdi').impresa}»` : 'Le sedie libere restano dove sono. Quando una delle altre storie brevi finisce, si torna a cena.'); C.save(); C.theEnd();
+}
+export const OBIETTIVI45 = { giro: 'Fai il giro: senti che cosa ha portato ognuno', servi: 'La minestra è pronta: vai alla stufa' };
+export const COSE45 = {
+  muro: C => D(C, `| Ventuno tacche, col gesso. Accanto alla quindicesima c'è scritto «mamma». Non è un piatto. ${come('conti') ? 'È un giorno in cui Nella ha scritto a casa.' : 'È il giorno che è arrivata.'}`),
+  sedia: C => D(C, '| Una sedia libera. Qualcuno l\'ha spolverata lo stesso.\n| Sul piatto c\'è un biglietto, col ricciolo: «Quando può».'),
+  banco: C => D(C, '| Agnese, Rosa e Tommaso, in fila sul bancone. Stasera hanno tutti e tre un nastro. Nessuno ha il coraggio di chiedere.'),
+};

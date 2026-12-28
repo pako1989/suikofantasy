@@ -160,6 +160,10 @@ A('zuppa', 'Manca qualcosa', 'ninna', { strati: [
   [.05, q => q.cielo([0, '#c88a5a'], [.6, '#e8c088'], [1, '#f0dcb0'])],
   [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#8a5a3a'); cose(q, [['teresaFs', 6, 40, 1]]); chi(q, [['fosco', -28, 54, 'down0']], { s: 1 }); }],
 ], vivo: [] }, 'Una nonna ha lasciato la casa, la vigna e la pentola grande a chi rifà la sua zuppa.', 'Gli eredi se la ricordano in tre modi diversi. A giudicare ha chiamato un cuoco, Fosco.', 'Lui non l\'ha mai incontrata. Nel testamento c\'è scritto: «Ma quasi».');
+A('venerdi', 'Venerdì da Brando', 'ninna', { strati: [
+  [.05, q => q.cielo([0, '#1c2440'], [.6, '#34405e'], [1, '#6a5a5a'])],
+  [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#6a4630'); cose(q, [['tavoloBu', -18, 40, 1], ['stortoBu', 30, 40, 1]]); chi(q, [['brando', 0, 62, 'down0']], { s: 1 }); }],
+], vivo: [] }, 'Dopo il viaggio ognuno ha avuto la sua strada. Alcune le hai già percorse.', 'Da Brando e basta, il venerdì, si apparecchia per sei.', 'Le sedie che restano vuote, lui non le toglie.');
 A('fabbro', 'Una parola l\'una', 'varco', { strati: [
   [.05, q => q.cielo([0, '#5a6a88'], [.6, '#a8b0c4'], [1, '#e0d8d0'])],
   [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#dfe4ee'); cose(q, [['stipiteGf', 14, 40, 1]]); chi(q, [['goran', -16, 52, 'down0']], { s: 1 }); }],
