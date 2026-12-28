@@ -26,15 +26,16 @@ Scegliere la prima voce aperta, farla, giocarla e guardarla su schermo da telefo
 
 Consigliate all'autore, in quest'ordine; si parte dopo la storia breve in corso, salvo che lui dica altro.
 
-1. **Fili fra le storie**: oggetti e persone che passano dall'una all'altra; il filo compare sull'atlante quando si sono trovati i due capi. Partire dai rimandi già presenti (`src/data/camei.js`).
+1. **Fili fra le storie**: fatto nella 0.128.0.
 2. **Primo «E se...»**: un episodio breve in cui una scelta importante è andata diversamente. Separato: non tocca storia vera né salvataggi, si apre solo dopo averla finita.
 3. **Storia che raccoglie i fili**, per ultima.
 
-**Storia matura**, chiesta dall'autore lo stesso giorno, da fare dopo l'atlante: colpi di scena preparati e persone che muoiono davvero, in parte secondo le scelte di chi gioca. Dolore, non dettagli crudi. Niente trama principale.
+**Storia matura**: fatta nella 0.127.0.
 
 
 ## Fatto
 
+- 0.128.0: i fili fra le storie, dodici cose divise da riunire, sull'atlante.
 - 0.127.0: «Contatevi», storia nuova matura, con una fila da decidere ogni notte.
 - 0.126.0: atlante del mondo, dal titolo; volti di «Scusi il ritardo».
 - 0.125.0: «Scusi il ritardo», storia breve su una compagna di viaggio, con le forme di spada da ritrovare.

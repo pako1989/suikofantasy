@@ -44,6 +44,7 @@ const scrivi = (k, d) => { const old = store.get(KEY(k)); if (old) store.set(KEY
 export const POSTI = ['p1', 'p2', 'p3', 'p4', 'p5', 'p6'], DEL_GIOCO = ['auto', '1', 'prima'], CAPITOLI = ['c2', 'c3', 'c4', 'c5'];
 export const chiave = (slot, storia) => storia ? storia + '.' + slot : slot;
 export function save(...quali) {
+  if (S.storia === 'giro') return true; // una passeggiata dall'atlante (src/fili.js): non è una partita
   if (!quali.length) quali = ['auto']; S.when = Date.now(); const n = capitolo(S); if (n) { if (S.capVisto && n > S.capVisto) quali = [...quali, 'c' + n]; S.capVisto = n; }
   const d = JSON.stringify(S); return quali.map(q => scrivi(posto(q), d)).every(Boolean);
 }
