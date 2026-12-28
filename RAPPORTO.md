@@ -414,5 +414,5 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 
 - Storia breve dopo un finale, con un modo di giocare nuovo: girare i cartelli di una mappa.
 - Prova dall'inizio ai tre finali, con quattro partite diverse; ogni carta ha almeno una soluzione e non si risolve da sola.
-- Scontri rigiocati 40 volte in automatico per difficoltà.
+- Scontri rigiocati 40 volte in automatico per difficoltà: capo vinto il 98% a Normale e il 55% a Difficile.
 - Non provata su un telefono vero.
