@@ -4,10 +4,12 @@ Senza spoiler. Una versione alla volta, piccola e provata. Criterio: il gioco de
 
 ## Prossime versioni, in ordine
 
-1. **Aperture anime** delle altre storie: illustrazioni dipinte al posto dei quadri a pixel. Fatte tutte e diciotto.
-2. **Rilettura** generale di testi e ritmo. Prossima storia nuova: avventura, o guerra e famiglia.
-3. **Ritratto anime** di `maestroGi`, quando l'autore lo manda.
-4. **Giro di rifinitura**: cercare difetti che le prove non vedono. Fatti i menu, le botteghe e gli elenchi; e le posizioni di chi parla nelle storie; restano le schermate proprie di ogni storia.
+Indicazione dell'autore del 28 dicembre 2026: migliorare quello che c'è. Niente storie nuove, salvo che le chieda lui.
+
+1. **Storia principale, scena per scena**: un capitolo per versione con `tools/scene.cjs`. Fatto il primo; restano dal secondo al quinto. Le battute non si cambiano.
+2. **Storie più vecchie** del titolo: stesso lavoro su inquadrature, movimento e ritmo.
+3. **Primi minuti, menu e scontri** sul telefono.
+4. **Fluidità**.
 
 Per i punti chiesti dall'autore si prende spunto dai JRPG più noti (incarichi in bacheca, voci del diario da completare, scontri con obiettivi), adattando le idee al gioco senza copiarle.
 
@@ -22,6 +24,7 @@ Scegliere la prima voce aperta, farla, giocarla e guardarla su schermo da telefo
 
 ## Fatto
 
+- 0.118.0: parole da toccare nei dialoghi, riassunto alla ripresa, dialoghi che vanno avanti da soli, cambio di squadra dopo una sconfitta. Tutti i volti richiesti sono arrivati.
 - 0.23.0: Il Crepuscolo delle Corone riscritto da zero.
 - 0.24.0: cinque edifici di Ponteluce visitabili, un'abitante nuova e una piccola missione facoltativa.
 - 0.25.0: Sette giorni a Borgo Sale, al posto de Il giuramento spezzato.

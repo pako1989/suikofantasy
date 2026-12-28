@@ -60,7 +60,7 @@ export function riprendi(k, d = peek(k), sempre) { if (!d) return false; if (sem
 // Opzioni salvate male non devono impedire l'avvio
 // Dalla 0.22.28 i ritratti partono in stile anime: chi aveva opzioni salvate prima ci passa una volta sola, poi vale la sua scelta
 function leggiOpts() { try { const o = JSON.parse(store.get(KEY('opzioni')) || '{}'); if (!o.anime) { o.ritratti = 1; o.anime = 1; } return o; } catch { return {}; } }
-export const opts = Object.assign({ mus: .7, sfx: .8, txt: 1, shake: 1, q: 3, anim: 1, g3: 1, ritratti: 1, figure: 0, quadri: 1, film: 1, vel: 1, intenti: 1, vicina: 0 }, leggiOpts());
+export const opts = Object.assign({ mus: .7, sfx: .8, txt: 1, shake: 1, q: 3, anim: 1, g3: 1, ritratti: 1, figure: 0, quadri: 1, film: 1, avanti: 0, parole: 1, ripasso: 1, vel: 1, intenti: 1, vicina: 0 }, leggiOpts());
 // Lampi: chi aveva già spento le scosse li ha ridotti, come prima
 opts.lampi ??= opts.shake ? 1 : .3;
 // Difficoltà scelta per questa partita: moltiplica i PV dei nemici e i danni che fanno. I salvataggi precedenti valgono Normale.
