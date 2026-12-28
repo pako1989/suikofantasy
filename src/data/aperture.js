@@ -168,6 +168,10 @@ A('spai2', 'Cose spaiate', 'triste', { strati: [
   [.05, q => q.cielo([0, '#8ab4dc'], [.7, '#d8dcd8'], [1, '#f0e4c8']).nubi(5, q.O * .3, q.O * .7, '#ffffff', .4, .8)],
   [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#8a9a5a'); cose(q, [['grataDl', 14, 40, 1]]); chi(q, [['brando', -18, 54, 'up0']], { s: 1 }); }],
 ], vivo: [] }, 'Dirimpetto era un paese solo. Poi la guerra ci ha tirato una riga in mezzo, e sulla riga un muro.', 'Per dodici anni si sono parlati da una grata. Di qua qualcuno chiedeva, di là qualcuno rispondeva.', 'Da tre notti le risposte non ci sono più.');
+A('spai3', 'Cose spaiate', 'malanotte', { strati: [
+  [.05, q => q.cielo([0, '#5a7ab8'], [.6, '#e0b090'], [1, '#f4dcb8']).nubi(8, q.O * .4, q.O * 1.1, '#fff4e4', .5, 1)],
+  [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#7a5238'); chi(q, [['dragan', -18, 54, 'up0'], ['vera', 14, 56, 'up0']], { s: 1 }); }],
+], vivo: [] }, 'Selene ha trovato una bussola, dietro un muro. Il cartellino dice: «Dragan. Manca il nord».', 'L\'ago non segna il nord. Segna qualcosa che si sposta, e di notte si ferma a dormire.', 'Il capitano ha detto: si va. È quello che dice sempre.');
 A('ese1', 'E se fossi rimasto?', 'triste', { strati: [
   [.05, q => q.cielo([0, '#1c1a30'], [.5, '#4a2c3c'], [.85, '#a8543c'], [1, '#e89a58']).nubi(9, q.O * .2, q.O * .7, '#2c2438', .5, .8)],
   [.3, q => { tetti(q, 14, 20, 26, '#2a2030', '#ffb060', 26); }],
