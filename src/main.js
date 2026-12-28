@@ -185,7 +185,7 @@ g.begin = begin;
 let last = 0, slow = 0, seen = 0;
 function frame(t) {
   requestAnimationFrame(frame); const raw = (t - last) / 1000; last = t; const dt = clamp(raw, 0, .05); g.tick(dt, !attivo);
-  if (raw < .2 && !attivo) { seen++; slow = slow * .97 + raw * .03; if (seen > 150 && slow > .027 && g.autoK > 1 && !auto.on) { g.autoK = Math.min(g.autoK, g.r.k) - 1; g.autoK = Math.max(1, g.autoK); g.quality(); opts.regola = [VERSION, g.autoK, Date.now()]; saveOpts(); /* al prossimo avvio si parte già dalla misura giusta; dopo tre giorni, o con una versione nuova, si riprova dall'alto */ seen = 0; slow = .016; } }
+  if (raw < .2 && !attivo) { seen++; slow = slow * .97 + raw * .03; if (seen > (slow > .045 ? 60 : 150) && slow > .027 && g.autoK > 1 && !auto.on) { g.autoK = Math.min(g.autoK, g.r.k) - 1; g.autoK = Math.max(1, g.autoK); g.quality(); opts.regola = [VERSION, g.autoK, Date.now()]; saveOpts(); /* al prossimo avvio si parte già dalla misura giusta; dopo tre giorni, o con una versione nuova, si riprova dall'alto */ seen = 0; slow = .016; } }
 }
 g.tick = (dt, draw) => {
   const r = g.r, p = r.post; r.time += dt; if (p.flash > 0) p.flash = Math.max(0, p.flash - dt * 2.6); if (g.fd) { const f = g.fd; f.t += dt; const k = clamp(f.t / f.d); p.fade[3] = f.a + (f.v - f.a) * k; if (k >= 1) { g.fd = null; f.res(); } }

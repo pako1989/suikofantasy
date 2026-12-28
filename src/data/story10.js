@@ -80,7 +80,7 @@ export async function osteria(C) {
     livia d| Ho chiesto a sei capitani. Hanno detto no in sei modi. Lei ha un modo nuovo?`);
   const q = await C.choose('Fuori tuona, piano, molto lontano.', ['«Quanto paga?»', '«Undici, ha detto?»', '«Il settimo modo è sì.»']); set('inizioD', q);
   await D(C, [`livia n| Non ho più soldi. Ho quella.`, `livia n| Undici. La più piccola ha quattro anni. Vuole sapere tutto, sempre.\ndragan c| Conosco il tipo.\nlivia n| Non ho di che pagarla. Cioè, sì. Ho quella.`, `bice n| Capitano. Il compenso.\ndragan n| Ah, già. Quanto paga?\nlivia n| Non ho più soldi. Ho quella.`][q]);
-  await D(C, `@cam 15.4 7.4 900
+  await D(C, `@cam 15.4 7.4 900 fissa
     | Accanto alla stufa c'è una forma di formaggio. È grande come la ruota di un carro. Ha una crosta dorata, con tre stelline incise sopra.
     tarcisio s| MAMMA MIA.
     @arriva tarcisio 7 5.8 right ; walk tarcisio 14 7.4 110
