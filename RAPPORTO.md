@@ -695,3 +695,10 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Corretto: dopo ogni tocco in Gruppo, Oggetti ed Equipaggia la pagina tornava in cima; una pozione si poteva usare su chi stava già bene, e andava persa.
 - Nuova prova `test/comodo.cjs`, su tre schermi, con tocchi veri.
 - Limite: il passo svelto non è stato provato a mano su un telefono.
+
+## 0.140.0: Senza rete
+
+- Incarico facoltativo all'inizio del capitolo 4 (circa 1200 parole), per due compagni con meno battute degli altri: si sono contate le parole di tutti, e loro erano fra gli ultimi.
+- Schermo nuovo: una mossa sola muove due persone, una allo specchio. La prova controlla che ogni schema si risolva, che la via più corta sia quella dichiarata e che lo schermo si usi con pulsanti, trascinamenti e tasti, su tre misure.
+- Scene guardate in foto, in verticale e in orizzontale: spostate le persone che finivano nel fuoco, dietro un tavolo e dietro i cartelli.
+- Limiti: chi ha già superato quel punto del capitolo 4 lo trova solo in una partita nuova. Niente prova su un telefono vero.

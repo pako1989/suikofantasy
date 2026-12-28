@@ -139,4 +139,11 @@ bimboC n| *Sst.*
 | Intorno alla coperta ci sono dei bambini in ginocchio. Uno appoggia un dito sulla pietra verde, pianissimo.
 | «Tana», dice.
 bimboC f| ...Finalmente. Non ne potevo più.${F('s_nonna') ? '\nnonnaC n| Bravi. Io ci stavo mettendo un po\'.' : ''}`, poi: `assistente f| Da stamattina respira. Ho scritto l'ora. È il dato più bello che abbia mai preso.` },
+  { inc: 'numero', id: 'cassaMS', prop: 'cassa', l: 'Guarda', seg: 1, map: 'rocca', x: 11.6, y: 19.6, se: () => F('lumi') && !cap(5), dia: 'Il numero dei gemelli, alla fine, l\'ha fatto Lina da sola. Tutte e due le parti.',
+    txt: () => `| Sulla cassa c'è ancora il gesso. È consumato fino a metà.
+aren t| ${F('nu_pace') ? 'Eravamo pronti. Mancava solo il pubblico.' : F('nu_prova') ? 'Avevano litigato. Dovevo andare a parlare con Milo.' : 'Lina ci aveva chiesto di passare di qui.'}
+| Per terra ci sono due file di quadrati. Lina ha fatto tutto da sola: prima un salto nella parte di lui, poi un giro di corsa, e un salto nella parte di lei. Per gli applausi si è fermata, e ha battuto le mani.
+nives f| Alla fine però ha fatto due inchini.
+@wait 400
+| Accanto all'ultimo quadrato c'è scritto: «Posto tenuto».`, poi: `| «Posto tenuto». Il gesso è fresco. Qualcuno lo ripassa tutte le mattine.` },
 ];

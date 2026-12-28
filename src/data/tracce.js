@@ -185,6 +185,14 @@ nives s| Chi può averlo messo qui?
 @wait 400
 aren n| È lo stesso di casa sua. Quello in più.
 | Ne mangiate un po' per uno. ${F('t_riga') ? 'Qualcuno, senza dirlo, ne lascia una parte sul bordo. Anche nel registro di Holt c\'era una riga così.' : 'Ne resta. Lo coprite di nuovo, perché non si raffreddi.'}`, poi: `| Il piatto è coperto. Se si avvicina la mano, è ancora caldo.` },
+  // Senza rete
+  { inc: 'numero', id: 'cassaMT', prop: 'cassa', l: 'Guarda', seg: 1, map: 'rocca', x: 11.6, y: 19.6, se: () => F('lumi') && !cap(5), dono: { pozione5: 1 },
+    txt: () => `| Per terra, accanto alla cassa, i due quadrati di gesso sono diventati undici. Ognuno ha un nome, scritto da qualcuno che le lettere le sta imparando adesso.
+aren n| Sono i segni di dove si cade.
+| Due bambini saltano insieme, uno verso destra e uno verso sinistra. Si scontrano. Si guardano. Ridono insieme, e poi si accorgono di averlo fatto insieme.
+@wait 400
+| Sull'ultimo quadrato c'è scritto «Mela». Dentro ci sono due impronte di scarpe, piccole. ${S.flags.nu_chi === 2 ? 'Qualcuno ci ha disegnato intorno una cornice.' : 'Lina ci ha messo accanto una sedia, per chi tiene le cose delicate.'}
+aren f| Quelle sono vere.`, poi: `| Undici quadrati di gesso. Nessuno ci passa sopra. Fanno tutti il giro, anche chi va di fretta.` },
 ];
 // Un incarico concluso ha la sua traccia; uno accettato e lasciato indietro ha il suo seguito (sospesi.js)
 const voce = id => INCARICHI.find(q => q.id === id), indietro = id => corso(id) && !voce(id).aperto(), TUTTE = [...TRACCE, ...SOSPESI];

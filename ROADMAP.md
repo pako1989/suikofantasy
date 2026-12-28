@@ -43,6 +43,7 @@ Consigliate all'autore, in quest'ordine; si parte dopo la storia breve in corso,
 
 ## Fatto
 
+- 0.140.0: Senza rete, incarico facoltativo del capitolo 4 con il numero in due; più spazio a due compagni che parlavano poco.
 - 0.139.0: comodità di gioco: passo svelto, battaglie triple, battute che scorrono, forgia e vendita in un tocco, menu che resta dov'era.
 - 0.138.0: Cose spaiate, capitolo 5 di 5, con le sere raccontate in due; diciotto volti dell'autore.
 - 0.137.0: sei schemi al tavolo, elenco a gruppi, nono posto a «Venerdì da Brando».
