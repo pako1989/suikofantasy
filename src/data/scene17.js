@@ -23,11 +23,11 @@ const U = 'ufficioR', K = 'casaR', A = 'soffittaR', Z = 'cimiteroR', SED = { pos
 Object.assign(PALCHI17, {
   ufficio: P({ map: U, x: 8.6, y: 7, dir: 'right', cam: [9.4, 6.4], cast: [['nilde', 10.8, 7.4, 'left'], ['pellegrino', 12, 6.8, 'left']] }),
   piano: P({ map: K, x: 7.2, y: 8.2, dir: 'up', cam: [9, 7], cast: [['fulvioR', 9, 6.7, 'up'], ['nilde', 6.6, 7, 'left'], ['pellegrino', 10.8, 8.4, 'up'], ['musettaR', 11.8, 7.2, 'left']] }),
-  soffitta: P({ map: A, x: 12.6, y: 7.4, dir: 'right', cam: [14, 6.6], cast: [['giannettoR', 16.8, 5.9, 'left'], ['nilde', 12.4, 6, 'right'], ['pellegrino', 11.4, 8.2, 'right'], ['bombardaR', 14, 9, 'up']] }),
-  alma: P({ map: Z, x: 27.8, y: 10.2, dir: 'right', cam: [28.6, 9.6], cast: [['almaR', 29.9, 9.6, 'left'], ['pellegrino', 26.6, 10.8, 'right']] }),
+  soffitta: P({ map: A, x: 12.6, y: 7.4, dir: 'right', cam: [14, 6.6], cast: [['giannettoR', 16.8, 5.9, 'left'], ['nilde', 11.1, 6.3, 'right'], ['pellegrino', 11.2, 8.6, 'right'], ['bombardaR', 14, 9, 'up']] }),
+  alma: P({ map: Z, x: 27.8, y: 10.2, dir: 'right', cam: [28.6, 9.6], cast: [['almaR', 29.9, 9.6, 'left'], ['pellegrino', 26.2, 9.8, 'right']] }),
   pietra: P({ map: Z, env: 'alba', x: 8.4, y: 7, dir: 'left', cam: [7, 6.6], cast: [['nilde', 5.6, 6.8, 'up', SED], ['pellegrino', 9.4, 6.4, 'left']] }),
-  sfratto: P({ map: U, x: 8.4, y: 7.4, dir: 'right', cam: [9.6, 6.6], cast: [['nilde', 9.2, 6.4, 'right'], ['pellegrino', 8.4, 8.8, 'right'], ['stralciR', 12, 7.2, 'left']] }),
-  cantina: P({ map: 'cantinaR', x: 8.2, y: 9.8, dir: 'right', cam: [10.4, 9.4], cast: [['nilde', 8.2, 8.4, 'right'], ['pellegrino', 8, 11, 'right']], prima: C => C.spawn('contoR', 11.6, 10, 'left', { cre: 'contoR', id: 'conto', solid: 0 }) }),
+  sfratto: P({ map: U, x: 8.4, y: 7.4, dir: 'right', cam: [9.6, 6.6], cast: [['nilde', 9.2, 6.4, 'right'], ['pellegrino', 7, 8.2, 'right'], ['stralciR', 12, 7.2, 'left']] }),
+  cantina: P({ map: 'cantinaR', x: 8.2, y: 9.8, dir: 'right', cam: [10.4, 9.4], cast: [['nilde', 7.2, 8.4, 'right'], ['pellegrino', 6.9, 10.8, 'right']], prima: C => C.spawn('contoR', 11.6, 10, 'left', { cre: 'contoR', id: 'conto', solid: 0 }) }),
   congedo: P({ map: U, env: 'cella', x: 11.6, y: 7.6, dir: 'up', cam: [12, 6.4], cast: [['nilde', 12.4, 6.9, 'right'], ['pellegrino', 13.7, 5.8, 'left']] }),
 });
 

@@ -33,7 +33,7 @@ Object.assign(PALCHI19, {
   sveglia: P({ map: L, x: 13, y: 9.8, dir: 'right', cam: [14, 8.4], cast: () => [['doraX', 15.6, 9.6, 'left', SED], ...(V() ? [['ione', 17, 10.4, 'left']] : [])] }),
   nives: P({ map: B, x: 7, y: 7.2, dir: 'up', cam: [8, 5.8], cast: [['nives', 9.4, 4.8, 'down'], ['doraX', 10.4, 6.2, 'left', SED]] }),
   stecca: P({ map: B, x: 8, y: 6.6, dir: 'right', cam: [8.8, 5.6], cast: [['nives', 9.4, 5.2, 'down'], ['doraX', 10.4, 6.4, 'left', SED]] }),
-  pesata: P({ map: O, x: 17.6, y: 13, dir: 'left', cam: [15.6, 11.8], cast: [['nives', 17.8, 11.9, 'left'], ['doraX', 19, 12.6, 'left'], ['pesatriceX', 13, 11.6, 'right']], prima: C => C.prop('tavolinoX', 13.2, 12.8) }),
+  pesata: P({ map: O, x: 17.6, y: 13, dir: 'left', cam: [15.6, 11.8], cast: [['nives', 18.8, 11.4, 'left'], ['doraX', 19.4, 12.8, 'left'], ['pesatriceX', 13, 11.6, 'right']], prima: C => C.prop('tavolinoX', 13.2, 12.8) }),
   bilancia: P({ map: O, x: 16, y: 12.8, dir: 'left', cam: [15, 11.8], cast: [['doraX', 17.4, 11.6, 'left'], ['pesatriceX', 12.9, 11.6, 'right']], prima: C => C.prop('tavolinoX', 13.2, 12.8) }),
   ritorno: P({ map: L, x: 10, y: 9.6, dir: 'right', cam: [11.4, 7], env: 'internoN', cast: () => [['doraX', 13.8, 7.4, 'left', SED], ['contadino', 11.6, 5.7, 'down'], ['bimba', 9.6, 5.7, 'down'], ...(V() ? [['ione', 14.6, 9.4, 'left'], ['fosco', 5, 6.2, 'right']] : []), ...LATTA()] }),
   dueponti: P({ map: X, x: 16.4, y: 19.6, dir: 'right', cam: [20, 19.6], env: 'grigio', cast: [['arenX2', 28.4, 22.4, 'left', SED]], prima: C => { for (const e of C.W.ents) if (e.fol) e.hidden = true; } }),

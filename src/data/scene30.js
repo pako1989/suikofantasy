@@ -24,12 +24,12 @@ const pal = o => C => palco({ buio: 1, ...o, cast: typeof o.cast === 'function' 
 Object.assign(PALCHI30, {
   corda: pal({ map: 'cordaFb', x: 11.4, y: 12.6, dir: 'up', cam: [13, 11], cast: [['ansaldoFb', 13.6, 12, 'up'], ['nellinoFb', 10.2, 14, 'up'], ['martinGFb', 12.4, 13.2, 'up']], prima: Z => { Z.W.hero.hidden = true; } }),
   cordaVuota: pal({ map: 'cordaFb', x: 11.4, y: 12.6, dir: 'up', cam: [13, 12], cast: [['nellinoFb', 11.4, 13.6, 'right'], ['martinGFb', 13.6, 13.4, 'left']], prima: Z => { Z.W.hero.hidden = true; } }),
-  ordine: pal({ map: A, x: 16, y: 15.6, dir: 'right', cam: [17.4, 14.4], cast: [['redaFb', 19, 15.4, 'left'], ['inesFb', 14.4, 16.6, 'right'], ['lauroFb', 13.6, 15.2, 'right'], ['regioFb', 21, 17, 'left']] }),
-  picchetti: pal({ map: G, x: 5.6, y: 17.6, dir: 'right', cam: [6.6, 16.6], cast: [['inesFb', 7.4, 16.6, 'left'], ['lauroFb', 4.4, 18.8, 'right']] }),
-  campana: pal({ map: G, x: 18, y: 11.4, dir: 'up', cam: [18.6, 11.4], cast: [['inesFb', 16, 12.4, 'right'], ['lauroFb', 15, 11.2, 'right'], ['tullioFb', 20.4, 10.8, 'left'], ['delmaFb', 21, 12.4, 'left']] }),
+  ordine: pal({ map: A, x: 16, y: 15.6, dir: 'right', cam: [17.4, 14.4], cast: [['redaFb', 19, 15.4, 'left'], ['inesFb', 12.6, 16.6, 'right'], ['lauroFb', 13.6, 15.2, 'right'], ['regioFb', 21, 17, 'left']] }),
+  picchetti: pal({ map: G, x: 5.6, y: 17.6, dir: 'right', cam: [6.6, 16.6], cast: [['inesFb', 7.2, 15.8, 'left'], ['lauroFb', 4.4, 18.8, 'right']] }),
+  campana: pal({ map: G, x: 18, y: 11.4, dir: 'up', cam: [18.6, 11.4], cast: [['inesFb', 18.8, 13.2, 'up'], ['lauroFb', 16, 10.6, 'right'], ['tullioFb', 20.4, 10.8, 'left'], ['delmaFb', 21, 12.4, 'left']] }),
   assemblea: pal({ map: P, x: 17.6, y: 17.2, dir: 'right', cam: [19.6, 16], cast: [['zelindaFb', 21.4, 15.2, 'left'], ['brascoFb', 16.2, 15.6, 'right'], ['sibillaFb', 19.4, 18.4, 'up'], ['vallivoFb', 23.2, 16.8, 'left']] }),
   agguato: pal({ map: P, x: 28.4, y: 18.4, dir: 'left', cam: [27, 17.4], cast: [['zelindaFb', 26, 17.4, 'right'], ['brascoFb', 30.2, 18.6, 'left'], ['sibillaFb', 27.4, 20.4, 'up']] }),
-  passo: pal({ map: P, env: 'alba', x: 15.4, y: 18, dir: 'right', cam: [16.6, 17], cast: () => [['redaFb', 18, 17, 'left'], ['inesFb', 14, 19.6, 'right'], ...(scelta('lauro') ? [['lauroFb', 13.4, 17.6, 'right']] : [])] }),
+  passo: pal({ map: P, env: 'alba', x: 15.4, y: 18, dir: 'right', cam: [16.6, 17], cast: () => [['redaFb', 18, 17, 'left'], ['inesFb', 14, 19.6, 'right'], ...(scelta('lauro') ? [['lauroFb', 13.2, 16.2, 'right']] : [])] }),
   dopoPasso: pal({ map: P, env: 'grigio', x: 17, y: 18, dir: 'right', cam: [18.4, 17], cast: [['brascoFb', 19.6, 18, 'left', { pose: 'sit' }], ['lauroFb', 21, 17, 'left'], ['inesFb', 15.4, 19, 'right']] }),
   galleria: pal({ map: I, x: 11, y: 9.4, dir: 'right', cam: [12, 9], cast: [['inesFb', 13, 9.2, 'left'], ['lauroFb', 9.4, 10, 'right']] }),
   rapporto: pal({ map: I, x: 18, y: 9.4, dir: 'right', cam: [18, 9], cast: [['inesFb', 16.4, 8.6, 'right'], ['lauroFb', 15.6, 10.2, 'right']] }),
@@ -59,7 +59,7 @@ const capitolo = (n, k) => { S.flags.capFb = n; if (k) guida(k); };
 // ---------------------------------------------------------------- Il filo dei capitoli
 const allaCampana = scena(async C => { await R.campana(C); capitolo(2, 'nelloFb'); await R.assemblea(C); }, [P, 20, 18, 'up']);
 const alPasso = scena(async C => { await R.agguato(C); capitolo(3, 'martinoFb'); await R.passo(C); healAll(); }, [I, 11, 9.6, 'right']);
-const guardaVetro = i => scena(async C => { await R.vetrino(i)(C); if (scelta('rapporto') !== undefined) { capitolo(4, 'nelloFb'); await R.vigilia(C); } }, () => scelta('rapporto') === undefined ? null : [G, 19.4, 19.4, 'up']);
+const guardaVetro = i => scena(async C => { await R.vetrino(i)(C); if (scelta('rapporto') !== undefined) { capitolo(4, 'nelloFb'); await R.vigilia(C); } }, () => scelta('rapporto') === undefined ? null : [G, 20.8, 19.4, 'up']);
 const allaZattera = scena(async C => {
   await C.fade(1, 600); const r = await R.zattera(C); if (r !== 'ricordo') { await R.sparo(C); return dopoSparo(C); }
   // Il ricordo si gioca: Nello a quattordici anni, tre volte la corda

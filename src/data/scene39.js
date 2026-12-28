@@ -17,12 +17,12 @@ const SQUADRA = () => ['brandoBu', 'nellaBu', ...S.roster.darioBu ? ['darioBu'] 
 const pal = o => palco({ buio: 1, ...o, prima: Z => { for (const e of Z.W.ents) if (e.fol) e.hidden = true; o.prima?.(Z); } }), SALA = { map: 'locBu', x: 10.4, y: 10.8, dir: 'right', cam: [11, 9.6] }, NELLA = ['nellaBu', 12.2, 10.8, 'left'], CASA = { x: 13.4, y: 11, dir: 'up', cam: [13.6, 10] };
 const ospiti = () => [['amalia', ['amaliaBu', 8.2, 9.6, 'right']], ['gervaso', ['gervasoBu', 8, 11.8, 'right']], ['dario', ['darioBu', 13.2, 12, 'left']]].filter(([k]) => portaBu(k) === 2).map(q => q[1]);
 Object.assign(PALCHI39, {
-  vuota: pal({ ...SALA, cast: [NELLA, ['fulviaBu', 10.6, 12.8, 'up']], prima: Z => { const f = Z.W.ents.find(e => e.look === 'fulviaBu'); if (f && giornoBu()) f.hidden = true; } }),
+  vuota: pal({ ...SALA, cast: [NELLA, ['fulviaBu', 9.1, 12, 'right']], prima: Z => { const f = Z.W.ents.find(e => e.look === 'fulviaBu'); if (f && giornoBu()) f.hidden = true; } }),
   cucina: pal({ map: 'locBu', env: 'internoN', x: 4.4, y: 6.4, dir: 'right', cam: [6, 7], cast: [['nellaBu', 6.4, 6.4, 'left']] }),
   strada: pal({ map: 'stradaBu', x: 11, y: 9, dir: 'right', cam: [13, 9], cast: [['ba1Bu', 14, 8.2, 'left'], ['ba2Bu', 14.2, 10, 'left'], ['nellaBu', 9.4, 10, 'right']] }),
   sera: C => pal({ ...SALA, env: 'internoN', cast: [NELLA, ['ba1Bu', 9.6, 12.6, 'right'], ['ba2Bu', 11.6, 12.8, 'left'], ['fulviaBu', 13.4, 9.6, 'left'], ...ospiti()] })(C),
   notte: C => pal({ ...SALA, env: 'internoN', cast: [NELLA, ...ospiti()] })(C),
-  amalia: pal({ map: 'casaABu', ...CASA, cast: [['amaliaBu', 13.6, 9, 'down']] }), gervaso: pal({ map: 'casaGBu', ...CASA, cast: [['gervasoBu', 14.8, 9.8, 'down']] }), dario: pal({ map: 'casaDBu', ...CASA, cast: [['darioBu', 13.6, 9, 'down']] }),
+  amalia: pal({ map: 'casaABu', ...CASA, x: 12.2, y: 10.4, dir: 'right', cast: [['amaliaBu', 13.6, 9, 'down']] }), gervaso: pal({ map: 'casaGBu', ...CASA, cast: [['gervasoBu', 14.8, 9.8, 'down']] }), dario: pal({ map: 'casaDBu', ...CASA, x: 12.2, y: 10.4, dir: 'right', cast: [['darioBu', 13.6, 9, 'down']] }),
 });
 const LIBERO = ['locBu', 10.4, 11, 'down'], MAPPA = ['casaABu', 'casaGBu', 'casaDBu'];
 const scena = (run, dopo) => async C => {

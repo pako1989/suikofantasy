@@ -47,7 +47,7 @@ const centrale = async C => {
 // ---------------------------------------------------------------- Mappe: persone, cose e inneschi
 const una = { npcs: STORY.npcs, dress: STORY.dress, music: STORY.music, env: STORY.env, noFoes: STORY.noFoes, exit: STORY.exit };
 const GENTE = N => m => {
-  if (m !== P) return; N('palmaLz', 25, 12.4, 'down', VOCI33.palma); N('cosmaLz', 32, 14.4, 'left', VOCI33.cosma); N('vannaLz', 7, 15, 'down', VOCI33.vanna); N('savinaLz', 13.4, 18.6, 'left', VOCI33.savina); N('rovisLz', 26.6, 17.6, 'left', VOCI33.rovis); N('amaliaLz', 14.4, 12, 'right', VOCI33.amalia);
+  if (m !== P) return; N('palmaLz', 25, 12.4, 'down', VOCI33.palma); N('cosmaLz', 32, 14.4, 'left', VOCI33.cosma); N('vannaLz', 7, 15, 'down', VOCI33.vanna); N('savinaLz', 13.6, 17.2, 'left', VOCI33.savina); N('rovisLz', 26.6, 17.6, 'left', VOCI33.rovis); N('amaliaLz', 14.4, 12, 'right', VOCI33.amalia);
 };
 const NOTE = {
   [P]: { centraleS: centrale },

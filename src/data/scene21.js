@@ -18,14 +18,14 @@ const P = o => palco({ buio: 1, ...o }), MA = ['maestroGi', 11, 6.7, 'down', SED
 const macchine = (C, k, L) => L.forEach(([x, y], i) => C.spawn(k + i, x, y, 'left', { cre: k + 'Gi', id: k + i, solid: 0 }));
 Object.assign(PALCHI21, {
   arrivo: P({ map: T, x: 13.4, y: 5.4, dir: 'up', cam: [14.8, 5.4], cast: [['maestroGi', 15.4, 3, 'down']] }),
-  zuppa: P({ map: Z, x: 12, y: 9.8, dir: 'up', cam: [12.4, 7.4], cast: [['maestroGi', 12, 6, 'down'], ['cuocoX', 9, 8.8, 'right'], ['attriceX', 15.4, 6.2, 'left'], ['orologiaiaX', 15.6, 8.8, 'left']] }),
+  zuppa: P({ map: Z, x: 12, y: 9.8, dir: 'up', cam: [12.4, 7.4], cast: [['maestroGi', 12, 6, 'down'], ['cuocoX', 8.2, 8.4, 'right'], ['attriceX', 15.8, 6.2, 'left'], ['orologiaiaX', 15.6, 8.8, 'left']] }),
   scoperta: P({ map: U, x: 10, y: 9, dir: 'up', cam: [11.4, 7], cast: [MA, ['orologiaiaX', 12.8, 7.8, 'left'], ['attriceX', 13, 9.6, 'up'], ['cuocoX', 8.4, 7.8, 'right']] }),
-  atrio: P({ map: A, x: 11, y: 9.4, dir: 'right', cam: [12.4, 8], cast: [['orologiaiaX', 9.4, 8.4, 'right'], ['cuocoX', 12.2, 7.8, 'right'], ['attriceX', 9.6, 10.6, 'right']], prima: C => macchine(C, 'valletto', [[15, 6.8], [16.4, 8.6], [15.2, 10.6]]) }),
+  atrio: P({ map: A, x: 11, y: 9.4, dir: 'right', cam: [12.4, 8], cast: [['orologiaiaX', 9.4, 8.4, 'right'], ['cuocoX', 12.2, 7.8, 'right'], ['attriceX', 10.4, 11.4, 'up']], prima: C => macchine(C, 'valletto', [[15, 6.8], [16.4, 8.6], [15.2, 10.6]]) }),
   petto: P({ map: U, x: 10.4, y: 9.6, dir: 'up', cam: [11.4, 7.4], cast: [MA, ['orologiaiaX', 13, 9.2, 'up'], ['attriceX', 8, 8, 'right'], ['cuocoX', 12, 10.6, 'up']], prima: C => macchine(C, 'spazzino', [[13.6, 6.8], [8.4, 6.4], [14.6, 8.2]]) }),
   pietra: P({ map: E, x: 15, y: 9.4, dir: 'up', cam: [17, 7.6], cast: [['attriceX', 18.8, 8.2, 'up', SED], ['cuocoX', 17.2, 8.8, 'up'], ['orologiaiaX', 20.4, 8.6, 'up']] }),
   tavola: P({ map: Z, x: 12, y: 9.8, dir: 'up', cam: [12.2, 7.6], cast: [['cuocoX', 8.6, 8, 'right'], ['attriceX', 15.6, 7.8, 'left'], ['orologiaiaX', 14, 6, 'down']] }),
   pendola: P({ map: U, x: 9.6, y: 9.8, dir: 'up', cam: [11.2, 7], cast: [MA, ['cuocoX', 11.2, 10.2, 'up'], ['attriceX', 12.8, 9.6, 'up'], ['orologiaiaX', 8.2, 8.6, 'up']] }),
-  chiave: P({ map: U, x: 9, y: 9.2, dir: 'right', cam: [11.2, 7.2], cast: [MA, ['cuocoX', 8.8, 7.2, 'right'], ['attriceX', 13, 9, 'left'], ['orologiaiaX', 13, 7.2, 'left']], prima: C => C.swap('pendolaGi', 'pendolaGi1') }),
+  chiave: P({ map: U, x: 9, y: 9.2, dir: 'right', cam: [11.2, 7.2], cast: [MA, ['cuocoX', 7.8, 8.2, 'right'], ['attriceX', 13, 9, 'left'], ['orologiaiaX', 13, 7.2, 'left']], prima: C => C.swap('pendolaGi', 'pendolaGi1') }),
   giovedi: P({ map: Z, x: 14.8, y: 9.6, dir: 'left', cam: [12.8, 7.4], cast: [['maestroGi', 12, 6, 'down'], ['cuocoX', 9.4, 9.6, 'up'], ['attriceX', 9.6, 6.2, 'down'], ['orologiaiaX', 14.4, 6.2, 'down']] }),
   limoni: P({ map: E, x: 14, y: 9.4, dir: 'up', env: 'alba', cam: [16.6, 7.4], cast: [['cuocoX', 15.8, 9.4, 'up'], ['attriceX', 17.4, 8.8, 'up'], ['orologiaiaX', 20.4, 8.4, 'left']], prima: C => C.prop('targaGi', 13.4, 7) }),
   volo: P({ map: T, x: 10.4, y: 11.8, dir: 'left', env: 'alba', cam: [10, 11.6] }),
