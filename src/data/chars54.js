@@ -1,7 +1,7 @@
 // Cose spaiate, capitolo 3: combinazione, nemici e scontri. ATTENZIONE: contiene la trama di questa storia.
 import { COMBOS, SKILLS, ENEMIES, FIGHTS } from './chars.js';
 import './chars10.js';
-COMBOS.push({ id: 'verificaNs', pair: ['dragan', 'vera'], name: 'Storia Verificata', pow: 3, area: 1, el: 'fuoco', delay: 10, d: 'Lui la racconta grossa. Lei calcola la traiettoria. Colpisce un\'area e fa perdere tempo.' });
+COMBOS.push({ id: 'verificaNs', solo: 'spai3', pair: ['dragan', 'vera'], name: 'Storia Verificata', pow: 3, area: 1, el: 'fuoco', delay: 10, d: 'Lui la racconta grossa. Lei calcola la traiettoria. Colpisce un\'area e fa perdere tempo.' });
 Object.assign(SKILLS, {
   moduloNs: { name: 'Modulo Unico', kind: 'tec', ps: 0, pow: 1.2, range: 3, delay: 8, fx: 'shot' }, timbriNs: { name: 'Doppio Timbro', kind: 'tec', ps: 0, pow: 1.5, range: 1, fx: 'smash' },
   rafficaNs: { name: 'Raffica', kind: 'arte', pe: 0, pow: 1.3, range: 7, spinge: 2, el: 'vento', fx: 'wind' }, risucchioNs: { name: 'Tutti a Nord', kind: 'arte', pe: 0, pow: 1.2, range: 8, spinge: -2, el: 'vento', fx: 'time' },
