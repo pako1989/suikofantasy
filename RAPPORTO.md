@@ -471,3 +471,11 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Provata sei volte: con due, tre e sei ospiti, con tutti i finali, con brindisi diversi, con tutte le conversazioni in due.
 - Per chi aveva finito quelle storie prima di questa versione vale l'ultimo dei finali già segnati: il gioco prima non teneva l'ordine.
 - Schermate guardate in verticale e in orizzontale. Nessun volto nuovo. Non provata su un telefono vero.
+
+## 0.112.0: Pareggio
+
+- Storia breve dopo un finale, con un modo di giocare nuovo: portare tre pezzi oltre le ronde, sapendo in anticipo dove guarderanno.
+- Prova dall'inizio ai tre finali, con quattro partite diverse; per ogni manovra la prova controlla che si possano portare fuori tutti, con un margine di mosse, e che perderne uno sia sempre la via più corta.
+- Scontri rigiocati 40 volte in automatico per difficoltà: capo vinto fra l'85% e il 98% a Normale e fra il 60% e il 65% a Difficile; il primo scontro sempre.
+- Schermate guardate in verticale, in orizzontale e su un telefono piccolo: mancava un fiume, dipinto come erba, corretto.
+- Volti classici provvisori. Non provata su un telefono vero.
