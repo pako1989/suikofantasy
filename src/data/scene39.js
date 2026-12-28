@@ -12,7 +12,9 @@ const { PALCHI39, NOMI39, OBIETTIVI39, COSE39, CASE, PORTE, giornoBu, portaBu, v
 Object.assign(STORY.names, NOMI39);
 const qui = () => S.storia === 'conti';
 let muto = false; // durante una scena la gente la sceglie il palco
-const pal = o => palco({ buio: 1, ...o }), SALA = { map: 'locBu', x: 10.4, y: 10.8, dir: 'right', cam: [11, 9.6] }, NELLA = ['nellaBu', 12.2, 10.8, 'left'], CASA = { x: 13.4, y: 11, dir: 'up', cam: [13.6, 10] };
+// Nelle scene e per strada Brando va da solo: la squadra si fa quando si combatte (SQUADRA)
+const SQUADRA = () => ['brandoBu', 'nellaBu', ...S.roster.darioBu ? ['darioBu'] : []];
+const pal = o => palco({ buio: 1, ...o, prima: Z => { for (const e of Z.W.ents) if (e.fol) e.hidden = true; o.prima?.(Z); } }), SALA = { map: 'locBu', x: 10.4, y: 10.8, dir: 'right', cam: [11, 9.6] }, NELLA = ['nellaBu', 12.2, 10.8, 'left'], CASA = { x: 13.4, y: 11, dir: 'up', cam: [13.6, 10] };
 const ospiti = () => [['amalia', ['amaliaBu', 8.2, 9.6, 'right']], ['gervaso', ['gervasoBu', 8, 11.8, 'right']], ['dario', ['darioBu', 13.2, 12, 'left']]].filter(([k]) => portaBu(k) === 2).map(q => q[1]);
 Object.assign(PALCHI39, {
   vuota: pal({ ...SALA, cast: [NELLA, ['fulviaBu', 10.6, 12.8, 'up']], prima: Z => { const f = Z.W.ents.find(e => e.look === 'fulviaBu'); if (f && giornoBu()) f.hidden = true; } }),
@@ -24,16 +26,16 @@ Object.assign(PALCHI39, {
 });
 const LIBERO = ['locBu', 10.4, 11, 'down'], MAPPA = ['casaABu', 'casaGBu', 'casaDBu'];
 const scena = (run, dopo) => async C => {
-  let tema = null; const Z = Object.assign(Object.create(C), { music: n => { tema = n; C.music(n); }, battle: async (k, o) => { const r = await C.battle(k, o); C.music(tema); healAll(); return r; } });
+  let tema = null; const Z = Object.assign(Object.create(C), { music: n => { tema = n; C.music(n); }, battle: async (k, o) => { S.party = SQUADRA(); const r = await C.battle(k, o); healAll(); S.party = ['brandoBu']; C.music(tema); return r; } });
   C.scene(); muto = true; try { await run(Z); } finally { muto = false; } if (S.flags.finita) return;
   healAll(); await C.fade(1, 450); dopo?.(); C.goto(...LIBERO); S.obj = OBIETTIVI39.sala; C.save(); C.end(); await C.fade(0, 500);
 };
 const apri = scena(R.apertura);
 // Una porta al giorno. L'ultima sera va dritta fino in fondo: non si salva a metà
-const bussa = n => scena(async C => { await R.porta(C, CASE[n]); await C.fade(1, 700); await R.sere[n](C); if (n < 2) return; await C.fade(1, 700); if (portaBu('dario') === 2) { addMember('darioBu', 8); S.party = ['brandoBu', 'nellaBu', 'darioBu']; } await R.venerdi(C); }, () => { S.flags.giornoBu = n + 1; });
+const bussa = n => scena(async C => { await R.porta(C, CASE[n]); await C.fade(1, 700); await R.sere[n](C); if (n < 2) return; await C.fade(1, 700); if (portaBu('dario') === 2) addMember('darioBu', 8); await R.venerdi(C); }, () => { S.flags.giornoBu = n + 1; });
 const uscio = async C => {
   const n = giornoBu(), q = PORTE[CASE[n]]; if (MAPPA[n] !== C.W.map) return D(C, '| Per oggi, qui, si è già detto quello che si era detto.');
-  const v = Object.keys(q.cose).filter(vistoBu).length; if (!v) return D(C, 'brando n| Prima guardo. Le case parlano, basta non avere fretta di bussare.');
+  const v = Object.keys(q.cose).filter(vistoBu).length; if (!v) return D(C, 'brandoBu n| Prima guardo. Le case parlano, basta non avere fretta di bussare.');
   if (await C.choose(v < 3 ? 'C\'è ancora qualcosa da guardare. Bussare lo stesso?' : 'Bussare?', ['Sì', 'Non ancora']) === 0) return bussa(n)(C);
 };
 const esci = async C => { const n = giornoBu(); if (await C.choose(`Andare ${['da Amalia, al forno', 'da Gervaso, sulla strada vecchia', 'da Dario, al cortile'][n]}?`, ['Sì', 'Non ancora']) !== 0) return; await C.fade(1, 450); C.goto(MAPPA[n], 13.6, 14.6, 'up'); S.obj = OBIETTIVI39.casa; C.save(); await C.fade(0, 500); };
@@ -50,4 +52,4 @@ STORY.dress = (m, W) => {
   una.dress(m, W);
 };
 // L'avvio: lo chiama storie.js, a partita appena creata
-STORY.conti = async W => { for (const k of ['brandoBu', 'nellaBu']) addMember(k, 8); S.party = ['brandoBu', 'nellaBu']; healAll(); W.enter(...LIBERO, true); return W.run(apri); };
+STORY.conti = async W => { for (const k of ['brandoBu', 'nellaBu']) addMember(k, 8); S.party = ['brandoBu']; healAll(); W.enter(...LIBERO, true); return W.run(apri); };
