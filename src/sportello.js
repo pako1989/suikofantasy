@@ -2,7 +2,7 @@
 // q: { titolo, chi: 'aspetto', dice, tratti: ['Di che cosa è', ...], schede: { id: { n: 'nome', t: ['un tratto', 'per colonna', ...] } }, domande: [{ t: 'domanda', r: 'risposta storta', si: [id che vanno d'accordo], no: 'perché le altre no' }], giusta: id, par: domande che bastano, fatto }
 //   Le schede le abbassa chi gioca, a mente sua: il gioco non dice se ha sbagliato finché non se ne sceglie una. Allora dice quale risposta non torna.
 // → { v: 0-2, errori, chieste }: 2 senza errori e con le domande che bastano, 0 dopo due errori. Nelle prove decide auto.sportello(q), che restituisce quanti errori fare.
-import { ui, el, auto } from './ui.js';
+import { ui, el, auto, smetti } from './ui.js';
 import { Input } from './input.js';
 import { Audio } from './audio.js';
 import { portraitURL as ritratto } from './art/portraits.js';
@@ -18,7 +18,7 @@ export function sportello(q) {
   if (auto.on) { auto.log?.('', [q.titolo, q.dice, q.fatto, ...q.domande.flatMap(d => [d.t, d.r, d.no]), ...Object.values(q.schede).map(s => `${s.n}: ${s.t.join(', ')}`)].join('\n')); const n = auto.sportello ? auto.sportello(q) : 0; return Promise.resolve({ v: voto(q, n, q.par), errori: n, chieste: q.par }); }
   return new Promise(res => {
     let chieste = [], ultima = -1, abbassate = [], errori = 0, dice = q.dice, fine = 0; const okP = Input.onOk, menuP = Input.onMenu, su = () => Object.keys(q.schede).filter(k => !abbassate.includes(k));
-    const d = el('div', '#sportello win', `<div class="sin"><b>${q.titolo}</b><div class="cliente"><img alt="" src="${ritratto(q.chi, 'n')}"><p class="dice" aria-live="polite"></p></div><div class="domande"></div></div><div class="des"><div class="schede"></div><button class="btn ok"></button></div>`, ui.root), $ = s => d.querySelector(s);
+    const d = el('div', '#sportello win', `<div class="sin"><b>${q.titolo}</b><div class="cliente"><img alt="" src="${ritratto(q.chi, 'n')}"><p class="dice" aria-live="polite"></p></div><div class="domande"></div></div><div class="des"><div class="schede"></div><div class="giu2"><button class="btn ok"></button></div></div>`, ui.root), $ = s => d.querySelector(s);
     const chiudi = () => { Input.onOk = okP; Input.onMenu = menuP; d.remove(); res({ v: voto(q, errori, chieste.length), errori, chieste: chieste.length }); };
     const chiedi = i => { if (!chieste.includes(i)) chieste.push(i); ultima = i; dice = q.domande[i].r; };
     const disegna = () => {
@@ -34,6 +34,6 @@ export function sportello(q) {
       else { errori++; Audio.sfx('no'); const i = smentita(q, L[0], chieste); chiedi(i); dice = `${q.domande[i].r} <em>${q.domande[i].no}</em>`; abbassate = errori > 1 ? Object.keys(q.schede).filter(k => !restano(q, chieste).includes(k)) : [L[0]]; }
       disegna();
     };
-    Input.onOk = () => { const b = document.activeElement; (d.contains(b) && b.matches('button') ? b : $('.ok')).click(); }; Input.onMenu = () => {}; disegna();
+    smetti(d.querySelector('.giu2'), q, () => { Input.onOk = okP; Input.onMenu = menuP; d.remove(); res(null); }); Input.onOk = () => { const b = document.activeElement; (d.contains(b) && b.matches('button') ? b : $('.ok')).click(); }; Input.onMenu = () => {}; disegna();
   });
 }

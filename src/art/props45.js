@@ -26,4 +26,9 @@ Object.assign(PROPS, {
   banderuolaVn: su(p => { p.rect(7, 13, 14, 3, S, { bulge: .5 }); p.cap(14, 13, 16, 3, 1, G); p.cap(7, 9, 24, 2, 1.3, O, { b: .5 }); p.poly([[21, 0], [27, 1], [23, 6]], O); p.cap(7, 9, 4, 7, 1, O); }),
   compitoVn: su(p => { p.poly([[5, 2], [22, 3], [24, 15], [4, 14]], W, { bulge: .2 }); for (const y of [6, 8.4, 10.8]) p.cap(7, y, 19, y + .6, .5, '#8a8478'); p.cap(17, 4, 21, 5, .9, '#c83a34'); }),
 });
+Object.assign(PROPS, {
+  sassoVn: su(p => { p.ell(14, 11, 7, 4.4, '#8a94a0', { bulge: .8 }); p.ell(12, 9.6, 2.6, 1.2, '#b0bac4'); }),
+  registroVn: su(p => { p.poly([[5, 3], [22, 2], [24, 14], [6, 16]], '#3a5a7a', { bulge: .4 }); p.poly([[7, 4.4], [21, 3.4], [22.4, 13], [8, 14.6]], W); for (let i = 0; i < 4; i++) { p.cap(9, 6.4 + i * 2, 15, 6 + i * 2, .6, S); p.ell(19, 5.8 + i * 2, .9, .8, '#c83a34'); } }),
+  listaVn: su(p => { p.poly([[3, 3], [11, 5], [11, 15], [3, 13]], W, { bulge: .2 }); p.poly([[11, 5], [18, 3], [18, 13], [11, 15]], '#dccfa8', { bulge: .2 }); p.poly([[18, 3], [26, 5], [26, 15], [18, 13]], W, { bulge: .2 }); for (const x of [5, 13, 20]) for (let i = 0; i < 3; i++) p.cap(x, 6.6 + i * 2.2, x + 3.4, 6.8 + i * 2.2, .6, S); }),
+});
 FOOT.cuscinoVn = [0, 0];

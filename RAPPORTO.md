@@ -671,3 +671,11 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Una scena si giocava a schermo nero: trovata da `test/buio.cjs` e corretta prima dell'uscita.
 - La prova del capitolo 1 (`test/spai1.cjs`) falliva ogni tanto per caso: chi camminava si spostava meno di quanto serve per fare rumore. Corretta la prova, il gioco è lo stesso.
 - Limiti: otto volti classici provvisori, in attesa di quelli dell'autore. Niente prova su un telefono vero.
+
+## 0.137.0: tavolo e tavolata
+
+- Sei schemi nuovi per due giochi già presenti. La prova controlla che nessuna domanda basti da sola, che ci sia una sola via più corta per farsi trovare, che finisca restando fermi e che rincorrere e basta non funzioni mai.
+- L'elenco del tavolo era arrivato a 45 schemi, uno sotto l'altro: ora sono gruppi, uno aperto all'inizio.
+- Controllato in orizzontale, in tutte le storie, che chi parla sia nello schermo: corretta un'inquadratura in «Rotta Malanotte», rimasta lontana dall'equipaggio dopo uno scontro. Le altre segnalazioni sono voci da lontano, volute, o dipendono da dove la prova mette chi guida.
+- Un posto in più a «Venerdì da Brando», con otto conversazioni a due. Provata con ogni finale della storia breve da cui viene.
+- Limite: niente prova su un telefono vero.
