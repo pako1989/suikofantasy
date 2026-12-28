@@ -513,5 +513,12 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 
 ## 0.117.0: volti di «Sotto la terza asse»
 
-- Dodici volti anime mandati dall'autore, tutti nello stesso stile, e tre in «A primavera».
+- Dodici volti anime mandati dall'autore, tutti nello stesso stile, tre in «A primavera» e quattro in «Manca qualcosa».
 - Non provata su un telefono vero.
+
+### Capitolo 1, scena per scena
+
+- Strumento nuovo `tools/scene.cjs`: fotografa ogni scena mentre la prova gioca. La prima versione non spostava la camera su chi parla e segnalava difetti inesistenti: corretta prima di toccare le scene.
+- Corretti: persone nascoste dietro la porta delle rovine (la scena più colpita), dietro il pozzo della piazza e dentro il fuoco del bosco; inquadrature del cimitero e della miniera; più movimento in ufficio e al campo d'allenamento. Nessuna battuta cambiata.
+- Cinque volti dell'autore per «Il conto, per favore».
+- Limiti: foto a gioco fermo, in verticale e in orizzontale; i movimenti fra una battuta e l'altra non si vedono. Non provato su un telefono vero.
