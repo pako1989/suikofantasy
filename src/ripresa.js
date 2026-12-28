@@ -14,5 +14,5 @@ export const chiuso = W => {
 };
 // 'torna': spostato; 'fine': la storia era finita; niente: si gioca da dove si era
 export function riporta(W) {
-  if (!chiuso(W)) return ''; const q = RITORNO[S.storia || 'princ']?.[W.map]; if (!q) return 'fine'; W.enter(...q); return 'torna';
+  if (S.storia && S.flags.finita) return 'fine'; if (!chiuso(W)) return ''; const q = RITORNO[S.storia || 'princ']?.[W.map]; if (!q) return 'fine'; W.enter(...q); return 'torna';
 }
