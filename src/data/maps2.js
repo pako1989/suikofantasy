@@ -1,5 +1,5 @@
 // Mappe e campi di battaglia del capitolo 2. Si aggiungono a quelle di maps.js.
-import { M, MAPS, ARENAS, arena } from './maps.js';
+import { M, MAPS, ARENAS, arena, largo, muro } from './maps.js';
 const NEVE = ['pinoN', 'pinoN2', 'pinoN3', 'pinoN', 'seccoN'];
 Object.assign(MAPS, {
   rocca: { name: 'La Rocca Sommersa', theme: 'roccia', env: 'rocca', music: 'rocca', build: () => {
@@ -34,4 +34,6 @@ Object.assign(ARENAS, {
   neve: arena('neve', 'brinaS', 'n', m => m.blob(8, 8, 3.4, 1.8, 'i').put(['rocciaN', 2.6, 4], ['cumulo', 12.6, 10.6], ['totem', 13, 4]), NEVE, 'n'), varco: arena('neve', 'grigio', '^', m => m.put(['rudere', 5, 3.4], ['rudere', 11.4, 3.2], ['cumulo', 13, 10.6], ['macerie', 2.6, 10.8]), ['seccoN'], 'n'),
   porto: arena('citta', 'porto', 'm', m => m.put(['casaV', 4, 3.2], ['casaV2', 11, 3.2], ['lampioneV', 7.6, 3.6], ['vasoV', 1.8, 11], ['vasoV', 13.8, 11])), cella: arena('cella', 'cella', 'r', m => m.put(['grata', 3.4, 3.4], ['grata', 11.6, 3.4], ['torcia', 7.6, 2.6], ['cassa', 13.4, 10.8], ['barile', 1.8, 10.8], ['bracere', 1.8, 4.4], ['bracere', 13.6, 4.4])),
   valico: arena('neve', 'valico', 'n', m => m.blob(8, 7, 6, 3, '^').put(['stendardoK', 13, 3.8], ['stendardoF', 2.4, 3.8], ['barricata', 5, 3.4], ['macerie', 10.4, 3.6], ['cumulo', 2.6, 11], ['bracere', 7.6, 3.4]), NEVE, 'n'),
+  valicoL: largo(12, 'neve', 'valico', 'n', m => m.blob(10, 7, 8, 3, '^').put(['stendardoK', 16, 3.8], ['stendardoF', 2.4, 3.8], ['macerie', 11.4, 3.6], ['bracere', 7.6, 3.4], ...muro('cassa', [[5, 0], [5, 1], [5, 4]])), NEVE, 'n'),
+  mietiL: largo(12, 'neve', 'valico', 'n', m => m.blob(10, 7, 8, 3, '^').put(['stendardoK', 16, 3.8], ['stendardoF', 2.4, 3.8], ['macerie', 12.4, 3.6], ['bracere', 6.6, 3.4], ...muro('rocciaN', [[4, 1], [4, 4]])), NEVE, 'n'),
 });

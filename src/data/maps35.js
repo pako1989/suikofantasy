@@ -1,5 +1,5 @@
 // Mappe e campi di battaglia di «Prima mangiano le bestie». Hanno tutte un nome che finisce in Dr.
-import { M, MAPS, ARENAS, arena } from './maps.js';
+import { M, MAPS, ARENAS, arena, largo, muro } from './maps.js';
 import '../art/props35.js';
 const via = { exits: [] };
 // D'inverno le stesse tre mappe, con la neve: cambiano solo il terreno, gli alberi e i forzieri
@@ -24,6 +24,7 @@ Object.assign(MAPS, {
 Object.assign(ARENAS, {
   cortileDr: arena('terra', 'notte', '.', m => m.put(['fieno', 2.4, 3.8], ['staccionata', 5, 3.8], ['staccionata', 8.4, 3.8], ['abbeverDr', 12, 3.8])),
   neveDr: arena('terra', 'neveT', 'n', m => m.put(['pino2', 2.4, 3.8], ['staccionata', 5, 3.8], ['carrello', 8.6, 3.8], ['fieno', 13, 3.8])),
+  cortileLDr: largo(12, 'terra', 'neveT', 'n', m => m.put(['carrello', 8.6, 3.8], ['fieno', 6, 3.8], ...muro('fieno', [[5, 0], [5, 1], [5, 4], [5, 5]])), ['pino2', 'pino'], 'n'),
   selleriaDr: arena('interno', 'internoN', 'w', m => m.put(['ganciDr', 2.4, 3.8], ['ganciDr', 6, 3.8], ['ganciDr', 9.6, 3.8], ['cassa', 13.6, 3.9])),
   stradeDr: arena('terra', 'alba', ',', m => m.put(['tendaDr', 2.4, 3.8], ['insegnaDr', 6.4, 3.8], ['tendaDr', 9, 3.8], ['tendaDr', 13, 3.8])),
 });

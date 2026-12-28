@@ -39,6 +39,6 @@ Object.assign(ENEMIES, {
 });
 Object.assign(FIGHTS, {
   gabbFa: { arena: 'capoFa', noflee: 1, foes: [['gabbFa', 5, 1], ['gabbFa', 6, 3], ['gabbFa', 5, 5]] },
-  comareFa: { arena: 'puntaFa', noflee: 1, music: 'boss', foes: [['comareFa', 6, 3], ['raccFa', 5, 1], ['raccFa', 5, 5]], fasi: [{ at: .5, sfx: 'fire', dice: [['comareFa', 'Ravvivate quel fuoco! Che si veda da *Altrove*!'], ['uldFa', 'Signora, l\'ombrello è della Compagnia. Lo dico per dopo.']] }] },
+  comareFa: { arena: 'puntaFa', noflee: 1, music: 'boss', marea: { alt: ['222222222', '222222222', '222222222', '222222222', '111111111', '000000000'], ciclo: [0, 1, 2, 1], ogni: 6 }, foes: [['comareFa', 6, 3], ['raccFa', 5, 1], ['raccFa', 5, 5]], fasi: [{ at: .5, sfx: 'fire', dice: [['comareFa', 'Ravvivate quel fuoco! Che si veda da *Altrove*!'], ['uldFa', 'Signora, l\'ombrello è della Compagnia. Lo dico per dopo.']] }] },
   falenaFa: { arena: 'lampadaFa', clemente: 1.3, noflee: 1, music: 'boss', foes: [['falenaFa', 5, 2]], fasi: [{ at: .66, sfx: 'wind', dice: [['nicoFa', 'Il vetro ha una crepa. Due crepe.'], ['elviraFa', 'Non colpitela agli occhi. Ci vede già poco.']] }, { at: .33, sfx: 'bell', dice: [['uldFa', 'Che cosa vuole da noi?'], ['elviraFa', 'Quello che vogliono tutti. Un posto dove andare, di notte.']] }] },
 });

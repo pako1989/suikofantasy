@@ -1,6 +1,6 @@
 // Il primo rintocco: mappe e arene. Ponteluce com'era la prima volta, con la torre bianca accanto al ponte.
 import { S } from '../state.js';
-import { M, MAPS, ARENAS, arena } from './maps.js';
+import { M, MAPS, ARENAS, arena, largo, muro } from './maps.js';
 import { innevata } from './maps6.js';
 import './maps5.js';
 const MAI = 'mai', chiusa = (e, no) => ({ ...e, need: MAI, no });
@@ -25,5 +25,6 @@ const NEVE = ['pinoN', 'pinoN2', 'pinoN3', 'pinoN', 'seccoN'];
 Object.assign(ARENAS, {
   torreU: { ...ARENAS.scala }, telaioU: { ...ARENAS.telaio }, vettaU: { ...ARENAS.vetta },
   mulinoU: arena('neve', 'neve', 'n', m => m.blob(8, 7, 6, 3, '^').put(['mulino', 4, 3], ['staccionata', 9, 3.4], ['staccionata', 10.1, 3.4], ['staccionata', 11.2, 3.4], ['fieno', 13, 4], ['cumulo', 2.4, 10.8]), NEVE, 'n'),
+  stradaU: largo(13, 'neve', 'grigio', 'n', m => m.blob(10, 7, 8, 3, '^').put(['casa', 4.4, 3, { burn: 1 }], ['torreB', 14, 3], ['macerie', 9.8, 3.6], ...muro('cassa', [[5, 1], [5, 4], [8, 0], [8, 5]])), NEVE, 'n'),
   guerraU: arena('neve', 'grigio', 'n', m => m.blob(8, 7, 6, 3, '^').put(['casa', 4.4, 3, { burn: 1 }], ['torreB', 11, 3], ['barricata', 2.4, 11], ['barricata', 13, 11], ['macerie', 7.8, 3.6]), NEVE, 'n'),
 });

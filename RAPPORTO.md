@@ -708,3 +708,10 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - In bottega si tocca il volto di chi ci guadagna: si compra, lo indossa, e quello che portava torna nello zaino. Provato su tre schermi, anche senza corone.
 - Tolti genere, durata e i loro filtri da «Altre storie» e dall'atlante, chiesto dall'autore perché anticipavano troppo. La prova controlla che non tornino.
 - Limite: niente prova su un telefono vero.
+
+## 0.142.0: più spazio per combattere
+
+- Cinque scontri su campo grande (uno con le bandiere), due con l'acqua che sale, diciassette nemici delle storie a parte con un ruolo, sei colpi in due nuovi. Nessuna battuta cambiata.
+- Misurati prima e dopo con le stesse squadre, da 40 a 120 partite per scontro. A Normale le vittorie restano quasi uguali. A Difficile qualche scontro oscilla di 10-15 punti in su o in giù; il capo del valico resta com'era (26% e 26%, in automatico).
+- Campi guardati in foto, in verticale e in orizzontale.
+- Limiti: misure in automatico, non giocate da una persona. Niente prova su un telefono vero.

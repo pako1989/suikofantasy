@@ -35,14 +35,14 @@ Object.assign(ITEMS, {
 const E = o => ({ mov: 4, rng: 1, ...o });
 Object.assign(ENEMIES, {
   medQ: E({ name: 'Medusa di Sale', spr: 'eco', fly: 1, lv: 2, pv: 54, atk: 17, dif: 8, mag: 17, res: 9, vel: 11, rng: 2, xp: 24, gold: 5, sk: [['urticaQ', .3]], weak: 'terra', drop: ['pozione', .4], nota: 'Viene su con la luna. Il sale la tiene in piedi, e la tiene di cattivo umore.' }),
-  angQ: E({ name: 'Anguilla dei Canali', spr: 'anguilla', fly: 1, lv: 4, pv: 92, atk: 22, dif: 11, mag: 18, res: 11, vel: 13, rng: 2, xp: 36, gold: 7, sk: [['spruzzoQ', .35]], weak: 'terra', drop: ['tisana', .3] }),
+  angQ: E({ name: 'Anguilla dei Canali', spr: 'anguilla', nuota: 1, fly: 1, lv: 4, pv: 92, atk: 22, dif: 11, mag: 18, res: 11, vel: 13, rng: 2, xp: 36, gold: 7, sk: [['spruzzoQ', .35]], weak: 'terra', drop: ['tisana', .3] }),
   manQ: E({ name: 'Manta di Salina', spr: 'manta', fly: 1, lv: 5, pv: 138, atk: 26, dif: 13, mag: 16, res: 12, vel: 12, mov: 5, rng: 2, xp: 46, gold: 9, sk: [['urticaQ', .35]], weak: 'fuoco', drop: ['pozione', .45] }),
-  mareaE: E({ name: 'La Trentennale', spr: 'medusa', big: 1, boss: 1, fly: 1, lv: 8, pv: 1180, atk: 33, dif: 18, mag: 31, res: 17, vel: 12, mov: 2, rng: 4, magA: 1, xp: 300, gold: 0, sk: [['ondaQ', .32], ['risaccaQ', .3]], weak: 'terra', nota: 'Dorme trent\'anni. Quando si gira nel letto, il mare si sposta.' }),
+  mareaE: E({ name: 'La Trentennale', spr: 'medusa', nuota: 1, big: 1, boss: 1, fly: 1, lv: 8, pv: 1180, atk: 33, dif: 18, mag: 31, res: 17, vel: 12, mov: 2, rng: 4, magA: 1, xp: 300, gold: 0, sk: [['ondaQ', .32], ['risaccaQ', .3]], weak: 'terra', nota: 'Dorme trent\'anni. Quando si gira nel letto, il mare si sposta.' }),
 });
 Object.assign(FIGHTS, {
   salQ: { arena: 'salinaQ', lieve: .8, foes: [['medQ', 6, 2], ['medQ', 7, 4]], noflee: 1 },
   salQ1: { arena: 'salinaQ', foes: [['medQ', 6, 2], ['medQ', 7, 4]] }, salQ2: { arena: 'salinaQ', foes: [['manQ', 6, 3]] },
-  mareaQ: { arena: 'chiuseQ', clemente: 1.18, foes: [['mareaE', 6, 2]], music: 'boss', noflee: 1, fasi: [
+  mareaQ: { arena: 'chiuseQ', marea: { alt: ['011222110', '112222211', '122222221', '122222221', '112222211', '011222110'], ciclo: [0, 1, 2, 1], ogni: 6 }, clemente: 1.18, foes: [['mareaE', 6, 2]], music: 'boss', noflee: 1, fasi: [
     { at: .66, sfx: 'quake', dice: [['quirino', 'Trent\'anni fa ci ha preso qui. Dal posto vuoto!'], ['tore', 'Non c\'è nessun posto vuoto.']], buff: 'furia' },
     { at: .33, sfx: 'quake', dice: [['marisol', 'Si sta stancando!'], ['quirino', 'No. Sta tornando indietro. È la parte difficile.']], sk: [['mareaFx', .32], ['ondaQ', .3], ['risaccaQ', .3]], foes: [['angQ', 8, 1]] }] },
 });
