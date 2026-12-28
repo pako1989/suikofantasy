@@ -164,6 +164,10 @@ A('venerdi', 'Venerdì da Brando', 'ninna', { strati: [
   [.05, q => q.cielo([0, '#1c2440'], [.6, '#34405e'], [1, '#6a5a5a'])],
   [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#6a4630'); cose(q, [['tavoloBu', -18, 40, 1], ['stortoBu', 30, 40, 1]]); chi(q, [['brando', 0, 62, 'down0']], { s: 1 }); }],
 ], vivo: [] }, 'Dopo il viaggio ognuno ha avuto la sua strada. Alcune le hai già percorse.', 'Da Brando e basta, il venerdì, si apparecchia per sei.', 'Le sedie che restano vuote, lui non le toglie.');
+A('esame', 'Pareggio', 'consiglio', { strati: [
+  [.05, q => q.cielo([0, '#5a6a8a'], [.6, '#a8a890'], [1, '#d8c8a0'])],
+  [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#7a5a40'); cose(q, [['plasticoOt', 6, 44, 1]]); chi(q, [['ottavia', -30, 58, 'down0']], { s: 1 }); }],
+], vivo: [] }, 'Ottavia Rell ha ragione quasi sempre. L\'accademia di Collalto le ha dato insufficiente.', 'Dodici anni dopo la richiamano, dall\'altra parte della cattedra.', 'In mezzo all\'aula c\'è una valle lunga quattro metri. E tre soldatini di piombo.');
 A('fabbro', 'Una parola l\'una', 'varco', { strati: [
   [.05, q => q.cielo([0, '#5a6a88'], [.6, '#a8b0c4'], [1, '#e0d8d0'])],
   [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#dfe4ee'); cose(q, [['stipiteGf', 14, 40, 1]]); chi(q, [['goran', -16, 52, 'down0']], { s: 1 }); }],
