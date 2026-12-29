@@ -5,6 +5,7 @@ import { S, opts, eroe, saveOpts } from './state.js';
 import { adesso, leggi } from './data/diario.js';
 import { parole, voceDi } from './data/parole.js';
 import { wait } from './util.js';
+import { letta, segnaLetta } from './letto.js';
 import { Audio } from './audio.js';
 export const auto = { on: false, pick: () => 0 }; // usato dalle prove automatiche
 const root = document.getElementById('ui');
@@ -29,9 +30,9 @@ export const ui = {
     let em; [text, em] = corsivo(text); const pp = auto.on || opts.parole === 0 ? [] : parole(text, 1).filter(q => !em.some(e => q[0] < e[1] && e[0] < q[1])); if (pp.length) { em = [...em, ...pp].sort((a, b) => a[0] - b[0]); if (!opts.toccate) { opts.toccate = 1; saveOpts(); this.toast('Le parole sottolineate si possono toccare: sono nel Diario.'); } }
     if (who && who !== eroe()) this.vicini = [who, ...this.vicini.filter(k => k !== who)].slice(0, 8);
     this.log.push([name, text]); if (this.log.length > 80) this.log.shift();
-    if (auto.on) { auto.log?.(name, text); return; }
+    if (auto.on) { auto.log?.(name, text); return; } const gia = this.sonda(text); if (this.salta) { this.endSay(); this.velo(); return wait(14); }
     let d = document.getElementById('dia'); if (!d) d = el('div', '#dia', '', root); d.className = (who || name ? '' : 'narr') + (right ? ' dx' : '') + (this.giu && performance.now() - this.giu > 650 ? ' corre' : '');
-    const pic = who && LOOKS[who] ? portraitURL(who, ex) : null; d.innerHTML = `<div class="box win">${pic ? `<img class="rit" alt="" src="${pic}">` : ''}${name ? `<div class="nome win">${esc(name)}</div>` : ''}<span class="tx"></span><span class="av hide">▼</span></div>`; this.tastoRileggi(d); const nato = performance.now(); this.tastoAvanti(d, () => { if (done) conta(); });
+    const pic = who && LOOKS[who] ? portraitURL(who, ex) : null; d.innerHTML = `<div class="box win">${pic ? `<img class="rit" alt="" src="${pic}">` : ''}${name ? `<div class="nome win">${esc(name)}</div>` : ''}<span class="tx"></span><span class="av hide">▼</span></div>`; this.tastoRileggi(d); const nato = performance.now(); this.tastoAvanti(d, () => { if (done) conta(); }); if (gia) this.tastoSalta(d);
     const tx = d.querySelector('.tx'), av = d.querySelector('.av'); let done = false, i = 0, last = 0; const speed = [26, 50, 110, 1e6][opts.txt];
     const all = el('span'); all.style.visibility = 'hidden'; scrivi(all, text, em, 0, text.length); const shown = el('span'); tx.append(shown, all);
     let conta = () => {}, timer = 0; await new Promise(res => {
@@ -39,7 +40,7 @@ export const ui = {
       conta = () => { clearInterval(timer); if (!opts.avanti) return; let ms = 1000 + text.length * 48, t0 = performance.now(); timer = setInterval(() => { const t = performance.now(); if (!d.isConnected) return clearInterval(timer); if (!this.rilegge && !document.hidden) ms -= t - t0; t0 = t; if (ms <= 0) { clearInterval(timer); this.adv?.(); } }, 120); };
       let raf; const fin = () => { i = text.length; scrivi(shown, text, em, 0, i); all.textContent = ''; done = true; av.classList.remove('hide'); conta(); };
       const step = t => { if (done) return; if (!last) last = t; const n = Math.floor((t - last) * speed / 1000); if (n > 0) { last = t; const o = i; i = Math.min(text.length, i + n); scrivi(shown, text, em, 0, i); scrivi(all, text, em, i, text.length); if (Math.floor(o / 3) !== Math.floor(i / 3)) Audio.voice(who || name); } if (i >= text.length) fin(); else raf = requestAnimationFrame(step); };
-      raf = requestAnimationFrame(step); this.adv = () => { if (this.rilegge) return; if (!done) { cancelAnimationFrame(raf); fin(); } else { clearInterval(timer); this.adv = null; res(); } }; this.corri(d); d.onpointerdown = e => { e.preventDefault(); const p = e.target.closest?.('.par'); if (p && performance.now() - nato > 450) { this.parola(p.dataset.k); d.querySelectorAll('.par').forEach(q => { if (q.dataset.k === p.dataset.k) q.className = ''; }); return; } this.giu = performance.now(); this.adv?.(); }; if (this.giu && performance.now() - this.giu > 650) this.adv();
+      raf = requestAnimationFrame(step); this.adv = () => { if (this.rilegge) return; if (!done) { cancelAnimationFrame(raf); fin(); } else { clearInterval(timer); this.adv = null; segnaLetta(text); res(); } }; this.corri(d); d.onpointerdown = e => { e.preventDefault(); const p = e.target.closest?.('.par'); if (p && performance.now() - nato > 450) { this.parola(p.dataset.k); d.querySelectorAll('.par').forEach(q => { if (q.dataset.k === p.dataset.k) q.className = ''; }); return; } this.giu = performance.now(); this.adv?.(); }; if (this.giu && performance.now() - this.giu > 650) this.adv();
     });
   },
   // Tenendo premuto sul riquadro le battute scorrono in fretta, finché si lascia o arriva una scelta
@@ -47,6 +48,13 @@ export const ui = {
   // Le battute già passate, da rileggere senza uscire dal dialogo
   tastoRileggi(p) { const b = el('button', 'rl win', 'Rileggi', p); b.onpointerdown = e => e.stopPropagation(); b.onclick = e => { e.stopPropagation(); Audio.sfx('ok'); this.rileggi(); }; return b; },
   tastoAvanti(p, poi) { const b = el('button', 'rl va win' + (opts.avanti ? ' on' : ''), 'Auto', p); b.setAttribute('aria-label', 'Avanzamento automatico dei dialoghi'); b.setAttribute('aria-pressed', !!opts.avanti); b.onpointerdown = e => e.stopPropagation(); b.onclick = e => { e.stopPropagation(); opts.avanti = opts.avanti ? 0 : 1; saveOpts(); b.classList.toggle('on', !!opts.avanti); b.setAttribute('aria-pressed', !!opts.avanti); Audio.sfx('ok'); poi(); }; return b; },
+  // «Salta»: le battute già lette passano senza mostrarle, coperte da un velo; ci si ferma alla prima mai letta e a ogni scelta. Compare solo su una battuta già letta. Finché è acceso il mondo va di fretta (fast in world.js)
+  salta: 0,
+  tastoSalta(p) { const b = el('button', 'rl sa win', 'Salta', p); b.setAttribute('aria-label', 'Salta le battute già lette'); b.onpointerdown = e => e.stopPropagation(); b.onclick = e => { e.stopPropagation(); Audio.sfx('ok'); this.salta = 1; this.velo(); this.adv?.(); this.adv?.(); }; return b; },
+  // Va chiesto prima di muovere chi parla: vero se la battuta era già letta, altrimenti da qui si torna al passo di sempre
+  sonda(t) { const g = letta(corsivo(t)[0]); if (!g) this.salta = 0; return g; },
+  velo() { let v = document.getElementById('velo'); if (!v) { v = el('div', '#velo', '<p>Salto quello che hai già letto</p><button class="btn">Ferma</button>', root); v.querySelector('.btn').onclick = () => { this.salta = 0; v.remove(); }; } clearTimeout(this.tVelo); this.tVelo = setTimeout(() => v.remove(), 260); },
+  scopri() { clearTimeout(this.tVelo); document.getElementById('velo')?.remove(); },
   // La scheda di una parola toccata: le righe del Diario, senza uscire dal dialogo
   parola(k) {
     const v = voceDi(k); if (!v) return; const prima = this.rilegge, o = this.rilegge = el('div', '#parola', `<div class="win" role="dialog">${v.look && v.look !== 'vuoto' ? `<img alt="" src="${miniatura(v.look)}">` : ''}<div><small>${esc(v.ruolo || v.gruppo)}</small><h3>${esc(v.nome)}</h3>${v.righe.map(t => `<p>${esc(t)}</p>`).join('')}</div></div>`, root); leggi(v); Audio.sfx('ok'); const t0 = performance.now();
@@ -67,7 +75,7 @@ export const ui = {
     addEventListener('keydown', di, true); s.addEventListener('pointerdown', di); t = setTimeout(via, ms);
   },
   choose(q, list, o = {}) {
-    if (auto.on) { const i = auto.pick(q, list); auto.log?.('SCELTA', list[i]); if (!o.menu) this.scelto?.(q, list[i]); return Promise.resolve(i); }
+    if (auto.on) { const i = auto.pick(q, list); auto.log?.('SCELTA', list[i]); if (!o.menu) this.scelto?.(q, list[i]); return Promise.resolve(i); } this.scopri();
     return new Promise(res => { const s = el('div', '#scelte', q ? `<p>${esc(q)}</p>` : '', root); list.forEach((t, i) => { const b = el('button', 'win', esc(t), s); b.onclick = () => { Audio.sfx('ok'); s.remove(); if (list.length > 1 && !o.menu) this.log.push(['»', t]); if (!o.menu) this.scelto?.(q, t); res(i); }; if (!i && matchMedia('(hover:hover)').matches) b.focus(); }); if (!o.menu) this.calma(s); if (q && this.log.length && !o.menu) this.tastoRileggi(s); });
   },
   // Il voto: le pietre si girano una alla volta. list: [{ look, name, v: 'apri' | 'chiudi' }]
@@ -77,7 +85,7 @@ export const ui = {
     await wait(900); for (const [i, q] of list.entries()) { await wait(fast ? 90 : 520); F[i].classList.add(q.v); n[q.v]++; d.querySelector('.a').textContent = n.apri; d.querySelector('.c').textContent = n.chiudi; Audio.sfx(q.v === 'apri' ? 'ok' : 'passo'); }
     await wait(500); const b = el('button', 'btn win', 'Continua', d); await new Promise(r => { b.onclick = r; }); Audio.sfx('ok'); d.remove();
   },
-  async card(title, text, ms = 3200) { if (auto.on) return; const c = el('div', '#cap', `<p>${esc(text || '')}</p><h1>${esc(title)}</h1>`, root); await Promise.race([wait(ms), new Promise(r => { setTimeout(() => c.onclick = r, 500); })]); c.style.transition = 'opacity .6s'; c.style.opacity = 0; await wait(600); c.remove(); },
+  async card(title, text, ms = 3200) { if (auto.on) return; this.scopri(); if (this.salta) ms = Math.min(ms, 1100); const c = el('div', '#cap', `<p>${esc(text || '')}</p><h1>${esc(title)}</h1>`, root); await Promise.race([wait(ms), new Promise(r => { setTimeout(() => c.onclick = r, 500); })]); c.style.transition = 'opacity .6s'; c.style.opacity = 0; await wait(600); c.remove(); },
 };
 // Il pulsante per smettere un rompicapo, solo dove si gioca per gioco (il tavolo della Rocca): chi lo usa risponde null
 export const smetti = (d, q, f) => { if (q.smetti) el('button', 'btn smetti', 'Smetti', d).onclick = f; };
