@@ -8,7 +8,7 @@ Indicazione dell'autore del 28 dicembre 2026: migliorare quello che c'è. Niente
 
 1. **Storia principale, scena per scena**: un capitolo per versione con `tools/scene.cjs`. Fatto per tutti e cinque i capitoli (0.117.0, 0.119.0, 0.120.0). Dove un personaggio ha poco spazio si può solo aggiungere, con parti facoltative; le battute esistenti non si cambiano.
 2. **Storie del titolo**: fatto in verticale per tutte (0.121.0, 0.122.0); in orizzontale è controllato in tutte che chi parla sia nello schermo (0.137.0).
-- **Rivedere i finali** (approvato dall'autore il 29 dicembre 2026, una versione per volta): segnalibri (fatto, 0.146.0); saltare le battute già lette; saltare a scelta gli scontri già vinti rigiocando.
+- **Rivedere i finali** (approvato dall'autore il 29 dicembre 2026, una versione per volta): segnalibri (fatto, 0.146.0); saltare le battute già lette (fatto, 0.147.0); saltare a scelta gli scontri già vinti rigiocando.
 3. **Primi minuti, menu e scontri** sul telefono.
 4. **Fluidità**.
 5. **Orientarsi fra le storie**: «Altre storie» a gruppi, le serie a capitoli insieme, quelle chiuse in una riga, «Da dove comincio?». Interessa all'autore, da confermare con lui.
