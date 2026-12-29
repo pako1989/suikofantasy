@@ -32,9 +32,27 @@ export function gainXp(xp, lvFoe) {
 }
 export const give = (id, n = 1) => { S.items[id] = (S.items[id] || 0) + n; if (S.items[id] <= 0) delete S.items[id]; };
 export const healAll = () => { for (const id in S.roster) { const s = stats(id), m = S.roster[id]; m.pv = s.pv; m.pe = s.pe; } };
-const mem = {}; const store = { get(k) { try { return localStorage.getItem(k) ?? mem[k] ?? null; } catch { return mem[k] ?? null; } }, set(k, v) { mem[k] = v; try { localStorage.setItem(k, v); return true; } catch { return false; } }, del(k) { delete mem[k]; try { localStorage.removeItem(k); } catch { /* niente memoria */ } } };
-export { store };
+const mem = {}; const memoria = { get(k) { try { return localStorage.getItem(k) ?? mem[k] ?? null; } catch { return mem[k] ?? null; } }, set(k, v) { mem[k] = v; try { localStorage.setItem(k, v); return true; } catch { return false; } }, del(k) { delete mem[k]; try { localStorage.removeItem(k); } catch { /* niente memoria */ } } };
 const KEY = n => 'suikofantasy.' + n;
+// Profili: ognuno ha le sue partite e le sue scoperte (finali, fili). Il primo usa le chiavi di sempre, così chi giocava già non perde nulla; gli altri le hanno con davanti «@<id>.». Le opzioni valgono per tutti.
+// Tutto quello che si scrive sul dispositivo passa da qui: chi usa `store` non deve sapere in che profilo si è
+const COMUNI = ['opzioni', 'profili'].map(KEY), PRE = KEY('@');
+const chiavi = () => { try { return [...new Set([...Object.keys(mem), ...Object.keys(localStorage)])]; } catch { return Object.keys(mem); } };
+const leggiProfili = () => { try { const p = JSON.parse(memoria.get(KEY('profili'))), L = p.L.filter(q => q && /^[1-9]\d*$/.test(q.id) && typeof q.n === 'string'); if (L.length) return { attivo: L.some(q => q.id === p.attivo) ? p.attivo : L[0].id, L }; } catch { /* niente profili, o scritti male: si ritrovano dalle partite */ } return { attivo: '1', L: ['1', ...new Set(chiavi().filter(k => k.startsWith(PRE)).map(k => k.slice(PRE.length).split('.')[0]))].map(id => ({ id, n: 'Profilo ' + id })) }; };
+let profilo = leggiProfili().attivo;
+const dentro = (k, id = profilo) => id === '1' || COMUNI.includes(k) ? k : PRE + id + '.' + k.slice(KEY('').length);
+export const store = { get: k => memoria.get(dentro(k)), set: (k, v) => memoria.set(dentro(k), v), del: k => memoria.del(dentro(k)) };
+export const MAX_PROFILI = 8, profili = () => leggiProfili().L, profiloAttivo = () => profili().find(q => q.id === profilo) || { id: profilo, n: 'Profilo ' + profilo };
+const scriviProfili = (L, attivo = leggiProfili().attivo) => memoria.set(KEY('profili'), JSON.stringify({ attivo, L }));
+// Cambiare profilo si può solo dal titolo, quando non c'è una partita aperta
+export function usaProfilo(id) { const L = profili(); if (!L.some(q => q.id === id) || !scriviProfili(L, id)) return false; profilo = id; return true; }
+export function nuovoProfilo() { const L = profili(); if (L.length >= MAX_PROFILI) return null; let n = 1; while (L.some(q => q.id === '' + n || q.n === 'Profilo ' + n)) n++; const id = '' + n; svuota(id); return scriviProfili([...L, { id, n: 'Profilo ' + n }]) ? id : null; }
+export function rinominaProfilo(id, n) { n = n.replace(/\s+/g, ' ').trim().slice(0, 20); return !!n && scriviProfili(profili().map(q => q.id === id ? { ...q, n } : q)); }
+// Quello in uso non si può eliminare
+export function eliminaProfilo(id) { const L = profili(); if (id === profilo || !L.some(q => q.id === id) || !scriviProfili(L.filter(q => q.id !== id))) return false; svuota(id); return true; }
+function svuota(id) { const suo = k => id === '1' ? k.startsWith(KEY('')) && !k.startsWith(PRE) && !COMUNI.includes(k) : k.startsWith(PRE + id + '.'); for (const k of chiavi()) if (suo(k)) memoria.del(k); }
+// Guarda dentro un altro profilo senza entrarci: f legge i salvataggi come se fosse quello in uso
+export function nelProfilo(id, f) { const prima = profilo; profilo = id; try { return f(); } finally { profilo = prima; } }
 // Ogni storia a parte ha i suoi salvataggi, così non tocca quelli del gioco
 export const posto = (slot, d = S) => d.storia ? d.storia + '.' + slot : slot;
 // Capitolo di un salvataggio del gioco principale; 0 nelle storie a parte

@@ -1,5 +1,5 @@
 // Le schermate dei salvataggi e delle storie: Carica partita e Altre storie nel titolo, Salva nel menu di gioco. Qui niente trama.
-import { S, peek, save, elimina, copia, alSicuro, capitolo, chiave, VERSION, POSTI, DEL_GIOCO, CAPITOLI } from './state.js';
+import { S, peek, save, elimina, copia, alSicuro, capitolo, chiave, VERSION, POSTI, DEL_GIOCO, CAPITOLI, MAX_PROFILI, profili, profiloAttivo, usaProfilo, nuovoProfilo, rinominaProfilo, eliminaProfilo, nelProfilo } from './state.js';
 import { STORIE, storia, finita, finiVisti, riuscita, primaDi } from './data/storie.js';
 import { ILLUSTRAZIONI } from './data/illustrazioni.js';
 import { CHARS } from './data/chars.js';
@@ -57,6 +57,21 @@ export function carica(main, vai, id = ultimoDiTutti()?.storia) {
     elenco(main, 'I tuoi posti', presenti(id, POSTI), id, vai, rifai, 'pri'); elenco(main, 'Salvati dal gioco', presenti(id, DEL_GIOCO), id, vai, rifai, 'pri'); elenco(main, 'Inizio dei capitoli', presenti(id, CAPITOLI), id, vai, rifai, 'pri');
     tasto('Importa da file', () => importa(mostra), el('div', 'full row', '', main)); main.scrollTop = y; }; mostra(id);
 }
+// Titolo, «Profilo»: chi vuole ricominciare senza toccare le partite di prima ne apre uno nuovo. entra(): il profilo è cambiato, si torna al titolo
+export function sceltaProfilo(main, entra) {
+  const rifai = () => { const y = main.scrollTop; main.innerHTML = ''; sceltaProfilo(main, entra); main.scrollTop = y; }, in_ = profiloAttivo().id;
+  const usa = id => { if (!usaProfilo(id)) return ui.toast(NO); entra(); ui.toast(`Ora giochi con «${profiloAttivo().n}».`); };
+  el('p', 'full nota', 'Ogni profilo ha le sue partite, i suoi finali e le sue storie aperte. Per ricominciare da capo, creane uno nuovo: gli altri restano come sono, e ci torni quando vuoi. Le opzioni valgono per tutti.', main);
+  for (const q of profili()) {
+    const { u, n } = nelProfilo(q.id, () => ({ u: ultimoDiTutti(), n: STORIE.filter(s => finita(s.id)).length })), qui = q.id === in_;
+    const c = el('div', 'win salva profilo' + (qui ? ' qui' : ''), `<header><h3>${esc(q.n)}</h3><small>${qui ? '✓ In uso' : u ? quando(u.d.when) : ''}</small></header><p>${u ? riassunto(u) : cisonoIn(q.id) ? 'Nessuna partita in corso' : 'Ancora vuoto'}</p>${n ? `<p>Altre storie finite: ${n}</p>` : ''}`, main), r = el('div', 'row', '', c);
+    if (!qui) tasto('Usa', () => usa(q.id), r, 'pri');
+    tasto('Rinomina', () => { const h = c.querySelector('h3'); r.innerHTML = ''; h.innerHTML = ''; const i = el('input', '', '', h); i.type = 'text'; i.maxLength = 20; i.value = q.n; i.setAttribute('aria-label', 'Nome del profilo'); const fatto = () => { if (rinominaProfilo(q.id, i.value)) rifai(); else i.focus(); }; i.onkeydown = e => { e.stopPropagation(); if (e.key === 'Enter') fatto(); if (e.key === 'Escape') rifai(); }; tasto('Annulla', rifai, r); tasto('Conferma', fatto, r, 'pri'); i.focus(); i.select(); }, r);
+    if (!qui) tasto('Elimina', async () => { if (await chiedi(`Eliminare «${q.n}»${u ? ` (${dove(u.d)}, ${ore(u.d.time)})` : ''}? Spariscono tutte le sue partite e i suoi finali, e non si possono recuperare.`, ['Tieni', 'Elimina']) === 1) { eliminaProfilo(q.id); rifai(); } }, r);
+  }
+  if (profili().length < MAX_PROFILI) tasto('Nuovo profilo', () => { const id = nuovoProfilo(); if (id) usa(id); else ui.toast(NO); }, el('div', 'full row', '', main), 'pri');
+}
+const cisonoIn = id => nelProfilo(id, cisono);
 // Menu di gioco, «Salva»: i posti della storia in corso
 export function salva(main, g, vai) {
   const id = S.storia, rifai = () => { const y = main.scrollTop; main.innerHTML = ''; salva(main, g, vai); main.scrollTop = y; };

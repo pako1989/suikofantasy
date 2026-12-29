@@ -736,3 +736,9 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 **Limiti**
 - Due scontri a Difficile si vincono sempre in automatico, ma con poca vita rimasta.
 - Nessuna prova su un telefono vero.
+
+## 0.145.0: profili
+
+- Un pulsante nel titolo mostra il profilo in uso. Ognuno ha partite, finali e fili suoi; le opzioni sono comuni. Le partite che c'erano già sono nel primo profilo, con le stesse chiavi di prima: non vengono spostate né riscritte.
+- Nuova prova `test/profili.cjs`, su tre misure di schermo: confronta tutto il contenuto del profilo vecchio prima e dopo aver giocato nel nuovo, cambia, rinomina, elimina, e riapre con un elenco rovinato.
+- Limiti: i profili stanno sul dispositivo, come i salvataggi. Niente prova su un telefono vero.

@@ -114,7 +114,7 @@ import { inizio } from './data/storie.js';
 import './data/camei.js'; // dopo tutte le storie: aggiunge ai loro abitanti
 import { lega, inGiro, congeda, passeggia } from './fili.js';
 import { nuovaPiu, prologoPiu } from './data/plus.js';
-import { S, newGame, addMember, load, peek, save, opts, saveOpts, riprendi, conserva, healAll, DIFF } from './state.js';
+import { S, newGame, addMember, load, peek, save, opts, saveOpts, riprendi, conserva, healAll, DIFF, profiloAttivo } from './state.js';
 import { Input, initInput } from './input.js';
 import { ui, el, auto } from './ui.js';
 import { Audio } from './audio.js';
@@ -124,7 +124,7 @@ import { riporta } from './ripresa.js';
 import { ripasso } from './ripasso.js';
 import { consiglio, puoCambiare, conRiserve } from './sconfitta.js';
 import { mappamondo } from './mappamondo.js';
-import { carica, altreStorie, ricomincia, ultimoDiTutti, riassunto, cisono } from './salvataggi.js';
+import { carica, altreStorie, ricomincia, ultimoDiTutti, riassunto, cisono, sceltaProfilo } from './salvataggi.js';
 import { racconta, atlante, attivo } from './quadri.js';
 import { T, wait, clamp } from './util.js';
 lega(); allaccia();
@@ -178,13 +178,14 @@ function title() {
   g.mode = 'title'; g.titleS = new Stage(g.r, g.atlas, MAPS.ponteluce); g.titleS.setEnv('tramonto'); Audio.music('titolo'); g.r.post.fade[3] = 1; g.fade(0, 1400);
   const t = el('div', '#titolo', '<div class="logo"><small>Suikofantasy</small>Il Centesimo Rintocco</div>', ui.root), m = el('div', 'm', '', t); el('footer', '', `Tutti e cinque i capitoli · Con le cuffie è meglio<span class="ver">Versione ${VERSION} · ${DATE}</span>`, t);
   const B = (n, f, p = m) => { const b = el('button', 'win', n, p); b.onclick = () => { Audio.sfx('ok'); f(); }; };
-  const go = async f => { m.style.pointerEvents = 'none'; await g.fade(1, 600); t.remove(); g.titleS.free(); g.titleS = null; g.mode = 'world'; f(); };
+  const chi = el('button', 'btn chi', '', t); chi.onclick = () => { Audio.sfx('ok'); apri('Profili', (main, via) => sceltaProfilo(main, via(() => {}))); };
+  const go = async f => { chi.style.pointerEvents = m.style.pointerEvents = 'none'; await g.fade(1, 600); t.remove(); g.titleS.free(); g.titleS = null; g.mode = 'world'; f(); };
   const resume = k => go(async () => { const quando = peek(k)?.when; riprendi(k); await ripasso(quando); g.world.enter(S.map, S.x, S.y, S.dir); if (riporta(g.world) === 'fine') { await ui.card('Questa storia è finita', 'Per rigiocarla, cercala in «Altre storie»', 3600); return g.theEnd(); } if (!g.world.lock) ui.showHud(true); g.fade(0, 500); });
   const apri = (n, f) => { const p = pannello(n, main => f(main, h => (...a) => { p.close(); h(...a); }), tasti); };
   const mostraCarica = id => apri('Carica partita', (main, via) => carica(main, via(resume), id));
   // I tasti si rifanno quando si chiude una schermata: nel frattempo un salvataggio può essere nato o sparito
   const tasti = () => {
-    m.innerHTML = ''; const u = ultimoDiTutti(); if (!u && !opts.letta) tuttoLetto(); if (u) B(`Continua<small>${riassunto(u)}</small>`, () => resume(u.k));
+    chi.textContent = profiloAttivo().n; chi.setAttribute('aria-label', 'Profilo in uso: ' + profiloAttivo().n); m.innerHTML = ''; const u = ultimoDiTutti(); if (!u && !opts.letta) tuttoLetto(); if (u) B(`Continua<small>${riassunto(u)}</small>`, () => resume(u.k));
     B('Nuova partita', async () => { let piu = 0; if (nuovaPiu()) { const n = await ui.choose('Nuova partita + ricomincia dall\'inizio con livelli, armi, corone e oggetti dell\'ultima partita finita. Anche i nemici saranno più forti.', ['Nuova partita', 'Nuova partita +', 'Annulla'], { menu: 1 }); if (n === 2) return; piu = n; } if (await ricomincia()) go(() => begin(piu)); });
     if (cisono()) B('Carica partita', () => mostraCarica(u?.storia));
     const storie = (n, f) => () => apri(n, (main, via) => f(main, { vai: via(resume), comincia: via(id => go(() => inizio(g, id))), passeggia: via(id => go(() => passeggia(g, id))), salvataggi: via(mostraCarica) })), q = el('div', 'due coppia', '', m); B('Altre storie', storie('Altre storie', altreStorie), q); B('Atlante', storie('Atlante', mappamondo), q);
