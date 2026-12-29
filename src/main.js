@@ -121,10 +121,11 @@ import { Audio } from './audio.js';
 import { ambiente } from './suoni.js';
 import { openMenu, preparati, menuOpen, chiudiMenu, pannello, openShop, opzioni } from './menu.js';
 import { riporta } from './ripresa.js';
+import { scelta } from './tappe.js';
 import { ripasso } from './ripasso.js';
 import { consiglio, puoCambiare, conRiserve } from './sconfitta.js';
 import { mappamondo } from './mappamondo.js';
-import { carica, altreStorie, ricomincia, ultimoDiTutti, riassunto, cisono, sceltaProfilo } from './salvataggi.js';
+import { carica, altreStorie, ripartenze, ricomincia, ultimoDiTutti, riassunto, cisono, sceltaProfilo } from './salvataggi.js';
 import { racconta, atlante, attivo } from './quadri.js';
 import { T, wait, clamp } from './util.js';
 lega(); allaccia();
@@ -183,12 +184,13 @@ function title() {
   const resume = k => go(async () => { const quando = peek(k)?.when; riprendi(k); await ripasso(quando); g.world.enter(S.map, S.x, S.y, S.dir); if (riporta(g.world) === 'fine') { await ui.card('Questa storia è finita', 'Per rigiocarla, cercala in «Altre storie»', 3600); return g.theEnd(); } if (!g.world.lock) ui.showHud(true); g.fade(0, 500); });
   const apri = (n, f) => { const p = pannello(n, main => f(main, h => (...a) => { p.close(); h(...a); }), tasti); };
   const mostraCarica = id => apri('Carica partita', (main, via) => carica(main, via(resume), id));
+  const mostraTappe = id => apri('Riparti da…', (main, via) => ripartenze(main, id, via(resume)));
   // I tasti si rifanno quando si chiude una schermata: nel frattempo un salvataggio può essere nato o sparito
   const tasti = () => {
     chi.textContent = profiloAttivo().n; chi.setAttribute('aria-label', 'Profilo in uso: ' + profiloAttivo().n); m.innerHTML = ''; const u = ultimoDiTutti(); if (!u && !opts.letta) tuttoLetto(); if (u) B(`Continua<small>${riassunto(u)}</small>`, () => resume(u.k));
     B('Nuova partita', async () => { let piu = 0; if (nuovaPiu()) { const n = await ui.choose('Nuova partita + ricomincia dall\'inizio con livelli, armi, corone e oggetti dell\'ultima partita finita. Anche i nemici saranno più forti.', ['Nuova partita', 'Nuova partita +', 'Annulla'], { menu: 1 }); if (n === 2) return; piu = n; } if (await ricomincia()) go(() => begin(piu)); });
     if (cisono()) B('Carica partita', () => mostraCarica(u?.storia));
-    const storie = (n, f) => () => apri(n, (main, via) => f(main, { vai: via(resume), comincia: via(id => go(() => inizio(g, id))), passeggia: via(id => go(() => passeggia(g, id))), salvataggi: via(mostraCarica) })), q = el('div', 'due coppia', '', m); B('Altre storie', storie('Altre storie', altreStorie), q); B('Atlante', storie('Atlante', mappamondo), q);
+    const storie = (n, f) => () => apri(n, (main, via) => f(main, { vai: via(resume), comincia: via(id => go(() => inizio(g, id))), passeggia: via(id => go(() => passeggia(g, id))), salvataggi: via(mostraCarica), tappe: via(mostraTappe) })), q = el('div', 'due coppia', '', m); B('Altre storie', storie('Altre storie', altreStorie), q); B('Atlante', storie('Atlante', mappamondo), q);
     const r = el('div', 'due', '', m); B('Introduzione', async () => { await racconta('intro'); Audio.music('titolo'); }, r); B('Filmato', async () => { await filmato(); Audio.music('titolo'); }, r); B(`Novità${daLeggere() ? ' <sup aria-label="da leggere"></sup>' : ''}`, () => apri('Novità', main => novitaVersioni(main)), r); B('Opzioni', () => apri('Opzioni', main => opzioni(g, main)), r);
     if (nuova()) B(`Aggiorna il gioco<small>È pronta la versione ${nuova()}. I salvataggi restano.</small>`, aggiorna);
   };
@@ -211,7 +213,7 @@ g.tick = (dt, draw) => {
 async function start() {
   const bar = $('#carica .barra i'), msg = $('#carica p'); let r; try { r = g.r = new Renderer($('#gioco')); } catch (e) { console.error(e); msg.textContent = 'Questo browser non supporta WebGL 2, che serve per la grafica del gioco. Prova con una versione recente di Chrome, Firefox o Safari.'; return; }
   r.post = Object.assign({ fade: [0, 0, 0, 1], sepia: 0, wave: 0, flash: 0 }, r.post, { fade: [0, 0, 0, 1] }); g.quality(); g.atlas = await buildAtlas(k => { bar.style.width = k * 100 + '%'; }); g.atlas.tex = r.makeTex(g.atlas.s, g.atlas.sh, g.atlas.c, g.atlas.n);
-  atlante(g.atlas); ui.init(); await g.grafica(); await g.figure(); initInput($('#gioco'), ui.pad); g.world = new World(g); initGuida(g.world); Input.onOk = g.okFn; Input.onMenu = g.menuFn; Input.drag = dx => g.battleV?.trascina(dx); Input.hold = (x, y) => g.battleV?.tieni(x, y); Input.onInfo = () => g.battleV?.guarda(); Input.tap = (x, y) => { if (g.battleV) g.battleV.tap(x, y); else if (g.mode === 'world') g.world.tap(x, y); }; ui.act.onclick = g.okFn; ui.bmenu.onclick = g.menuFn; ui.bcura.onclick = () => g.world.cura();
+  atlante(g.atlas); ui.init(); await g.grafica(); await g.figure(); initInput($('#gioco'), ui.pad); g.world = new World(g); ui.scelto = (q, t) => scelta(g.world, q, t); initGuida(g.world); Input.onOk = g.okFn; Input.onMenu = g.menuFn; Input.drag = dx => g.battleV?.trascina(dx); Input.hold = (x, y) => g.battleV?.tieni(x, y); Input.onInfo = () => g.battleV?.guarda(); Input.tap = (x, y) => { if (g.battleV) g.battleV.tap(x, y); else if (g.mode === 'world') g.world.tap(x, y); }; ui.act.onclick = g.okFn; ui.bmenu.onclick = g.menuFn; ui.bcura.onclick = () => g.world.cura();
   const wake = () => Audio.init(); for (const e of ['pointerdown', 'pointerup', 'keydown', 'touchend']) addEventListener(e, wake, { capture: true, passive: true });
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { r.resize(); g.world.stage && g.world.snap(); }, 120); }); addEventListener('contextmenu', e => e.preventDefault());
   $('#gioco').addEventListener('webglcontextlost', e => { e.preventDefault(); ui.toast('Ricarico la grafica…'); setTimeout(() => location.reload(), 800); });

@@ -742,3 +742,9 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Un pulsante nel titolo mostra il profilo in uso. Ognuno ha partite, finali e fili suoi; le opzioni sono comuni. Le partite che c'erano già sono nel primo profilo, con le stesse chiavi di prima: non vengono spostate né riscritte.
 - Nuova prova `test/profili.cjs`, su tre misure di schermo: confronta tutto il contenuto del profilo vecchio prima e dopo aver giocato nel nuovo, cambia, rinomina, elimina, e riapre con un elenco rovinato.
 - Limiti: i profili stanno sul dispositivo, come i salvataggi. Niente prova su un telefono vero.
+
+## 0.146.0: segnalibri nelle storie
+
+- Il gioco mette da solo un segnalibro all'inizio di ogni parte e nell'ultimo momento libero prima di ogni scelta che lascia un segno. A storia finita «Riparti da…» riapre da lì, con tutto com'era; i salvataggi non si toccano.
+- Nuova prova `test/tappe.cjs` su tre misure di schermo, e nuovo strumento `tools/tappe.cjs`: giocate tutte le storie a parte e riaperti tutti i loro segnalibri, nessuno lascia in un posto senza uscita. Occupano al massimo 34 KB a storia.
+- Limiti: le storie finite prima non hanno segnalibri finché non si rigiocano. Se fra due momenti liberi c'è una scena lunga, si riparte dall'inizio di quella scena. Nessuna prova su un telefono vero.

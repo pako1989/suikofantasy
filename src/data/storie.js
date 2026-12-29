@@ -6,6 +6,7 @@ import { RACCONTI } from './racconti.js';
 import './aperture.js';
 import { S, newGame, DIFF, conserva } from '../state.js';
 import { ui } from '../ui.js';
+import { comincia, concludi } from '../tappe.js';
 import { visti, scrivi } from './finali.js';
 import { wait } from '../util.js';
 import { STORY } from './story.js';
@@ -73,12 +74,12 @@ export const STORIE = [
 export const storia = id => STORIE.find(s => s.id === id);
 export const finita = id => !!visti()[id];
 // Fine di una storia. come: il numero del finale (in fini), oppure se è riuscita l'impresa. Si ricorda sul dispositivo, partita dopo partita
-export const chiudi = (id, come) => { const v = visti(), s = storia(id); v[id] = 1; if (s.fini) v.ultimo = { ...v.ultimo, [id]: come }; if (s.fini && !s.fini[come]) console.error('finale senza titolo: ' + id + ' ' + come); else if (s.fini || (s.impresa && come)) v.fini = { ...v.fini, [id]: { ...v.fini?.[id], [s.fini ? come : 'impresa']: 1 } }; scrivi(v); };
+export const chiudi = (id, come) => { const v = visti(), s = storia(id); v[id] = 1; if (s.fini) v.ultimo = { ...v.ultimo, [id]: come }; if (s.fini && !s.fini[come]) console.error('finale senza titolo: ' + id + ' ' + come); else if (s.fini || (s.impresa && come)) v.fini = { ...v.fini, [id]: { ...v.fini?.[id], [s.fini ? come : 'impresa']: 1 } }; scrivi(v); concludi(id); };
 // I finali già visti: uno per posto, null se manca. I capitoli del seguito ricordavano già l'ultimo
 export const finiVisti = id => { const v = visti(), q = v.fini?.[id] || {}, c = v.seguito?.['c' + /^dopo(\d)$/.exec(id)?.[1]]; return (storia(id).fini || []).map((t, i) => q[i] || c === i ? t : null); };
 export const riuscita = id => !!visti().fini?.[id]?.impresa;
 export async function inizio(g, id) {
-  const s = storia(id); g.mode = 'world'; ui.log.length = ui.vicini.length = 0; conserva(id); newGame(); S.storia = id; S.eroe = s.eroe; S.items = { ...s.items }; S.gold = s.gold; await wait(0);
+  const s = storia(id); g.mode = 'world'; ui.log.length = ui.vicini.length = 0; conserva(id); newGame(); S.storia = id; comincia(); S.eroe = s.eroe; S.items = { ...s.items }; S.gold = s.gold; await wait(0);
   S.diff = await ui.choose('Scegli la difficoltà. Potrai cambiarla quando vuoi dal menu, alla voce Opzioni.', DIFF.map(d => `${d.n}. ${d.d}`));
   if (/^(dopo|spai)\d$/.test(id)) { const m = mondi(), gia = id !== 'dopo1' && (/^spai[2-5]/.test(id) && visti().spaiate || visti().seguito)?.mondo; S.flags.mondo = m.includes(gia) ? gia : m[m.length > 1 ? await ui.choose('Hai visto due finali in cui il tempo va avanti. Da quale mattina vuoi ripartire?', ['Venti fili', 'Silenzio']) : 0]; ricordaAmore(S.flags.mondo); }
   if (RACCONTI['a_' + id]) await racconta('a_' + id); return STORY[id](g.world);
