@@ -29,8 +29,8 @@ const { chromium } = require('playwright');
       const v = G[vario]; fine = parole = 0; scontri = []; localStorage.setItem('suikofantasy.auto', 'intatto'); auto.guardia = q => v.guardia[R.giornoMu()](q);
       auto.pick = (q, l) => { q ||= ''; if (/difficolt/.test(q)) return diff; if (/Rispondere/.test(q)) return v.risp ? 0 : 1; if (/risponde Tosca/.test(q)) { if (l.length !== (v.risp ? 3 : 2)) err.add('scelte finali ' + l.length); return v.fine; } return 0; };
       const casa = (m, n) => { if (W.map !== m) err.add(`${n}: ${W.map}`); if (!W.free(W.hero.x, W.hero.y, W.hero)) err.add('arrivo ostruito ' + n); pagina(); };
-      // Mai un salvataggio a metà di una scena: riaprendo la partita ci si troverebbe in un posto senza uscite. I segnalibri (`.tappe`) contengono l'ultimo momento libero, non questo: li riapre tools/tappe.cjs
-      const segna = Object.getPrototypeOf(localStorage).setItem; Storage.prototype.setItem = function (k, t) { if (/^suikofantasy\.muro/.test(k) && !/\.tappe/.test(k) && !/^(cortile|stanzone)/.test(W.map) && !S.flags.finita) err.add('salva a metà scena: ' + W.map); return segna.call(this, k, t); };
+      // Mai un salvataggio a metà di una scena: riaprendo la partita ci si troverebbe in un posto senza uscite. I segnalibri (`.tappe`) e gli scontri vinti (`.vinti`) non sono partite: i primi contengono l'ultimo momento libero, non questo: li riapre tools/tappe.cjs
+      const segna = Object.getPrototypeOf(localStorage).setItem; Storage.prototype.setItem = function (k, t) { if (/^suikofantasy\.muro/.test(k) && !/\.(tappe\+?|vinti)$/.test(k) && !/^(cortile|stanzone)/.test(W.map) && !S.flags.finita) err.add('salva a metà scena: ' + W.map); return segna.call(this, k, t); };
       await inizio(g, 'muro'); casa('cortileMu', 'inizio'); const va = (m, x, y) => W.enter(m, x, y, 'down', true);
       for (let n = 0; n < 3; n++) {
         if (R.giornoMu() !== n) err.add(`giorno ${R.giornoMu()} invece di ${n}`); casse(); if (v.tutto) { await tutti(); for (const k of ['bacheca', 'ponente', 'levante']) await usa(k); }
