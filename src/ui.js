@@ -67,8 +67,8 @@ export const ui = {
     addEventListener('keydown', di, true); s.addEventListener('pointerdown', di); t = setTimeout(via, ms);
   },
   choose(q, list, o = {}) {
-    if (auto.on) { const i = auto.pick(q, list); auto.log?.('SCELTA', list[i]); return Promise.resolve(i); }
-    return new Promise(res => { const s = el('div', '#scelte', q ? `<p>${esc(q)}</p>` : '', root); list.forEach((t, i) => { const b = el('button', 'win', esc(t), s); b.onclick = () => { Audio.sfx('ok'); s.remove(); if (list.length > 1 && !o.menu) this.log.push(['»', t]); res(i); }; if (!i && matchMedia('(hover:hover)').matches) b.focus(); }); if (!o.menu) this.calma(s); if (q && this.log.length && !o.menu) this.tastoRileggi(s); });
+    if (auto.on) { const i = auto.pick(q, list); auto.log?.('SCELTA', list[i]); if (!o.menu) this.scelto?.(q, list[i]); return Promise.resolve(i); }
+    return new Promise(res => { const s = el('div', '#scelte', q ? `<p>${esc(q)}</p>` : '', root); list.forEach((t, i) => { const b = el('button', 'win', esc(t), s); b.onclick = () => { Audio.sfx('ok'); s.remove(); if (list.length > 1 && !o.menu) this.log.push(['»', t]); if (!o.menu) this.scelto?.(q, t); res(i); }; if (!i && matchMedia('(hover:hover)').matches) b.focus(); }); if (!o.menu) this.calma(s); if (q && this.log.length && !o.menu) this.tastoRileggi(s); });
   },
   // Il voto: le pietre si girano una alla volta. list: [{ look, name, v: 'apri' | 'chiudi' }]
   async vote(list) {

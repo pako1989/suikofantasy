@@ -1,6 +1,7 @@
 // Le schermate dei salvataggi e delle storie: Carica partita e Altre storie nel titolo, Salva nel menu di gioco. Qui niente trama.
 import { S, peek, save, elimina, copia, alSicuro, capitolo, chiave, VERSION, POSTI, DEL_GIOCO, CAPITOLI, MAX_PROFILI, profili, profiloAttivo, usaProfilo, nuovoProfilo, rinominaProfilo, eliminaProfilo, nelProfilo } from './state.js';
 import { STORIE, storia, finita, finiVisti, riuscita, primaDi } from './data/storie.js';
+import { tappe, riparti } from './tappe.js';
 import { ILLUSTRAZIONI } from './data/illustrazioni.js';
 import { CHARS } from './data/chars.js';
 import { MAPS } from './data/maps.js';
@@ -95,7 +96,16 @@ export function fini(s, c) {
 // I pulsanti di una storia aperta: li usano «Altre storie» e l'atlante
 export function tasti(s, c, o) {
   const u = ultimo(s.id), r = el('div', 'row', '', c); if (u) tasto('Continua', () => o.vai(u.k), r, 'pri');
-  tasto(u || finita(s.id) ? 'Ricomincia' : 'Comincia', async () => { if (await ricomincia(s.id)) o.comincia(s.id); }, r, u ? '' : 'pri'); if (presenti(s.id).length) tasto('Salvataggi', () => o.salvataggi(s.id), r);
+  tasto(u || finita(s.id) ? 'Ricomincia' : 'Comincia', async () => { if (await ricomincia(s.id)) o.comincia(s.id); }, r, u ? '' : 'pri'); if (o.tappe && finita(s.id) && tappe(s.id).length) tasto('Riparti da…', () => o.tappe(s.id), r); if (presenti(s.id).length) tasto('Salvataggi', () => o.salvataggi(s.id), r);
+}
+// «Riparti da…»: i segnalibri dell'ultimo giro finito di una storia. Si vedono solo cose già lette: chi gioca le ha appena vissute
+export function ripartenze(main, id, vai) {
+  const L = tappe(id), s = storia(id); el('p', 'full nota', `«${esc(s.nome)}»: scegli da dove riprendere. Quello che era successo prima resta com'era, e da lì puoi cambiare strada. I tuoi salvataggi non si toccano.`, main); let n = '';
+  // «Uscire? Sì» non dice niente a chi cerca la scelta che conta: si tace, se in quella scena ce n'erano altre
+  const scelte = q => { const L = q.filter(([, r]) => !/^(Sì(,.{0,20})?|È ora|In scena!)$/.test(r)); return L.length ? L : q; };
+  L.forEach((t, i) => { const q = t.q && scelte(t.q); if (t.n !== n) el('h4', 'full', esc(n = t.n), main);
+    const c = el('div', 'win salva tappa', `<header><h3>${esc(t.q ? 'Prima di una scelta' : 'Dall\'inizio')}</h3><small>${esc(MAPS[t.m]?.name || '')}</small></header>${q ? q.slice(0, 4).map(([q, r]) => `<p>${esc(q)}<br><b>Avevi scelto: ${esc(r)}</b></p>`).join('') + (q.length > 4 ? `<p>${q.length > 5 ? `E altre ${q.length - 4} scelte.` : 'E un\'altra scelta.'}</p>` : '') : t.o ? `<p class="ob">${esc(t.o)}</p>` : ''}`, main);
+    tasto('Riparti da qui', () => { const k = riparti(id, i); if (k) vai(k); else ui.toast(NO); }, el('div', 'row', '', c), t.q ? '' : 'pri'); });
 }
 // Titolo, «Altre storie». o: { vai(chiave), comincia(id), salvataggi(id) }
 export function altreStorie(main, o) {
