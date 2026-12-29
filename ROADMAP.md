@@ -10,6 +10,7 @@ Indicazione dell'autore del 28 dicembre 2026: migliorare quello che c'è. Niente
 2. **Storie del titolo**: fatto in verticale per tutte (0.121.0, 0.122.0); in orizzontale è controllato in tutte che chi parla sia nello schermo (0.137.0).
 3. **Primi minuti, menu e scontri** sul telefono.
 4. **Fluidità**.
+5. **Orientarsi fra le storie**: «Altre storie» a gruppi, le serie a capitoli insieme, quelle chiuse in una riga, «Da dove comincio?». Interessa all'autore, da confermare con lui.
 
 Per i punti chiesti dall'autore si prende spunto dai JRPG più noti (incarichi in bacheca, voci del diario da completare, scontri con obiettivi), adattando le idee al gioco senza copiarle.
 
@@ -43,6 +44,7 @@ Consigliate all'autore, in quest'ordine; si parte dopo la storia breve in corso,
 
 ## Fatto
 
+- 0.145.0: profili, per ricominciare da capo senza toccare le partite di prima (chiesto dall'autore).
 - 0.142.0: campi grandi, acqua che sale, nemici che si aiutano e colpi in due usati anche in scontri che c'erano già.
 - 0.144.0: Spade di legno, storia nuova d'avventura con cinque battaglie su campo largo, senza giochi nuovi. Volti e apertura dell'autore.
 - 0.143.0: dieci giochi usati una volta sola tornano in dieci storie che c'erano già.
