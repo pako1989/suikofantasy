@@ -122,7 +122,7 @@ async function oreste(C) {
     pastora n| Lasciatelo stare, è buono. Ser Oreste. Sta lì da quarant'anni. Dice che ci ha seppellito il suo migliore amico. Solo che...
     pastora t| Solo che il suo amico non l'ha mai visto nessuno. Neanche una volta. L'hanno anche scavata, la tomba. È vuota.`);
   await D(C, `oreste n| Si chiamava Leandro. Scudiero con me a undici anni, cavaliere a venti. Era bravo in tutto quello in cui sono scarso, quindi era molto bravo.
-    oreste n| A Colle Ferro mi ha preso una freccia che era mia. Mi sono svegliato e ho chiesto di lui. E mi hanno detto: «Chi?»
+    oreste n| A Colle Ferro si è messo davanti a me, e ha preso la mia freccia. Io sono svenuto. Quando mi sono svegliato ho chiesto di lui. E mi hanno detto: «Chi?»
     oreste t| Nei registri non c'era. In camerata il suo letto era un armadio. Sua madre mi ha offerto il tè, e mi ha detto che non aveva mai avuto figli. Aveva apparecchiato per due.
     | Aren pensa a una sala piena di vetri rotti. A Sarn che dice: «Lui chi?»
     aren t| Ser Oreste. Io le credo.
@@ -541,9 +541,9 @@ async function coro(C) {
     aren n| Diciamo i nomi.
     vera s| Quali? Sono diecimila!
     aren n| Quelli che sappiamo.
-    brando n| Brando Ferri. Oste.
+    brando n| Brando Tarsk. Oste.
     oreste t| Leandro di Valdombra. Cavaliere. Mi deve un cavallo.
-    ilaria t| Nives Aldani. Medico. Teo Rame. Inventore. Lina. Tommaso Venn. Agata Venn. Il vecchio Piero della chiusa.
+    ilaria t| Nives Kosel. Medico. Teo Quill. Inventore. Lina. Tommaso Venn. Agata Venn. Il vecchio Piero della chiusa.
     | Lei ne sa più di tutti. Li dice da sempre, ogni sera. Questa volta qualcuno risponde.`); await C.filmato('nomi'); C.music('ninna');
   await D(C, `| Le schegge si accendono, una per ogni nome. Salgono. Dalla radura, poi dalla foresta intera, poi oltre gli alberi.
     | Sul campo di battaglia quattromila uomini guardano in su. Un vecchio lanciere comincia: dice il nome di suo fratello. Una balestriera dice quello di sua madre. Poi non si distingue più chi parla da una parte e chi dall'altra.
@@ -560,7 +560,7 @@ async function finale4(C) {
     bimba n| È primavera. C'è la pace?
     | Holt guarda Ottavia. Ottavia guarda la lettera che ha in mano. È arrivata all'alba. Due sigilli, uno rosso e uno verde.
     ottavia c| Sarn e Livia hanno rotto la tregua. Insieme, almeno in questo. Senza la foresta hanno tutti e due troppo poco, e tutti e due hanno contato quanto ha l'altro.
-    ottavia t| Hanno visto le luci salire. Hanno pianto. Li ho visti piangere. E stamattina hanno firmato.
+    ottavia t| Hanno visto le luci salire. Hanno pianto. Li ho visti piangere. E stamattina hanno firmato la guerra.
     amalia t| Non è colpa del finale. È che nessuno gliene ha mai insegnato un altro.
     aren n| Lina. No. Non ancora.
     | La bambina guarda il muro. Ventuno quadratini. Poi prende il gesso e, in fondo alla fila, ne disegna un altro.

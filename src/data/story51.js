@@ -31,7 +31,7 @@ export const COSE51 = [
   { fumo: { n: 'Fumo sopra gli alberi', visto: 1, porta: 1, vero: 'Un filo di fumo a nord, sopra gli alberi.', bugie: [['Fumo a nord. Sono carbonai: ce n\'è uno per valle.'], ['Non era fumo. Era nebbia che saliva dal torrente.', 'Dario ha sentito l\'odore. La nebbia non sa di cipolla.']], t: `| Sopra gli alberi, a nord, c'è un filo di fumo. È sottile, dritto, educato. Il fumo di uno che sa accendere un fuoco e si vergogna un po' di farlo vedere.
       darioEs n| Fumo! Lo vedo, eh. Lo scriviamo?
       arenEs n| Lo scrivo io, Dario.` },
-    benda: { n: 'Una benda su un ramo', porta: 1, vero: 'Una benda pulita su un ramo, annodata tre volte. La mano è della dottoressa Aldani.', bugie: [['Uno straccio su un ramo. Di qualche cacciatore.']], t: `| Una benda, annodata a un ramo basso. Tre giri e un fiocco. Nives fa il fiocco solo a chi si è lamentato molto: dice che così ha qualcosa da guardare.
+    benda: { n: 'Una benda su un ramo', porta: 1, vero: 'Una benda pulita su un ramo, annodata tre volte. La mano è della dottoressa Kosel.', bugie: [['Uno straccio su un ramo. Di qualche cacciatore.']], t: `| Una benda, annodata a un ramo basso. Tre giri e un fiocco. Nives fa il fiocco solo a chi si è lamentato molto: dice che così ha qualcosa da guardare.
       arenEs c| Il mio era sempre enorme.
       | Segna la strada a chi è rimasto indietro. Se ne accorge solo chi si è fatto fasciare da lei almeno venti volte.` },
     orme: { n: 'Orme d\'orso sulla pista', visto: 1, vero: 'Orme d\'orso sulla pista. Le pattuglie girino in tre.', bugie: [['Nessuna orma. La pista è sicura.', 'x'], ['Orme di cane. Niente di che.', 'x']], t: `| Orme d'orso, larghe come un piatto da portata. Attraversano la pista, ci ripensano, tornano indietro.

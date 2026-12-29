@@ -359,6 +359,8 @@ Trovati nella 0.22.27 e corretti nella 0.22.28:
 - Nella 0.146.0: **segnalibri** per rivedere i finali senza rigiocare tutto, chiesti dall'autore. Approvati anche, una versione per volta: saltare le battute già lette e, a scelta, gli scontri già vinti.
 - Nella 0.147.0: «Salta» le battute già lette, in tutte le storie, principale compresa.
 - Nella 0.148.0: gli scontri già vinti si possono saltare, a scelta, rigiocando una storia a parte già finita.
+- Indicazione dell'autore del 29 dicembre 2026: le storie devono essere **chiare nella narrazione e nella regia** (chi parla, che cosa succede, perché), per un lettore adulto: niente spiegoni, niente anticipazioni, i sottintesi restano. Le battute esistenti, anche della storia principale, si possono cambiare solo per questo.
+- Nella 0.149.0: riletta per intero la storia principale con tutto quello che le sta intorno. Prima di correggere un cognome o un fatto, cercarlo in `diario.js` e `chars*.js`. Le altre storie a gruppi (`ROADMAP.md`).
 - Indicazione dell'autore del 28 dicembre 2026: **non serve un modo di giocare nuovo per ogni storia o incarico**. Prima si riusano quelli che ci sono già, con schemi nuovi; uno nuovo solo se la storia lo chiede davvero.
 - L'autore il 28 dicembre 2026 vuole unire il mondo: atlante, fili fra le storie, «E se...», in `ROADMAP.md`. Chiesta anche una storia matura, con colpi di scena e persone che muoiono.
 - Aperture e intermezzi nuovi solo in stile anime, niente più quadri a pixel nuovi (27 dicembre 2026). Le immagini d'apertura le fa Claude: all'autore non si mandano i prompt, perché anticipano le storie.

@@ -45,7 +45,7 @@ STORY.dress = (m, W) => {
 STORY.music = m => m === 'rocca' && F('lumi') && !F('fine4') ? 'memoria' : m === 'cuore' && F('fine4') ? 'ninna' : una.music(m);
 const DOPO = { sergente: 'cento', bimba: 'lumi', oste: 'cento', fabbro: 'lumi', bimbo: 'cento' };
 const BORDO = {
-  vera: [22, 11, 'left', `vera n| Il motore chiede permesso prima di partire, adesso. Glielo ho insegnato io. Dragan dice che perdiamo dieci minuti. Il motore dice che ne valeva la pena.`, `vera f| Ho dormito cinque ore. Consecutive. Lo pubblicherò.`],
+  vera: [22, 11, 'left', `vera n| Il motore chiede permesso prima di partire, adesso. Gliel'ho insegnato io. Dragan dice che perdiamo dieci minuti. Il motore dice che ne valeva la pena.`, `vera f| Ho dormito cinque ore. Consecutive. Lo pubblicherò.`],
   oreste: [9.6, 9, 'down', `oreste n| Un cavaliere, in cielo! Leandro diceva che sarei caduto dalla sedia, un giorno. Non aveva calcolato l'altezza.`, `oreste n| Il ginocchio, quassù, prevede la pioggia di domani e anche quella di ieri.`],
   corvo: [15.6, 11.6, 'right', `corvo n| Ho mandato a Vostrad un rapporto sulla vostra posizione. Secondo il rapporto siete in mezzo al mare.`, `corvo f| L'albero di maestra è occupato dai gemelli. Mi sono dovuto sedere su una sedia. Come la gente.`],
 };

@@ -238,7 +238,7 @@ ilaria f| Celeste. Lo dice ogni volta. Ha sempre ragione, ed è insopportabile.`
   `aren n| Ciao, Ilaria.
 | Lei si ferma con la scodella a metà strada.
 ilaria n| È la terza volta, oggi.
-aren n| Le sto contando?
+aren s| Le stai contando?
 ilaria f| Io sì. Ne avevo un po' di arretrate.
 | Beve. Ci mette molto, dietro la scodella.
 ilaria t| Ciao, papà.`,
