@@ -76,7 +76,7 @@ export const ui = {
   },
   choose(q, list, o = {}) {
     if (auto.on) { const i = auto.pick(q, list); auto.log?.('SCELTA', list[i]); if (!o.menu) this.scelto?.(q, list[i]); return Promise.resolve(i); } this.scopri();
-    return new Promise(res => { const s = el('div', '#scelte', q ? `<p>${esc(q)}</p>` : '', root); list.forEach((t, i) => { const b = el('button', 'win', esc(t), s); b.onclick = () => { Audio.sfx('ok'); s.remove(); if (list.length > 1 && !o.menu) this.log.push(['»', t]); if (!o.menu) this.scelto?.(q, t); res(i); }; if (!i && matchMedia('(hover:hover)').matches) b.focus(); }); if (!o.menu) this.calma(s); if (q && this.log.length && !o.menu) this.tastoRileggi(s); });
+    return new Promise(res => { const s = el('div', '#scelte', q ? `<p>${esc(q)}</p>` : '', root); list.forEach((t, i) => { const b = el('button', 'win', esc(t), s); b.onclick = () => { Audio.sfx('ok'); s.remove(); if (list.length > 1 && !o.menu) this.log.push(['»', t]); if (!o.menu) this.scelto?.(q, t); res(i); }; if (!i && matchMedia('(hover:hover)').matches) b.focus(); }); if (!o.menu || o.calma) this.calma(s); if (q && this.log.length && !o.menu) this.tastoRileggi(s); });
   },
   // Il voto: le pietre si girano una alla volta. list: [{ look, name, v: 'apri' | 'chiudi' }]
   async vote(list) {

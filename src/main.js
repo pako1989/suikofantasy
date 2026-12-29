@@ -122,6 +122,7 @@ import { ambiente } from './suoni.js';
 import { openMenu, preparati, menuOpen, chiudiMenu, pannello, openShop, opzioni } from './menu.js';
 import { riporta } from './ripresa.js';
 import { scelta } from './tappe.js';
+import { giaVinto } from './vinti.js';
 import { ripasso } from './ripasso.js';
 import { consiglio, puoCambiare, conRiserve } from './sconfitta.js';
 import { mappamondo } from './mappamondo.js';
@@ -152,6 +153,7 @@ g.fissa = () => { if (auto.on || g.mode !== 'world' || !g.world.hero || g.world.
 document.addEventListener('visibilitychange', () => { if (document.hidden) g.fissa(); }); addEventListener('pagehide', () => g.fissa());
 // Un combattimento. Nelle scene di storia la sconfitta permette di riprovare subito.
 g.battle = async (id, o = {}) => {
+  if (await giaVinto(id, o)) { await g.fade(1, 260); ui.showHud(false); if (!o.story) await g.fade(0, 280); return 'win'; }
   let snap = JSON.stringify([S.roster, S.items, S.gold]);
   for (;;) {
     if (!o.quick) await g.fade(1, 260); const b = g.battleV = new Battle(g, id, o); g.mode = 'battle'; Input.on = false; ui.showHud(false); ui.bars(false); const r = await b.start(); 

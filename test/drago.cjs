@@ -27,7 +27,7 @@ const { chromium } = require('playwright');
       const casa = (m, n) => { if (W.map !== m) err.add(`${n}: ${W.map}`); if (!W.free(W.hero.x, W.hero.y, W.hero)) err.add('arrivo ostruito ' + n); pagina(); };
       const altro = async no => { for (const q of W.stage.props.filter(q => q.o?.id && q.act && !no.includes(q.o.id) && !/^ch/.test(q.o.id)).map(q => q.o.id)) await usa(q); };
       // Mai un salvataggio a metà di una scena: riaprendo la partita ci si troverebbe in un posto senza uscite
-      const segna = Object.getPrototypeOf(localStorage).setItem; Storage.prototype.setItem = function (k, t) { if (/^suikofantasy\.drago/.test(k) && !/^(cambiata|collina|stalla)/.test(W.map) && !S.flags.finita) err.add('salva a metà scena: ' + W.map); return segna.call(this, k, t); };
+      const segna = Object.getPrototypeOf(localStorage).setItem; Storage.prototype.setItem = function (k, t) { if (/^suikofantasy\.drago/.test(k) && !/\.(tappe\+?|vinti)$/.test(k) && !/^(cambiata|collina|stalla)/.test(W.map) && !S.flags.finita) err.add('salva a metà scena: ' + W.map); return segna.call(this, k, t); };
       await inizio(g, 'drago'); casa('stallaDr', 'inizio');
       const va = (m, x, y) => W.enter(m, x, y, 'down', true), giro = async (c, k, no) => { await altro(no); va(c, 20, 17); casa(c, 'cortile'); casse(); if (v.nomi) { await tutti(); await altro([]); } await riposa(); va(k, 15, 16.6); casa(k, 'collina'); casse(); };
       await giro('cambiataDr', 'collinaDr', ['mangiatoia']); await altro([]); va('stallaDr', 11, 11); await usa('mangiatoia'); casa('cambiataNDr', 'inverno');
