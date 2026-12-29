@@ -748,3 +748,9 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Il gioco mette da solo un segnalibro all'inizio di ogni parte e nell'ultimo momento libero prima di ogni scelta che lascia un segno. A storia finita «Riparti da…» riapre da lì, con tutto com'era; i salvataggi non si toccano.
 - Nuova prova `test/tappe.cjs` su tre misure di schermo, e nuovo strumento `tools/tappe.cjs`: giocate tutte le storie a parte e riaperti tutti i loro segnalibri, nessuno lascia in un posto senza uscita. Occupano al massimo 34 KB a storia.
 - Limiti: le storie finite prima non hanno segnalibri finché non si rigiocano. Se fra due momenti liberi c'è una scena lunga, si riparte dall'inizio di quella scena. Nessuna prova su un telefono vero.
+
+## 0.147.0: salta quello che hai già letto
+
+- «Salta» compare in alto nei dialoghi solo su una battuta già letta. Passano in un attimo battute, camminate e attese; si ferma alla prima battuta nuova e a ogni scelta, e a fine scena si spegne.
+- Nuova prova `test/salta.cjs` su tre misure di schermo: persone e inquadratura finiscono dove sarebbero state leggendo. Provato anche in una storia vera, cominciata due volte dal titolo.
+- Limiti: le battute lette prima di questa versione non risultano lette. I giochi, i filmati e gli scontri dentro una scena restano. Nessuna prova su un telefono vero.
