@@ -754,3 +754,10 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - «Salta» compare in alto nei dialoghi solo su una battuta già letta. Passano in un attimo battute, camminate e attese; si ferma alla prima battuta nuova e a ogni scelta, e a fine scena si spegne.
 - Nuova prova `test/salta.cjs` su tre misure di schermo: persone e inquadratura finiscono dove sarebbero state leggendo. Provato anche in una storia vera, cominciata due volte dal titolo.
 - Limiti: le battute lette prima di questa versione non risultano lette. I giochi, i filmati e gli scontri dentro una scena restano. Nessuna prova su un telefono vero.
+
+## 0.148.0: scontri già vinti
+
+- Rigiocando una storia a parte già finita, davanti a uno scontro già vinto si sceglie se combattere o andare avanti. Chi va avanti prende la stessa esperienza e le stesse corone, così il resto della storia non diventa più difficile.
+- Restano sempre da giocare i duelli e gli scontri il cui esito cambia la storia. La storia principale non cambia.
+- Nuova prova `test/vinti.cjs`.
+- Limiti: valgono solo gli scontri vinti da questa versione in poi, e gli oggetti lasciati dai nemici non si riprendono saltando. Nessuna prova su un telefono vero.
