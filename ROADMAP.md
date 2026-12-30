@@ -13,7 +13,7 @@ Indicazione dell'autore del 28 dicembre 2026: migliorare quello che c'è. Niente
 3. **Primi minuti, menu e scontri** sul telefono.
 4. **Fluidità**.
 5. **Orientarsi fra le storie**: fatto nella 0.152.0.
-6. Approvati dall'autore il 30 dicembre 2026, una versione per volta: musiche nuove e scontri comuni meno scontati (fatto, 0.154.0); storie a parte caricate solo quando servono. **Non** vuole la copia di sicurezza né la pagina «Prova sul telefono», e i capi facoltativi non per ora.
+6. Approvati dall'autore il 30 dicembre 2026, una versione per volta: musiche nuove e scontri comuni meno scontati (fatto, 0.154.0). **Non** vuole la copia di sicurezza, la pagina «Prova sul telefono» né l'avvio più leggero (scarica il gioco completo), e i capi facoltativi non per ora.
 
 Per i punti chiesti dall'autore si prende spunto dai JRPG più noti (incarichi in bacheca, voci del diario da completare, scontri con obiettivi), adattando le idee al gioco senza copiarle.
 
