@@ -775,3 +775,10 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Tolto dagli obiettivi un avviso rimasto dallo sviluppo, e il genere da sette descrizioni di «Altre storie».
 - Trama, finali, scelte, scontri e salvataggi non cambiano.
 - Limiti: le altre storie sono da leggere per intero; l'autore, giocandole, ne ha trovate alcune pesanti e non sempre chiare.
+
+## 0.151.0: ritratti vivi
+
+- Nei dialoghi il ritratto respira, e 74 volti battono le ciglia con qualunque espressione, tranne a occhi già chiusi o sgranati. Nessuna immagine nuova. Voce nelle Opzioni; parte spento solo per chi ha chiesto al telefono meno movimento.
+- In orizzontale le prime lettere della battuta non finiscono più sotto il ritratto.
+- Nuova prova `test/vivi.cjs` su tre misure di schermo. Guardati a occhio tutti e 74 i volti, con ogni espressione.
+- Limiti: non provato su un telefono vero.

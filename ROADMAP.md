@@ -46,6 +46,7 @@ Consigliate all'autore, in quest'ordine; si parte dopo la storia breve in corso,
 
 ## Fatto
 
+- 0.151.0: ritratti che respirano e battono le ciglia, con la voce nelle Opzioni (approvati dall'autore).
 - 0.145.0: profili, per ricominciare da capo senza toccare le partite di prima (chiesto dall'autore).
 - 0.142.0: campi grandi, acqua che sale, nemici che si aiutano e colpi in due usati anche in scontri che c'erano già.
 - 0.144.0: Spade di legno, storia nuova d'avventura con cinque battaglie su campo largo, senza giochi nuovi. Volti e apertura dell'autore.

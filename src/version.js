@@ -1,2 +1,2 @@
 // Versione mostrata nella schermata del titolo. A ogni uscita va cambiata qui, in package.json e in sw.js.
-export const VERSION = '0.150.0', DATE = '30 dicembre 2026';
+export const VERSION = '0.151.0', DATE = '30 dicembre 2026';
