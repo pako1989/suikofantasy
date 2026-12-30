@@ -29,6 +29,7 @@ const { chromium } = require('playwright');
         casa('locBu', 'giorno ' + n); if (R.giornoBu() !== n) err.add('giorno ' + R.giornoBu()); for (const c of ['muro', 'barattolo', 'storto', 'stufa', 'banco']) await usa(c); await parla('nellaBu'); await usa('esci'); casa(['casaABu', 'casaGBu', 'casaDBu'][n], 'casa di ' + k);
         await usa('uscio'); if (R.portaBu(k) !== undefined) err.add('bussa senza guardare'); for (const c of Object.keys(R.PORTE[k].cose)) await usa(c); await usa('uscio'); const voto = R.portaBu(k); if (voto !== (v.bene.includes(k) ? 2 : 0)) err.add(`porta ${k}: ${voto}`);
       }
+      casa('locBu', 'venerdì'); if (R.giornoBu() !== 3 || fine) err.add('venerdì ' + R.giornoBu() + fine); for (const c of ['muro', 'barattolo', 'storto', 'stufa', 'banco']) await usa(c); await parla('nellaBu'); await usa('esci');
       if (R.versoBu() !== v.fine) err.add(`finale ${R.versoBu()} invece di ${v.fine}`); if (!scontri.at(-1).startsWith(v.lotta)) err.add('scontro ' + scontri.at(-1));
       if (fine !== 1) err.add('fine ' + fine); if (!finita('conti') || !finiVisti('conti')[v.fine - 1]) err.add('non segna la fine'); if (localStorage.getItem('suikofantasy.auto') !== 'intatto') err.add('ha toccato il salvataggio del gioco'); if (!st.peek('conti.auto')) err.add('nessun salvataggio della storia');
       res.push(`${vario}: ${parole} parole, porte ${JSON.stringify(S.flags.porteBu)}, scontri ${scontri.join(' ')}, squadra ${Object.entries(S.roster).map(([k, m]) => k + ' ' + m.lv)}`);

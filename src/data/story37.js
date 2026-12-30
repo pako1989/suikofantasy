@@ -73,7 +73,13 @@ export async function sera4(C) {
     @wait 900
     | Fa dodici passi. Torna indietro.
     teo n| Buonanotte.
-    | Quando la discarica è vuota l'occhio nuovo guarda in una pozzanghera. Dentro dovrebbe esserci una faccia di latta. C'è un uomo coi capelli rossi, invece, e sembra che stia cercando qualcosa che ha già in mano.`);
+    @wait 700
+    latta n| (L'OCCHIO GIRA. IL RESTO NO.)`);
+  // Non può alzarsi, ma può guardare: si sceglie dove, e la pozzanghera viene per ultima
+  for (const L = [['Il cancello', `| Una figura chiude il cancello. Zoppica. Si ferma al muretto, alza il piatto di sopra e guarda dentro. È ancora pieno.
+    latta n| (QUALCUNO CI TIENE, A QUEL PIATTO.)`], ['La fila accanto', `| Lamiere da una parte, due reti da letto dall'altra. In fondo alla fila c'è una cosa grande, con la bocca aperta.
+    latta n| (SONO IN FILA. NON SO PER CHE COSA.)`], ['La pozzanghera']];;) { const [q] = L.splice(await C.choose('La discarica è vuota. Dove guardi?', L.map(o => o[0])), 1); if (!q[1]) break; await D(C, q[1]); }
+  await D(C, `| L'occhio nuovo guarda nella pozzanghera. Dentro dovrebbe esserci una faccia di latta. C'è un uomo coi capelli rossi, invece, e sembra che stia cercando qualcosa che ha già in mano.`);
 }
 // ---------------------------------------------------------------- Sera 9: un dito
 export async function sera9(C) {

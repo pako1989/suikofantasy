@@ -51,9 +51,9 @@ const scena = run => async C => {
   C.scene(); muto = true; try { await run(Z); } finally { muto = false; } if (S.flags.finita) return;
   await C.fade(1, 400); C.goto(...casa()); S.obj = meta(); C.save(); C.end(); await C.fade(0, 500);
 };
-const inizio = scena(R.inizio), uno = scena(R.uno), due = scena(R.due), tre = scena(R.tre);
+const inizio = scena(R.inizio), uno = scena(R.uno), due = scena(R.due), tre = scena(R.tre), otto = scena(R.otto), cena = scena(R.cena);
 const guarda = k => async C => { const t = COSE56[k].t; await D(C, typeof t === 'function' ? t() : t); (S.flags.visPa ||= {})[k] = 1; S.obj = meta(); C.save(); C.W.sync(); };
-const se = (f, k, run) => async C => await f(C) === k ? run(C) : undefined, zVia = se(R.zairaVia, 'uno', uno), dVia = se(R.capitano, 'due', due), gVia = se(R.genoSi, 'tre', tre);
+const se = (f, k, run) => async C => await f(C) === k ? run(C) : undefined, zVia = se(R.zairaVia, 'uno', uno), dVia = se(R.capitano, 'due', due), gVia = se(R.genoSi, 'tre', tre), oVia = se(R.bussaSi, 'otto', otto), cVia = se(R.siediSi, 'cena', cena);
 const una = { npcs: STORY.npcs, dress: STORY.dress, music: STORY.music, env: STORY.env, noFoes: STORY.noFoes, exit: STORY.exit };
 const G = (look, x, y, dir, talk, segno, o) => ({ look, x, y, dir, talk, segno, ...o }), T = (id, f) => turns(id + atto(), ...f());
 STORY.npcs = m => {
@@ -61,12 +61,15 @@ STORY.npcs = m => {
   const L = [G('brando', 7, 6.6, 'down', T('brPa', R.brandoN)), G('vera', 15.6, 6.2, 'right', T('vePa', R.veraN)), G('doraX', 2.8, 6.4, 'right', T('doPa', R.doraN)), a ? G('zaira', 22, 8.4, 'left', turns('zaPa', 'zaira n| Non sto guardando la finestra. La sto *controllando*, tesoro.')) : G('zaira', 21, 11, 'left', zVia, quante(0) >= 3)];
   if (V()) L.push(G('latta', 23.8, 5.8, 'down', T('laPa', R.lattaN))); else L.push(G('latta', 25, 5.2, 'down', C => D(C, `| ${R.GIA.finestra()}`), 0, { pose: 'spento' }));
   if (a === 1) L.push(G('dragan', 10.4, 7.6, 'down', dVia, quante(1) >= 2)); if (a) L.push(G('bice', 12.2, 7.6, 'down', turns('biPa', ...R.biceN)), G('nives', 8.4, 12, 'left', turns('niPa', ...R.nivesN)));
-  if (a === 2) L.push(G('genoLt', 12.6, 12.4, 'right', gVia, 1), G('dragan', 14, 7.6, 'down', turns('drPa', 'dragan n| Il remo? Non c\'entro. Non *ancora*.')), G('sinPa', 19.4, 6.6, 'left', turns('siPa', ...R.sinN))); return L;
+  if (a === 4) L.push(G('doraUf', 17.6, 6.2, 'down', turns('duPa', ...R.doraUfN)), G('vecUf', 19.4, 11.2, 'left', turns('vuPa', ...R.vecUfN), 0, SED), G(...capo(21.6, 6.2, 'down').slice(0, 4), turns('cuPa', ...R.capoN())));
+  if (a >= 2) L.push(G('genoLt', 12.6, 12.4, 'right', a === 2 ? gVia : turns('gePa', 'genoLt n| Il piatto te lo tengo in caldo. È la mia specialità.'), a === 2), G('dragan', 14, 7.6, 'down', turns('drPa', 'dragan n| Il remo? Non c\'entro. Non *ancora*.')), G('sinPa', 19.4, 6.6, 'left', turns('siPa', ...R.sinN))); return L;
 };
-STORY.music = m => qui() ? null : una.music?.(m); STORY.env = m => qui() ? atto() === 2 ? NOTTE : null : una.env?.(m); STORY.noFoes = m => qui() ? true : una.noFoes(m); STORY.exit = (m, to) => qui() ? null : una.exit?.(m, to);
+STORY.music = m => qui() ? null : una.music?.(m); STORY.env = m => qui() ? atto() >= 2 ? NOTTE : null : una.env?.(m); STORY.noFoes = m => qui() ? true : una.noFoes(m); STORY.exit = (m, to) => qui() ? null : una.exit?.(m, to);
 STORY.dress = (m, W) => {
   if (qui() && m === LO && !muto && !F('finita')) {
     veste(W); for (const k in COSE56) { const p = W.stage.prop(k), a = COSE56[k].a; if (!p || a > atto()) continue; p.act = { l: COSE56[k].l, run: visto(k) || a < atto() ? C => D(C, `| ${R.GIA[k]()}`) : guarda(k) }; p.segno = !visto(k) && a === atto(); }
+    const usa = (id, l, run) => { const p = W.stage.prop(id); if (p) { p.act = { l, run }; p.segno = true; } };
+    if (atto() === 3) usa('porta', 'Aspetta', oVia); if (atto() === 4) usa('tavolo', 'Siediti', cVia);
   }
   una.dress(m, W);
 };

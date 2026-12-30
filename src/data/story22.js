@@ -21,7 +21,7 @@ export const TESTI = {
 };
 export const detta = k => S.flags.testi?.[k], vere = () => Object.keys(TESTI).filter(k => detta(k) === 1).length;
 const depone = (k, v) => { (S.flags.testi ||= {})[k] = v; ui.toast(v === 1 ? 'A verbale: <b>com\'è andata</b>' : 'A verbale: <b>com\'era meglio</b>'); };
-export const meta = () => !detta('B') && !detta('N') ? 'Chiedi al giudice di chiamare un testimone' : !detta('B') || !detta('N') ? 'Manca un testimone. Parla con il giudice' : 'Tocca a chi ha fatto ricorso. Parla con il giudice';
+export const meta = () => detta('Z') ? 'Pensa a che cosa chiedere. Poi parla con il giudice' : !detta('B') && !detta('N') ? 'Chiedi al giudice di chiamare un testimone' : !detta('B') || !detta('N') ? 'Manca un testimone. Parla con il giudice' : 'Tocca a chi ha fatto ricorso. Parla con il giudice';
 
 // ================================================================ 1. Il sesto gradino
 export async function inizio(C) {
@@ -339,11 +339,12 @@ export const corda = async C => {
     giudiceX n| Lei contava ad alta voce, giovanotto.
     arenZ t| ...
     giudiceX n| Lo fa chi sa già che il conto è sbagliato. Comunque. La teniamo per quello che è.`); depone('Z', 2); }
-  await C.fade(1, 900); await finale(C);
+  await C.fade(1, 900); await visto(C);
 };
 
 // ================================================================ 6. Quattro posti
-async function finale(C) {
+// Finito l'ultimo ricordo si torna liberi: la richiesta di Aren si fa quando si vuole, parlando con il giudice
+async function visto(C) {
   PALCHI22.fuori(C); await palco(C, 'aulaZ'); C.music('memoria'); await C.fade(0, 1000);
   await D(C, `| Il letto del fiume è silenzioso. Anche i pesci, dietro il vetro d'acqua, si sono fermati.
     @wait 600
@@ -363,7 +364,12 @@ async function finale(C) {
     aren t| Ha sorriso. Ha detto che andava bene.
     @wait 600
     arenZ t| A me ha detto: «Lo dici sempre così».`}
-    giudiceX n| La corte ha visto. Un posto negato per una giacca. Una notte che non si può rifare. Una corda.
+    @wait 500
+    giudiceX n| La corte si ferma un momento. Poi mi serve una richiesta. Pensateci bene, che la scrivo a penna.`);
+}
+export async function finale(C) {
+  await palco(C, 'aulaZ'); C.music('memoria'); await C.fade(0, 900);
+  await D(C, `giudiceX n| La corte ha visto. Un posto negato per una giacca. Una notte che non si può rifare. Una corda.
     giudiceX n| Il ricorrente chiede quattro posti. Chi si oppone ha qualcosa da chiedere?`);
   const L = [['«Che resti a cena. Uno alla volta, un posto si trova.»', 0], ['«Il numero è sbagliato. Lo si rifaccia.»', 1]]; if (vere() === 3) L.push(['«Quei quattro posti non sono vuoti. Siamo noi.»', 2]);
   const r = L[await C.choose('Che cosa chiede Aren al giudice?', L.map(q => q[0]))][1]; S.flags.sceltaUd = r; C.scene();

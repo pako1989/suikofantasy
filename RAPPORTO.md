@@ -790,3 +790,12 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Obiettivi nuovi in due scontri: uno nel capitolo 1 (proteggere), uno nel 5 (resistere).
 - Misure sulla stessa partita, 60 prove a scontro, a Normale e a Difficile: scontri comuni del capitolo 5 vinti dal 95 al 100% a Normale e dal 75 al 100% a Difficile; capi dei capitoli 4 e 5 dal 78 al 100% e dal 37 al 63%.
 - Limiti: le musiche sono controllate per durata, volume e accordi, ma nessuno le ha ancora ascoltate; gli scontri li gioca il computer, non una persona.
+
+## 0.154.0: storie più leggere, primi due gruppi
+
+- «Ladri di ricordi» e «Due fratelli, due bandiere»: riscritti i passaggi in cui non si capiva chi parlava, dove si era o perché succedeva una cosa.
+- Divise le scene più lunghe di nove storie, con momenti liberi e qualche battuta nuova per chi si ferma a parlare. Parole lette di fila, prima e dopo: «Cose spaiate» 5 da 1690 a circa 700, «Cose spaiate» 2 da 1435 a circa 930, «Il mondo dopo» 2 da 1247 a circa 600, «Cose spaiate» 4 da 1221 a circa 800, «Rotta Malanotte» da 1155 a circa 600, «L'ultimo treno per il Nord» da 1134 a circa 840, «Il colpo di Zaira» da 1095 a circa 950 (con uno scontro in mezzo), «La Capitana» da 1079 a circa 860 (con tre scontri in mezzo).
+- Lo stesso in altre sette: «Posta d'inverno» da 946 a circa 440, «Cose spaiate» 1 da 1092 a circa 510 e 3 da 1009 a circa 530 dopo lo scontro, «Il mondo dopo» 1 da 1064 a circa 890 e 3 da 1063 a circa 810 (con uno scontro in mezzo), «Il Crepuscolo delle Corone» da 971 a circa 640, «Il conto, per favore» da 912 a circa 590. In «Trenta sere» il primo momento in cui si sceglie dove guardare arriva alla seconda sera.
+- Nuovo strumento `tools/lungo.cjs`, che misura quanto si legge fra un momento libero e l'altro.
+- Trama, scelte, finali e scontri non cambiano; le partite già iniziate continuano.
+- Limiti: restano da alleggerire le altre storie. Le misure contano le parole, non quanto pesa davvero leggerle su un telefono.

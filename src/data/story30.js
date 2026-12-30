@@ -34,7 +34,7 @@ export const finale = () => { const v = scelta('verita') === 1, d = scelta('rapp
 export async function prologo(C) {
   await palco(C, 'corda'); C.music('triste'); await C.fade(0, 1200); await C.wait(400);
   await D(C, `| La notte della piena il fiume Velo salì di sei metri in quattro ore.
-    | Al traghetto di Guado c'erano un uomo, due figli e una corda.
+    | Al traghetto di Guado c'erano un traghettatore, i suoi due figli e la corda che teneva la barca.
     @sfx quake ; shake .6
     ansaldoFb d| Martino! Lega il capo al palo! Nello, sta' dietro tuo fratello!
     nellinoFb s| Papà, lascia stare la barca!
@@ -44,7 +44,7 @@ export async function prologo(C) {
     martinGFb a| Tira! Nello, *tira!*
     nellinoFb a| Sto tirando!`);
   await C.fade(1, 300); C.sfx('crollo'); await C.wait(1300); await palco(C, 'cordaVuota'); await C.fade(0, 900);
-  await D(C, `| Poi la corda era leggera.
+  await D(C, `| Poi, di colpo, la corda era leggera. All'altro capo non c'era più nessuno.
     @wait 700
     nellinoFb t| ...
     nellinoFb a| L'hai lasciata.
@@ -59,7 +59,7 @@ export async function prologo(C) {
 // ---------------------------------------------------------------- 1. Martino
 export async function ordine(C) {
   await palco(C, 'ordine'); C.music('forte'); await C.card('Martino', 'Capitolo primo. La sponda dei registri', 3000); await C.fade(0, 900);
-  await D(C, `| Il Regno di Arvenna sta costruendo una diga. È alta quaranta metri, ed è costata sei anni e un'imposta sul sale.
+  await D(C, `| Martino è capitano del Regno di Arvenna. Il Regno ha chiuso il Velo con una diga alta quaranta metri: sei anni di lavoro e un'imposta sul sale.
     redaFb n| Capitano Barcaro. Quanti nomi ci sono in quel registro?
     martinoFb n| Duecentododici, colonnella. I morti della piena. Li ho scritti io.
     redaFb n| Il centoquarantesimo?
@@ -68,11 +68,11 @@ export async function ordine(C) {
     @wait 300
     redaFb n| La diga è finita. Fra cinque giorni si chiudono le paratoie, e da quel momento il Velo non ucciderà più nessuno. A valle ci sono undicimila persone che non lo sanno ancora.
     inesFb n| E a monte c'è Guado.
-    redaFb n| A monte c'è un lago. Guado sarà sul fondo.
+    redaFb n| A monte, dietro la diga, ci sarà un lago. Guado resterà sul fondo.
     martinoFb n| Ci abitano sessanta persone.
     redaFb n| Lei ci è nato. Per questo mando lei: magari ad ascoltarla ci mettono meno. Entro domani voglio case vuote e tutto il metallo sul carro. L'ultima paratoia ha bisogno di bronzo.
     martinoFb n| L'unico bronzo che c'è a Guado è una campana.
-    redaFb n| Allora sa già dov'è.`);
+    redaFb n| Allora sa già dov'è. E attento ai Vallivi: stanno sull'altra riva, non riconoscono il re, e la diga non la vogliono.`);
   C.obj('Raggiungi Guado, a est del campo');
 }
 const v = (k, ...L) => turns('fb' + k, ...L);
@@ -148,7 +148,7 @@ export async function campana(C) {
     nelloFb n| Di là dal passo ci sono trecento persone che non sanno scrivere il proprio nome, e che lo cantano. Dillo alla tua colonnella. Se vuole il fiume, deve passare da noi.
     @walk nelloFb 30 15 90
     lauroFb n| Che cosa è successo, fra voi due?
-    martinoFb n| Una corda.
+    martinoFb n| Una corda. All'altro capo c'era nostro padre.
     lauroFb n| Fa ancora male?
     martinoFb n| Solo quando piove.
     | Sulla cima delle montagne, a nord, si vede la prima nuvola.`);
@@ -158,7 +158,7 @@ export async function campana(C) {
 // ---------------------------------------------------------------- 2. Nello
 export async function assemblea(C) {
   await palco(C, 'assemblea'); C.music('mietitore'); await C.card('Nello', 'Capitolo secondo. La sponda delle voci', 3000); await C.fade(0, 900);
-  await D(C, `| Passo della Macina. L'assemblea dei Vallivi dura da nove ore.
+  await D(C, `| Passo della Macina, la sera stessa. Nello guida la gente dei Vallivi sui sentieri. La loro assemblea dura da nove ore.
     zelindaFb n| Allora: siamo d'accordo sul non essere d'accordo. Brasco?
     brascoFb n| La diga ci ha tolto il torrente. Senza torrente non c'è farina. Senza farina non c'è inverno. Io non so parlare più di così.
     vallivoFb a| Buttiamola giù!
@@ -190,7 +190,7 @@ export async function assemblea(C) {
       lauroFb n| Lei ha le mani di suo fratello, sa? Anche lui le tiene chiuse quando pensa.`
     : `lauroFb n| Mi sembra ragionevole. Sbagliato, ma ragionevole. Posso avere una coperta?
       sibillaFb n| Nello. Ha salvato il ragazzo.
-      nelloFb n| E noi gli diamo da mangiare. Ma se è qui, loro aspettano. Ci basta per un lavoro in più.
+      nelloFb n| E noi gli diamo da mangiare. Ma finché è qui, loro aspettano. È il tempo per un lavoro in più.
       lauroFb n| Lei ha le mani di suo fratello, sa? Anche lui le tiene chiuse quando pensa.
       nelloFb a| Non mi interessa come tiene le mani mio fratello.`);
   await D(C, `zelindaFb n| Domani saranno al passo. Che cosa facciamo?
@@ -214,7 +214,7 @@ export async function agguato(C) {
     sibillaFb n| Arrivano. Quattro, e uno corre più degli altri.`);
   const r = await C.battle('convoglioFb', { story: 1 });
   await D(C, `| Nella borsa ci sono due fogli. Nello legge piano, col dito sotto le righe. Glielo ha insegnato Martino, a sei anni, sul tavolo della cucina.
-    nelloFb n| «Le paratoie si chiudono fra *tre notti*, non cinque. Guado sarà sgomberato con la forza.»
+    nelloFb n| «La chiusura della diga è anticipata: fra *tre notti*, non più cinque. Guado sarà sgomberato con la forza.»
     zelindaFb a| Tre notti! Non ci sono i carri. Non ci sono nemmeno le strade!
     nelloFb n| Aspetta. Il secondo è una lettera. «Colonnella: chiedo per la nona volta un rinvio. Le case non sono il punto. Il punto è che ci sono persone dentro. Capitano M. Barcaro.»
     @wait 500
@@ -229,7 +229,7 @@ export async function agguato(C) {
 // ---------------------------------------------------------------- 3. Martino
 export async function passo(C) {
   await palco(C, 'passo'); C.music('guerra'); await C.card('Martino', 'Capitolo terzo. Il Passo della Macina', 3000); await C.fade(0, 900); const L = scelta('lauro') === 1, n = opere();
-  await D(C, `| L'alba al passo ha il colore della cenere. Martino conosce ogni sasso. Il guaio è che lo conosce anche chi c'è dall'altra parte.
+  await D(C, `| L'alba al passo ha il colore della cenere. Martino attacca, Nello difende. Tutti e due conoscono ogni sasso.
     redaFb n| Tre bandiere, capitano. Prese quelle, il passo è nostro. Niente inseguimenti. Niente eroi.
     martinoFb n| Colonnella, le ho scritto nove volte.
     redaFb n| E io nove volte ho pensato che lei scrive molto bene.
@@ -273,7 +273,7 @@ async function rapporto(C) {
     redaFb n| Me lo dica in una riga.
     martinoFb n| La diga è crepata. Bisogna abbassarla di metà.
     redaFb c| ...
-    redaFb n| A nord sta già piovendo. Se fra tre notti le paratoie sono aperte, Foce Bassa va sotto *adesso*. Con la crepa, forse, fra due mesi. Lei che cosa sceglierebbe?
+    redaFb n| A nord sta già piovendo. Se lascio aperta la diga, Foce Bassa va sotto *adesso*. Se la chiudo, forse fra due mesi. Lei che cosa sceglierebbe?
     martinoFb n| Di dirlo a tutti.
     redaFb a| A tutti chi? Ai Vallivi? Sa che cosa fa un ribelle, quando gli racconta che la diga ha un punto debole?
     @walk redaFb 28 9.4 80
@@ -305,7 +305,7 @@ async function rapporto(C) {
 // ---------------------------------------------------------------- 4. Nello
 export async function vigilia(C) {
   await palco(C, 'vigilia'); C.music('sogno'); await C.card('Nello', 'Capitolo quarto. A metà del Velo', 3000); await C.fade(0, 900);
-  await D(C, `| Guado, la sera. Le case sono quasi vuote. Qualcuno ha spazzato i pavimenti prima di andarsene.
+  await D(C, `| Guado, la sera prima della tregua. Nello è sceso con i suoi. Le case sono quasi vuote. Qualcuno ha spazzato i pavimenti prima di andarsene.
     zelindaFb n| La tregua l'ho chiesta io. Dopo il passo abbiamo da mangiare per quattro giorni e da combattere per mezzo.
     nelloFb n| E se è una trappola?
     zelindaFb n| Ho fatto la contrabbandiera, Nello. *Tutto* è una trappola. Si guarda solo se vale la pena.${scelta('rapporto') === 1 ? `
@@ -315,7 +315,7 @@ export async function vigilia(C) {
     nelloFb n| Con le misure. E in fondo c'è scritto: «Se decidi di farla saltare, avvisa prima Foce Bassa. Abita lì la madre di un soldato. Ha i gerani».
     zelindaFb n| O è molto furbo o è molto onesto.
     nelloFb n| È Martino. Non è mai stato furbo.` : ''}
-    brascoFb n| Il dottore, al passo, mi ha rimesso a posto il braccio. E il capitano si è imparato a memoria i nostri quattro. Li ripeteva sottovoce.
+    brascoFb n| Il dottore, al passo, mi ha rimesso a posto il braccio. E il capitano si è imparato a memoria i nomi dei nostri quattro morti. Li ripeteva sottovoce.
     nelloFb n| Non è venuto qui per imparare nomi.
     sibillaFb n| Domani porto la mia lista. Loro la loro. Vediamo chi ne ha di più.
     brascoFb n| Bella gara.`);
@@ -489,7 +489,7 @@ export async function notte(C) {
   await D(C, c === 1 ? `@sfx bell\n@wait 350\n@sfx bell\n@wait 350\n@sfx bell\n| Tre tocchi, da Guado. In quella campana c'è una tacca, e il suono viene un po' storto.\nmartinoFb s| È Tullio.\nnelloFb n| Tre tocchi. *Scappate.* Li ha suonati davvero.\n| Sulle due strade, dalle due parti, si accendono le lanterne. Tutta Guado sta salendo.`
     : c === 2 ? `@sfx bell\n@wait 350\n@sfx bell\n@wait 350\n@sfx bell\n| Tre tocchi, dal campo del Regno. Qualcuno ha appeso la campana a una gru.\npulceFb n| (da lontano) SI È ROTTO TUTTO! VENITE SU! HO TROVATO LA CORDA GIUSTA!\nnelloFb s| È la *nostra* campana?\nmartinoFb n| Ti avevo detto che l'avrei tenuta.`
       : `| Non suona niente. La campana di Guado è nella paratoia: un pezzo di bronzo come un altro.\nnelloFb a| Chi li avvisa, quelli di Guado?\nmartinoFb t| ...Fiore! Corri!\n| Fiore corre. Arriva quasi in tempo. Tullio aveva detto che da lì non si muoveva.`); if (c === 0) set('tullioVia');
-  await D(C, `inesFb n| L'indice di ogni paratoia sta sull'altra riva. Chi l'ha progettata non pensava che la gente dovesse *gridare*.
+  await D(C, `inesFb n| L'asta che dice quanti giri servono sta sempre sulla riva *opposta*. Chi l'ha progettata non pensava che si dovesse gridare.
     martinoFb d| Nello! Io leggo il tuo numero, tu leggi il mio!
     nelloFb d| E se leggi male?
     martinoFb n| Quando mai ho letto male?`);
@@ -524,7 +524,7 @@ export async function piena(C) {
   FIGHTS.pienaFb.lieve = S.flags.sbagliFb ? 1.15 : 1.12; // una manovra sbagliata la rende un poco più forte
   await C.battle('pienaFb', { story: 1 }); C.music('coro'); await palco(C, 'nomi'); await C.fade(0, 900);
   await D(C, `| La Piena non cade. Si ferma, e aspetta. Come chi ha dimenticato perché è venuto.
-    sibillaFb n| Dottore. Il registro.
+    sibillaFb n| Vogliono solo sentirsi chiamare. Dottore, il registro.
     lauroFb n| Senza occhiali leggo malissimo.
     sibillaFb n| Allora cominci. Io le vado dietro.
     lauroFb n| Ada Pozzi. Numero uno.
@@ -560,7 +560,7 @@ async function due(C) {
     nelloFb a| MARTINO!`);
   await C.fade(1, 1400); await palco(C, 'finDue'); C.music('triste'); await C.fade(0, 1400);
   await D(C, `| La diga ha tenuto da una parte sola. Quella dei Vallivi. Foce Bassa si è svegliata con i piedi bagnati, e viva.
-    | Il Regno ha la sua riva. Le Leghe hanno la loro. In mezzo c'è un fiume che nessuno attraversa.
+    | Il Regno ha la sua riva. I Vallivi hanno la loro. In mezzo c'è un fiume che nessuno attraversa.
     @wait 400
     inesFb t| È suo. Voglio dire: era suo. Adesso è tuo. C'è una pagina con un segno.
     | Nello apre il registro. Legge piano, col dito sotto le righe.
@@ -641,7 +641,7 @@ async function traghetto(C) {
     delmaFb n| Diverso.
     @wait 300
     | Sulla riva c'è una pietra con duecentododici nomi, scritti. E ogni sera qualcuno li canta. Dove manca il cognome c'è la strofa. Dove manca la strofa c'è il cognome. In fondo c'è anche Fumo.
-    sibillaFb n| Duecentododici. Ho dovuto togliere una strofa. Era la prima volta.
+    sibillaFb n| Duecentododici. Una strofa l'ho dovuta togliere: era di uno che stava lì ad ascoltare.
     inesFb n| E come si toglie una strofa?
     sibillaFb n| Si smette. Fa uno strano effetto. Come un gradino che non c'è.
     ${F('zelindaVia') ? 'brascoFb n| Una però l\'hai aggiunta.\n    sibillaFb n| Quella di Zelinda. L\'assemblea ci ha messo nove ore.' : 'zelindaFb n| Ci abbiamo messo nove ore a votarla. *Per togliere.* Io vi adoro, ma siete una malattia.'}

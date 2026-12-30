@@ -121,7 +121,14 @@ const VESTE = {
   monteZ(st, act, W) {
     if (F('porta1')) st.swap('porta1', 'sbarreV1'); else act(st.prop('porta1'), 'La Voce', async C => { await R.porta1(C); C.music('lama'); st.prop('porta1').act = null; C.save(); });
     if (F('porta2')) st.swap('porta2', 'grata1'); else act(st.prop('porta2'), 'Il Peso', async C => { await R.porta2(C); C.music('lama'); st.prop('porta2').act = null; C.save(); });
-    act(st.prop('porta3'), 'Il Silenzio', scena(async C => { await R.porta3(C); await R.molo(C); }, ['moloZ', 5, 11.4, 'right'])); if (!muto) guardie('monteZ', W);
+    act(st.prop('porta3'), 'Il Silenzio', scena(R.porta3, ['cavoZ', 11.8, 11.6, 'up'])); if (!muto) guardie('monteZ', W);
+  },
+  // Pia e Anselmo sono rimasti alla grata: nel caveau non camminano dietro a Zaira
+  cavoZ(st, act, W) {
+    if (muto) return; for (const e of W.ents) if (e.fol && /^(pia|anselmo)$/.test(e.id)) e.hidden = true;
+    act(st.prop('cassaG'), 'Guarda la cassa', scena(async C => { await R.cassa(C); await R.molo(C); }, ['moloZ', 5, 11.4, 'right']));
+    const T7 = [`| «N. 0212. Fisarmonica. Venduta.»\n| Dove stava la fisarmonica la polvere ha ancora la forma dei tasti.`, `| «N. 0877. Culla. Venduta.»\n| Zaira rimette il cartellino al suo posto. Dritto.`, `| «N. 0340. Mattarello. Venduto.»\nortensia n| Chi compra un mattarello usato?\nzaira n| Chi l'ha venduto.`, `| «N. 0655. Medaglia, Regata Grande. Venduta.»\nnino t| Almeno hanno scritto «Grande».`];
+    st.props.filter(p => /^pegni/.test(p.k)).slice(0, 4).forEach((p, i) => act(p, 'Leggi il cartellino', talk(T7[i])));
   },
   moloZ(st, act, W) { if (muto) return; for (const n of [0, 1, 2]) if (!S.flags.corde?.[n]) { const p = st.prop('carro' + (n + 1)); act(p, 'Taglia la corda', async C => { const k = await R.carro(C, n); p.act = null; if (k === 3) return scena(async Q => { await R.parata(Q); await R.notteD(Q); }, ['altarivaZ', 26, 22, 'down'])(C); C.save(); }); } guardie('moloZ', W); },
   altarivaZ(st, act) {
