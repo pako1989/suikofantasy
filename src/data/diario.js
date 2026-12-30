@@ -293,7 +293,7 @@ export const MONDO = [
     `Sotto il tronco più grande. Novantanove strati di vetro, uno per mondo, tutti dello stesso spessore: vent'anni l'uno, più o meno. In fondo, appesi in fila, novantanove martelli di Brando.`]],
   ['torre', LUO, 'La torre bianca', 'bianca', [
     `Bianca, senza una giuntura e senza una finestra. La sogno da quando sono nato. Nessuno l'ha costruita. È come se avesse smesso di nascondersi.`,
-    ['porte', `Dentro ci sono porte che danno su case qualunque. Case dove saremmo potuti restare.`]]],
+    ['porte', `Dentro ci sono novantanove porte, una per ogni mondo che c'è stato. Il Campanaro li ha tenuti tutti.`]]],
   // --- Popoli e poteri ---
   ['kharsa', POP, 'Impero di Kharsa', '', [
     `Ferro, freddo e disciplina. Da piccolo li chiamavo «quelli in rosso». Vogliono gli ecoliti perché li hanno finiti.`,

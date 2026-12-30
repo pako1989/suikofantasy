@@ -46,7 +46,7 @@ export const FATTI = [
   [5, 'bianca', 'A Ponteluce il tempo è fermo. Sul ponte ci sono i due eserciti, immobili a metà di un gesto.'],
   [5, 'casa5', 'Siamo entrati nella casa vicino al mulino.'],
   [5, 'vigilia', 'Ci siamo accampati davanti alla torre. Adesso è aperta.'],
-  [5, 'porte', 'Dentro la torre ogni porta dava su una casa in cui saremmo potuti restare.'],
+  [5, 'porte', 'Dentro la torre c\'erano novantanove porte, una per ogni mondo che c\'è stato. Ione è tornata nel Telaio, e noi saliamo a riprenderla.'],
   [5, 'vetta', 'In cima c\'ero io: l\'Aren del primo mondo.'],
 ];
 // Le ultime cose successe; se il capitolo è appena cominciato, anche la fine di quello prima

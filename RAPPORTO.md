@@ -761,3 +761,9 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Restano sempre da giocare i duelli e gli scontri il cui esito cambia la storia. La storia principale non cambia.
 - Nuova prova `test/vinti.cjs`.
 - Limiti: valgono solo gli scontri vinti da questa versione in poi, e gli oggetti lasciati dai nemici non si riprendono saltando. Nessuna prova su un telefono vero.
+
+## 0.149.0: riletta la storia principale
+
+- Letti per intero i testi di capitoli, finali, conversazioni, incarichi, case, libri, lettere, bacheca, scene riviste e Diario. Corrette diciassette frasi: chi parla poco chiaro, soggetti che mancavano, tre cognomi diversi da quelli del Diario, una riga del riassunto che diceva una cosa non successa.
+- Trama, finali, scelte e salvataggi non cambiano.
+- Limiti: è una lettura dei testi, non una partita vista in ogni scena.

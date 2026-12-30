@@ -13,7 +13,7 @@ export const LETTERE = [
     txt: `Lo so che la strada lunga ha un bel panorama. Passa dritto lo stesso. Ti riconosceranno, sì. Non succederà quello che pensi, o non subito.
 Porta il sale. Rosa ha di nuovo una crepa: legala con il filo di rame, e non dire a nessuno che le parli.`,
     si: `| Brando la legge muovendo le labbra. Arriva in fondo e torna su, alla riga del filo di rame. Poi va a prendere il mestolo per le salse e lo gira verso la luce.
-brando s| La crepa me la sono accorta stamattina.
+brando s| Della crepa mi sono accorto stamattina.
 aren n| È la sua mano?
 brando t| Le «g» sono le mie. Ma io questa non l'ho mai scritta.`, dove: ['Dove qualcuno per undici anni non è voluto passare.', 'A Varco Grigio, poco sotto la piazza.'] },
   { id: 'l2', map: 'brina', x: 24, y: 24.6, n: 88, a: 'A chi ha le tasche piene di viti', chi: 'latta', no: ['goran', 'vera', 'milo'],

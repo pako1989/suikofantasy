@@ -248,7 +248,7 @@ async function trono(C) {
     brando n| E l'Imperatore, quello vero?
     | Dietro il trono c'è una porticina. Dietro la porticina, un letto piccolo da campo, rifatto. Sul cuscino, due gatti di pezza cuciti male. E una coperta che nessuno ha avuto il coraggio di togliere.
     nives c| Era malato davvero. È morto nel sonno. Dieci settimane fa, più o meno.
-    nives t| Gli hanno rimboccato le coperte. Chi fa una cosa del genere gli rimbocca le coperte?`);
+    nives t| Gli hanno rimboccato le coperte. Uno ruba la voce a un morto, e prima gli rimbocca le coperte?`);
   const r = await C.choose('L\'ecolite sul trono pulsa piano. Ripete, a voce bassissima, le sue undici frasi.', ['Portarla via: è la prova', 'Coprirla con la coperta e lasciarla riposare']); set('voce', r === 0);
   if (r === 0) { await D(C, `| È tiepida. Pesa più di quanto dovrebbe. Mentre Aren la avvolge nella sciarpa, la pietra dice una cosa che non è nelle undici frasi.\nimperatore c| Micio. Micio, vieni.\n| Nessuno parla fino alla nave.`); C.give('voceK'); } else { await D(C, `| Aren rimette la pietra sul cuscino, tra i due gatti di pezza, e tira su la coperta. La luce si abbassa. Poi, come chi finalmente si gira sul fianco, si spegne.${dentro('selene') ? '\nselene t| Era una prova.\naren t| Era una persona.\n| Selene apre il registro, scrive una riga e la firma. Più tardi Aren la legge: «La prova ha chiesto di dormire. Concesso.»' : '\nottavia t| Era una prova.\naren t| Era una persona.\nottavia n| ...Sì. Sotto il letto c\'è un gomitolo. Prendilo tu. Io non sono brava con queste cose.'}`); C.give('ricamo'); }
   await G(C, `ottavia d| Al ballo Kharsa verrà guidata dal tribuno Sarn. Un uomo testardo, onesto, e che ha già dei dubbi. Basterà mostrargli la cosa giusta al momento giusto.
@@ -609,13 +609,13 @@ export const GENTE3 = {
   vostrad: {
     vedova: turns('vedova3', `vedova n| Tre ore di fila. Ho fatto amicizia con quella davanti. Se finisce prima il calore, almeno ho lei.`, `vedova n| La mia bambina dice che la pietra di stasera ride. Le ho detto di non ascoltarla troppo.`),
     fuochista: turns('fuoch3', `fuochista n| Sette ciminiere. Ogni volta che ne spengo una, suono la campanella. È usanza. Sto finendo la campanella.`, `fuochista t| Mio nonno scavava ecoliti a cento metri. Mio padre a trecento. Io a novecento non ho trovato niente. Dove finisce la roba, quando la bruci?`),
-    imperiale: turns('ruben3', `imperiale n| Ero alla Terza Lancia. Tutti dicono che il tenente ci ha traditi. A me ha dato i suoi guanti, prima di Ponteluce. Fa freddo, qui, per un traditore senza guanti.`, `imperiale f| Se lo vedete: Ruben sta bene. Lui capirà. No, non quel Ruben. L'altro.`),
+    imperiale: turns('ruben3', `imperiale n| Ero alla Terza Lancia. Tutti dicono che il tenente ci ha traditi. A me ha dato i suoi guanti, prima di Ponteluce. Fa freddo, qui, per un traditore senza guanti.`, `imperiale f| Se lo vedete, ditegli che Ruben sta bene. Lui capirà. Ruben sono io.`),
     vecchioV: turns('vecchioK', `vecchioV n| Quando finisce la guerra? Giovanotto, a Vostrad è una domanda da bambini. Gli adulti chiedono: quando finisce questa.`, `vecchioV n| Hanno tolto il ritratto del giovane Vohl. Di notte qualcuno ha disegnato lo stesso naso sul muro, col gesso.`),
   },
   altariva: {
     dama: turns('elvira3', `dama f| Caro! Quello della zuppa! Mio marito ha finalmente un'opinione. È sbagliata, ma siamo tutti molto fieri.`, `dama n| Al ballo mi metto il vaso in testa. Se chiedono, è moda di Kharsa.`),
     gondoliere: turns('nane3', `gondoliere n| Mio cugino rema ad Altariva. Anzi, mio cugino sono io. È una questione di tasse.`, `gondoliere r| Oé! Quale barca ha fatto il viaggio migliore? Questa volta la risposta è cambiata!`),
-    impresario: turns('bast3', `impresario n| La mia prima attrice se n'è andata con sei spadaccini. In trent'anni di teatro, è il motivo più dignitoso.`, `impresario n| Il critico ha scritto: «Finalmente un finale credibile.» Era il posto vuoto.`),
+    impresario: turns('bast3', `impresario n| La mia prima attrice se n'è andata con sei spadaccini. In trent'anni di teatro, è il motivo più dignitoso.`, `impresario n| Il critico ha scritto: «Finalmente un finale credibile.» Quella sera il palco era vuoto.`),
     mercenario: turns('sold3', `mercenario n| Ero al valico. Non so con chi ce l'avessi. Mi hanno dato una giubba verde e ho gridato quello che gridavano gli altri.`, `mercenario n| La tregua? Mia madre ha già rimesso il mio piatto a tavola. Speriamo non porti sfortuna.`),
     strilloA: turns('strillo3', `strilloA n| Notizie fresche! La principessa è scomparsa! La principessa recita! La principessa è inutile! Un soldo l'una, tre per due!`, `strilloA n| Una signora vestita di blu mi ha dato una moneta d'oro per non dire che l'ho vista. Ops.`),
   },

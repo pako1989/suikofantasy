@@ -25,7 +25,7 @@ Con l'autore si parla **senza spoiler**, anche in pull request, commit e documen
 - Concreto prima che solenne: un oggetto, un gesto, un'abitudine. L'emozione si vede, non si spiega.
 - Battute brevi, adatte a un telefono. Comicità e tristezza possono stare nella stessa scena.
 - Italiano curato: accenti, apostrofi, niente trattini lunghi, niente frasi fatte. `*parola*` è corsivo solo nei dialoghi.
-- Le battute esistenti della storia principale non si cambiano.
+- Le battute esistenti si cambiano solo se non si capisce chi parla, che cosa succede o perché. Trama e finali restano uguali; niente spiegoni: si scrive per un adulto.
 
 ## File, con N come numero
 
