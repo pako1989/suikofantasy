@@ -50,7 +50,8 @@ async function inverno(C) {
     | Si sente solo l'acqua.
     brando n| Nessuno sa che esistiamo.
     ottavia n| Qualcuno sì. E ha una bella calligrafia.`);
-  await G(C, `ottavia d| Ascoltatemi. Due eserciti, lo stesso grano, la stessa firma. Un uomo col cappuccio a Kharsa, un uomo col cappuccio a Valmora. Io dico che è uno solo. Ma nessuno mi crederebbe, perché nessuno li ha mai visti tutti e due nella stessa stanza.
+  await G(C, `ottavia d| Ascoltatemi. Due eserciti, lo stesso grano, la stessa firma. Un uomo col cappuccio a Kharsa, un uomo col cappuccio a Valmora.
+    ottavia n| Io dico che è uno solo. Ma nessuno mi crederebbe: nessuno li ha mai visti tutti e due nella stessa stanza.
     zaira g| E a quel ballo ci saranno tutte e due le corti.
     ottavia n| Nella stessa stanza. Con cento specchi. Se è un uomo solo, a mezzanotte dovrà scegliere da che parte stare. E lo vedranno tutti.
     kasimir n| È una trappola, naturalmente. L'invito, intendo.
@@ -138,7 +139,7 @@ async function vostrad(C) {
     kasimir t| Quando ero bambino fumavano tutte. Si diceva: finché Vostrad fuma, il mondo sta in piedi.
     vedova n| Mettetevi in fila, per favore. La fila è una cosa seria.
     aren n| Fila per cosa?
-    vedova n| Per il calore. Un ecolite a famiglia, grosso come un'unghia. Dura una notte, se nessuno apre la porta.
+    vedova n| Per il calore. Un'ecolite a famiglia, grossa come un'unghia. Dura una notte, se nessuno apre la porta.
     vedova t| Mio marito diceva che la sua pietra canticchiava. Una ninna nanna. Poi si è spenta, e adesso non canticchia più né lei né lui.
     | Ione si copre le orecchie. Nessun altro sente niente.`);
   await D(C, `| In piazza c'è un cerchio di gente. Al centro, una donna con i capelli neri si inchina davanti a quattro guardie, una per una.
@@ -158,7 +159,7 @@ async function vostrad(C) {
     dragan s| Io quella la voglio sulla nave.
     zaira s| Io voglio sapere come si fa.`.split('\n').filter(l => dentro('zaira') || !l.trim().startsWith('zaira')).join('\n'));
   await D(C, `saya n| Voi non siete soldati. Quello odora di zuppa.
-    aren n| Aren. Chi stai cercando?
+    aren n| Aren. Chi sta cercando?
     saya n| Il mio maestro. Jun Hakuro. Tre anni fa ha posato la ciotola del riso e ha detto: «Vado a rispondere a una campana.» Io non avevo sentito nessuna campana.
     | Il segno sulla mano di Aren pulsa, una volta sola.
     saya n| Il maestro diceva: «La spada è una domanda.» Non mi ha mai detto quale. Vorrei saperlo. È scomodo combattere così.`);
@@ -176,7 +177,8 @@ async function selene(C) {
     await D(C, `| Non fanno in tempo a trovarlo. In fondo al vicolo c'è una donna in bianco, sola, con le mani dietro la schiena. La neve le cade intorno e sembra evitarla.
       selene n| Sei stranieri, un lupo, un automa e una domanda sull'Imperatore. Avete lasciato meno tracce di quante ne lasci di solito chi è colpevole. È la cosa più sospetta che abbia visto quest'anno.
       aren n| L'Inquisitrice Vohl.
-      selene n| Mio fratello era tenente della Terza Lancia. È scomparso a Ponteluce. Voi venite da Ponteluce, avete ancora la cenere nelle cuciture. Ditemi che è vivo, o ditemi dov'è sepolto. Accetto entrambe le risposte. Non accetto il silenzio.
+      selene n| Mio fratello era tenente della Terza Lancia. È scomparso a Ponteluce. Voi venite da Ponteluce, avete ancora la cenere nelle cuciture.
+      selene n| Ditemi che è vivo, o ditemi dov'è sepolto. Accetto entrambe le risposte. Non accetto il silenzio.
       aren t| L'ho visto l'ultima volta nel fumo. Era solo. Mi ha salutato con due dita. Non so altro. Vorrei.
       | Lei annuisce. È un movimento minuscolo.
       selene c| Con due dita. Sì. Lo faceva anche da bambino.
@@ -236,7 +238,7 @@ async function trono(C) {
     imperatore n| Noi siamo stanchi.
     saya n| Lì dietro non c'è nessuno che respira.`);
   await C.emote('aren', '!'); C.sfx('door'); C.swap('velo', 'velluto1'); await D(C, `| È Ione a tirare la tenda.
-    | Sul trono c'è un'armatura vuota, con il mantello e la corona. Dove dovrebbe esserci il viso, qualcuno ha appeso un ecolite grande come un pugno. Quando parla, si accende.
+    | Sul trono c'è un'armatura vuota, con il mantello e la corona. Dove dovrebbe esserci il viso, qualcuno ha appeso un'ecolite grande come un pugno. Quando parla, si accende.
     imperatore n| Fate come dice il consigliere.
     nives s| È una... registrazione?
     teo t| Le pietre non registrano. Non possono. Non c'è niente, dentro, che...
@@ -365,7 +367,7 @@ async function ballo(C) {
     banchiera n| E a me la nebbia è costata due milioni. Bella maschera, giovanotto. Le spese folli mi incuriosiscono sempre.
     banchiera n| Vedo che avete ritrovato la nostra principessa. Come sta, cara? Mi mancavano le sue battute.
     amalia f| Ne ho di nuove, signora Corsaro. Stasera le dico tutte.`);
-  await D(C, `| L'orchestra attacca. Nel primo specchio Aren vede se stesso, con la sciarpa. Nel secondo anche.
+  await D(C, `| L'orchestra attacca. Nel primo specchio Aren vede sé stesso, con la sciarpa. Nel secondo anche.
     | Nel terzo la sciarpa non c'è.
     | Nel quarto ha una cicatrice. Nel settimo i capelli grigi. Nel dodicesimo c'è la sala, ci sono le candele, c'è Ione che balla da sola con le braccia intorno a qualcuno. E lui non c'è.
     aren s| Avete visto...?
@@ -485,7 +487,7 @@ async function specchi(C) {
     mela f| Milo. Quanti anni avevi, quando siamo caduti nel pozzo?
     milo n| Sei. Siamo caduti tutti e due. C'era una pietra che faceva luce. Io l'ho presa, e...
     mela n| E poi c'ero io.
-    | Il ragazzo si porta una mano al collo. Sotto la camicia c'è un cordino, e al cordino un ecolite grande come una nocciola.`);
+    | Il ragazzo si porta una mano al collo. Sotto la camicia c'è un cordino, e al cordino un'ecolite grande come una nocciola.`);
   await D(C, `milo t| No. No, tu sei nata dopo di me. Hai aspettato gli applausi.
     mela t| Me lo hai raccontato tu. Mi piaceva tanto. L'ho imparato.
     mela n| Io mi ricordo un altro carro, Milo. Un altro tendone. Avevo un fratello identico a te. Una sera la corda si è rotta, e lui ha allungato la mano. Non è arrivato in tempo. Per un pelo.

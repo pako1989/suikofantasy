@@ -536,7 +536,7 @@ export async function scacchi(C) {
 export async function salita(C) {
   await palco(C, 'salita'); C.music('varco'); await C.fade(0, 900);
   await D(C, `| Valico di Brina. Il vento qui ha un'opinione su tutto.
-    ottavia n| Riassumo. Kharsa vuole gli ecoliti perché gela. Valmora li vuole perché li ha già venduti. La strada più corta, per tutti e due, passa da Ponteluce.
+    ottavia n| Riassumo. Kharsa vuole le ecoliti perché gela. Valmora le vuole perché le ha già vendute. La strada più corta, per tutti e due, passa da Ponteluce.
     ilaria n| Fra trenta giorni il passo si apre.
     ottavia n| E se Kharsa non si muove, Valmora non ha una scusa. Dunque basta fermarne uno.
     nives n| «Basta».
@@ -824,7 +824,7 @@ async function ultima(C) {
   await D(C, `| Gli dà gli ordini. La miniera, le rovine, tre giorni, niente eroismi. Lui scherza. La ragazza con la borsa del medico alza gli occhi al cielo. È tutto esattamente come dev'essere.
     | Poi arriva la porta, e lui è già di spalle.`);
   const r = await C.choose('Adesso. Prima che esca.', ['«Resta.»', '«Ti voglio bene.»', '«Ciao, papà.»']); set('ultimaScelta', r);
-  await D(C, `| ${['Resta. È una parola di due sillabe. La dicono anche i bambini.', 'Tre parole. Ci stanno in un respiro. Ne ha uno pronto.', 'La seconda parola non la dice da milleduecento anni. Le labbra se la ricordano da sole.'][r]}
+  await D(C, `| ${['Resta. È una parola di due sillabe. La dicono anche i bambini.', 'Tre parole. Ci stanno in un respiro. Ne ha uno pronto.', 'La seconda parola non la dice da duemila anni. Le labbra se la ricordano da sole.'][r]}
     | Apre la bocca.
     ilaria n| Torna intero.
     | Lui si volta. Sorride. Dice una delle sue cose. Lei la sa già: ce ne sono tre, e ogni volta ne sceglie una.

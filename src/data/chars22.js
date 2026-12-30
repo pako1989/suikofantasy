@@ -30,5 +30,5 @@ Object.assign(FIGHTS, {
   cifreUd: { arena: 'lettoUd', lieve: .85, foes: [['cifraUd', 6, 2], ['cifraUd', 7, 4]] },
   numeroUd: { arena: 'numeroUd', clemente: .85, foes: [['numeroUd', 6, 3], ['zeroUd', 4, 5]], music: 'boss', noflee: 1, fasi: [
     { at: .66, sfx: 'smash', dice: [['aren', 'Fa sempre la stessa mossa. Toglie quello in fondo.'], ['arenZ', 'Allora non stiamo in fila.'], ['arenX2', 'In fila non ci siamo mai stati.']], foes: [['cifraUd', 4, 0]] },
-    { at: .33, sfx: 'quake', dice: [['nives', 'Sta tirando le somme!'], ['arenZ', 'Conta da milleduecento anni e non ha mai chiesto un nome.'], ['arenZ', 'Lo so com\'è. Dopo un po\' non senti più niente.']], sk: [['totaleUd', .3], ['sottraeUd', .25], ['pallinaUd', .25]] }] },
+    { at: .33, sfx: 'quake', dice: [['nives', 'Sta tirando le somme!'], ['arenZ', 'Conta da duemila anni e non ha mai chiesto un nome.'], ['arenZ', 'Lo so com\'è. Dopo un po\' non senti più niente.']], sk: [['totaleUd', .3], ['sottraeUd', .25], ['pallinaUd', .25]] }] },
 });

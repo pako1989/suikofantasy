@@ -811,7 +811,7 @@ export const OCCHI = [
         | Non ci scrive l'anno: non saprebbe quale. Ci pensa su.
         ione f| «Qui.»`, '| Il segno è ancora lì. Lei controlla due volte.', guarda));
       m(una('tavolaA'), 'tavolaOc', 'Siediti', async C => {
-        const n = (S.flags.fatte || []).length; if (n < 3) return D(C, `| Tre scodelle, tre cucchiai${P.casa === 1 ? ', due tazze e il segno tondo di una terza' : ', tre tazze'}. La minestra fuma da milleduecento anni. Ione conta i posti. Sono giusti. È proprio questo.\nione n| Prima guardo il resto.`);
+        const n = (S.flags.fatte || []).length; if (n < 3) return D(C, `| Tre scodelle, tre cucchiai${P.casa === 1 ? ', due tazze e il segno tondo di una terza' : ', tre tazze'}. La minestra fuma da duemila anni. Ione conta i posti. Sono giusti. È proprio questo.\nione n| Prima guardo il resto.`);
         await D(C, `| Tre posti. Lei gira intorno alla tavola una volta. Poi un'altra.
           | Il primo è di chi sale alla torre. Il secondo è di chi lo aspetta. Il terzo è quello con la sedia bassa.
           ione n| Non è che manchi. È che non è mai stato chiesto.
@@ -826,7 +826,7 @@ export const OCCHI = [
           ione s| È salata.
           | Ne prende ancora.
           ione r| È salatissima!
-          | Ride, con una mano davanti alla bocca per non svegliare la bambina. La bambina è cresciuta milleduecento anni fa. Ione tiene la mano lì lo stesso.
+          | Ride, con una mano davanti alla bocca per non svegliare la bambina. La bambina è cresciuta duemila anni fa. Ione tiene la mano lì lo stesso.
           ione c| Qualcuno ci ha pianto dentro, cucinando. E nessuno gliel'ha mai detto.
           | ${P.ione === 0 ? 'Domani c\'è da inventare una strada che non c\'è. Stasera c\'è da finire la scodella. Una cosa alla volta: è così che fanno, le persone.' : P.ione === 1 ? 'Canticchia, fra un cucchiaio e l\'altro. Quando arriva all\'ultima nota, quella che resta su, dal piano di sopra della torre qualcosa rallenta. Appena. Come per arrivare alla fine insieme.' : 'Con il gesso che le è rimasto sotto le unghie fa un quadratino sul tavolo, vicino alla scodella. Lo colora. «Oggi.» È il primo che riempie da sola.'}`);
         await C.fade(1, 800); C.pose('ione', null); C.place('ione', 8.4, 10.8, 'up'); C.music('ninna'); await C.cam(8.4, 9, 0); await C.fade(0, 900);
@@ -850,7 +850,7 @@ export const OCCHI = [
         zaira n| ...
         | Le due dita tornano indietro. Già che ci sono, rifanno il nodo allo spago. Meglio di prima.
         donna s| Oh! Mi scusi, non l'avevo vista.
-        zaira f| Non mi vede mai nessuno, tesoro. Tenga stretta la borsa. Qui in giro c'è gente pessima.`, '| Il nodo tiene. Nessuno lo aprirà senza sudare. Zaira è un po\' offesa con se stessa.', tasche));
+        zaira f| Non mi vede mai nessuno, tesoro. Tenga stretta la borsa. Qui in giro c'è gente pessima.`, '| Il nodo tiene. Nessuno lo aprirà senza sudare. Zaira è un po\' offesa con sé stessa.', tasche));
       N('contadino', 41.6, 28.8, 'down', dice('ugo', `contadino n| Bella giornata, signorina. Le piacciono le zucche?
         zaira f| Da impazzire.
         | Gli gira intorno mentre lui spiega le zucche. Tasca destra: semi. Tasca sinistra: semi. Taschino: un seme solo, più grande, incartato.

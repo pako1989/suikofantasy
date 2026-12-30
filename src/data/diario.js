@@ -15,9 +15,9 @@ const [, PONTE, KHARSA, LEGA, STRADA] = GRUPPI;
 export const PERSONE = [
   ['aren', '', 'aren', 'Aren Solvane', 'Esploratore', '', [
     `Sono io. Disegno mappe, e di solito sono quello che ci cammina dentro per primo. Orfano, cresciuto a Forte Falco, con una sciarpa rossa che da bambino toccava terra.`,
-    ['minieraVista', `Vicino agli ecoliti mi si accende una linea sul dorso della mano sinistra. A Nives ho detto che è un graffio. Non ci ha creduto.`],
+    ['minieraVista', `Vicino alle ecoliti mi si accende una linea sul dorso della mano sinistra. A Nives ho detto che è un graffio. Non ci ha creduto.`],
     ['rovineViste', `Nelle rovine c'era una scritta in una lingua che non conosco. L'ho letta lo stesso.`],
-    ['cap2', `Da qualche parte qualcuno scrive con la mia calligrafia. Stessa «r» sbagliata, stessa «e» che pende. Ha cominciato milleduecento anni fa.`],
+    ['cap2', `Da qualche parte qualcuno scrive con la mia calligrafia. Stessa «r» sbagliata, stessa «e» che pende. Ha cominciato duemila anni fa.`],
     ['fine4', `Novantanove mondi prima di questo, e in tutti c'era un Aren. Il più vecchio è arrivato a trentuno anni. Mi tengo la schiena dritta, per rispetto.`],
     ['vetta', `So che faccia avrei, se smettessi di fermarmi. L'ho vista da vicino. Aveva le mani fredde.`]]],
   ['nives', '', 'nives', 'Nives Kosel', 'Medica militare', '', [
@@ -100,8 +100,8 @@ export const PERSONE = [
     `Di giorno firma quello che i banchieri le mettono davanti. Di sera recita sé stessa in teatro, e la critica la trova poco credibile nel ruolo.`,
     ['c:piatti|fine3', `Le piace lavare i piatti. Dice che quando ha finito sono puliti, e che non ho idea di quanto sia raro.`]]],
   ['milo', STRADA, 'milo', 'Milo Serafini', 'Acrobata', 'milo', [
-    `Del Circo Serafini. Comincia le frasi e sua sorella le finisce. Dieci anni fa sono caduti tutti e due dal trapezio, e non si sono fatti niente.`,
-    ['fine3', `Porta al collo una pietra verde. L'ha raccolta la sera della caduta, piangendo. Quella sera, dal trapezio, si era salvato uno solo.`],
+    `Del Circo Serafini. Comincia le frasi e sua sorella le finisce. Raccontano che dieci anni fa sono caduti tutti e due dal trapezio, e non si sono fatti niente.`,
+    ['fine3', `Porta al collo una pietra verde. L'ha raccolta la sera della caduta, piangendo. Non era un trapezio, era un pozzo. E dentro c'era caduto uno solo.`],
     ['melaSalva', `In fondo al pozzo ha dato la sua pietra a un altro Milo, quello bravo, che stava ancora allungando il braccio. Così ci è arrivato.`]]],
   ['mela', '', 'mela', 'Mela Serafini', 'Acrobata', 'milo', [
     `La gemella. Gli altri la salutano un momento dopo aver salutato lui, come se ci mettessero un po' a vederla. Le fanno sempre male le mani.`,
@@ -109,7 +109,7 @@ export const PERSONE = [
     ['melaSalva', `Adesso ha un'ombra. Se la guarda di continuo, mentre cammina, e va a sbattere.`]]],
   ['vera', STRADA, 'vera', 'Dottoressa Vera Lumen', 'Studiosa di ecoliti', 'vera', [
     `Vive all'osservatorio di Monte Lume con quattromila pietre, e le saluta tutte. Il tè sta nella scarpa sinistra. La destra è nel forno.`,
-    ['voci', `È stata lei a capire che cosa sono gli ecoliti. Ha detto «ipotesi», e poi non ha più parlato fino a sera. La numero dodici le aveva fatto compagnia un inverno intero.`],
+    ['voci', `È stata lei a capire che cosa sono le ecoliti. Ha detto «ipotesi», e poi non ha più parlato fino a sera. La numero dodici le aveva fatto compagnia un inverno intero.`],
     ['lumi', `Non sa dire le bugie. È un difetto documentato. Ai bambini della Rocca piace molto.`]]],
   ['oreste', STRADA, 'oreste', 'Ser Oreste di Valdombra', 'Cavaliere errante', 'oreste', [
     `Settantun anni, e un ginocchio che prevede la pioggia. Sotto un pero, al Bivio di Sant'Orso, tiene il posto a un amico di nome Leandro. Nessuno lo ha mai visto, e nessun registro ne parla.`,
@@ -229,7 +229,7 @@ export const PERSONE = [
   ['pastora', STRADA, 'pastora', 'La pastora', 'Bivio di Sant\'Orso', 'oreste', [
     `Da quarant'anni porta il formaggio a Oreste e lo ascolta parlare di Leandro, senza crederci. Ha detto che forse deve delle scuse a un matto e a un morto.`]],
   ['telaio', STRADA, '', 'Il Telaio', 'In fondo alla torre', 'fine5pronto', [
-    `Una macchina a cui hanno chiesto una cosa sola: non perdere nessuno. Ci prova da milleduecento anni. Ogni volta che ne perde troppi ricomincia da capo. Mi ha chiesto dove ha contato male.`]],
+    `Una macchina a cui hanno chiesto una cosa sola: non perdere nessuno. Ci prova da duemila anni. Ogni volta che ne perde troppi ricomincia da capo. Mi ha chiesto dove ha contato male.`]],
 ];
 
 // --- Il mondo ---
@@ -259,7 +259,7 @@ export const MONDO = [
     ['aperta=false', `Una notte abbiamo tenuto spenta la luce mentre passava della gente. Sul sentiero, il mattino dopo, c'erano ancora le impronte.`],
     ['fine3', `C'è anche una locanda con il tetto. Il tetto è una vela. Quando c'è vento, la clientela si sposta un po' a sinistra.`]]],
   ['stele', LUO, 'La stele', 'cap2', [
-    `In fondo alla Rocca. Milleduecento anni, venti righe, venti spazi per venti nomi. Quando qualcuno si unisce a noi il suo si accende. In basso, sotto il muschio, c'è un'altra scritta, incisa in fretta: «Non fidarti di me.»`,
+    `In fondo alla Rocca. Duemila anni, venti righe, venti spazi per venti nomi. Quando qualcuno si unisce a noi il suo si accende. In basso, sotto il muschio, c'è un'altra scritta, incisa in fretta: «Non fidarti di me.»`,
     ['fine2', `L'ultima riga, quella spenta, dice «Ilaria».`],
     ['cap5', `Corvo l'ha capito prima di tutti: non è un monumento. È una serratura.`]]],
   ['brina', LUO, 'Selva di Brina', 'brinaVista', [
@@ -296,10 +296,10 @@ export const MONDO = [
     ['porte', `Dentro ci sono novantanove porte, una per ogni mondo che c'è stato. Il Campanaro li ha tenuti tutti.`]]],
   // --- Popoli e poteri ---
   ['kharsa', POP, 'Impero di Kharsa', '', [
-    `Ferro, freddo e disciplina. Da piccolo li chiamavo «quelli in rosso». Vogliono gli ecoliti perché li hanno finiti.`,
+    `Ferro, freddo e disciplina. Da piccolo li chiamavo «quelli in rosso». Vogliono le ecoliti perché le hanno finite.`,
     ['saya', `A Vostrad ho visto gente bruciare le sedie. Da lontano non si vedeva.`]]],
   ['valmora', POP, 'Serenissima Lega di Valmora', '', [
-    `Canali, banche e bandiere verdi. Vogliono gli ecoliti perché li hanno già promessi a qualcuno.`,
+    `Canali, banche e bandiere verdi. Vogliono le ecoliti perché le hanno già promesse a qualcuno.`,
     ['portoVisto', `La governa una principessa. In teoria. In pratica la governa chi le tiene i conti.`]]],
   ['compagnia', POP, 'Compagnia del Falco', '', [
     `La mia gente: soldati, esploratori e un cuoco, in mezzo fra l'Impero e la Lega. Teniamo d'occhio il confine e disegniamo mappe. La spilla con il falco ce l'ho da quando avevo dodici anni.`,

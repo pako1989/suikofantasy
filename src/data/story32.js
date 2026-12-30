@@ -34,7 +34,7 @@ export async function getto(C, n) {
   for (const k of r) { C.sfx('wind'); await D(C, `| ${CADE[k]}`); } C.sfx('crollo'); await C.shake?.(.3);
 }
 const CADE = {
-  piano: 'Il pianoforte va giù di coda. Per un attimo, in aria, è perfettamente intonato.', nonno: 'Il nonno esce di testa, indicando il basso. Ha sempre avuto ragione lui.', armadio: 'L\'armadio fa due giri su se stesso, con eleganza. Una manica saluta.', cassaforte: 'La cassaforte non cade: se ne va. C\'è una bella differenza di velocità.', vasca: 'La vasca scende dondolando. L\'oca la guarda partire, e soffia al mondo intero.', divano: 'Il divano plana. Nessuno lo avrebbe detto, di un divano.',
+  piano: 'Il pianoforte va giù di coda. Per un attimo, in aria, è perfettamente intonato.', nonno: 'Il nonno esce di testa, indicando il basso. Ha sempre avuto ragione lui.', armadio: 'L\'armadio fa due giri su sé stesso, con eleganza. Una manica saluta.', cassaforte: 'La cassaforte non cade: se ne va. C\'è una bella differenza di velocità.', vasca: 'La vasca scende dondolando. L\'oca la guarda partire, e soffia al mondo intero.', divano: 'Il divano plana. Nessuno lo avrebbe detto, di un divano.',
   pendola: 'La pendola batte l\'ora mentre cade. Tredici colpi. Il tredicesimo si sente dopo il botto.', lampadario: 'Il lampadario apre le braccia, prende il sole, e per due secondi la valle ha ottanta arcobaleni.', ritratto: 'La signora scende a pancia in su. Ha l\'espressione di chi se lo aspettava.', servizio: 'Quarantotto piatti si mettono in fila, da soli, uno dietro l\'altro. Sembrano oche.',
 };
 

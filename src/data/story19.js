@@ -252,7 +252,7 @@ export const PRESI = {
 };
 export const DOPO = { brando: `| Dora morde la papera. Quando si volta, zio Brando non c'è più.
     doraX f| Si è rinascosto! Che imbroglione!
-    | L'insegna della locanda dondola. Dentro non c'è più nessuno che canta.`, ione: `| Dora fa un giro su se stessa, per far volare la sciarpa. Alla fine del giro è sola.
+    | L'insegna della locanda dondola. Dentro non c'è più nessuno che canta.`, ione: `| Dora fa un giro su sé stessa, per far volare la sciarpa. Alla fine del giro è sola.
     doraX n| ...Signora Ione? Non vale, se vi rinascondete!
     | L'organetto, da qualche parte, tiene una nota. Poi la lascia andare.`, nives: `| Dora chiude gli occhi per starnutire. Li riapre. C'è solo il fieno.
     doraX t| Ehi. Così non è divertente.` };

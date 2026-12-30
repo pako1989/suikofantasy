@@ -5,7 +5,7 @@ import { noise, rng } from '../util.js';
 export const RACCONTI = {
   intro: { t: 'Introduzione', se: '', musica: 'memoria', quadri: [
     ['marca', 'Fra due grandi potenze c\'è una terra di colline, con un fiume e molti ponti. Si chiama Marca.', 'Da una parte l\'Impero di Kharsa, dall\'altra la Lega di Valmora. Di notte, dalla Marca, si vedono le luci di tutti e due.'],
-    ['ecoliti', 'Sotto le colline crescono gli ecoliti: pietre che fanno luce e calore. Ci si accendono le stufe, i lampioni e, purtroppo, i cannoni.', 'Una volta usate non pesano più niente. Nessuno si è mai chiesto perché.'],
+    ['ecoliti', 'Sotto le colline crescono le ecoliti: pietre che fanno luce e calore. Ci si accendono le stufe, i lampioni e, purtroppo, i cannoni.', 'Una volta usate non pesano più niente. Nessuno si è mai chiesto perché.'],
     ['guerra', 'Per quelle pietre, ogni trent\'anni, qualcuno attraversa la Marca con un esercito. Poi si scusa per il fango.', 'L\'ultima volta è stata trent\'anni fa.'],
     ['forte', 'A Forte Falco ci sono qualche decina di brande, un pozzo e un campo per farsi male in modo ordinato.', 'C\'è anche un ragazzo con la sciarpa rossa. Disegna mappe e dorme poco. Si chiama Aren Solvane.'],
     ['sogno', 'Da quando è nato fa sempre lo stesso sogno: una torre bianca, una corda, una campana.', 'Di solito si sveglia prima che suoni.'],

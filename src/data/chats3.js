@@ -114,7 +114,7 @@ fosco t| Domani metto più rosmarino. Il rosmarino si sente anche da lontano.` }
 runa n| Sì.
 mela n| Perché non l'hai detto?
 runa n| Non me l'hai chiesto. E poi non era un segreto mio.
-| Grigio si alza, gira tre volte su se stesso, e si sdraia. Esattamente dove, se Mela avesse un peso, le scalderebbe i piedi.
+| Grigio si alza, gira tre volte su sé stesso, e si sdraia. Esattamente dove, se Mela avesse un peso, le scalderebbe i piedi.
 runa f| Dice che non hai odore, ma fai compagnia. È più importante.
 mela r| Milo! Il lupo mi ha scelta!
 milo r| Non vale! Io gli ho dato una salsiccia!` },

@@ -41,7 +41,7 @@ teo s| Che state facendo?
 latta n| CONVERSIAMO.
 teo n| Di cosa?
 ione n| Dice che la pietra che ha dentro si sveglia sempre dalla parte sinistra. Come me.
-teo t| Io l'ho costruito e non lo sapevo.
+teo t| Io l'ho rimesso insieme e non lo sapevo.
 latta n| NON ME L'AVEVI CHIESTO. LEI SÌ.
 | Teo apre il taccuino, gira una pagina nuova e scrive in alto: «Cose da chiedere a Latta». Si ferma con la matita in bocca.
 teo f| ...Come stai?

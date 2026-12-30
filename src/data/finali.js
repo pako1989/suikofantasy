@@ -101,7 +101,7 @@ async function silenzio(C) {
     ione f| Me lo tengo.${S.flags.amore ? '\n    ione t| E anche quell\'altra cosa, quella del ponte. Quella la tengo più stretta.\n    aren t| Ti amo.\n    ione f| L\'ho detto prima io.' : ''}
     @pose aren cast
     | Aren chiude gli occhi. Poi chiude la mano. Il filo fa un suono piccolo, come una corda di violino a casa di qualcun altro.`);
-  C.filo(); C.flash(); C.sfx('smash'); C.music(null); C.vanish('ione'); await C.wait(1200); C.pose('aren', null); await D(C, `| E poi, per la prima volta da milleduecento anni, silenzio.`); await C.fade(1, 1600); torna(C); C.heal(); await palco(C, 'dopoSilenzio'); C.music('triste'); await C.fade(0, 1600);
+  C.filo(); C.flash(); C.sfx('smash'); C.music(null); C.vanish('ione'); await C.wait(1200); C.pose('aren', null); await D(C, `| E poi, per la prima volta da duemila anni, silenzio.`); await C.fade(1, 1600); torna(C); C.heal(); await palco(C, 'dopoSilenzio'); C.music('triste'); await C.fade(0, 1600);
   await D(C, `| Il sole tramonta. Lo fa davvero, fino in fondo. Sul ponte una freccia finisce in un ventaglio, e un tribuno e una banchiera si trovano seduti nel fango, uno accanto all'altra, senza sapere che cosa stavano gridando.
     tribuno t| ...Fermi. Ho detto fermi. Avevo detto fermi?
     banchiera t| L'avevamo detto tutti e due, caro.
@@ -248,7 +248,8 @@ async function venti(C) {
     brando n| Dodici tavoli. Quello storto non so perché l'ho fatto. Ma guai a chi lo tocca.
     fosco n| Ho apparecchiato per ventuno, signore. Non saprei dirle il motivo.
     brando s| ...Anch'io ho fatto la minestra per ventuno.
-    latta n| IO E TEO ABBIAMO GIÀ CENATO. PERÒ VOLENTIERI.`); arrivi(C); await D(C, `| Vengono, infatti. Uno alla volta. Un pirata che racconta di un pesce. Una dottoressa con una scarpa sola. Un vecchio cavaliere che tiene il posto a qualcuno e non sa a chi. Due gemelli. Si siedono allo stesso tavolo, che è storto, e si scusano, e si passano il pane.
+    latta n| IO E TEO ABBIAMO GIÀ CENATO. PERÒ VOLENTIERI.`); arrivi(C); await D(C, `| Vengono, infatti. Uno alla volta. Un pirata che racconta di un pesce. Una dottoressa con una scarpa sola. Un vecchio cavaliere che tiene il posto a qualcuno e non sa a chi. Due gemelli.
+    | Si siedono allo stesso tavolo, che è storto, e si scusano, e si passano il pane.
     saya s| Scusi. Noi due ci conosciamo?
     dragan f| Signorina, me ne ricorderei. ...Mi passa il sale? Lei lo mette sempre lontano.
     | Si guardano, tutti e due, stupiti.`);

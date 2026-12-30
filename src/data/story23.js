@@ -163,7 +163,7 @@ export async function bosco(C) {
     aren n| Adesso è notte?
     voce n| Qui è sempre un po' notte. Io ho una candela. Finché sta accesa non vengono.
     @wait 600
-    | Su un ceppo c'è una candela. È alta un'unghia. Ha l'aria di essere accesa da milleduecento anni, e di averne abbastanza.
+    | Su un ceppo c'è una candela. È alta un'unghia. Ha l'aria di essere accesa da duemila anni, e di averne abbastanza.
     @sfx wind
     arenZ d| Si sta spegnendo.
     voce t| No no no. Quella no. *Per favore.*
@@ -263,7 +263,7 @@ export async function tenda(C) {
     giudiceX c| Era una giornata di neve.
     @emote aren ?
     aren n| Eccellenza?
-    giudiceX t| Non è agli atti. Non l'ho mai messo agli atti. In milleduecento anni ho scritto solo: «un bambino che non si trova». Ho scritto *che non si trova*. Come se lo avessimo cercato bene.
+    giudiceX t| Non è agli atti. Non l'ho mai messo agli atti. In duemila anni ho scritto solo: «un bambino che non si trova». Ho scritto *che non si trova*. Come se lo avessimo cercato bene.
     giudiceX t| Voi mi avete fatto vedere le vostre notti. L'oste, il medico, lui. Io stavo seduto lassù, e scrivevo.
     @wait 600
     giudiceX d| Venga, signor Solvane. Tocca al giudice.`);
@@ -399,7 +399,7 @@ async function trovato(C) {
     | E gli prende la mano. È la stessa mano di allora, solo che adesso ci stanno dentro tutte e due le sue.
     ${r === 2 ? '' : `doraX n| Scusa. Se tu sei Secondo... lui come si chiama?
     @wait 700
-    | Il vecchio apre la bocca. La richiude. In milleduecento anni non ci aveva mai pensato da quella parte.
+    | Il vecchio apre la bocca. La richiude. In duemila anni non ci aveva mai pensato da quella parte.
     giudiceX s| ...Primo.
     primoTn f| Presente!
     `}primoTn n| Allora ho vinto io.
@@ -437,7 +437,7 @@ async function sopra(C, r) {
     @wait 900
     @emote arenZ !
     arenZ s| Gli altri.
-    | Primo ha già attraversato l'acqua. Mette la mano aperta sul pilone del ponte. Prende fiato. È un fiato da milleduecento anni.
+    | Primo ha già attraversato l'acqua. Mette la mano aperta sul pilone del ponte. Prende fiato. È un fiato da duemila anni.
     primoTn r| TANA! LIBERA! TUTTI!`);
   C.flash(); C.sfx('bell'); C.shake(1); await C.wait(900); await D(C, `| Il grido va giù per la scala. Lo si sente rimbalzare: la cantina, il ripostiglio, la sala grande.
     @wait 1100

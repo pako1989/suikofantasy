@@ -59,7 +59,7 @@ export async function scrigno(C) {
     | Zaira guarda la stanza. Ci sono i segni chiari dei mobili sul muro, come le ombre di gente appena uscita.
     conteZ n| Continui pure a cercare. Se trova qualcosa facciamo a metà.`);
   const r = await C.choose('Cosa fa una ladra in una casa dove non c\'è niente?', ['Tirare fuori il proprio pane', 'Richiudere lo scrigno per bene', 'Lasciare l\'ultima corona sul davanzale']); set('conte', r);
-  await D(C, [`| Mezza pagnotta, di due giorni. La spezza. La parte grande scivola dalla parte del conte. Un errore di mano.\nconteZ s| Signorina, lei sta derubando se stessa.\nzaira n| Qualcuno dovrà pure cominciare.`,
+  await D(C, [`| Mezza pagnotta, di due giorni. La spezza. La parte grande scivola dalla parte del conte. Un errore di mano.\nconteZ s| Signorina, lei sta derubando sé stessa.\nzaira n| Qualcuno dovrà pure cominciare.`,
     `| Rimette il biglietto, chiude, fa scattare la serratura. Poi la stringe di mezzo giro.\nconteZ n| Cosa ha fatto?\nzaira n| Era allentata. Adesso il quarto ladro ci mette il doppio. Così avete il tempo di fare conversazione.\nconteZ f| È la cosa più gentile che mi abbiano rubato.`,
     `| La posa piano. Il conte, che non vede bene, ha ancora ottime orecchie.\nconteZ n| Una corona. Signorina, è sicura di aver capito il mestiere?\nzaira n| L'ho lasciata cadere. Non mi abbasso a raccoglierla. È una questione di stile.`][r]); if (r === 2) S.gold = Math.max(0, S.gold - 1);
   await D(C, `zaira n| Regola numero uno, conte. Mai rubare a chi ha meno di te.
