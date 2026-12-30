@@ -782,3 +782,11 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - «Da dove comincio?» propone prima la storia lasciata a metà, poi la prossima di un ordine consigliato.
 - Prove aggiornate: `altre`, `salvataggi`, `aperture`, `tappe`.
 - Limiti: niente prova su un telefono vero.
+
+## 0.153.0: musiche nuove e scontri
+
+- Quattordici brani nuovi (quattro per i capi, due per gli scontri, otto per i momenti di calma, tristezza e viaggio). Nelle storie a parte e nei seguiti prendono il posto di quelli che tornavano quasi ovunque: il brano dei capi passa da 45 storie e capitoli a 4, la ninna nanna da 50 a 16. La storia principale tiene i suoi temi.
+- Capitolo 5: un nemico in più negli scontri comuni, forza un po' più alta alle tre soglie, uno scontro lungo accorciato e reso più teso. Capitolo 4: due capi e uno scontro comune un po' più deboli.
+- Obiettivi nuovi in due scontri: uno nel capitolo 1 (proteggere), uno nel 5 (resistere).
+- Misure sulla stessa partita, 60 prove a scontro, a Normale e a Difficile: scontri comuni del capitolo 5 vinti dal 95 al 100% a Normale e dal 75 al 100% a Difficile; capi dei capitoli 4 e 5 dal 78 al 100% e dal 37 al 63%.
+- Limiti: le musiche sono controllate per durata, volume e accordi, ma nessuno le ha ancora ascoltate; gli scontri li gioca il computer, non una persona.
