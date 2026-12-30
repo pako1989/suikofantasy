@@ -72,7 +72,7 @@ export const parlaP = k => async C => { const q = dove(k); S.met['p_' + k] = 1; 
 // ================================================================ 1. Dodicimila
 export async function inizio(C) {
   await C.card('Il mondo dopo', 'Capitolo cinque. Dodicimila posti', 4200); await palco(C, 'porta'); C.music('brina'); await C.fade(0, 1500);
-  if (!visti().dopo4) await D(C, `| Sotto il fiume di Ponteluce c'era un bambino, nascosto da milleduecento anni. Si chiama Primo. Aspettava che suo fratello finisse di contare. Suo fratello è il giudice, e si chiama Secondo.
+  if (!visti().dopo4) await D(C, `| Sotto il fiume di Ponteluce c'era un bambino, nascosto da duemila anni. Si chiama Primo. Aspettava che suo fratello finisse di contare. Suo fratello è il giudice, e si chiama Secondo.
     | Mentre aspettava, Primo ha nascosto anche tutti quelli che restavano al buio quando un mondo finiva. Adesso ha gridato «tana libera tutti». E si sono svegliati.`);
   await D(C, `| Dal pilone del ponte escono persone.
     | Escono in fila, con la coperta sulle spalle, e si coprono gli occhi. Una dice «permesso». Una dice «scusi». Una, appena fuori, si siede nell'acqua bassa e si mette a ridere.
@@ -263,7 +263,7 @@ async function buco(C) {
     | Il vecchio gli è già accanto. Si sta togliendo il cappello, la catena, la toga.
     giudiceX d| La corte respinge. Ci va il più piccolo. Chi arriva dopo conta, no? Io so contare, adesso. Conto fino in fondo.
     primoTn a| No! Ho detto io per primo!
-    giudiceX a| E io ho *milleduecento anni*!
+    giudiceX a| E io ho *duemila anni*!
     primoTn a| E io SETTE!
     @wait 600
     aren a| BASTA!
@@ -399,7 +399,7 @@ async function scelta(C) {
     @shake .6 ; sfx chest
     | Il buco si muove. Si divide in due. Poi in quattro. Poi non si contano più: corrono sotto l'erba come talpe, e ognuno va a mettersi sotto la sua casa, e lì si ferma. Si sentono sbattere tremila botole.
     pesatriceX s| Non l'ha tolto. L'ha *distribuito*.
-    giudiceX t| Milleduecento anni. Una torre, un registro, novantanove mondi. E bastava una *cantina*.
+    giudiceX t| Duemila anni. Una torre, un registro, novantanove mondi. E bastava una *cantina*.
     brando s| Ehi. Ce l'ho anch'io! C'è una scala dietro il bancone! Ragazzi, è fresca!
     brandoAp a| È MIA! Io dormo lì!
     primoTn r| È il mio buco più bello.`][r]);

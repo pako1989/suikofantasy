@@ -218,7 +218,7 @@ export async function confessione(C) {
   await D(C, `@wait 900
     | Elke torna dalla bacheca col foglio di Ferro. L'aveva staccato per disegnarci una dama. Dietro c'è scritto altro.
     | «Li ho visti. Vado a dare il cambio a uno di loro, almeno a uno. Se torno a chiedere di entrare, vuol dire che non ho retto, e che dietro di me c'è l'inverno. Allora non aprite. Nemmeno a me.»
-    toscaMu n| Non era un ordine contro di loro. Era contro se stesso.
+    toscaMu n| Non era un ordine contro di loro. Era contro sé stesso.
     @wait 500
     toscaMu d| Stanotte saranno tre colpi. Il cancello. Quello grosso viene di qui.
     elkeMu n| E noi non apriamo a nessuno.

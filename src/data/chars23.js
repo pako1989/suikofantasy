@@ -1,7 +1,7 @@
 // Il mondo dopo, capitolo 4: chi si unisce al gruppo, nemici e scontri. ATTENZIONE: contiene la trama del seguito.
 import { CHARS, COMBOS, SKILLS, ITEMS, ENEMIES, FIGHTS } from './chars.js';
 Object.assign(CHARS, {
-  giudiceX: { name: 'Il giudice', full: 'Il giudice del fiume', role: 'Corte suprema', st: { pv: [118, 15.4], pe: [72, 6.8], atk: [18, 2.6], dif: [16, 2.2], mag: [23, 3], res: [18, 2.4], vel: [10, .6] }, mov: 3, rng: 1, sk: [['martelloTn', 1], ['rinvioTn', 1], ['silenzioTn', 1], ['sentenzaTn', 1]], ris: 'verdettoTn', bio: 'Siede sotto il fiume da milleduecento anni. Porta al collo una chiave, e dice di non sapere che cosa apra.' },
+  giudiceX: { name: 'Il giudice', full: 'Il giudice del fiume', role: 'Corte suprema', st: { pv: [118, 15.4], pe: [72, 6.8], atk: [18, 2.6], dif: [16, 2.2], mag: [23, 3], res: [18, 2.4], vel: [10, .6] }, mov: 3, rng: 1, sk: [['martelloTn', 1], ['rinvioTn', 1], ['silenzioTn', 1], ['sentenzaTn', 1]], ris: 'verdettoTn', bio: 'Siede sotto il fiume da duemila anni. Porta al collo una chiave, e dice di non sapere che cosa apra.' },
 });
 COMBOS.push(
   { id: 'contoTn', pair: ['arenZ', 'giudiceX'], name: 'Conto alla Rovescia', pow: 3.4, area: 1, el: 'tempo', delay: 26, d: 'Uno conta in avanti, l\'altro all\'indietro. Si incontrano a metà, e lì di solito c\'è un nemico. Colpisce un\'area.' },

@@ -27,7 +27,7 @@ export const OSSERVA = {
     pilastroR: [`| La colonna è spezzata, ma il pezzo che manca non c'è. Nemmeno in briciole.`],
     pilastro: [`| Le incisioni non sono consumate dal tempo. Sono state cancellate, una lettera alla volta, con pazienza.`] },
   rocca: {
-    pilastroR: [`| Una colonna antica. In basso i bambini di Ponteluce ci segnano l'altezza.`, `| Qualcuno ha appeso un chiodo a una colonna di milleduecento anni. Al chiodo c'è un mestolo.`],
+    pilastroR: [`| Una colonna antica. In basso i bambini di Ponteluce ci segnano l'altezza.`, `| Qualcuno ha appeso un chiodo a una colonna di duemila anni. Al chiodo c'è un mestolo.`],
     sacchi: [`| Sacchi di farina, contati e ricontati. Su ognuno c'è un numero. Il sette manca, e nessuno ne vuole parlare.`] },
   brina: {
     totem: [`| Un palo con la testa di cervo e una sciarpa rossa. La sciarpa è fatta a mano, e ogni inverno si allunga di una riga.`, `| Un altro palo con la testa di cervo. In basso, nel legno, ci sono due impronte: una mano piccola e una zampa grande.`],

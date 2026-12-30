@@ -84,7 +84,7 @@ corvo n| Riprovi. Pensi a qualcuno a cui la verità darebbe un dispiacere.
 vera d| Sto bene!
 corvo s| Eccellente. Quasi ci credevo.
 vera s| Ma adesso è vero. Mi è passato il freddo. È una bugia rovinata?
-| Corvo apre la bocca. In vent'anni di mestiere, questa non gli era mai capitata.
+| Corvo apre la bocca. In undici anni di mestiere, questa non gli era mai capitata.
 vera n| E lei? Lei sta bene?
 corvo n| Io sto sempre...
 | Si ferma. Guarda il fuoco, la minestra, la scarpa che fuma.

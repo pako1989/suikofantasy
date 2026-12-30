@@ -28,6 +28,7 @@ Object.assign(STORY.names, { telaio: 'Il Telaio', arenU: 'Un uomo', arenP: 'Un u
 
 // ---------------------------------------------------------------- 1. Il rintocco
 async function rintocco(C) {
+  const chi = S.flags.salvata === 'celeste' ? 'Ferrando' : 'Berto'; // chi ha salvato Celeste ha perso Berto nel mulino
   await palco(C, 'rintocco'); await C.racconto('dopo4'); await C.card('La centesima campana', 'Capitolo 5 · Il primo giorno di primavera, di nuovo', 3800); C.music('memoria'); C.sfx('bell'); C.post('wave', .5); await C.fade(0, 1200); C.post('wave', 0);
   await D(C, `| L'ultimo rintocco non finisce. Si assottiglia, come un filo, e resta teso sopra le teste di tutti.
     @cam 34.6 15.4 1500
@@ -36,9 +37,9 @@ async function rintocco(C) {
     fosco s| La torta. La torta è di nuovo farina.
     bimba n| Il mio quadratino. L'ho fatto stamattina. Non c'è più.
     | Sul muro i quadratini erano ventidue. Adesso sono ventuno. Mentre lei li indica, sono venti.
-    sergente n| Calma. Appello. Berto!
+    sergente n| Calma. Appello. ${chi}!
     | Nessuno risponde. Holt guarda il registro. La riga è bianca. L'inchiostro si sta ancora asciugando, al contrario.
-    sergente c| ...Perché ho detto «Berto»? Chi è Berto?
+    sergente c| ...Perché ho detto «${chi}»? Chi è ${chi}?
     latta n| ABITANTI DELLA ROCCA: CINQUANTADUE.
     latta t| UN MINUTO FA ERANO CINQUANTATRÉ. NON RICORDO CHI. MI DISPIACE MOLTO.`);
   await G(C, `| Vera ha l'orecchio contro il pavimento e una scarpa sola.
@@ -91,7 +92,8 @@ async function bianca(C) {
     ottavia c| Sono tutte le volte. Tutte insieme. Il tempo non passa più: si è seduto.`);
   await G(C, `dragan n| Io non vorrei allarmare nessuno, ma laggiù ci sono due eserciti.
     @cam 27 16.4 1100
-    | Sul ponte, uno di fronte all'altro, Kharsa e Valmora. Le lance abbassate, le balestre tese. Il tribuno Sarn ha la bocca aperta a metà di un ordine. Livia Corsaro ha una mano alzata. Una freccia è ferma in aria, tra loro, con una goccia di pioggia appoggiata sopra.
+    | Sul ponte, uno di fronte all'altro, Kharsa e Valmora. Le lance abbassate, le balestre tese. Il tribuno Sarn ha la bocca aperta a metà di un ordine.
+    | Livia Corsaro ha una mano alzata. Tra loro c'è una freccia, ferma in aria, con una goccia di pioggia appoggiata sopra.
     amalia t| Stavano per... Sono arrivati a un passo.
     corvo n| Il ventaglio è a terra. Lei non lo lascia mai cadere. Si stava buttando in mezzo.
     amalia s| ...In mezzo?
@@ -124,7 +126,7 @@ async function bianca(C) {
 // ---------------------------------------------------------------- 3. La casa vicino al mulino
 async function casa(C) {
   const il = dentro('ilaria'); await palco(C, 'casa'); if (il) C.place('ilaria', 8, 11.4, 'up'); C.music('ninna'); await C.fade(0, 1000);
-  await D(C, `| È una casa piccola. Due stanze, un camino, uno spiffero. La tavola è apparecchiata per tre. La minestra fuma ancora. Fuma da milleduecento anni.
+  await D(C, `| È una casa piccola. Due stanze, un camino, uno spiffero. La tavola è apparecchiata per tre. La minestra fuma ancora. Fuma da duemila anni.
     ione s| Conosco questo gradino. Il terzo. Scricchiola.
     @sfx scricchiolio
     | Sale tre gradini. Il terzo scricchiola.
@@ -182,7 +184,7 @@ const VEGLIE = {
   brando: ['Brando, che rimescola una pentola vuota', `brando n| Non c'è più niente da cucinare. Il sale torna nel sacchetto da solo. Però girare mi calma.
     aren n| Dopo cosa farai?
     brando n| La locanda. Ho già l'insegna in testa: «Da Brando e basta». Dodici tavoli. Uno storto, che la gente si ricorda di quello storto.
-    brando t| Ho avuto una bambina, Solvane. Tanto tempo fa. Si chiamava Mina, come la figlia del fabbro. Per questo le do sempre due biscotti.
+    brando t| Ho avuto una bambina, Solvane. Tanto tempo fa. Si chiamava Mina, come la nostra fabbra. Per questo le do sempre due biscotti.
     brando n| Quando assaggiava la minestra faceva tre colpi col cucchiaio. Tre colpi: è buona.
     brando f| Se mi lasciano una cosa sola, voglio quei tre colpi.`],
   latta: ['Teo e Latta, che si avvitano a vicenda', `teo n| Ho calcolato le probabilità.
@@ -225,12 +227,13 @@ const VEGLIE = {
     dragan n| È un pubblico difficile. Ma non interrompe.
     aren n| Dimmene una vera, Dragan.
     dragan n| Una vera? Costa di più.
-    dragan t| Ho comprato la Malanotte con i soldi del funerale di mia madre. Lei voleva un angelo di marmo. Io le ho dato un vascello che vola. La prima notte, lassù, ho detto: mamma, guarda. E il vento ha chiuso la porta della cabina. Lei chiudeva sempre le porte.
+    dragan t| Ho comprato la Malanotte con i soldi del funerale di mia madre. Lei voleva un angelo di marmo. Io le ho dato un vascello che vola.
+    dragan t| La prima notte, lassù, ho detto: mamma, guarda. E il vento ha chiuso la porta della cabina. Lei chiudeva sempre le porte.
     dragan f| Questa non l'ho mai raccontata. Rovinerebbe la reputazione a tutte le altre.`],
   saya: ['Saya, che cammina in cerchio nella neve', `saya n| Le impronte spariscono. È un ottimo posto per esercitarsi. Nessuno saprà quante volte ho sbagliato.
     aren n| Il maestro sta bene?
     saya f| Questa mattina mi ha chiesto come mi chiamo. Ho detto: Saya. Ha detto: che bel nome. Lo dice ogni mattina, con la stessa sorpresa.
-    saya t| Per nove anni ho cercato un uomo che si ricordasse di me. Ho trovato un uomo che ogni giorno è contento di conoscermi.
+    saya t| Per tre anni ho cercato un uomo che si ricordasse di me. Ho trovato un uomo che ogni giorno è contento di conoscermi.
     saya f| Scusi. Credo che sia meglio. È questo che tengo: la prima mattina che me l'ha detto.`],
   amalia: ['Amalia, davanti a Livia Corsaro', `amalia n| Mi ha insegnato a leggere un bilancio. Avevo sette anni. Diceva: «Altezza, qui dentro ci sono delle persone. Se non le vede, legga meglio.»
     amalia t| Poi ha smesso di vederle anche lei. Non so in che pagina.
@@ -266,7 +269,7 @@ const VEGLIE = {
   zaira: ['Zaira, che prova a rubare una moneta ferma', `zaira n| Guarda. È a mezz'aria. Chi ruba una moneta a mezz'aria?
     | La prende. La moneta torna su. La riprende. Torna su.
     zaira n| È la prima volta che una cosa non vuole venire via con me.
-    aren n| Tu resti, però. Avevi detto «fino a mercoledì».
+    aren n| Tu resti, però. Avevi detto che eravamo pari da mercoledì.
     zaira n| Quale mercoledì, non l'ho specificato.
     zaira t| Da bambina rubavo il pane. Un giorno il fornaio mi ha vista. E ha guardato dall'altra parte. Il giorno dopo ce n'erano due, sullo stesso davanzale. Per un anno.
     zaira f| L'unica cosa che non ho mai rubato. Me l'hanno data. Quella non la vendo.`],
@@ -282,7 +285,7 @@ const VEGLIE = {
     aren n| E adesso?
     selene n| Adesso vedo un uomo che ha dimenticato di aver avuto un figlio. Vorrei scriverglielo su un foglio e metterglielo in tasca.
     | Lo fa. Tre parole. Le piega e le infila sotto il guanto di ferro.
-    selene t| Quando Kasimir ha disertato mi ha scritto quattro pagine. Me ne è arrivata una. Diceva solo: «Copriti.»
+    selene t| Quando ha disertato, Kasimir mi ha scritto quattro pagine e ne ha strappate tre. L'ultima me l'ha data a mano, mesi dopo. Diceva solo: «Copriti.»
     selene f| La so a memoria. Non è difficile.`],
   celeste: ['Nonna Celeste, che ascolta la torre', `celeste n| Novantanove volte mi sono seduta su questo gradino. E tutte le volte sapevo che minestra c'era a cena.
     celeste r| Stasera non lo so! Non so niente! Potrebbe esserci di tutto!
@@ -323,7 +326,8 @@ async function vigilia(C) {
   const L = Object.keys(VEGLIE).filter(dentro); for (let i = 0; i < 3 && L.length; i++) { const r = await C.choose(['L\'ultima sera. Con chi ti siedi?', 'La lanterna è ancora accesa. Con chi altro?', 'C\'è tempo per un\'ultima persona.'][i], L.map(k => VEGLIE[k][0])); const k = L.splice(r, 1)[0]; set('vigilia_' + k); await D(C, VEGLIE[k][1]); }
   await C.fade(1, 500); for (const e of C.W.ents) if (e.pose) C.pose(e.id, null); C.music('ninna'); await palco(C, 'vigilia2'); await C.fade(0, 900);
   await D(C, `| Dormono tutti, o fanno finta. Ione è sul ponte, vicino alla lanterna. La lanterna le passa la luce attraverso.
-    ione n| Qui sono partite le altre. Quella sera. Tu mi hai chiesto perché piangevo, e io ti ho detto: per una che non parte.
+    ione n| Qui sono partite le altre, quella sera. Una per ogni persona che manca. Ti ho detto che ne servivano di più.
+    ione t| Ce n'era una che non è partita.
     aren n| Era questa?
     ione n| Era questa.
     ione t| Aren, ti devo dire una cosa, e la dico tutta insieme, se no non la dico. Quella macchina non ha un cuore. Ce l'aveva. Un giorno il cuore ha sentito suonare un organetto, là fuori, ed è uscito a vedere.
@@ -586,7 +590,7 @@ const uno = (k, ...t) => turns(k + '5', ...t);
 export const GENTE5 = {
   rocca: {
     sergente: uno('holt', `sergente n| Continuiamo a dirci i nomi. Io sono Holt. Lei è... la bimba. La bimba col gesso. Aspetti. Ce l'ho.`), bimba: uno('lina', `bimba n| Mi chiamo Lina. Mi chiamo Lina. Mi chiamo Lina. Se smetto un momento, poi mi dici tu come mi chiamo?`),
-    oste: uno('oste', `oste n| Ho contato i boccali. Sono più dei clienti. Ieri erano pari, me lo ricordo. Mi ricordo il numero e non le facce.`), fabbro: uno('mina', `fabbro n| La forgia si accende prima che io la tocchi. E papà dice sempre «dopo». Digli che «dopo» mi va bene. Purché sia un dopo.`), bimbo: uno('pico', `bimbo n| Ho visto un bambino uguale a me, nella cascata. Mi ha fatto la linguaccia. Gliel'ho fatta prima io, però.`),
+    oste: uno('oste', `oste n| Ho contato i boccali. Sono più dei clienti. Ieri erano pari, me lo ricordo. Mi ricordo il numero e non le facce.`), fabbro: uno('mina', `fabbro n| La forgia si accende prima che io la tocchi. E Goran dice sempre «dopo». Digli che «dopo» mi va bene. Purché sia un dopo.`), bimbo: uno('pico', `bimbo n| Ho visto un bambino uguale a me, nella cascata. Mi ha fatto la linguaccia. Gliel'ho fatta prima io, però.`),
   },
   bianca: {
     gualtiero: uno('gual', `gualtiero r| ...e allora l'orso dice: io? Io sono qui solo per il miele!...`, `gualtiero n| ...bevi, bevi, collega. In questa volta offro io. In quella dopo offri tu...`),

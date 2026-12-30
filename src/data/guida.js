@@ -72,7 +72,7 @@ export const GUIDA = {
   'Scendi nel cuore del Telaio': ['telaio', 16.5, 16],
 };
 // Qui la scelta è di chi gioca, o non c'è un posto da raggiungere
-export const LIBERI = ['Hai tre candele di tempo: parla con i compagni, poi vai da Holt per il voto', 'Accampatevi al margine della foresta: domani si combatte', 'Il capitolo 3 è in arrivo. Intanto la Rocca è tua'];
+export const LIBERI = ['Hai tre candele di tempo: parla con i compagni, poi vai da Holt per il voto', 'Accampatevi al margine della foresta: domani si combatte', 'Riposati alla Rocca. L\'inverno è vicino'];
 // La Malanotte: dove si può salire a bordo e scendere, e da quale fatto in poi
 export const SCALI = { rocca: 'dragan', vostrad: 'volo', altariva: 'trono', specchi: 'piano3', lume: 'cap4', bivio: 'vera', vetraia: 'voci', ponteB: 'cap5' };
 // Passaggi che non sono uscite della mappa: [da, a, x e y (o id della cosa da toccare), da quale fatto]
