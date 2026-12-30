@@ -790,3 +790,10 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Obiettivi nuovi in due scontri: uno nel capitolo 1 (proteggere), uno nel 5 (resistere).
 - Misure sulla stessa partita, 60 prove a scontro, a Normale e a Difficile: scontri comuni del capitolo 5 vinti dal 95 al 100% a Normale e dal 75 al 100% a Difficile; capi dei capitoli 4 e 5 dal 78 al 100% e dal 37 al 63%.
 - Limiti: le musiche sono controllate per durata, volume e accordi, ma nessuno le ha ancora ascoltate; gli scontri li gioca il computer, non una persona.
+
+## 0.154.0: ritratti vivi
+
+- Nei dialoghi il ritratto respira, e 74 volti battono le ciglia con qualunque espressione, tranne a occhi già chiusi o sgranati. Nessuna immagine nuova. Voce nelle Opzioni; parte spento solo per chi ha chiesto al telefono meno movimento.
+- In orizzontale le prime lettere della battuta non finiscono più sotto il ritratto.
+- Nuova prova `test/vivi.cjs` su tre misure di schermo. Guardati a occhio tutti e 74 i volti, con ogni espressione.
+- Limiti: non provato su un telefono vero.

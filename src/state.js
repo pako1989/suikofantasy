@@ -82,6 +82,8 @@ function leggiOpts() { try { const o = JSON.parse(store.get(KEY('opzioni')) || '
 export const opts = Object.assign({ mus: .7, sfx: .8, txt: 1, shake: 1, q: 3, anim: 1, g3: 1, ritratti: 1, figure: 0, quadri: 1, film: 1, avanti: 0, parole: 1, ripasso: 1, vel: 1, passo: 1, intenti: 1, vicina: 0 }, leggiOpts());
 // Lampi: chi aveva già spento le scosse li ha ridotti, come prima
 opts.lampi ??= opts.shake ? 1 : .3;
+// Ritratti che respirano e battono le ciglia: spenti da subito solo per chi ha chiesto al telefono meno movimento
+opts.vivi ??= globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 0 : 1;
 // Difficoltà scelta per questa partita: moltiplica i PV dei nemici e i danni che fanno. I salvataggi precedenti valgono Normale.
 // Con il crescere del gruppo (salita: 0 fino al livello 5, 1 al 18, 1,5 dal 24) i nemici diventano anche più forti (forte), più svelti (vel) e i capi ancora di più (capi). gd: tacche di guardia in più.
 // presto: a Difficile, forza in più per gli scontri comuni della storia principale finché la salita è bassa (tutta fino al livello 5, niente dal 12). I capi e gli scontri con un obiettivo hanno già la loro misura.

@@ -47,6 +47,7 @@ Consigliate all'autore, in quest'ordine; si parte dopo la storia breve in corso,
 
 ## Fatto
 
+- 0.154.0: ritratti che respirano e battono le ciglia, con la voce nelle Opzioni (approvati dall'autore).
 - 0.153.0: quattordici musiche nuove al posto di quelle che si ripetevano; scontri del capitolo 5 più impegnativi, picchi del 4 ammorbiditi, due obiettivi nuovi.
 - 0.152.0: «Altre storie» a gruppi, con le copertine e «Da dove comincio?».
 - 0.145.0: profili, per ricominciare da capo senza toccare le partite di prima (chiesto dall'autore).
