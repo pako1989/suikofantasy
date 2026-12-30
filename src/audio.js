@@ -1,7 +1,9 @@
 // Musica registrata, effetti e "voci" dei dialoghi. I brani sono file pronti (audio/*.mp3, creati da tools/musica.cjs):
 // il telefono li riproduce soltanto, quindi il suono non si spezza quando il gioco lavora.
-import { TRACKS } from './data/music.js';
-import { opts } from './state.js';
+import { TRACKS, CAMBI } from './data/music.js';
+import { S, opts } from './state.js';
+// Il brano che si sente davvero nella storia in corso (CAMBI in data/music.js)
+export const suo = id => CAMBI[S.storia]?.[id] || id;
 import { RACCONTO, nodo } from './suoni.js';
 import { ac, enter, reverb, speaker, osc, pluck, hiss, kick, snare, tom, I } from './synth.js';
 const bus = {}, LEAD = .1, KEEP = 5; let cur = null, wanted = null, src = null, ask = 0; const ready = new Map(), jobs = new Map();
@@ -9,7 +11,7 @@ const length = id => { const t = TRACKS[id]; return t.ch.split(' ').length * (t.
 async function bytes(id) { const m = globalThis.BRANI?.[id]; if (m) return Uint8Array.from(atob(m), x => x.charCodeAt(0)).buffer; const r = await fetch(`audio/${id}.mp3`); if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }
 function load(id) {
   if (ready.has(id)) { const v = ready.get(id); ready.delete(id); ready.set(id, v); return Promise.resolve(v); } if (jobs.has(id)) return jobs.get(id);
-  const j = bytes(id).then(b => new Promise((ok, no) => ac.decodeAudioData(b, ok, no))).then(b => { ready.set(id, b); for (const k of [...ready.keys()]) { if (ready.size <= KEEP) break; if (![cur, id, 'battaglia', 'vittoria'].includes(k)) ready.delete(k); } return b; }, e => { console.warn('musica', id, e); }).finally(() => jobs.delete(id)); jobs.set(id, j); return j;
+  const j = bytes(id).then(b => new Promise((ok, no) => ac.decodeAudioData(b, ok, no))).then(b => { ready.set(id, b); for (const k of [...ready.keys()]) { if (ready.size <= KEEP) break; if (![cur, id, suo('battaglia'), 'vittoria'].includes(k)) ready.delete(k); } return b; }, e => { console.warn('musica', id, e); }).finally(() => jobs.delete(id)); jobs.set(id, j); return j;
 }
 export const Audio = {
   get ctx() { return ac; },
@@ -20,13 +22,13 @@ export const Audio = {
   },
   vol() { if (!bus.mus) return; bus.mus.gain.value = opts.mus ** 2 * 1.25; bus.sfx.gain.value = opts.sfx ** 2 * .9; },
   piano(k) { if (bus.mus) bus.mus.gain.setTargetAtTime(opts.mus ** 2 * 1.25 * (k ? .22 : 1), ac.currentTime, .15); }, // abbassa la musica quando c'è da ascoltare altro
-  async music(id, fade = .7) {
+  async music(id, fade = .7) { id = suo(id);
     if (!ac) { wanted = id; return; } if (!TRACKS[id]) id = null; if (cur === id) return; const me = ++ask; cur = id; if (src) { const { n, g } = src, t = ac.currentTime; src = null; g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(0, t, fade / 3); n.stop(t + fade * 2); }
     if (!id) return; const b = await load(id); if (me !== ask) return; if (!b) { cur = null; return; } const n = ac.createBufferSource(), g = ac.createGain(), t = ac.currentTime + .01, once = TRACKS[id].once; n.buffer = b; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + .02); n.connect(g).connect(bus.mus);
-    if (!once) { n.loop = true; n.loopStart = LEAD; n.loopEnd = LEAD + length(id); } n.start(t, once ? 0 : LEAD); src = { n, g }; if (id !== 'titolo') { load('battaglia'); load('vittoria'); }
+    if (!once) { n.loop = true; n.loopStart = LEAD; n.loopEnd = LEAD + length(id); } n.start(t, once ? 0 : LEAD); src = { n, g }; if (id !== 'titolo') { load(suo('battaglia')); load('vittoria'); }
   },
   get current() { return cur || wanted; },
-  get sveglia() { return ac?.state === 'running'; }, prepara(id) { return ac ? load(id) : Promise.resolve(); },
+  get sveglia() { return ac?.state === 'running'; }, prepara(id) { return ac ? load(suo(id)) : Promise.resolve(); },
   voice(who) { if (!ac || opts.sfx < .02) return; let h = 0; for (const c of who || '') h = (h * 31 + c.charCodeAt(0)) % 97; const t = ac.currentTime, g = ac.createGain(); pluck(g, t, .05, .02, .006); g.connect(bus.sfx); osc(h % 2 ? 'triangle' : 'sine', 210 + h * 3.4 + Math.random() * 50, t, .12, g); },
   // Una nota fischiata: onda liscia, un filo di fiato e un leggero tremolio
   nota(f) { if (!ac) return; const t = ac.currentTime + .005, g = ac.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(.3, t + .04); g.gain.setTargetAtTime(.0001, t + .3, .07); g.connect(bus.sfx); const o = osc('sine', f, t, .7, g), v = ac.createOscillator(), q = ac.createGain(); o.frequency.setValueAtTime(f * .94, t); o.frequency.exponentialRampToValueAtTime(f, t + .06); v.frequency.value = 5.5; q.gain.value = f * .008; v.connect(q).connect(o.frequency); v.start(t); v.stop(t + .75); hiss(t, .1, .03, f * 2, bus.sfx, 'bandpass', 3); },
