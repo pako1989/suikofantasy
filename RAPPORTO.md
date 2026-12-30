@@ -783,7 +783,7 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Prove aggiornate: `altre`, `salvataggi`, `aperture`, `tappe`.
 - Limiti: niente prova su un telefono vero.
 
-## 0.154.0: musiche nuove e scontri
+## 0.153.0: musiche nuove e scontri
 
 - Quattordici brani nuovi (quattro per i capi, due per gli scontri, otto per i momenti di calma, tristezza e viaggio). Nelle storie a parte e nei seguiti prendono il posto di quelli che tornavano quasi ovunque: il brano dei capi passa da 45 storie e capitoli a 4, la ninna nanna da 50 a 16. La storia principale tiene i suoi temi.
 - Capitolo 5: un nemico in più negli scontri comuni, forza un po' più alta alle tre soglie, uno scontro lungo accorciato e reso più teso. Capitolo 4: due capi e uno scontro comune un po' più deboli.

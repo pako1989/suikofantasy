@@ -13,7 +13,7 @@ Indicazione dell'autore del 28 dicembre 2026: migliorare quello che c'è. Niente
 3. **Primi minuti, menu e scontri** sul telefono.
 4. **Fluidità**.
 5. **Orientarsi fra le storie**: fatto nella 0.152.0.
-6. Approvati dall'autore il 30 dicembre 2026, una versione per volta: musiche nuove e scontri comuni meno scontati (fatto, 0.154.0). **Non** vuole la copia di sicurezza, la pagina «Prova sul telefono» né l'avvio più leggero (scarica il gioco completo), e i capi facoltativi non per ora.
+6. Approvati dall'autore il 30 dicembre 2026, una versione per volta: musiche nuove e scontri comuni meno scontati (fatto, 0.153.0). **Non** vuole la copia di sicurezza, la pagina «Prova sul telefono» né l'avvio più leggero (scarica il gioco completo), e i capi facoltativi non per ora.
 
 Per i punti chiesti dall'autore si prende spunto dai JRPG più noti (incarichi in bacheca, voci del diario da completare, scontri con obiettivi), adattando le idee al gioco senza copiarle.
 
@@ -47,7 +47,7 @@ Consigliate all'autore, in quest'ordine; si parte dopo la storia breve in corso,
 
 ## Fatto
 
-- 0.154.0: quattordici musiche nuove al posto di quelle che si ripetevano; scontri del capitolo 5 più impegnativi, picchi del 4 ammorbiditi, due obiettivi nuovi.
+- 0.153.0: quattordici musiche nuove al posto di quelle che si ripetevano; scontri del capitolo 5 più impegnativi, picchi del 4 ammorbiditi, due obiettivi nuovi.
 - 0.152.0: «Altre storie» a gruppi, con le copertine e «Da dove comincio?».
 - 0.145.0: profili, per ricominciare da capo senza toccare le partite di prima (chiesto dall'autore).
 - 0.142.0: campi grandi, acqua che sale, nemici che si aiutano e colpi in due usati anche in scontri che c'erano già.
