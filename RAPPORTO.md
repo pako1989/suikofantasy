@@ -775,3 +775,10 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Tolto dagli obiettivi un avviso rimasto dallo sviluppo, e il genere da sette descrizioni di «Altre storie».
 - Trama, finali, scelte, scontri e salvataggi non cambiano.
 - Limiti: le altre storie sono da leggere per intero; l'autore, giocandole, ne ha trovate alcune pesanti e non sempre chiare.
+
+## 0.152.0: «Altre storie» in ordine
+
+- Copertine divise in gruppi, scheda che si apre toccando, storie in corso in cima, storie chiuse in un riquadro solo. L'elenco iniziale passa da circa undici schermate a meno di quattro.
+- «Da dove comincio?» propone prima la storia lasciata a metà, poi la prossima di un ordine consigliato.
+- Prove aggiornate: `altre`, `salvataggi`, `aperture`, `tappe`.
+- Limiti: niente prova su un telefono vero.
