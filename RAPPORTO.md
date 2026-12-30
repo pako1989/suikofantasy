@@ -767,3 +767,10 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Letti per intero i testi di capitoli, finali, conversazioni, incarichi, case, libri, lettere, bacheca, scene riviste e Diario. Corrette diciassette frasi: chi parla poco chiaro, soggetti che mancavano, tre cognomi diversi da quelli del Diario, una riga del riassunto che diceva una cosa non successa.
 - Trama, finali, scelte e salvataggi non cambiano.
 - Limiti: è una lettura dei testi, non una partita vista in ogni scena.
+
+## 0.152.0: «Altre storie» in ordine
+
+- Copertine divise in gruppi, scheda che si apre toccando, storie in corso in cima, storie chiuse in un riquadro solo. L'elenco iniziale passa da circa undici schermate a meno di quattro.
+- «Da dove comincio?» propone prima la storia lasciata a metà, poi la prossima di un ordine consigliato.
+- Prove aggiornate: `altre`, `salvataggi`, `aperture`, `tappe`.
+- Limiti: niente prova su un telefono vero.

@@ -12,7 +12,8 @@ Indicazione dell'autore del 28 dicembre 2026: migliorare quello che c'è. Niente
 - **Rivedere i finali** (approvato dall'autore il 29 dicembre 2026, una versione per volta): segnalibri (fatto, 0.146.0); saltare le battute già lette (fatto, 0.147.0); saltare a scelta gli scontri già vinti rigiocando (fatto, 0.148.0).
 3. **Primi minuti, menu e scontri** sul telefono.
 4. **Fluidità**.
-5. **Orientarsi fra le storie**: «Altre storie» a gruppi, le serie a capitoli insieme, quelle chiuse in una riga, «Da dove comincio?». Interessa all'autore, da confermare con lui.
+5. **Orientarsi fra le storie**: fatto nella 0.152.0.
+6. Approvati dall'autore il 30 dicembre 2026, una versione per volta: musiche nuove al posto di quelle che si ripetono troppo; scontri comuni meno scontati, soprattutto nel capitolo 5, e due picchi del capitolo 4 ammorbiditi; storie a parte caricate solo quando servono e una pagina «Prova sul telefono». **Non** vuole la copia di sicurezza, e i capi facoltativi non per ora.
 
 Per i punti chiesti dall'autore si prende spunto dai JRPG più noti (incarichi in bacheca, voci del diario da completare, scontri con obiettivi), adattando le idee al gioco senza copiarle.
 
@@ -46,6 +47,7 @@ Consigliate all'autore, in quest'ordine; si parte dopo la storia breve in corso,
 
 ## Fatto
 
+- 0.152.0: «Altre storie» a gruppi, con le copertine e «Da dove comincio?».
 - 0.145.0: profili, per ricominciare da capo senza toccare le partite di prima (chiesto dall'autore).
 - 0.142.0: campi grandi, acqua che sale, nemici che si aiutano e colpi in due usati anche in scontri che c'erano già.
 - 0.144.0: Spade di legno, storia nuova d'avventura con cinque battaglie su campo largo, senza giochi nuovi. Volti e apertura dell'autore.
