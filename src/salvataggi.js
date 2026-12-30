@@ -1,6 +1,6 @@
 // Le schermate dei salvataggi e delle storie: Carica partita e Altre storie nel titolo, Salva nel menu di gioco. Qui niente trama.
 import { S, peek, save, elimina, copia, alSicuro, capitolo, chiave, VERSION, POSTI, DEL_GIOCO, CAPITOLI, MAX_PROFILI, profili, profiloAttivo, usaProfilo, nuovoProfilo, rinominaProfilo, eliminaProfilo, nelProfilo } from './state.js';
-import { STORIE, storia, finita, finiVisti, riuscita, primaDi } from './data/storie.js';
+import { STORIE, storia, finita, finiVisti, riuscita, primaDi, gruppo, GRUPPI, PERCORSO } from './data/storie.js';
 import { tappe, riparti } from './tappe.js';
 import { ILLUSTRAZIONI } from './data/illustrazioni.js';
 import { CHARS } from './data/chars.js';
@@ -114,15 +114,22 @@ export function altreStorie(main, o) {
   const punto = s => !finita(s.id) ? 0 : (s.fini ? finiVisti(s.id).every(Boolean) : s.impresa ? riuscita(s.id) : true) ? 2 : 1, P = STORIE.map(punto), quante = n => P.filter(q => q >= n).length;
   if (quante(1)) el('p', 'full conto', `<b class="fin">✓ Concluse ${quante(1)} su ${STORIE.length}</b><b class="tot">★ Complete ${quante(2)}</b>`, main);
   const filtri = el('div', 'schede full', '', main), L = [], sorte = el('div', 'row full', '', main);
-  for (const s of STORIE) {
-    const si = s.aperta(), u = si && ultimo(s.id), pu = si ? punto(s) : 0, c = el('div', 'win salva storia' + (si ? ['', ' finita', ' completa'][pu] : ' chiusa'), `<div class="testa">${si ? `<figure><img alt="" loading="lazy" src="${ILLUSTRAZIONI['a_' + s.id] ? `quadri/c_${s.id}.webp` : portraitURL(s.eroe, 'n')}">${pu ? `<figcaption>${pu === 2 ? '★ Completa' : '✓ Conclusa'}</figcaption>` : ''}</figure>` : ''}<div><header><h3>${esc(s.nome)}</h3><small>${!si ? 'Chiusa' : u ? 'In corso' : pu ? '' : 'Nuova'}</small></header><p>${si ? esc(s.d) : s.chiusa || 'Racconta cose che il gioco vuole dirti per primo. Si apre da sola quando arrivi a un finale, uno qualsiasi.'}</p></div></div>`, main); L.push([c, u ? 'corso' : si && !pu ? 'nuova' : '', ['', 'manca', 'tutta'][pu]]); if (!si) continue; const pr = !u && !pu && primaDi(s); if (pr) el('p', 'prima', `Meglio dopo «${esc(pr.nome)}»`, c);
+  // Prima quelle in corso, poi un gruppo dopo l'altro. Di ogni storia si vede la copertina; toccandola si apre la sua scheda, una alla volta. Quelle chiuse stanno insieme, con la condizione per aprirle
+  const sez = Object.fromEntries([['corso', 'In corso'], ...GRUPPI].map(([k, n]) => { const c = el('section', 'full gruppo', `<h4>${n}</h4>`, main); return [k, { c, g: el('div', 'griglia', '', c), no: {} }]; }));
+  const apri = c => { for (const q of L) { const si = q.c === c; q.c.classList.toggle('aperta', si); q.b.setAttribute('aria-expanded', si); if (!si) q.c.classList.remove('scelta'); } };
+  for (const [i, s] of STORIE.entries()) {
+    const g = sez[gruppo(s)]; if (!s.aperta()) { (g.no[s.chiusa || 'Raccontano cose che il gioco vuole dirti per primo. Si aprono da sole quando arrivi a un finale, uno qualsiasi.'] ||= []).push(s.nome); continue; }
+    const u = ultimo(s.id), pu = P[i], segno = pu ? ['', '✓ Conclusa', '★ Completa'][pu] : u ? '▸ In corso' : '', c = el('div', 'win salva storia' + ['', ' finita', ' completa'][pu], `<button class="apri" aria-expanded="false" aria-label="${esc(s.nome)}${segno ? ', ' + segno.slice(2) : ''}"></button><div class="testa"><figure><img alt="" loading="lazy" src="${ILLUSTRAZIONI['a_' + s.id] ? `quadri/c_${s.id}.webp` : portraitURL(s.eroe, 'n')}">${segno ? `<figcaption>${segno}</figcaption>` : ''}</figure><div><header><h3>${esc(s.nome)}</h3><small>${u ? 'In corso' : pu ? '' : 'Nuova'}</small></header><p>${esc(s.d)}</p></div></div>`, (u ? sez.corso : g).g), b = c.querySelector('.apri');
+    c.dataset.id = s.id; b.onclick = () => { Audio.sfx('ok'); const era = c.classList.contains('aperta'); apri(era ? null : c); if (!era) c.scrollIntoView({ block: 'nearest' }); }; L.push({ c, b, i, s, u, t: [u ? 'corso' : pu ? '' : 'nuova', ['', 'manca', 'tutta'][pu]] });
+    const pr = !u && !pu && primaDi(s); if (pr) el('p', 'prima', `Meglio dopo «${esc(pr.nome)}»`, c);
     if (finita(s.id)) fini(s, c); if (u) el('p', 'ob', `${esc(dove(u.d))} · ${ore(u.d.time)}${u.d.obj ? '<br>' + esc(u.d.obj) : ''}`, c); tasti(s, c, o);
   }
-  // Chi non sa che cosa giocare: ne propone una fra quelle in vista, prima le mai finite, mai due volte la stessa di fila
-  let detta = null; tasto('Scegli tu per me', () => {
-    const V = L.map(([c], i) => [c, i]).filter(([c, i]) => !c.hidden && STORIE[i].aperta() && c !== detta), N = V.filter(([, i]) => !P[i] && !primaDi(STORIE[i])), Q = N.length ? N : V; if (!Q.length) return ui.toast('Qui non ce ne sono altre');
-    detta?.classList.remove('scelta'); detta = Q[Math.floor(Math.random() * Q.length)][0]; detta.classList.add('scelta'); detta.scrollIntoView({ block: 'center' }); detta.querySelector('.row .btn')?.focus({ preventScroll: true });
-  }, sorte);
-  const mostra = k => { for (const [c, ...q] of L) c.hidden = !!k && !q.includes(k); main.scrollTop = 0; }, V = [['Tutte', ''], ...[['In corso', 'corso'], ['Da scoprire', 'nuova'], ['Da completare', 'manca'], ['Complete', 'tutta']].filter(([, k]) => L.some(q => q.includes(k)) && L.some(q => !q.includes(k)))];
-  const T = V.map(([n, k]) => { const b = el('button', k ? '' : 'on', n, filtri); b.setAttribute('aria-pressed', !k); b.onclick = () => { Audio.sfx('ok'); T.forEach(q => { q.classList.toggle('on', q === b); q.setAttribute('aria-pressed', q === b); }); mostra(k); }; return b; });
+  for (const q of Object.values(sez)) for (const [t, N] of Object.entries(q.no)) el('div', 'win chiuse', `<b>${N.length > 1 ? N.length + ' storie chiuse, per ora' : 'Una storia chiusa, per ora'}</b><p>${esc(t)}</p><small>${N.map(esc).join(' · ')}</small>`, q.c);
+  const proponi = (q, t) => { if (!q) return ui.toast('Qui non ce ne sono altre'); apri(q.c); q.c.classList.add('scelta'); q.c.scrollIntoView({ block: 'center' }); q.c.querySelector('.row .btn')?.focus({ preventScroll: true }); if (t) ui.toast(t); };
+  // «Da dove comincio?»: quella lasciata a metà per ultima, altrimenti la prossima del percorso consigliato. «Scegli tu per me»: una a caso fra quelle in vista, prima le mai finite, mai due volte la stessa di fila
+  tasto('Da dove comincio?', () => { mostra(''); const m = L.filter(q => q.u).sort((a, b) => (b.u.d.when || 0) - (a.u.d.when || 0))[0], q = m || PERCORSO.map(k => L.find(q => q.s.id === k)).find(q => q && !P[q.i]); if (q) proponi(q, m ? 'Prima finirei questa: l\'hai lasciata a metà.' : quante(1) ? 'La prossima che ti consiglio è questa.' : 'Comincerei da questa.'); else ui.toast('Le hai finite tutte. Restano i finali che non hai visto.'); }, sorte, 'pri');
+  let detta = null; tasto('Scegli tu per me', () => { const V = L.filter(q => !q.c.hidden && q !== detta), N = V.filter(q => !P[q.i] && !primaDi(q.s)), Q = N.length ? N : V; if (Q.length) detta = Q[Math.floor(Math.random() * Q.length)]; proponi(Q.length ? detta : null); }, sorte);
+  const V = [['Tutte', ''], ...[['In corso', 'corso'], ['Da scoprire', 'nuova'], ['Da completare', 'manca'], ['Complete', 'tutta']].filter(([, k]) => L.some(q => q.t.includes(k)) && L.some(q => !q.t.includes(k)))];
+  const T = V.map(([n, k]) => { const b = el('button', '', n, filtri); b.onclick = () => { Audio.sfx('ok'); mostra(k); }; return [b, k]; });
+  function mostra(k) { for (const q of L) q.c.hidden = !!k && !q.t.includes(k); for (const q of Object.values(sez)) { for (const w of q.c.querySelectorAll('.chiuse')) w.hidden = !!k; q.c.hidden = ![...q.c.querySelectorAll('.storia, .chiuse')].some(w => !w.hidden); } for (const [b, z] of T) { b.classList.toggle('on', z === k); b.setAttribute('aria-pressed', z === k); } main.scrollTop = 0; } mostra('');
 }
