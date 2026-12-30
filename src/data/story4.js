@@ -212,7 +212,8 @@ async function pozzo(C) {
     goran c| È mia anche quella. E quella. Sono tutte mie.
     latta t| MARTELLI: NOVANTANOVE.`);
   C.music('memoria'); await D(C, `| Nessuno parla per un pezzo. È Vera a cominciare, e lo fa sottovoce, come si parla a chi cammina su un cornicione.
-    vera n| Ipotesi. C'è una guerra. Finisce male. Suona una campana. Il mondo viene... riavvolto. Come un filo. E si ricomincia: stesso ponte, stessa locanda, stessa macchia di vino. Ma quelli che sono morti restano sotto. In uno strato.
+    vera n| Ipotesi. C'è una guerra. Finisce male. Suona una campana. Il mondo viene... riavvolto. Come un filo.
+    vera n| E si ricomincia: stesso ponte, stessa locanda, stessa macchia di vino. Ma quelli che sono morti restano sotto. In uno strato.
     vera n| E noi, sopra, troviamo delle belle pietre calde. E ci facciamo la guerra.
     nives c| Quante volte?
     ione t| Novantanove.
@@ -257,7 +258,7 @@ const PRO = { goran: 'usa', ottavia: 'usa', fosco: 'usa', runa: 'spegni', saya: 
 const SENTI = {
   goran: `goran n| Se spegni la forgia, le porte restano come sono. Una è storta. Se arrivano, entrano da quella.\ngoran t| Non mi piace. Ma i morti li ho già sulla schiena. I vivi li ho davanti.\naren n| Se decido il contrario?\ngoran n| Allora me lo avrai chiesto guardandomi. Non lo fa mai nessuno.`,
   ottavia: `ottavia n| Sedici giorni. Quaranta bambini con la tosse. Non sto dicendo che è giusto. Sto dicendo che il conto lo pagherebbero loro.\nottavia c| Mi odio mentre lo dico. Ti prego di notarlo.\naren n| L'ho notato.\nottavia t| ...Bene. Di solito a questo punto la gente se n'è già andata.`,
-  fosco: `fosco n| Ho cucinato per il signor Imperatore su una stufa a ecolite. Ventidue anni. Ogni mattina mi sembrava che canticchiasse.\nfosco t| Io dico di tenerla accesa, giovane Aren. Ma di dirle buongiorno. È poco. È quello che so fare.\naren n| Non è poco.`,
+  fosco: `fosco n| Nelle cucine dell'Imperatore c'era una stufa a ecolite. Ci ho lavorato ventidue anni, non sempre da cuoco. Ogni mattina mi sembrava che canticchiasse.\nfosco t| Io dico di tenerla accesa, giovane Aren. Ma di dirle buongiorno. È poco. È quello che so fare.\naren n| Non è poco.`,
   runa: `runa n| Il branco non mangia i suoi morti. Neanche d'inverno. Neanche quando è l'unica cosa che c'è.\nruna t| Grigio ha fame, a volte. Però non lo fa.\naren n| E se qualcuno, qui, non regge il freddo?\nruna n| Allora si dorme più vicini. Il pelo serve a quello.`,
   saya: `saya n| Ho chiesto scusa a molte persone prima di colpirle. A una lampada, mai.\nsaya t| Ieri notte ho provato. Mi sono sentita meglio. Poi la lampada si è spenta, e mi sono sentita peggio.\naren n| Lei cosa farebbe?\nsaya n| Avrei freddo. È una cosa che so fare.`,
   milo: `milo d| Se Mela si fosse accesa sei al giorno per scaldare una zuppa... tu la zuppa la mangiavi?\nmela n| Milo. Così non è giusto.\nmilo t| Lo so che non è giusto. È per questo che lo dico.\n| Aren non ha una risposta. Milo si aspettava una bugia, e per un attimo sembra più calmo.`,
@@ -347,8 +348,9 @@ async function corvo(C) {
     | In lontananza un rumore strano. Migliaia di uomini che dicono, tutti insieme, la stessa parolaccia in due lingue.
     corvo n| Ecco. Le mappe sono sbagliate.
     aren s| ...Cosa?
-    corvo n| La strada segnata porta dritta nella palude. Tutte e due le strade. I carri sono dentro fino all'asse. Per tirarli fuori ci metteranno un giorno. Prima litigheranno su chi è rimasto bloccato per primo. Diciamo un giorno e mezzo.`);
-  await G(C, `ottavia s| Un momento. Undici anni di rapporti del Corvo. Io li ho letti. La battaglia di Guado Secco: due eserciti arrivati in due guadi diversi. L'assedio di Torre Lana: la torre era vuota. Colle Ferro, i rifornimenti finiti a...
+    corvo n| La strada segnata porta dritta nella palude. Tutte e due le strade. I carri sono dentro fino all'asse.
+    corvo n| Per tirarli fuori ci metteranno un giorno. Prima litigheranno su chi è rimasto bloccato per primo. Diciamo un giorno e mezzo.`);
+  await G(C, `ottavia s| Un momento. Undici anni di rapporti del Corvo. Io li ho letti. La battaglia di Guado Secco: due eserciti arrivati in due guadi diversi. L'assedio di Torre Lana: la torre era vuota. Pietra Bassa, i rifornimenti finiti a...
     ottavia s| ...Tu non hai mai venduto un segreto. Tu hai fatto perdere la strada a tutti.
     corvo n| Undici battaglie. Ne ho mancate due. Quelle due le so a memoria.
     zaira s| E ti facevi pagare?
@@ -385,8 +387,8 @@ const VEGLIE = {
   corvo: ['Corvo, sul suo ramo', `corvo n| Guado Secco. Trecento uomini per parte. Arrivano a due guadi diversi, si aspettano tre ore, tornano a casa. In taverna mi hanno chiamato incapace. È stata la sera più bella della mia vita.
     aren n| E le due che hai mancato?
     | Il becco si volta verso il fuoco.
-    corvo t| Una è Colle Ferro. Avevo un raffreddore. Un raffreddore, Solvane. Mi sono addormentato.
-    corvo t| L'altra è Ponteluce. Avevo saputo tutto, tre giorni prima. Ho mandato una mappa sbagliata alla Compagnia nera. Loro hanno seguito quella giusta. Qualcuno la conosceva già a memoria, la strada.
+    corvo t| Una è Colle Ferro. La seconda, non quella dei libri. Avevo un raffreddore. Un raffreddore, Solvane. Mi sono addormentato.
+    corvo t| L'altra è Ponteluce. Avevo saputo tutto, tre giorni prima. Ho mandato una mappa sbagliata alla Compagnia. Loro hanno seguito quella giusta. Qualcuno la conosceva già a memoria, la strada.
     aren c| Ilaria.
     corvo n| Non sbagliava una svolta. Come chi l'ha già fatta. Allora non capivo. Adesso, dopo quel pozzo, sì.`],
   milo: ['Milo e Mela, che giocano con le ombre', `| Alla luce del fuoco Mela fa un coniglio con le mani. Sul telo della tenda, per la prima volta, il coniglio c'è.
@@ -504,6 +506,7 @@ async function figlia(C) {
     ilaria t| Io sono nata dopo il punto in cui ricomincia. Non avevo un posto dove tornare. Sono rimasta in piedi in mezzo alla neve, con una sciarpa troppo lunga.
     ilaria t| Ho camminato fino a un forte. Dopo un po' ho capito che eravate vivi, da qualche parte. Più giovani di me. E che non mi conoscevate.`);
   await D(C, `ilaria t| La prima volta te l'ho detto. Mi hai creduto. Sei morto per proteggermi. La seconda pure. La terza ho pensato: se mi odia, forse mi lascia fare.
+    aren s| Non sei cambiata di un giorno, da quando avevo quattro anni. Pensavo di ricordare male.
     ilaria c| Ti ho trovato orfano in tutti i mondi. E in tutti ti ho dato un letto, una spada e quella sciarpa, e ti ho detto di guardare dove metti il piede sinistro. È una cosa molto stupida, insegnare a camminare a proprio padre.
     | Brando si volta dall'altra parte. Oreste si toglie l'elmo. Dragan non ha nemmeno una bugia.
     ilaria t| Adesso lo sai. E adesso, come sempre, farai qualcosa di gentile. E io ti perderò.`);
@@ -546,7 +549,8 @@ async function coro(C) {
     ilaria t| Nives Kosel. Medico. Teo Quill. Inventore. Lina. Tommaso Venn. Agata Venn. Il vecchio Piero della chiusa.
     | Lei ne sa più di tutti. Li dice da sempre, ogni sera. Questa volta qualcuno risponde.`); await C.filmato('nomi'); C.music('ninna');
   await D(C, `| Le schegge si accendono, una per ogni nome. Salgono. Dalla radura, poi dalla foresta intera, poi oltre gli alberi.
-    | Sul campo di battaglia quattromila uomini guardano in su. Un vecchio lanciere comincia: dice il nome di suo fratello. Una balestriera dice quello di sua madre. Poi non si distingue più chi parla da una parte e chi dall'altra.
+    | Sul campo di battaglia quattromila uomini guardano in su. Un vecchio lanciere comincia: dice il nome di suo fratello.
+    | Una balestriera dice quello di sua madre. Poi non si distingue più chi parla da una parte e chi dall'altra.
     leandro r| ...Oreste! Il cavallo! Ti ho legato il cavallo al pero!...
     oreste f| ...Bugiardo.
     oreste t| Buon viaggio, amico mio.
@@ -556,7 +560,7 @@ async function coro(C) {
 // ---------------------------------------------------------------- 13. Il primo giorno di primavera
 async function finale4(C) {
   await palco(C, 'finale4'); C.heal(); C.music('legame'); await C.fade(0, 1200);
-  await G(C, `| Alla Rocca, Lina colora l'ultimo quadratino. Ha il vestito giallo.
+  await G(C, `| Alla Rocca, Lina colora l'ultimo quadratino. Ha il vestito giallo.${F('aperta') ? '\n    | Le tende dei profughi non ci sono più. Con il disgelo sono tornati a casa, un carro alla volta. Alla Rocca sono di nuovo in cinquantatré.' : ''}
     bimba n| È primavera. C'è la pace?
     | Holt guarda Ottavia. Ottavia guarda la lettera che ha in mano. È arrivata all'alba. Due sigilli, uno rosso e uno verde.
     ottavia c| Sarn e Livia hanno rotto la tregua. Insieme, almeno in questo. Senza la foresta hanno tutti e due troppo poco, e tutti e due hanno contato quanto ha l'altro.
@@ -578,7 +582,8 @@ async function finale4(C) {
     | Non da lontano, come le altre volte. Da sotto. Dal pavimento, dalle pareti, dai denti.
     ilaria s| No. È presto. Mancano anni. Non può suonare adesso!
     latta a| ORIGINE DEL SUONO: LA MARCA. TUTTA.
-    | Sulla mano di Aren il segno si accende così forte che si vedono le ossa. Le novantanove righe della stele si accendono insieme. E sotto l'acqua, sotto la roccia, qualcosa di immenso comincia a girare, come una ruota che si ricorda di essere una ruota.
+    | Sulla mano di Aren il segno si accende così forte che si vedono le ossa. Le novantanove righe della stele si accendono insieme.
+    | E sotto l'acqua, sotto la roccia, qualcosa di immenso comincia a girare, come una ruota che si ricorda di essere una ruota.
     telaio c| ............
     | Ione è in piedi, immobile. Ha la testa inclinata, come chi sente chiamare da un'altra stanza.
     aren d| Ione? Ione, cosa dice?

@@ -767,3 +767,11 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Letti per intero i testi di capitoli, finali, conversazioni, incarichi, case, libri, lettere, bacheca, scene riviste e Diario. Corrette diciassette frasi: chi parla poco chiaro, soggetti che mancavano, tre cognomi diversi da quelli del Diario, una riga del riassunto che diceva una cosa non successa.
 - Trama, finali, scelte e salvataggi non cambiano.
 - Limiti: è una lettura dei testi, non una partita vista in ogni scena.
+
+## 0.150.0: continuità della storia principale
+
+- Corretti nove punti in cui due capitoli raccontavano lo stesso fatto in modo diverso, sette passaggi poco chiari e dieci battute troppo lunghe, ora divise in due. Uniformati «ecolite» (femminile) e «sé stesso».
+- Una scena del capitolo 5 ora tiene conto di una scelta del capitolo 1, e una riga in più del capitolo 4 compare solo dopo una certa scelta del capitolo 2.
+- Tolto dagli obiettivi un avviso rimasto dallo sviluppo, e il genere da sette descrizioni di «Altre storie».
+- Trama, finali, scelte, scontri e salvataggi non cambiano.
+- Limiti: le altre storie sono da leggere per intero; l'autore, giocandole, ne ha trovate alcune pesanti e non sempre chiare.

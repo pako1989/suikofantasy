@@ -115,7 +115,7 @@ async function mattina(C) {
     nives n| E lei se ne accorge?
     giudiceX n| Un ricordo cambiato scricchiola. Ho un ottimo udito.
     @wait 300
-    giudiceX n| Il verbale però lo firmate voi. Io chiedo solo una cosa, da milleduecento anni: ditemi che cosa volete che resti scritto.`);
+    giudiceX n| Il verbale però lo firmate voi. Io chiedo solo una cosa, da duemila anni: ditemi che cosa volete che resti scritto.`);
   set('aula'); C.obj(meta());
 }
 
@@ -385,7 +385,7 @@ async function finale(C) {
     aren d| Allora lo si rifà. Dora sta dopo il numero, e c'è. L'altro me stesso è doppio, e c'è. Quello lì è il terzo, e ha i piedi gelati. Un numero che non conta chi ha i piedi gelati non mi serve.
     nives n| Io mi fido di una bilancia solo se sale e scende.
     @wait 500
-    giudiceX n| In milleduecento anni nessuno mi aveva mai chiesto un riconteggio.
+    giudiceX n| In duemila anni nessuno mi aveva mai chiesto un riconteggio.
     giudiceX n| Avrei detto di sì. Aspettavo.
     arenZ t| Se il numero cambia... non c'è più niente da togliere.`, `aren n| Mi dai quelle quattro cose?
     | Il terzo Aren esita. Poi le mette sul banco, in fila.
@@ -476,7 +476,7 @@ async function porticina(C, r) {
     @sfx knock
     | È vero. Tre colpetti. Non vengono da sopra. Vengono dal pilone del ponte, da una porticina di legno che nessuno ha mai saputo che ci fosse. È alta un metro.
     arenZ n| È qualcuno di basso.
-    giudiceX t| ...Quella porta è agli atti da milleduecento anni. «Una porta, chiusa.» Non c'è scritto altro.
+    giudiceX t| ...Quella porta è agli atti da duemila anni. «Una porta, chiusa.» Non c'è scritto altro.
     arenX2 n| E la chiave?
     | Il vecchio si sfila la catena dalla testa. Il cappello gli cade. Sotto è spettinato.
     giudiceX t| Me l'hanno data con il cappello. Ho chiesto che cosa aprisse. Mi hanno detto: «Speriamo niente».

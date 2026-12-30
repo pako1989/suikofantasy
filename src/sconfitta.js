@@ -11,7 +11,7 @@ export const conRiserve = () => S.party.length >= 4 && Object.keys(S.roster).len
 export function consiglio(b) {
   const c = b.core, vivi = c.units.filter(u => u.side && u.pv > 0), capo = vivi.find(u => u.boss) || vivi.sort((x, y) => y.maxPv - x.maxPv)[0], fuori = puoCambiare(b) && conRiserve() ? Object.keys(S.roster).filter(k => !S.party.includes(k) && CHARS[k]) : [];
   if (c.squadra().length && c.meta) return ''; if (!capo) return '';
-  if (TEME[capo.weak]) { const in_ = S.party.filter(k => conosce(k, capo.weak)), out = fuori.filter(k => conosce(k, capo.weak)), e = TEME[capo.weak]; if (in_.length) return `${capo.name} teme ${e}. Chi può servirsene: ${CHARS[in_[0]].name}.`; if (out.length) return `${capo.name} teme ${e}. Chi può servirsene: ${CHARS[out[0]].name}, che era a riposo.`; }
+  if (TEME[capo.weak]) { const in_ = S.party.filter(k => conosce(k, capo.weak)), out = fuori.filter(k => conosce(k, capo.weak)), e = TEME[capo.weak]; if (in_.length) return `${capo.name} teme ${e}. ${CHARS[in_[0]].name} può sfruttarlo.`; if (out.length) return `${capo.name} teme ${e}. ${CHARS[out[0]].name} può sfruttarlo, ma era a riposo.`; }
   if (!S.party.some(cura)) { const q = fuori.find(cura); if (q) return `Nessuno in squadra sa curare. ${CHARS[q].name} sì.`; }
   const poz = Object.keys(S.items).find(k => ITEMS[k]?.use === 'heal' && S.items[k] > 0); if (poz) return `Avevi ancora ${ITEMS[poz].name.toLowerCase()} nella borsa: usare un oggetto vale un turno.`;
   if (capo.gdMax) return 'Spezzare la guardia fa aspettare il nemico, e per un po\' subisce più danni.'; return '';

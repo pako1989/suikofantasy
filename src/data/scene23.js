@@ -66,7 +66,7 @@ const sulPosto = run => async C => { let tema = null; await run(Object.assign(Ob
 const una = { npcs: STORY.npcs, dress: STORY.dress, noFoes: STORY.noFoes, exit: STORY.exit };
 const cose = (st, act) => { for (const k of Object.keys(R.INDIZI)) act(st.prop(k), 'Guarda', R.indizio(k)); act(st.prop('grataTn'), 'Parla con la voce', R.grata); act(st.prop('tesoroTn'), 'Guarda', sulPosto(R.tesoro)); act(st.prop('tendaTn'), 'La tenda', C => F('sannoTn') ? scena(R.tenda)(C) : R.tenda(C)); for (let i = 0; i < 13; i++) act(st.prop('dormeTn' + i), R.giu() ? 'Chi dorme?' : 'La coperta', R.dorme(i)); };
 const VESTE = {
-  boscoTn(st, act) { act(st.prop('ceppoTn'), 'La candela', C => D(C, `| Una candela alta un'unghia. Sul ceppo ci sono milleduecento gocce di cera, una sull'altra.`)); },
+  boscoTn(st, act) { act(st.prop('ceppoTn'), 'La candela', C => D(C, `| Una candela alta un'unghia. Sul ceppo ci sono duemila gocce di cera, una sull'altra.`)); },
   neveTn(st, act) { act(st.prop('legnaTn'), 'Cerca', R.cerca('legnaia')); act(st.prop('barileTn'), 'Cerca', R.cerca('barile')); act(st.prop('pilaTn'), 'Cerca', R.pilone); act(st.prop('casaTn'), 'La porta di casa', scena(R.casa)); },
 };
 STORY.npcs = m => qui() ? [] : una.npcs(m);

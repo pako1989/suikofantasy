@@ -476,7 +476,7 @@ async function racconta(C) {
     | Viola ascolta. Ride nei punti giusti. Piange nei punti giusti. Alla fine le stringe le mani.
     violaTe t| È la storia più bella che mi abbiano mai raccontato.
     daliaTe s| Non è una storia. È *successo*.
-    violaTe f| Lo so. Lo so che me lo dici per...  Grazie. È il regalo più bello di tutti.
+    violaTe f| Lo so. Lo so che me lo dici per... Grazie. È il regalo più bello di tutti.
     @wait 800
     | Non ci crede. È gentile, ed è felice, e non ci crede. Dalia apre la bocca, e poi la chiude.
     | Poi Viola si avvia. E Dalia vede una cosa: mentre cammina, la racconta piano, a mezza voce, a nessuno. Una candelina per i sei anni. Una per i sette.

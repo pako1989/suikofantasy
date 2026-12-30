@@ -413,7 +413,7 @@ async function lettera(C) {
     | Pepa si mette due dita in bocca. Il fischio attraversa tutto il porto, pulito, lunghissimo.
     pepaQ r| ME L'HA INSEGNATO DINA!
     | Tore ci prova. Dal traghetto, in ritardo, arriva un soffio. Con in mezzo un fischio. Quasi.`,
-    `| Tore mette in fila le cartoline sul bancone. «Cara me.» «Cara me.» «Cara me.» Una donna che per quarant'anni ha consegnato la posta di tutti, e scriveva solo a se stessa.
+    `| Tore mette in fila le cartoline sul bancone. «Cara me.» «Cara me.» «Cara me.» Una donna che per quarant'anni ha consegnato la posta di tutti, e scriveva solo a sé stessa.
     | Prende un foglio.
     tore n| «Cara Dina. Consegnate tutte e sette. Baldo e Nestore litigano, quindi stanno bene. Ersilia fa ancora un pane in più: dice che è per me. Mio padre aveva una bella calligrafia. Non lo sapevo.»
     tore t| «Scusi se ci ho messo tanto. Il giro era lungo. Tore.»
