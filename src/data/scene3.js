@@ -77,7 +77,7 @@ STORY.dress = (m, W) => {
 STORY.music = m => m === 'rocca' && F('fine3') ? 'legame' : una.music(m);
 
 const BORDO = {
-  dragan: [7.6, 10.6, 'left', `dragan r| Rotta sicura, vento buono, neanche un creditore in vista! Mi annoio da morire.`, `dragan n| Se senti fischiare di notte sono io. Se senti fischiare in due, svegliami.`],
+  dragan: [6.3, 11.2, 'left', `dragan r| Rotta sicura, vento buono, neanche un creditore in vista! Mi annoio da morire.`, `dragan n| Se senti fischiare di notte sono io. Se senti fischiare in due, svegliami.`],
   saya: [23, 9.4, 'right', `saya n| Sto in piedi a prua. Il vento sposta tutti. È un buon avversario, non si offende.`, `saya f| Il cuoco mi ha dato una seconda scodella senza che la chiedessi. Non so come ci si difende.`],
   selene: [11, 11.4, 'down', `selene n| Il capitano non ha un registro di bordo. Gliene ho comprato uno. L'ha usato per pareggiare un tavolo.`, `selene n| Dormo quattro ore per notte. È uno spreco inaccettabile. ...Domani proverò cinque.`],
   amalia: [18.6, 9, 'down', `amalia n| Una nave è un palcoscenico che si muove. Ho già inciampato in modo magnifico due volte.`, `amalia f| Qui nessuno si alza in piedi quando entro. Non ha idea di quanto sia riposante.`],

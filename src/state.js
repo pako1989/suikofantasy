@@ -1,13 +1,14 @@
 // Stato della partita e salvataggi (con versione e copia di riserva)
 import { INSEGNA } from './data/maestri.js';
 import { CHARS, ITEMS, SKILLS } from './data/chars.js';
+import { VERSION as GIOCO } from './version.js';
 export const S = {};
 export const VERSION = 1;
 // Chi si guida: Aren nel gioco, un'altra persona nelle storie da sbloccare (S.storia dice quale, S.eroe chi)
 export const eroe = () => S.eroe || 'aren';
 export function newGame() {
   for (const k in S) delete S[k];
-  Object.assign(S, { v: VERSION, chi: {}, map: 'ufficio', x: 0, y: 0, dir: 'down', partita: Date.now().toString(36), flags: {}, party: [], roster: {}, items: { pozione: 4, tisana: 1 }, gold: 80, time: 0, chests: {}, met: {}, bond: {}, chat: {}, diff: 1, obj: '' });
+  Object.assign(S, { v: VERSION, gv: GIOCO, chi: {}, map: 'ufficio', x: 0, y: 0, dir: 'down', partita: Date.now().toString(36), flags: {}, party: [], roster: {}, items: { pozione: 4, tisana: 1 }, gold: 80, time: 0, chests: {}, met: {}, bond: {}, chat: {}, diff: 1, obj: '' });
 }
 export function addMember(id, lv) { if (S.roster[id]) return; const avg = S.party.length ? Math.round(S.party.reduce((a, k) => a + S.roster[k].lv, 0) / S.party.length) : 1; const e = S.eredita, m = S.roster[id] = { lv: Math.max(lv || avg, e?.lv[id] || 0), xp: 0, wl: Math.max(1, e?.wl[id] || 1), arm: null, acc: null, ps: 20 }; if (e?.arte?.[id]) [m.usi, m.evo] = structuredClone(e.arte[id]); const s = stats(id); m.pv = s.pv; m.pe = s.pe; if (S.party.length < 4) S.party.push(id); }
 // Il piatto scelto alla cucina della Rocca vale fino al prossimo pasto
@@ -70,7 +71,11 @@ export function save(...quali) {
   const d = JSON.stringify(S); return quali.map(q => scrivi(posto(q), d)).every(Boolean);
 }
 export function peek(slot) { for (const k of [KEY(slot), KEY(slot) + '.bak']) { try { const d = JSON.parse(store.get(k)); if (d && d.v && d.v <= VERSION && d.roster && d.map) return d; } catch { /* prova la copia */ } } return null; }
-export function load(slot) { const d = peek(slot); if (!d) return false; for (const k in S) delete S[k]; Object.assign(S, d); return true; }
+// Chi riapre una partita di una versione vecchia può avere un obiettivo scritto con parole che il gioco non usa più: la guida e gli avvisi lo cercano per testo
+const RISCRITTI = { 'Il capitolo 3 è in arrivo. Intanto la Rocca è tua': 'Riposati alla Rocca. L\'inverno è vicino' };
+// Restituisce la versione del gioco con cui la partita era stata salvata ('' se non c'era ancora scritto). Da qui in poi vale quella di oggi
+const metti = d => { for (const k in S) delete S[k]; Object.assign(S, d); if (!S.storia) S.obj = RISCRITTI[S.obj] || S.obj; S.gv = GIOCO; return true; };
+export function load(slot) { const d = peek(slot); return !!d && metti(d); }
 export const elimina = k => { store.del(KEY(k)); store.del(KEY(k) + '.bak'); };
 export const copia = (d, k) => scrivi(k, JSON.stringify(d));
 // Una partita è al sicuro se un altro posto della stessa storia la contiene, a meno di un minuto di gioco
@@ -78,7 +83,7 @@ export const alSicuro = (d, storia, posti = [...POSTI, 'prima']) => posti.some(q
 // Prima di cominciare o caricare un'altra partita, quella in corso passa in «prima»: il salvataggio automatico non cancella mai nulla di unico
 export function conserva(storia) { const a = peek(chiave('auto', storia)); if (a && !alSicuro(a, storia)) copia(a, chiave('prima', storia)); }
 // sempre: anche se si carica proprio l'automatico, quando la partita in corso ci è appena finita dentro
-export function riprendi(k, d = peek(k), sempre) { if (!d) return false; if (sempre || k !== chiave('auto', d.storia)) { conserva(d.storia); copia(d, chiave('auto', d.storia)); } for (const q in S) delete S[q]; Object.assign(S, d); return true; }
+export function riprendi(k, d = peek(k), sempre) { if (!d) return false; if (sempre || k !== chiave('auto', d.storia)) { conserva(d.storia); copia(d, chiave('auto', d.storia)); } return metti(d); }
 // Opzioni salvate male non devono impedire l'avvio
 // Dalla 0.22.28 i ritratti partono in stile anime: chi aveva opzioni salvate prima ci passa una volta sola, poi vale la sua scelta
 function leggiOpts() { try { const o = JSON.parse(store.get(KEY('opzioni')) || '{}'); if (!o.anime) { o.ritratti = 1; o.anime = 1; } return o; } catch { return {}; } }

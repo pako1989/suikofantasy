@@ -147,7 +147,7 @@ import { openMenu, preparati, menuOpen, chiudiMenu, pannello, openShop, opzioni 
 import { riporta } from './ripresa.js';
 import { scelta } from './tappe.js';
 import { giaVinto } from './vinti.js';
-import { ripasso } from './ripasso.js';
+import { ripasso, aggiunte } from './ripasso.js';
 import { consiglio, puoCambiare, conRiserve } from './sconfitta.js';
 import { mappamondo } from './mappamondo.js';
 import { carica, altreStorie, ripartenze, ricomincia, ultimoDiTutti, riassunto, cisono, sceltaProfilo } from './salvataggi.js';
@@ -214,7 +214,7 @@ function title() {
   const B = (n, f, p = m) => { const b = el('button', 'win', n, p); b.onclick = () => { Audio.sfx('ok'); f(); }; };
   const chi = el('button', 'btn chi', '', t); chi.onclick = () => { Audio.sfx('ok'); apri('Profili', (main, via) => sceltaProfilo(main, via(() => {}))); };
   const go = async f => { chi.style.pointerEvents = m.style.pointerEvents = 'none'; await g.fade(1, 600); t.remove(); g.titleS.free(); g.titleS = null; g.mode = 'world'; f(); };
-  const resume = k => go(async () => { const quando = peek(k)?.when; riprendi(k); await ripasso(quando); g.world.enter(S.map, S.x, S.y, S.dir); if (riporta(g.world) === 'fine') { await ui.card('Questa storia è finita', 'Per rigiocarla, cercala in «Altre storie»', 3600); return g.theEnd(); } if (!g.world.lock) ui.showHud(true); g.fade(0, 500); });
+  const resume = k => go(async () => { const { when, gv } = peek(k) || {}; riprendi(k); await ripasso(when); await aggiunte(gv); g.world.enter(S.map, S.x, S.y, S.dir); if (riporta(g.world) === 'fine') { await ui.card('Questa storia è finita', 'Per rigiocarla, cercala in «Altre storie»', 3600); return g.theEnd(); } if (!g.world.lock) ui.showHud(true); g.fade(0, 500); });
   const apri = (n, f) => { const p = pannello(n, main => f(main, h => (...a) => { p.close(); h(...a); }), tasti); };
   const mostraCarica = id => apri('Carica partita', (main, via) => carica(main, via(resume), id));
   const mostraTappe = id => apri('Riparti da…', (main, via) => ripartenze(main, id, via(resume)));
