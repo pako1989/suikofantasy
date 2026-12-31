@@ -971,6 +971,13 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Limiti: la musica è controllata sugli spartiti e sui file, non a orecchio.
 - Corretto: a volte un nemico che aveva annunciato la resa riprendeva a combattere, se la casella del turno lo curava un po'. L'aveva trovato `test/scontri.cjs`; dopo la correzione sei giri di fila senza errori.
 
+## 0.178.0: «Sette giorni di polvere»
+
+- Storia d'avventura, circa 2600 parole a partita: quattro tappe giocate su sette, tre scontri, tre finali. Prova `polvere`: quattro partite dall'inizio alla fine.
+- Gioco nuovo, la corsa dei carri (`src/corsa.js`): si scelgono i pezzi adatti alla strada, poi si guida. La prova fa correre tutte le combinazioni: con i pezzi giusti si arriva fra i primi, con quelli sbagliati in fondo.
+- Misurati gli scontri alle tre difficoltà, riaperti salvataggi e segnalibri, scene e schermi guardati in foto, in verticale e in orizzontale.
+- Limiti: volti classici provvisori; il ritmo della corsa va sentito su un telefono vero.
+
 ## 0.179.0: le commissioni, e altri occhi che si chiudono
 
 - Dal capitolo 3 i compagni sono una quindicina e in campo ne vanno quattro: gli altri restavano fermi alla Rocca. Nove commissioni alla bacheca, ognuna adatta a cinque di loro: quarantacinque biglietti, diciotto righe in più per certe coppie, circa 1700 parole. Mentre sono fuori contano solo gli scontri vinti senza di loro; portarli in campo non annulla niente, ferma il conto.
