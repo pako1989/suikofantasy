@@ -27,7 +27,7 @@ let sez = 0; const stato = {};
 const SEGNO = { imperatore: '♛', telaio: '✳', bertoN: '' };
 const ritratto = (v, cl = '') => v.look && v.look !== 'vuoto' ? `<img class="${cl}" alt="" data-r="${v.look}">` : `<i class="senza ${cl}">${SEGNO[v.id] || '?'}</i>`;
 // I ritratti si disegnano uno alla volta e solo quando servono, così la pagina si apre subito anche sul telefono
-function pigri(box) {
+export function pigri(box) {
   const Q = []; let va = false; const giro = () => { const i = Q.shift(); if (!i || !box.isConnected) { va = false; return; } i.src = miniatura(i.dataset.r); setTimeout(giro, 0); };
   const o = new IntersectionObserver(L => { for (const e of L) if (e.isIntersecting) { o.unobserve(e.target); Q.push(e.target); } if (Q.length && !va) { va = true; setTimeout(giro, 0); } }, { root: box, rootMargin: '200px' }); box.querySelectorAll('img[data-r]').forEach(i => o.observe(i));
 }

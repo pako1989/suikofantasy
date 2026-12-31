@@ -6,7 +6,7 @@ export const VERSION = 1;
 export const eroe = () => S.eroe || 'aren';
 export function newGame() {
   for (const k in S) delete S[k];
-  Object.assign(S, { v: VERSION, map: 'ufficio', x: 0, y: 0, dir: 'down', partita: Date.now().toString(36), flags: {}, party: [], roster: {}, items: { pozione: 4, tisana: 1 }, gold: 80, time: 0, chests: {}, met: {}, bond: {}, chat: {}, diff: 1, obj: '' });
+  Object.assign(S, { v: VERSION, chi: {}, map: 'ufficio', x: 0, y: 0, dir: 'down', partita: Date.now().toString(36), flags: {}, party: [], roster: {}, items: { pozione: 4, tisana: 1 }, gold: 80, time: 0, chests: {}, met: {}, bond: {}, chat: {}, diff: 1, obj: '' });
 }
 export function addMember(id, lv) { if (S.roster[id]) return; const avg = S.party.length ? Math.round(S.party.reduce((a, k) => a + S.roster[k].lv, 0) / S.party.length) : 1; const e = S.eredita, m = S.roster[id] = { lv: Math.max(lv || avg, e?.lv[id] || 0), xp: 0, wl: Math.max(1, e?.wl[id] || 1), arm: null, acc: null, ps: 20 }; const s = stats(id); m.pv = s.pv; m.pe = s.pe; if (S.party.length < 4) S.party.push(id); }
 // Il piatto scelto alla cucina della Rocca vale fino al prossimo pasto

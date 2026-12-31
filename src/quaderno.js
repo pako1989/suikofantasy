@@ -55,6 +55,9 @@ import { su as suCv, otri as otriCv, MAX as MAXCV, NOMIP29, ALLA, GENTE29 as GEN
 import { giro as giroPo, date as datePo, DATE as DATEPO, TAPPE as TAPPEPO, ORE as OREPO, CALDO as CALDOPO, GIORNI as GIORNIPO } from './data/story25.js';
 import { ORDINE, NOMIP, LUOGHI, bene, contenti, dove as dove5 } from './data/story24.js';
 import { CHARS } from './data/chars.js';
+import { Audio } from './audio.js';
+import { conChi, pagina } from './chi.js';
+import { pigri } from './diario.js';
 const voci = L => L.map(([t, d]) => `<p><b>${esc(t)}</b><br>${esc(d)}</p>`).join('');
 const PAGINE = {
   capitana(carta) {
@@ -303,7 +306,10 @@ const PAGINE = {
     const L = Object.keys(MOMENTI).filter(k => S.flags['m_' + k]); if (L.length) carta('Momenti', voci(L.map(k => [MOMENTI[k][0], MOMENTI[k][S.flags['m_' + k]]])));
   },
 };
-export function quaderno(main) {
+// Due linguette: gli appunti della storia, e le persone già incontrate (chi.js)
+export function quaderno(main, chi = 0) {
+  if (conChi()) { const r = el('div', 'full schede', '', main); ['Appunti', 'Chi è chi'].forEach((t, i) => { const b = el('button', i === chi ? 'on' : '', t, r); b.onclick = () => { Audio.sfx('ok'); main.innerHTML = ''; main.scrollTop = 0; quaderno(main, i); }; }); }
+  if (chi && conChi()) return pagina(main, k => `data-r="${k}"`, pigri);
   const carta = (t, h) => el('div', 'card win full', `<div class="sp"><h3>${t}</h3>${h}</div>`, main);
   carta('Obiettivo', `<p>${esc(S.obj || 'Nessuno')}</p>`); PAGINE[S.storia]?.(carta);
   carta('Ultime battute', ui.log.slice(-40).map(([n, t]) => n === '»' ? `<p><i>Hai scelto: ${esc(t)}</i></p>` : `<p>${n ? `<b style="color:var(--oro)">${esc(n)}</b> ${esc(t)}` : `<i>${esc(t)}</i>`}</p>`).join('') || '<p>Ancora niente.</p>');

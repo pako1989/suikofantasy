@@ -30,7 +30,7 @@ Con l'autore si parla **senza spoiler**, anche in pull request, commit e documen
 ## File, con N come numero
 
 1. `src/data/storyN.js`, `sceneN.js`, `charsN.js`, `looksN.js`, `mapsN.js`; se servono `src/art/propsN.js`, `src/coreoN.js`.
-2. Import in `src/main.js`, voce in `STORIE` (`src/data/storie.js`), pagina in `src/quaderno.js`.
+2. Import in `src/main.js`, voce in `STORIE` (`src/data/storie.js`), pagina in `src/quaderno.js`, una riga per ogni persona in `src/data/chi.js` (prova `test/chi.cjs`).
 3. Guida: voci in `GUIDE` (`src/data/guida2.js`), salvo dove cercare è il gioco.
 4. Apertura (`a_<id>` in `RACCONTI`), in stile anime: non si mostra all'autore e non gli si chiede di farla.
 5. Prova `test/<id>.cjs`, dall'inizio alla fine, scelte diverse e scontri veri; voce in `PROVE` di `test/guida2.cjs`; schermi nuovi in `test/schermate.cjs`.

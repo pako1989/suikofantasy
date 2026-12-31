@@ -47,6 +47,7 @@ Consigliate all'autore, in quest'ordine; si parte dopo la storia breve in corso,
 
 ## Fatto
 
+- 0.155.0: «Chi è chi» nelle altre storie, che si riempie giocando.
 - 0.152.0: «Altre storie» a gruppi, con le copertine e «Da dove comincio?».
 - 0.145.0: profili, per ricominciare da capo senza toccare le partite di prima (chiesto dall'autore).
 - 0.142.0: campi grandi, acqua che sale, nemici che si aiutano e colpi in due usati anche in scontri che c'erano già.
