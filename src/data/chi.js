@@ -210,8 +210,8 @@ export const CHI = {
     doraUf: ['Impiegata', 'Di solito sta dietro uno sportello.', ['doraX', 'È Dora, da grande.']], vecUf: ['Impiegata', 'Conta le luci che restano.', ['doraUf', 'È Dora, ancora più avanti.']], lattaUf: ['Automa', 'Lavora allo sportello.', ['latta', 'È Latta, fra molti anni.']], teoUf: ['Teo, da grande', 'È passato molto tempo anche per lui.', ['teoPa', 'È Teo, fra molti anni.']],
   },
   programma: {
-    melaFp: 0, miloFp: ['Gemello di Mela', 'Cammina sulle mani per risparmiare le scarpe.', ['melaFp', 'È il gemello di Mela. Comincia le frasi, e lei le finisce.']], rimborsoFp: null, bambinaFp: null, perfettoFp: null,
-    ubaldoFp: ['Direttore del circo', 'Tiene l\'incasso nel cilindro.', ['miloFp', 'È lo zio di Milo e Mela.']], olimpiaFp: ['Donna Cannone', 'Carica, mira, entra e spara. Ha sempre fame.'], timoteoFp: ['Pagliaccio', 'Studia da maestro, per corrispondenza.'], braceFp: ['Mangiafuoco', 'Tre torce, mai due.'],
+    melaFp: 0, miloFp: ['Gemello di Mela', 'Cammina sulle mani per risparmiare le scarpe.', ['melaFp', 'È il gemello di Mela. Comincia le frasi, e lei le finisce.']], rimborsoFp: null, bambinaFp: null,
+    ubaldoFp: ['Direttore del circo', 'Tiene l\'incasso nel cilindro.', ['miloFp', 'È lo zio di Milo e di sua sorella.']], olimpiaFp: ['Donna Cannone', 'Carica, mira, entra e spara. Ha sempre fame.'], timoteoFp: ['Pagliaccio', 'Studia da maestro, per corrispondenza.'], braceFp: ['Mangiafuoco', 'Tre torce, mai due.'],
     pinoFp: ['Gambe davanti', 'Sta dentro l\'elefante.', ['ginoFp', 'Con Gino non si parla da agosto.']], ginoFp: ['Gambe dietro', 'Sta dentro l\'elefante.', ['pinoFp', 'Con Pino non si parla da agosto.']], doreFp: ['Impresario di Altariva', 'Ha un teatro, un ombrello d\'avorio e l\'abitudine di comprare meraviglie.']
   },
   tacca: {

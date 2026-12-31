@@ -13,11 +13,13 @@ Object.assign(MAPS, {
   montepicchioFp: piazza('Montepicchio', 'mattina', 'festa', 7301, 'tendone', ['cartelloFp', 18.4, 17.8, { id: 'cartello73' }], ['scodelleFp', 14, 21.6, { id: 'scodelle' }], ['cordeFp', 37.6, 20.6, { id: 'corde' }], ['cannoneFp', 9.4, 14.6], ['contessaFp', 7.6, 19], ...T3),
   treFontaneFp: piazza('Tre Fontane', 'piovaP', 'sera', 7302, 'tenda1Fp', ['scodellaFp', 14, 21.6, { id: 'scodella' }], ['secchiFp', 18.2, 17, { id: 'secchi' }], ['registroFp', 37.6, 20.6, { id: 'registro73' }], ['contessaFp', 7.6, 19], ['fontana', 9.6, 14], ...T3),
   salitaFp: piazza('Salitalunga', 'tramonto', 'villaggio', 7303, 'tenda2Fp', ['rastrelloFp', 18.2, 17, { id: 'rastrello' }], ['contessaFp', 8.6, 18, { id: 'freno' }], ['fieno', 12, 12.4], ['fieno', 39.6, 21], ...T3),
+  discesa73Fp: piazza('Salitalunga', 'tramonto', 'festa', 7303, 'tenda2Fp', ['contessaFp', 21, 20.6], ['fieno', 12, 12.4], ['fieno', 39.6, 21], ...T3),
   altariva73Fp: pista('Circo Serafini, Altariva', 'circo', 'ninna', ['pedanaFp', 8.4, 11.4, { id: 'orme73' }], ['bauleFp', 21, 10.6, { id: 'scarpe73' }], ['contrattoFp', 17.4, 14.6, { id: 'contratto' }], ['gradinoFp', 12.6, 15.8, { id: 'panche' }]),
-  pistaFp: pista('Circo Serafini', 'circo', 'festa', ['gradinoFp', 7.4, 15.4], ['gradinoFp', 19.4, 15.4], ['palloni', 5, 9.6]),
-  pistaPFp: pista('Circo Serafini, sotto la pioggia', 'circo', 'festa', ['gradinoFp', 7.4, 15.4], ['gradinoFp', 19.4, 15.4], ['secchiFp', 5.6, 10], ['secchiFp', 20.4, 9.6]),
-  scarpataFp: { name: 'Sotto Salitalunga', theme: 'terra', env: 'tramonto', music: 'triste', ...via, build: () => { const m = new M(34, 24, 'T'); m.rect(3, 4, 28, 17, '.').path([[30, 5], [17, 12]], 3, ',').blob(17, 13, 7, 3, ',').forest(AL, 7304, .6, '.'); return m.put(['pagliaioFp', 17, 10.4], ['mezzaBFp', 12.2, 11.8], ['mezzaAFp', 21.6, 11.8], ['fieno', 9.4, 9.6]).out(); } },
-  ultimaFp: pista('Circo Serafini, l\'ultima sera', 'circo', 'speranza', ['torcia', 9.4, 9.4], ['torcia', 17.6, 9.4], ['gradinoFp', 7.4, 15.4], ['gradinoFp', 19.4, 15.4]),
+  pistaFp: pista('Circo Serafini', 'circo', 'festa', ['gradinoFp', 10.9, 15.8], ['gradinoFp', 16.1, 15.8], ['palloni', 5, 9.6]),
+  pistaPFp: pista('Circo Serafini, sotto la pioggia', 'circo', 'festa', ['gradinoFp', 10.9, 15.8], ['gradinoFp', 16.1, 15.8], ['secchiFp', 5.6, 10], ['secchiFp', 20.4, 9.6]),
+  scarpataFp: { name: 'Sotto Salitalunga', theme: 'terra', env: 'tramonto', music: 'triste', ...via, build: () => { const m = new M(34, 24, 'T'); m.rect(3, 4, 28, 17, '.').path([[30, 5], [17, 12]], 3, ',').blob(17, 13, 7, 3, ',').forest(AL, 7304, .6, '.'); return m.put(['pagliaioFp', 17, 10], ['mezzaBFp', 14, 11.4], ['mezzaAFp', 20, 11.4], ['fieno', 9.4, 9.6]).out(); } },
+  ultimaFp: pista('Circo Serafini, l\'ultima sera', 'circo', 'speranza', ['torcia', 9.4, 9.4], ['torcia', 17.6, 9.4], ['gradinoFp', 10.9, 15.8], ['gradinoFp', 16.1, 15.8]),
+  fuoriFp: piazza('Circo Serafini', 'mattina', 'speranza', 7305, 'tenda5Fp', ['cartelloFp', 18.4, 17.8], ['fieno', 39.6, 21]),
   codaFp: pista('Circo Serafini', 'circo', 'festa', ['carroG', 5.6, 8.4], ['palloni', 20.4, 7], ['cassa', 22, 9.4], ['cassa', 23, 10]),
 });
 Object.assign(ARENAS, {

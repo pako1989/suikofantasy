@@ -308,7 +308,7 @@ export async function sera4(C) {
 }
 // ---------------------------------------------------------------- I tre finali
 const fine = async (C, n, righe) => {
-  await C.wait(500); await D(C, righe.map(r => '| ' + r).join('\n')); await palco(C, 'coda', 900);
+  await palco(C, 'fuori', 800); await D(C, righe.map(r => '| ' + r).join('\n')); await palco(C, 'coda', 900);
   await D(C, `
     | Un anno dopo, nel tendone vuoto, entrano delle persone che non hanno pagato il biglietto. Una è una principessa. Con loro c'è un lupo.
     miloFp r| Pubblico! *Pubblico!* Mela, guarda!
