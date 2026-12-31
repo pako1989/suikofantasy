@@ -32,6 +32,21 @@ export const DONI = {
   pennaN: ['rapide', 'Le arti arrivano molto prima.'],
   cucchiaioD: ['cura', 'Le cure rendono un terzo in più.'],
   amoF: ['fortuna', 'Più colpi critici.'],
+  taccuinoN: ['cura', 'Le cure rendono un terzo in più.'],
+  contrappesoE: ['tacca', 'Anche l\'attacco semplice toglie una tacca di guardia.'],
+  ciabatteE: ['spalle', 'Alle spalle si colpisce più forte.'],
+  sacchettoF: ['riparo', 'La prima volta che si scende sotto metà PV, la difesa aumenta.'],
+  nodoB: ['saldo', 'Nessuno sposta chi lo porta.'],
+  fischiettoM: ['guida', 'I nemici si voltano più spesso verso chi la porta.'],
+  segnalibro: ['risparmio', 'Le arti costano un quinto in meno.'],
+  carboncinoV: ['rapide', 'Le arti arrivano molto prima.'],
+  ombrelloL: ['scudo', 'Si comincia lo scontro con la difesa aumentata.'],
+  specchioC: ['occhi', 'Avvisa: nessuno prende chi la porta alle spalle.'],
+  gessoMe: ['passi', 'Una casella in più a ogni turno.'],
+  disegnoL: ['riparo', 'La prima volta che si scende sotto metà PV, la difesa aumenta.'],
+  chiaveM: ['scudo', 'Si comincia lo scontro con la difesa aumentata.'],
+  nastroP: ['coro', 'A ogni turno, chi è accanto recupera un po\' di PV.'],
+  registroH: ['avvio', 'Si comincia lo scontro con 25 PS in più.'],
 };
 // La frase va nella descrizione una volta sola; `dono` è quello che legge il resto del gioco
-export function preparaDoni() { for (const k in DONI) { const it = ITEMS[k]; if (!it || it.dono) continue; it.dono = DONI[k][0]; it.d = it.d.replace(/([^.!?])$/, '$1.') + ' ' + DONI[k][1]; } }
+export function preparaDoni() { for (const k in DONI) { const it = ITEMS[k]; if (!it || it.dono) continue; it.dono = DONI[k][0]; it.d = (/[.!?]»?$/.test(it.d) ? it.d : it.d + '.') + ' ' + DONI[k][1]; } }

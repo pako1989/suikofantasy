@@ -1046,8 +1046,8 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 
 ## 0.187.0: accessori che fanno qualcosa
 
-- I ventinove accessori della storia principale davano solo numeri, tranne quattro che insegnano un'arte: si metteva sempre l'ultimo trovato.
-- Ora venticinque hanno un effetto, scelto secondo che cos'è l'oggetto, e scritto nella descrizione. I numeri non cambiano.
+- I quarantaquattro accessori della storia principale davano solo numeri, tranne quattro che insegnano un'arte: si metteva sempre l'ultimo trovato.
+- Ora quaranta hanno un effetto, scelto secondo che cos'è l'oggetto, e scritto nella descrizione. I numeri non cambiano.
 - Misurati uno per uno, trecento partite a testa a Difficile: messi addosso a tutti e quattro valgono fra zero e quattordici punti di vittorie. Fa eccezione la Scarpetta Spaiata (ventisette), che però è una sola e arriva nell'ultimo capitolo.
 - «Indossa il meglio» dà agli effetti il 12% in più sul voto dell'oggetto, e quelli per le arti li conta solo per chi le lancia.
 - Nuova prova `doni`: ogni effetto fa quello che dice, confrontato con lo stesso scontro senza.
