@@ -8,7 +8,8 @@ import { storia, finita, finiVisti, riuscita, unFinale } from './data/storie.js'
 import { visti } from './data/finali.js';
 import { MONDO, DOVE, vale } from './data/diario.js';
 import { LUOGHI, ADESSO } from './data/mondo.js';
-import { ultimo, fini, tasti } from './salvataggi.js';
+import { ultimo, tasti } from './salvataggi.js';
+import { tastiFinali, apriFinale } from './epilogo.js';
 import { FILI } from './data/fili.js';
 import { trovati, teso, tesi, capiDi } from './fili.js';
 const W = 1600, H = 1200, VOCE = Object.fromEntries(MONDO.map(m => [m[0], m]));
@@ -96,8 +97,8 @@ export function mappamondo(main, o) {
   function una(c, { s, u, fatta }) {
     el('p', 'luch', `<b>${esc(s.nome)}</b> <span>${fatta ? 'finita' : u ? 'cominciata' : ''}</span>`, c); const t = el('p', 'lud', '', c), dice = n => { t.innerHTML = fatta ? esc(ADESSO[s.id][n][1]) : esc(s.d); };
     dice(fatta ? qualeFinale(s.id) : 0);
-    // I finali già visti si toccano: il luogo racconta com'è dopo ognuno
-    if (fatta) { const f = fini(s, c), Q = f ? [...f.querySelectorAll('span')] : []; if (s.fini && finiVisti(s.id).filter(Boolean).length > 1) Q.forEach((q, n) => { if (!finiVisti(s.id)[n]) return; const b = document.createElement('button'); b.textContent = q.textContent; q.replaceWith(b); b.classList.toggle('on', n === qualeFinale(s.id)); b.onclick = () => { Audio.sfx('ok'); f.querySelectorAll('button').forEach(k => k.classList.toggle('on', k === b)); dice(n); }; }); }
+    // I finali già visti si toccano: il luogo racconta com'è dopo ognuno, e da qui il finale si rilegge per intero. Gli altri danno un indizio
+    if (fatta) { let ora = qualeFinale(s.id); const f = tastiFinali(s.id, c, o), B = [...f.querySelectorAll('button:not(.no)')], noto = !s.fini || finiVisti(s.id).some(Boolean); if (B.length > 1) for (const b of B) { b.setAttribute('aria-label', b.textContent); b.classList.toggle('on', +b.dataset.n === ora); b.onclick = () => { Audio.sfx('ok'); ora = +b.dataset.n; for (const k of B) k.classList.toggle('on', k === b); if (ADESSO[s.id][ora]) dice(ora); }; } if (noto) { const z = el('button', 'btn rlg', 'Rileggi il finale', c); z.onclick = () => { Audio.sfx('ok'); apriFinale(s.id, ora, o); }; } }
     for (const { f, c: q, i } of capiDi(s.id)) {
       const t = trovati(f.id); if (teso(f.id)) { const r = el('div', 'filo', `<b>${esc(f.nome)}</b>`, c), z = el('button', 'btn', 'Leggi', r); z.setAttribute('aria-expanded', false); z.onclick = () => { Audio.sfx('ok'); const p = r.querySelector('p'); if (p) p.remove(); else el('p', '', esc(f.teso).replace(/\n/g, '<br>'), r); z.textContent = p ? 'Leggi' : 'Chiudi'; z.setAttribute('aria-expanded', !p); }; }
       else if (t[i]) el('div', 'filo', `Un filo comincia qui. «${esc(q.c)}»`, c);
