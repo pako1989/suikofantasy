@@ -859,9 +859,12 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Prova `test/cronaca.cjs`: quattro giri con scelte diverse, tre finali, scontri veri.
 - Limiti: volti classici e apertura a pixel provvisori (i minuti gratuiti per creare immagini erano finiti). Niente prova su un telefono vero.
 
-## 0.164.0: tecniche che cambiano con l'uso
+## 0.164.0: tecniche che cambiano con l'uso, Rocca che cresce
 
 - Ventuno compagni, quarantadue tecniche, due strade ciascuna: si contano gli usi negli scontri della storia principale, poi si sceglie dal menu. La scelta si può sempre cambiare.
 - Le strade spostano il modo di combattere, non la forza. Misurati 48 scontri con le stesse squadre, a Normale e a Difficile: vittorie 97,5% prima e 97,2% con l'una o l'altra strada a Normale, 82,5% prima e 81,8% o 84% a Difficile.
 - Nuova prova `test/evolvi.cjs`: usa ogni strada in uno scontro e fa la scelta dal menu, in verticale e in orizzontale.
 - Limiti: misure da partite automatiche. Niente prova su un telefono vero.
+- La Rocca che cresce: otto opere da scegliere al tavolo dei progetti, ognuna con il suo disegno, una scena breve e un aiuto piccolo. Si pagano in «mani», non in corone: due a capitolo e una per ogni incarico concluso, 20 in tutto su 26 possibili.
+- Misurati 49 scontri con e senza le quattro opere che contano in battaglia: vittorie 97,4% e 97,8% a Normale, 83,4% e 85,4% a Difficile.
+- Nuova prova `test/cantiere.cjs`: tutte le opere nei due modi in cui la Rocca può presentarsi, tutti ancora raggiungibili a piedi, e ogni aiuto controllato. Scene guardate in foto in verticale, due anche in orizzontale.
