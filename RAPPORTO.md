@@ -836,3 +836,10 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Misurati 281 scontri con le stesse squadre, prima e dopo: in media Normale invariato, Difficile uno o due punti più facile. Ritoccati i capi che si erano spostati di più.
 - Nuova prova `terreni`; aggiornate `capi` (ora preme «Comincia») e `schermate` (la scelta dei posti).
 - Limiti: i terreni ci sono solo in diciannove scontri, la pioggia in due. Le misure vengono da partite automatiche, non da una persona. Niente prova su un telefono vero.
+
+## 0.160.0: incarichi che si incrociano
+
+- Otto scene nuove alla Rocca, dal capitolo 2 al 5: compaiono quando due incarichi precisi sono finiti tutti e due e si sono già salutate le persone aiutate. Una riga in più nel Diario.
+- Gli incontri singoli, i doni e la trama non cambiano; nessun premio nuovo.
+- `test/tracce.cjs` le gioca tutte in due varianti: non compaiono con un favore solo, si vedono una volta sola, ognuno torna al suo posto.
+- Limiti: chi ha già superato il momento in cui due persone sono alla Rocca insieme non vede quella scena. Guardate in foto solo in verticale.
