@@ -2,6 +2,7 @@
 import { CHARS, SKILLS, ENEMIES, FIGHTS, COMBOS, ITEMS } from './data/chars.js';
 import { COPPIE } from './data/coppie.js';
 import { RUOLI } from './data/ruoli.js';
+import { ARRESI, RESA } from './data/resa.js';
 import { opera, S, stats, skillsOf, diff, salita, perleDi, bloccato, eroe } from './state.js';
 export const GW = 9, GH = 6; // la larghezza vera è quella dello scontro: `core.w`
 const ALTURA = 1.25; // danni in più per chi colpisce dall'alto verso il basso
@@ -180,7 +181,7 @@ export class Core {
   end(u, base) { if (!u.side) this.fatti++; u.at += this.delay(u, base); if (this.taunt && --this.taunt.n <= 0) this.taunt = null; }
   // azione: {k:'atk'|'sk'|'combo'|'item'|'def'|'move', to, id, cell, target}
   exec(u, a) {
-    const ev = []; u.piano = null; if (a.k === 'salta') { u.salta = 0; this.end(u, 100); return ev; } if (a.to && (a.to.x !== u.x || a.to.y !== u.y)) { const path = this.path(a.to); u.passi = path.length - 1; ev.push({ t: 'move', u, path }); u.x = a.to.x; u.y = a.to.y; }
+    const ev = []; u.piano = null; if (a.k === 'salta') { u.salta = 0; this.end(u, 100); return ev; } if (a.k === 'resa') { const L = ARRESI[u.kind]; u.pv = 0; u.arreso = 1; ev.push({ t: 'resa', u, s: L[Math.floor(this.rand() * L.length)] }, { t: 'via', u }); return ev; } if (a.to && (a.to.x !== u.x || a.to.y !== u.y)) { const path = this.path(a.to); u.passi = path.length - 1; ev.push({ t: 'move', u, path }); u.x = a.to.x; u.y = a.to.y; }
     if (a.k === 'cambio') { const n = this.eroe(a.id, u.x, u.y); this.cambiato = { esce: u, entra: n }; n.fac = u.fac; this.units[this.units.indexOf(u)] = n; if (this.taunt?.u === u) this.taunt = null; for (const q of this.units) if (q.piano?.target === u) q.piano = null; for (const q of this.casts) if (q.follow === u) q.follow = n; ev.push({ t: 'cambio', u, n }); this.fatti++; n.at = this.delay(n, 100); }
     if (a.k === 'atk') { const v = a.target, sk = { pow: 1, basic: 1, el: u.colpoEl, fx: u.rng > 1 ? (u.magA ? 'time' : 'shot') : 'slash' }; ev.push({ t: 'act', u, sk, cell: { x: v.x, y: v.y }, v }); const e2 = []; this.hurt(e2, u, this.copre(e2, v), sk); if (u.sorso) u.pe = Math.min(u.maxPe, u.pe + u.sorso); ev.push({ t: 'fx', fx: sk.fx, cell: v, ev: e2, u }); this.end(u, 100); }
     if (a.k === 'sk') { const sk = { ...SKILLS[a.id], id: a.id }; if (RUOLI[u.kind]?.id === a.id) this.usati[u.kind] = (this.usati[u.kind] || 0) + 1; if (sk.kind === 'ris') u.ps = 0; else if (sk.kind === 'tec') u.ps -= sk.ps || 0; else u.pe -= sk.pe || 0;
@@ -212,8 +213,10 @@ export class Core {
   }
   // Intenzioni: ogni nemico decide in anticipo e tiene la decisione finché si può fare. Quello che si vede è quello che farà
   gittata(u, p) { return p.k === 'atk' ? u.rng : SKILLS[p.id].range; }
+  // Chi resta solo e ferito si arrende. L'intenzione si vede prima, come le altre
+  cede(u) { return u.side === 1 && !!ARRESI[u.kind] && !u.boss && !S.storia && !this.meta && !this.f.tut && !this.f.until && !this.fasi.length && !u.casting && !u.rotta && u.pv <= u.maxPv * RESA && this.alive(1).length === 1 && this.units.filter(q => q.side).length > 1; }
   vale(u) {
-    const p = u.piano; if (!p || p.k === 'move') return false; if (p.k === 'coppia') return !this.duo && p.target.pv > 0 && p.mate.pv > 0 && !p.mate.casting && !p.mate.rotta && !p.mate.salta; if (p.k === 'def') return !this.alive(1 - u.side).some(v => this.spot(u, v, u.rng)); const sk = p.k === 'sk' && SKILLS[p.id], v = p.target; if (sk?.target === 'self') return !u.st[sk.buff]; if (!v || v.pv <= 0) return false; if (sk?.target === 'ally') return this.d(u, v) <= sk.range && (sk.quota ? v.pv < v.maxPv * .9 : sk.copre ? !v.copre && !!this.adj(v, u) && v.pv < v.maxPv * .85 : sk.heal ? v.pv < v.maxPv * .6 : !v.st[sk.buff]);
+    const p = u.piano; if (!p || p.k === 'move' || (p.k === 'resa') !== this.cede(u)) return false; if (p.k === 'resa') return true; if (p.k === 'coppia') return !this.duo && p.target.pv > 0 && p.mate.pv > 0 && !p.mate.casting && !p.mate.rotta && !p.mate.salta; if (p.k === 'def') return !this.alive(1 - u.side).some(v => this.spot(u, v, u.rng)); const sk = p.k === 'sk' && SKILLS[p.id], v = p.target; if (sk?.target === 'self') return !u.st[sk.buff]; if (!v || v.pv <= 0) return false; if (sk?.target === 'ally') return this.d(u, v) <= sk.range && (sk.quota ? v.pv < v.maxPv * .9 : sk.copre ? !v.copre && !!this.adj(v, u) && v.pv < v.maxPv * .85 : sk.heal ? v.pv < v.maxPv * .6 : !v.st[sk.buff]);
     const g = this.gittata(u, p), t = this.taunt?.u; if (!this.spot(u, v, g)) return false; return !(t && t !== v && t.side !== u.side && t.pv > 0 && this.spot(u, t, g));
   }
   intenti() { if (!this.alive(0).length) return; for (const u of this.alive(1)) { if (u.casting || u.rotta || u.salta) u.piano = null; else if (!this.vale(u)) u.piano = this.decidi(u); } }
@@ -223,6 +226,7 @@ export class Core {
   insidia(u) { const p = u.piano, sk = p?.k === 'atk' ? { basic: 1 } : p?.k === 'sk' && SKILLS[p.id]; if (!sk || !p.target || p.target.side === u.side || !sk.basic && sk.kind !== 'tec') return false; const c = sk.dash ? this.adj(p.target, u) : this.spot(u, p.target, this.gittata(u, p)); return !!c && this.spalle({ x: c.x, y: c.y, big: u.big }, p.target); }
   // subito: ha cambiato idea al momento di agire. Un aiuto ai suoi, allora, no: si deve vedere prima
   decidi(u, subito) {
+    if (this.cede(u)) return { k: 'resa' };
     if (u.side) u.astuto = (u.lv || 0) >= 8 && this.rand() < .5;
     // `evita` in uno scontro: una persona del gruppo che i nemici, se c'è qualcun altro in piedi, lasciano stare
     let foes = this.alive(1 - u.side); if (u.side && this.evita && foes.some(v => v.id !== this.evita)) foes = foes.filter(v => v.id !== this.evita); const val = v => { const [n] = this.dmg(u, v, { pow: 1, basic: 1 }); let s = n / v.pv * 30 + (n >= v.pv ? 40 : 0) - this.d(u, v) * 3 + this.rand() * 14; if (this.taunt?.u === v) s += 80; if (v.casting?.mate) s += 25; if (v.def) s -= 8; if (v.fermo) s += 12; if (u.mira) s += (1 - v.pv / v.maxPv) * 40; return s; };
