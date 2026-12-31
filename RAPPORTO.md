@@ -1063,3 +1063,12 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Limite: chi è già oltre l'inizio del capitolo 4 non lo trova, se non in una nuova partita.
 - Rimisurati i nove capi della storia principale a Difficile, 100 partite ciascuno con due squadre: gli ultimi quattro si vincevano in media tra il 71% e l'89% delle volte, per gli aiuti delle versioni 0.185-0.187. Ritoccati solo a Difficile (`clemente`), ora stanno tra il 47% e il 72%. A Normale restano sopra il 90%.
 - Trovato da `test/oggi.cjs`: l'incarico restava aperto anche oltre un punto in cui la storia cambia tono. Ora si chiude prima.
+
+## 0.189.0: nessuna parte piccola
+
+- Misurati tutti gli scontri della storia principale a Difficile, 60 partite ciascuno, prima e dopo gli aiuti delle versioni 0.185-0.187: quelli comuni sono rimasti impegnativi come prima, quindi nessun ritocco. I capi erano già stati sistemati nella 0.188.0.
+- Un incarico facoltativo nel capitolo 5, alla Rocca, per tre compagni con poche battute: due scene, tre persone da convincere, una scelta a testa e due nella scena finale. Se qualcuno non è nel gruppo, le sue battute non ci sono e il resto regge.
+- Nessun modo di giocare nuovo: l'appello di «Il primo nome», con un altro schema.
+- Quello che si costruisce resta alla Rocca; ci sono una conversazione al falò, un oggetto con il suo effetto e la sua nicchia, e un segno da ritrovare più avanti.
+- Scene guardate in foto: una persona del pubblico era coperta dai compagni, spostata; la chiusura era più chiara della serata, ora resta notte.
+- Limite: chi ha già passato la Rocca del capitolo 5 non lo trova, se non in una nuova partita.
