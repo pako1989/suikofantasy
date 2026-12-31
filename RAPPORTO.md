@@ -858,3 +858,10 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Misure dei capi in automatico: Normale 100%, Difficile dal 50% al 78% negli scontri veri; quelli del libro sono facili apposta.
 - Prova `test/cronaca.cjs`: quattro giri con scelte diverse, tre finali, scontri veri.
 - Limiti: volti classici e apertura a pixel provvisori (i minuti gratuiti per creare immagini erano finiti). Niente prova su un telefono vero.
+
+## 0.164.0: tecniche che cambiano con l'uso
+
+- Ventuno compagni, quarantadue tecniche, due strade ciascuna: si contano gli usi negli scontri della storia principale, poi si sceglie dal menu. La scelta si può sempre cambiare.
+- Le strade spostano il modo di combattere, non la forza. Misurati 48 scontri con le stesse squadre, a Normale e a Difficile: vittorie 97,5% prima e 97,2% con l'una o l'altra strada a Normale, 82,5% prima e 81,8% o 84% a Difficile.
+- Nuova prova `test/evolvi.cjs`: usa ogni strada in uno scontro e fa la scelta dal menu, in verticale e in orizzontale.
+- Limiti: misure da partite automatiche. Niente prova su un telefono vero.

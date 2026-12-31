@@ -133,7 +133,9 @@ import { carica, altreStorie, ripartenze, ricomincia, ultimoDiTutti, riassunto, 
 import { racconta, atlante, attivo } from './quadri.js';
 import { fine, fissaScena } from './scena.js';
 import { schermataFine, paginaFinali, haFinali } from './epilogo.js';
+import { preparaTecniche } from './evolvi.js';
 import { T, wait, clamp } from './util.js';
+preparaTecniche();
 lega(); allaccia();
 const $ = s => document.querySelector(s);
 const g = { mode: 'title', shakeK: opts.shake, autoK: opts.regola?.[0] === VERSION && Date.now() - opts.regola[2] < 2592e5 ? opts.regola[1] : 3, r: null, atlas: null, world: null, battleV: null, fadeV: 1, icons: {} };

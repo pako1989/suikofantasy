@@ -13,6 +13,7 @@ import { STORY } from './data/story.js';
 import { diario } from './diario.js';
 import { quaderno } from './quaderno.js';
 import { novita, tutte } from './data/diario.js';
+import { cambia, manca, scelta, strade, scegli, pronte } from './evolvi.js';
 const LAB = { pv: 'PV', pe: 'PE', atk: 'Attacco', dif: 'Difesa', mag: 'Magia', res: 'Resistenza', vel: 'Velocità' };
 const members = () => [...S.party, ...Object.keys(S.roster).filter(k => !S.party.includes(k))];
 const btn = (t, f, p, cls = '', dis = false) => { const b = el('button', 'btn ' + cls, t, p); b.disabled = dis; b.onclick = () => { Audio.sfx('ok'); f(); }; return b; };
@@ -52,7 +53,7 @@ export function preparati(g, gente) {
 }
 export function openMenu(g) {
   return new Promise(res => { let api; const done = () => { g.world.followers(); res(); }; const re = f => { const y = main.scrollTop; main.innerHTML = ''; f(); main.scrollTop = y; };
-    api = shell([['Gruppo', () => gruppo(re)], ['Oggetti', () => oggetti(re)], ['Equipaggia', () => equip(re)], ['Tecniche', () => tecniche(re)], S.storia ? ['Quaderno', () => quaderno(main)] : ['Diario' + (novita(tutte()) ? ' <sup></sup>' : ''), () => diario(main, g)], ['Salva', () => salva(main, g, k => { api.close(); g.riprendi(k); })], ['Opzioni', () => opzioni(g)]], done, ultima, i => { ultima = i; }); openMenu.close = () => api.close(); });
+    api = shell([['Gruppo', () => gruppo(re)], ['Oggetti', () => oggetti(re)], ['Equipaggia', () => equip(re)], ['Tecniche' + (members().some(k => pronte(k).length) ? ' <sup></sup>' : ''), () => tecniche(re)], S.storia ? ['Quaderno', () => quaderno(main)] : ['Diario' + (novita(tutte()) ? ' <sup></sup>' : ''), () => diario(main, g)], ['Salva', () => salva(main, g, k => { api.close(); g.riprendi(k); })], ['Opzioni', () => opzioni(g)]], done, ultima, i => { ultima = i; }); openMenu.close = () => api.close(); });
 }
 // Chi guardare in Equipaggia e Tecniche: una fila di volti, prima chi combatte
 function volti(rifai) {
@@ -98,9 +99,15 @@ function perle(re, m) {
   P.forEach((k, i) => { const q = el('div', 'card win', `<div class="sp"><h3><i class="perla ${k}"></i>${ITEMS[k].name}</h3><p>${ITEMS[k].d}</p></div>`, main); btn('Slega', () => { slega(sel, i); rifai(); }, q); }); void c;
   const el1 = P.some(k => ITEMS[k].el); for (const k of L) { const q = el('div', 'card win', `<div class="sp"><h3><i class="perla ${k}"></i>${ITEMS[k].name}${S.items[k] > 1 ? ' ×' + S.items[k] : ''}</h3><p>${ITEMS[k].d}</p>${el1 && ITEMS[k].el ? '<p>Di elementi ne vale uno solo: il primo legato.</p>' : ''}</div>`, main); btn('Lega', () => { if (lega(sel, k)) rifai(); }, q, 'pri', P.length >= n); }
 }
+let aperta = ''; // la tecnica di cui si stanno guardando le strade
 function tecniche(re) {
   volti(() => re(() => tecniche(re))); const id = sel, costo = k => { const s = SKILLS[k]; return s.kind === 'arte' ? s.pe + ' PE' : s.kind === 'ris' ? '100 PS' : s.ps + ' PS'; };
-  for (const k of [...skillsOf(id), CHARS[id].ris]) { const s = SKILLS[k]; el('div', 'card win tecnica', `<div class="sp"><h3>${s.name}</h3><p>${s.d || ''}</p></div><p><b>${costo(k)}</b>${s.el ? `<br>${ELEM[s.el][0]}` : ''}</p>`, main); }
+  for (const k of [...skillsOf(id), CHARS[id].ris]) {
+    const s = SKILLS[k]; el('div', 'card win tecnica', `<div class="sp"><h3>${s.name}</h3><p>${s.d || ''}</p>${cambia(id, k) && manca(id, k) ? `<p class="nota">Usala ancora ${manca(id, k) === 1 ? 'una volta' : manca(id, k) + ' volte'} e potrà cambiare.</p>` : ''}</div><p><b>${costo(k)}</b>${s.el ? `<br>${ELEM[s.el][0]}` : ''}</p>`, main);
+    if (!cambia(id, k) || manca(id, k)) continue; const n = scelta(id, k), apre = `${id} ${strade(k)[0]}`, rifai = () => re(() => tecniche(re));
+    if (aperta !== apre) { const c = el('div', 'full riga-strade', '', main); btn(n ? 'Cambia strada' : 'Scegli come cambia', () => { aperta = apre; Audio.sfx('ok'); rifai(); }, c, pronte(id).includes(strade(k)[0]) ? 'pri' : ''); continue; }
+    const c = el('div', 'full strade', '<p>Scegline una. Puoi cambiare idea quando vuoi.</p>', main); strade(k).forEach((q, i) => { const t = SKILLS[q], b = el('button', 'strada' + (i === n ? ' on' : ''), `<b>${i ? '' : 'Com\'era: '}${t.name}</b><i>${costo(q)}</i><small>${t.d}</small>`, c); b.onclick = () => { scegli(id, k, i); aperta = ''; if (!members().some(q => pronte(q).length)) root.querySelectorAll('nav button')[3]?.querySelector('sup')?.remove(); Audio.sfx('ok'); rifai(); }; });
+  }
   const C = COMBOS.filter(c => c.pair.includes(id) && c.pair.every(p => S.roster[p]) && !(c.tranne && c.tranne === S.storia) && (!c.solo || c.solo === S.storia)); if (C.length) el('h4', 'full', 'Combo', main); for (const c of C) el('div', 'card win tecnica', `<div class="sp"><h3>${c.name}</h3><p>Con ${c.pair.filter(p => p !== id).map(p => esc(CHARS[p].name)).join(' e ')}${S.bond?.[c.id] ? ` · legame ${'★'.repeat(Math.min(3, S.bond[c.id]))}` : ''}</p><p>${c.d}</p></div><p><b>30 PS</b><br>a testa</p>`, main);
   if (C.length) el('p', 'full nota', 'Per una combo servono i due compagni vicini.', main);
 }
