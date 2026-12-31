@@ -4,11 +4,13 @@ import { COPPIE } from './data/coppie.js';
 import { RUOLI } from './data/ruoli.js';
 import { COPRO, INSIEME, PARTE } from './data/copro.js';
 import { ARRESI, RESA } from './data/resa.js';
+import { PARLA, VOLTE } from './data/parla.js';
 import { opera, S, stats, skillsOf, diff, salita, perleDi, bloccato, eroe } from './state.js';
 export const GW = 9, GH = 6; // la larghezza vera è quella dello scontro: `core.w`
 const ALTURA = 1.25; // danni in più per chi colpisce dall'alto verso il basso
 const K = 58; export const dist = (a, b) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
 const SPALLE = 1.25; // danni in più per attacchi e tecniche che arrivano alle spalle
+const ESITA = 20; // quanto tempo perde un capo che ascolta
 const PAURA = 1.3; // danni in più su chi ha creduto a una minaccia
 const ERBA = .8, VENTO = .85; // l'erba alta ripara da lontano; col vento forte i colpi da lontano perdono forza
 const FIAMMA = 9; // per quante azioni brucia l'erba
@@ -79,6 +81,14 @@ export class Core {
     const ok = this.rand() < this.crede(v), F = CHARS[u.id].bluff, frasi = typeof F === 'function' ? F() : F, R = v.replica || ['Certo, certo.']; ev.push({ t: 'bluff', u, v, ok, frase: frasi[Math.floor(this.rand() * frasi.length)], risposta: ok ? '' : R[Math.floor(this.rand() * R.length)] }); v.gab = (v.gab || 0) + 1;
     if (!ok) { this.buff(ev, v, 'furia'); v.piano = null; this.gloria(ev, u, -15); return; }
     v.st.paura = 2; v.piano = null; v.at += v.boss ? 18 : 45; ev.push({ t: 'txt', u: v, s: 'Ci crede' }); this.ferma(ev, v); if (!v.big && !v.fisso) { const q = this.scivola(u, v, 1); if (q.x !== v.x || q.y !== v.y) { v.x = q.x; v.y = q.y; ev.push({ t: 'spinta', u: v }); } }
+  }
+  // Parlare in battaglia (data/parla.js): che cosa può dire `u` al capo, adesso. Nulla se ha già parlato, se si è già parlato abbastanza o se il capo è a terra
+  parola(u) { if (S.storia || u.side) return null; const v = this.alive(1).find(q => q.boss), q = v && !(this.detto?.size >= VOLTE) && !this.detto?.has(u.id) && PARLA[this.id]?.find(q => q.chi === u.id); return q ? { ...q, v } : null; }
+  dice(ev, u) {
+    const q = this.parola(u); if (!q) return; const v = q.v; (this.detto ||= new Set()).add(u.id); ev.push({ t: 'parla', u, v, q });
+    if (q.e === 'esita') { v.at += ESITA; ev.push({ t: 'txt', u: v, s: 'Ritardo' }); }
+    if (q.e === 'apre') this.incrina(ev, v, v.gdMax && !v.rotta ? Math.min(v.gd, 2) : 0);
+    if (q.e === 'cuore') for (const k of this.squadra()) { k.ps = Math.min(100, k.ps + 15); ev.push({ t: 'txt', u: k, s: '+15 PS' }); }
   }
   cade(ev, v) { ev.push({ t: 'ko', u: v }); if (this.fama !== null) this.gloria(ev, v, v.side ? 3 : -15); if (!v.side) this.cadute++; this.ferma(ev, v); if (v.scoppio) for (const q of this.alive()) if (q !== v && this.d(q, v) <= 1) { q.st.dot = 3; ev.push({ t: 'txt', u: q, s: 'Spore' }); } }
   get restano() { return Math.max(0, (this.meta?.turni || 0) - this.fatti); }
@@ -200,6 +210,7 @@ export class Core {
     if (a.k === 'combo') { const c = a.combo, m = c.mate; u.ps -= 30; m.ps -= 30; ev.push({ t: 'combo', u, m, c, cell: a.cell }); const e2 = []; if (c.heal || c.buff || c.haste) for (const v of this.alive(u.side)) { if (c.heal) this.heal(e2, v, v.maxPv * c.heal); if (c.buff) this.buff(e2, v, c.buff); if (c.haste && v !== u) v.at = Math.max(1, v.at - c.haste); } if (c.pow) { const [j, colpo] = this.inDue(u, c); for (const v of this.targets(a.cell, c.area || 0, 1 - u.side)) for (let i = 0; i < (c.hits || 1) && v.pv > 0; i++) this.hurt(e2, j, v, colpo, 1 / (c.hits || 1), i); this.cambiaTerra(e2, c.el, a.cell, c.all ? 99 : c.area || 0); } if (c.healPair) for (const v of [u, m]) this.heal(e2, v, v.maxPv * c.healPair); ev.push({ t: 'fx', fx: c.heal ? 'heal' : { tempo: 'time', terra: 'smash', acqua: 'ice', fuoco: 'fire', vento: 'wind' }[c.el] || 'slash', cell: a.cell || u, area: c.area, all: c.all, ev: e2, u, big: 1 }); this.end(u, 120); }
     if (a.k === 'item') { const it = ITEMS[a.id]; S.items[a.id]--; if (!S.items[a.id]) delete S.items[a.id]; const e2 = [], v = a.target; if (it.use === 'heal') this.heal(e2, v, it.v); if (it.use === 'healall') for (const q of this.alive(u.side)) this.heal(e2, q, it.v); if (it.use === 'pe') { v.pe = Math.min(v.maxPe, v.pe + it.v); e2.push({ t: 'txt', u: v, s: `+${it.v} PE` }); } if (it.use === 'ps') { v.ps = Math.min(100, v.ps + it.v); e2.push({ t: 'txt', u: v, s: `+${it.v} PS` }); } if (it.use === 'revive') { v.pv = Math.round(v.maxPv * it.v); v.at = 60; e2.push({ t: 'rise', u: v }); } if (it.use === 'bomb') for (const q of this.targets(a.cell, 1, 1 - u.side)) { q.pv = Math.max(this.f.until && q.boss ? 1 : 0, q.pv - it.v); e2.push({ t: 'dmg', u: q, n: it.v }); if (q.pv <= 0) { e2.push({ t: 'ko', u: q }); this.ferma(e2, q); } } ev.push({ t: 'act', u, sk: { name: it.name, kind: 'obj' }, cell: a.cell || v }, { t: 'fx', fx: it.use === 'bomb' ? 'fire' : 'heal', cell: a.cell || v, area: it.use === 'bomb' ? 1 : 0, ev: e2, u }); this.end(u, 80); }
     if (a.k === 'bluff') { this.minaccia(ev, u, a.target); this.end(u, 70); }
+    if (a.k === 'parla') { this.dice(ev, u); this.end(u, 60); }
     if (a.k === 'def') { u.def = true; u.ps = Math.min(100, u.ps + 12); ev.push({ t: 'txt', u, s: 'In guardia' }); this.end(u, 70); } if (a.k === 'move') this.end(u, 60); if (this.meta?.k === 'applauso' && !u.side) { this.plaude(ev, u, a); if (ev.some(e => e.t === 'rotta' || e.ev?.some(q => q.t === 'rotta'))) this.plauso(ev, u, 6); }
     this.gira(u, a); this.alza(ev); this.rinforzi(ev); this.ondata(ev); return this.svolte(ev);
   }
