@@ -29,6 +29,8 @@ import { attoQr, vistoQr, riga, COSE69 } from './data/story69.js';
 import { attoNc, vistoNc, COSE70 } from './data/story70.js';
 import { attoSg, vistoSg, postiSg, COSE71 } from './data/story71.js';
 import { attoMt, vistoMt, COSE72 } from './data/story72.js';
+import { attoFp, vistoFp, COSE73 } from './data/story73.js';
+import { attoFd, vistoFd, COSE74 } from './data/story74.js';
 import { COSE56, SERE56, visto as vistoPa, luci as luciPa, GIA as GIA56 } from './data/story56.js';
 import { COSE55, CLIENTI, visto as vistoUf, luci as luciUf } from './data/story55.js';
 import { CASE52, ORDINE52, SCRICCHIOLII, messi, fatta } from './data/story52.js';
@@ -173,6 +175,12 @@ const PAGINE = {
   spai1(carta) {
     const visti = S.flags.vistiCs || {}, chiaro = t => t.split('\n')[0].replace(/^\| /, '').replace(/\*/g, '');
     for (const k of ORDINE52) { const q = CASE52[k], m = messi(k), V = Object.keys(visti[k] || {}), n = S.flags.rumoriCs?.[k] || 0; carta(`Da ${q.nome}${fatta(k) ? ': fatto' : ''}`, `<p>${Object.entries(q.cose).map(([c, o]) => `<b>${esc(o.n[0].toUpperCase() + o.n.slice(1))}</b>: ${m[c] ? 'posa qui: ' + esc(q.posti[m[c]].l) : 'ancora in tasca'}.`).join('<br>')}</p>${V.length ? V.map(p => `<p><b>${esc(q.posti[p].l[0].toUpperCase() + q.posti[p].l.slice(1))}</b><br>${esc(chiaro(q.posti[p].t))}</p>`).join('') : ''}${n ? `<p><i>Scricchiolii: ${n} su ${SCRICCHIOLII}.</i></p>` : ''}`); }
+  },
+  ferro(carta) {
+    ['Una cosa al giorno', 'La stufa Primavera', 'La notte più fredda', 'Dieci minuti'].forEach((t, i) => { const L = i <= attoFd() ? Object.entries(COSE74[i]).filter(([k]) => vistoFd(k)) : []; if (L.length) carta(t, L.map(([, c]) => `<p>${esc(c[0])}</p>`).join('')); });
+  },
+  programma(carta) {
+    ['Montepicchio', 'Tre Fontane', 'Salitalunga', 'Altariva'].forEach((t, i) => { const L = i <= attoFp() ? Object.entries(COSE73[i]).filter(([k]) => vistoFp(k)) : []; if (L.length) carta(t, L.map(([, c]) => `<p>${esc(c[0])}</p>`).join('')); });
   },
   tacca(carta) {
     ['La parete', 'Nel fienile, di qua dal ponte', 'Nel mulino, di là dal ponte', 'L\'ultima notte'].forEach((t, i) => { const L = i <= attoMt() ? Object.entries(COSE72[i]).filter(([k]) => vistoMt(k)) : []; if (L.length) carta(t, L.map(([, c]) => `<p>${esc(c[0])}</p>`).join('')); });

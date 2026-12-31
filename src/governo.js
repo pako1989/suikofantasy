@@ -1,5 +1,6 @@
 // Avvicinarsi a una bestia che ha paura, leggendo come sta. Lo usano «Prima mangiano le bestie» e «A primavera» (bis.js), con figura, gesti e frasi sue.
 // governo({ titolo, dice, eta: 1-3, d: passi, p: paura 0-3, v: voglia 0-2, mosse, secchi }) → 'mano' (si lascia toccare), 'corda' (la si tira a sé), 'libero' (la si scioglie)
+//   Con `figura`, `conta` e `legge` diventa anche un ferro nel fuoco: «Ferro dolce» (story74.js)
 //   La paura si legge dalle orecchie e dalle ali, la voglia dalla coda: a parole non si dicono mai. Se finisce il tempo restano solo le altre due strade.
 //   Nelle prove decide auto.governo; se manca, si fa la strada migliore.
 import { ui, el, auto } from './ui.js';
@@ -39,15 +40,15 @@ export function governo(q) {
   const { titolo, dice, eta = 1 } = q, DICE = { ...FRASI, ...q.frasi }, GESTI_ = { ...GESTI, ...q.gesti }, disegno = q.figura || figura; if (auto.on) { auto.log?.('', [titolo, dice, ...Object.values(DICE)].join('\n')); return Promise.resolve(auto.governo ? auto.governo(q) : 'mano'); }
   return new Promise(res => {
     let s = { d: q.d, p: q.p, v: q.v, mosse: q.mosse, secchi: q.secchi || 0 }, fine = false; const okP = Input.onOk, menuP = Input.onMenu;
-    const d = el('div', '#governo win' + (q.fuori ? ' fuori' : ''), `<b>${titolo}</b><p>${dice}</p><div class="stalla"><div class="bestia"></div><div class="mano" aria-hidden="true"></div></div><p class="voce" aria-live="polite"></p><div class="stato"></div><div class="gesti"></div><div class="altre"></div>`, ui.root), $ = x => d.querySelector(x);
+    const d = el('div', '#governo win' + (q.fuori ? ' fuori' : '') + (q.scena ? ' ' + q.scena : ''), `<b>${titolo}</b><p>${dice}</p><div class="stalla"><div class="bestia"></div><div class="mano" aria-hidden="true"></div></div><p class="voce" aria-live="polite"></p><div class="stato"></div><div class="gesti"></div><div class="altre"></div>`, ui.root), $ = x => d.querySelector(x);
     const esci = r => { if (fine) return; fine = true; d.classList.add('fatto'); Audio.sfx(r === 'mano' ? 'heal' : r === 'corda' ? 'slash' : 'wind'); setTimeout(() => { Input.onOk = okP; Input.onMenu = menuP; d.remove(); res(r); }, r === 'mano' ? 1300 : 500); };
     const B = Object.entries(GESTI_).map(([g, n]) => { const b = el('button', 'btn', n, $('.gesti')); b.onclick = () => { if (fine) return; s = mossa(s, g); Audio.sfx(s.come === 'scatta' ? 'no' : 'passo'); disegna(DICE[s.come]); if (presa(s)) esci('mano'); }; return [g, b]; });
     for (const [n, r] of [[q.altre?.[0] || 'Tira la corda', 'corda'], [q.altre?.[1] || 'Togli la corda', 'libero']]) { const b = el('button', 'btn', n, $('.altre')); b.onclick = () => { Audio.sfx('ok'); esci(r); }; }
     const disegna = t => {
       const D = Math.max(0, s.d); $('.bestia').innerHTML = disegno({ eta, p: s.p, v: s.v }); $('.bestia').className = `bestia ${s.come || ''}`; $('.stalla').style.setProperty('--d', D); $('.voce').textContent = t;
-      $('.stato').textContent = presa(s) ? '' : s.mosse ? `${D === 1 ? 'Un passo' : D + ' passi'} · ${s.mosse === 1 ? 'resta un momento' : `restano ${s.mosse} momenti`} ${q.tempo?.[0] || 'di luce'}` : q.tempo?.[1] || 'Si è fatto buio. Ora o la corda, o niente corda.';
+      $('.stato').textContent = presa(s) ? '' : s.mosse ? `${D === 1 ? q.conta?.[0] || 'Un passo' : `${D} ${q.conta?.[1] || 'passi'}`} · ${s.mosse === 1 ? 'resta un momento' : `restano ${s.mosse} momenti`} ${q.tempo?.[0] || 'di luce'}` : q.tempo?.[1] || 'Si è fatto buio. Ora o la corda, o niente corda.';
       for (const [g, b] of B) { b.disabled = !s.mosse || !puo(s, g); if (g === 'secchio') b.textContent = `${GESTI_.secchio}${s.secchi ? '' : q.gesti ? ' (finita)' : ' (vuoto)'}`; }
     };
-    Input.onOk = () => {}; Input.onMenu = () => {}; disegna('Guarda le orecchie. Guarda la coda.');
+    Input.onOk = () => {}; Input.onMenu = () => {}; disegna(q.legge || 'Guarda le orecchie. Guarda la coda.');
   });
 }
