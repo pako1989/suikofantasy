@@ -267,6 +267,21 @@ const D = {
     for (const [x, y, g] of [[46, 22, -.4], [80, 14, .2], [112, 24, .5]]) p.poly([[x - 9, y + 12 + b], [x + 9 * g + 8, y + 14 + b], [x + 10, y - 8 + b], [x - 6, y - 6 + b]], c, { bulge: .2 }); return foglio;
   },
   // I giganti di Ferralba: caldaia al posto della pancia, oblò, camino sulla spalla. su: 1 con le braccia in alto; che cambia testa e fregi (0 Costante, 1 Baronessa, 2 Fulmine, 3 Primo)
+  // «Non correre»: il Mugghio, alto come una casa, col muschio nel pelo e un occhio bianco; e quello dell'altra notte, con le gambe troppo dritte
+  mugghioVNc(t, f = 0) {
+    const p = new Pix(150, 150), b = [0, 2, -1][t], a = t === 2 ? 8 : 0, c = f ? '#2e2a2e' : '#4a4038', d = f ? '#221e22' : '#332b28', q = f ? '#8a6a44' : '#d8cfb8', m = '#5f7a4a', n = '#e6eff9';
+    for (const [x, k] of [[42, 0], [56, 1], [84, 0], [98, 1]]) { if (f) { p.cap(x, 92, x, 143, 2.4, k ? '#7a5a3a' : '#5a4028'); p.rect(x - 5, 141, 11, 4, '#4a3424'); } else { p.cap(x, 88 + b, x + (k ? 2 : -1) + a * .4, 118, 8, k ? c : d, { r2: 5, tex: .4 }); p.cap(x + (k ? 2 : -1) + a * .4, 118, x + a * .6, 141, 4.6, k ? c : d, { r2: 6.5, tex: .3 }); } }
+    p.ell(70, 74 + b, 42, 27, c, { tex: .7, bulge: .85 }); p.ell(92 + a * .4, 62 + b, 25, 26, c, { tex: .7, bulge: .85 });
+    for (let i = 0; i < 11; i++) p.cap(34 + i * 7.4, 88 + b, 32 + i * 7.4, 100 + b + (i * 5) % 9, 4.4, i % 2 ? d : c, { r2: 1, tex: .5 });
+    if (f) { p.cap(58, 50 + b, 64, 96 + b, 1, '#b89a6a'); for (let i = 0; i < 6; i++) p.cap(56 + i, 54 + b + i * 7, 65 + i, 52 + b + i * 7, .9, '#b89a6a'); p.poly([[76, 80 + b], [92, 78 + b], [90, 94 + b], [78, 94 + b]], '#7a6a4a', { tex: .5 }); }
+    else { for (const [x, y, r, h] of [[48, 52, 13, 5], [68, 48, 14, 5], [88, 40, 12, 5]]) p.ell(x, y + b, r, h, m, { tex: .6 }); for (const [x, y, r] of [[56, 48, 8], [80, 42, 9]]) p.ell(x, y + b, r, 3, n, { tex: .4 }); for (const x of [58, 76]) p.cap(x, 52 + b, x - 3, 66 + b, 1.6, m, { r2: .5 }); }
+    const X = 116 + a, Y = 56 + b + a * .8; p.cap(98 + a * .5, 52 + b, X - 4, Y, 15, c, { r2: 11, tex: .5 }); p.ell(X, Y, 14, 11, c, { tex: .4 }); p.cap(X + 8, Y + 4, X + 21, Y + 10, 7.6, d, { r2: 6 }); p.ell(X + 26, Y + 9, 3, 2.6, '#141014'); for (let i = 0; i < 4; i++) p.cap(X - 6 + i * 5, Y + 10, X - 8 + i * 5, Y + 24 - i * 2, 2.8, d, { r2: .7 });
+    for (const s of [0, 1]) { const x = X - 4 - s * 9, y = Y - 9, h = s ? '#b8ae98' : q; for (const [g, i, o, r, w] of [[0, 0, -5, -13, 3.4], [-5, -13, -26, -24, 3], [-26, -24, -33, -40, 2], [-14, -18, -13, -36, 2], [-5, -13, 13, -24, 2.8], [13, -24, 20, -40, 1.9], [4, -19, 3, -35, 1.8]]) p.cap(x + g, y + i, x + o, y + r, w, f ? (s ? '#6a5034' : q) : h, { r2: w * .5 }); }
+    if (f) { p.ell(X + 5, Y - 3, 2.8, 2.8, '#f0d060', { em: .9 }); p.dots([[X + 5, Y - 3]], '#241a1c', 0); } else { p.ell(X + 5, Y - 3, 2.6, 2.4, '#e8f2ff', { em: 1 }); p.cap(X, Y - 6, X + 8, Y - 6, 1.4, d); }
+    if (t === 2) p.cap(X + 14, Y + 15, X + 23, Y + 17, 2.4, '#5a2430');
+    return p;
+  },
+  mugghioFVNc: t => D.mugghioVNc(t, 1),
   costanteCGg(t, m = '#a85a34', d = '#5a4438', g = '#d0a050', l = '#ffb04a', che = 0, su = 0) {
     const p = new Pix(104, 122), b = [0, 1, 0][t], a = t === 2 ? 12 : 0, B = 14, s = '#3a2e2c';
     for (const [x, k] of [[36, -4], [66, 5]]) { p.cap(x, 82 + b, x + k, 98, 6, d); p.poly([[x + k - 9, 94], [x + k + 9, 94], [x + k + 13, 118], [x + k - 13, 118]], m, { bulge: .8, tex: .2 }); p.rect(x + k - 11, 107, 22, 2.6, g, { bulge: .7 }); for (const q of [-8, 8]) p.ell(x + k + q, 114, 1.6, 1.6, g); }

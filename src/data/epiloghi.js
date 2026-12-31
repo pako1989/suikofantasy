@@ -191,6 +191,15 @@ Lamberto impara a rifare i letti: la camera sette, alla fine, gli viene. E Isaur
 Ogni tanto un pallone storto fa tre ore controvento per venirla a trovare. Il tè è già pronto. Non lo lascia più raffreddare aspettando il momento giusto.`, `Isaura parte con Nilla e Zanobi: alla ditta serviva qualcuno che sapesse dove va messa la roba. La casetta resta aperta per chi passa, con un biglietto: «Fermatevi. Non dite *poi*».
 
 La vecchia pendola batteva tredici colpi, e adesso Isaura sa che ora è, la tredicesima. È adesso.`] },
+  correre: { c: `Il Mugghio era un costume: due trampoli, una pelle di capra e un corno. Per nove anni ha tenuto lontana la leva, e ha nascosto undici ragazzi.
+
+Ma il corno era vero, e una bestia vera ha risposto. Non dava la caccia a nessuno: riportava indietro chi scappava, come si fa con i piccoli del branco.`, f: [`Ilde l'ha portata sul lago, dove il ghiaccio reggeva lei e nessun altro. La bestia non ha lottato quasi per niente: aspettava che le dicessero che cosa fare.
+
+A Selvarupe il costume è tornato al suo chiodo, e il conto è rimasto ventitré. Quando suonano il corno, dal bosco non risponde più nessuno.`, `Il corno è finito in pezzi su un sasso, e Ilde ha detto il numero vero: trentaquattro. Poi ha chiesto che a quei ragazzi, per una volta, qualcuno domandasse che cosa volevano.
+
+In quattro sono partiti, e sono tornati. Gli altri sette, la tenente ha scritto di non averli visti.`, `Tre notti a piedi, verso nord, col corno a tracolla e una bestia alta come una casa che le camminava dietro. Sempre al passo. Di là dal Valico Bianco le hanno risposto in quaranta.
+
+Sul registro c'è scritto ventitré, e sotto una nota: «Bestia vera. Prende chi corre. Si sconsiglia di farci marciare un esercito». La nota era tutta vera.`] },
   bandiera: { c: `Non era un contagio. Era la farina: grano da semina, conciato con una polvere azzurra, e macinato lo stesso. I malati peggioravano perché mangiavano il pane bianco, e il pane bianco l'aveva ordinato Eleonora.
 
 Il primo di loro aveva soltanto il mal di mare.`, f: [`Eleonora ha gettato le cime, e ha aspettato un'ora a dire della farina, per far scendere i suoi. In quell'ora ne hanno mangiato in undici.
@@ -536,6 +545,7 @@ export const INDIZI = {
   drago: [ULTIMA, ULTIMA, 'Conta come ti sei avvicinata a lui, stagione dopo stagione. Con la corda si fa prima, ma se ne ricorda.'],
   muro: [ULTIMA, ULTIMA, 'La notte, quando bussano, si può anche rispondere. Più di una volta.'],
   faro: ['Nel faro ci sono carte e oggetti che raccontano una vecchia notte. Leggi tutto prima dell\'alba.', 'Dipende dall\'ultima scelta, all\'alba.', 'Si può arrivare all\'alba anche senza aver capito tutto.'],
+  correre: ['Dipende da che cosa decide Ilde in riva al lago.', 'Dipende da che cosa decide Ilde in riva al lago.', 'La terza strada c\'è solo per chi, l\'ultimo giorno, ha guardato bene tutto quello che c\'è in paese.'],
   bandiera: ['Dipende da che cosa decide Eleonora all\'alba, davanti al molo.', 'Dipende da che cosa decide Eleonora all\'alba, davanti al molo.', 'La terza strada c\'è solo per chi, l\'ultima sera, ha guardato bene tutto quello che c\'è sul ponte.'],
   oca: ['Dipende da che cosa decide Zelinda nell\'ultima casella.', 'Dipende da che cosa decide Zelinda nell\'ultima casella.', 'La terza risposta c\'è solo per chi, strada facendo, ha parlato con tutti quelli che aspettavano.'],
   giganti: ['Dipende da che cosa dice Egle alla fine.', 'Dipende da che cosa dice Egle alla fine.', 'La terza risposta c\'è solo per chi ha letto bene: un registro, una scritta e un\'asta.'],
