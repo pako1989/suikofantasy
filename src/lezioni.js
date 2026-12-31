@@ -11,6 +11,7 @@ const nuova = (q, v) => !q.solo && !v[q.id] && !S.flags['nota_' + q.id];
 export function spiega(core) {
   if (core.f.tut || auto.on || location.hash === '#prova' && !auto.lezioni) return [];
   const v = leggi(), o = [], m = core.meta, metti = L => { if (o.length && o.length + L.length > RIGHE) return false; o.push(...L); return true; };
+  if (core.reg && !S.flags['nota_regola_' + core.id] && metti([`<b>${core.reg.t}</b>. ${core.reg.d}`])) S.flags['nota_regola_' + core.id] = 1; // la regola di un capo viene prima di tutto
   if (m && !S.flags['nota_meta_' + m.k] && metti([m.spiega])) S.flags['nota_meta_' + m.k] = 1;
   for (const k of new Set(core.units.filter(u => u.side && u.nota).map(u => u.kind))) if (!S.flags['nota_' + k] && metti([`<b>${esc(ENEMIES[k].name)}</b>. ${ENEMIES[k].nota}`])) S.flags['nota_' + k] = 1;
   for (const q of LEZIONI) if (S.flags['nota_' + q.id]) v[q.id] = 1; // partite cominciate prima che si ricordassero per profilo
