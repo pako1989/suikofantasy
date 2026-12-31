@@ -195,6 +195,26 @@ A('legno', 'Spade di legno', 'villaggio', { strati: [
   [.05, q => q.cielo([0, '#7ab0d0'], [.6, '#bcdce0'], [1, '#f0e8c0'])],
   [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#7a9a50'); cose(q, [['flagVq', -40, 30, 1], ['flagLVq', 44, 30, 1]]); chi(q, [['bertaVq', 0, 54, 'down0']], { s: 1 }); }],
 ], vivo: [] }, 'Ogni sette anni Valdiqua e Valdilà si fanno la guerra. Tre bandiere, tre giorni, spade di legno.', 'Alle sei si smette, anche se si sta vincendo. Chi vince tiene la chiave del ponte.', 'Le spade le fa Berta, per tutti e due. E chi fa le spade, dice la regola, non gioca.');
+A('giganti', 'Braccia in alto', 'mattina', { strati: [
+  [.05, q => q.cielo([0, '#6a7a94'], [.6, '#d8a888'], [1, '#f0d0a8'])],
+  [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#8a8690'); cose(q, [['fonderiaGg', -10, 4, 1], ['costanteFerGg', 40, 24, 1]]); chi(q, [['egleGg', 8, 32, 'side0'], ['brigidaGg', -14, 32, 'side0']], { s: 1 }); }],
+], vivo: [] }, 'Ferralba è una città con una fonderia, quattro strade e un gigante. La fonderia ha troppi debiti, e la Compagnia vuole farci una stazione.', 'Resta il Palio dei Giganti. Chi vince fa le rotaie della ferrovia nuova.', 'Costante non ha mai combattuto. Però sta in piedi benissimo.');
+A('posa', 'Fermi così', 'soffitta', { strati: [
+  [.05, q => q.cielo([0, '#8a94a8'], [.6, '#c8c4c0'], [1, '#e8e0d0'])],
+  [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#e4e8f0'); cose(q, [['rifugioPs', 0, 4, 1], ['macchinaPs', 0, 40, 1]]); chi(q, [['normaPs', -40, 22, 'down0'], ['attilioGPs', -20, 22, 'down0'], ['ildaGPs', 20, 22, 'down0'], ['amosPs', 40, 22, 'down0']], { s: 1 }); }],
+], vivo: [] }, 'Sassalbo, ultimo paese prima del passo. Una fotografa è morta, e ha lasciato tutto alla sua aiutante: una macchina a soffietto e tremila lastre.', 'In una scatola di latta c\'è una stampa. Nove persone nella neve, e un viso graffiato via.', 'Dietro c\'è scritto, a matita: «Nove in posa. Quaranta secondi».');
+A('maschere', 'Buonasera a tutti e tre', 'finestra', { strati: [
+  [.05, q => q.cielo([0, '#1c1a34'], [.6, '#5a3a5a'], [1, '#c87a4a'])],
+  [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#4a4450'); cose(q, [['teatroCn', 0, 6, 1]]); chi(q, [['lucillaCn', 0, 40, 'down0']], { s: 1 }); }],
+], vivo: [] }, 'Candelora, una città di scale. In cima c\'è un teatro, chiuso da quindici anni.', 'La sera in cui cadde il lampadario, tre persone firmarono che era stata Lucilla. Lei scappò, e in città il suo nome è diventato un modo di dire.', 'Adesso è tornata. Con una valigia, dentro cui ce ne sono altre due.');
+A('nome', 'Il primo nome', 'lettera', { strati: [
+  [.05, q => q.cielo([0, '#2a2c4a'], [.6, '#7a4a4a'], [1, '#c8804a'])],
+  [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#5a4a3a'); cose(q, [['campanaPn', 40, 10, 1], ['registroPn', 0, 40, 1]]); chi(q, [['holtPn', -30, 30, 'down0'], ['lorisPn', 30, 34, 'side0', 1]], { s: 1 }); }],
+], vivo: [] }, 'Forte Falco, molti anni prima della capitana. Qualche decina di brande, un pozzo, un cancello.', 'La sergente parte domani. Il registro lo lascia a Holt, che perde gli stivali e in aritmetica prendeva quattro.', 'Quarantaquattro nomi. Basta chiamarli, e ascoltare chi risponde.');
+A('tavola', 'Un Vohl a tavola', 'finestra', { strati: [
+  [.05, q => q.cielo([0, '#161a2c'], [.7, '#252a42'], [1, '#3a3a50'])],
+  [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#4a3630'); cose(q, [['tavolaVt', 0, 24, 1]]); chi(q, [['padreVt', -48, 30, 'side0'], ['selene', 0, 12, 'down0'], ['kasimir', 48, 30, 'side0', 1]], { s: 1 }); }],
+], vivo: [] }, 'Vostrad, due anni prima. Il capitano Kasimir Vohl torna a casa in licenza.', 'Casa Vohl ha ventidue finestre e una luce sola. Il padre è generale, la sorella è appena diventata Inquisitrice.', 'Tutti e tre sanno che c\'è una cosa di cui parlare. Nessuno comincia.');
 A('traduttrice', 'La traduttrice', 'cella', { strati: [
   [.05, q => q.cielo([0, '#1a1c28'], [.7, '#2a2a38'], [1, '#3a3640'])],
   [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#4a3a30'); cose(q, [['tavoloTr', 0, 22, 1]]); chi(q, [['belcastroTr', -46, 40, 'side0'], ['vandaTr', 0, 14, 'down0'], ['ragnaTr', 46, 40, 'side0', 1]], { s: 1 }); }],

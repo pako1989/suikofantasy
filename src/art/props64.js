@@ -1,0 +1,18 @@
+// Arredi di «Il primo nome». Hanno tutti un nome che finisce in Pn.
+//   registroPn (2x1) il leggio col registro · pagaPn il tavolino delle paghe · campanaPn la campana · brandaPn (2x1) quella di Isacco · stivaliPn (2x1) undici stivali · tavolaPn (4x2) la tavola con un piatto solo · scaffaPn (3x1) i vecchi registri · vecchioPn un registro vecchio · carroPn (4x2) il carro
+import { PROPS, FOOT, LIGHTS, mk } from './props.js';
+const L = '#7a5236', S = '#4a3226', P = '#efe6d0', G = '#8a90a0', N = '#2a2420', O = '#c9a44e', C = '#6a3a2a';
+const libro = (p, x, y, w, h, c) => { p.rect(x, y, w, h, c, { bulge: .4, tex: .5 }); p.rect(x + 2, y + 2, w - 4, 1.4, O); p.rect(x + 2, y + h - 3.4, w - 4, 1.4, O); };
+Object.assign(PROPS, {
+  registroPn: () => mk(38, 38, p => { p.rect(16, 20, 6, 17, S); p.rect(9, 34, 20, 4, S); p.poly([[3, 12], [35, 12], [31, 24], [7, 24]], L, { tex: .5 }); p.poly([[6, 8], [18, 10], [18, 21], [8, 20]], P); p.poly([[32, 8], [20, 10], [20, 21], [30, 20]], P); for (let i = 0; i < 4; i++) { p.rect(9, 11.4 + i * 2.3, 8, .9, G); p.rect(21.6, 11.4 + i * 2.3, 8, .9, G); } p.rect(18, 9, 2, 13, C); }),
+  pagaPn: () => mk(34, 34, p => { p.rect(3, 16, 4, 16, S); p.rect(27, 16, 4, 16, S); p.rect(1, 12, 32, 7, L, { bulge: .4, tex: .5 }); p.poly([[6, 7], [19, 6], [20, 16], [7, 17]], P); for (let i = 0; i < 3; i++) p.rect(8.6, 9 + i * 2.4, 9, .9, G); for (const [x, y] of [[25, 14], [28, 12], [24, 11]]) p.ell(x, y, 2.6, 1.6, O, { bulge: .6 }); }),
+  campanaPn: () => mk(36, 56, p => { p.rect(4, 4, 4, 50, S); p.rect(28, 4, 4, 50, S); p.rect(1, 2, 34, 5, L, { bulge: .4 }); p.poly([[12, 24], [14, 11], [22, 11], [24, 24]], O, { bulge: .8 }); p.rect(10, 23, 16, 4, '#a8843a', { bulge: .5 }); p.ell(18, 28, 2, 2, N); p.rect(17.4, 28, 1.2, 14, P); }),
+  brandaPn: () => mk(38, 38, p => { p.rect(2, 4, 4, 32, S); p.rect(32, 4, 4, 32, S); p.rect(4, 8, 30, 26, '#c8ccd8', { bulge: .4 }); p.rect(4, 17, 30, 17, '#3f5f8a', { bulge: .4, tex: .4 }); p.rect(8, 9, 22, 7, '#f4f2ec', { bulge: .8 }); p.rect(4, 17, 30, 2.4, '#e8e4d8'); }),
+  stivaliPn: () => mk(40, 24, p => { [[2, 13, N], [9, 10, C], [15, 15, '#4a3a2a'], [22, 11, N], [28, 14, '#5a4632'], [34, 9, C]].forEach(([x, h, c]) => { p.rect(x, 20 - h, 4, h - 2, c, { bulge: .8 }); p.ell(x + 3.4, 19, 3.6, 2.4, c, { bulge: .8 }); }); }),
+  tavolaPn: () => mk(74, 40, p => { for (const x of [5, 65]) p.rect(x, 24, 4, 15, S); p.rect(1, 11, 72, 15, L, { bulge: .3, tex: .6 }); p.rect(1, 25, 72, 4, S); p.ell(60, 17, 6, 3.4, '#c8b48c', { bulge: .7 }); p.ell(60, 13.6, 6.4, 2.6, '#e6dcc4', { bulge: .7 }); p.rect(20, 7, 3, 9, P); p.poly([[20, 7], [21.5, 2], [23, 7]], '#ffc860'); }),
+  scaffaPn: () => mk(56, 52, p => { p.rect(1, 1, 54, 50, S, { bulge: .3 }); p.rect(4, 4, 48, 20, '#2e201a'); p.rect(4, 28, 48, 20, '#2e201a'); for (let j = 0; j < 2; j++) for (let i = 0; i < 7; i++) p.rect(6 + i * 6.4, 7 + j * 24 + (i * 7 % 3), 5, 17 - (i * 7 % 3), ['#6a3a2a', '#4a5a3a', '#3f4f6a', '#7a5a34'][(i + j) % 4], { bulge: .5 }); }),
+  vecchioPn: () => mk(30, 32, p => { p.rect(4, 14, 22, 17, L, { bulge: .3, tex: .6 }); p.rect(4, 14, 22, 3, S); libro(p, 5, 3, 20, 13, C); }),
+  carroPn: () => mk(76, 52, p => { p.rect(4, 18, 66, 18, L, { bulge: .3, tex: .7 }); p.rect(2, 14, 70, 5, S); p.rect(10, 6, 16, 10, '#8a6a42', { bulge: .4 }); p.rect(30, 8, 12, 8, '#4a5a6a', { bulge: .4 }); for (const x of [16, 58]) { p.ell(x, 40, 10, 10, S); p.ell(x, 40, 7, 7, '#9a7a52'); p.ell(x, 40, 2.4, 2.4, S); } }),
+});
+Object.assign(FOOT, { registroPn: [2, 1], pagaPn: [2, 1], campanaPn: [2, 1], brandaPn: [2, 2], stivaliPn: [2, 1], tavolaPn: [4, 2], scaffaPn: [3, 1], vecchioPn: [2, 1], carroPn: [4, 2] });
+Object.assign(LIGHTS, { tavolaPn: [[1, .82, .5], 90, 1, 30] });

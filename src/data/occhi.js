@@ -8,7 +8,7 @@ import { MAPS } from './maps.js';
 import { CHATS } from './chats.js';
 import { CHARS } from './chars.js';
 // Le copie si fanno a mappe caricate (`mappeOcchi`, chiamata da src/occhi.js)
-const COPIE = [], copia = (k, da) => { COPIE.push([k, da]); return k; };
+export const COPIE = [], copia = (k, da) => { COPIE.push([k, da]); return k; };
 export const mappeOcchi = () => { for (const [k, da] of COPIE) MAPS[k] = { ...MAPS[da], copia: 1, exits: [], doors: [], chests: [], foes: [], save: null }; };
 const F = k => S.flags[k], set = (k, v = 1) => { S.flags[k] = v; };
 // Segna una cosa fatta; restituisce quante se ne sono fatte

@@ -6,7 +6,7 @@ import { CHARS } from './data/chars.js';
 import { miniatura, portraitURL } from './art/portraits.js';
 import { mappaScelte } from './data/scelte.js';
 import { conto } from './data/impronte.js';
-import { aperti, rivivi, titolo } from './occhi.js';
+import { aperti, rivivi, titolo, daSentire, fatta } from './occhi.js';
 import { chiudiMenu } from './menu.js';
 import { persone, mondo, nuova, leggi, novita, tutte, GRUPPI, CAPITOLI_MONDO } from './data/diario.js';
 import { PAGINE, trovata, mancanti, foglio } from './data/pagine.js';
@@ -46,7 +46,7 @@ export function diario(main, g) {
     incarichi();
     const r = el('div', 'full racconti', '<h4>Racconti illustrati</h4>', main); for (const k in RACCONTI) if (vale(RACCONTI[k].se)) { const R = RACCONTI[k], b = tasto(`<span>${esc(R.t)}<small>${esc(R.sotto || 'Prima di cominciare')}</small></span>`, 'win', async () => { const m = Audio.current; await racconta(k); Audio.music(m); }, r); b.prepend(anteprima(k)); }
     const V = Object.entries(FILMATI).filter(([, f]) => vale(f.se)); if (V.length) { const q = el('div', 'full racconti occhi', '<h4>Filmati</h4>', main); for (const [k, f] of V) tasto(`<span>${esc(f.t)}<small>${esc(f.sotto)}</small></span>`, 'win', async () => { const m = Audio.current; await filmatoStoria(k, 1); Audio.music(m); }, q); }
-    const O = aperti(); if (O.length && g.mode === 'world') { const q = el('div', 'full racconti occhi', '<h4>Con altri occhi</h4>', main); for (const o of O) tasto(`<span>${esc(titolo(o))}<small>${esc(o.quando)}${(S.occhi || []).includes(o.id) ? ' · già rivissuto' : ''}</small></span>`, 'win', async () => { if (await ui.choose('Si gioca un ricordo. La partita resta ferma dov\'è.', ['Rivivi', 'Non adesso'], { menu: 1 })) return; chiudiMenu(); setTimeout(() => g.world.run(C => rivivi(C, o.id)), 60); }, q); }
+    for (const [h4, O, gia, chiede, fa] of [['Con altri occhi', aperti(), 'già rivissuto', 'Si gioca un ricordo. La partita resta ferma dov\'è.', 'Rivivi'], ['Racconti al falò', daSentire(), 'già ascoltato', 'Si gioca un racconto. La partita resta ferma dov\'è.', 'Ascolta']]) if (O.length && g.mode === 'world') { const q = el('div', 'full racconti occhi', `<h4>${h4}</h4>`, main); for (const o of O) tasto(`<span>${esc(titolo(o))}<small>${esc(o.quando)}${fatta(o) ? ` · ${gia}` : ''}</small></span>`, 'win', async () => { if (await ui.choose(chiede, [fa, 'Non adesso'], { menu: 1 })) return; chiudiMenu(); setTimeout(() => g.world.run(C => rivivi(C, o.id)), 60); }, q); }
     el('div', 'card win full', `<div class="sp"><h3>Compagni incontrati</h3><div class="stelle">${Array.from({ length: Math.max(20, Object.keys(S.roster).length) }, (_, i) => { const id = Object.keys(S.roster)[i]; return `<div class="${id ? '' : 'no'}">${id ? esc(CHARS[id].full) : '· · ·'}</div>`; }).join('')}</div></div>`, main);
     el('div', 'card win full', `<div class="sp"><h3>Mappa delle scelte</h3>${conto() ? `<p>${conto()}</p>` : ''}${mappaScelte(esc)}</div>`, main);
     el('div', 'card win full', `<div class="sp"><h3>Ultime battute</h3>${ui.log.slice(-40).map(([n, t]) => n === '»' ? `<p><i>Hai scelto: ${esc(t)}</i></p>` : `<p>${n ? `<b style="color:var(--oro)">${esc(n)}</b> ` : ''}${n ? esc(t) : `<i>${esc(t)}</i>`}</p>`).join('') || '<p>Ancora niente.</p>'}</div>`, main);
