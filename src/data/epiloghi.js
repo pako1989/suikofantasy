@@ -191,6 +191,13 @@ Lamberto impara a rifare i letti: la camera sette, alla fine, gli viene. E Isaur
 Ogni tanto un pallone storto fa tre ore controvento per venirla a trovare. Il tè è già pronto. Non lo lascia più raffreddare aspettando il momento giusto.`, `Isaura parte con Nilla e Zanobi: alla ditta serviva qualcuno che sapesse dove va messa la roba. La casetta resta aperta per chi passa, con un biglietto: «Fermatevi. Non dite *poi*».
 
 La vecchia pendola batteva tredici colpi, e adesso Isaura sa che ora è, la tredicesima. È adesso.`] },
+  cinque: { c: `Cinque chiavi, e una porta che da vent'anni nessuno riapriva: le avevano girate da fuori, con undici persone dentro. Ognuna delle cinque famiglie credeva di essere la sola a saperlo. Ma dal vecchio camino in nove erano usciti, e uno di loro, Sesto, aveva scritto le lettere.`, f: [`Zelmira ha capito chi lavorava per il Consorzio, e ha scelto di lasciargli le mani libere. In cinque hanno riaperto la porta, e il registro è arrivato in superficie proprio in quelle mani.
+
+In piazza si è fatto l'appello del turno di notte, vent'anni dopo. Qualcuno, dal fondo, ha risposto: presente. Sul muro del municipio il nome Tagliavia non è più un insulto.`, `Il registro si è perso nell'acqua. Senza carte non c'è un processo, e sul giornale continuano a non esserci vittime.
+
+Nella casa dell'argano, però, ci sono undici medagliette nuove appese ai ganci. Ogni sera Zelmira legge i nomi ad alta voce. Li sa a memoria.`, `Hanno firmato, come avevano firmato i loro genitori. Zelmira ha una barca nuova, e in paese nessuno parla più male di suo padre.
+
+Le pompe sono ferme e il lago è liscio. Certe notti, nel tubo che passa dentro il muro di casa, si sentono tre colpi. È il gelo, si dice Zelmira. È giugno.`] },
   legno: { c: `La guerra finta delle due valli ricordava una guerra vera, che nessuno voleva più nominare. Il Maggiore Grifa è venuto per il ponte, e la chiave la vuole sul serio. Le spade di legno di Berta si trovano davanti spade di ferro.`, f: [`Berta ha raccontato la verità a tutte e due le valli, e adesso combattono insieme. Grifa si arrende.
 
 Non lo cacciano. Alla guerra seguente, sette anni dopo, le squadre sono tre e lui fa il giudice: alle sei fischia, e si smette. Soprattutto se si sta vincendo.`, `Il ponte è salvo, ma Berta si tiene per sé quello che ha scoperto. La gente festeggia una vittoria e non sa quanto ci è andata vicino.
@@ -434,6 +441,7 @@ export const INDIZI = {
   drago: [ULTIMA, ULTIMA, 'Conta come ti sei avvicinata a lui, stagione dopo stagione. Con la corda si fa prima, ma se ne ricorda.'],
   muro: [ULTIMA, ULTIMA, 'La notte, quando bussano, si può anche rispondere. Più di una volta.'],
   faro: ['Nel faro ci sono carte e oggetti che raccontano una vecchia notte. Leggi tutto prima dell\'alba.', 'Dipende dall\'ultima scelta, all\'alba.', 'Si può arrivare all\'alba anche senza aver capito tutto.'],
+  cinque: ['Conta chi si accusa, e quello che si fa subito dopo.', 'Conta chi si accusa, e quello che si fa subito dopo.', 'Quando la porta è aperta, qualcuno fa un\'offerta.'],
   legno: ['Berta scopre qualcosa sul passato delle due valli. Alla fine può decidere che cosa farne.', 'Berta scopre qualcosa sul passato delle due valli. Alla fine può decidere che cosa farne.', 'Prima dello scontro decisivo si sceglie con quali armi andarci.'],
   fila: ['Lungo la discesa ci sono indizi che non quadrano. Raccoglili, e parlane prima che sia finita.', 'Dipende da che cosa fa Tullia di un certo foglio, alla fine.', 'Dipende da che cosa fa Tullia di un certo foglio, alla fine.'],
   casa: ['Conta dove si nasconde una cosa: scegli un posto che regga davvero agli anni.', 'Conta dove si nasconde una cosa. Prova un posto buono, ma non il migliore, la prima volta.', 'Conta dove si nasconde una cosa. Nell\'ultima epoca si può anche sbagliare posto.'],

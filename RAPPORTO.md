@@ -843,3 +843,11 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Gli incontri singoli, i doni e la trama non cambiano; nessun premio nuovo.
 - `test/tracce.cjs` le gioca tutte in due varianti: non compaiono con un favore solo, si vedono una volta sola, ognuno torna al suo posto.
 - Limiti: chi ha già superato il momento in cui due persone sono alla Rocca insieme non vede quella scena. Guardate in foto solo in verticale.
+
+## 0.161.0: «Cinque chiavi»
+
+- Storia nuova aperta a tutti, circa 4500 parole a partita, cinque momenti liberi, quattro scontri, tre finali. Un ruolo cambia persona a ogni partita, mai la stessa due volte di fila.
+- Nuovo schermo: il taccuino dei sospetti. Nuova regola per gli scontri: `evita`.
+- Prova `cinque`: dodici partite con ruoli, accuse e scelte diverse; controlla anche che gli indizi portino sempre a una persona sola e che nessun indizio da solo basti.
+- Capi misurati in automatico: Normale 100%, Difficile fra il 55% e l'80%.
+- Limiti: volti classici finché non arrivano quelli dell'autore; niente prova su un telefono vero.
