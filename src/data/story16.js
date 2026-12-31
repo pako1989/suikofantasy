@@ -69,7 +69,7 @@ export async function meo(C) {
 export async function zeno(C) {
   await D(C, `zenoY r| Alla salute! La mia, che ce l'ho!
     nivesG n| Lei non è malato?
-    zenoY n| Mai! Quarant'anni che non tocco una goccia d'acqua. L'acqua arrugginisce. L'anno scorso il podestà ha fatto la fontana nuova, con le tubature, con la banda, con il discorso. Tutti a bere. Io no. Per principio.
+    zenoY n| Mai! Quarant'anni che non tocco una goccia d'acqua. L'acqua arrugginisce. Quest'anno il podestà ha fatto la fontana nuova, con le tubature, con la banda, con il discorso. Tutti a bere. Io no. Per principio.
     nivesG n| Quando, di preciso?
     zenoY n| A marzo. Mi ricordo perché sono caduto dentro.
     nivesG t| Il più sano del paese è l'ubriacone. Se lo scrivo sul rapporto, il mio superiore lo incornicia.`); annota('vino');
