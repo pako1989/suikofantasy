@@ -821,3 +821,10 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Vale per tutte e cinquanta le storie. Le partite già cominciate restano valide: l'elenco parte dal gruppo e si riempie da lì.
 - Nuova prova `test/chi.cjs`: ogni persona che parla ha la sua riga, e nessuna riga nomina chi non si è ancora incontrato. `test/schermate.cjs` guarda la pagina piena di ogni storia.
 - Limiti: le righe sono scritte a mano leggendo i testi; niente prova su un telefono vero.
+
+## 0.158.0: altre pause e rilettura finita
+
+- Divise le scene più lunghe di «Il mostro di Nives», «Carta bianca», «L'ultimo treno per il Nord», «Il primo rintocco», «E se fossi rimasto?» e «Prima mangiano le bestie», con un momento libero in mezzo.
+- Finita la rilettura per chiarezza di tutte le «Altre storie» e dei due seguiti. Corrette piccole incoerenze di giorni, numeri e nomi.
+- Trama, scelte, finali e scontri non cambiano.
+- Limiti: qualche scena resta lunga dove una pausa toglierebbe tensione. Letture fatte sul testo, non su un telefono vero.
