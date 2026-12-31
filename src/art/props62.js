@@ -1,0 +1,31 @@
+// Arredi di «La traduttrice». Hanno tutti un nome che finisce in Tr.
+//   tavoloTr (3x2) il tavolo delle trattative, con la riga · sediaTr · sgabelloTr · cameraTr la porta della stanza · frasarioTr · cappelloTr · copertaTr · elencoTr · salieraTr · carteTr il mazzo a terra · foglioTr · bozzaTr · finestraTr coi cannoni
+//   carroTr (3x1) il carro del pane, nel fosso · cannoniTr (3x1) · stallaTr (6x3) · fienoTr · muccaTr, muccaBTr · lineaTr la riga dipinta sul muro
+import { PROPS, FOOT, LIGHTS, mk } from './props.js';
+const L = '#94704e', S = '#5a4434', P = '#efe6d0', G = '#8a90a0', N = '#1c1a22', B = '#f4f2ec', R = '#8a2e34', V = '#3e5242';
+const mobile = f => () => mk(34, 34, p => { p.rect(3, 16, 4, 16, S); p.rect(27, 16, 4, 16, S); p.rect(1, 12, 32, 7, L, { bulge: .4, tex: .5 }); f(p); });
+const righe = (p, x, y, n, w) => { for (let i = 0; i < n; i++) p.rect(x, y + i * 3, w - i % 2 * 3, 1, G); };
+const mucca = (c, m) => () => mk(48, 34, p => { for (const x of [9, 15, 31, 37]) p.rect(x, 22, 4, 11, c); p.ell(24, 17, 18, 9, c, { bulge: .8 }); p.ell(18, 14, 6, 4, m); p.ell(32, 18, 5, 4, m); p.ell(42, 12, 6, 6, c, { bulge: .8 }); p.ell(46, 15, 3, 3, '#e0b0a0'); p.poly([[38, 7], [37, 2], [41, 6]], P); p.poly([[44, 6], [47, 2], [47, 7]], P); p.rect(43, 10, 1.6, 2, N); p.rect(38, 18, 6, 2, S); p.ell(41, 22, 2.6, 3, '#d8b45c', { bulge: .8 }); p.cap(7, 13, 3, 24, .9, m); });
+Object.assign(PROPS, {
+  tavoloTr: () => mk(60, 46, p => { for (const x of [4, 51]) p.rect(x, 24, 5, 21, S); p.rect(1, 12, 58, 16, L, { bulge: .3, tex: .6 }); p.rect(1, 26, 58, 4, S); p.rect(27, 12, 6, 18, B); p.poly([[6, 16], [18, 15], [20, 24], [8, 25]], P); righe(p, 10, 18, 2, 8); p.poly([[42, 15], [54, 16], [52, 25], [40, 24]], P); righe(p, 44, 18, 2, 8); p.rect(21, 13, 3, 6, N); p.poly([[22, 13], [26, 4], [25, 13]], P); p.ell(37, 19, 2.6, 2, '#d8b45c', { bulge: .7 }); }),
+  sediaTr: () => mk(22, 36, p => { p.rect(3, 2, 16, 15, S, { bulge: .3, tex: .5 }); p.rect(6, 5, 10, 9, L); p.rect(2, 17, 18, 6, L, { bulge: .4 }); p.rect(3, 23, 3, 12, S); p.rect(16, 23, 3, 12, S); }),
+  sgabelloTr: () => mk(18, 18, p => { p.ell(9, 6, 8, 4, L, { bulge: .5 }); for (const x of [3, 8, 13]) p.rect(x, 8, 2, 9, S); }),
+  cameraTr: () => mk(36, 58, p => { p.rect(1, 1, 34, 57, S, { bulge: .3 }); p.rect(4, 4, 28, 54, L, { tex: .7 }); p.rect(8, 9, 20, 18, S); p.rect(8, 33, 20, 18, S); p.ell(28, 31, 2, 2, '#d8b45c'); p.rect(12, 5, 12, 3, P); }),
+  frasarioTr: mobile(p => { p.poly([[8, 9], [16, 7], [16, 15], [8, 16]], P); p.poly([[17, 7], [26, 9], [26, 16], [17, 15]], P); righe(p, 9, 10, 2, 6); righe(p, 19, 10, 2, 6); p.rect(15.6, 7, 1.6, 9, R); }),
+  cappelloTr: () => mk(26, 44, p => { p.rect(11, 8, 4, 35, S); p.rect(5, 40, 16, 3, S); p.ell(13, 9, 12, 3.6, '#565e6a', { bulge: .6 }); p.poly([[5, 8], [7, 1], [19, 1], [21, 8]], '#565e6a', { bulge: .6 }); p.rect(6, 6, 14, 2, '#d8b45c'); }),
+  copertaTr: mobile(p => { p.rect(6, 6, 22, 9, '#5a6e8a', { bulge: .7 }); p.rect(15, 6, 4, 9, B); p.rect(6, 10, 22, 1, '#46566e'); }),
+  elencoTr: mobile(p => { p.poly([[4, 7], [16, 6], [16, 17], [5, 18]], P); p.poly([[18, 6], [30, 7], [29, 18], [18, 17]], P); righe(p, 6, 9, 3, 9); righe(p, 20, 9, 3, 9); }),
+  salieraTr: mobile(p => { p.poly([[13, 15], [14, 7], [20, 7], [21, 15]], '#c8ccd8', { bulge: .8 }); p.ell(17, 7, 3.4, 2, G); p.ell(26, 14, 2, 1, B); p.ell(9, 15, 1.6, 1, B); }),
+  carteTr: () => mk(36, 14, p => { for (const [x, y, c] of [[2, 4, P], [8, 6, R], [15, 3, P], [22, 6, P], [28, 4, V]]) p.poly([[x, y], [x + 6, y - 1], [x + 7, y + 7], [x + 1, y + 8]], c); p.rect(5, 6, 2, 3, R); p.rect(18, 5, 2, 3, N); }),
+  foglioTr: mobile(p => { p.poly([[8, 8], [26, 6], [27, 16], [9, 18]], '#e0d2ae'); p.rect(11, 9.6, 12, 1, G); p.rect(11, 12, 8, 1, G); p.rect(11, 14.6, 10, 1.4, R); p.rect(17, 7, 1, 11, '#c8b890'); }),
+  bozzaTr: mobile(p => { p.poly([[6, 6], [28, 6], [28, 18], [6, 18]], P); righe(p, 8, 8, 3, 7); righe(p, 19, 8, 3, 7); p.rect(16.6, 7, 1, 10, G); p.rect(18, 16.4, 8, .8, N); }),
+  finestraTr: () => mk(48, 42, p => { p.rect(2, 2, 44, 38, S, { bulge: .3 }); p.rect(5, 5, 38, 32, '#b8c8dc'); p.poly([[5, 28], [18, 24], [30, 28], [43, 25], [43, 37], [5, 37]], B); for (const x of [10, 20, 30]) { p.cap(x, 32, x + 6, 22, 2, '#4e505e'); p.ell(x + 1, 33, 3, 3, S); } p.rect(23, 5, 2, 32, S); p.rect(5, 19, 38, 2, S); }),
+  lineaTr: () => mk(8, 40, p => { p.rect(1, 0, 6, 40, B, { tex: .5 }); }),
+  carroTr: () => mk(74, 48, p => { p.ell(37, 43, 34, 4.6, '#c8d0dc'); p.poly([[8, 26], [60, 14], [66, 34], [14, 42]], L, { tex: .7, bulge: .3 }); p.poly([[8, 26], [60, 14], [61, 18], [9, 30]], S); for (const [x, y] of [[20, 20], [52, 12]]) { p.ell(x, y, 11, 11, S, { bulge: .3 }); p.ell(x, y, 8, 8, '#8a92a4'); p.ell(x, y, 2.6, 2.6, S); p.rect(x - 8, y - .8, 16, 1.6, S); p.rect(x - .8, y - 8, 1.6, 16, S); } for (const [x, y] of [[10, 42], [22, 45], [58, 42]]) p.ell(x, y, 5, 3, '#c89456', { bulge: .8 }); }),
+  cannoniTr: () => mk(86, 44, p => { for (const x of [4, 32, 60]) { p.cap(x + 6, 32, x + 20, 5, 4.4, '#4e505e', { bulge: .8 }); p.rect(x, 28, 18, 5, S); p.ell(x + 7, 35, 7.4, 7.4, L, { bulge: .3 }); p.ell(x + 7, 35, 2.4, 2.4, S); } }),
+  granaioTr: () => mk(108, 92, p => { p.rect(6, 38, 96, 53, '#7a5a42', { tex: .8, bulge: .1 }); for (let x = 14; x < 100; x += 9) p.rect(x, 38, 1, 53, S); p.poly([[0, 42], [54, 4], [108, 42], [104, 48], [54, 14], [4, 48]], '#d8e0ea', { bulge: .4 }); p.rect(36, 52, 36, 39, '#3a2a20'); p.rect(40, 56, 28, 35, '#e8b45a'); p.rect(53, 52, 2.4, 39, S); p.rect(48, 26, 12, 10, '#3a2a20'); }),
+  fienoTr: () => mk(38, 28, p => { p.rect(1, 6, 36, 21, '#c8a24e', { bulge: .6, tex: 1 }); p.rect(9, 6, 2, 21, S); p.rect(27, 6, 2, 21, S); }),
+  muccaTr: mucca('#c8885a', '#f0e8dc'), muccaBTr: mucca('#e8e4dc', '#4a4448'),
+});
+Object.assign(FOOT, { tavoloTr: [3, 2], sediaTr: [1, 1], sgabelloTr: [1, 1], cameraTr: [2, 1], frasarioTr: [2, 1], cappelloTr: [1, 1], copertaTr: [2, 1], elencoTr: [2, 1], salieraTr: [2, 1], carteTr: [0, 0], foglioTr: [2, 1], bozzaTr: [2, 1], finestraTr: [0, 0], lineaTr: [0, 0], carroTr: [4, 1], cannoniTr: [5, 1], granaioTr: [6, 3], fienoTr: [2, 1], muccaTr: [2, 1], muccaBTr: [2, 1] });
+Object.assign(LIGHTS, { granaioTr: [[1, .76, .4], 90, 1, 14] });

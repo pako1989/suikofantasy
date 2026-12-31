@@ -4,7 +4,7 @@ Senza spoiler. Una versione alla volta, piccola e provata. Criterio: il gioco de
 
 ## Prossime versioni, in ordine
 
-- **Sei storie nuove** chieste e scelte dall'autore il 31 dicembre 2026, una versione per volta: «Cinque chiavi» (fatto, 0.161.0), «Le seconde scelte» (fatto, 0.163.0), «A orecchio» (fatto, 0.165.0), «La traduttrice», «Un Vohl a tavola», «Il primo nome». I file da 58 a 60 sono delle prime tre; 61 è di un'altra storia già approvata.
+- **Sei storie nuove** chieste e scelte dall'autore il 31 dicembre 2026, una versione per volta: «Cinque chiavi» (fatto, 0.161.0), «Le seconde scelte» (fatto, 0.163.0), «A orecchio» (fatto, 0.165.0), «La traduttrice» (fatto, 0.168.0), «Un Vohl a tavola», «Il primo nome». I file da 58 a 60 sono delle prime tre; 61 è di un'altra storia già approvata.
 
 Indicazione dell'autore del 28 dicembre 2026: migliorare quello che c'è. Niente storie nuove, salvo che le chieda lui. Lo stesso giorno ha chiesto **altre storie brevi sui compagni**: mancano sette compagni, una storia per volta.
 
