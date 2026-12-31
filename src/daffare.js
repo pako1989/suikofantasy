@@ -5,6 +5,8 @@ import { CHARS, SKILLS } from './data/chars.js';
 import { MAPS } from './data/maps.js';
 import { nuoviB } from './data/bacheca.js';
 import { nuoviG } from './data/gazzetta.js';
+import { nuoviE, EDICOLE } from './data/gazzetta2.js';
+import { nuoveC } from './data/cose.js';
 import { nuoviC, tornati } from './data/commissioni.js';
 import { pronta, maturo, fatte } from './data/cantiere.js';
 import { cisono, migliore } from './data/tavolo.js';
@@ -12,6 +14,7 @@ import { ritorni } from './data/tracce.js';
 import { chatsNow } from './data/chats.js';
 import { nuovi, racconti } from './occhi.js';
 import { pronte } from './evolvi.js';
+import { verso } from './guida.js';
 import { maestri } from './maestri.js';
 const F = k => !!S.flags[k], quanti = (n, uno, molti) => n === 1 ? uno : `${n} ${molti}`, lista = L => L.length > 1 ? `${L.slice(0, -1).join(', ')} e ${L.at(-1)}` : L[0], nome = k => CHARS[k].name;
 export function cose() {
@@ -19,12 +22,15 @@ export function cose() {
   // Chi è stato aiutato e adesso ha qualcosa da dire: si dice dove, non chi
   const R = {}; for (const t of ritorni()) (R[t.map] ||= []).push(t);
   for (const m in R) if (MAPS[m]) metti('In giro', `${MAPS[m].name}: ${R[m].length === 1 ? 'una persona che conoscete vuole' : `${R[m].length} persone che conoscete vogliono`} parlarvi.`, { map: m, id: R[m][0].id });
+  // Le edicole: quella del posto in cui si è, e le altre solo se ci si è già fermati una volta e la strada è aperta
+  for (const m in EDICOLE) if (nuoviE(m).length && (m === S.map || F('edi_' + m) && verso(S.map, m))) metti('In giro', `${MAPS[m].name}: all'edicola c'è un numero mai letto.`, { map: m, id: 'edicolaG' });
   if (F('cap2') && !F('soglia1')) {
     const B = [], b = nuoviB().length, g = nuoviG().length, v = tornati(), c = nuoviC(); if (v) B.push(`${lista(v.chi.map(nome))} di ritorno`); else if (c) B.push(quanti(c, 'una commissione da affidare', 'commissioni da affidare')); if (b) B.push(quanti(b, 'un biglietto nuovo', 'biglietti nuovi')); if (g) B.push('la Gazzetta');
     if (B.length) metti('Alla Rocca', `In bacheca: ${lista(B)}.`, { map: 'rocca', id: 'sugheroB' });
     if (pronta()) metti('Alla Rocca', 'Al tavolo dei progetti: le mani bastano per costruire qualcosa.', { map: 'rocca', id: 'progettiRc' });
     if (fatte().includes('serra') && maturo()) metti('Alla Rocca', 'Nell\'orto coperto: c\'è da raccogliere.', { map: 'rocca', id: 'op_serra' });
     const n = cisono().filter(s => migliore(s) === undefined).length; if (n) metti('Alla Rocca', `Al tavolo dei rompicapi: ${quanti(n, 'uno schema mai risolto', 'schemi mai risolti')}.`, { map: 'rocca', id: 'rompicapoB' });
+    const u = nuoveC().length; if (u) metti('Alla Rocca', `Nella nicchia: ${quanti(u, 'una cosa vostra da guardare', 'cose vostre da guardare')}.`, { map: 'rocca', id: 'nicchiaC' });
   }
   const q = chatsNow().length, o = nuovi().length, r = racconti().length, Q = [q && quanti(q, 'una conversazione', 'conversazioni'), o && quanti(o, 'un ricordo da rivivere', 'ricordi da rivivere'), r && quanti(r, 'un racconto', 'racconti')].filter(Boolean); if (Q.length) { const qui = MAPS[S.map]?.save ? S.map : F('cap2') ? 'rocca' : null; metti('Al cristallo, riposando', `${lista(Q)}.`, qui ? { map: qui, id: 'salvataggio' } : {}); }
   // Le tecniche: in quattro o più si dice solo quanti sono, e il menu si apre sul primo

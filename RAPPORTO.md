@@ -1001,10 +1001,20 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Nuova prova `regole`: ogni regola fa quello che dice, non vale nelle storie a parte, si legge su tre misure di schermo.
 - Limiti: chi combatte in automatico non sfrutta le regole, tranne quella delle mosse già viste. Quanto aiutino chi gioca lo dirà l'autore.
 
+## 0.182.0: «Fuori programma» e «Ferro dolce»
+
+- Due storie su persone della storia principale, circa 3300 parole a partita ciascuna, tre finali. Prove `programma` e `ferro`: quattro partite ciascuna, dall'inizio alla fine.
+- Nessun gioco nuovo: la fila di «Contatevi» diventa la scaletta di uno spettacolo, l'avvicinarsi a una bestia diventa un ferro nel fuoco.
+- Quarantotto volti dell'autore in sei storie. `tools/ritratti.py` ora riconosce anche gli aspetti costruiti con una funzione.
+- Misurati quaranta scontri per difficoltà, riaperti salvataggi e segnalibri, scene e schermi guardati in foto.
+- Limiti: volti classici finché non arrivano quelli dell'autore.
+- **Giornali in tre città**: dieci numeri, circa cinquanta pezzi, che cambiano secondo scelte e incarichi. Provati in `test/gazzetta.cjs`.
+- **La nicchia delle cose**: ventinove oggetti già presenti nel gioco, ognuno con disegno, storia e due particolari. Circa 2600 parole, tutte facoltative. Prova `test/cose.cjs` su tre misure di schermo.
+
 ## 0.183.0: che cosa c'è adesso
 
 - Con le versioni di oggi le cose facoltative della storia principale sono diventate una decina, sparse fra Rocca, falò e menu. Per sapere se c'era qualcosa di nuovo bisognava girarle tutte.
 - Ora il Diario, nella scheda Storia, le elenca sotto l'obiettivo. Toccandone una si accendono le luci della guida, o si apre la scheda giusta. Dice dove c'è qualcuno da ascoltare, mai chi.
 - Prova `daffare`: trentacinque punti della storia, con e senza incarichi conclusi; ogni voce si legge, porta a una cosa che c'è davvero e sparisce quando è fatta.
 - Dopo una sconfitta con un capo il primo consiglio è sulla sua regola, il secondo quello di prima.
-- Altri quaranta volti a occhi chiusi, quelli arrivati con la 0.180.0, disegnati con `tools/ciglia.py` e guardati uno per uno. Restano fuori tre: due con gli occhiali davanti agli occhi e un'oca.
+- Altri ottantotto volti a occhi chiusi, quelli arrivati con la 0.180.0 e la 0.182.0, disegnati con `tools/ciglia.py` e guardati uno per uno. Restano fuori tre: due con gli occhiali davanti agli occhi e un'oca.
