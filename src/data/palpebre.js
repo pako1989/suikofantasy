@@ -142,7 +142,7 @@ export const PALPEBRE = {
   selene: [251, 442, 247, 319],
   sergente: [280, 357, 229, 275],
   sestilioQr: [269, 447, 252, 299],
-  settimiaOc: [238, 473, 277, 349],
+  settimiaOc: [238, 481, 279, 351],
   sibillaFb: [294, 428, 249, 318],
   sirioCv: [279, 428, 224, 281],
   taddeoSp: [293, 446, 217, 275],

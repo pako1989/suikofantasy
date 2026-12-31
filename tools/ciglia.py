@@ -83,7 +83,7 @@ O={ # x0,x1,alto,basso per occhio
 'renierSg':((286,355,297,326),(407,450,304,331)),
 'rovoNc':((284,349,279,311),(400,445,282,312)),
 'sestilioQr':((282,345,260,287),(396,436,265,289)),
-'settimiaOc':((255,330,275,345),(402,461,280,345)),
+'settimiaOc':((255,330,275,345),(402,463,280,345)),
 'tibaldoOc':((261,328,281,322),(388,436,283,325)),
 'vespinaSg':((281,342,272,313),(396,439,277,314)),
 'vetturinoNc':((292,350,249,275),(402,443,252,278)),
@@ -101,7 +101,7 @@ def sfoca(a,r):
 # capelli o occhiali vicini all'occhio: si cancella di meno; DX: quanto si va oltre l'angolo destro; SENZA: niente ciglia disegnate
 STRETTI={'arduinoSg','ildeNc','zelindaOc','ombrettaQr','isottaNc','ambraCv','ginepraSp','tore','orsolaLz','vandaTr','zelmiraKc','ademaro','mercante','pesatriceX','uldFa','registroX','corradoCu','arenX2','contadino','teseoCv','minatore'}
 SENZA={'abelardoOc','arduinoSg','breraQr','carmineNc','conteOc','delmoNc','eligioQr','gusmanoQr','ildebrandoOc','morenoSg','morganteQr','orsolanSg','renierSg','sestilioQr','vetturinoNc','zannoneSg','zeffirinoQr','giudiceX','santeDr','folcoFl','zanobiTc','uldFa','registroX','cosimoTe','egisto','taddeoSp','minatore','oste','arenX2'}
-DX={'orsolaLz':-3,'vandaTr':-3,'zelmiraKc':-4,'eddaAs':1,'bertaVq':1}
+DX={'settimiaOc':5,'orsolaLz':-3,'vandaTr':-3,'zelmiraKc':-4,'eddaAs':1,'bertaVq':1}
 def chiudi(n, occhi):
     im=Image.open(R / f'ritratti/{n}.webp').convert('RGBA'); A=np.asarray(im).astype('float32').copy(); H,W=A.shape[:2]; Y,X=np.mgrid[0:H,0:W]
     curve=[]
