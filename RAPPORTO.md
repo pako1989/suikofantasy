@@ -922,3 +922,10 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Nuova prova `test/maestri.cjs`: tutti imparano da tutti, quaranta lezioni usate davvero in uno scontro, scelta dal menu in verticale e in orizzontale.
 - Squadre pronte: tre al massimo, nel menu del gruppo (prova `test/comodo.cjs`, su tre misure di schermo).
 - Limiti: misure da partite automatiche. Niente prova su un telefono vero.
+
+## 0.173.0: spiegazioni con calma
+
+- Trovato analizzando i primi scontri: le spiegazioni si accavallavano davanti al primo capo, sparivano da sole, non si potevano rileggere e si ripetevano in ogni storia.
+- Ora tre righe al massimo per scontro (controllati tutti gli scontri del gioco), ferme finché non si tocca, una volta sola per profilo. Chi ha già giocato non le rivede. Diciannove voci in Opzioni.
+- Nuova prova `test/lezioni.cjs`. Corretta `test/bersaglio.cjs`, che falliva ogni tanto per caso.
+- Limiti: niente prova su un telefono vero.

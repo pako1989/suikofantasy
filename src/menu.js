@@ -1,5 +1,6 @@
 // Menu di gioco: gruppo, oggetti, equipaggiamento, tecniche, diario, salvataggi, opzioni. E le botteghe.
 import { INSEGNA } from './data/maestri.js';
+import { elenco } from './lezioni.js';
 import { maestri, impara } from './maestri.js';
 import { sipuo, scarica, mancano } from './rete.js';
 import { consiglio, vesti, voto } from './corredo.js';
@@ -141,6 +142,7 @@ export function opzioni(g, box = main) {
   if (Object.keys(ANIME).length) { gruppo('Stile dei disegni'); pick('Personaggi', 'figure', [['Classici', 0], ['Anime', 1]], () => g.figure()); pick('Ritratti', 'ritratti', [['Classici', 0], ['Anime', 1]]); el('p', '', 'Chi non ha ancora la versione anime resta con il ritratto classico.', s); pick('Racconti illustrati', 'quadri', [['Anime', 1], ['Pixel', 0]]); }
   gruppo('Grafica'); pick('Mondo', 'g3', [['3D', 1], ['2D', 0]], () => g.grafica()); pick('Qualità', 'q', [['Leggera', 1], ['Media', 2], ['Alta', 3]], () => { g.autoK = 3; delete opts.regola; saveOpts(); g.quality(); });
   if (document.documentElement.requestFullscreen) btn('Schermo intero', () => { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); }, el('div', 'row fine', '', s));
+  gruppo('Come si combatte'); for (const q of elenco()) el('details', 'lezione', `<summary>${q.t}</summary>${q.L.map(t => `<p>${t}</p>`).join('')}`, s);
   if (sipuo()) { gruppo('Senza rete'); const n = el('p', '', '', s), b = btn('Scarica tutto il gioco', async () => { b.disabled = true; const p = await scarica(k => { n.textContent = `Scarico: ${Math.round(k * 100)}%. Puoi continuare a giocare.`; }); b.disabled = false; await stato(); if (p) n.textContent = `${p} file non sono arrivati. Riprova con una connessione migliore.`; }, el('div', 'row fine', '', s)), stato = async () => { const q = await mancano(); b.hidden = !q; n.textContent = q ? `Quello che hai già visto funziona anche senza rete. Per avere anche il resto (${q} file fra ritratti, quadri e musiche, circa 40 MB in tutto) conviene il Wi-Fi.` : 'Il gioco è tutto sul telefono: funziona anche senza rete.'; }; stato().catch(() => {}); }
 }
 // --- Botteghe ---
