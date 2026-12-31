@@ -1024,4 +1024,5 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Fatte parlare quarantasei persone in venti momenti della storia principale: trentaquattro dicevano le stesse due frasi dal capitolo 2 alla fine. Fra loro quasi tutti i compagni rimasti alla Rocca, e chi vive nelle città dove si può tornare.
 - Centoquarantatré momenti nuovi per quarantacinque persone, circa 3700 parole, legati ai fatti e a due scelte. Nessuna battuta esistente è stata tolta; niente premi, niente segni sopra le teste.
 - Nuova prova `oggi`: ogni voce si riesce a sentire, una volta sola; negozi e incarichi restano; chi parla di una cosa che poi finisce ha anche la voce per dopo.
+- Corretto un difetto raro trovato da `scontri`: contro un capo che guarda qualcuno, o dopo una provocazione, il nemico poteva annunciare un colpo e farne un altro (`primi()` in `decidi()`).
 - Limite: chi salta un momento non lo recupera. È voluto: si parla di oggi.
