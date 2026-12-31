@@ -19,6 +19,7 @@ import { RACCONTI } from './data/racconti.js';
 import { FILMATI, filmatoStoria } from './filmato.js';
 import { racconta, anteprima, sprite } from './quadri.js';
 import { vale } from './data/diario.js';
+import { temaDi } from './data/temi.js';
 import { elenco, testo, restano } from './data/incarichi.js';
 import { BESTIE, capitoli, bestie } from './data/bestiario.js';
 import { PESCI, LUOGHI, presi } from './data/pesca.js';
@@ -61,7 +62,11 @@ export function diario(main, g) {
     for (const g of GRUPPI) { const Q = L.filter(p => p.gruppo === g); if (!Q.length) continue; const c = el('div', 'full', `<h4>${g}</h4>`, main), r = el('div', 'facce', '', c); for (const p of Q) tasto(`${ritratto(p)}<span>${esc(p.nome || '. . .')}</span>${nuova(p) ? '<sup>nuovo</sup>' : ''}`, 'win', () => apri(L, L.indexOf(p), scheda), r); }
     pigri(main);
   }
-  function scheda(p) { const prima = S.letto?.[p.k] || 0; leggi(p); const c = el('div', 'win full scheda', `${ritratto(p, 'grande')}<div class="sp"><small>${esc(p.ruolo)}</small><h3>${esc(p.nome || '. . .')}</h3>${righe(p, prima)}</div>`, main), i = c.querySelector('img'); if (i) i.src = portraitURL(p.look); }
+  // Il tema di un compagno: suona finché si resta sulla sua scheda, poi torna la musica di prima
+  function ascolta(id, dove) {
+    const t = temaDi(id), prima = Audio.current, su = () => Audio.current === t, b = tasto('', 'btn tema', () => { Audio.music(su() ? prima : t); dice(); if (!su()) return; const q = setInterval(() => { if (b.isConnected && su()) return; clearInterval(q); if (su()) Audio.music(prima); }, 200); }, dove), dice = () => { b.textContent = su() ? 'Ferma la musica' : 'Ascolta il suo tema'; }; dice();
+  }
+  function scheda(p) { const prima = S.letto?.[p.k] || 0; leggi(p); const c = el('div', 'win full scheda', `${ritratto(p, 'grande')}<div class="sp"><small>${esc(p.ruolo)}</small><h3>${esc(p.nome || '. . .')}</h3>${righe(p, prima)}</div>`, main), i = c.querySelector('img'); if (i) i.src = portraitURL(p.look); if (S.roster[p.id] && temaDi(p.id)) ascolta(p.id, c.querySelector('.sp')); }
   function luoghi() {
     const L = CAPITOLI_MONDO.flatMap(g => mondo().filter(p => p.gruppo === g)); el('p', 'full nota', 'Quello che Aren ha imparato finora. Un luogo compare dopo averlo visto.', main); lette(L);
     for (const g of CAPITOLI_MONDO) { const Q = L.filter(p => p.gruppo === g); if (!Q.length) continue; const c = el('div', 'full', `<h4>${g}</h4>`, main), r = el('div', 'voci', '', c); for (const p of Q) tasto(`<span>${esc(p.nome)}</span>${nuova(p) ? '<sup>nuovo</sup>' : ''}`, 'win', () => apri(L, L.indexOf(p), v => { const prima = S.letto?.[v.k] || 0; leggi(v); el('div', 'win full scheda', `<div class="sp"><small>${esc(v.gruppo)}</small><h3>${esc(v.nome)}</h3>${righe(v, prima)}</div>`, main); }), r); }

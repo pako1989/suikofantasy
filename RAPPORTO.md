@@ -955,3 +955,10 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Misurati quaranta scontri per difficoltà: Normale 100%, Difficile 63-100%.
 - Limiti: volti classici finché non arrivano quelli dell'autore; niente prova su un telefono vero.
 - «Bandiera gialla»: circa 3400 parole a partita, tre notti, tre scontri, tre finali. La prova `bandiera` gioca quattro partite con cure diverse e controlla tutti i 386 modi in cui possono finire le tre notti: si può sempre andare avanti, con le cure giuste si salvano tutti, e chi non c'è più non parla. Misure: Normale 98-100%, Difficile 55-100%.
+
+## 0.177.0: a ognuno la sua musica
+
+- Misurati prima attese negli scontri (circa un secondo e mezzo a mossa, mezzo a velocità tripla), corone guadagnate e spese, parole di fila in ventiquattro storie a parte: niente da correggere.
+- Trovato invece che le 149 conversazioni al falò della storia principale tenevano tutte la musica del posto. Ora venti temi, uno per compagno, otto battute ciascuno (5 MB in tutto). Valgono anche al falò delle altre storie, per le stesse persone.
+- Nuova prova `test/temi.cjs`. `test/musica.cjs` controlla che melodia, accordi e durata dei file tornino.
+- Limiti: la musica è controllata sugli spartiti e sui file, non a orecchio.
