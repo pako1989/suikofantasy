@@ -8,11 +8,12 @@ import { quanti, soglia, BESTIE } from './data/bestiario.js';
 import { el, esc } from './ui.js';
 import { Audio } from './audio.js';
 import { Input } from './input.js';
-const STATI = { furia: ['Attacco più forte', 1], scudo: ['Difesa più forte', 1], dot: ['Perde PV a ogni turno', 0], lento: ['Rallentato', 0], muto: ['Ha dimenticato una mossa', 0] };
+const STATI = { furia: ['Attacco più forte', 1], scudo: ['Difesa più forte', 1], dot: ['Perde PV a ogni turno', 0], lento: ['Rallentato', 0], muto: ['Ha dimenticato una mossa', 0], paura: ['Vi crede: il prossimo colpo fa più male', 0] };
 // Gli stessi stati in piccolo, su volti e schede: disegno e turni che mancano. Uno stato nuovo vuole il suo disegno
 const SEGNI = {
   furia: '<path d="M6 1 10.500 6H7.800v5H4.200V6H1.500Z"/>', scudo: '<path d="M6 1 10.500 2.600V6C10.500 8.700 8.600 10.300 6 11.300 3.400 10.300 1.500 8.700 1.500 6V2.600Z"/>',
   dot: '<path d="M6 .8C8 4 9.800 5.700 9.800 7.800a3.800 3.600 0 0 1-7.600 0C2.200 5.700 4 4 6 .8Z"/>', lento: '<path d="M2 1h8v1.600L7.300 6 10 9.400V11H2V9.400L4.700 6 2 2.600Z"/>', muto: '<path d="M1.500 2h9v6H6.500L4 10.500V8H1.500Zm2.200 1.600 4.600 3 .6-.9-4.600-3Z" fill-rule="evenodd"/>',
+  paura: '<path d="M6 1.200a4.800 4.800 0 1 0 0 9.600a4.800 4.800 0 0 0 0-9.600ZM4.300 3.900a.9.9 0 1 1 0 1.800a.9.9 0 0 1 0-1.800Zm3.400 0a.9.9 0 1 1 0 1.800a.9.9 0 0 1 0-1.800ZM6 6.800c.9 0 1.400.7 1.400 1.500S6.900 9.600 6 9.600s-1.400-.6-1.400-1.300S5.100 6.800 6 6.800Z" fill-rule="evenodd"/>',
 };
 export const segni = u => u.pv > 0 ? Object.keys(STATI).filter(k => u.st?.[k] > 0).map(k => `<i class="${STATI[k][1] ? 'su' : 'giu'}" title="${STATI[k][0]}" aria-label="${STATI[k][0]}, ${turni(u.st[k])}"><svg viewBox="0 0 12 12">${SEGNI[k]}</svg>${u.st[k]}</i>`).join('') : '';
 const nome = id => SKILLS[id]?.name;

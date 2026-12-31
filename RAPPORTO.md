@@ -859,6 +859,14 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Prova `test/cronaca.cjs`: quattro giri con scelte diverse, tre finali, scontri veri.
 - Limiti: volti classici e apertura a pixel provvisori (i minuti gratuiti per creare immagini erano finiti). Niente prova su un telefono vero.
 
+## 0.163.0: «Le seconde scelte»
+
+- Storia nuova aperta a tutti, circa 3700 parole a partita, cinque momenti liberi, quattro scontri, tre finali.
+- Nuova regola per gli scontri: il bluff, con la fama. Vale solo dove uno scontro ha `fama`: gli altri non cambiano.
+- Prova `seconde`: sei partite con scelte diverse, e le regole del bluff una per una. Schermata del bluff guardata in verticale e in orizzontale.
+- Capi misurati in automatico: Normale 100%, Difficile fra il 40% e l'85%.
+- Limiti: volti classici finché non arrivano quelli dell'autore; niente prova su un telefono vero.
+
 ## 0.164.0: tecniche che cambiano con l'uso, Rocca che cresce
 
 - Ventuno compagni, quarantadue tecniche, due strade ciascuna: si contano gli usi negli scontri della storia principale, poi si sceglie dal menu. La scelta si può sempre cambiare.
@@ -868,3 +876,4 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - La Rocca che cresce: otto opere da scegliere al tavolo dei progetti, ognuna con il suo disegno, una scena breve e un aiuto piccolo. Si pagano in «mani», non in corone: due a capitolo e una per ogni incarico concluso, 20 in tutto su 26 possibili.
 - Misurati 49 scontri con e senza le quattro opere che contano in battaglia: vittorie 97,4% e 97,8% a Normale, 83,4% e 85,4% a Difficile.
 - Nuova prova `test/cantiere.cjs`: tutte le opere nei due modi in cui la Rocca può presentarsi, tutti ancora raggiungibili a piedi, e ogni aiuto controllato. Scene guardate in foto in verticale, due anche in orizzontale.
+- Avviso prima dei sette punti da cui non si torna indietro, se restano favori da finire: `test/partita.cjs` controlla che ogni favore sia annunciato in tempo. In Gruppo, che cosa sa fare la squadra. Nove volti dell'autore in «La versione ufficiale».

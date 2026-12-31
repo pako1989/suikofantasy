@@ -4,7 +4,7 @@ Senza spoiler. Una versione alla volta, piccola e provata. Criterio: il gioco de
 
 ## Prossime versioni, in ordine
 
-- **Sei storie nuove** chieste e scelte dall'autore il 31 dicembre 2026, una versione per volta: «Cinque chiavi» (fatto, 0.161.0), «Le seconde scelte» (con il bluff negli scontri), «A orecchio», «La traduttrice», «Un Vohl a tavola», «Il primo nome». I file da 58 a 60 sono delle prime tre; 61 è di un'altra storia già approvata.
+- **Sei storie nuove** chieste e scelte dall'autore il 31 dicembre 2026, una versione per volta: «Cinque chiavi» (fatto, 0.161.0), «Le seconde scelte» (fatto, 0.163.0), «A orecchio», «La traduttrice», «Un Vohl a tavola», «Il primo nome». I file da 58 a 60 sono delle prime tre; 61 è di un'altra storia già approvata.
 
 Indicazione dell'autore del 28 dicembre 2026: migliorare quello che c'è. Niente storie nuove, salvo che le chieda lui. Lo stesso giorno ha chiesto **altre storie brevi sui compagni**: mancano sette compagni, una storia per volta.
 
@@ -16,7 +16,7 @@ Indicazione dell'autore del 28 dicembre 2026: migliorare quello che c'è. Niente
 4. **Fluidità**.
 5. **Orientarsi fra le storie**: fatto nella 0.152.0.
 6. Approvati dall'autore il 30 dicembre 2026, una versione per volta: musiche nuove e scontri comuni meno scontati (fatto, 0.153.0). **Non** vuole la copia di sicurezza, la pagina «Prova sul telefono» né l'avvio più leggero (scarica il gioco completo), e i capi facoltativi non per ora.
-7. Approvati dall'autore il 31 dicembre 2026, una versione per volta: posizione, terreni e tempo negli scontri (fatto, 0.159.0); incarichi che si incrociano (fatto, 0.161.0); storia nuova «La versione ufficiale» (fatto, 0.162.0; restano l'apertura anime e i volti).
+7. Approvati dall'autore il 31 dicembre 2026, una versione per volta: posizione, terreni e tempo negli scontri (fatto, 0.159.0); incarichi che si incrociano (fatto, 0.160.0); storia nuova «La versione ufficiale» (fatto, 0.162.0; resta l'apertura anime).
 8. Il 31 dicembre 2026 l'autore ha chiesto di scegliere da soli le migliorie, analizzando il gioco, una versione dopo l'altra. Trovato: dal livello 11 in poi molti compagni non imparavano quasi più niente. Tecniche che cambiano con l'uso e Rocca che cresce (fatto, 0.164.0). «Auto» che segue gli ordini non gli serve (detto il 31 dicembre 2026): non farlo.
 
 Per i punti chiesti dall'autore si prende spunto dai JRPG più noti (incarichi in bacheca, voci del diario da completare, scontri con obiettivi), adattando le idee al gioco senza copiarle.

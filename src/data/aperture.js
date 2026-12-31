@@ -195,6 +195,10 @@ A('legno', 'Spade di legno', 'villaggio', { strati: [
   [.05, q => q.cielo([0, '#7ab0d0'], [.6, '#bcdce0'], [1, '#f0e8c0'])],
   [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#7a9a50'); cose(q, [['flagVq', -40, 30, 1], ['flagLVq', 44, 30, 1]]); chi(q, [['bertaVq', 0, 54, 'down0']], { s: 1 }); }],
 ], vivo: [] }, 'Ogni sette anni Valdiqua e Valdilà si fanno la guerra. Tre bandiere, tre giorni, spade di legno.', 'Alle sei si smette, anche se si sta vincendo. Chi vince tiene la chiave del ponte.', 'Le spade le fa Berta, per tutti e due. E chi fa le spade, dice la regola, non gioca.');
+A('scelte', 'Le seconde scelte', 'mattina', { strati: [
+  [.05, q => q.cielo([0, '#5a7ab0'], [.6, '#e8b088'], [1, '#f4d8a8'])],
+  [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#8a7a6a'); cose(q, [['maniSz', -48, 24, 1], ['maniASz', 48, 24, 1]]); chi(q, [['argiaSz', 0, 54, 'down0']], { s: 1 }); }],
+], vivo: [] }, 'Montecalvo è assediata da ventisei giorni. La difendono quattro eroi, che nessuno ha mai visto perdere.', 'Stamattina i quattro letti sono vuoti.', 'Argia lava i loro costumi da ventitré anni. Conosce le misure di tutti, in quella casa. Anche le sue.');
 A('cinque', 'Cinque chiavi', 'lama', { strati: [
   [.05, q => q.cielo([0, '#131a30'], [.6, '#243a5c'], [1, '#31557a'])],
   [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#2a2622'); cose(q, [['arganoKc', -44, 30, 1], ['gabbiaKc', 44, 30, 1]]); chi(q, [['zelmiraKc', 0, 54, 'down0']], { s: 1 }); }],
