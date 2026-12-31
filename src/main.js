@@ -53,6 +53,7 @@ import './data/incarichi11.js';
 import './data/incarichi12.js';
 import './data/tracce.js';
 import './data/obiettivi.js';
+import './data/campi.js';
 import './data/postina.js';
 import { filmato, apertura } from './filmato.js';
 import './data/bacheca.js';

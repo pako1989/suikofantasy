@@ -65,7 +65,7 @@ Object.assign(FIGHTS, {
   faroD3: { arena: 'faroD', foes: [['mantaD', 5, 1], ['mantaD', 5, 5], ['ecoD', 7, 3]], noflee: 1 },
   balD1: { arena: 'balenaD', foes: [['mantaD', 6, 2], ['alaD', 6, 4]] }, balD2: { arena: 'balenaD', foes: [['alaD', 5, 1], ['anguillaD', 6, 3], ['alaD', 5, 5]] },
   balD3: { arena: 'balenaD', foes: [['mantaR', 6, 3], ['alaD', 7, 1], ['alaD', 7, 5]], music: 'boss', noflee: 1 },
-  vedovaD: { arena: 'ponteD', foes: [['medusaD', 7, 3], ['anguillaD', 5, 1], ['anguillaD', 5, 5]], music: 'boss', noflee: 1, fasi: [
+  vedovaD: { cielo: 'pioggia', arena: 'ponteD', foes: [['medusaD', 7, 3], ['anguillaD', 5, 1], ['anguillaD', 5, 5]], music: 'boss', noflee: 1, fasi: [
     { at: .68, sfx: 'wind', dice: [['gegio', 'Capitano, ci sta guardando!'], ['dragan', 'Non ha occhi, Gegio.'], ['gegio', 'Appunto!']], buff: 'furia' },
     { at: .34, sfx: 'quake', dice: [['bice', 'Il vento gira. Tenetevi a qualcosa. Non a qualcuno.'], ['livia', 'Quando si riaccende, sotto! Tutti sotto!']], sk: [['veloD', .3], ['fulmineD', .4], ['frustaD', .3]], foes: [['anguillaD', 8, 1]] }] },
   dogaD: { arena: 'ponteD', foes: [['gretaD', 6, 2], ['sassiD', 7, 4], ['dogK', 5, 0], ['dogV', 5, 5]], music: 'boss', noflee: 1, fasi: [

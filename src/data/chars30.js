@@ -66,7 +66,7 @@ Object.assign(FIGHTS, {
   redaFb: { arena: 'moloFb', lieve: .95, clemente: .9, foes: [['redaFb', 9, 2], ['regioFb', 7, 4], ['fucilFb', 11, 1, { fisso: 1 }]], campo: { w: 13, pos: PO, muri: [[6, 0], [6, 1], [6, 5]], alto: [[10, 0], [11, 0], [12, 0], [10, 1], [11, 1], [12, 1], [3, 5], [4, 5]] }, noflee: 1, music: 'boss', fasi: [
     { at: .6, sfx: 'shot', dice: [['redaFb', 'Tenete la linea!'], ['nelloFb', 'Quale linea? Siamo su un *molo!*']], foes: [['regioFb', 12, 4]] },
     { at: .3, sfx: 'tuono', dice: [['redaFb', 'Io ho una figlia in quel registro!'], ['nelloFb', 'E io un padre. Che facciamo, ci contiamo?']] }] },
-  pienaFb: { arena: 'velo2Fb', lieve: 1.12, clemente: 1.06, foes: [['pienaFb', 7, 2]], campo: { w: 15, pos: [[2, 2], [12, 2], [1, 4], [13, 4]] }, noflee: 1, music: 'boss', marea: { alt: FIUME, ciclo: [1, 2, 3, 2], ogni: 6 }, fasi: [
+  pienaFb: { cielo: 'pioggia', arena: 'velo2Fb', lieve: 1.12, clemente: 1.06, foes: [['pienaFb', 7, 2]], campo: { w: 15, pos: [[2, 2], [12, 2], [1, 4], [13, 4]] }, noflee: 1, music: 'boss', marea: { alt: FIUME, ciclo: [1, 2, 3, 2], ogni: 6 }, fasi: [
     { at: .64, sfx: 'quake', dice: [['martinoFb', 'Nello! Dalla tua riva la vedi meglio?'], ['nelloFb', 'La vedo *troppo* bene!']], foes: [['gorgoFb', 5, 1], ['gorgoFb', 10, 4]] },
     { at: .32, sfx: 'bell', dice: [['sibillaFb', 'Ha la voce di Ada. Stona nello stesso punto.'], ['lauroFb', 'Allora non la combattiamo soltanto. *Chiamiamola.*']], sk: [['seiFb', .28], ['tettiFb', .26], ['strappoFb', .24]] }] },
 });
