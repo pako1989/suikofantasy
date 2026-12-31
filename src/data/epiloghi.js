@@ -191,6 +191,15 @@ Lamberto impara a rifare i letti: la camera sette, alla fine, gli viene. E Isaur
 Ogni tanto un pallone storto fa tre ore controvento per venirla a trovare. Il tè è già pronto. Non lo lascia più raffreddare aspettando il momento giusto.`, `Isaura parte con Nilla e Zanobi: alla ditta serviva qualcuno che sapesse dove va messa la roba. La casetta resta aperta per chi passa, con un biglietto: «Fermatevi. Non dite *poi*».
 
 La vecchia pendola batteva tredici colpi, e adesso Isaura sa che ora è, la tredicesima. È adesso.`] },
+  programma: { c: `Quell'autunno il Circo Serafini partì in sette, e a ogni piazza qualcuno rimase giù dal carro. Olimpia trovò un forno murato, Timoteo undici bambini e una lavagna, Pino e Gino mezzo elefante per uno, Brace una squadra che andava dalla parte sbagliata.
+
+Ognuno, prima di andare, cucì una toppa. E ogni volta Mela scoprì che le mancava una cosa di cui non si era mai accorta.`, f: [`L'ultimo spettacolo lo fecero in tre, davanti alle panche e a una signora entrata per la pioggia. Milo saltò. Mela strizzò gli occhi, come ogni sera, e lui arrivò.
+
+Lo zio Ubaldo partì la mattina dopo, con una sedia già in testa. Fuori, un cartello: «Torniamo subito».`, `Milo scrisse cinque lettere, e tornarono tutti su un carro del pane. Lo spettacolo fu un disastro, e la zuppa finì.
+
+Da allora, l'ultima sera di ottobre, su una strada della Marca passa un carro del pane con dentro un pagliaccio che spiega i verbi.`, `Mela fece una domanda sola, sulla zuppa. E sette persone scoprirono, tutte insieme, di aver tenuto per nove anni lo stesso segreto: ognuna credeva di essere l'unica.
+
+Quella sera, quando Milo saltò, sotto c'era qualcuno che guardava lei. A lui dissero che parlavano di scarpe.`] },
   tacca: { c: `Le tacche corte non le faceva il nonno. Le faceva prima la nonna Tilde, poi Agnese: due lavandaie, che le guerre le vedevano arrivare dai panni. Una tacca si fa a metà, e poi si fa di tutto perché resti così.
 
 Quella guerra l'aveva cominciata il nonno. Per un bicchiere, e per essere ascoltato, aveva detto a ognuno dei due comandi che l'altro si preparava. Tutti e due ci avevano creduto.`, f: [`Orso disse che la tacca l'aveva fatta lui, per scherzo. Una guerra per lo scherzo di un ragazzino non si può scrivere in un rapporto, e i due comandanti se ne tornarono a casa.
@@ -563,6 +572,7 @@ export const INDIZI = {
   drago: [ULTIMA, ULTIMA, 'Conta come ti sei avvicinata a lui, stagione dopo stagione. Con la corda si fa prima, ma se ne ricorda.'],
   muro: [ULTIMA, ULTIMA, 'La notte, quando bussano, si può anche rispondere. Più di una volta.'],
   faro: ['Nel faro ci sono carte e oggetti che raccontano una vecchia notte. Leggi tutto prima dell\'alba.', 'Dipende dall\'ultima scelta, all\'alba.', 'Si può arrivare all\'alba anche senza aver capito tutto.'],
+  programma: ['Dipende da come Mela vuole l\'ultimo spettacolo.', 'Dipende da come Mela vuole l\'ultimo spettacolo.', 'La terza strada c\'è solo per chi, strada facendo, si è accorto di che cosa mancava: a tavola, davanti a una porta e in fondo a un baule.'],
   tacca: ['Dipende da che cosa dice Orso l\'ultima notte.', 'Dipende da che cosa dice Orso l\'ultima notte.', 'La terza strada c\'è solo per chi ha letto tutto quello che c\'era da leggere, e poi ha fatto una domanda in famiglia.'],
   polvere: ['Dipende da come Odilia decide di correre l\'ultima tappa.', 'Dipende da come Odilia decide di correre l\'ultima tappa.', 'La terza strada c\'è solo per chi, l\'ultima sera, si guarda intorno e parla con chi di solito vince.'],
   correre: ['Dipende da che cosa decide Ilde in riva al lago.', 'Dipende da che cosa decide Ilde in riva al lago.', 'La terza strada c\'è solo per chi, l\'ultimo giorno, ha guardato bene tutto quello che c\'è in paese.'],

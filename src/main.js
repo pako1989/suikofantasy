@@ -125,6 +125,7 @@ import './data/scene69.js';
 import './data/scene70.js';
 import './data/scene71.js';
 import './data/scene72.js';
+import './data/scene73.js';
 import './data/cantiere.js';
 import { inRicordo, esci, allaccia } from './occhi.js';
 import { inizio } from './data/storie.js';

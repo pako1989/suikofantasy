@@ -1,0 +1,15 @@
+// Fuori programma: le animazioni. Una donna sparata da un cannone, un fuoco mangiato, un cilindro svuotato.
+import { Audio } from './audio.js';
+import { RIS, COMBO, mattoni } from './coreo.js';
+import './coreo3.js';
+const { dash, charge, quake, near, fall } = mattoni, ORO = [1, .84, .45], ROSSO = [.95, .4, .34], BLU = [.4, .64, 1], FUOCO = [1, .56, .18], FUMO = [.7, .68, .74], BIANCO = [1, .97, .88];
+Object.assign(RIS, {
+  // Rullo, inchino, botto: sparisce in alto e ricade sul bersaglio
+  async cannonataFp(B, u, x, y) { const v = u.v, x0 = v.x, y0 = v.y; await charge(B, v, ROSSO, .4); v.pose = 'wind'; for (let i = 0; i < 6; i++) { Audio.sfx('knock'); B.fx.ring(v.x, v.y, ORO, 14 + i * 4, .25); await B.w(90 - i * 8); } await B.w(260); Audio.sfx('smash'); B.g.flash(); B.fx.burst(v.x, v.y - 10, FUMO, 60, 150, 1, 9, 40); quake(B, 2); await B.w(160); await fall(B, v, near(B, x, -1), y, 180, .3, ROSSO); v.pose = 'atk'; Audio.sfx('crit'); quake(B, 4); B.fx.ring(x, y, ORO, 70, .6); B.fx.burst(x, y - 10, ORO, 70, 190, 1, 9, 60); await B.w(460); await dash(B, v, x0, y0, .3, ROSSO); },
+  async granFuocoFp(B, u, x, y) { const v = u.v; await charge(B, v, FUOCO, .4); v.pose = 'cast'; B.dimT = .3; Audio.sfx('fire'); B.fx.gather(v.x, v.y - 22, FUOCO, 50, 60, .7); await B.w(620); Audio.sfx('level'); await B.w(260); v.pose = 'atk'; for (let i = 1; i < 6; i++) { B.fx.burst(v.x + (x - v.x) * i / 5, v.y - 20 + (y - v.y) * i / 5, FUOCO, 24, 90, .7, 8, -20); await B.w(55); } Audio.sfx('fire'); Audio.sfx('smash'); B.g.flash(); quake(B, 3); B.fx.ring(x, y, FUOCO, 72, .6); B.fx.burst(x, y - 12, ORO, 80, 180, 1.1, 10, -30); B.dimT = 0; await B.w(480); },
+  async granFinaleFp(B, u, x, y) { const v = u.v; await charge(B, v, ORO, .4); v.pose = 'cast'; for (const [i, c] of [ORO, ROSSO, BLU, BIANCO].entries()) { Audio.sfx(i % 2 ? 'ok' : 'borsa'); B.fx.petals(x - 40 + i * 26, y - 40, c, 26, 30, 1.1); B.fx.beam(v.x, v.y - 26, x - 40 + i * 26, y - 24, c, .3, 5); await B.w(150); } Audio.sfx('applausi'); v.pose = 'atk'; await B.w(160); Audio.sfx('crit'); B.g.flash(); quake(B, 2.8); B.fx.burst(x, y - 14, ORO, 70, 180, 1, 9, 60); B.fx.ring(x, y, ROSSO, 66, .6); await B.w(460); },
+});
+Object.assign(COMBO, {
+  async proiettileFp(B, a, b, x, y) { a.pose = 'wind'; b.pose = 'cast'; Audio.sfx('buff'); await B.w(320); Audio.sfx('smash'); B.fx.burst(a.x, a.y - 10, FUMO, 50, 140, 1, 9, 40); await fall(B, a, near(B, x, -1), y, 150, .24, BLU); a.pose = 'atk'; Audio.sfx('crit'); B.g.flash(); quake(B, 3); B.fx.slash(x, y - 18, BLU, .6, 130); B.fx.slash(x, y - 18, ROSSO, -.6, 130); B.fx.burst(x, y - 12, ORO, 60, 170, 1, 9, 60); await B.w(420); },
+  async cerchioFp(B, a, b, x, y) { a.pose = b.pose = 'cast'; Audio.sfx('applausi'); await B.w(260); for (let i = 0; i < 12; i++) { const q = i / 12 * Math.PI * 2; B.fx.burst(x + Math.cos(q) * 44, y - 10 + Math.sin(q) * 22, FUOCO, 12, 50, .7, 7, -30); await B.w(34); } Audio.sfx('fire'); a.pose = b.pose = 'atk'; B.g.flash(); quake(B, 2.4); B.fx.ring(x, y, FUOCO, 60, .5); B.fx.burst(x, y - 12, ORO, 60, 160, 1, 9, 20); await B.w(420); },
+});

@@ -195,6 +195,10 @@ A('legno', 'Spade di legno', 'villaggio', { strati: [
   [.05, q => q.cielo([0, '#7ab0d0'], [.6, '#bcdce0'], [1, '#f0e8c0'])],
   [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#7a9a50'); cose(q, [['flagVq', -40, 30, 1], ['flagLVq', 44, 30, 1]]); chi(q, [['bertaVq', 0, 54, 'down0']], { s: 1 }); }],
 ], vivo: [] }, 'Ogni sette anni Valdiqua e Valdilà si fanno la guerra. Tre bandiere, tre giorni, spade di legno.', 'Alle sei si smette, anche se si sta vincendo. Chi vince tiene la chiave del ponte.', 'Le spade le fa Berta, per tutti e due. E chi fa le spade, dice la regola, non gioca.');
+A('programma', 'Fuori programma', 'circo', { strati: [
+  [.05, q => q.cielo([0, '#e8a860'], [.6, '#f0c890'], [1, '#f8e8c8'])],
+  [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#a88a58'); cose(q, [['tendone', 20, 6, .7]]); chi(q, [['miloFp', -20, 40, 'side0'], ['melaFp', 10, 40, 'side0']], { s: 1 }); }],
+], vivo: [] }, 'Il Circo Serafini ha sette artisti, un elefante di cartapesta e un tendone con undici buchi.', 'Quest\'anno, a ogni tappa, qualcuno trova un posto dove fermarsi.', 'Mela è la gemella che sta sempre un passo più in là. Da lì si vede tutto.');
 A('tacca', 'Mezza tacca', 'neve', { strati: [
   [.05, q => q.cielo([0, '#8aa0b8'], [.6, '#c8d4e0'], [1, '#e8ecf0'])],
   [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#e8eef4'); cose(q, [['pareteMt', 30, 14, 1], ['tagliaMt', 74, 14, 1]]); chi(q, [['orsoMt', -4, 40, 'side0']], { s: 1 }); }],
