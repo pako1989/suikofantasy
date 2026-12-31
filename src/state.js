@@ -1,4 +1,5 @@
 // Stato della partita e salvataggi (con versione e copia di riserva)
+import { INSEGNA } from './data/maestri.js';
 import { CHARS, ITEMS, SKILLS } from './data/chars.js';
 export const S = {};
 export const VERSION = 1;
@@ -27,7 +28,7 @@ export function slega(id, i) { const m = S.roster[id], k = m.perle?.splice(i, 1)
 const aggiusta = id => { const m = S.roster[id], n = stats(id); m.pv = Math.min(n.pv, m.pv); m.pe = Math.min(n.pe, m.pe); };
 // La storia, per una sera, tiene fermo il gruppo
 export const bloccato = () => !!(S.flags.gruppoFesta && !S.flags.fuoco);
-export const skillsOf = id => { const m = S.roster[id]; const l = CHARS[id].sk.filter(([, v]) => v <= m.lv).map(([k]) => m.evo?.[k] && SKILLS[`${k}_${m.evo[k]}`] ? `${k}_${m.evo[k]}` : k); for (const s of ['arm', 'acc']) { const g = m[s] && ITEMS[m[s]].grant; if (g) l.push(g); } return l; };
+export const skillsOf = id => { const m = S.roster[id]; const l = CHARS[id].sk.filter(([, v]) => v <= m.lv).map(([k]) => m.evo?.[k] && SKILLS[`${k}_${m.evo[k]}`] ? `${k}_${m.evo[k]}` : k); for (const s of ['arm', 'acc']) { const g = m[s] && ITEMS[m[s]].grant; if (g) l.push(g); } const q = !S.storia && INSEGNA[m.imp] && INSEGNA[m.imp][0] + '_m'; if (q && SKILLS[q]) l.push(q); return l; };
 export const xpNext = lv => Math.round(26 + 17 * lv + 5.5 * lv * lv);
 export function gainXp(xp, lvFoe) {
   const ups = []; for (const id in S.roster) { const m = S.roster[id]; const k = Math.max(.2, Math.min(1.8, 1 + (lvFoe - m.lv) * .18)) * (S.party.includes(id) || opera('scuola') ? 1 : .8); m.xp += Math.round(xp * k); const from = m.lv; while (m.xp >= xpNext(m.lv)) { const a = stats(id); m.xp -= xpNext(m.lv); m.lv++; const b = stats(id); m.pv = Math.min(b.pv, m.pv + b.pv - a.pv + 20); m.pe = Math.min(b.pe, m.pe + b.pe - a.pe + 10); } if (m.lv > from) ups.push({ id, from, to: m.lv, sk: CHARS[id].sk.filter(([, v]) => v > from && v <= m.lv).map(([k2]) => SKILLS[k2].name) }); } return ups;

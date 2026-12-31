@@ -2,6 +2,7 @@
 // Apre conversazioni al falò e scambi di battute dopo lo scontro (testi in src/data/legami.js). Una combo usata ABITUDINE volte diventa un'intesa: una stella in piu, una volta sola.
 import { S } from './state.js';
 import { DOPO } from './data/legami.js';
+import { nuovi } from './maestri.js';
 export const ABITUDINE = 6;
 const chiave = (a, b) => [a, b].sort().join('+');
 const libro = () => { const L = S.legami ||= {}; for (const k of ['fianco', 'combo', 'salva']) L[k] ||= {}; L.detti ||= []; L.intese ||= []; return L; };
@@ -20,5 +21,5 @@ export function vinto(core) {
   for (const id in L.combo) if (L.combo[id] >= ABITUDINE && !L.intese.includes(id)) { L.intese.push(id); const b = S.bond ||= {}; if ((b[id] || 0) < 3) { b[id] = (b[id] || 0) + 1; intese.push(id); } }
   if (core.detto) { L.parla ||= {}; for (const k of core.detto) piu(L.parla, k); }
   if (core.coperto) { L.copre ||= {}; piu(L.copre, `${core.coperto.q.id}:${core.coperto.v.id}`); }
-  const k = o.find(q => DOPO[q] && !L.detti.includes(q)); if (k) L.detti.push(k); return { intese, parole: k && DOPO[k] };
+  const k = o.find(q => DOPO[q] && !L.detti.includes(q)); if (k) L.detti.push(k); return { intese, parole: k && DOPO[k], lezioni: [...new Set(nuovi(Q).flat())] };
 }
