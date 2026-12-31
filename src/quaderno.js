@@ -27,6 +27,7 @@ import { attoGg, vistoGg, COSE67 } from './data/story67.js';
 import { attoOc, vistoOc, COSE68 } from './data/story68.js';
 import { attoQr, vistoQr, riga, COSE69 } from './data/story69.js';
 import { attoNc, vistoNc, COSE70 } from './data/story70.js';
+import { attoSg, vistoSg, postiSg, COSE71 } from './data/story71.js';
 import { COSE56, SERE56, visto as vistoPa, luci as luciPa, GIA as GIA56 } from './data/story56.js';
 import { COSE55, CLIENTI, visto as vistoUf, luci as luciUf } from './data/story55.js';
 import { CASE52, ORDINE52, SCRICCHIOLII, messi, fatta } from './data/story52.js';
@@ -171,6 +172,10 @@ const PAGINE = {
   spai1(carta) {
     const visti = S.flags.vistiCs || {}, chiaro = t => t.split('\n')[0].replace(/^\| /, '').replace(/\*/g, '');
     for (const k of ORDINE52) { const q = CASE52[k], m = messi(k), V = Object.keys(visti[k] || {}), n = S.flags.rumoriCs?.[k] || 0; carta(`Da ${q.nome}${fatta(k) ? ': fatto' : ''}`, `<p>${Object.entries(q.cose).map(([c, o]) => `<b>${esc(o.n[0].toUpperCase() + o.n.slice(1))}</b>: ${m[c] ? 'posa qui: ' + esc(q.posti[m[c]].l) : 'ancora in tasca'}.`).join('<br>')}</p>${V.length ? V.map(p => `<p><b>${esc(q.posti[p].l[0].toUpperCase() + q.posti[p].l.slice(1))}</b><br>${esc(chiaro(q.posti[p].t))}</p>`).join('') : ''}${n ? `<p><i>Scricchiolii: ${n} su ${SCRICCHIOLII}.</i></p>` : ''}`); }
+  },
+  polvere(carta) {
+    const P = postiSg(); if (P.length) carta('Gli arrivi', P.map((p, i) => p ? `<p>${['Prima tappa, la Piana', 'Terza tappa, le Risaie', 'Quinta tappa, la Sella dei Corvi', 'Settima tappa'][i]}: ${p}° posto</p>` : '').join(''));
+    ['A Borgo Ruota', 'Ad Acquatorta', 'Sotto la Sella', 'A Fontasecca'].forEach((t, i) => { const L = i <= attoSg() ? Object.entries(COSE71[i]).filter(([k]) => vistoSg(k)) : []; if (L.length) carta(t, L.map(([, c]) => `<p>${esc(c[0])}</p>`).join('')); });
   },
   correre(carta) { ['In locanda, la prima sera', 'In paese, il secondo giorno', 'In paese, l\'ultimo giorno'].forEach((t, i) => { const L = i * 2 <= attoNc() ? Object.entries(COSE70[i]).filter(([k]) => vistoNc(k)) : []; if (L.length) carta(t, L.map(([, c]) => `<p>${esc(c[0])}</p>`).join('')); }); },
   bandiera(carta) {
