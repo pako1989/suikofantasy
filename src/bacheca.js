@@ -10,8 +10,20 @@ import { S, give } from './state.js';
 import { ITEMS } from './data/chars.js';
 import { miniatura } from './art/portraits.js';
 import { usciti, nuoviG, segnaG, pezzi } from './data/gazzetta.js';
+import { EDICOLE, escono, nuoviE, segnaE } from './data/gazzetta2.js';
 const nome = k => k === 'teo' ? 'Teo' : k === 'latta' ? 'Latta' : STORY.names[k] || CHARS[k]?.name || '';
 const foglio = ([k, t], i) => `<p class="f${k === 'aren' ? ' mio' : ''}" style="--g:${[-1.2, .9, -.5, 1.3, .4][i % 5]}deg">${esc(t)}<i>${k ? esc(nome(k)) : 'senza firma'}</i></p>`;
+const pagina_ = (testata, motto, n) => `<article class="gaz" tabindex="0"><header><b>${esc(testata)}</b><small>${esc(n.t)} · ${esc(motto)}</small></header>${pezzi(n).map(([t, x]) => `<section><h4>${esc(t)}</h4><p>${esc(x)}</p></section>`).join('')}<footer>${esc(n.nota)}</footer></article>`;
+// L'edicola di una città: se è uscito qualcosa di nuovo si apre da solo l'ultimo numero, altrimenti si scelgono gli arretrati
+export function edicola(m) {
+  const E = EDICOLE[m], L = escono(m).toReversed(); if (auto.on) { for (const n of nuoviE(m)) { segnaE(n); auto.log?.('', pezzi(n).flat().join('\n')); } return Promise.resolve(); }
+  return new Promise(res => {
+    const okP = Input.onOk, menuP = Input.onMenu, d = el('div', '#bacheca win', '', ui.root), chiudi = () => { Input.onOk = okP; Input.onMenu = menuP; d.remove(); res(); }, b = (t, k, f, dove = d) => { const x = el('button', 'btn ' + k, t, dove); x.onclick = () => { Audio.sfx('ok'); f(); }; return x; }; Input.onOk = () => {};
+    const apri = n => { segnaE(n); d.innerHTML = pagina_(E.t, E.m, n); if (L.length > 1) b('Altri numeri', '', elenco); b('Chiudi', 'k', chiudi); Input.onMenu = L.length > 1 ? elenco : chiudi; };
+    const elenco = () => { const N = nuoviE(m); d.innerHTML = `<h3>${esc(E.t)}</h3>`; const g = el('div', 'fili', '', d); for (const n of L) b(`<span>${esc(n.t)}</span>${N.includes(n) ? '<em>nuovo</em>' : ''}`, 'filo', () => apri(n), g); b('Chiudi', 'k', chiudi); Input.onMenu = chiudi; };
+    nuoviE(m).includes(L[0]) ? apri(L[0]) : elenco();
+  });
+}
 export function bacheca() {
   if (auto.on) { for (const n of nuoviG()) { segnaG(n); auto.log?.('', pezzi(n).flat().join('\n')); } for (const f of nuoviB()) { leggi(f); auto.log?.('', pagina(f).map(q => `${nome(q[0])}: ${q[1]}`).join('\n')); const L = daScrivere(f); if (L) scrivi(f, auto.bacheca?.(f, L) ?? 0); } if (auto.commissioni) { if (tornati()) accogli(give); const q = !inGiro() && chieste().find(q => liberi(q).length > 1); if (q) manda(q, ...liberi(q).slice(0, 2)); } for (const q of chieste()) vista(q); return Promise.resolve(); }
   return new Promise(res => {
@@ -38,7 +50,7 @@ export function bacheca() {
     };
     // Il giornale: una pagina sola, con la macchia di chi l'ha portata
     const giornale = n => {
-      segnaG(n); d.innerHTML = `<article class="gaz" tabindex="0"><header><b>Gazzetta di Altariva</b><small>${esc(n.t)} · Due corone. Una, se ha già avvolto qualcosa</small></header>${pezzi(n).map(([t, x]) => `<section><h4>${esc(t)}</h4><p>${esc(x)}</p></section>`).join('')}<footer>${esc(n.nota)}</footer></article>`; b('Indietro', 'k', elenco, d); Input.onMenu = elenco;
+      segnaG(n); d.innerHTML = pagina_('Gazzetta di Altariva', 'Due corone. Una, se ha già avvolto qualcosa', n); b('Indietro', 'k', elenco, d); Input.onMenu = elenco;
     };
     const filo = f => {
       leggi(f); d.innerHTML = `<h3>${esc(f.t)}</h3><div class="sughero">${pagina(f).map(foglio).join('')}</div>`; const q = d.querySelector('.sughero'), L = daScrivere(f); q.scrollTop = q.scrollHeight;

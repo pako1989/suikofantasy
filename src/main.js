@@ -57,6 +57,8 @@ import './data/campi.js';
 import './data/postina.js';
 import { filmato, apertura } from './filmato.js';
 import './data/bacheca.js';
+import './data/gazzetta2.js';
+import './data/cose.js';
 import './data/tavolo.js';
 import './data/case2.js';
 import './data/pesca.js';
