@@ -17,6 +17,7 @@ import { COSE61, attoVu, vistoVu } from './data/story61.js';
 import { COSE57, attoVq, vistoVq } from './data/story57.js';
 import { attoKc, vistoKc, COSE58, pagina as taccuinoKc } from './data/story58.js';
 import { attoSz, vistoSz, COSE59 } from './data/story59.js';
+import { attoAo, vistoAo, COSE60 } from './data/story60.js';
 import { COSE56, SERE56, visto as vistoPa, luci as luciPa, GIA as GIA56 } from './data/story56.js';
 import { COSE55, CLIENTI, visto as vistoUf, luci as luciUf } from './data/story55.js';
 import { CASE52, ORDINE52, SCRICCHIOLII, messi, fatta } from './data/story52.js';
@@ -161,6 +162,11 @@ const PAGINE = {
   spai1(carta) {
     const visti = S.flags.vistiCs || {}, chiaro = t => t.split('\n')[0].replace(/^\| /, '').replace(/\*/g, '');
     for (const k of ORDINE52) { const q = CASE52[k], m = messi(k), V = Object.keys(visti[k] || {}), n = S.flags.rumoriCs?.[k] || 0; carta(`Da ${q.nome}${fatta(k) ? ': fatto' : ''}`, `<p>${Object.entries(q.cose).map(([c, o]) => `<b>${esc(o.n[0].toUpperCase() + o.n.slice(1))}</b>: ${m[c] ? 'posa qui: ' + esc(q.posti[m[c]].l) : 'ancora in tasca'}.`).join('<br>')}</p>${V.length ? V.map(p => `<p><b>${esc(q.posti[p].l[0].toUpperCase() + q.posti[p].l.slice(1))}</b><br>${esc(chiaro(q.posti[p].t))}</p>`).join('') : ''}${n ? `<p><i>Scricchiolii: ${n} su ${SCRICCHIOLII}.</i></p>` : ''}`); }
+  },
+  orecchio(carta) {
+    const T = ['La casa', '', 'La corte', '', 'La piazza', '', 'Il ponte', 'L\'ultima sera'];
+    for (let i = 0; i <= attoAo(); i++) { const L = Object.entries(COSE60[i]).filter(([k]) => vistoAo(k)); if (L.length) carta(T[i], L.map(([, c]) => `<p>${esc(c[0])}</p>`).join('')); }
+    if (!Object.keys(S.flags?.visAo || {}).some(k => k in COSE60[0])) carta('Quello che si sente', '<p>Una casa con tre finestre, e un gradino che si lamenta.</p>');
   },
   scelte(carta) {
     const T = ['Il guardaroba', 'La piazza', 'Il campo del Corvo', 'La cripta', 'La Porta Bassa'], p = t => `<p>${esc(t)}</p>`; carta('La fama', p(`${S.flags.famaSz ?? 40} su 100. È quanto i nemici credono a quello che si racconta di voi. Cresce facendovi vedere, e mantenendo le minacce.`));
