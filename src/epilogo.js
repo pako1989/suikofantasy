@@ -35,7 +35,7 @@ function pagina(id, n, o, poi) {
   if (si) {
     el('section', '', `<h3>Com'è andata a finire</h3>${par(racconto(id, n))}`, m);
     if (cScena(id, n)) { const b = el('button', 'btn', 'Rileggi l\'ultima scena', m); b.setAttribute('aria-expanded', 'false'); b.onclick = async () => { Audio.sfx('ok'); const q = m.querySelector('.scn'); if (q) { q.remove(); b.textContent = 'Rileggi l\'ultima scena'; b.setAttribute('aria-expanded', 'false'); return; } b.disabled = true; const L = await leggiScena(id, n); b.disabled = false; if (!L) return ui.toast('Questa scena non si riesce più a leggere.'); const s = el('section', 'scn', battute(L)); b.after(s); b.textContent = 'Chiudi l\'ultima scena'; b.setAttribute('aria-expanded', 'true'); b.scrollIntoView({ block: 'start' }); }; }
-    else if (!o.fine) el('p', 'nota', 'Le battute dell\'ultima scena non ci sono: il gioco le conserva dalla versione 0.153. Se rigiochi questo finale le trovi qui.', m);
+    else if (!o.fine) el('p', 'nota', 'Le battute dell\'ultima scena non ci sono: il gioco le conserva dalla versione 0.155. Se rigiochi questo finale le trovi qui.', m);
   } else el('section', '', `<h3>Un indizio</h3>${par(indizio(id, n))}`, m);
   // A storia appena finita, gli indizi per gli altri finali: solo se si aprono
   const manca = o.fine ? [...new Set(voci(id).filter(q => !q.si).map(q => indizio(id, q.n)))] : []; if (manca.length) el('details', '', `<summary>${manca.length > 1 ? 'Qualche indizio sui finali' : 'Un indizio sul finale'} che non hai visto</summary>${manca.map(par).join('')}`, m);
