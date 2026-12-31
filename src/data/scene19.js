@@ -85,7 +85,12 @@ const GENTE = {
     f(1, 'contadino', 20.4, 17.6, 'right', turns('xdUgo', `contadino f| Quarantatré anni di ponte dritto! Balli, Dora?\ndoraX n| Dopo. Sto cercando.`)); f(1, 'fabbro', 31.6, 20.4, 'up', turns('xdMina', `fabbro f| Dritto come una riga. L'ho fatto io.`)); f(2, 'donna', 12, 15.4, 'right', turns('xdSara', `donna n| Io non ho visto niente. ...Però fossi in te guarderei verso la locanda, o fra il fieno, dall'altra parte. O dove si vende. Io non ho detto niente.`)); f(2, 'bimba', 15.8, 20.4, 'left', turns('xdLina', `bimba f| Hai due scarpe nuove! Io ne ho una e mezza.`)); f(3, 'bimbo', 37, 17, 'left', turns('xdPico', `bimbo n| Ho contato fino a otto. Poi mi sono girato e la piazza era più piccola.`));
   },
   moloX(N) { if (F('nives1')) N('doraX', 25.6, 12.6, 'left', turns('xDoraM', `doraX n| La dottoressa dice che sull'altro letto non posso saltare. Quindi su questo sì.`, `doraX c| Uno, due, tre... No, niente. Mi alleno.`)); },
-  barcaX(N) { if (F('nives1')) N('nives', 9.4, 5, 'down', C => F('cucchiai') ? scena(R.stecca)(C) : turns('xNives', `nives n| Dritte. Lunghe un avambraccio. Sul molo c'è di tutto, il problema è trovarci qualcosa.`, `nives n| Se torni con un ombr... con un coso per la pioggia, ti ci stecco il collo.`)(C)); },
+  barcaX(N) {
+    if (F('steccata')) {
+      N('nives', 9.4, 5, 'down', turns('xNivesS', `nives n| Tre settimane di stecca. Niente salti, niente alberi, niente letti.\ndoraX n| E le sedie?\nnives n| Le sedie si trattano.`, `nives n| Quella campanella non smette. Andate a vedere, io vi raggiungo.`));
+      N('doraX', 10.4, 6.4, 'left', turns('xDoraS', `doraX f| Guarda! È legato come lo lego io!\naren n| È un bel nodo.\ndoraX n| È *l'unico* che so.`), SED); return;
+    }
+    if (F('nives1')) N('nives', 9.4, 5, 'down', C => F('cucchiai') ? scena(R.stecca, [B, 7, 7.6, 'up'])(C) : turns('xNives', `nives n| Dritte. Lunghe un avambraccio. Sul molo c'è di tutto, il problema è trovarci qualcosa.`, `nives n| Se torni con un ombr... con un coso per la pioggia, ti ci stecco il collo.`)(C)); },
 };
 const VESTE = {
   ponteX(st, act) {
@@ -104,7 +109,7 @@ STORY.npcs = m => { if (!qui()) return una.npcs(m); const Q = []; if (!muto) GEN
 STORY.music = m => qui() ? m === K && R.trovati() > 1 ? 'ninna' : null : una.music?.(m);
 STORY.env = m => !qui() ? una.env?.(m) : m === K ? R.luceSogno() : m === X && F('sera') && !F('mattina') ? 'tramonto' : null;
 STORY.noFoes = m => qui() ? muto : una.noFoes(m);
-STORY.exit = (m, to) => !qui() ? una.exit?.(m, to) : m === X && to === 'ansaX' && !F('mattina') ? C => D(C, `| La strada dell'Ansa, verso valle. Prima è meglio capire che cosa succede qui.`) : m === 'ansaX' && to === O && !F('chiusa') ? C => D(C, `| La passerella è alzata. Dipende dalla grande bilancia, qui accanto.`) : m === O && to === 'ansaX' && F('nives1') ? C => D(C, `brando n| Dora è ancora sulla barca. Prima il braccio, poi la strada.`) : null;
+STORY.exit = (m, to) => !qui() ? una.exit?.(m, to) : m === X && to === 'ansaX' && !F('mattina') ? C => D(C, `| La strada dell'Ansa, verso valle. Prima è meglio capire che cosa succede qui.`) : m === 'ansaX' && to === O && !F('chiusa') ? C => D(C, `| La passerella è alzata. Dipende dalla grande bilancia, qui accanto.`) : m === B && F('steccata') ? scena(R.pesata) : m === O && to === 'ansaX' && F('nives1') ? C => D(C, `brando n| Dora è ancora sulla barca. Prima il braccio, poi la strada.`) : null;
 STORY.dress = (m, W) => { if (!qui()) return una.dress(m, W); VESTE[m]?.(W.stage, (p, l, run) => { if (p) p.act = { l, run }; }, W); una.dress(m, W); };
 const primaVolta = STORY.enter; // le mappe nuove possono avere una scena al primo ingresso
 primaVolta.barcaX = () => qui() && !F('nives1') ? scena(R.nives, [B, 7, 7.6, 'up']) : null;

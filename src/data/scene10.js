@@ -68,6 +68,9 @@ const GENTE = {
     if (F('contoD')) {
       A('bice', 12.4, 8.8, 'down', talk(`bice n| Sto rifacendo i conti.\n| Li ha già rifatti due volte. Il risultato non cambia. Lei nemmeno.`)); A('gegio', 13.4, 11.4, 'left', talk(`gegio d| Allora: leghiamo i barili sotto la chiglia, e il maiale...\nlivia n| Non abbiamo un maiale.\ngegio n| Al maiale ci penso dopo.`)); A('livia', 11.6, 11.8, 'right', talk(`livia n| Non dica niente. Si vede quando sta per dire qualcosa.\ndragan n| Da che cosa?\nlivia n| Respira prima.`)); A('tarcisio', 14.6, 9, 'left', talk(`tarcisio n| Il formaggio è già in salvo, sulla scialuppa. Così, per sicurezza. Noi restiamo.`)); A('nanni', 20.8, 8, 'up', talk(`nanni n| Questa regge. Le ho detto di reggere.`)); return;
     }
+    if (F('calma')) {
+      A('tarcisio', 15.4, 8, 'left', turns('dTar3', `tarcisio n| Sente che pace? Neanche il formaggio suda.\ndragan n| Come fa a saperlo?\ntarcisio n| Sono sceso a chiederglielo.`, `tarcisio n| È quasi pronta. Quando vuole, si sieda.`)); A('nanni', 20.8, 8, 'up', turns('dNan3', `nanni n| Le stufe tacciono tutte e due.\nlivia n| È un buon segno?\nnanni n| È la prima volta. Non lo so.`, `nanni n| Qui fuori sento perfino voi. Parlate meno di quanto pensassi.`)); return;
+    }
     if (S.flags.sosta === 1) {
       A('tarcisio', 13.2, 8.2, 'down', turns('dTar1', `tarcisio n| Il formaggio dorme. L'ho messo lontano dalla polvere da sparo. Cioè, ho spostato la polvere.`, `tarcisio n| I cannoni hanno un nome, sa? Ida, Teresa, Pia, le tre Marie. Sparare è sempre un po' presentarle a qualcuno.`)); A('nanni', 20.8, 8, 'up', turns('dNan1', `nanni n| La destra canta. La sinistra brontola.\ndragan n| Come noi due.\nnanni n| Eh?`, `nanni n| Domani piove.\n| Davanti c'è una parete di fulmini alta sei miglia. È un uomo prudente.`));
     } else {
@@ -89,18 +92,19 @@ const VESTE = {
   naveD(st, act) {
     st.addProp(F('gambaT') ? 'timoneG' : 'timone', 5.6, 9.4, { id: 'timone' }); act(st.prop('botola'), 'Scendi nella stiva', C => { C.sfx('door'); C.goto('stivaD', 9.6, 6.2, 'down'); }); if (muto) return;
     if (F('contoD')) { act(st.prop('fiocco'), 'Il fiocco', scena(R.lampada)); act(st.prop('timone'), 'Il timone', talk(`| La gamba di legno tira a sinistra. Verso i lumi. Tira piano, ma non smette mai.`)); act(st.prop('scialuppe'), 'Le scialuppe', talk(`| Due scialuppe. Sei posti. Cinque persone che non ci vogliono salire.`)); act(st.prop('leva'), 'La leva', talk(`| Tre assi, sei chiodi. Li ha piantati lui, una notte di febbraio. Sotto, il pomello rosso è staccato dal resto. Non comanda più niente da dodici anni.`)); return; }
+    if (F('calma')) { act(st.prop('cucina'), 'Siediti a mangiare', scena(R.occhio, [TR, 18.4, 18, 'up'])); act(st.prop('carta'), 'La carta', talk(`| Il centro della Vedova, sulla carta, è un cerchio vuoto. Livia ci ha appena scritto dentro, in piccolo: «Stelle».`)); return; }
     act(st.prop('carta'), 'Scegli la rotta', async C => { const k = await R.carta(C); if (k) return scena(R[k], ARRIVI[k])(C); });
     act(st.prop('scialuppe'), 'Ripara lo scafo con Bice', lavora('bice', `Scafo: ${R.scafo()} su ${R.SCAFO}. Prima della prossima tappa c'è tempo per un lavoro solo.`, 'Riparare lo scafo')); act(st.prop('stufe'), 'Sistema la stufa con Nanni', lavora('nanni', 'La stufa di sinistra tossisce. Se regge, la nave soffre meno. C\'è tempo per un lavoro solo.', 'Sistemare la stufa')); act(st.prop('cucina'), 'Cucina con Tarcisio', lavora('tarcisio', 'Tarcisio ha il coltello in mano e gli occhi lucidi. C\'è tempo per un lavoro solo.', 'Assaggiare il formaggio'));
   },
   stivaD(st, act) { act(st.prop('su'), 'Sali sul ponte', C => { C.sfx('door'); C.goto(N, 18.4, 8, 'down'); }); const n = R.casse(); for (let i = 0; i < n; i++) st.addProp('cassaM', 13 + (i % 4) * 1.15, 4.6 + (i / 4 | 0) * 1, { id: 'med' + i }); st.addProp('formaD', 20.6, 7.4, { id: 'forma' }); if (S.flags.buttato === 'amache') st.props.filter(p => p.k === 'amacaD').forEach(p => { st.foot(p, 0); st.props.splice(st.props.indexOf(p), 1); }); },
   relittoD(st, act) { if (!muto) act(st.prop('diarioV'), 'Leggi il diario', scena(R.diarioV, PONTE)); },
-  balenaD(st, act) { for (const k of ['arp1', 'arp2', 'arp3']) { const p = st.prop(k); if (!p) continue; if (F(k)) { st.foot(p, 0); st.props.splice(st.props.indexOf(p), 1); } else if (!muto) act(p, 'Esamina l\'asta', C => R.arpioni() < 2 ? R.arpione(C, k) : scena(Q => R.arpione(Q, k), [TR, 18.4, 18, 'up'])(C)); } },
+  balenaD(st, act) { for (const k of ['arp1', 'arp2', 'arp3']) { const p = st.prop(k); if (!p) continue; if (F(k)) { st.foot(p, 0); st.props.splice(st.props.indexOf(p), 1); } else if (!muto) act(p, 'Esamina l\'asta', C => R.arpioni() < 2 ? R.arpione(C, k) : scena(Q => R.arpione(Q, k), PONTE)(C)); } },
 };
 STORY.npcs = m => { if (!qui()) return una.npcs(m); const L = []; if (!muto) GENTE[m]?.((look, x, y, dir, tk, o = {}) => L.push({ look, x, y, dir, talk: tk, ...o })); return L; };
 STORY.music = m => qui() ? (m === N && F('contoD') ? 'triste' : m === N && S.flags.sosta === 2 ? 'lume' : m === TR && F('treluci') ? 'villaggio' : null) : una.music?.(m);
-STORY.env = m => qui() ? (m === N ? (F('contoD') ? 'ritornoD' : S.flags.sosta === 2 ? 'vedovaD' : null) : null) : una.env?.(m); STORY.noFoes = m => qui() ? muto : una.noFoes(m); STORY.exit = (m, to) => qui() ? null : una.exit?.(m, to);
+STORY.env = m => qui() ? (m === N ? (F('contoD') ? 'ritornoD' : F('calma') ? 'occhioD' : S.flags.sosta === 2 ? 'vedovaD' : null) : null) : una.env?.(m); STORY.noFoes = m => qui() ? muto : una.noFoes(m); STORY.exit = (m, to) => qui() ? null : una.exit?.(m, to);
 STORY.dress = (m, W) => { if (!qui()) return una.dress(m, W); VESTE[m]?.(W.stage, (p, l, run) => { if (p) p.act = { l, run }; }, W); una.dress(m, W); };
-STORY.shop = async (act, C) => { if (!qui()) return una.shop(act, C); if (act === 'faroD') return scena(R.ulisse, [TR, 18.4, 18, 'up'])(C); };
+STORY.shop = async (act, C) => { if (!qui()) return una.shop(act, C); if (act === 'faroD') return scena(R.ulisse, PONTE)(C); };
 Object.assign(CARTELLI, { treluciD: [`| «Treluci. Centosei abitanti.» Il nome del regno è stato scritto e cancellato molte volte, con due calligrafie. Sotto, in piccolo, una terza: «Fate voi».`] });
 Object.assign(OSSERVA, {
   osteriaD: { formaD: [`| Tre stelline incise sulla crosta. Se ci si avvicina, Tarcisio ringhia.`], stufa: [`| Il tiraggio è sporco. Non che si veda. Lo dice Nanni.`] },

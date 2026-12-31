@@ -30,7 +30,7 @@ export const STRADE = [['postaPo', 'mulinoPo', 2], ['postaPo', 'pontePo', 2], ['
 export const DATE = ['mulinoPo', 'segheriaPo', 'rifugioPo', 'osservaPo', 'eremoPo'];
 export const giro = () => S.flags.giro ||= { qui: 'postaPo', g: 1, luce: ORE, caldo: CALDO, visti: { postaPo: 1 }, notti: 0, strade: 0 };
 export const date = () => DATE.filter(k => S.flags['data_' + k]);
-export const metaPo = () => { const g = giro(), n = date().length; return `Giorno ${g.g} di ${GIORNI}, ${g.luce} ${g.luce === 1 ? 'ora' : 'ore'} di luce. Lettere consegnate: ${n} su 6\n${S.flags['data_' + g.qui] || !TAPPE[g.qui].lettera || g.qui === 'cornoPo' ? 'Esci per scegliere la prossima tappa' : 'C\'è una lettera per chi sta qui'}`; };
+export const metaPo = () => { if (S.flags.ultimaPo) return 'L\'ultima lettera è per tutti. Suona la campana, in mezzo alla piazza'; if (S.flags.colpoGiuPo) return 'Raccogli la lampada, in fondo alla galleria'; const g = giro(), n = date().length; return `Giorno ${g.g} di ${GIORNI}, ${g.luce} ${g.luce === 1 ? 'ora' : 'ore'} di luce. Lettere consegnate: ${n} su 6\n${S.flags['data_' + g.qui] || !TAPPE[g.qui].lettera || g.qui === 'cornoPo' ? 'Esci per scegliere la prossima tappa' : 'C\'è una lettera per chi sta qui'}`; };
 const freddo = ore => ore + (giro().g >= 3 ? 1 : 0);
 const SFONDO = `<path d="M0 60L50 14l34 34 40-40 36 30 44-34 50 44 66-36v352H0z" fill="#cfd9e6"/><path d="M20 60l30-46 20 28-12-4zM100 34l24-26 20 18-16 0zM190 24l14-20 28 26-18-4z" fill="#fff"/><path d="M200 400q-30-60 60-90t10-90q-30-50 20-90" fill="none" stroke="#9cc4dc" stroke-width="7"/><g fill="#6f8f84">${[[108, 288], [118, 250], [164, 282], [170, 256], [100, 262], [28, 266], [82, 196], [208, 214], [214, 268], [296, 200], [18, 176], [104, 160], [188, 140]].map(([x, y]) => `<path d="M${x} ${y}l7-16 7 16z"/>`).join('')}</g>`;
 
@@ -412,7 +412,20 @@ async function finale(C) {
     | Il terzo colpo non viene dalla frana. *È* la frana. Si alza. Ha un casco d'ottone in testa, e una lampada accesa da trent'anni.
     lidiaPo s| Che cos'è?
     ferminoPo d| È quello che ho lasciato qui.`);
-  await C.battle(F('smilzaCon') ? 'colpoPo' : 'colpoDuePo'); healAll(); await palco(C, 'dopoGalleria'); C.music('memoria'); await C.fade(0, 900); await D(C, `| Le pietre tornano pietre. La lampada rotola fino ai piedi di Fermino, e lì si spegne. Non c'è più nessun rumore.
+  await C.battle(F('smilzaCon') ? 'colpoPo' : 'colpoDuePo'); healAll(); await palco(C, 'dopoGalleria'); C.music('memoria'); await C.fade(0, 900); await D(C, `| Le pietre tornano pietre. La lampada rotola un poco, e si ferma contro un sasso. È ancora accesa. Non c'è più nessun rumore.
+    lidiaPo n| Fermino? Si è fatto male?
+    ferminoPo t| No. Sto ascoltando.
+    lidiaPo n| E che cosa sente?
+    ferminoPo t| Niente. È la prima volta in trent'anni.`); set('colpoGiuPo');
+}
+// La settima lettera si apre quando si vuole, raccogliendo la lampada
+export const GALLERIA = {
+  murettoPo: `| Sotto le righe c'è una fila di stanghette, una per giorno. Le prime sono profonde. L'ultima si vede appena.\nlidiaPo t| Sono quattro.`,
+  franaPo: `| La frana. Adesso sono soltanto sassi.`,
+  cappottoPo: `| Il cappotto, piegato bene. In tasca c'è un pezzo di pane avvolto in un fazzoletto. Qualcuno l'aveva messo da parte per un altro.`,
+};
+export async function lettera(C) {
+  await palco(C, 'dopoGalleria'); C.music('memoria'); await C.fade(0, 900); await D(C, `| Lidia raccoglie la lampada e la tiene alta. Fermino guarda la fiamma, non lei.
     ferminoPo t| La settima lettera.
     lidiaPo n| Quella con la macchia.
     ferminoPo t| Non è una macchia. È il mio nome. L'ho coperto io, con l'inchiostro. Non l'ho mai aperta. So chi l'ha scritta, e so che cosa mi dice.
@@ -443,7 +456,7 @@ async function finale(C) {
   await paese(C);
 }
 async function paese(C) {
-  const n = date().length; await C.fade(1, 1000); await palco(C, 'corno'); C.music('speranza'); await C.fade(0, 1200); await D(C, `| Cornovento ha trentuno abitanti, e stamattina hanno tutti una pala in mano.
+  await C.fade(1, 1000); await palco(C, 'corno'); C.music('speranza'); await C.fade(0, 1200); await D(C, `| Cornovento ha trentuno abitanti, e stamattina hanno tutti una pala in mano.
     saturninaPo n| Abbiamo sentito bussare. Da dentro la montagna. Dopo trent'anni. Che cosa dovevamo fare, metterci a letto?
     lidiaPo n| Buongiorno. Posta.
     @wait 800
@@ -459,6 +472,12 @@ async function paese(C) {
     saturninaPo t| Sei dimagrita.
     smilzaPo t| Mi chiamano Smilza, mamma.` : ''}
     | Lidia apre la borsa. Ne resta una. È la più grossa. «A tutti, Cornovento.»
+    lidiaPo n| Questa bisogna leggerla forte. Ci siete tutti?
+    saturninaPo n| Mancano quelli che hanno il pane in forno. Suona la campana, che arrivano.`); set('ultimaPo');
+}
+// La lettera per tutto il paese: si legge quando si suona la campana
+export async function perTutti(C) {
+  const n = date().length; C.sfx('bell'); await C.wait(900); await palco(C, 'corno'); C.music('speranza'); await C.fade(0, 900); await D(C, `| Arrivano tutti. Uno ha ancora la farina fino ai gomiti.
     lidiaPo n| «Siamo in dodici, e a casa nostra siete in tanti. Una lettera per uno non bastava la carta. Così scriviamo i nomi, e chi legge li dica forte, che la valle è lunga.»
     | Li legge. Dodici. A ogni nome, da qualche parte nella piazza, qualcuno dice: «Eccolo».
     lidiaPo n| «...Nando Arbel. E io che scrivo, che ho la calligrafia migliore. Ottorino Arnò.»

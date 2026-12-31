@@ -31,7 +31,7 @@ export const SERRE = {
 export const giro = k => S.flags.giri?.[k] || 0;
 // Prova ad aprire. Ogni risposta falsa disturba chi dorme. Torna vero quando la porta è aperta
 export async function apri(C, k) {
-  if (!giro(k)) await D(C, k === 'camera' ? `| Una porta piccola, bianca, con le impronte di una mano di bambina ad altezza di bambina.` : `| Una porta in piedi da sola, con la serratura che respira. Tilla ci appoggia l'orecchio.\ntilla n| Le serrature dei sogni non vogliono una chiave. Vogliono una cosa vera.`);
+  if (!giro(k)) await D(C, k === 'camera' ? `| Una porta piccola, bianca, con le impronte di una mano di bambina ad altezza di bambina.` : `| Una porta in piedi da sola, con la serratura che respira. Tilla ci appoggia l'orecchio.\ntilla n| Le serrature dei sogni non vogliono una chiave. Vogliono la verità. Fanno tre domande, e le risposte sono nelle tracce.`);
   while (giro(k) < 3) {
     const [q, L, v, ok] = SERRE[k][giro(k)], r = await C.choose(q, [...L, 'Guardarsi ancora intorno']); if (r === 3) return false;
     if (r !== v) { await disturba(C); if (sonno() > 0) await D(C, [`tilla n| No. Ha scricchiolato male.`, `quinto n| Mia signora, la porta si è offesa.`, `osmano c| Piano. *Ninna nanna, ninna oh...* Piano, che si sveglia.`][sonno() % 3]); return false; }
@@ -45,17 +45,18 @@ const rendi = (k, b) => { (S.flags.resi ||= {})[k] = b ? 2 : 1; S.flags.lavoro =
 export async function inizio(C) {
   await C.card('Ladri di ricordi', 'Lungosonno, città che va a letto presto', 3800); await palco(C, 'bottega'); C.music('ninna'); await C.fade(0, 1200);
   await D(C, `| «Osmano. Materassi. Si provano.» L'insegna non dice altro, perché il resto è illegale.
-    | Tilla Sarti ha aperto casseforti in sei città. Poi un giorno ha aperto una cosa diversa, per sbaglio, e da allora lavora di notte in un negozio di materassi.
+    | Tilla Sarti ha aperto casseforti in sei città. Poi, per sbaglio, ha aperto il sogno di uno che dormiva. Da allora lavora di notte, in un negozio di materassi.
     osmano n| È arrivato uno. Ha guardato il letto e gli sono venuti gli occhi lucidi.
     tilla n| Magari è il prezzo.
     alviseW t| Scusate. Dicono che voi... sì, insomma. Che le cose perse, a volte, le ritrovate.
     osmano n| Che cosa ha perso?
     alviseW t| È questo il guaio. Non lo so.
-    | Si chiama Alvise e fa il pane. Un anno fa è andato alla Casa Lete, in fondo alla via, quella con le tende bianche. Ci si va quando qualcosa fa troppo male. Si esce leggeri.
+    | Si chiama Alvise e fa il pane. Un anno fa è andato alla Casa Lete, in fondo alla via, quella con le tende bianche. Ci si va quando un ricordo fa troppo male. Si esce leggeri, e senza.
     alviseW n| E sto bene! Sto benissimo. Solo che la domenica apparecchio due tazze. E vivo da solo.
     alviseW t| E il pane non sa più di niente.
     @emote tilla …
-    tilla n| Alla Casa Lete dicono che i ricordi li tolgono. Non è vero. Li chiudono a chiave. Io le chiavi le conosco.
+    tilla n| Alla Casa Lete dicono che i ricordi li tolgono. Non è vero. Li chiudono a chiave, e la porta resta dentro di lei.
+    tilla n| Lei dorme, noi entriamo nel suo sogno, troviamo la porta e le riportiamo il ricordo. Il resto lo decide lei.
     osmano f| Si stenda. È lana di prima tosatura. Le canto una cosa.`);
   S.flags.lavoro = 'pane'; dormi(); C.obj('Accompagna Alvise al letto di prova ed entra nel suo sogno'); set('aperto');
 }
@@ -151,7 +152,7 @@ export const guarda = {
   },
   camera: {
     disegno: G('camera', 'disegno', `| Un disegno appeso basso. Una bambina con una chiave al collo, e un tipo con la corona. «IO E QUINTO FACCIAMO LA GUARDIA.»\n@emote quinto !\nquinto s| Quello sono io.\ntilla s| Quella... Anch'io ho una chiave.\nquinto t| Mia signora. La sua cos'apre?\ntilla t| Non lo so. Ce l'ho da sempre.`),
-    bicchiere: G('camera', 'bicchiere', `| Un bicchiere d'acqua, sul pavimento, a metà strada. Pieno fino all'orlo. Chi lo portava camminava con molta attenzione.\nosmano t| Mancano dodici passi, alla porta.\ntilla c| Undici.`),
+    bicchiere: G('camera', 'bicchiere', `| Un bicchiere d'acqua, sul pavimento, a metà strada. Pieno fino all'orlo. Chi lo portava camminava con molta attenzione.\nosmano t| Alla porta mancano ancora sei passi.\ntilla c| Lo so.`),
     coperta: G('camera', 'coperta', `| Una coperta a quadri su due sedie. È un castello. È la stessa stoffa del mantello di Quinto.\n| Da dentro si sente una tosse, dall'altra parte del muro. E una vocina: «Quinto, non sento niente. Tu senti qualcosa?»\nquinto t| Ho detto di no. È stata la mia unica bugia.`),
     lume: G('camera', 'lume', `| Un lumino da notte. È acceso. Sulla base c'è un po' di cera di un'altra candela: qualcuno è entrato, con la luce in mano, e ha acceso anche questa.\nosmano n| La bambina dormiva già.\ntilla s| Allora chi?`),
   },
@@ -164,14 +165,14 @@ export const ricordo = {
   async pane(C) {
     await palco(C, 'paneF'); C.music('memoria'); await C.fade(0, 800);
     await D(C, `| Dietro la porta c'è una cucina piccola, alle sei di mattina. Una donna con le mani nella farina.
-      | Si chiama Nora. Assaggia l'impasto con la punta del dito. Fa una smorfia. «Di più, Alvise.» Lui ne mette ancora. «Di PIÙ.»
-      | Poi c'è il valzer, con il grembiule. Poi c'è un inverno. Una sedia accanto a un letto. E una mattina di domenica in cui lui apparecchia, e si accorge.
+      | È Nora, sua moglie. Assaggia l'impasto con la punta del dito. Fa una smorfia. «Di più, Alvise.» Lui ne mette ancora. «Di PIÙ.»
+      | Poi c'è il valzer, con il grembiule. Poi c'è un inverno, e Nora malata. Una sedia accanto al letto. E una domenica mattina in cui lui apparecchia per due, e si accorge che è rimasto solo.
       osmano t| Ecco che cosa faceva male.
       quinto d| Mia signora. Dalle tende. Viene qualcosa.
       | È bianco, morbido, educato. Ha la forma di un cuscino e nessuna faccia. Dove passa, la cucina perde un colore.
-      tilla d| Quieti. Le lascia la Casa Lete, a guardia. Non fanno male. Fanno *niente*. È peggio.`);
+      tilla d| Quieti. Le lascia la Casa Lete, a guardia dei ricordi chiusi. Non fanno male. Fanno *niente*. È peggio.`);
     await C.battle('paneW'); C.music('memoria');
-    const T = tutte('pane'), r = await C.choose('Il ricordo è intero. C\'è Nora che balla, e c\'è l\'inverno.', ['Dargli solo il valzer', 'Dargli tutto, com\'è stato', ...(T ? ['Dargli tutto, ma cominciando dalla fine'] : [])]), b = r === 2;
+    const T = tutte('pane'), r = await C.choose('Il ricordo è intero. C\'è Nora che balla, e c\'è l\'inverno in cui è morta.', ['Dargli solo i giorni belli', 'Dargli tutto, com\'è stato', ...(T ? ['Dargli tutto, al contrario: il dolore prima, il ballo alla fine'] : [])]), b = r === 2;
     await C.fade(1, 500); await palco(C, 'sveglio'); C.music(b ? 'speranza' : 'ninna'); await C.fade(0, 900);
     await D(C, [`| Alvise si sveglia fischiettando. Fischietta per un'ora. Poi chiede chi fosse quella signora che balla così bene, e perché non viene mai a trovarlo.
       osmano t| Tilla.
@@ -195,8 +196,8 @@ export const ricordo = {
   },
   async scuola(C) {
     await palco(C, 'scuolaF'); C.music('memoria'); await C.fade(0, 800);
-    await D(C, `| Un'aula, di quelle vere. Due ragazze in seconda fila. Il professore ha un bigliettino in mano. «Di chi è?»
-      | È caduto fra i due banchi. Severa lo sa, di chi è. Lo sa anche Lalla.
+    await D(C, `| Un'aula, di quelle vere. Due ragazze in seconda fila, Severa e Lalla. Il professore ha un bigliettino in mano. «Di chi è?»
+      | È caduto fra i due banchi. È di Severa. Lo sa lei, e lo sa anche Lalla.
       | Severa guarda la lavagna. Conta fino a dieci. Aspetta che qualcuno dica qualcosa. Lalla la guarda. Poi si alza, prende la cartella, ed esce. Non sbatte nemmeno la porta.
       osmano t| È lei che ha copiato. E da trent'anni fa la giudice.
       tilla n| Da trent'anni non ha un dubbio. Adesso so perché.
@@ -205,7 +206,7 @@ export const ricordo = {
       tilla d| Mercoledì.
       quinto s| Lei è un GENIO!`);
     await C.battle('scuolaW'); C.music('memoria');
-    const T = tutte('scuola'), r = await C.choose('Il ricordo è piccolo e brucia. Severa dorme con i pugni chiusi.', ['Ritoccarlo: il bigliettino era di Lalla', 'Restituirlo così', ...(T ? ['Restituirlo, con la cartolina in mano'] : [])]), b = r === 2;
+    const T = tutte('scuola'), r = await C.choose('Il ricordo è piccolo e brucia. Severa dorme con i pugni chiusi.', ['Ritoccarlo: il bigliettino era di Lalla', 'Restituirlo com\'è stato', ...(T ? ['Restituirlo, insieme alla cartolina di Lalla'] : [])]), b = r === 2;
     await C.fade(1, 500); await palco(C, 'sveglioS'); C.music(b ? 'speranza' : 'ninna'); await C.fade(0, 900);
     await D(C, [`| Severa si sveglia serena. Prende una sentenza, la firma. «Severa Montalto.» Perfetta.
       severaW n| Un lavoro ben fatto.
@@ -233,13 +234,14 @@ export const ricordo = {
       bereniceW n| Buonasera. Chi vi ha chiamati?
       tilla s| Lei non dovrebbe... I sognatori non si accorgono mai di noi.
       bereniceW f| Cara, ho camminato per trent'anni a venti metri da terra. Io mi accorgo di tutto.
-      bereniceW n| So che c'è una porta, lì dietro. So che l'ho chiusa io. Ho pagato bene. Quindi, con tutto il garbo: che cosa ci fate voi, con le mani nella mia serratura?
+      bereniceW n| So che c'è una porta, lì dietro. L'ho chiusa io. Dopo la caduta il filo mi mancava troppo, e ho preferito non saperne più niente.
+      bereniceW n| Quindi, con tutto il garbo: che cosa ci fate voi, con le mani nella mia serratura?
       @emote osmano …
       osmano t| ...Ha ragione.
       quinto d| Mia signora! Arrivano! E stavolta sono arrabbiati!
       | Le Quieti salgono dal buio come schiuma. Non guardano Tilla. Guardano Berenice: è sveglia, dentro il suo sogno, e questo non è previsto.`);
     await C.battle('filoW'); C.music('triste');
-    const T = tutte('filo'), r = await C.choose('La porta è aperta di un dito. Berenice aspetta una risposta.', ['Spalancarla. Nino ha pagato', 'Richiuderla e andarsene', ...(T ? ['Darle la chiave'] : [])]), b = r === 2;
+    const T = tutte('filo'), r = await C.choose('La porta è aperta di un dito. Berenice aspetta una risposta.', ['Spalancarla. Nino ha pagato', 'Richiuderla e andarsene', ...(T ? ['Darle la chiave: decide lei'] : [])]), b = r === 2;
     await D(C, [`| Tilla apre. La luce esce tutta insieme: gli applausi, il filo, il vuoto, la risata, il vuoto.
       bereniceW t| Ah.
       bereniceW t| Poteva almeno chiedere.
@@ -293,7 +295,7 @@ async function sera(C) {
   await palco(C, 'notte'); C.music('malanotte'); await C.fade(0, 700);
   await D(C, `| Verso sera la via si riempie di lumini bianchi. Uno per finestra. Li distribuisce la Casa Lete, gratis, con un biglietto.
     | «NOTTE SERENA. Accendete e dormite. Domattina non farà più male niente. A nessuno.»
-    osmano s| A tutti? Tutta la città? In una notte?
+    osmano s| Vuole togliere i ricordi a tutti? A tutta la città, in una notte?
     tilla n| Quante cose fanno male, in una città?
     osmano t| Quasi tutte quelle belle.
     | Tilla prende un lumino, lo gira. La fiamma non scalda. Per la prima volta nella sua vita le viene sonno.
@@ -321,10 +323,11 @@ export async function archivio(C) {
     leteW n| La tua è là. Lettera S. Sette anni appena compiuti. Sei entrata da sola, con le scarpe slacciate. Hai detto: «Per favore, mi toglie una cosa?»
     tilla s| ...Io?
     leteW n| Non avevi soldi. Hai pagato con quello che avevi. Un amico, mi pare. Uno di quelli che i bambini si inventano.
+    tilla s| ...Quinto.
     | Su uno scaffale basso, ad altezza di bambina, c'è una boccetta con lo spago. Lo spago è lo stesso della chiave.
     | «Sarti Domitilla. La stanza in fondo.»
     osmano t| Tilla. Non è obbligatorio.
-    tilla n| Lo so. L'ho appena detto a una signora con gli ombrelli.`);
+    tilla n| Lo so. Non lo era nemmeno per Berenice.`);
   const r = await C.choose('La boccetta è tiepida. La chiave al collo pesa.', ['«L\'ho chiusa io. La apro io.»', '«Ho paura.»']);
   await D(C, r ? `osmano n| Anch'io. Sono undici anni che non dormo. Mi si è addormentato un bambino in braccio, una volta, e ho avuto paura di svegliarlo. Non ho più smesso.\ntilla s| Non me l'avevi mai detto.\nosmano f| Non me l'avevi mai chiesto. Dai. Ti canto una cosa.` : `leteW a| Hai *chiesto* di non aprirla! Hai detto per favore!\ntilla d| Avevo sette anni. Dicevo per favore anche ai gatti.\nosmano n| Mettiti comoda. Ho portato il cuscino.`);
   await D(C, `| Tilla gira la chiave nel tappo. Gira. Dopo vent'anni e sei città, gira.
@@ -344,8 +347,9 @@ export async function finale(C) {
   await palco(C, 'fondo'); C.music('triste'); await C.fade(0, 1000);
   await D(C, `| La porta è aperta. Dietro non c'è la stanza. C'è il bianco.
     leteW n| Te l'avevo riempito bene. Vedi? Non c'è più niente da vedere.
-    | Il bianco si muove. È fatto di lenzuola, di cuscini, di «su, non pensarci». È tutta la quiete di Lungosonno, ventun anni di porte chiuse, e ha fame dell'ultima.
-    tilla t| Mia madre era lì dietro. Tossiva. Mi ha chiamata, l'ultima sera, e io non sono andata. Ho fatto finta di giocare. È questo. È questo che volevo togliere.
+    | Il bianco si muove. È fatto di lenzuola, di cuscini, di «su, non pensarci». È tutta la quiete di Lungosonno, quarant'anni di porte chiuse, e ha fame dell'ultima.
+    tilla t| Lì dietro mia madre stava morendo. L'ultima sera mi ha chiamata, e io non sono andata. Ho fatto finta di giocare.
+    tilla t| È questo, che volevo dimenticare.
     leteW n| E ti ho dato retta. Sono stata gentile. Io sono sempre stata *gentile*.
     osmano d| Dottoressa. Si sposti. Il ragazzo deve passare.
     quinto d| Mia signora! L'ORDINE! Me lo ricordo!
@@ -355,8 +359,8 @@ export async function finale(C) {
   await C.battle('quieteW'); await palco(C, 'stanza'); C.music('memoria'); await C.fade(0, 1400);
   await D(C, `@wait 500
     | Il bianco cade a terra, ed è un lenzuolo. Un lenzuolo normale, a righe.
-    | La stanza è piccola. Un letto grande. Una finestra. Tilla resta sulla soglia, esattamente dove si era fermata a sette anni. Con un passo in più.
-    tilla t| Undici passi. Ne mancava uno.
+    | La stanza è piccola. Un letto grande. Una finestra. Tilla arriva sulla soglia. A sette anni si era fermata a metà corridoio, con il bicchiere in mano.
+    tilla t| Dodici passi. Ne avevo fatti sei.
     quinto n| Mia signora. Posso fare rapporto?
     tilla t| ...Quale rapporto?
     quinto n| Quello di quella notte. Lei dormiva. Io no. I cavalieri fanno la guardia.
@@ -370,8 +374,8 @@ export async function finale(C) {
     quinto n| Poi si è tolta una cosa dal collo, e gliel'ha messa. Uno spago. Ha detto: «È della scatola dei biscotti. Così domani non li cerca.»
     | Tilla ha la chiave in mano. Vent'anni. Sei città. Ha provato quella chiave in ogni serratura che ha incontrato.
     tilla t| ...Dei *biscotti*.
-    quinto t| Poi mi ha guardato. Lei, mia signora, mi vedeva solo lei. Ma la signora mi ha guardato proprio qui, e ha detto: «La lascio a te.»
-    quinto t| Era un ordine. Solo che il giorno dopo lei è uscita con le scarpe slacciate. E quando è tornata non mi conosceva più.
+    quinto t| Poi mi ha guardato. Di solito mi vedeva solo lei, mia signora. Ma sua madre mi ha guardato proprio qui, e ha detto: «La lascio a te.»
+    quinto t| Era un ordine. Solo che il giorno dopo lei è andata alla Casa Lete, con le scarpe slacciate. E quando è tornata non mi conosceva più.
     osmano t| Accidenti a me e a quando ho smesso di portare il fazzoletto.`);
   const T = bene() === 3 && tutte('camera'), r = await C.choose('La stanza è lì. La luce della candela arriva fino alla soglia.', ['Entrare', 'Lasciare la porta socchiusa', ...(T ? ['«Riposo, cavaliere. Stanotte la guardia la faccio io.»'] : [])]); S.flags.finaleW = ['entra', 'socchiusa', 'guardia'][r];
   await D(C, [`| Tilla fa l'ultimo passo.
@@ -406,10 +410,10 @@ export async function finale(C) {
 async function mattina(C, r) {
   await C.fade(1, 900); await palco(C, 'mattina'); C.music('speranza'); await C.fade(0, 1200);
   await D(C, `| La mattina dopo a Lungosonno fa male tutto, come al solito. La gente si alza, si stira, sospira. Qualcuno litiga. Qualcuno mette su il caffè per due e si ricorda perché.
-    | Davanti a ogni porta c'è una boccetta con una luce dentro, e un biglietto scritto a mano: «È sua. Quando vuole. Anche mai.»
+    | Davanti a ogni porta c'è una boccetta con una luce dentro: il ricordo di chi ci abita. E un biglietto scritto a mano: «È sua. Quando vuole. Anche mai.»
     osmano n| Ne abbiamo consegnate tremila. Ho i piedi come due cuscini.
     tilla n| Ne è avanzata una.
-    | È piccola, con la polvere sopra. Numero uno. La dottoressa Lete è seduta sulla panchina, in bianco, con le mani in grembo. Non sa bene che cosa fare delle mani.
+    | È la numero uno, con la polvere sopra. La sua padrona, la dottoressa Lete, è seduta sulla panchina, in bianco, con le mani in grembo. Non sa bene che cosa fare delle mani.
     leteW t| E se dentro c'è una cosa terribile?
     tilla n| Può darsi.
     leteW t| E se invece è bella?

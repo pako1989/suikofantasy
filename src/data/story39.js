@@ -271,13 +271,15 @@ async function finale(C) {
   chiudi('conti', f - 1); S.obj = ''; S.flags.finita = 1; await C.narr(`«${storia('conti').fini[f - 1]}»`); C.save(); C.theEnd();
 }
 // ---------------------------------------------------------------- Di giorno, nella locanda
-export const OBIETTIVI39 = { sala: 'Porta l\'invito: esci dalla locanda', casa: 'Guardati intorno, poi bussa' };
+export const OBIETTIVI39 = { sala: 'Porta l\'invito: esci dalla locanda', casa: 'Guardati intorno, poi bussa', venerdi: 'È venerdì. Quando è tutto a posto, apri la locanda' };
+const POI = f => C => D(C, f());
 const T3 = (...L) => C => D(C, L[Math.min(giornoBu(), L.length - 1)]);
 export const nella = T3(`nellaBu n| Nove piatti in quattro giorni. Sto migliorando: il primo giorno erano quattro.\nbrandoBu n| E se la vedova non apre?\nnellaBu n| Prima guardi la casa. La gente mette fuori quello che non riesce a dire.`, `nellaBu n| Oggi c'è il vecchio. Alla gente che non vede non si può fare la faccia dispiaciuta.\nbrandoBu n| E che cosa si fa?\nnellaBu n| Si dice.`, `nellaBu n| Il ragazzo ha diciannove anni. A quell'età, se uno dice «non farlo», uno lo fa due volte.\nbrandoBu n| Tu ne hai sedici.\nnellaBu n| Appunto. Io lo faccio tre.`);
+export const nellaVen = POI(() => portaBu('nella') ? `nellaBu n| I grembiuli sono stirati. Ne ho appeso uno in più.\nbrandoBu n| Per chi?\nnellaBu n| Lo sappiamo alle sette.` : `| Nella lucida un piatto che è già lucido.\nnellaBu n| Il servizio lo faccio. Avevo detto che lo facevo.`);
 export const COSE39 = {
-  muro: T3(`| Nove tacche, col gesso. Le prime quattro sono storte. Le altre cinque sono fatte meglio: ha preso la mano, coi piatti e col gesso.`, `| Dieci tacche. Accanto alla decima c'è scritto «colpa del registro».`, `| Dodici tacche. Sotto, piccolo: «uno per bandito».`),
-  barattolo: C => D(C, `| Il barattolo della farina. Dentro ci sono cinque inviti e un foglio a parte. Sul foglio c'è solo il ricciolo dell'iniziale: una O, lasciata aperta.\nbrandoBu t| Quella la finisco dopo.`),
+  muro: T3(`| Nove tacche, col gesso. Le prime quattro sono storte. Le altre cinque sono fatte meglio: ha preso la mano, coi piatti e col gesso.`, `| Dieci tacche. Accanto alla decima c'è scritto «colpa del registro».`, `| Dodici tacche. Sotto, piccolo: «uno per bandito».`, `| Quattordici tacche. Le ultime due sono di stanotte, e sono dritte.`),
+  barattolo: C => giornoBu() > 2 ? D(C, portaBu('nella') ? `| Nel barattolo della farina è rimasto un foglio solo, quello con la O. Adesso dopo la O c'è il resto.\nbrandoBu t| Non è la mia scrittura.` : `| Nel barattolo della farina è rimasto un foglio solo. C'è una O, e poi niente.`) : D(C, `| Il barattolo della farina. Dentro ci sono cinque inviti e un foglio a parte. Sul foglio c'è solo il ricciolo dell'iniziale: una O, lasciata aperta.\nbrandoBu t| Quella la finisco dopo.`),
   storto: C => D(C, `| Il tavolo storto. Una biglia ci metterebbe quattro secondi a cadere.\nbrandoBu n| Tre e mezzo. L'ho misurato.`),
-  stufa: C => D(C, `| La minestra di prova. È senza sale. Ogni volta Brando dice che ce l'ha messo.`),
+  stufa: C => D(C, giornoBu() > 2 ? `| La minestra di stasera. Brando la assaggia. Tre colpi sul bordo della pentola, piano, perché non si senta.` : `| La minestra di prova. È senza sale. Ogni volta Brando dice che ce l'ha messo.`),
   banco: C => D(C, `| Agnese, Rosa e Tommaso, in fila sul bancone. Agnese è umida: Brando l'ha lavata di nuovo.`),
 };

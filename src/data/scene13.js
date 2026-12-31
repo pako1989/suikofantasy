@@ -74,8 +74,12 @@ const GENTE = {
   archivioE(N) { if (!F('registro')) return; N('guardiaE', 18, 22, 'up', talk(`guardiaE n| Le porte sono chiuse. Ordine del Maresciallo.\naethel n| E tu da che parte stai?\nguardiaE t| Da quella chiusa, purtroppo. Ma la botola non me l'ha nominata nessuno.`)); },
   tronoE(N) {
     if (!F('trovato')) return;
+    if (F('ora')) {
+      N('leoneE', 13, 10.6, 'down', turns('eLeo2', `leoneE n| Il Maresciallo mi aveva promesso un cavallo vero. Dopo la guerra.\nleoneE t| Non aveva detto quale guerra.`, `leoneE n| Se qualcuno mi cerca, sono dietro il trono.\n| Ci pensa.\nleoneE n| No. Se qualcuno mi cerca, sono qui.`));
+      N('cancE', 22.6, 9.4, 'up', async C => { if (await C.choose('Il Cancelliere ha smesso di riempire la stufa. Quello che resta nella pila lo decidete insieme.', ['Ascoltarlo', 'Non ancora'])) return; return scena(R.dilemma)(C); }, { still: 1 }); return;
+    }
     N('leoneE', 13, 10.6, 'down', turns('eLeo', `leoneE n| Il Cancelliere mi ha insegnato a leggere. Con i trattati di pace. Le favole non le aveva.\nleoneE n| Finiscono uguale, comunque. Solo che nei trattati si dividono i mulini.`, `leoneE n| Se non sono più l'imperatore, posso mangiare con le mani?\ncaspian d| È obbligatorio.`, `leoneE t| Pesa, la corona. Dietro ho un segno. Dicono che poi passa.`));
-    N('cancE', 22.6, 9.4, 'up', async C => { if (await C.choose('Il Cancelliere sta riempiendo la stufa. Quando comincerà questo discorso, non si tornerà indietro.', ['Parlargli adesso', 'Non ancora'])) return; return scena(R.finale)(C); }, { still: 1 });
+    N('cancE', 22.6, 9.4, 'up', async C => { if (await C.choose('Il Cancelliere sta riempiendo la stufa. Quando comincerà questo discorso, non si tornerà indietro.', ['Parlargli adesso', 'Non ancora'])) return; return scena(R.finale, [TR, 19, 13, 'up'])(C); }, { still: 1 });
   },
 };
 const VESTE = {

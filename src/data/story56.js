@@ -104,7 +104,7 @@ export const COSE56 = {
     zaira n| In giro. È l'idea che mi preoccupa.` },
 };
 export const GIA = { porta: () => 'È chiusa e basta. Non c\'è neanche la serratura.', quadro: () => `Trenta lampadine. Accese: ${luci()}.${atto() && !ferme() && (S.flags.lucPa || 0) > 1 ? ' Qualcuna trema un po\'.' : ''}`, cartellini: () => 'Ventuno cartellini, e un chiodo vuoto.', finestra: () => V() ? 'La tenda è dritta. Adesso è l\'altra che è storta.' : 'Latta è seduto al sole. La coperta è dritta.', tavolo: () => 'Quattro tavoli in fila. Brando dice diciotto. Dora dice ventuno.', busta: () => `La busta è appoggiata al sale. ${V() ? '«Latta. Manca Teo.»' : '«Teo. Manca Latta.»'}`, cesta: () => 'Quarantatré calzini, uno per tipo. Dormono.' };
-export const meta = () => atto() === 0 ? quante(0) < 3 ? `Guardati intorno nella locanda\nCose viste: ${quante(0)} su ${visteDi(0).length}` : 'Quando vuoi, di\' a Zaira che si può cominciare' : atto() === 1 ? quante(1) < 2 ? `Aiuta ad apparecchiare\nCose viste: ${quante(1)} su ${visteDi(1).length}` : 'Quando vuoi, parla con il capitano' : 'Genoveffa è arrivata. Parla con lei';
+export const meta = () => atto() === 0 ? quante(0) < 3 ? `Guardati intorno nella locanda\nCose viste: ${quante(0)} su ${visteDi(0).length}` : 'Quando vuoi, di\' a Zaira che si può cominciare' : atto() === 1 ? quante(1) < 2 ? `Aiuta ad apparecchiare\nCose viste: ${quante(1)} su ${visteDi(1).length}` : 'Quando vuoi, parla con il capitano' : ['Genoveffa è arrivata. Parla con lei', 'Sono quasi le otto. Vai alla porta azzurra', 'La cena è pronta. Siediti a tavola'][atto() - 2];
 
 // ================================================================ 1. Mattina
 export async function inizio(C) {
@@ -286,15 +286,14 @@ export async function tre(C) {
     | Si guardano. Si inginocchiano. Per mezz'ora nella locanda non parla nessuno, tranne quelli che trovano qualcosa. «Il mio orecchino.» «Chi ha una sinistra verde?» «*Questo* dov'era?»
     bice n| Quarantatré paia. Lo metto agli atti.
     brando n| E il remo?
-    dragan f| È nostro! Anzi, no. Però adesso sì.
-    @sfx bell ; wait 500
-    | La prima campana delle otto.`);
-  await otto(C);
+    dragan f| È nostro! Anzi, no. Però adesso sì.`);
+  S.flags.attoPa = 3; C.obj(meta());
 }
 
 // ================================================================ 4. Le otto
-async function otto(C) {
-  await palco(C, 'otto'); C.music('memoria'); await C.fade(0, 900); await D(C, `| Ottava campana. La porta azzurra è lì. È chiusa.
+export async function otto(C) {
+  await palco(C, 'otto'); C.music('memoria'); await C.fade(0, 900); await D(C, `@sfx bell ; wait 500
+    | Ottava campana. La porta azzurra è lì. È chiusa.
     vera n| Doveva aprirsi.
     teoPa n| Ho spinto. Ho tirato. Ho guardato i cardini.
     @walk doraX 17 5.4 50
@@ -336,7 +335,7 @@ async function otto(C) {
     teoUf n| Quello resta.
     @wait 700
     | Poi l'uomo vede la sedia alla finestra, e non dice più niente per un po'. Va a posare il braccio lì accanto. Raddrizza la coperta. Era già dritta.`)}`);
-  await domanda(C); await cena(C);
+  await domanda(C); S.flags.attoPa = 4; C.obj(meta());
 }
 async function domanda(C) {
   await D(C, `@wait 600
@@ -363,7 +362,9 @@ async function domanda(C) {
 }
 
 // ================================================================ 5. A tavola
-async function cena(C) {
+export const bussaSi = async C => { if (await C.choose('Mancano pochi secondi alle otto.', ['Chiamare tutti alla porta', 'Ancora un momento']) === 0) return 'otto'; };
+export const siediSi = async C => { if (await C.choose('Manca solo Teo. Il piatto è già pieno.', ['Sedersi a tavola', 'Ancora un momento']) === 0) return 'cena'; };
+export async function cena(C) {
   await C.fade(1, 800); await palco(C, 'cena'); C.music('festa'); await C.fade(0, 1000); await D(C, `| Si mangia. Lo stufato di Genoveffa non è della casa, e Brando ne prende tre volte per capire dove ha sbagliato.
     aren n| È vero che questa sera ce la ricorderemo in due modi diversi?
     nives n| In ventiquattro. Io mi ricorderò che ti sei macchiato.
@@ -516,8 +517,12 @@ async function chiusura(C, v) {
   const w = visti(); w.spaiate = { ...w.spaiate, mondo: S.flags.mondo, c5: v }; scrivi(w); chiudi('spai5', v); set('finita'); S.obj = ''; C.save(); C.theEnd();
 }
 // ================================================================ Chiacchiere
-export const brandoN = () => [[`brando n| Il tavolo resta storto. Ho deciso.`, `brando n| Una volta avevo paura delle tavole lunghe. Pensavo sempre a chi mancava. ${scelta('c2') === 0 ? 'Adesso ogni tanto arriva un pane.' : 'Adesso so che uno, almeno, ha una figlia che si chiama come un mestolo.'}`], [`brando n| Dora ha ragione, sulle sedie. Dora ha *sempre* ragione. È faticosissimo.`], [`brando n| Lo stufato non è mio. L'ho assaggiato. Devo stare un momento da solo.`]][atto()];
-export const veraN = () => [[`vera n| Trentatré anni. Mi hanno trovata uguale. Ho sbagliato qualcosa, oppure ho fatto benissimo.`], [`vera n| Le sere brutte non fanno meno luce di quelle belle. Ho controllato. Conta solo che fossero in due.`], [`vera n| Ventitré. Ne mancano sette. Non dico niente. Sto dicendo un numero.`]][atto()];
-export const doraN = () => [[`doraX n| Io da grande vinco sempre a nascondino. Me l'ha detto la dottoressa. Però ha fatto una faccia strana.`], [`doraX n| Al calzino a righe ho detto che l'altro arriva. Non lo so se è vero. Però adesso dorme.`], [`doraX n| La signora col piatto mi ha chiesto se avevo mangiato. Mi piace.`]][atto()];
-export const lattaN = () => [[`latta n| HO PREVISTO CHE LA APRIRAI ALLE OTTO E QUARANTA. PRIMA AGGIUSTERAI SEI COSE CHE FUNZIONANO.`], [`latta n| LE POSATE SONO DRITTE. BRANDO LE STORCE. IO LE RADDRIZZO. È UNA CONVERSAZIONE.`], [`latta n| CONOSCO QUEI PASSI. QUARANTADUE. ZOPPICA DAL SESSANTESIMO, QUINDI MAI.`]][atto()];
+export const brandoN = () => [[`brando n| Il tavolo resta storto. Ho deciso.`, `brando n| Una volta avevo paura delle tavole lunghe. Pensavo sempre a chi mancava. ${scelta('c2') === 0 ? 'Adesso ogni tanto arriva un pane.' : 'Adesso so che uno, almeno, ha una figlia che si chiama come un mestolo.'}`], [`brando n| Dora ha ragione, sulle sedie. Dora ha *sempre* ragione. È faticosissimo.`], [`brando n| Lo stufato non è mio. L'ho assaggiato. Devo stare un momento da solo.`], [`brando n| Se la porta non si apre, si cena lo stesso. Se si apre, si cena in di più.`], [`brando n| Diciotto coperti. Ventiquattro persone. Ho smesso di contare e ho tagliato altro pane.`]][atto()];
+export const veraN = () => [[`vera n| Trentatré anni. Mi hanno trovata uguale. Ho sbagliato qualcosa, oppure ho fatto benissimo.`], [`vera n| Le sere brutte non fanno meno luce di quelle belle. Ho controllato. Conta solo che fossero in due.`], [`vera n| Ventitré. Ne mancano sette. Non dico niente. Sto dicendo un numero.`], [`vera n| Ventinove. La trentesima è nella tua tasca. La busta, intendo.`], [`vera f| Mi hanno chiesto se si può cenare tutti insieme senza modulo. Ho detto di sì. Mi sono sentita *potente*.`]][atto()];
+export const doraN = () => [[`doraX n| Io da grande vinco sempre a nascondino. Me l'ha detto la dottoressa. Però ha fatto una faccia strana.`], [`doraX n| Al calzino a righe ho detto che l'altro arriva. Non lo so se è vero. Però adesso dorme.`], [`doraX n| La signora col piatto mi ha chiesto se avevo mangiato. Mi piace.`], [`doraX n| Il Mucchio non era cattivo. Era tanti.`], [`doraX f| Quella vecchia sa tutti i miei nascondigli. Non vale. Però sono buoni.`]][atto()];
+export const lattaN = () => [[`latta n| HO PREVISTO CHE LA APRIRAI ALLE OTTO E QUARANTA. PRIMA AGGIUSTERAI SEI COSE CHE FUNZIONANO.`], [`latta n| LE POSATE SONO DRITTE. BRANDO LE STORCE. IO LE RADDRIZZO. È UNA CONVERSAZIONE.`], [`latta n| CONOSCO QUEI PASSI. QUARANTADUE. ZOPPICA DAL SESSANTESIMO, QUINDI MAI.`], [`latta n| MANCANO CENTODIECI SECONDI ALLE OTTO. CENTONOVE.`], [`latta n| HO CONOSCIUTO ME STESSO. ABBIAMO DISCUSSO DI VITI.`]][atto()];
 export const biceN = [`bice n| Il capitano è arrivato in orario. L'ho segnato con la penna rossa.`]; export const nivesN = [`nives n| Sette calzini mi hanno morsa. Non so come si scrive, sulla scheda. «Lana», ho messo.`]; export const sinN = [`sinPa n| Bella finestra. Cigola a sette dita dalla fine. No, non l'aggiusti: è utile.`];
+
+// Chi è venuto dalla porta: si può parlare con loro prima di mettersi a tavola
+export const doraUfN = [`doraUf n| Di là è sempre giovedì. Qui che giorno è?\nteoPa n| Giovedì.\ndoraUf t| ...Ah. Allora si somiglia.`]; export const vecUfN = [`vecUf n| Sto seduta. Sto *imparando*. Non mi parlare, che perdo il conto di quanto è bello.`];
+export const capoN = () => V() ? [`lattaUf n| HAI ANCORA LA BUSTA CHIUSA. È COMPRENSIBILE. PESA COME UNA BUSTA VUOTA.`] : [`teoUf n| Non ti dico che cosa c'è scritto.\nteoPa n| Non te l'ho chiesto.\nteoUf f| Lo so. Per trentatré anni non l'ho chiesto neanch'io.`];

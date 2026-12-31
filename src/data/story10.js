@@ -430,7 +430,7 @@ export async function ulisse(C) {
   await D(C, `ulisse n| Quando riparte tengo il fascio davanti alla sua prua. Fin dove arrivo.
     dragan n| E poi?
     ulisse n| E poi scrivo che è passato.
-    | Prende la penna. Alla voce «luce», finalmente, scrive: «Accesa». Ci pensa, e aggiunge: «Rhum».`); await balla(C, 'faro'); await occhio(C);
+    | Prende la penna. Alla voce «luce», finalmente, scrive: «Accesa». Ci pensa, e aggiunge: «Rhum».`); await balla(C, 'faro'); await calma(C);
 }
 // ================================================================ Seconda sosta: l'isola
 export async function balena(C) {
@@ -494,17 +494,21 @@ async function sguardo(C) {
     livia n| Capitano. Questa non la crederà nessuno.
     dragan t| Lo so.
     livia n| Le dispiace?
-    dragan n| È la prima cosa straordinaria che mi succede davvero, e ha il coraggio di essere inverosimile.`); set('salita'); await balla(C, 'balena'); await occhio(C);
+    dragan n| È la prima cosa straordinaria che mi succede davvero, e ha il coraggio di essere inverosimile.`); set('salita'); await balla(C, 'balena'); await calma(C);
 }
 
 // ================================================================ L'occhio della Vedova
-async function occhio(C) {
-  await C.fade(1, 800); await C.card('L\'occhio', 'Le tre di notte', 3000); await palco(C, 'occhio'); C.music('lume'); await C.fade(0, 1300);
+async function calma(C) {
+  await C.fade(1, 800); await C.card('L\'occhio', 'Le tre di notte', 3000); set('calma'); await palco(C, 'occhio'); C.music('lume'); await C.fade(0, 1300);
   await D(C, `| ${F('acceso') ? 'Il fascio del faro li ha accompagnati fin qui. Adesso si è spento piano, come chi accompagna fino al cancello.' : 'La schiena verde si è immersa nelle nuvole senza salutare. Quasi. Uno spruzzo, all\'ultimo, ha lavato il ponte e Tarcisio.'}
     | Dentro la Vedova c'è un posto dove non c'è vento. Le nuvole girano tutt'intorno, altissime, e in mezzo si vedono le stelle. Sembra il fondo di un pozzo, visto da chi ci è caduto e non se la prende.
     nanni n| Che silenzio.
     | Tutti si voltano. È strano, detto da lui.
-    tarcisio n| Zuppa. Con la crosta dentro. Solo la crosta: lui sta bene.
+    tarcisio n| Dieci minuti e c'è la zuppa. Chi ha qualcosa da legare, la leghi adesso.`); healAll(); C.obj('Quando sei pronto, vai a mangiare con l\'equipaggio, al calderone');
+}
+export async function occhio(C) {
+  await palco(C, 'occhio'); C.music('lume'); await C.fade(0, 900);
+  await D(C, `tarcisio n| Zuppa. Con la crosta dentro. Solo la crosta: lui sta bene.
     livia n| Posso chiederle una cosa, capitano? Da quanto volate insieme?
     bice n| Undici anni. Il capitano aveva una nave e nessuno che ci volesse salire.
     gegio n| Io da tre! Ero salito per rubare il formaggio.

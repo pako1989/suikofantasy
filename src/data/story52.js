@@ -60,7 +60,7 @@ export const ORDINE52 = Object.keys(CASE52);
 export const messi = k => (S.flags?.messiCs || {})[k] || {}, fatta = k => !!S.flags.fatteCs?.[k], fatte = () => ORDINE52.filter(fatta).length;
 export const giuste = () => ORDINE52.reduce((n, k) => n + Object.entries(messi(k)).filter(([c, p]) => CASE52[k].cose[c].giusto === p).length, 0);
 export const verso = () => giuste() === 6 ? 2 : giuste() > 3 ? 1 : 0;
-export const meta = () => fatte() < 3 ? `Rimetti a posto la refurtiva: la bottega, la casa di Ugo, la fucina.\nCase fatte: ${fatte()} su 3` : 'Torna da Brando, al pozzo';
+export const meta = () => F('sera52') ? 'Si fa sera. Brando ti aspetta alla locanda' : F('alba52') ? 'È quasi l\'alba. Torna in soffitta, al mulino, prima che qualcuno si svegli' : fatte() < 3 ? `Rimetti a posto la refurtiva: la bottega, la casa di Ugo, la fucina.\nCase fatte: ${fatte()} su 3` : 'Torna da Brando, al pozzo';
 
 // ================================================================ 1. Il sacco
 export async function inizio(C) {
@@ -140,6 +140,16 @@ export async function inizio(C) {
 }
 
 // ================================================================ 2. Fuori, di notte
+// Prima dell'alba, e la sera: chi c'è in giro e che cosa dice
+export const brandoA = [`brando n| Dove c'era la porta adesso c'è il muro. L'ho toccato.
+    zaira n| E com'è?
+    brando n| Muro.`, `brando n| Vai a dormire. Fra poco Sara apre la finestra, e se ti trova qui con quella scarpa in mano devi spiegarle anche la scarpa.`];
+export const SERA52 = {
+  mercante: () => [S.flags.dettoCs ? `mercante n| Il cardine della madia era rotto davvero. Adesso mi tocca anche ringraziarla.` : `mercante n| Stanotte le finestre le chiudo tutte.\n@wait 400\nmercante n| Quasi tutte.`],
+  contadino: () => [`contadino n| Stamattina ho cercato per un'ora quello che mancava. Non mancava niente, però ho ritrovato un martello del novantuno.`],
+  fabbro: () => [S.flags.dettoCs ? `fabbro n| La sedia in più è quella vicino al fuoco. Lo dico per la prossima volta.` : `fabbro n| Per le bruciature ho una pomata. Non chiedo niente. La pomata è lì.`],
+  donna: () => [`donna n| Le guardie sono ripartite con due pagnotte a testa. Nel verbale hanno scritto «pane».`],
+};
 export const brandoN = [`brando n| Coff.
     zaira s| Arriva qualcuno?
     brando n| No. Provavo.`, `brando n| Come va?
@@ -272,7 +282,7 @@ export async function porta(C) {
     | La mano la lascia. La lampada azzurra trema, si abbassa. Il ticchettio perde un colpo, poi riprende.
     voceCs t| È stanco. Deve riposare. Andate, andate. Acqua. *Acqua.*
     @flash ; sfx door`);
-  C.music(null); await C.fade(1, 500);
+  C.music(null); await C.fade(1, 500); set('alba52');
 }
 
 // ================================================================ 4. Mezzogiorno
@@ -312,10 +322,10 @@ export async function mattina(C) {
     donna n| Quando mio marito era nella miniera, ogni domenica trovavo del pane sul davanzale. Non ho mai chiesto a nessuno dov'era, la notte.
     @wait 500
     donna f| Ho solo smesso di chiudere la finestra.`);
-  await locanda(C, v);
+  set('sera52');
 }
-async function locanda(C, v) {
-  await C.fade(1, 800); await palco(C, 'locanda'); C.music('ninna'); await C.fade(0, 1000); const seg = visti().seguito || {}; await D(C, `| La sera, da Brando. Sul tavolo storto c'è una scarpa da bambina.
+export async function locanda(C) {
+  const v = verso(); await C.fade(1, 800); await palco(C, 'locanda'); C.music('ninna'); await C.fade(0, 1000); const seg = visti().seguito || {}; await D(C, `| La sera, da Brando. Sul tavolo storto c'è una scarpa da bambina.
     brando n| Mi dici di chi è?
     @wait 600
     zaira n| Alla Scuola di Vetro si dormiva in venti, in una stanza. Se avevi delle scarpe, dormivi con le scarpe addosso. Se no la mattina non le avevi più.

@@ -798,7 +798,16 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Nuova prova `test/vivi.cjs` su tre misure di schermo. Guardati a occhio tutti e 74 i volti, con ogni espressione.
 - Limiti: non provato su un telefono vero.
 
-## 0.155.0: finali da rileggere
+## 0.155.0: storie più leggere, primi due gruppi
+
+- «Ladri di ricordi» e «Due fratelli, due bandiere»: riscritti i passaggi in cui non si capiva chi parlava, dove si era o perché succedeva una cosa.
+- Divise le scene più lunghe di nove storie, con momenti liberi e qualche battuta nuova per chi si ferma a parlare. Parole lette di fila, prima e dopo: «Cose spaiate» 5 da 1690 a circa 700, «Cose spaiate» 2 da 1435 a circa 930, «Il mondo dopo» 2 da 1247 a circa 600, «Cose spaiate» 4 da 1221 a circa 800, «Rotta Malanotte» da 1155 a circa 600, «L'ultimo treno per il Nord» da 1134 a circa 840, «Il colpo di Zaira» da 1095 a circa 950 (con uno scontro in mezzo), «La Capitana» da 1079 a circa 860 (con tre scontri in mezzo).
+- Lo stesso in altre sette: «Posta d'inverno» da 946 a circa 440, «Cose spaiate» 1 da 1092 a circa 510 e 3 da 1009 a circa 530 dopo lo scontro, «Il mondo dopo» 1 da 1064 a circa 890 e 3 da 1063 a circa 810 (con uno scontro in mezzo), «Il Crepuscolo delle Corone» da 971 a circa 640, «Il conto, per favore» da 912 a circa 590. In «Trenta sere» il primo momento in cui si sceglie dove guardare arriva alla seconda sera.
+- Nuovo strumento `tools/lungo.cjs`, che misura quanto si legge fra un momento libero e l'altro.
+- Trama, scelte, finali e scontri non cambiano; le partite già iniziate continuano.
+- Limiti: restano da alleggerire le altre storie. Le misure contano le parole, non quanto pesa davvero leggerle su un telefono.
+
+## 0.156.0: finali da rileggere
 
 - La schermata finale resta aperta finché non la si chiude, e spiega com'è andata a finire. I finali ottenuti si rileggono da «Finali», «Altre storie» e Atlante, anche quelli visti prima.
 - Un indizio vago per ogni finale mancante.

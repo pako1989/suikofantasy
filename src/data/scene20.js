@@ -48,15 +48,18 @@ const corda = async C => {
   const T = R.tasca(), r = await C.choose(T.length ? 'La cesta è vuota, la corda è tesa.' : 'La corda è tesa. Nella cesta, per ora, non c\'è niente da mettere.', [...T.map(k => `Manda: ${R.COSE[k].n}`), 'Passa all\'altra sponda', 'Lascia stare']);
   if (r < T.length) { await R.manda(C, T[r]); C.save(); } else if (r === T.length) await passa(C);
 };
+// Dove si torna liberi dopo aver attraversato: sul ponte, poi dentro l'Anagrafe a notte finita
+const LIBERO = { 1: [Z, 16.5, 13, 'up'], 2: [U, 11, 11, 'down'] };
 // Esegue una scena, poi rimette il gruppo in un punto da cui si gioca. Se la scena non parte (niente da fare) resta tutto com'è
 const scena = (run, dopo) => async C => {
   let tema = null, mossa = false; const Y = Object.assign(Object.create(C), { music: n => { tema = n; C.music(n); }, battle: async (k, o) => { const r = await C.battle(k, o); if (tema) C.music(tema); return r; }, goto: (...a) => { mossa = true; C.goto(...a); } });
   muto = true; try { await run(Y); } finally { muto = false; } if (S.flags.finita) return;
+  if (LIBERO[S.flags.parteH]) dopo = LIBERO[S.flags.parteH];
   if (mossa && dopo) { C.scene(); await C.fade(1, 450); C.goto(...dopo); C.obj(S.obj); C.save(); C.end(); await C.fade(0, 500); }
 };
 
 // ---------------------------------------------------------------- Mappe: abitanti, oggetti, inneschi
-const una = { npcs: STORY.npcs, dress: STORY.dress, noFoes: STORY.noFoes, shop: STORY.shop, music: STORY.music };
+const una = { npcs: STORY.npcs, dress: STORY.dress, noFoes: STORY.noFoes, exit: STORY.exit, shop: STORY.shop, music: STORY.music };
 const nome = (id, k, ...t) => async C => { if (S.met[id] || t.length < 2) impara(k); await turns(id, ...t)(C); };
 const GENTE = {
   spondaH(N) {
@@ -97,13 +100,43 @@ const GENTE = {
     if (R.scambi() < 4) N('bimba', 22, 26.6, 'left', turns('hbLina', `bimba f| Ho una scarpa e mezza! Ho una scarpa e mezza! Ho una...
       | Il resto della frase non è rimasto.`), { a: .5 });
   },
+  mezzoH(N) {
+    if (S.flags.parteH !== 1) return;
+    N('arenX2', 19.6, 13.4, 'left', turns('hzAren', `aren n| Che effetto fa, di qua?
+      arenX2 n| C'è rumore. Di là, a quest'ora, non c'è più rumore.
+      aren n| È Brando che respira.
+      brando a| Ti ho sentito.`, `arenX2 n| Entra prima tu. Io le porte, da un po', le guardo due volte.`));
+    N('barcaiolaX', 13, 13.6, 'right', turns('hzLoredana', `barcaiolaX n| È una vita che traghetto gente fra queste due rive. In mezzo non c'è mai stato nessun ufficio.
+      nives n| E adesso?
+      barcaiolaX n| Adesso c'è, e non ha nemmeno un posto per attraccare. Si vede che non aspettava nessuno.`, `barcaiolaX n| C'è scritto SPINGERE. Io di solito tiro. Fate voi.`));
+  },
+  anagrafeH(N) {
+    if (S.flags.parteH !== 2) return; const r = S.flags.sceltaH;
+    N('registroX', 15.4, 8.6, 'left', turns('hzRegistro', [`| Il Registro dorme seduto per terra, con la testa contro uno scaffale. Ogni tanto muove le dita, come se scrivesse.`,
+      `registroX n| Ho contato i fogli tornati nella cesta. Ne avevo mandati venti. Ne sono tornati ventitré.
+      aren n| E gli altri tre?
+      registroX t| Nomi che io non avevo. Qualcuno se li ricordava, e li ha aggiunti.`,
+      `registroX n| Alle tre di notte ho fatto per aprire il libro. L'abitudine.
+      nives n| E poi?
+      registroX t| Poi ho provato a dirne uno a voce alta. È bastato.`][r]), r === 0 ? { pose: 'sitc' } : SED);
+    N('arenX2', 9, 8.8, 'right', turns('hzAren2', [`arenX2 n| Quarta pagina. Quattordici Morosi. Li ho conosciuti quasi tutti.
+      aren n| Vieni a prendere aria?
+      arenX2 n| Finisco la riga e arrivo.`, `arenX2 n| Mi fa male la mano. Era tanto che non mi faceva male per una cosa utile.`, `arenX2 n| Ha chiesto di Dora. Gli ho raccontato di quando si è nascosta nel forno. Spento. Ci è rimasta tre ore.
+      aren n| E chi l'ha trovata?
+      arenX2 t| Io. Quella volta sì.`][r]), SED);
+    N('barcaiolaX', 17, 11.4, 'left', turns('hzLoredana2', `barcaiolaX n| Loredana Sartor. Lo ripeto ogni tanto. Non si sa mai.
+      brando n| Me lo ricordo io.
+      barcaiolaX f| E allora ogni tanto dillo anche tu.`, `barcaiolaX n| Dalla finestra si vede il ponte fino in fondo. C'è qualcuno piccolo che aspetta. Andate, su.`));
+  },
 };
 const VESTE = {
   spondaH(st, act) { if (F('apA')) st.swap('catenaH', 'catenaH1'); if (muto) return; act(st.prop('funeH'), 'Usa la corda', corda); act(st.prop('catenaH'), F('apA') ? 'Attraversa' : 'Apri', scena(R.catenaA, [A, 20.6, 23, 'right'])); },
   dirittaH(st, act) { if (F('apB')) st.swap('catenaH', 'catenaH1'); if (muto) return; act(st.prop('funeH'), 'Usa la corda', corda); act(st.prop('catenaH'), F('apB') ? 'Attraversa' : 'Apri', scena(R.catenaB, [B, 30.4, 23.4, 'left'])); act(st.prop('garittaH'), 'Fruga', R.garitta); act(st.prop('alboH'), 'Leggi', R.albo); },
   locandaH(st, act) { if (!muto) act(st.prop('olioH'), 'Guarda', R.olio); },
+  mezzoH(st, act) { if (!muto && S.flags.parteH === 1) act(st.prop('anagrafeH'), 'Spingi la porta', scena(R.dentro)); },
 };
 STORY.npcs = m => { if (!qui()) return una.npcs(m); const Q = []; if (!muto) GENTE[m]?.((look, x, y, dir, tk, ...o) => Q.push({ look, x, y, dir, talk: tk, ...Object.assign({}, ...o) })); return Q; };
+STORY.exit = (m, to) => !qui() ? una.exit?.(m, to) : m === U ? scena(R.esci) : null;
 STORY.noFoes = m => qui() ? muto : una.noFoes(m);
 STORY.dress = (m, W) => { if (!qui()) return una.dress(m, W); VESTE[m]?.(W.stage, (p, l, run) => { if (p) p.act = { l, run }; }); una.dress(m, W); };
 STORY.shop = async (act, C) => {

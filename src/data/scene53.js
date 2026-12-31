@@ -43,13 +43,15 @@ const scena = run => async C => {
   await C.fade(1, 400); C.goto(...casa()); S.obj = meta(); C.save(); C.end(); await C.fade(0, 500);
 };
 const inizio = scena(R.inizio), LEGGI = { capra: scena(R.capra), madre: scena(R.madre) };
-// Dopo la seconda conversazione la mattina va avanti da sola fino a quando si passa di là; l'ultima parte va dritta fino in fondo
-const mattina = k => scena(async C => { await R[k](C); await R.forbici(C); await R.muro(C); guida('tobiaDl'); await R.diLa(C); }), ultima = scena(async C => { await R.rispondere(C); guida('brando'); await R.finale(C); });
+// attoDl: 0 di qua, 1 di là, 2 di nuovo di qua, davanti al muro. Fra una scena e l'altra si torna sempre a camminare
+const mattina = k => scena(async C => { await R[k](C); await R.forbici(C); }), centodue = scena(async C => { await R.muro(C); guida('tobiaDl'); await R.diLa(C); }), ultima = scena(async C => { await R.rispondere(C); guida('brando'); await R.grata(C); }), dentro = scena(R.finale);
 const raccogli = k => async C => {
   await D(C, STRISCE53[k][1]); (S.flags.trovDl ||= {})[k] = 1; if (trovati() === 5) { set('prontoDl'); await D(C, R.dopoCinque); } S.obj = meta(); C.save(); C.W.sync();
 };
 const gemma = async C => {
-  if (trovati() < 5) return turns('gemmaDl', ...R.gemmaN)(C); const L = ['capra', 'madre'].filter(k => !fattaDl(k)), N = { capra: 'La capra, con Ginevra', madre: '«Domenica no», con Livia' };
+  if (trovati() < 5) return turns('gemmaDl', ...R.gemmaN)(C); if (atto() === 2) return D(C, `gemmaDl n| Dodici anni accanto a quella grata. Credevo che fosse il vento.`);
+  if (F('forbDl')) return await C.choose('Gemma apre il registro a pagina centodue.', ['Leggere', 'Non ancora']) === 0 ? centodue(C) : undefined;
+  const L = ['capra', 'madre'].filter(k => !fattaDl(k)), N = { capra: 'La capra, con Ginevra', madre: '«Domenica no», con Livia' };
   const r = await C.choose('Quale conversazione rimettere insieme?', [...L.map(k => N[k]), 'Non ancora']); if (r < L.length) return (L.length === 1 ? mattina(L[r]) : LEGGI[L[r]])(C);
 };
 const consegna = k => async C => {
@@ -61,7 +63,7 @@ const una = { npcs: STORY.npcs, dress: STORY.dress, music: STORY.music, env: STO
 const N = (look, x, y, dir, talk, segno) => ({ look, x, y, dir, talk, segno });
 STORY.npcs = m => !qui() ? una.npcs(m) : muto || F('finita') ? [] : ({
   [Q]: () => [N('ginevraDl', 12, 11.6, 'down', turns('ginevraDl', ...R.ginevraN)), ...(fattaDl('madre') ? [] : [N('liviaDl', 24.4, 16.8, 'left', turns('liviaDl', ...R.liviaN))])],
-  [PQ]: () => [N('gemmaDl', 10, 4.8, 'down', gemma, trovati() === 5)],
+  [PQ]: () => [N('gemmaDl', 10, 4.8, 'down', gemma, trovati() === 5 && atto() === 0)],
   [A]: () => [N('irmaDl', di(8), 9.6, 'down', consegna('irmaDl'), !dato('irmaDl')), N('ninoDl', di(10), 13.6, 'left', consegna('ninoDl'), !dato('ninoDl')), N('agneseDl', di(17.4), 12.4, 'left', turns('agneseDl', ...R.agneseN))],
   [PA]: () => [N('otmarDl', 6, 4.8, 'down', consegna('otmarDl'), !dato('otmarDl'))],
 })[m]?.() || [];
@@ -70,7 +72,7 @@ STORY.dress = (m, W) => {
   if (qui() && !muto && !F('finita')) {
     const P = (id, l, run, segno) => { const p = W.stage.prop(id); if (p) { p.act = { l, run }; p.segno = segno; } };
     if (m === Q) { for (const k in STRISCE53) P(k, trovato(k) ? 'Guarda' : 'Cerca', trovato(k) ? C => D(C, `| ${STRISCE53[k][0]}. Qui le strisce le hai già prese.`) : raccogli(k)); P('cancelloDl', 'Guarda', C => D(C, `| Il cancello è aperto. Ci è cresciuto dentro il rampicante. Sulla soglia l'erba è intatta.\n${fattaDl('madre') ? '| No. Adesso c\'è un\'impronta.' : 'brando n| Nessuno lo guarda. Fanno tutti finta che sia un muro anche quello.'}`)); }
-    if (m === PQ) { P('grataDl', 'Guarda', C => D(C, `| Una grata, dentro il muro. Di là è buio. Se si sta zitti, ogni tanto si sente un *tic*, come di lame che si toccano.\nselene n| ...\nbrando n| Che c'è?\nselene n| Niente. Un rumore che conosco.`)); P('registroDl', 'Leggi', C => D(C, `| Nel margine, accanto alla data, ogni mattina la stessa mano ha scritto: «Ore sei. Buongiorno. Oggi no». «Ore sei. Buongiorno. Sì, tanto». Sembrano risposte a qualcosa.`)); }
+    if (m === PQ) { if (atto() === 2) P('grataDl', 'Entra', async C => { if (await C.choose('Dietro la grata si sente un rumore di lame.', ['Entrare', 'Non ancora']) === 0) return dentro(C); }, 1); else P('grataDl', 'Guarda', C => D(C, `| Una grata, dentro il muro. Di là è buio. Se si sta zitti, ogni tanto si sente un *tic*, come di lame che si toccano.\nselene n| ...\nbrando n| Che c'è?\nselene n| Niente. Un rumore che conosco.`)); P('registroDl', 'Leggi', C => D(C, `| Nel margine, accanto alla data, ogni mattina la stessa mano ha scritto: «Ore sei. Buongiorno. Oggi no». «Ore sei. Buongiorno. Sì, tanto». Sembrano risposte a qualcosa.`)); }
     if (m === A) { P('calzeDl', 'Guarda', C => D(C, dato('irmaDl') ? `| La maniglia è vuota. Sul legno è rimasto il segno, più chiaro, di due calze.` : `| Due calze rosse, sulla maniglia. Dondolano.`)); P('cancelloDl', 'Guarda', C => D(C, `| Il cancello. Di qua il rampicante è più alto: ci batte il sole.\ntobiaDl n| (Due anni che ci passo davanti con il pane.)`)); P('recintoDl', 'Guarda', C => D(C, `| Ginevra la capra. Ha finito l'indice e guarda il titolo.`)); }
     if (m === PA) { P('grataDl', dati() < 3 ? 'Ascolta' : 'Rispondi', sportello, dati() === 3); P('registroDl', 'Guarda', C => D(C, `| Le pagine di Otmar hanno più finestre che muri. Chi ha tagliato ha seguito la riga con grande rispetto.`)); }
   }

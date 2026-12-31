@@ -531,7 +531,12 @@ async function tutti(C) {
     tino r| Sei tornato! Avevi detto subito!
     aurelioB n| Era un subito lungo.
     berta c| ...
-    | Berta non dice niente. Gli rimette il berretto in testa, e glielo calca fino alle orecchie, con una certa violenza.`); testa(C, 1); await D(C, `@cam 69 7 800
+    | Berta non dice niente. Gli rimette il berretto in testa, e glielo calca fino alle orecchie, con una certa violenza.`); testa(C, 1);
+  C.obj('Sono tutti in terza classe. Quando sei pronta, parla con Aurelio');
+}
+export async function domande(C) {
+  await palco(C, 'tutti'); testa(C, 1); C.music('consiglio'); await C.fade(0, 700);
+  await D(C, `@cam 69 7 800
     emma n| Signori. Un momento di attenzione. Stanotte ho fatto molte domande, e avete mentito tutti.
     | Nessuno guarda la scarpa di nessuno.
     emma n| Adesso le domande sono tre. E rispondo io.`);

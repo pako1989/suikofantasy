@@ -373,10 +373,11 @@ export async function finale(C) {
     marE t| Ha tenuto la porta anche a me, quella volta. Al tribunale. Uscivo io, e lei era in catene, e mi ha tenuto la porta.
     aethel n| Usciva. Era più comodo.
     @sparisci marE`);
-  await dilemma(C);
+  set('ora'); C.obj('Resta un\'ora. Quando vuoi, ascolta il Cancelliere');
 }
-async function dilemma(C) {
-  C.music('triste');
+// Dopo il Maresciallo si torna liberi: la decisione si prende parlando di nuovo con il Cancelliere
+export async function dilemma(C) {
+  await palco(C, 'tavolo'); C.music('triste'); await C.fade(0, 700);
   await D(C, `@cam 20 12 900
     | Fuori comincia a schiarire. Dalla pianura arriva un rumore basso, regolare. Sono tamburi, o carri, o tutti e due.
     cancE n| Resta un'ora. Restano questi. Prima di dirmi che cosa sono, mi lasci dire che cosa c'è dentro.
