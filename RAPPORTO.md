@@ -1018,3 +1018,11 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Prova `daffare`: trentacinque punti della storia, con e senza incarichi conclusi; ogni voce si legge, porta a una cosa che c'è davvero e sparisce quando è fatta.
 - Dopo una sconfitta con un capo il primo consiglio è sulla sua regola, il secondo quello di prima.
 - Altri ottantotto volti a occhi chiusi, quelli arrivati con la 0.180.0 e la 0.182.0, disegnati con `tools/ciglia.py` e guardati uno per uno. Restano fuori tre: due con gli occhiali davanti agli occhi e un'oca.
+
+## 0.184.0: il mondo parla di oggi
+
+- Fatte parlare quarantasei persone in venti momenti della storia principale: trentaquattro dicevano le stesse due frasi dal capitolo 2 alla fine. Fra loro quasi tutti i compagni rimasti alla Rocca, e chi vive nelle città dove si può tornare.
+- Centoquarantatré momenti nuovi per quarantacinque persone, circa 3700 parole, legati ai fatti e a due scelte. Nessuna battuta esistente è stata tolta; niente premi, niente segni sopra le teste.
+- Nuova prova `oggi`: ogni voce si riesce a sentire, una volta sola; negozi e incarichi restano; chi parla di una cosa che poi finisce ha anche la voce per dopo.
+- Corretto un difetto raro trovato da `scontri`: contro un capo che guarda qualcuno, o dopo una provocazione, il nemico poteva annunciare un colpo e farne un altro (`primi()` in `decidi()`).
+- Limite: chi salta un momento non lo recupera. È voluto: si parla di oggi.

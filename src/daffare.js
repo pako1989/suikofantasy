@@ -7,6 +7,7 @@ import { nuoviB } from './data/bacheca.js';
 import { nuoviG } from './data/gazzetta.js';
 import { nuoviE, EDICOLE } from './data/gazzetta2.js';
 import { nuoveC } from './data/cose.js';
+import { novelle } from './data/oggi.js';
 import { nuoviC, tornati } from './data/commissioni.js';
 import { pronta, maturo, fatte } from './data/cantiere.js';
 import { cisono, migliore } from './data/tavolo.js';
@@ -27,6 +28,7 @@ export function cose() {
   if (F('cap2') && !F('soglia1')) {
     const B = [], b = nuoviB().length, g = nuoviG().length, v = tornati(), c = nuoviC(); if (v) B.push(`${lista(v.chi.map(nome))} di ritorno`); else if (c) B.push(quanti(c, 'una commissione da affidare', 'commissioni da affidare')); if (b) B.push(quanti(b, 'un biglietto nuovo', 'biglietti nuovi')); if (g) B.push('la Gazzetta');
     if (B.length) metti('Alla Rocca', `In bacheca: ${lista(B)}.`, { map: 'rocca', id: 'sugheroB' });
+    const a = novelle('rocca'); if (a.length) metti('Alla Rocca', `${quanti(a.length, 'Una persona ha', 'persone hanno')} qualcosa di nuovo da dire.`, { map: 'rocca', id: a[0].id || a[0].look });
     if (pronta()) metti('Alla Rocca', 'Al tavolo dei progetti: le mani bastano per costruire qualcosa.', { map: 'rocca', id: 'progettiRc' });
     if (fatte().includes('serra') && maturo()) metti('Alla Rocca', 'Nell\'orto coperto: c\'è da raccogliere.', { map: 'rocca', id: 'op_serra' });
     const n = cisono().filter(s => migliore(s) === undefined).length; if (n) metti('Alla Rocca', `Al tavolo dei rompicapi: ${quanti(n, 'uno schema mai risolto', 'schemi mai risolti')}.`, { map: 'rocca', id: 'rompicapoB' });
