@@ -51,6 +51,46 @@ O={ # x0,x1,alto,basso per occhio
 'bettina':((303, 354, 279, 317),(397, 429, 281, 317)),
 'zanobiTc':((299, 336, 194, 212),(372, 397, 196, 213)),
 'cosimoTe':((308,357,273,303),(394,426,277,304)),
+'abelardoOc':((278,333,232,260),(392,430,236,262)),
+'aldinaNc':((302,355,212,240),(391,431,215,240)),
+'amnerisSg':((285,361,265,306),(417,459,270,310)),
+'arduinoSg':((294,335,226,250),(393,420,230,252)),
+'bimboSg':((260,319,274,333),(385,425,275,334)),
+'breraQr':((290,348,288,313),(402,436,291,314)),
+'carmineNc':((280,334,250,274),(384,424,252,276)),
+'conteOc':((276,345,272,299),(406,453,276,301)),
+'delmoNc':((284,340,214,238),(394,431,217,239)),
+'eleonoraQr':((290,353,222,251),(396,440,225,253)),
+'eligioQr':((280,333,236,261),(381,424,240,262)),
+'ernestaOc':((284,355,241,275),(406,454,245,277)),
+'ernestaVOc':((289,344,214,242),(390,429,217,243)),
+'ginestraNc':((267,344,256,312),(404,448,260,313)),
+'guardiaSg':((267,330,280,315),(395,443,281,318)),
+'gusmanoQr':((289,345,216,239),(399,435,220,239)),
+'ildeNc':((294,345,219,254),(397,431,222,255)),
+'ildebrandoOc':((271,332,242,270),(392,435,246,271)),
+'isottaNc':((271,346,295,331),(404,453,302,336)),
+'leandraOc':((272,348,267,311),(404,443,272,314)),
+'leandraVOc':((281,345,220,258),(399,436,224,260)),
+'levaNc':((271,341,267,311),(402,444,270,310)),
+'morenoSg':((270,330,300,330),(391,435,304,334)),
+'morganteQr':((296,353,255,278),(400,441,257,281)),
+'nibbiaQr':((269,348,306,358),(411,459,311,360)),
+'odiliaSg':((263,333,245,287),(391,434,248,289)),
+'ombrettaQr':((294,354,243,267),(399,439,245,269)),
+'orsolanSg':((277,332,207,239),(390,429,211,240)),
+'osvaldaNc':((287,356,246,283),(410,454,251,285)),
+'renierSg':((286,355,297,326),(407,450,304,331)),
+'rovoNc':((284,349,279,311),(400,445,282,312)),
+'sestilioQr':((282,345,260,287),(396,436,265,289)),
+'settimiaOc':((255,330,275,345),(402,461,280,345)),
+'tibaldoOc':((261,328,281,322),(388,436,283,325)),
+'vespinaSg':((281,342,272,313),(396,439,277,314)),
+'vetturinoNc':((292,350,249,275),(402,443,252,278)),
+'zannettoSg':((256,328,334,376),(391,434,338,378)),
+'zannoneSg':((272,330,250,279),(387,429,253,281)),
+'zeffirinoQr':((286,334,220,244),(389,425,222,245)),
+'zelindaOc':((287,348,239,269),(405,445,241,272)),
 }
 def sfoca(a,r):
     z=a[150:380,220:490]; n=int(r*3)+1; g=np.exp(-np.arange(-n,n+1)**2/(2*r*r)); g/=g.sum(); o=np.zeros(a.shape,'float32')
@@ -59,8 +99,8 @@ def sfoca(a,r):
         z=sum(w*(P[i:i+L] if ax==0 else P[:,i:i+L]) for i,w in enumerate(g))
     o[150:380,220:490]=z; return o
 # capelli o occhiali vicini all'occhio: si cancella di meno; DX: quanto si va oltre l'angolo destro; SENZA: niente ciglia disegnate
-STRETTI={'ambraCv','ginepraSp','tore','orsolaLz','vandaTr','zelmiraKc','ademaro','mercante','pesatriceX','uldFa','registroX','corradoCu','arenX2','contadino','teseoCv','minatore'}
-SENZA={'giudiceX','santeDr','folcoFl','zanobiTc','uldFa','registroX','cosimoTe','egisto','taddeoSp','minatore','oste','arenX2'}
+STRETTI={'arduinoSg','ildeNc','zelindaOc','ombrettaQr','isottaNc','ambraCv','ginepraSp','tore','orsolaLz','vandaTr','zelmiraKc','ademaro','mercante','pesatriceX','uldFa','registroX','corradoCu','arenX2','contadino','teseoCv','minatore'}
+SENZA={'abelardoOc','arduinoSg','breraQr','carmineNc','conteOc','delmoNc','eligioQr','gusmanoQr','ildebrandoOc','morenoSg','morganteQr','orsolanSg','renierSg','sestilioQr','vetturinoNc','zannoneSg','zeffirinoQr','giudiceX','santeDr','folcoFl','zanobiTc','uldFa','registroX','cosimoTe','egisto','taddeoSp','minatore','oste','arenX2'}
 DX={'orsolaLz':-3,'vandaTr':-3,'zelmiraKc':-4,'eddaAs':1,'bertaVq':1}
 def chiudi(n, occhi):
     im=Image.open(R / f'ritratti/{n}.webp').convert('RGBA'); A=np.asarray(im).astype('float32').copy(); H,W=A.shape[:2]; Y,X=np.mgrid[0:H,0:W]
