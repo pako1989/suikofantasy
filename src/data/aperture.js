@@ -195,6 +195,10 @@ A('legno', 'Spade di legno', 'villaggio', { strati: [
   [.05, q => q.cielo([0, '#7ab0d0'], [.6, '#bcdce0'], [1, '#f0e8c0'])],
   [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#7a9a50'); cose(q, [['flagVq', -40, 30, 1], ['flagLVq', 44, 30, 1]]); chi(q, [['bertaVq', 0, 54, 'down0']], { s: 1 }); }],
 ], vivo: [] }, 'Ogni sette anni Valdiqua e Valdilà si fanno la guerra. Tre bandiere, tre giorni, spade di legno.', 'Alle sei si smette, anche se si sta vincendo. Chi vince tiene la chiave del ponte.', 'Le spade le fa Berta, per tutti e due. E chi fa le spade, dice la regola, non gioca.');
+A('orecchio', 'A orecchio', 'memoria', { strati: [
+  [.05, q => q.cielo([0, '#05060f'], [.7, '#0c1024'], [1, '#141830'])],
+  [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#0a0c1a'); cose(q, [['uscioAo', 0, 18, 1]]); chi(q, [['celesteAo', -30, 44, 'side0']], { s: 1 }); }],
+], vivo: [] }, 'Ponteluce, tanto tempo fa. Una febbre è passata per il paese, e se n\'è andata portandosi via qualcosa da ogni casa.', 'A Celeste ha portato via gli occhi.', 'Adesso, per lei, esiste quello che fa rumore. Il resto bisogna andarlo a cercare.');
 A('scelte', 'Le seconde scelte', 'mattina', { strati: [
   [.05, q => q.cielo([0, '#5a7ab0'], [.6, '#e8b088'], [1, '#f4d8a8'])],
   [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#8a7a6a'); cose(q, [['maniSz', -48, 24, 1], ['maniASz', 48, 24, 1]]); chi(q, [['argiaSz', 0, 54, 'down0']], { s: 1 }); }],

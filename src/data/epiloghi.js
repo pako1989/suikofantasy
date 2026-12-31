@@ -191,6 +191,15 @@ Lamberto impara a rifare i letti: la camera sette, alla fine, gli viene. E Isaur
 Ogni tanto un pallone storto fa tre ore controvento per venirla a trovare. Il tè è già pronto. Non lo lascia più raffreddare aspettando il momento giusto.`, `Isaura parte con Nilla e Zanobi: alla ditta serviva qualcuno che sapesse dove va messa la roba. La casetta resta aperta per chi passa, con un biglietto: «Fermatevi. Non dite *poi*».
 
 La vecchia pendola batteva tredici colpi, e adesso Isaura sa che ora è, la tredicesima. È adesso.`] },
+  orecchio: { c: `A trent'anni Celeste perde la vista per una febbre che svuota mezza Ponteluce. Ogni notte qualcuno bussa tre volte, sempre un po' più lontano, e un filo di lana le fa strada. Lei crede che sia Elia, il suo fidanzato.
+
+Era Adele, sua sorella: bussava perché Celeste si alzasse dal letto e imparasse di nuovo a camminare. Elia era morto il nove di marzo, dopo averla curata per undici notti. Il medaglione con le nove tacche era il suo regalo di nozze.`, f: [`Celeste ha risposto con tre colpi, da dentro. Le due sorelle non ne hanno mai parlato: per trentun anni, quando una non riusciva ad alzarsi, l'altra bussava.
+
+Poi è rimasta una sola a bussare. Celeste ha preso le due tazze, ha passato il ponte, ed è andata a stare di là.`, `Celeste ha aperto, e ha detto tutto: di avere riconosciuto i passi, e di avere creduto vivo un uomo che non lo era. Adele non l'ha più fatto. Il tè, invece, sì.
+
+A maggio Celeste è andata a vivere nella casa di Elia, con una finestra sola. Ha imparato a lavorare a maglia con la lana del filo. La sera il tè era per due.`, `Celeste ha lasciato bussare Adele, ha aperto, e ha detto «Buonasera! Chi è?» come se non lo sapesse.
+
+È diventata un'abitudine, con chiunque arrivi. La gente, quando qualcuno è contento di vederla, cambia passo. E lei lo sente.`] },
   scelte: { c: `La Compagnia dell'Alba è morta sessant'anni fa, il secondo giorno di guerra. Da allora la città riempie gli stessi quattro costumi con altre persone: trentuno, prima di Argia, Gaudenzio, Tolomeo e Settimio. La Marescialla che assedia Montecalvo era Noemi, sarta, la quarta Dama Bianca. L'avevano data per morta e sostituita il giorno dopo.`, f: [`Argia ha detto la verità in piazza, e ha letto tutti i nomi. Poi si è rimessa le ali un'ultima volta, perché i nemici ci credevano ancora.
 
 Noemi ha perso la battaglia e ha riavuto la sua riga nel registro: «Tornata». Nella sala del municipio le armature sono voltate al contrario, con la fodera e i nomi in vista. Adesso, quando qualcuno ha bisogno, cerca Argia.`, `Argia ha tenuto il segreto. Montecalvo ha vinto ridendo di Noemi, che diceva il vero, e ha gridato il nome di Elettra a tutte e due.
@@ -455,6 +464,7 @@ export const INDIZI = {
   drago: [ULTIMA, ULTIMA, 'Conta come ti sei avvicinata a lui, stagione dopo stagione. Con la corda si fa prima, ma se ne ricorda.'],
   muro: [ULTIMA, ULTIMA, 'La notte, quando bussano, si può anche rispondere. Più di una volta.'],
   faro: ['Nel faro ci sono carte e oggetti che raccontano una vecchia notte. Leggi tutto prima dell\'alba.', 'Dipende dall\'ultima scelta, all\'alba.', 'Si può arrivare all\'alba anche senza aver capito tutto.'],
+  orecchio: ['Dipende da chi bussa, l\'ultima sera.', 'Dipende da che cosa si dice, quando si apre la porta.', 'Dipende da che cosa non si dice, quando si apre la porta.'],
   scelte: ['La città può sapere, oppure no. Poi c\'è una cosa da tenere addosso ancora un giorno.', 'La città può sapere, oppure no. C\'è chi il segreto lo ha sempre tenuto.', 'Se la città sa, qualcuno chiederà del ferro.'],
   cronaca: ['Dipende da che cosa si trova sul leggio, l\'ultima sera.', 'Dipende da che cosa si trova sul leggio, l\'ultima sera.', 'Il secondo giorno, in piazza, c\'è chi ama raccontare. Prova ad ascoltarlo fino in fondo, senza correggerlo.'],
   cinque: ['Conta chi si accusa, e quello che si fa subito dopo.', 'Conta chi si accusa, e quello che si fa subito dopo.', 'Quando la porta è aperta, qualcuno fa un\'offerta.'],
