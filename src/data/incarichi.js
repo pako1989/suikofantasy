@@ -28,6 +28,8 @@ export const ULTIMI = {
   'Raggiungi la Vetraia: Sarn e Livia sono già là': ['gregge', 'atto', 'conta'], 'La torre è aperta. Quando sei pronto, entra': ['piatto', 'fogli', 'chiavi'],
 };
 export const restano = () => S.storia ? [] : INCARICHI.filter(q => ULTIMI[S.obj]?.includes(q.id) && corso(q.id) && q.aperto());
+// Lo mostra il riquadro dell'obiettivo. Sta qui e non in guida.js: importare gli incarichi da un file caricato prima della storia cambia l'ordine in cui i luoghi si riempiono
+ui.favori = () => { const n = restano().length; return n ? `<small class="prima">Prima, se vuoi: ${n > 1 ? n + ' favori da finire' : 'un favore da finire'}</small>` : ''; };
 export const testo = q => { const f = fatto(q.id) ? q.poi : q.aperto() ? q.ora : q.rimasto?.() || 'La strada è andata avanti, e questo favore è rimasto indietro.'; return typeof f === 'function' ? f() : f; };
 const accetta = (C, id) => { S.flags['i_' + id] = 1; Audio.sfx('ok'); ui.toast(`Nuovo incarico: <b>${voce(id).t}</b>. Lo trovi nel Diario`); C.save(); };
 const chiudi = (C, id) => { S.flags['i_' + id] = 2; Audio.sfx('join'); ui.toast(`Incarico concluso: <b>${voce(id).t}</b>`); C.save(); };
