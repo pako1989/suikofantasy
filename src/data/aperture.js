@@ -195,6 +195,10 @@ A('legno', 'Spade di legno', 'villaggio', { strati: [
   [.05, q => q.cielo([0, '#7ab0d0'], [.6, '#bcdce0'], [1, '#f0e8c0'])],
   [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#7a9a50'); cose(q, [['flagVq', -40, 30, 1], ['flagLVq', 44, 30, 1]]); chi(q, [['bertaVq', 0, 54, 'down0']], { s: 1 }); }],
 ], vivo: [] }, 'Ogni sette anni Valdiqua e Valdilà si fanno la guerra. Tre bandiere, tre giorni, spade di legno.', 'Alle sei si smette, anche se si sta vincendo. Chi vince tiene la chiave del ponte.', 'Le spade le fa Berta, per tutti e due. E chi fa le spade, dice la regola, non gioca.');
+A('cinque', 'Cinque chiavi', 'lama', { strati: [
+  [.05, q => q.cielo([0, '#131a30'], [.6, '#243a5c'], [1, '#31557a'])],
+  [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#2a2622'); cose(q, [['arganoKc', -44, 30, 1], ['gabbiaKc', 44, 30, 1]]); chi(q, [['zelmiraKc', 0, 54, 'down0']], { s: 1 }); }],
+], vivo: [] }, 'Sotto Lago Fermo c\'è una miniera d\'argento. Da vent\'anni è piena d\'acqua.', 'Cinque persone che non si conoscono hanno ricevuto la stessa lettera: «Le pompe reggono fino all\'alba. Portate la vostra chiave».', 'Zelmira è una di loro. Di mestiere va a prendere le cose che la gente lascia cadere in acqua.');
 A('fila', 'Contatevi', 'brina', { strati: [
   [.05, q => q.cielo([0, '#0e1630'], [.6, '#26365c'], [1, '#6a80a0']).stelle(40)],
   [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#c8d4e4'); cose(q, [['sassiFl', 30, 24, 1]]); chi(q, [['tulliaFl', -20, 50, 'up0']], { s: 1 }); }],

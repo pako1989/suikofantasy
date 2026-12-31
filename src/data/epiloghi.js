@@ -198,6 +198,13 @@ Il processo dura un inverno e finisce in niente, ma il Maestro perde il posto. I
 In primavera chiude la bottega e va oltre confine, da suo padre. Erminia prende il posto del Maestro: ogni 3 novembre porta i fiori a una tomba vuota. Quando un'apprendista le chiede come fa il libro a sapere che cosa pensava l'Alfiere, risponde: «Si chiama stile».`, `Erminia aggiunge una riga: Corsi aprì il portone per ordine del Generale. Non è vero, ma il Generale la legge, se lo ricorda benissimo, e firma.
 
 Corsi torna con la banda, festeggiato per avere obbedito, lui che non aveva obbedito a nessuno. La verità la racconta in casa, a Iolanda. Dieci anni dopo Pierino, che ora è archivista, trova un registro sotto la gamba di un tavolo e dice che c'è una cosa che non torna: pioveva. Erminia gli mette in mano la matita.`] },
+  cinque: { c: `Cinque chiavi, e una porta che da vent'anni nessuno riapriva: le avevano girate da fuori, con undici persone dentro. Ognuna delle cinque famiglie credeva di essere la sola a saperlo. Ma dal vecchio camino in nove erano usciti, e uno di loro, Sesto, aveva scritto le lettere.`, f: [`Zelmira ha capito chi lavorava per il Consorzio, e ha scelto di lasciargli le mani libere. In cinque hanno riaperto la porta, e il registro è arrivato in superficie proprio in quelle mani.
+
+In piazza si è fatto l'appello del turno di notte, vent'anni dopo. Qualcuno, dal fondo, ha risposto: presente. Sul muro del municipio il nome Tagliavia non è più un insulto.`, `Il registro si è perso nell'acqua. Senza carte non c'è un processo, e sul giornale continuano a non esserci vittime.
+
+Nella casa dell'argano, però, ci sono undici medagliette nuove appese ai ganci. Ogni sera Zelmira legge i nomi ad alta voce. Li sa a memoria.`, `Hanno firmato, come avevano firmato i loro genitori. Zelmira ha una barca nuova, e in paese nessuno parla più male di suo padre.
+
+Le pompe sono ferme e il lago è liscio. Certe notti, nel tubo che passa dentro il muro di casa, si sentono tre colpi. È il gelo, si dice Zelmira. È giugno.`] },
   legno: { c: `La guerra finta delle due valli ricordava una guerra vera, che nessuno voleva più nominare. Il Maggiore Grifa è venuto per il ponte, e la chiave la vuole sul serio. Le spade di legno di Berta si trovano davanti spade di ferro.`, f: [`Berta ha raccontato la verità a tutte e due le valli, e adesso combattono insieme. Grifa si arrende.
 
 Non lo cacciano. Alla guerra seguente, sette anni dopo, le squadre sono tre e lui fa il giudice: alle sei fischia, e si smette. Soprattutto se si sta vincendo.`, `Il ponte è salvo, ma Berta si tiene per sé quello che ha scoperto. La gente festeggia una vittoria e non sa quanto ci è andata vicino.
@@ -442,6 +449,7 @@ export const INDIZI = {
   muro: [ULTIMA, ULTIMA, 'La notte, quando bussano, si può anche rispondere. Più di una volta.'],
   faro: ['Nel faro ci sono carte e oggetti che raccontano una vecchia notte. Leggi tutto prima dell\'alba.', 'Dipende dall\'ultima scelta, all\'alba.', 'Si può arrivare all\'alba anche senza aver capito tutto.'],
   cronaca: ['Dipende da che cosa si trova sul leggio, l\'ultima sera.', 'Dipende da che cosa si trova sul leggio, l\'ultima sera.', 'Il secondo giorno, in piazza, c\'è chi ama raccontare. Prova ad ascoltarlo fino in fondo, senza correggerlo.'],
+  cinque: ['Conta chi si accusa, e quello che si fa subito dopo.', 'Conta chi si accusa, e quello che si fa subito dopo.', 'Quando la porta è aperta, qualcuno fa un\'offerta.'],
   legno: ['Berta scopre qualcosa sul passato delle due valli. Alla fine può decidere che cosa farne.', 'Berta scopre qualcosa sul passato delle due valli. Alla fine può decidere che cosa farne.', 'Prima dello scontro decisivo si sceglie con quali armi andarci.'],
   fila: ['Lungo la discesa ci sono indizi che non quadrano. Raccoglili, e parlane prima che sia finita.', 'Dipende da che cosa fa Tullia di un certo foglio, alla fine.', 'Dipende da che cosa fa Tullia di un certo foglio, alla fine.'],
   casa: ['Conta dove si nasconde una cosa: scegli un posto che regga davvero agli anni.', 'Conta dove si nasconde una cosa. Prova un posto buono, ma non il migliore, la prima volta.', 'Conta dove si nasconde una cosa. Nell\'ultima epoca si può anche sbagliare posto.'],

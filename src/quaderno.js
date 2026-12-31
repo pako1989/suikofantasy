@@ -15,6 +15,7 @@ import { MEZZE, STRISCE53, trovato, fattaDl, intera53 } from './data/story53.js'
 import { COSE54, visto as vistoNs } from './data/story54.js';
 import { COSE61, attoVu, vistoVu } from './data/story61.js';
 import { COSE57, attoVq, vistoVq } from './data/story57.js';
+import { attoKc, vistoKc, COSE58, pagina as taccuinoKc } from './data/story58.js';
 import { COSE56, SERE56, visto as vistoPa, luci as luciPa, GIA as GIA56 } from './data/story56.js';
 import { COSE55, CLIENTI, visto as vistoUf, luci as luciUf } from './data/story55.js';
 import { CASE52, ORDINE52, SCRICCHIOLII, messi, fatta } from './data/story52.js';
@@ -164,6 +165,11 @@ const PAGINE = {
     const T = ['Le carte del 3 novembre', 'La piazza e la notte del mulino', 'La collina', 'Dentro la tomba', 'L\'ultima sera'];
     for (let i = 0; i <= Math.min(4, attoVu()); i++) { const L = Object.entries(COSE61[i]).filter(([k]) => vistoVu(k)); if (L.length) carta(T[i], L.map(([, c]) => `<p>${esc(c[0])}</p>`).join('')); }
     if (!Object.keys(S.flags?.visVu || {}).some(k => k in COSE61[0])) carta('Quello che non torna', '<p>«Tre novembre. Undici ricoverati. Raffreddore.»<br>La Cronaca dice che c\'era il sole.</p>');
+  },
+  cinque(carta) {
+    const T = ['La casa dell\'argano', 'Le lampade', 'Il dormitorio', 'Le pompe', 'Dietro la porta'], q = taccuinoKc(0), p = t => `<p>${esc(t)}</p>`;
+    if (q.indizi.length) carta('Gli indizi', q.indizi.map(i => p(i.t)).join('')); carta('Le persone', q.gente.map(g => `<p><b>${esc(g.n)}</b><br>${g.sa.map(esc).join('<br>')}</p>`).join(''));
+    for (let i = 0; i <= attoKc(); i++) { const L = Object.entries(COSE58[i]).filter(([k, c]) => vistoKc(k) && c[0] !== k); if (L.length) carta(T[i], L.map(([, c]) => p(c[0])).join('')); }
   },
   legno(carta) {
     const T = ['La bottega', 'Il campo, la prima sera', 'Il campo, il secondo giorno', 'L\'ultima sera'];

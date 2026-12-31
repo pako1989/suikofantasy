@@ -216,6 +216,9 @@ export const CHI = {
     dalmaVu: ['Sergente', 'Conta tutto: i pani, i soldati, le teste.', ['iolandaVu', 'È il padre di Iolanda.']], dalmaOVu: ['=dalmaVu', 'Scalpellino', 'Settantun anni, e una borsa di attrezzi.'], micheVu: ['Alfiere', 'Ha diciassette anni, e scrive tutto su un quaderno.'],
     ansoLVu: ['Eroe del libro', 'Com\'è nella Cronaca. Il sole gli sta sempre alle spalle.'], micheLVu: ['Eroe del libro', 'Com\'è nella Cronaca: biondo e senza paura.'], quaraVu: null, dalmaLVu: ['Traditore del libro', 'Com\'è nella Cronaca. Tradisce, e ride.'], lupoVu: ['Nemico del libro', 'Com\'è nella Cronaca: due metri e mezzo, vestito di pelli.'], ordaVu: null, ululaVu: null, zappaVu: null, lumeVu: null, cacciaVu: null, torciaVu: null,
   },
+  cinque: {
+    zelmiraKc: 0, bartoloKc: ['Ex minatore', 'Ha lavorato alla Fonda per trent\'anni.'], laviniaKc: ['Avvocata', 'La sua chiave viene da un fascicolo.'], medardoKc: ['Giocatore', 'Dice di aver vinto la sua chiave a carte.'], placidaKc: ['Suora', 'È arrivata con la minestra. A casa ha ventidue bambini.'], sestoKc: ['Uomo dell\'argano', 'Tiene in ordine l\'argano della Fonda. Parla poco.'], ravelliKc: ['Ispettore', 'Ha i guanti chiari, e non ha mai fretta.'], uomoKc: null, scafaKc: null,
+  },
   legno: {
     bertaVq: [0, 0, ['pervincaVq', 'È amica di Pervinca.']], tonioVq: ['Tamburino', 'Vorrebbe una spada anche lui.'], evaristoVq: ['Giudice', 'Sa a memoria tutte le regole della Guerra.'], gualdoVq: [0, 0, ['bertaVq', 'Combatte dall\'altra parte, contro la squadra di Berta.']], valdVq: null, fanteVq: null, scudoVq: null, grifaVq: ['Maggiore', 'Vuole il ponte, per conto del Conte.'],
   },
