@@ -82,6 +82,15 @@ function guardie(W) {
 const una = { npcs: STORY.npcs, dress: STORY.dress, music: STORY.music, env: STORY.env, noFoes: STORY.noFoes, exit: STORY.exit, shop: STORY.shop };
 const biglietto = (id, dopo) => async C => { if (S.flags.forati?.[id]) return dopo(C); C.scene(); await SALUTI[id](C); if (R.forati() === 5) C.obj('Tutti i biglietti sono forati. Raggiungi il capotreno, in testa al treno'); C.save(); };
 const GENTE = {
+  ponteT2(N) {
+    if (!F('divisi')) return;
+    N('zoppi', 8.4, 12.6, 'right', async C => { if (await C.choose('L\'ispettore soffia sulla penna, per scaldare l\'inchiostro. «Signorina Traversi, il servizio non è finito.»', ['Un ultimo giro, allora', 'Non ancora'])) return; return scena(R.testimoni)(C); });
+    N('corradi', 17, 13, 'right', turns('tCorr10', `corradi t| L'ho guardato cadere. Pensavo che avrei sentito qualcosa di grande. Ho sentito freddo ai piedi.\nemma n| Quello è un buon segno.\ncorradi n| Sì?\nemma n| Vuol dire che sono ancora qui.`), S1);
+    N('pace', 14.8, 12, 'left', turns('tPace10', `pace f| Il Generale ha avuto più coraggio di tutti. Ha dormito per tutta la discesa.`));
+    N('agataT', 6.6, 13.2, 'right', turns('tAgata10', `agataT n| Ho tirato un freno. Con le mani. Guardi: una vescica.\n| La mostra come si mostra un anello.`));
+    N('tino', 13.4, 13.2, 'up', turns('tTino10', `tino n| Papà avrà sentito il botto. Si sarà spaventato.\nemma n| Quando arrivi gli dici che eri dalla parte giusta.\ntino f| Glielo dico io per primo!`));
+    N('aurelio', 15.6, 13.6, 'left', turns('tAur10', `aurelio n| Quarant'anni di questa linea, e l'alba dal ponte non l'avevo mai vista. A quest'ora ero sempre in orario da un'altra parte.`), S1);
+  },
   stazioneT(N) {
     N('nonna', 20, 14.6, 'up', turns('tNonna', `nonna n| Sono venuta a salutare il treno. Mio marito l'ho conosciuto qui. Io salivo, lui scendeva. Abbiamo perso la coincidenza tutti e due.`, `nonna n| Domani che cosa saluto?`));
     N('contadino', 15.6, 13, 'right', turns('tCont', `contadino n| Io devo spedire un maiale a Cima Brina. Mi hanno detto domani.\nemma n| Domani non c'è il treno.\ncontadino n| Il maiale non lo sa.`, `contadino n| Lo porto a piedi. Ci conosceremo meglio.`));
@@ -131,7 +140,7 @@ function veste(W) {
 const VESTE = {
   trenoT(st, act, W) {
     if (F('freddo1') && !F('fuga')) { const x = F('freddo2') ? 58 : 38; st.addProp('portaT', x, 6); st.addProp('portaT', x, 7); if (!muto) { const b = st.prop('baule'); if (b) b.act = null; st.addProp('bauleT', 67, 5, { id: 'bauleN' }); } }
-    if (F('fuga') && !muto) { st.addProp('portaT', 18, 6, { id: 'coda' }); st.addProp('portaT', 18, 7, { id: 'coda2' }); for (const id of ['coda', 'coda2']) act(st.prop(id), 'Entra nel bagagliaio', async C => { if (await C.choose('Dall\'altra parte, qualcosa di grosso gira. Quando si entra non si torna indietro.', ['Biglietto, prego', 'Non ancora'])) return; return scena(R.talpa)(C); }); guardie(W); }
+    if (F('fuga') && !muto) { st.addProp('portaT', 18, 6, { id: 'coda' }); st.addProp('portaT', 18, 7, { id: 'coda2' }); for (const id of ['coda', 'coda2']) act(st.prop(id), 'Entra nel bagagliaio', async C => { if (await C.choose('Dall\'altra parte, qualcosa di grosso gira. Quando si entra non si torna indietro.', ['Biglietto, prego', 'Non ancora'])) return; return scena(R.talpa, ['ponteT2', 11.6, 12.8, 'right'])(C); }); guardie(W); }
     veste(W);
   },
 };

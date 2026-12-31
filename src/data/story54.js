@@ -192,7 +192,7 @@ export async function versoAncora(C) {
 // ================================================================ 2. Si sono passati accanto
 export async function nube(C) {
   await palco(C, 'nube'); C.music('memoria'); await C.fade(0, 900);
-  await D(C, `vera n| Lunedì noi eravamo ai Sei Pini. Martedì loro erano ai Sei Pini, e noi al Mercato. Mercoledì loro al Mercato.
+  await D(C, `vera n| Martedì loro erano al Mercato. Mercoledì al Mercato c'eravamo noi, e loro erano ai Sei Pini. Giovedì noi ai Sei Pini, e loro all'Ancora.
     vera n| L'ago non dice dove sono. Dice dov'erano *ieri*. Anche il loro.
     dragan n| Quindi?
     vera n| Quindi non li stiamo seguendo, capitano. *Ci* stiamo seguendo. In due. In tondo.

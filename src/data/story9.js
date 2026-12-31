@@ -70,7 +70,7 @@ export async function ingaggio(C) {
     oste n| Quello è Brando. Mi deve undici cene. Può scontarle facendole da guardia.`);
   const r = await C.choose('L\'oste si asciuga le mani. «Quanto ci vuole, a sistemarla?»', ['«Un minuto, se è la vite. Un giorno, se è il battaglio.»', '«Non lo so. Le campane sono come le persone.»', '«Dipende dalla minestra.»']); set('prezzo', r);
   await D(C, [`oste f| Facciamo un giorno, allora. Le preparo la stanza per una notte.`, `celeste f| Ecco uno che ne ha conosciute almeno due.\noste n| Di campane?\nceleste n| Di persone.`, `oste s| È di rape.\narenG n| Allora un giorno intero.`][r]);
-  await D(C, `| Sarebbero state dodici anni. Ma questo, sul momento, non lo sapeva nessuno.
+  await D(C, `| Sarebbero stati dodici anni. Ma questo, sul momento, non lo sapeva nessuno.
     nivesU n| Vengo anch'io. Per una volta voglio vedere il mal di testa quando comincia.`); set('ingaggio'); await C.join('nivesU', 2); await C.join('brandoU', 2); C.obj('Raggiungi la torre bianca, oltre il ponte');
 }
 export async function soglia(C) {
@@ -531,6 +531,7 @@ export async function estate12(C) {
     arenP f| A me? Nessuno. Infatti cado sempre.`);
   const r = await C.choose('Tre persone in una stanza, un camino, uno spiffero. Domani è un giorno qualunque.', ['«Domani niente torre. Andiamo al fiume.»', '«Domani finisco la campana. Poi andiamo al mare.»', 'Non dire niente. Guardarle']); set('estate', r);
   await D(C, [`ilariaB r| Con i panini?\nioneP f| Con i panini.\n| Ci andarono davvero. Aren alzò la testa verso la torre solo quattro volte. Ione le contò, e gli disse «bravo».`, `ioneP f| Il mare. È in elenco dal terzo anno.\nilariaB n| Com'è, il mare?\narenP n| Come il fiume, ma non finisce.\nioneP n| ...Allora è come la torre.\n| L'ha detto piano. Nessuno le chiese che cosa voleva dire.`, `| Ione se ne accorge.\nioneP f| Che c'è?\narenP n| Niente. Vi conto.\nioneP n| E quante siamo?\narenP f| Tre. Siamo tre.`][r]); await C.fade(1, 1200);
+  C.obj('È una sera d\'estate, l\'ultima. Fai due passi in paese, poi vai alla torre a controllare la campana');
 }
 // Vista da lei: Aren non c'è
 export async function segreto(C) {
@@ -644,6 +645,7 @@ export async function alba(C) {
     | Ponteluce è salva. Ricordatevelo. Quello che succede dopo non è colpa della guerra.
     ioneP n| Aren. Andiamo a casa?
     arenP f| Andiamo a casa.`); await C.fade(1, 1600); healAll();
+  set('salvaU'); S.party = ['arenP', 'ioneP']; C.obj('La battaglia è finita. Torna a casa con Ione');
 }
 
 // ================================================================ Quarta parte. L'ultima sera

@@ -103,13 +103,19 @@ const una = { npcs: STORY.npcs, dress: STORY.dress, music: STORY.music, env: STO
 // Tre chiacchiere, poi la storia va avanti
 const giro = (campo, testi, poi) => k => async C => { const L = S.flags[campo] ||= {}; await D(C, testi[k]); L[k] = 1; const n = Object.keys(L).length; if (n < 3) { C.obj(`${campo === 'chiesto' ? 'Accompagna Ione a fare domande' : 'Prima dell\'alba, parla con chi trovi in paese'}: ${n} su 3`); return C.save(); } return poi(C); };
 const domanda = giro('chiesto', R.DOMANDE, scena(fila(R.pane, R.anno2), [U, 15, 11.4, 'down']));
-const ultime = giro('salutati', R.PRIMA_ALBA, C => scena(fila(R.alba, R.sera, R.chiusa), [TOR, 14, 57, 'up'])(C));
+const ultime = giro('salutati', R.PRIMA_ALBA, C => scena(R.alba, [U, 28.4, 18.4, 'right'])(C));
 const POSTI = { mercante: [11.5, 20.9], fabbro: [8.4, 27.6], contadino: [40.6, 27], donna: [19.6, 14.8], minatore: [34, 19.8], celeste: [17, 19.4], oste: [16, 9.4] };
 const metti = (N, L, f) => { for (const k of L) N(k, ...POSTI[k], 'down', f(k)); };
 const GENTE = {
   ponteU(N) {
-    const a = an(); if (S.flags.guerra === 1) return metti(N, Object.keys(R.PRIMA_ALBA), ultime);
+    const a = an(); if (S.flags.guerra === 1 && F('salvaU')) {
+      N('nivesP', 19.6, 17.8, 'right', turns('u13niv', `nivesP n| Quarantuno feriti. Zero morti, qui. Lo dico piano, che porta male.\narenP n| Vai a dormire.\nnivesP n| Dopo.`)); N('brandoP', 23, 19.6, 'up', turns('u13bra', `brandoP n| Ho fermato due eserciti con un tavolo della locanda. Gualtiero dice che me lo mette in conto.`));
+      N('capR', 15, 20.4, 'right', turns('u13cr', `capR n| Porto l'acqua. L'ha detto la dottoressa. Non si discute con la dottoressa.`)); N('capV', 16.8, 20.4, 'left', turns('u13cv', `capV n| Lui porta un secchio. Io due.\ncapR a| Io li porto più *pieni*!`));
+      return N('minatore', 34, 19.8, 'left', turns('u13min', `minatore n| Sua figlia è stata bravissima, giù in miniera. Ha contato tutti al buio, due volte. È già a casa, ha messo su la minestra.`));
+    }
+    if (S.flags.guerra === 1) return metti(N, Object.keys(R.PRIMA_ALBA), ultime);
     if (F('scalata') || a === 6) return;
+    if (estate()) return metti(N, ['mercante', 'contadino', 'donna', 'oste', 'celeste'], k => turns('u12' + k, { mercante: `mercante n| Passano soldati, giù a valle. Comprano tutto e pagano poco. Rossi la mattina, verdi il pomeriggio.`, contadino: `contadino n| Le mie pecore non si mettono più in fila davanti alla torre. Da quest'estate stanno in cerchio.`, donna: `donna n| Il mio ha detto una parola nuova. «Dopo». La dice per tutto.`, oste: `oste f| Il tavolo d'angolo ve lo tengo sempre. Tre sedie. Quella di sua figlia ha due cuscini.`, celeste: `celeste n| Sua moglie è passata di qui stamattina. L'ho sentita appena. Una volta faceva più rumore.\narenP n| Ha le scarpe nuove.\nceleste c| Sarà quello.` }[k]));
     if (!a) {
       metti(N, ['mercante', 'contadino', 'donna', 'minatore'], k => turns('u0' + k, ...{ mercante: [`mercante n| Campanelle da pecora, due corone. Campane da torre, niente. Portano sfortuna o, peggio, restano.`, `mercante n| Bella chiave. La vende? No? Peccato. Si vede che ci tiene.`], contadino: [`contadino n| Il vento viene dalla torre. Da quando mi ricordo. E non c'è neanche una finestra aperta.`, `contadino n| Le mie pecore, là vicino, si mettono in fila. Da sole. Avanti e indietro.`], donna: [`donna n| Attento alla torre. Mio cugino ci è entrato per un cappello. È uscito senza cappello e senza il motivo.`, `donna f| A primavera nasce il mio. Mi piacerebbe che ci fosse un orologio, per dire: è nato alle.`], minatore: [`minatore n| Sotto la miniera, certe notti, si sente battere. Avanti e indietro. Noi diciamo che è acqua.`, `minatore n| L'acqua non va indietro. Però noi diciamo che è acqua.`] }[k])); return;
     }
@@ -118,10 +124,15 @@ const GENTE = {
     if (a === 10) return metti(N, ['mercante', 'fabbro', 'donna', 'celeste'], k => turns('u10' + k, { mercante: `mercante f| Una bambina? No. Nessuna bambina. Specialmente non dietro il pozzo.`, fabbro: `fabbro n| È passata di corsa. Ha detto che se la cerchi devo dire che è diventata un cavallo.`, donna: `donna r| Il mio è grande, ormai. A quest'età si nascondono e basta. A quella dopo non li trovi più.`, celeste: `celeste n| Io non l'ho vista. È il vantaggio di essere cieca: non dico mai bugie.` }[k]));
   },
 };
-const cercata = k => async C => { const L = S.flags.cercato ||= {}; C.scene(); await D(C, R.NASCOSTA[k]); L[k] = 1; const n = Object.keys(L).length; if (n < 3) { C.obj(`Nascondino: cerca Ilaria in paese. Nascondigli controllati: ${n} su 3`); vestePaese(C.W); return C.save(); } return scena(fila(R.ghiaccio, R.estate12, R.segreto, R.guerra), [U, 27, 20.2, 'down'])(C); };
+const cercata = k => async C => { const L = S.flags.cercato ||= {}; C.scene(); await D(C, R.NASCOSTA[k]); L[k] = 1; const n = Object.keys(L).length; if (n < 3) { C.obj(`Nascondino: cerca Ilaria in paese. Nascondigli controllati: ${n} su 3`); vestePaese(C.W); return C.save(); } return scena(fila(R.ghiaccio, R.estate12), [U, 36.8, 11.4, 'down'])(C); };
+const estate = () => an() === 12 && !S.flags.guerra;
 function vestePaese(W) {
   if (an() !== 10 || S.flags.guerra || muto) return; for (const [k, re, x, y] of [['pozzo', 'pozzo', 14, 18.6], ['fieno', 'fieno', 43, 30.4], ['cassa', 'cassa', 9.6, 13]]) { const p = W.stage.props.find(q => q.k === re && Math.hypot(q.x / T - .5 - x, q.y / T - .8 - y) < 1.6); if (p) p.act = S.flags.cercato?.[k] ? null : { l: 'Cerca qui dietro', run: cercata(k) }; }
 }
+GENTE.casaU = N => {
+  if (!estate()) return;
+  N('ioneP', 10.6, 9, 'left', turns('u12ione', `ioneP n| Vai alla torre?\narenP n| Solo un momento.\nioneP f| Quanto dura, oggi, un momento?`, `ioneP n| Copriti.\narenP n| È estate.\nioneP f| Allora copri me.`)); N('ilariaB', 6, 8.6, 'down', turns('u12ila', `ilariaB n| Sto insegnando alla tazza a stare ferma. È più brava di te.`, `ilariaB f| Se vai lassù, salutami la campana. Da qui non mi sente.`));
+};
 const VESTE = {
   torreU(st, act, W) { veste(W); if (!muto && F('trappola') && !F('scalata')) guardie(W); },
   ponteU(st, act, W) { vestePaese(W); if (S.flags.guerra === 1 && !muto) battaglia(W.C); },
@@ -143,9 +154,11 @@ STORY.shop = async (act, C) => {
   if (act === 'torreU') {
     if (!a && !F('ingaggio')) return D(C, `| Una porta bianca, senza serratura. Da qui la campana si sente mormorare meglio.\narenG n| Prima la locanda. Non si sale su una torre senza sapere di chi è.`);
     if (!a) return F('campanella') ? entra(C, TOR, 14, 58, 'up') : scena(R.soglia, [TOR, 14, 56.4, 'up'])(C);
+    if (estate()) return await C.choose('La campana ha preso un suono nuovo, da qualche giorno. Salire a sentire?', ['Sì, solo un momento', 'Non ancora']) === 0 ? scena(fila(R.segreto, R.guerra), [U, 27, 20.2, 'down'])(C) : undefined;
     return D(C, a === 6 ? `arenP d| Non adesso!` : a === 10 ? `arenP n| La campana può aspettare. Ilaria dice che ho finito di contare già da un pezzo.` : S.flags.guerra === 1 ? `| La campana, stanotte, mormora quasi dritta. Aren appoggia una mano alla porta e la toglie subito.` : `ioneT n| No.\n| Non lo dice forte. Aren lascia andare la maniglia.`);
   }
   if (act === 'casaU') {
+    if (S.flags.guerra === 1 && F('salvaU')) return scena(fila(R.sera, R.chiusa), [TOR, 14, 57, 'up'])(C);
     if (a === 6) return F('chiamata') ? scena(fila(R.nascita, R.anno7, R.anno10), [U, 36.8, 11.4, 'down'])(C) : D(C, `ioneP n| Aren? Hai già finito?\narenP s| No! Vado! Sto andando!`);
     return a < 3 ? D(C, `| Una casa vuota, con tre finestre. Sulla porta un foglio: «Chiedere a Celeste. Con calma.»`) : entra(C, CASA, 8, 10.6, 'up');
   }

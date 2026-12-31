@@ -19,11 +19,11 @@ export const GUIDE = {
   ],
   nord: [
     ['Sali sul treno', m => m === 'stazioneT' ? ['stazioneT', 26, 10] : null], ['Tutti i biglietti sono forati', ['trenoT', 'aurelio']], ['C\'è qualcuno, nel baule', ['trenoT', 'bauleN']],
-    ['Segui i binari', ['neveT', 51, 6]], ['Sono tutti in terza', ['trenoT', 'aurelio']], ['Raggiungi il bagagliaio', ['trenoT', 'coda']],
+    ['Segui i binari', ['neveT', 51, 6]], ['Sono tutti in terza', ['trenoT', 'aurelio']], ['Raggiungi il bagagliaio', ['trenoT', 'coda']], ['Qui ci si divide', ['ponteT2', 'zoppi']],
   ],
   primo: [
     ['Vai alla locanda', ['ponteU', 14, 8]], ['Raggiungi la torre bianca', ['ponteU', 32.5, 13]], [/^Sali la torre\.? ?/, () => !F('trappola') ? ['torreU', 14, 48.6] : F('corde1') ? ['torreU', 'grande'] : null], ['Sali', ['torreU', 'grande']],
-    ['Raggiungi le pecore', ['ponteU', 43, 17.4]], ['Corri a chiamare Nives', ['ponteU', 14, 8]], ['Riporta Nives a casa', ['ponteU', 37.6, 9]],
+    ['Raggiungi le pecore', ['ponteU', 43, 17.4]], ['Corri a chiamare Nives', ['ponteU', 14, 8]], ['Riporta Nives a casa', ['ponteU', 37.6, 9]], ['È una sera d\'estate', ['ponteU', 32.5, 13]], ['La battaglia è finita', ['ponteU', 37.6, 9]],
   ],
   rotta: [
     ['L\'equipaggio è pronto', ['osteriaD', 'livia']], ['Parla con l\'equipaggio, poi scegli la rotta', ['naveD', 'carta']], ['Raggiungi Donna Zefira', ['mercatoD', 'zefira']], ['Raggiungi la cabina', ['relittoD', 'diarioV']], ['Sali fino al faro', ['faroD', 20, 8]], ['Quando sei pronto, vai a mangiare', ['naveD', 'cucina']],
@@ -33,7 +33,7 @@ export const GUIDE = {
   torneo: [
     ['Trova due compagni', () => ['piazzaJ', S.roster.osvaldo ? 'dodo' : 'osvaldo']], ['Entrate nell\'arena', arena], [/tenda/, tenda], ['Una lama che canta', ['armeriaJ']], ['Scendete sotto l\'arena', ['sottoJ', 'molaJ']],
   ],
-  mostro: [['Hai abbastanza appunti', lavagna], ['Torna alla scuola', lavagna], ['Sali nel bosco', ['tanaY']]],
+  mostro: [['Hai abbastanza appunti', lavagna], ['Torna alla scuola', lavagna], ['Sali nel bosco', ['tanaY']], ['Saluta il paese', ['valleY', 'sergente']]],
   fantasmi: [['Scegli un caso', bacheca], ['Torna in ufficio o', bacheca], ['Torna in ufficio, dalla scrivania', ['ufficioR', 'scrivaniaR']], [/casa Musetta/, ['casaR']], [/casa Bombarda/, ['soffittaR']], [/il cimitero, in fondo/, ['cimiteroR']]],
   ricordi: [[/letto di prova/, letto], [/^(In bottega|Riposati, poi torna in bottega)/, ['bottegaW']], ['Vai alla Casa Lete', ['viaW', 37, 12]]],
   dopo1: [
@@ -55,7 +55,7 @@ export const GUIDE = {
   spai5: [['Quando vuoi, di\' a Zaira', ['locPa', 'zaira']], ['Quando vuoi, parla con il capitano', ['locPa', 'dragan']], ['Genoveffa è arrivata', ['locPa', 'genoLt']], ['Sono quasi le otto', ['locPa', 'porta']], ['La cena è pronta', ['locPa', 'tavolo']]],
   spai4: [['Quando vuoi, di\' all\'impiegata', ['salaUf', 'doraUf']], ['Le sette e mezza', ['salaUf', 'doraUf']], ['Bussa alla grata', ['salaUf', 'grata']]],
   spai3: [['Quando sei pronto, torna da Marfa', ['treNs', 'marfa']], ['Riaccendi i tre lumi', () => ['treNs', ['lume1', 'lume2', 'lume3'].find(k => !S.flags.lumiNs?.[k]) || 'lume1']]],
-  ese1: [['Guardati intorno a Ponteluce', ['cenereEs', 'rientro51']], ['Segui la pista nel bosco', ['boscoEs', 'rientro51']], ['Guarda la cascata prima', ['cascataEs', 'rientro51']]],
+  ese1: [['Guardati intorno a Ponteluce', ['cenereEs', 'rientro51']], ['Segui la pista nel bosco', ['boscoEs', 'rientro51']], ['È notte: cerca il sale', ['ufficioEs', 'cassettoEs']], ['Guarda la cascata prima', ['cascataEs', 'rientro51']]],
   scuse: [['Guarda che cosa fa il maestro in cortile', ['cortileSk', 'forma49']], ['Guarda che cosa fa il maestro in cucina', ['cucinaSk', 'forma49']], ['Guarda la sala grande', ['salaSk', 'forma49']]],
   zuppa: [['Guarda la cucina', ['cucinaFs', 'teresa']], ['Guarda il cortile', ['cortileFs', 'casaF44']], ['Guarda la cantina', ['cantinaFs', 'scala44']]],
   venerdi: [['La minestra è pronta', ['locVn', 'stufa']]],
@@ -69,8 +69,8 @@ export const GUIDE = {
   conti: [['Porta l\'invito', ['locBu', 'esci']], ['È venerdì', ['locBu', 'esci']], ['Guardati intorno, poi bussa', () => { const m = ['casaABu', 'casaGBu', 'casaDBu'][S.flags.giornoBu || 0], k = [['medaglia', 'vaso', 'scarpina'], ['sedia', 'lettera', 'vicina'], ['giacca', 'borsa', 'palo']][S.flags.giornoBu || 0].find(q => !S.flags.vistiBu?.[q]); return [m, k || 'uscio']; }]],
   faro: [['Prepara la lampada', ['capoFa', 'nido']], ['Sali alla lampada e accendi', ['cucinaFa', 'scala']], ['Torna alla lampada quando', ['cucinaFa', 'scala']]],
   muro: [['Fai un lavoro e parla con la gente, poi chiudi il cancello', ['cortileMu', 'cancello']], ['Parla con Mosè nello stanzone, poi chiudi il cancello', ['stanzoneMu', 'moseMu']], ['Prepara il forte, poi vai al cancello', ['cortileMu', 'cancello']]],
-  drago: [['Fai il giro, poi il fieno nella mangiatoia vecchia', ['stallaDr', 'mangiatoia']], ['Pastina è salito sulla trave: fallo scendere', ['stallaNDr', 'trave']], ['Porta Pastina a camminare sulla collina', ['collinaDr', 'perla']], ['Ascolta chi è arrivato, poi sali da Pastina', ['collinaDr', 'secchio']]],
-  carta: [['Guardati intorno, poi disegna', ['spiaggiaCb', 'tavolo']], ['Controlla la carta', ['sorgenteCb', 'tavolo']], ['Disegna la strada per la valle', ['sorgenteCb', 'tavolo']], ['Parla con chi vive nella valle', ['costanzaCb', 'ottavio']], ['È mattina. Disegna con Nuccio', ['costanzaCb', 'tavolo']]],
+  drago: [['Fai il giro, poi il fieno nella mangiatoia vecchia', ['stallaDr', 'mangiatoia']], ['Pastina è salito sulla trave: fallo scendere', ['stallaNDr', 'trave']], ['Porta Pastina a camminare sulla collina', ['collinaDr', 'perla']], ['Scendi in cortile e senti', ['cambiataDr', 'braceDr']], ['Ascolta chi è arrivato, poi sali da Pastina', ['collinaDr', 'secchio']]],
+  carta: [['Guardati intorno, poi disegna', ['spiaggiaCb', 'tavolo']], ['Controlla la carta', ['sorgenteCb', 'tavolo']], ['Disegna la strada per la valle', ['sorgenteCb', 'tavolo']], ['Parla con chi vive nella valle', ['costanzaCb', 'ottavio']], ['È mattina. Disegna con Nuccio', ['costanzaCb', 'tavolo']], ['La nebbia si è abbassata', ['vettaCb', 'tavolo']]],
   centralino: [['Chiedi in paese della linea 27', ['altaLz', 'palo27']], ['Torna alla centrale quando', ['paeseLz', 'centraleS']], ['Sali alla casa in alto', ['altaLz', 'portaR']], ['Torna alla centrale per', ['paeseLz', 'centraleS']]],
   fratelli: [['Raggiungi Guado', ['guadoFb', 5, 18]], ['Entra a Guado', ['guadoFb', 'campanaFb']], [/^Parla con Zelinda: il passo/, ['macinaFb', 'zelindaFb']], ['Raggiungi la zattera', ['guadoFb', 'campanaFb']], [/^Leggi l'indice/, () => ['notteFb', S.eroe === 'martinoFb' ? 'astaS' : 'astaD']], ['Gira la ruota', () => ['notteFb', S.eroe === 'martinoFb' ? 'ruotaS' : 'ruotaD']], ['Tieni la corda', ['cordaFb', 'paloFb']]],
   testimone: [[/^(Vai all'orologio|Ogni cosa è al suo posto|È tutto pronto)/, ['rivaTe', 'orologioTe']], ['Sveglia la sposa', ['rivaTe', 'torreTe']]],

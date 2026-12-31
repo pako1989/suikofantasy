@@ -137,7 +137,7 @@ export async function inizio(C) {
     teoPa s| Tu zitto!
     latta n| È QUELLO CHE HO FATTO.`, `| Alla finestra, sulla sua sedia, Latta ha il sole sulle ginocchia. Teo gli dà un'occhiata veloce, come si guarda uno che dorme quando si è fatto rumore.`)}
     teoPa n| Dopo. La apro dopo. Adesso ho una zeppa.
-    vera n| All'ora di cena. Prima non c'è abbastanza luce: è l'unica sera che è rimasta a metà. ${scelta('c4') === 2 ? 'Le altre sere tornano, a raccontarle. L\'ho visto. Ne ho riaccesa una io.' : 'Le altre sere tornano, a raccontarle. Me l\'hanno detto stamattina, dalla fessura: ieri erano otto, poi Dora ne ha raccontata una a sua zia.'}
+    vera n| All'ora di cena. Prima non c'è abbastanza luce: è l'unica sera che è rimasta a metà. ${scelta('c4') === 2 ? 'Le altre sere tornano, a raccontarle. L\'ho visto. Ne ho riaccesa una io.' : 'Le altre sere tornano, a raccontarle. Me l\'hanno detto stamattina, dalla fessura: di notte Dora ne ha raccontate a sua zia, e stamattina sono nove.'}
     doraX s| *Io?*
     @emote brando !
     | Da un barile spunta una bambina con un coperchio in testa.

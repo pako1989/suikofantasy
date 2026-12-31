@@ -335,12 +335,14 @@ async function vetta(C) {
   if (passati('zitti')) { set('pianoCb'); await D(C, `nuccioCb n| Parlate piano! Ha l'orecchio fino!\n| Abbassano la voce tutti insieme. La Bianca si sporge per sentire, e scopre il fianco.`); }
   if (passati('zia')) await D(C, `| Nuccio saluta Zia Pietra da lontano. La nebbia, che non saluta mai nessuno, ci va a sbattere contro.`);
   if (passati('coperta')) await D(C, `gaspareCb f| Io ho dormito mezz'ora in un prato. Mi sento un leone.`);
-  await C.battle(passati('zitti') ? 'biancaPianoCb' : 'biancaCb'); await finali(C);
+  await C.battle(passati('zitti') ? 'biancaPianoCb' : 'biancaCb');
+  C.music('memoria'); await D(C, `| La Bianca si abbassa. Quello che resta è nebbia vera, di quella che bagna le scarpe.
+    | Da quassù si vede tutta l'isola.`);
+  set('cimaCb'); S.obj = 'La nebbia si è abbassata. Quando vuoi, finisci la carta sulla pietra in mezzo';
 }
-async function finali(C) {
+export async function finali(C) {
   await palco(C, 'dopo'); C.music('memoria'); await C.fade(0, 1200);
-  await D(C, `| La Bianca si abbassa. Quello che resta è nebbia vera, di quella che bagna le scarpe.
-    | Da quassù si vede tutta l'isola. Marzia finisce l'ultima linea della costa, e il cerchio si chiude.
+  await D(C, `| Marzia finisce l'ultima linea della costa, e il cerchio si chiude.
     marziaCb s| È finita. È... ha una forma di *pera*.
     nuccioCb f| Io l'ho sempre chiamata Pera.
     @wait 500
@@ -415,9 +417,10 @@ async function chiude(C, r) { await C.fade(1, 2000); await C.card('Carta bianca'
 export const VOCI34 = {
   gaspare: () => giorno() === 1 ? `gaspareCb n| Quel cespuglio si è mosso.\nmarziaCb n| È il vento.\ngaspareCb n| Sott'acqua il vento non c'è. Un problema in meno.` : giorno() === 2 ? `gaspareCb n| Ho dormito con una mano sull'albero. Così, se si spostava, me ne accorgevo.` : `gaspareCb t| Quel signore laggiù, con il cappello di paglia. Il suo nome ce l'ho scritto su un quaderno, fra i morti. L'ho cancellato stamattina. Mi tremava la mano.`,
   pilar: () => giorno() === 1 ? `pilarCb n| Dal tavolino alla barca, quaranta passi. Dalla barca al granchio, sei. *Cinque.* Si avvicina!` : giorno() === 2 ? `pilarCb n| Ho mandato su l'aquilone, stamattina. Il filo diceva sud, la tua carta diceva sud. Vuol dire che uno dei due sta imparando.` : `pilarCb f| Qui mi hanno chiesto come mi chiamo, e poi se ho fame. In quest'ordine. Di solito è: che cosa vendi.`,
-  ubaldo: () => F('ubaldoVistoCb') ? `ubaldoCb n| La tua costa a est. La linea trema.\nmarziaCb n| Ero in piedi su un *granchio*.\nubaldoCb f| Lasciala. È l'unica costa che ho visto in vita mia che si capisce chi la guardava.` : (set('ubaldoVistoCb'), `ubaldoCb n| Lelio mette ancora la virgola dopo «scala»?\nmarziaCb n| Sempre.\nubaldoCb f| Gliel'ho insegnato io. È sbagliato. Non ho mai avuto il coraggio di dirglielo.\n@wait 400\nubaldoCb t| Sono bravo a non dire le cose. È un talento che ti rovina piano.`),
-  oria: () => `oriaCb n| Se ha intenzione di stare lì in piedi, tenga questo.\n| È un coltello. L'altro oggetto è una cipolla.\noriaCb n| Mio padre non ha mai sbucciato niente in vita sua. Non so perché ci penso adesso.`,
-  nuccio: () => `nuccioCb n| Tu sei quella che fa le carte? Io faccio i *nomi*. È più difficile.\nmarziaCb n| Perché?\nnuccioCb n| Perché poi uno ci deve andare d'accordo.`,
+  falk: () => `falkCb n| Quarantuno.\nmarziaCb n| Come?\nfalkCb t| Me l'ha detto adesso. Le bastava un giorno in più. L'ho sempre saputo contare, io, il carico.`,
+  ubaldo: () => F('cimaCb') ? `ubaldoCb t| Non mi ha ancora gridato. È peggio. A lui ha gridato subito.` : F('ubaldoVistoCb') ? `ubaldoCb n| La tua costa a est. La linea trema.\nmarziaCb n| Ero in piedi su un *granchio*.\nubaldoCb f| Lasciala. È l'unica costa che ho visto in vita mia che si capisce chi la guardava.` : (set('ubaldoVistoCb'), `ubaldoCb n| Lelio mette ancora la virgola dopo «scala»?\nmarziaCb n| Sempre.\nubaldoCb f| Gliel'ho insegnato io. È sbagliato. Non ho mai avuto il coraggio di dirglielo.\n@wait 400\nubaldoCb t| Sono bravo a non dire le cose. È un talento che ti rovina piano.`),
+  oria: () => F('cimaCb') ? `oriaCb n| È invecchiato. Io me lo ricordavo alto.\n@wait 400\noriaCb t| Non lo guardo. Dico solo che da qui si vede.` : `oriaCb n| Se ha intenzione di stare lì in piedi, tenga questo.\n| È un coltello. L'altro oggetto è una cipolla.\noriaCb n| Mio padre non ha mai sbucciato niente in vita sua. Non so perché ci penso adesso.`,
+  nuccio: () => F('cimaCb') ? `nuccioCb n| La nebbia adesso ha un nome. Si chiama Bianca Piccola.\nmarziaCb n| Come si scrive?\nnuccioCb n| Piano.` : `nuccioCb n| Tu sei quella che fa le carte? Io faccio i *nomi*. È più difficile.\nmarziaCb n| Perché?\nnuccioCb n| Perché poi uno ci deve andare d'accordo.`,
   sestilia: () => `sestiliaCb n| Mi hanno dato una scodella di zuppa. Senza chiedermi niente in cambio.\nmarziaCb n| E lei?\nsestiliaCb s| Sto cercando di capire dov'è la *trappola*. Sono alla terza scodella.`,
 };
 

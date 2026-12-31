@@ -664,9 +664,9 @@ async function ponte(C) {
     tino n| Adesso come ci arriviamo, da papà?
     aurelio n| A piedi, giù per la mulattiera e su dall'altra parte. Quattro ore. Ti accompagno io. Cioè, tu accompagni me.
     berta n| Ti porto io. Tutti e due.`);
-  await testimoni(C);
+  set('divisi'); C.obj('Qui ci si divide. Saluta i passeggeri, poi parla con l\'ispettore Zoppi');
 }
-async function testimoni(C) {
+export async function testimoni(C) {
   await C.fade(1, 700); await palco(C, 'testimoni'); C.music('speranza'); await C.fade(0, 900);
   await D(C, `| Prima di dividersi, Emma passa di nuovo. Uno per uno, dal primo vagone all'ultimo.
     emma n| Biglietto, prego.

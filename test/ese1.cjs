@@ -31,6 +31,7 @@ const { chromium } = require('playwright');
         casa(TUTTI[k], 'giorno ' + k); if (R.giornoEs() !== k) err.add('giorno ' + R.giornoEs()); await usa('rientro51'); if (R.giornoEs() !== k || scontri.length !== k) err.add('si torna senza aver guardato ' + k);
         for (const c of Object.keys(R.COSE51[k])) { await usa(c); if (!R.vistoEs(c)) err.add('non visto ' + c); }
         if (vario !== 3) { await parla('darioEs', 3); if (R.saEs(k) !== 2) err.add('Dario ' + k); } pagina(); await usa('rientro51');
+        if (k === 1) { casa('ufficioEs', 'notte'); for (const c of Object.keys(R.NOTTE51)) await usa(c); await usa('cassettoEs'); }
       }
       if (S.flags.rapEs.join() !== v.e.join()) err.add('rapporti ' + S.flags.rapEs); if (R.versoEs() !== v.fine) err.add(`finale ${R.versoEs()} invece di ${v.fine}`); if (scontri.length !== 3 || !scontri[2].startsWith(ATTESI[vario])) err.add('scontri ' + scontri);
       if (fine !== 1) err.add('fine ' + fine); if (!finita('ese1') || !finiVisti('ese1')[v.fine - 1]) err.add('non segna la fine'); if (localStorage.getItem('suikofantasy.auto') !== 'intatto') err.add('ha toccato il salvataggio del gioco'); if (!st.peek('ese1.auto')) err.add('nessun salvataggio della storia');

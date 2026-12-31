@@ -49,24 +49,26 @@ const scena = (run, dopo, L) => async C => {
   if (L) { squadra(...L); healAll(); } await C.fade(1, 450); C.goto(...dopo()); C.save(); C.end(); await C.fade(0, 500);
 };
 const CORTILE = () => [cortile(), 20, 17, 'down'];
-const giroA = scena(R.uovo, () => ['cambiataNDr', 20, 17, 'down'], ['gelsaDr', 'santeDr']), giroI = scena(R.trave, CORTILE, ['gelsaDr', 'pastinaDr']), giroP = scena(R.massi, CORTILE, ['gelsaDr']), giroE = scena(R.ultimaSera, CORTILE);
+const giroA = scena(R.uovo, () => ['cambiataNDr', 20, 17, 'down'], ['gelsaDr', 'santeDr']), giroI = scena(R.trave, CORTILE, ['gelsaDr', 'pastinaDr']), giroP = scena(R.massi, CORTILE, ['gelsaDr']), giroB = scena(R.brace, CORTILE, ['gelsaDr']), giroE = scena(R.ultimaSera, CORTILE);
 const chiedi = (domanda, si, run) => async C => await C.choose(domanda, [si, 'Non ancora']) === 0 && run(C);
 
 // ---------------------------------------------------------------- Mappe: persone, cose e inneschi
 const una = { npcs: STORY.npcs, dress: STORY.dress, music: STORY.music, env: STORY.env, noFoes: STORY.noFoes, exit: STORY.exit };
-const voce = k => () => VOCI35[k][stagione()]();
+const verde = () => S.flags.verdeDr && stagione() === 2; // il dottore è in cortile e aspetta
+const voce = k => () => verde() ? R.VERDE35[k] : VOCI35[k][stagione()]();
 const GENTE = N => m => {
   const s = stagione();
   if (m === cortile()) {
     N('zaveriaDr', 29.6, 12, 'down', () => S.met.zavDr && !S.flags.nomiDr?.mezzanotte ? VOCI35.canzone() : (S.met.zavDr = 1, voce('zaveria')())); N('cencioDr', 16, 18.4, 'down', voce('cencio'));
     if (s < 3) N('santeDr', 15.6, 13.4, 'down', voce('sante')); if (s > 1) N('manlioDr', 25, 14, 'left', voce('manlio'));
+    if (verde()) N('braceDr', 24, 18.6, 'left', null, { talk: giroB });
     if (s === 3) { N('reaDr', 24, 20.4, 'up', VOCI35.rea); N('tancrediDr', 31, 16, 'left', VOCI35.tancredi); }
   }
   if (m === 'collinaDr' && s === 3) { N('santeDr', 14.2, 9, 'right', voce('sante')); N('braceDr', 9.6, 10.6, 'up', VOCI35.brace); N('pastinaDr', 18.6, 10.6, 'left', VOCI35.pastina); }
 };
 const mangiatoia = C => stagione() ? D(C, stagione() === 1 ? `| La mangiatoia vecchia è vuota. Il legno, in fondo, è ancora tiepido.` : `| Sante ci mette il fieno lo stesso. L'abitudine, dice.`) : chiedi('Mettere il fieno nella mangiatoia vecchia?', 'Sì', giroA)(C);
 const suTrave = C => inverno() ? D(C, COSE35.trave()).then(() => chiedi('Pastina è lassù e ti guarda. Provare a farlo scendere?', 'Sì', giroI)(C)) : D(C, COSE35.trave());
-const perla = C => stagione() === 2 ? D(C, COSE35.perla()).then(() => chiedi('Lasciar correre Pastina quassù?', 'Sì', giroP)(C)) : D(C, COSE35.perla());
+const perla = C => stagione() === 2 && !verde() ? D(C, COSE35.perla()).then(() => chiedi('Lasciar correre Pastina quassù?', 'Sì', giroP)(C)) : D(C, COSE35.perla());
 const secchio = C => stagione() === 3 ? chiedi('Domattina arriveranno. Restare con Pastina, stasera?', 'Sì, è ora', giroE)(C) : D(C, `| Il secchio di Sante. C'è un dito d'acqua, e nemmeno una pianta.`);
 const T = k => C => D(C, COSE35[k]()), massi = Object.fromEntries([1, 2, 3, 4, 5, 6].map(i => ['masso' + i, T('masso')]));
 const COR = { insegna: T('insegna'), abbeveratoio: T('abbeveratoio'), campanaccio: T('campanaccio') }, STA = { ganci: T('ganci'), selleria: T('selleria'), secchi: T('secchi'), mangiatoia, trave: suTrave }, COL = { perla, secchio, ...massi };

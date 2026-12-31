@@ -244,7 +244,17 @@ export async function massi(C) {
     | Lo dice piano, e ha gli occhi lucidi. Il vento, dà la colpa al vento.`);
   await D(C, `@sfx bell ; wait 400 ; walk cencioDr 17 13.6 90
     cencioDr s| Gelsa! C'è un signore verde! Ha una frusta, tre libri e *quaranta* domande!`);
-  await C.fade(1, 500); await palco(C, 'brace'); C.music('varco'); await C.fade(0, 700);
+  S.flags.verdeDr = 1; S.obj = 'Scendi in cortile e senti che cosa vuole il signore verde';
+}
+// Fra la collina e la selleria si scende a piedi: chi è in cortile ha già la sua opinione
+export const VERDE35 = {
+  zaveria: `zaveriaDr n| Gli ho dato da bere. Prima di bere ha misurato il bicchiere.`,
+  cencio: `cencioDr s| Gli ho risposto a undici. Poi mi ha chiesto quanto pesa un gatto, e mi sono arreso.`,
+  sante: `santeDr a| Digli che non c'è niente da vedere. Digli che è una mula.`,
+  manlio: `manlioDr n| Ha due aiutanti. Loro non fanno domande. Sono quelli da tenere d'occhio.`,
+};
+export async function brace(C) {
+  await palco(C, 'brace'); C.music('varco'); await C.fade(0, 700);
   await D(C, `braceDr n| Dottor Brace. Ufficio zootecnico di Lunigi. Permetta: lei è la prima persona viva ad averne allevato uno. Definizione: sono emozionato.
     braceDr n| Non vengo a prenderlo. I miei colleghi verrebbero a prenderlo. Io vengo a *spiegarglielo*.
     | Ha un libro consumato. Dentro ci sono disegni bellissimi. In ogni disegno il drago ha qualcosa in bocca, sulla schiena, intorno al collo.

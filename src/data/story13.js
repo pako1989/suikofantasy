@@ -226,7 +226,7 @@ export async function cassetto(C) { await D(C, `| Il cassetto è foderato di car
     | Lo stacca dal legno piano piano, come un cerotto.`); prendi(C, 'cassetto'); }
 export async function barca(C) { await D(C, `| Una barchetta di carta gira in tondo contro la passerella. Qualcuno, di sopra, l'ha messa nello scolo per vedere dove andava.
     vespera s| Caspian. C'è scritto Caspian Crest.
-    caspian n| Fa' vedere. ...«Depennato.»
+    caspian n| Fa' vedere. «Arruolato il dodici febbraio. Depennato il dodici febbraio.» Hanno fatto presto.
     | Legge due volte. Poi tira fuori un mozzicone di matita e scrive, sotto: «Protesto. C. Crest.»`); prendi(C, 'barca'); }
 
 // ================================================================ 3. La cisterna
@@ -486,10 +486,10 @@ caspian n| Da morire. Ma sa una cosa? Quando arrivi in un posto dove nessuno ti 
 | Aethelgard ci pensa per un pezzo. In undici anni non ha mai appoggiato niente.` },
   { id: 'eRapporti', storia: 'corone', t: 'Cinquecentosettantuno', who: ['vespera', 'caspian'], bond: 'duecopie', if: () => F('caspian'), txt: `vespera n| I suoi rapporti arrivavano.
 caspian s| Arrivavano?
-vespera t| Li ho visti. In una cesta, sotto le scale. Nessuno li apriva: venivano da un posto che non c'era.
+vespera t| In una cesta, sotto le scale. Con una riga nera sopra il mittente. Nessuno li apriva.
 caspian n| E lei?
 @wait 400
-vespera n| Io li aprivo. Il centododici era il mio preferito.
+vespera n| Io sì, di notte. Credevo che li inventasse qualcuno, per ridere. Il centododici era il mio preferito.
 caspian f| Quello della capra!
 vespera f| Quello della capra.` },
 );
