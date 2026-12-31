@@ -22,13 +22,13 @@ export const EVOLVE = {
   borseggio: [['Mano Svelta', { pow: 1.3 }, 'Ruba come prima, e fa più male.'], ['Mano Lunga', { range: 3 }, 'Ruba da tre caselle. Come faccia, non lo racconta.']],
   // Kasimir
   affondo: [['Affondo Lungo', { range: 3, pow: 1.75 }, 'Un affondo che arriva una casella più in là.'], ['Affondo di Servizio', { pow: 1.6, delay: 12 }, 'Colpisce e fa perdere tempo al nemico. Con permesso.']],
-  guardia: [['Posa del Ponte', { area: 1, ps: 30 }, 'Difesa e attacco aumentano, anche per chi gli sta accanto.'], ['Posa Breve', { haste: 25 }, 'Difesa e attacco aumentano, e il suo turno torna prima.']],
+  guardia: [['Posa del Ponte', { area: 1, ps: 30 }, 'Difesa e attacco aumentano, anche per chi gli sta accanto.'], ['Posa Breve', { svelta: 15 }, 'Difesa e attacco aumentano, e il suo turno torna quasi subito.']],
   // Runa
   zanna: [['Due Zanne', { pow: 1.9, hits: 2, ps: 28 }, 'Grigio morde due volte. Una per Runa, una per sé.'], ['Zanna che Trattiene', { pow: 1.5, slow: 1 }, 'Grigio non molla. Il nemico perde PV e rallenta.']],
   ululato: [['Ululato Lungo', { area: 4, haste: 8 }, 'Aumenta l\'attacco dei compagni, anche lontani, e anticipa un po\' i loro turni.'], ['Ululato Basso', { buff2: 'scudo', area: 2, ps: 34 }, 'Aumenta attacco e difesa di chi è vicino.']],
   // Goran
   battuta: [['Battuta Rovente', { pow: 1.6, dot: 1 }, 'Fa perdere tempo al nemico e lo lascia scottato.'], ['Battuta Piena', { pow: 2, ps: 30 }, 'Un colpo rovente, più forte. Una parola sola: ferro.']],
-  tempra: [['Tempra Lunga', { range: 5, ps: 22 }, 'Aumenta attacco e difesa di un compagno anche lontano, e costa meno.'], ['Tempra Rapida', { haste: 22 }, 'Aumenta attacco e difesa di un compagno e anticipa il suo turno.']],
+  tempra: [['Tempra Lunga', { range: 5, ps: 22 }, 'Aumenta attacco e difesa di un compagno anche lontano, e costa meno.'], ['Tempra Rapida', { haste: 22, svelta: 60 }, 'Aumenta attacco e difesa di un compagno e anticipa il suo turno.']],
   // Ottavia
   scacco: [['Scacco Doppio', { area: 1, pow: 1.25, pe: 17 }, 'Colpisce una piccola area e fa perdere tempo a tutti.'], ['Scacco Annunciato', { pow: 1.4, delay: 34 }, 'Fa perdere molto più tempo al nemico. Lui lo sapeva.']],
   cavallo: [['Cavallo e Torre', { buff: 'scudo', haste: 45 }, 'Anticipa il turno di un compagno e aumenta la sua difesa.'], ['Cavallo di Donna', { haste: 72, pe: 19 }, 'Anticipa moltissimo il turno di un compagno.']],
@@ -37,7 +37,7 @@ export const EVOLVE = {
   brodo: [['Brodo Largo', { area: 2, ps: 28 }, 'Cura i compagni in un\'area più grande. Ha allungato, ma non lo dice.'], ['Brodo Forte', { heal: 4.2, buff: 'scudo', ps: 30 }, 'Cura un po\' meno, e aumenta la difesa di chi lo beve.']],
   // Celeste
   tacca: [['Tacca Profonda', { pow: 2, pe: 16 }, 'Un segno solo, più profondo.'], ['Tacca Vecchia', { pow: 1.5, dot: 1 }, 'Un segno che continua a togliere PV.']],
-  premonizione: [['Premonizione Chiara', { haste: 42 }, 'Aumenta la difesa e anticipa molto il turno di un compagno.'], ['Premonizione per Tutti', { area: 1, haste: 15, pe: 20 }, 'Aumenta la difesa dei compagni vicini tra loro e anticipa un po\' i loro turni.']],
+  premonizione: [['Premonizione Chiara', { haste: 42, svelta: 80 }, 'Aumenta la difesa e anticipa molto il turno di un compagno.'], ['Premonizione per Tutti', { area: 1, haste: 15, pe: 20 }, 'Aumenta la difesa dei compagni vicini tra loro e anticipa un po\' i loro turni.']],
   // Dragan
   bordata: [['Bordata Bassa', { pow: 1.3, spinge: 1 }, 'Una cannonata che spinge indietro chi la prende.'], ['Bordata Grassa', { pow: 1.6, ps: 29 }, 'Più polvere, più danno, più fumo.']],
   gancio: [['Rampino Corto', { pow: 1.4, spinge: -2 }, 'Aggancia il nemico e lo tira più vicino. A volte porta via qualcosa.'], ['Rampino Pesante', { pow: 1.8, steal: 0 }, 'Non ruba più niente, ma fa molto più male.']],

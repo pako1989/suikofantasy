@@ -1,6 +1,7 @@
 // Le spiegazioni degli scontri: la prima volta che servono si leggono sul campo, poi si ritrovano nelle Opzioni, in «Come si combatte». Motore in src/lezioni.js, prova test/lezioni.cjs.
 // Ognuna: id, t (titolo), L (righe), se(core) quando serve, qui: 1 se riguarda proprio questo scontro (passa avanti alle altre), solo: 1 se sta soltanto nelle Opzioni. L'ordine è quello in cui arrivano.
 import { TERRE, CIELI } from './terreni.js';
+import { SKILLS } from './chars.js';
 const terra = k => core => [...core.terra.values()].some(t => t.k === k), cielo = k => core => core.cielo === k;
 export const LEZIONI = [
   ...Object.entries(TERRE).map(([k, q]) => ({ id: k, t: q.nome, L: q.nota, se: terra(k), qui: 1 })),
@@ -18,6 +19,7 @@ export const LEZIONI = [
   { id: 'scheda', t: 'La scheda di chi combatte', L: ['Tieni premuto su qualcuno, o tocca il suo volto in alto, per aprire la sua <b>scheda</b>: punto debole, guardia e mosse già viste.'] },
   { id: 'spalle', t: 'Alle spalle', L: ['La punta ai piedi di ognuno dice <b>da che parte guarda</b>. Attacchi e tecniche <b>alle spalle</b> fanno più male. Le caselle col segno dorato sono dietro a un nemico.', 'Vale anche per voi: i nemici più esperti ci provano. Chi <b>si difende</b> non scopre le spalle, e nemmeno chi sta contro il bordo.'] },
   { id: 'compagni', t: 'Il pulsante Compagni', se: c => c.squadra().length > 1, L: ['Con <b>Compagni</b> si cede il turno: un altro agisce adesso, e chi lo cede prende il suo posto. Se il gruppo è al completo, da lì si fa anche entrare qualcuno.'] },
+  { id: 'rapide', t: 'Mosse rapide', se: c => c.squadra().some(u => u.sk.some(k => SKILLS[k]?.svelta && c.cost(u, k))), L: ['Molte mosse che proteggono o danno forza sono <b>rapide</b>: chi le usa torna ad agire molto prima di chi attacca. Lo leggi nell\'elenco, accanto al costo.'] },
   { id: 'combo', t: 'Combo', solo: 1, L: ['Due compagni vicini, con 30 PS a testa, possono colpire insieme. Quali coppie, si legge nel menu, in Tecniche.'] },
   { id: 'ps', t: 'PS e PE', solo: 1, L: ['I <b>PS</b> crescono attaccando, difendendosi e subendo colpi: servono per le tecniche, e a 100 per la Risonanza.', 'I <b>PE</b> servono per le arti, e non tornano da soli: contano i pasti, il riposo e gli oggetti.'] },
   { id: 'crescere', t: 'Tecniche che cambiano', solo: 1, L: ['Nella storia principale le prime tecniche cambiano con l\'uso, e chi combatte tanto accanto a un compagno può imparare una cosa sua. Si sceglie nel menu, in Tecniche.'] },

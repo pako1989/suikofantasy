@@ -1,0 +1,33 @@
+// Prova delle mosse rapide e di «Auto» che aiuta i suoi: chi protegge o dà forza torna ad agire prima di chi attacca, si legge nell'elenco, e il pilota lo fa solo quando serve.
+// Uso: python3 -m http.server 8123 & node test/sostegno.cjs [cartella per le schermate]
+const { chromium } = require('playwright');
+(async () => {
+  const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), p = await b.newPage({ viewport: { width: 412, height: 860 } }), err = []; p.on('pageerror', e => err.push('ERRORE ' + e.message));
+  await p.addInitScript(() => localStorage.setItem('suikofantasy.opzioni', JSON.stringify({ g3: 0, q: 1, schiera: 2, intenti: 1 })));
+  await p.route('**/src/main.js*', async r => { const q = await r.fetch(), t = await q.text(); await r.fulfill({ response: q, body: t.replace("if (location.hash !== '#prova') { title(); requestAnimationFrame", "{ if (location.hash !== '#prova') title(); requestAnimationFrame") }); });
+  await p.goto(`http://localhost:${process.env.PORTA || 8123}/#prova`); await p.waitForFunction('window.ok', null, { timeout: 60000 });
+  const r = await p.evaluate(async () => {
+    const { S } = window.G, st = await import('/src/state.js'), { Core } = await import('/src/battle-core.js'), { SKILLS, CHARS } = await import('/src/data/chars.js'), { EVOLVE } = await import('/src/data/evolvi.js'), L = [], no = (c, t) => { if (!c) L.push(t); };
+    const nuovo = (G, id = 'coro', lv = 20) => { st.newGame(); for (const k of G) st.addMember(k, lv); S.party = [...G]; S.items = {}; st.healAll(); const c = new Core(id); c.intenti(); for (const u of c.alive(0)) u.ps = 90; return c; }, chi = (c, id) => c.units.find(u => u.id === id);
+    // Il costo: meno di un attacco per ogni mossa rapida, arti comprese, e mai gratis
+    const R = Object.keys(SKILLS).filter(k => SKILLS[k].svelta && !SKILLS[k].da && Object.keys(CHARS).slice(0, 21).some(id => CHARS[id].sk.some(q => q[0] === k))); no(R.length === 12, 'mosse rapide: ' + R);
+    for (const k of R) { const id = Object.keys(CHARS).find(q => CHARS[q].sk.some(z => z[0] === k)), c = nuovo(['aren', ...id === 'aren' ? [] : [id], ...['nives', 'brando'].filter(q => q !== id)], 'coro', 25), u = chi(c, id), at = u.at, v = SKILLS[k].target === 'self' ? u : c.alive(0).find(q => q !== u); c.exec(u, { k: 'sk', id: k, cell: SKILLS[k].target === 'self' ? u : { x: v.x, y: v.y }, target: v }); const costa = (u.at - at) / c.delay(u, 100); no(costa < .75 && costa > .1, `${k}: costa ${costa.toFixed(2)}`); no(!SKILLS[k].pow, k + ': fa male ed è rapida'); }
+    // Nessuna strada può restituire più tempo di quello che costa
+    for (const k of R) for (const n of [0, 1, 2]) { const s = SKILLS[n ? `${k}_${n}` : k]; if (s) no((s.svelta || 100) - (s.haste || 0) > 10, `${k} ${n}: è gratis`); if (n && !EVOLVE[k]) break; }
+    // Il pilota: provoca quando un compagno ferito è preso di mira, rafforza all'inizio di uno scontro lungo, cura chi gli sta intorno; e non fa nulla di questo se non serve a nessuno
+    const has = (c, u) => k => u.sk.includes(k) && c.cost(u, k), foes = c => c.alive(1);
+    { const c = nuovo(['aren', 'brando', 'nives']), u = chi(c, 'brando'), n = chi(c, 'nives'), a = chi(c, 'aren'); for (const v of [n, a]) v.pv = Math.round(v.maxPv * .4); const F = foes(c); F.forEach((e, i) => e.piano = { k: 'atk', target: i % 2 ? n : a }); if (F.length < 2) n.pv = 1; for (const v of [n, a]) { v.x = 0; v.y = v === n ? 0 : 6; } u.x = 4; u.y = 3; const q = c.sostegno(u, F, has(c, u)); no(F.length < 2 || q?.id === 'provoca', 'Brando non attira i nemici: ' + q?.id); }
+    { const c = nuovo(['aren', 'runa', 'brando', 'nives']), u = chi(c, 'runa'); no(c.sostegno(u, foes(c), has(c, u))?.id === 'ululato', 'Runa non ulula'); for (const v of c.alive(0)) v.st.furia = 4; no(!c.sostegno(u, foes(c), has(c, u)), 'Runa ulula due volte'); for (const v of c.alive(0)) delete v.st.furia; for (const e of foes(c)) e.pv = 5; no(!c.sostegno(u, foes(c), has(c, u)), 'Runa ulula a scontro finito'); }
+    { const c = nuovo(['aren', 'brando', 'nives']), u = chi(c, 'brando'); for (const v of c.alive(0)) { v.st.scudo = 4; v.pv = Math.round(v.maxPv * .35); v.x = u.x; v.y = v === u ? u.y : u.y + (v.id === 'aren' ? 1 : -1); } for (const e of foes(c)) e.piano = null; no(c.sostegno(u, foes(c), has(c, u))?.id === 'muro', 'Brando non cura chi gli sta intorno'); for (const v of c.alive(0)) v.pv = v.maxPv; no(!c.sostegno(u, foes(c), has(c, u)), 'Brando aiuta chi sta bene'); }
+    // Quante volte lo fa davvero: qualcuna, mai la maggior parte
+    let tot = 0, aiuti = 0; for (let i = 0; i < 60; i++) { const c = nuovo([['aren', 'brando', 'nives', 'runa'], ['aren', 'goran', 'celeste', 'kasimir']][i % 2]); let n = 0; while (!c.status() && n++ < 300) { c.intenti(); const q = c.next(); if (q.cast) { c.resolveCast(q.cast); continue; } c.startTurn(q.u); const a = c.ai(q.u); if (!q.u.side) { tot++; if (a.k === 'sk' && SKILLS[a.id].svelta) aiuti++; } c.exec(q.u, a); } } const quota = Math.round(aiuti / tot * 100); no(quota >= 3 && quota <= 45, 'aiuti ' + quota + '%');
+    return { L, R, quota };
+  });
+  err.push(...r.L); console.log(`${r.R.length} mosse rapide; «Auto» aiuta i suoi nel ${r.quota}% dei turni`);
+  // L'elenco lo dice
+  await p.evaluate(async () => { const { g, S, auto } = window.G, st = await import('/src/state.js'); auto.on = false; st.newGame(); for (const k of ['brando', 'aren', 'nives', 'runa']) st.addMember(k, 20); S.party = ['brando', 'aren', 'nives', 'runa']; st.healAll(); g.battle('coro'); });
+  const premi = async t => { const h = await p.waitForFunction(t => [...document.querySelectorAll('button')].find(b => b.offsetWidth && !b.disabled && b.textContent.trim().startsWith(t)), t, { timeout: 40000 }).catch(() => null); if (h) await h.asElement().click(); else err.push('non trovo ' + t); };
+  await premi('Tecniche'); await p.waitForTimeout(300); const righe = await p.evaluate(() => [...document.querySelectorAll('button')].filter(b => b.offsetWidth && / PS/.test(b.textContent)).map(b => [b.textContent.includes('rapida'), b.scrollWidth > b.clientWidth + 1, b.textContent.slice(0, 40)]));
+  if (!righe.some(q => q[0]) || righe.every(q => q[0])) err.push('elenco: ' + JSON.stringify(righe)); if (righe.some(q => q[1])) err.push('testo tagliato'); if (process.argv[2]) for (const [w, h] of [[412, 860], [360, 640], [860, 390]]) { await p.setViewportSize({ width: w, height: h }); await p.waitForTimeout(500); await p.screenshot({ path: `${process.argv[2]}/rapide-${w}.png` }); }
+  console.log(err.length ? 'PROBLEMI\n' + err.join('\n') : 'Tutto a posto'); await b.close(); process.exit(err.length ? 1 : 0);
+})();
