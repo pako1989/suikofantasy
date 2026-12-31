@@ -244,7 +244,8 @@ export class Core {
   // Intenzioni: ogni nemico decide in anticipo e tiene la decisione finché si può fare. Quello che si vede è quello che farà
   gittata(u, p) { return p.k === 'atk' ? u.rng : SKILLS[p.id].range; }
   // Chi resta solo e ferito si arrende. L'intenzione si vede prima, come le altre
-  cede(u) { return u.side === 1 && !!ARRESI[u.kind] && !u.boss && !S.storia && !this.meta && !this.f.tut && !this.f.until && !this.fasi.length && !u.casting && !u.rotta && u.pv <= u.maxPv * RESA && this.alive(1).length === 1 && this.units.filter(q => q.side).length > 1; }
+  // Chi ha annunciato la resa mantiene la parola anche se la casella del turno lo cura un po' (un decimo)
+  cede(u) { return u.side === 1 && !!ARRESI[u.kind] && !u.boss && !S.storia && !this.meta && !this.f.tut && !this.f.until && !this.fasi.length && !u.casting && !u.rotta && u.pv <= u.maxPv * (RESA + (u.piano?.k === 'resa' ? .12 : 0)) && this.alive(1).length === 1 && this.units.filter(q => q.side).length > 1; }
   vale(u) {
     const p = u.piano; if (!p || p.k === 'move' || p.k === 'sk' && !this.regge(u, SKILLS[p.id]) || (p.k === 'resa') !== this.cede(u)) return false; if (p.k === 'resa') return true; if (p.k === 'coppia') return !this.duo && p.target.pv > 0 && p.mate.pv > 0 && !p.mate.casting && !p.mate.rotta && !p.mate.salta; if (p.k === 'def') return !this.alive(1 - u.side).some(v => this.spot(u, v, u.rng)); const sk = p.k === 'sk' && SKILLS[p.id], v = p.target; if (sk?.target === 'self') return !u.st[sk.buff]; if (!v || v.pv <= 0) return false; if (sk?.target === 'ally') return this.d(u, v) <= sk.range && (sk.quota ? v.pv < v.maxPv * .9 : sk.copre ? !v.copre && !!this.adj(v, u) && v.pv < v.maxPv * .85 : sk.heal ? v.pv < v.maxPv * .6 : !v.st[sk.buff]);
     const g = this.gittata(u, p), t = this.taunt?.u; if (!this.spot(u, v, g)) return false; return !(t && t !== v && t.side !== u.side && t.pv > 0 && this.spot(u, t, g));
