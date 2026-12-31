@@ -50,7 +50,7 @@ export const COLLOQUI48 = [
     cavalla: { n: 'La cavalla', r: [{ t: 'Quale cavalla? Ah. *Quella*. Bella. Ci sarà nata, sotto quel pero.' }] },
     pioggia: { n: 'La pioggia', r: [{ t: 'Martedì è venuta giù a secchi. La *strada* di Valdombra era una minestra.', apre: ['strada'] }] },
     formaggio: { n: 'Il formaggio', r: [{ dopo: 'pioggia', t: 'Con la pioggia non vendo. Martedì una forma sola, a una che *batteva i denti*.', apre: ['denti'] }, { t: 'È quello buono. Lei lo sa: sono quarant\'anni che lo mangia in piedi.' }] },
-    strada: { n: 'La strada', r: [{ dopo: 'cavalla', t: 'Con quel fango? Per forza le hanno fasciato gli *zoccoli*. Con un lenzuolo buono, poi.', apre: ['zoccoli'] }, { t: 'Va a Valdombra, passando da Colle Ferro. Chi ha fretta ci mette due giorni. Chi ha paura, quaranta anni.' }] },
+    strada: { n: 'La strada', r: [{ dopo: 'cavalla', t: 'Con quel fango? Per forza le hanno fasciato gli *zoccoli*. Con un lenzuolo buono, poi.', apre: ['zoccoli'] }, { t: 'Va a Valdombra, passando da Colle Ferro. Chi ha fretta ci mette due giorni. Chi ha paura, quarant\'anni.' }] },
     zoccoli: { n: 'Gli zoccoli', r: [{ t: 'Ricamato. C\'era una E, in un angolo. Uno non taglia un lenzuolo così per una bestia. Lo taglia per... be\'. Io non so per chi.' }] },
     denti: { n: 'Quella che batteva i denti', r: [{ dopo: 'zoccoli', t: 'Eh, tremava, povera donna, e intanto tagliava il lenzuolo, e io le ho detto: signora *Egidia*, si sieda almeno... Oh.', fine: 1 }, { t: 'Ho detto «una»? Ho detto «uno». Alto. Coi baffi. Lo cerchi lontano da qui.' }] },
   } }),

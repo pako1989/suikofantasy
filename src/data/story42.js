@@ -89,7 +89,7 @@ async function radura(C) {
   await palco(C, 'incontro'); await C.fade(0, 700); C.music('cella');
   await D(C, `oddoRn a| Eccole! Le vedete, le zampe? Le vedete? L'avevo detto!
     | Tre cacciatori. Il primo grida. Il secondo è un ragazzo con un cane che annusa la neve e poi la mangia. La terza non dice niente, e guarda per terra.
-    oddoRn a| Mia nipote. Isa. Sei anni. Eravamo a far legna, due giorni fa. Mi sono voltato un momento. *Un momento.* E quel lupo se l'è presa!
+    oddoRn a| Mia nipote. Isa. Sei anni. Eravamo a far legna, ieri sera. Mi sono voltato un momento. *Un momento.* E quel lupo se l'è presa!
     meoRn t| Le scarpe finiscono, signorina. Vede? Vanno insieme fino agli alberi, poi quelle di Isa finiscono. E quelle del lupo vanno avanti.
     teclaRn n| E diventano più fonde.
     oddoRn a| Perché ha *mangiato*!
@@ -111,7 +111,7 @@ async function porta(C) {
     zitaRn n| Entra, che si raffredda.
     | Quattro bambini a tavola, in ordine di altezza. Quattro scodelle. La quinta è sul ripiano, lavata, girata a testa in giù.
     | Nessuno dei quattro mangia. Guardano la quinta.
-    zitaRn t| Oddo è fuori con gli altri. Non sta fermo da due giorni. Pulisce. Spacca la legna. Ha legato una slitta.
+    zitaRn t| Oddo è fuori con gli altri. Non sta fermo da ieri. Pulisce. Spacca la legna. Ha legato una slitta.
     runaRn n| Con tre nodi.
     zitaRn s| ...
     runaRn n| Quanta farina avete?
@@ -137,7 +137,7 @@ async function porta(C) {
     @wait 500
     | Lui non lo sa. Prende il cappello, lo rigira, esce di corsa. Dimentica gli stivali.
     zitaRn t| Tieni. È la sua coperta. Quella del biglietto. Se la trovi fredda, scaldala. Se la trovi calda...
-    runaRn n| La ringrazio il lupo.`); await bis(C);
+    runaRn n| Ringrazio il lupo.`); await bis(C);
 }
 // ---------------------------------------------------------------- 3. La tana
 const conto = () => (S.flags.pisteRn || []).reduce((a, b) => a + b, 0);
@@ -233,5 +233,5 @@ export const OBIETTIVI42 = ['Guardati intorno, poi segui le orme', 'Gira per il 
 const due = (a, b) => C => D(C, (S.met[a.slice(0, 40)] = (S.met[a.slice(0, 40)] ?? -1) + 1) ? b : a);
 export const GENTE42 = {
   teclaRn: due(`teclaRn n| Leggo le orme da vent'anni. Quelle della radura sono scritte bene fino a metà. Poi qualcuno ha cancellato.\nrunaRn n| E l'hai detto?\nteclaRn t| È il mio capo caccia. Mi ha insegnato lui.`, `teclaRn n| Stasera sto davanti io. Così, se c'è da sbagliare mira, sbaglio io.`),
-  meoRn: due(`meoRn n| Lui è Briciola. È un segugio.\n| Briciola sta inseguendo la propria coda. Sta vincendo la coda.\nmeoRn t| Isa gli dava la crosta. Da due giorni si siede davanti alla sua porta e non si muove. Cioè, si muove. Ma torna lì.`, `runaRn n| Il tuo cane sa dov'è.\nmeoRn s| Davvero?\nrunaRn n| No. Però sa chi manca. È metà del lavoro.`),
+  meoRn: due(`meoRn n| Lui è Briciola. È un segugio.\n| Briciola sta inseguendo la propria coda. Sta vincendo la coda.\nmeoRn t| Isa gli dava la crosta. Da ieri si siede davanti alla sua porta e non si muove. Cioè, si muove. Ma torna lì.`, `runaRn n| Il tuo cane sa dov'è.\nmeoRn s| Davvero?\nrunaRn n| No. Però sa chi manca. È metà del lavoro.`),
 };

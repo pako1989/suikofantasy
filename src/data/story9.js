@@ -70,7 +70,7 @@ export async function ingaggio(C) {
     oste n| Quello è Brando. Mi deve undici cene. Può scontarle facendole da guardia.`);
   const r = await C.choose('L\'oste si asciuga le mani. «Quanto ci vuole, a sistemarla?»', ['«Un minuto, se è la vite. Un giorno, se è il battaglio.»', '«Non lo so. Le campane sono come le persone.»', '«Dipende dalla minestra.»']); set('prezzo', r);
   await D(C, [`oste f| Facciamo un giorno, allora. Le preparo la stanza per una notte.`, `celeste f| Ecco uno che ne ha conosciute almeno due.\noste n| Di campane?\nceleste n| Di persone.`, `oste s| È di rape.\narenG n| Allora un giorno intero.`][r]);
-  await D(C, `| Sarebbero state dodici anni. Ma questo, sul momento, non lo sapeva nessuno.
+  await D(C, `| Sarebbero stati dodici anni. Ma questo, sul momento, non lo sapeva nessuno.
     nivesU n| Vengo anch'io. Per una volta voglio vedere il mal di testa quando comincia.`); set('ingaggio'); await C.join('nivesU', 2); await C.join('brandoU', 2); C.obj('Raggiungi la torre bianca, oltre il ponte');
 }
 export async function soglia(C) {

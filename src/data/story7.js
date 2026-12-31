@@ -830,7 +830,7 @@ async function strada(C) {
     @sfx chest ; wait 600
     | Dentro la cassa non ci sono undicimila corone.
     zaira s| ...
-    | C'è un registro. Un conto, scritto piccolo, con la riga tirata dritta. «Fornaio Geremia, danni alle mani: trecento. Nonna Pina, interessi non dovuti: ottanta. Conte Bragadin...» Pagine e pagine. Era già tutto diviso. Da ieri sera, prima che lei si svegliasse.
+    | C'è un registro. Un conto, scritto piccolo, con la riga tirata dritta. «Fornaio Geremia, danni alle mani: trecento. Nonna Pina, interessi non dovuti: ottanta. Conte Bragadin...» Pagine e pagine. Era già tutto diviso. Dall'ultima sera, quando lei credeva che dormissero.
     | In fondo: «Restano mille corone. Diviso cinque.»
     | E un sacchetto. Duecento corone, al centesimo. E una fetta di pane. Ventuno millimetri. Con sopra un biglietto, quattro calligrafie.
     ortensia n| «Uscita a sinistra, passo leggero, senza voltarsi. L'ha fatta benissimo. L'avevo capita dal secondo atto.»

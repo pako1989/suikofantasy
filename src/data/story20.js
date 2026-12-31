@@ -158,7 +158,7 @@ export const tina = async C => {
     @wait 500
     vecchiaX t| ...«Grande», hai scritto. Non «vecchia».
     aren n| Le sembra vecchia, a lei?
-    vecchiaX f| Ho settanta guanti di troppo e gli occhiali rosa. No.` : `| Aren scrive. Nonna Tina controlla l'ortografia del latte.
+    vecchiaX f| Ho quaranta guanti di troppo e gli occhiali rosa. No.` : `| Aren scrive. Nonna Tina controlla l'ortografia del latte.
     vecchiaX n| Bravo. Hai una bella mano. Bugiarda, ma bella.
     nives t| E quando aprirà gli occhi?
     vecchiaX n| Allora saprò che cosa dire. Ho ancora mezz'ora. Per le cose importanti me la sono sempre cavata nell'ultima mezz'ora.`);
@@ -417,7 +417,7 @@ async function scelta(C) {
       arenX2 f| Non gliene serve uno. Se dici «Dora», si gira.`, tina: `aren n| Tina Morosi.
       registroX n| Quaranta volte lo stesso guanto. Credevo di aver copiato male.`, ennio: `brando n| Belluzzi Ennio. Riposo, ragazzo.`, sara: `aren n| Sara Vendramin.
       registroX s| Si sputa *sulle mani*?
-      aren n| Tutti i giorni. A mezzogiorno meno uno.`, tito: `arenX2 n| Tito Morosi. Nato sei minuti prima. Lo scriva, ci tiene.`, loredana: `barcaiolaX d| Questa la so io! Loredana! Loredana Sartor! Ventun'anni di... no. Venti! E un dente in meno, e me ne vanto!` }[g]); }
+      aren n| Tutti i giorni. A mezzogiorno meno uno.`, tito: `arenX2 n| Tito Morosi. Nato sei minuti prima. Lo scriva, ci tiene.`, loredana: `barcaiolaX d| Questa la so io! Loredana! Loredana Sartor! Ventun anni di... no. Venti! E un dente in meno, e me ne vanto!` }[g]); }
     await D(C, `@wait 500
       | Il libro è chiuso. Dalla finestra l'altra sponda è ancora lì, tutta. Il Registro aspetta. Aspetta che spariscano. Non sparisce nessuno.
       registroX t| E gli altri undicimilanovecentonovantaquattro?

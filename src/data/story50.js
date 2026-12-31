@@ -360,7 +360,7 @@ const FINI = () => ({
     @wait 700
     folcoFl n| J. Questa è nuova. Jo... Jorn.
     @wait 700
-    ${nomi().filter(n => n !== 'Guido').map(n => `folcoFl t| ${n}.`).join('\n@wait 600\n')}
+    ${nomi().filter(n => n !== 'Guido').sort().map(n => `folcoFl t| ${n}.`).join('\n@wait 600\n')}
     | Ci mette molto. Nessuno ha fretta. Accanto a lui un ragazzo di quindici anni segue col dito, e non suggerisce.
     varnFl n| Bene. Letto bene.
     folcoFl t| Il maestro è severo.
