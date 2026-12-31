@@ -806,3 +806,10 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Nuovo strumento `tools/lungo.cjs`, che misura quanto si legge fra un momento libero e l'altro.
 - Trama, scelte, finali e scontri non cambiano; le partite già iniziate continuano.
 - Limiti: restano da alleggerire le altre storie. Le misure contano le parole, non quanto pesa davvero leggerle su un telefono.
+
+## 0.156.0: finali da rileggere
+
+- La schermata finale resta aperta finché non la si chiude, e spiega com'è andata a finire. I finali ottenuti si rileggono da «Finali», «Altre storie» e Atlante, anche quelli visti prima.
+- Un indizio vago per ogni finale mancante.
+- Prova nuova `finali`; aggiornata `schermate`.
+- Limiti: le battute dell'ultima scena si conservano solo da questa versione. Niente prova su un telefono vero.

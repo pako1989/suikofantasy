@@ -1,5 +1,6 @@
 // Le schermate dei salvataggi e delle storie: Carica partita e Altre storie nel titolo, Salva nel menu di gioco. Qui niente trama.
 import { S, peek, save, elimina, copia, alSicuro, capitolo, chiave, VERSION, POSTI, DEL_GIOCO, CAPITOLI, MAX_PROFILI, profili, profiloAttivo, usaProfilo, nuovoProfilo, rinominaProfilo, eliminaProfilo, nelProfilo } from './state.js';
+import { tastiFinali } from './epilogo.js';
 import { STORIE, storia, finita, finiVisti, riuscita, primaDi, gruppo, GRUPPI, PERCORSO } from './data/storie.js';
 import { tappe, riparti } from './tappe.js';
 import { ILLUSTRAZIONI } from './data/illustrazioni.js';
@@ -88,11 +89,6 @@ export async function ricomincia(id) {
   if (sicura || !l) return await chiedi(q + (sicura ? ' È già al sicuro in uno dei tuoi posti.' : ' La ritrovi in «Carica partita», alla voce «Partita precedente».'), ['Annulla', 'Comincia da capo']) === 1;
   const n = await chiedi(q, [`Conservala nel ${nomePosto(l).toLowerCase()} e comincia`, 'Comincia senza conservarla', 'Annulla']); if (n === 0 && !copia(d, chiave(l, id))) ui.toast(NO); return n < 2;
 }
-// I finali già visti di una storia, o la sua impresa
-export function fini(s, c) {
-  if (s.fini) { const F = finiVisti(s.id), k = F.filter(Boolean).length; return el('p', 'fini', `<b>Finali visti: ${k || 'almeno 1'} su ${F.length}</b>${F.map(t => t ? `<span>${esc(t)}</span>` : '<span class="no">Da scoprire</span>').join('')}`, c); }
-  if (s.impresa) return el('p', 'fini', `<b>Impresa</b><span${riuscita(s.id) ? '' : ' class="no"'}>${riuscita(s.id) ? esc(s.impresa) : 'Si può finire ancora meglio'}</span>`, c);
-}
 // I pulsanti di una storia aperta: li usano «Altre storie» e l'atlante
 export function tasti(s, c, o) {
   const u = ultimo(s.id), r = el('div', 'row', '', c); if (u) tasto('Continua', () => o.vai(u.k), r, 'pri');
@@ -122,7 +118,7 @@ export function altreStorie(main, o) {
     const u = ultimo(s.id), pu = P[i], segno = pu ? ['', '✓ Conclusa', '★ Completa'][pu] : u ? '▸ In corso' : '', c = el('div', 'win salva storia' + ['', ' finita', ' completa'][pu], `<button class="apri" aria-expanded="false" aria-label="${esc(s.nome)}${segno ? ', ' + segno.slice(2) : ''}"></button><div class="testa"><figure><img alt="" loading="lazy" src="${ILLUSTRAZIONI['a_' + s.id] ? `quadri/c_${s.id}.webp` : portraitURL(s.eroe, 'n')}">${segno ? `<figcaption>${segno}</figcaption>` : ''}</figure><div><header><h3>${esc(s.nome)}</h3><small>${u ? 'In corso' : pu ? '' : 'Nuova'}</small></header><p>${esc(s.d)}</p></div></div>`, (u ? sez.corso : g).g), b = c.querySelector('.apri');
     c.dataset.id = s.id; b.onclick = () => { Audio.sfx('ok'); const era = c.classList.contains('aperta'); apri(era ? null : c); if (!era) c.scrollIntoView({ block: 'nearest' }); }; L.push({ c, b, i, s, u, t: [u ? 'corso' : pu ? '' : 'nuova', ['', 'manca', 'tutta'][pu]] });
     const pr = !u && !pu && primaDi(s); if (pr) el('p', 'prima', `Meglio dopo «${esc(pr.nome)}»`, c);
-    if (finita(s.id)) fini(s, c); if (u) el('p', 'ob', `${esc(dove(u.d))} · ${ore(u.d.time)}${u.d.obj ? '<br>' + esc(u.d.obj) : ''}`, c); tasti(s, c, o);
+    if (finita(s.id)) tastiFinali(s.id, c, o); if (u) el('p', 'ob', `${esc(dove(u.d))} · ${ore(u.d.time)}${u.d.obj ? '<br>' + esc(u.d.obj) : ''}`, c); tasti(s, c, o);
   }
   for (const q of Object.values(sez)) for (const [t, N] of Object.entries(q.no)) el('div', 'win chiuse', `<b>${N.length > 1 ? N.length + ' storie chiuse, per ora' : 'Una storia chiusa, per ora'}</b><p>${esc(t)}</p><small>${N.map(esc).join(' · ')}</small>`, q.c);
   const proponi = (q, t) => { if (!q) return ui.toast('Qui non ce ne sono altre'); apri(q.c); q.c.classList.add('scelta'); q.c.scrollIntoView({ block: 'center' }); q.c.querySelector('.row .btn')?.focus({ preventScroll: true }); if (t) ui.toast(t); };

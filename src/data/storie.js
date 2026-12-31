@@ -9,6 +9,7 @@ import { ui } from '../ui.js';
 import { comincia, concludi } from '../tappe.js';
 import { visti, scrivi } from './finali.js';
 import { wait } from '../util.js';
+import { finisce } from '../scena.js';
 import { STORY } from './story.js';
 
 export const unFinale = () => Object.keys(visti().f || {}).length > 0;
@@ -79,7 +80,7 @@ export const PERCORSO = ['legno', 'trasloco', 'mostro', 'borgo', 'posta', 'fanta
 export const storia = id => STORIE.find(s => s.id === id);
 export const finita = id => !!visti()[id];
 // Fine di una storia. come: il numero del finale (in fini), oppure se è riuscita l'impresa. Si ricorda sul dispositivo, partita dopo partita
-export const chiudi = (id, come) => { const v = visti(), s = storia(id); v[id] = 1; if (s.fini) v.ultimo = { ...v.ultimo, [id]: come }; if (s.fini && !s.fini[come]) console.error('finale senza titolo: ' + id + ' ' + come); else if (s.fini || (s.impresa && come)) v.fini = { ...v.fini, [id]: { ...v.fini?.[id], [s.fini ? come : 'impresa']: 1 } }; scrivi(v); concludi(id); };
+export const chiudi = (id, come) => { const v = visti(), s = storia(id); v[id] = 1; if (s.fini) v.ultimo = { ...v.ultimo, [id]: come }; if (s.fini && !s.fini[come]) console.error('finale senza titolo: ' + id + ' ' + come); else if (s.fini || (s.impresa && come)) v.fini = { ...v.fini, [id]: { ...v.fini?.[id], [s.fini ? come : 'impresa']: 1 } }; scrivi(v); concludi(id); finisce(id, s.fini ? come : +!!come); };
 // I finali già visti: uno per posto, null se manca. I capitoli del seguito ricordavano già l'ultimo
 export const finiVisti = id => { const v = visti(), q = v.fini?.[id] || {}, c = v.seguito?.['c' + /^dopo(\d)$/.exec(id)?.[1]]; return (storia(id).fini || []).map((t, i) => q[i] || c === i ? t : null); };
 export const riuscita = id => !!visti().fini?.[id]?.impresa;
