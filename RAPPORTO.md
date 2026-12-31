@@ -986,3 +986,11 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Con la 0.154.0 battevano le ciglia 74 volti. Pesati per quanto parlano, circa metà delle battute con un ritratto anime era ancora detta da volti fermi, compresi quasi tutti i protagonisti delle altre storie.
 - Disegnate 58 versioni a occhi chiusi con `tools/ciglia.py`, partendo dal ritratto che c'è già: cambia solo la fascia degli occhi. Ora ci arrivano circa sette battute su dieci. Restano fuori maschere, macchine, chi è cieco e le comparse.
 - Controllati uno per uno nel foglio di `tools/palpebre.py`, anche sopra le altre espressioni. Le 74 fasce di prima non sono cambiate.
+
+## 0.181.0: ogni capo, una regola sua
+
+- Riletti uno accanto all'altro i dieci capi della storia principale: quasi tutti avevano un'area annunciata, un colpo da vicino e un effetto. Cambiavano numeri e battute, non il modo di affrontarli.
+- Ora ognuno ha una regola sola, spiegata in una riga, sempre in vista in alto con a che punto è: chi guarda, che mosse ricorda, fra quanto suona, chi è legato a chi.
+- Misurati a Normale e Difficile, 150 scontri per caso (300 per i due ritoccati), con e senza regola, in automatico. A Normale le vittorie restano fra l'82% e il 99%; a Difficile si spostano di una dozzina di punti al massimo, in su o in giù.
+- Nuova prova `regole`: ogni regola fa quello che dice, non vale nelle storie a parte, si legge su tre misure di schermo.
+- Limiti: chi combatte in automatico non sfrutta le regole, tranne quella delle mosse già viste. Quanto aiutino chi gioca lo dirà l'autore.
