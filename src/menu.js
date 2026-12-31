@@ -116,7 +116,7 @@ function perle(re, m) {
 }
 let aperta = ''; // la tecnica di cui si stanno guardando le strade
 function tecniche(re) {
-  volti(() => re(() => tecniche(re))); const id = sel, costo = k => { const s = SKILLS[k]; return s.kind === 'arte' ? s.pe + ' PE' : s.kind === 'ris' ? '100 PS' : s.ps + ' PS'; };
+  volti(() => re(() => tecniche(re))); const id = sel, costo = k => { const s = SKILLS[k]; return (s.kind === 'arte' ? s.pe + ' PE' : s.kind === 'ris' ? '100 PS' : s.ps + ' PS') + (s.svelta ? ' · rapida' : ''); };
   for (const k of [...skillsOf(id), CHARS[id].ris]) {
     const s = SKILLS[k]; el('div', 'card win tecnica', `<div class="sp"><h3>${s.name}</h3><p>${s.d || ''}</p>${s.maestro ? `<p class="nota">Imparata da ${esc(CHARS[s.maestro].name)}</p>` : ''}${cambia(id, k) && manca(id, k) ? `<p class="nota">Usala ancora ${manca(id, k) === 1 ? 'una volta' : manca(id, k) + ' volte'} e potrà cambiare.</p>` : ''}</div><p><b>${costo(k)}</b>${s.el ? `<br>${ELEM[s.el][0]}` : ''}</p>`, main);
     if (!cambia(id, k) || manca(id, k)) continue; const n = scelta(id, k), apre = `${id} ${strade(k)[0]}`, rifai = () => re(() => tecniche(re));

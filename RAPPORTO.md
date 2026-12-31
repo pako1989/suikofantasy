@@ -1026,3 +1026,12 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Nuova prova `oggi`: ogni voce si riesce a sentire, una volta sola; negozi e incarichi restano; chi parla di una cosa che poi finisce ha anche la voce per dopo.
 - Corretto un difetto raro trovato da `scontri`: contro un capo che guarda qualcuno, o dopo una provocazione, il nemico poteva annunciare un colpo e farne un altro (`primi()` in `decidi()`).
 - Limite: chi salta un momento non lo recupera. È voluto: si parla di oggi.
+
+## 0.185.0: chi aiuta vale il posto
+
+- Misurati i venti compagni a turno accanto ad Aren, stessi ventotto scontri, a Difficile e con i livelli pari, circa duemila partite a testa: dal 53% al 33% di vittorie. In fondo quasi solo chi aiuta gli altri.
+- Il motivo: proteggere o dare forza costava un turno intero e rendeva meno di un attacco (due punti e mezzo in meno a chi lo faceva), e «Auto» non lo faceva mai.
+- Dodici mosse ora costano il 40 o il 60% di un turno. «Auto» le usa in circa un turno su otto, solo quando servono a qualcuno. Goran e Celeste hanno qualche punto in più.
+- Dopo: Goran +2 e +4, Celeste +3 e +6, Brando +2 e +1; la media sale di 0,6 punti al livello 10 e di 2,2 al 19. Resta davanti chi era davanti.
+- Nuovo strumento `tools/compagni.cjs`, nuova prova `sostegno`, una spiegazione in più in «Come si combatte».
+- Limite: le mosse simili delle storie a parte restano a tempo pieno, perché quegli scontri sono regolati uno per uno.
