@@ -18,7 +18,7 @@ export function stats(id) {
   const c = CHARS[id], m = S.roster[id], o = {}; for (const k in c.st) o[k] = Math.floor(c.st[k][0] + c.st[k][1] * (m.lv - 1));
   o.atk += (m.wl - 1) * 4; o.mag += (m.wl - 1) * 3; for (const s of ['arm', 'acc']) if (m[s]) for (const k in ITEMS[m[s]].mod) o[k] += ITEMS[m[s]].mod[k];
   if (S.pasto && PASTI[S.pasto]) for (const k in PASTI[S.pasto].mod) o[k] = Math.round(o[k] * PASTI[S.pasto].mod[k]);
-  for (const k of m.perle || []) for (const s in ITEMS[k]?.per || {}) o[s] = Math.round(o[s] * (1 + ITEMS[k].per[s] / 100)); o.mov = c.mov; o.rng = c.rng; return o;
+  for (const k of m.perle || []) for (const s in ITEMS[k]?.per || {}) o[s] = Math.round(o[s] * (1 + ITEMS[k].per[s] / 100)); o.mov = c.mov + (ITEMS[m.acc]?.dono === 'passi' ? 1 : 0); o.rng = c.rng; return o;
 }
 // Perle legate all'arma: quante ne regge (una, poi due dal livello 3 e tre dal 5) e che cosa danno in battaglia. Vale un solo elemento, il primo
 export const fori = id => { const w = S.roster[id].wl + (opera('mola') ? 1 : 0); return w >= 5 ? 3 : w >= 3 ? 2 : 1; };
