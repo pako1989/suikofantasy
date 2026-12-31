@@ -191,6 +191,15 @@ Lamberto impara a rifare i letti: la camera sette, alla fine, gli viene. E Isaur
 Ogni tanto un pallone storto fa tre ore controvento per venirla a trovare. Il tè è già pronto. Non lo lascia più raffreddare aspettando il momento giusto.`, `Isaura parte con Nilla e Zanobi: alla ditta serviva qualcuno che sapesse dove va messa la roba. La casetta resta aperta per chi passa, con un biglietto: «Fermatevi. Non dite *poi*».
 
 La vecchia pendola batteva tredici colpi, e adesso Isaura sa che ora è, la tredicesima. È adesso.`] },
+  polvere: { c: `La Corsa della Polvere era una semina. Otto carri, un sacco col buco e quarant'anni di strada: la Compagnia aveva comprato tutti i campi, ma non le strade.
+
+Chi arrivava ultimo non era lento. Passava dopo, con le ruote rigate, e copriva i semi prima che li mangiassero i corvi. Vespina l'ha fatto ventidue volte. Arduino, penultimo, le rompeva la terra davanti.`, f: [`Odilia ha corso per vincere, e la bottega Bellandi è ancora lì. Dietro, quel giorno, non è passato nessuno: il grano è cresciuto fino alla Sella, e poi basta.
+
+L'anno dopo ha regalato a tutti un paio di ruote rigate. Il numero otto l'ha preso lei.`, `Odilia ha montato le ruote di suo padre ed è passata per ultima, piano, fino a Portachiara. Ha perso la borsa e la bottega. «Io ero solo penultimo», ha detto lui.
+
+In aprile è spuntata una striscia verde larga un metro e sessanta, lunga quaranta chilometri. La bottega, adesso, ha le ruote.`, `Otto carri uno accanto all'altro, da un fosso all'altro, al passo. L'articolo 31 diceva che la borsa si divide, e nessun sacco era il primo da aprire.
+
+Quello che mancava per la bottega l'ha messo Amneris, che aveva sette borse e non sapeva che farsene. La strada vecchia si miete a luglio, tutti in fila, e non vince nessuno.`] },
   correre: { c: `Il Mugghio era un costume: due trampoli, una pelle di capra e un corno. Per nove anni ha tenuto lontana la leva, e ha nascosto undici ragazzi.
 
 Ma il corno era vero, e una bestia vera ha risposto. Non dava la caccia a nessuno: riportava indietro chi scappava, come si fa con i piccoli del branco.`, f: [`Ilde l'ha portata sul lago, dove il ghiaccio reggeva lei e nessun altro. La bestia non ha lottato quasi per niente: aspettava che le dicessero che cosa fare.
@@ -545,6 +554,7 @@ export const INDIZI = {
   drago: [ULTIMA, ULTIMA, 'Conta come ti sei avvicinata a lui, stagione dopo stagione. Con la corda si fa prima, ma se ne ricorda.'],
   muro: [ULTIMA, ULTIMA, 'La notte, quando bussano, si può anche rispondere. Più di una volta.'],
   faro: ['Nel faro ci sono carte e oggetti che raccontano una vecchia notte. Leggi tutto prima dell\'alba.', 'Dipende dall\'ultima scelta, all\'alba.', 'Si può arrivare all\'alba anche senza aver capito tutto.'],
+  polvere: ['Dipende da come Odilia decide di correre l\'ultima tappa.', 'Dipende da come Odilia decide di correre l\'ultima tappa.', 'La terza strada c\'è solo per chi, l\'ultima sera, si guarda intorno e parla con chi di solito vince.'],
   correre: ['Dipende da che cosa decide Ilde in riva al lago.', 'Dipende da che cosa decide Ilde in riva al lago.', 'La terza strada c\'è solo per chi, l\'ultimo giorno, ha guardato bene tutto quello che c\'è in paese.'],
   bandiera: ['Dipende da che cosa decide Eleonora all\'alba, davanti al molo.', 'Dipende da che cosa decide Eleonora all\'alba, davanti al molo.', 'La terza strada c\'è solo per chi, l\'ultima sera, ha guardato bene tutto quello che c\'è sul ponte.'],
   oca: ['Dipende da che cosa decide Zelinda nell\'ultima casella.', 'Dipende da che cosa decide Zelinda nell\'ultima casella.', 'La terza risposta c\'è solo per chi, strada facendo, ha parlato con tutti quelli che aspettavano.'],

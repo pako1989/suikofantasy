@@ -195,6 +195,10 @@ A('legno', 'Spade di legno', 'villaggio', { strati: [
   [.05, q => q.cielo([0, '#7ab0d0'], [.6, '#bcdce0'], [1, '#f0e8c0'])],
   [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#7a9a50'); cose(q, [['flagVq', -40, 30, 1], ['flagLVq', 44, 30, 1]]); chi(q, [['bertaVq', 0, 54, 'down0']], { s: 1 }); }],
 ], vivo: [] }, 'Ogni sette anni Valdiqua e Valdilà si fanno la guerra. Tre bandiere, tre giorni, spade di legno.', 'Alle sei si smette, anche se si sta vincendo. Chi vince tiene la chiave del ponte.', 'Le spade le fa Berta, per tutti e due. E chi fa le spade, dice la regola, non gioca.');
+A('polvere', 'Sette giorni di polvere', 'mattina', { strati: [
+  [.05, q => q.cielo([0, '#7ab0d8'], [.6, '#e8d8a8'], [1, '#f0c888'])],
+  [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#c8a068'); cose(q, [['carroGSg', 46, 34, 1], ['carroRSg', -58, 14, 1]]); chi(q, [['odiliaSg', -6, 44, 'side0']], { s: 1 }); }],
+], vivo: [] }, 'La Corsa della Polvere si corre da quarant\'anni. Otto carri, sette giorni, tutta la Marca.', 'Arduino Bellandi ne ha corse diciannove, ed è arrivato diciannove volte penultimo. Stavolta ha una gamba rotta.', 'Guida sua figlia. Le ruote, almeno, le ha fatte lei.');
 A('correre', 'Non correre', 'gelo', { strati: [
   [.05, q => q.cielo([0, '#1c2440'], [.6, '#3a4666'], [1, '#6a7690'])],
   [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#c8d4e4'); cose(q, [['casaK2', -46, 12, 1], ['carroNc', 50, 34, 1]]); chi(q, [['ildeNc', -6, 44, 'side0']], { s: 1 }); }],

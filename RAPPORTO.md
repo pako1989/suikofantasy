@@ -970,3 +970,10 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Nuova prova `test/temi.cjs`. `test/musica.cjs` controlla che melodia, accordi e durata dei file tornino.
 - Limiti: la musica è controllata sugli spartiti e sui file, non a orecchio.
 - Corretto: a volte un nemico che aveva annunciato la resa riprendeva a combattere, se la casella del turno lo curava un po'. L'aveva trovato `test/scontri.cjs`; dopo la correzione sei giri di fila senza errori.
+
+## 0.178.0: «Sette giorni di polvere»
+
+- Storia d'avventura, circa 2600 parole a partita: quattro tappe giocate su sette, tre scontri, tre finali. Prova `polvere`: quattro partite dall'inizio alla fine.
+- Gioco nuovo, la corsa dei carri (`src/corsa.js`): si scelgono i pezzi adatti alla strada, poi si guida. La prova fa correre tutte le combinazioni: con i pezzi giusti si arriva fra i primi, con quelli sbagliati in fondo.
+- Misurati gli scontri alle tre difficoltà, riaperti salvataggi e segnalibri, scene e schermi guardati in foto, in verticale e in orizzontale.
+- Limiti: volti classici provvisori; il ritmo della corsa va sentito su un telefono vero.

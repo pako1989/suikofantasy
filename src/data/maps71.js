@@ -1,0 +1,25 @@
+// Mappe e campi di «Sette giorni di polvere». Hanno tutti un nome che finisce in Sg.
+import { M, MAPS, ARENAS, arena, largo } from './maps.js';
+import '../art/props71.js';
+const via = { chests: [], exits: [], doors: [] }, AL = ['albero', 'albero2', 'albero3'], BR = ['pino', 'pino2', 'autunno'];
+const campo = (name, env, music, wood, seed, f) => ({ name, theme: 'terra', env, music, ...via, build: () => { const m = new M(40, 28, 'T'); m.rect(3, 4, 34, 21, '.').path([[0, 20], [39, 20]], 4, ','); f(m); m.forest(wood, seed, .6); return m.out(); } });
+const PIEDI = (id = {}) => m => { m.blob(20, 12, 9, 5, ':').blob(33, 8, 4, 4, 's'); m.put(['carroGSg', 11, 15.4, id.c || {}], ['muliSg', 15.4, 15.6], ['carroRSg', 28.6, 15], ['carroVSg', 6.8, 9.4, id.v || {}], ['caffeSg', 13, 11, id.f || {}], ['carroZSg', 32.4, 11.4], ['carroNSg', 24, 7.4], ['roccia', 18, 6.4], ['roccia', 35, 22.6], ['falo', 22, 12]); };
+const fonte = (name, env, music, piu) => campo(name, env, music, AL, 7104, m => { m.blob(20, 12, 10, 6, ':'); m.put(['falo', 20, 13, { id: 'fuoco' }], ['carroVSg', 9, 8.4], ['carroGSg', 29.6, 15.6], ['muliSg', 33.8, 15.8], ['carroRSg', 27, 7.6], ['carroZSg', 13, 16.6], ['pozzo', 34, 9], ...piu); });
+const porta = (nome, env, music, ...P) => ({ name: nome, theme: 'terra', env, music, ...via, build: () => { const m = new M(44, 24, '.'); m.rect(0, 0, 44, 3, 'T').rect(0, 21, 44, 3, 'T').rect(0, 10, 44, 7, ',').forest(AL, 7105); return m.put(['casa', 6, 7.6], ['casa2', 13.4, 7.4], ['casa', 31, 7.6], ['casa2', 38, 7.4], ['arcoSg', 24, 9.6, { nofoot: 1 }], ...P).out(); } });
+Object.assign(MAPS, {
+  bottega71Sg: { name: 'La bottega Bellandi', fuori: 'prato', theme: 'interno', env: 'interno', music: 'sera', ...via, build: () => new M(22, 13, '#').rect(1, 3, 20, 9, 'w').put(['ruoteSg', 5, 4.8], ['bancoSg', 11, 5], ['bancoSg', 11, 10.6], ['barile', 18, 5], ['lanterna', 15.4, 4.4]).out() },
+  borgo71Sg: { name: 'Borgo Ruota', theme: 'terra', env: 'mattina', music: 'villaggio', ...via, build: () => { const m = new M(42, 28, 'T'); m.rect(3, 4, 36, 21, '.').path([[0, 19], [41, 19]], 4, ',').path([[12, 11], [12, 19]], 2, ',').path([[30, 11], [30, 19]], 2, ',').blob(21, 13, 7, 3, ':').forest(AL, 7101); return m.put(['casa', 12, 9.4], ['casa2', 30, 9.4], ['casa2', 21, 7.6], ['ruoteSg', 6.4, 11.4, { id: 'ruote' }], ['saccoSg', 19.4, 16.4, { id: 'zavorra' }], ['alboSg', 26, 11.4, { id: 'albo' }], ['carroGSg', 15.4, 16.2, { id: 'carro' }], ['muliSg', 19.8, 18.4], ['carroRSg', 27, 16], ['carroVSg', 6, 16.4], ['carroZSg', 34.6, 15.6], ['arcoSg', 36, 22.6, { nofoot: 1 }], ['caffeSg', 9.8, 14.6], ['fieno', 35.6, 8.4]).out(); } },
+  acquatortaSg: campo('Acquatorta', 'piovaP', 'sera', AL, 7102, m => { m.rect(3, 4, 8, 7, '~').rect(29, 4, 8, 7, '~').rect(5, 23, 12, 2, '~').blob(20, 12, 8, 5, ':'); m.put(['casa', 20, 8], ['paneSg', 26, 11, { id: 'pane' }], ['bilanciaSg', 14.6, 11, { id: 'bilancia' }], ['stoppieSg', 25, 23.8, { id: 'fosso' }], ['stoppieSg', 28.2, 23.8], ['stoppieSg', 31.4, 23.8], ['carroGSg', 8.6, 16, { id: 'carro' }], ['muliSg', 12.8, 16.2], ['carroRSg', 30, 15.4], ['carroVSg', 34, 18], ['carroZSg', 20.4, 16.6], ['lanterna', 23.4, 7.6]); }),
+  piediSg: campo('Sotto la Sella dei Corvi', 'tramonto', 'sera', BR, 7103, m => { PIEDI({ c: { id: 'carro' }, v: { id: 'otto' } })(m); m.put(['corviSg', 20, 23.4, { id: 'corvi' }], ['divietoSg', 30, 18, { id: 'divieto' }]); }),
+  notte71Sg: campo('Acquatorta, di notte', 'notte', 'sera', AL, 7102, m => { m.rect(3, 4, 8, 7, '~').rect(29, 4, 8, 7, '~').blob(20, 12, 8, 5, ':'); m.put(['casa', 20, 8], ['carroGSg', 17, 14.6], ['muliSg', 27.4, 16.4], ['falo', 23.6, 13.4], ['carroRSg', 31, 15]); }),
+  fontaseccaSg: fonte('Fontasecca', 'notte', 'sera', [['regolaSg', 23, 7.6, { id: 'regola' }], ['saccoASg', 26.4, 17.4, { id: 'sacco' }], ['letteraSg', 32, 18, { id: 'lettera' }], ['stivaleSg', 16, 9.4, { id: 'stivali' }]]),
+  alba71Sg: fonte('Fontasecca, alle sei meno dieci', 'alba', 'mattina', [['regolaSg', 23, 7.6]]),
+  sella71Sg: { name: 'La Sella dei Corvi', theme: 'terra', env: 'grigio', music: 'varco', ...via, build: () => { const m = new M(36, 24, 'T'); m.rect(3, 5, 30, 15, '.').path([[3, 14], [33, 11]], 5, ',').blob(26, 8, 5, 3, 's').forest(BR, 7106); return m.put(['roccia', 8, 7], ['roccia', 27, 18.4], ['carroVSg', 20, 9.4], ['saccoSg', 23.4, 13.6], ['corviSg', 13, 18]).out(); } },
+  traguardoSg: porta('Portachiara', 'tramonto', 'festa', ['carroGSg', 28.4, 11.4], ['muliSg', 32.4, 11.6]),
+  finita71Sg: porta('Portachiara, al tramonto', 'tramonto', 'sera', ['carroGSg', 28.4, 11.4], ['muliSg', 32.4, 11.6]),
+  insiemeSg: porta('Portachiara', 'giorno', 'festa', ['carroGSg', 18.6, 11], ['carroRSg', 18, 13.4], ['carroVSg', 18.8, 15.8], ['carroZSg', 13.4, 12.2], ['carroNSg', 13, 14.8]),
+});
+Object.assign(ARENAS, {
+  campo71Sg: arena('terra', 'notte', '.', m => m.put(['carroGSg', 5, 3.8], ['carroNSg', 12, 3.8]), AL),
+  sella71Sg: largo(11, 'terra', 'grigio', '.', m => m.put(['carroVSg', 12, 3.8], ['roccia', 4, 3.9]), BR),
+});
