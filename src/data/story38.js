@@ -1,5 +1,5 @@
 // L'ultimo giro di luce: dialoghi, indizi e finali. ATTENZIONE: contiene tutta la trama di questa storia.
-// Una notte sola, dal tramonto all'alba. Le navi si guidano con lanterna.js: chi si incaglia si salva, e sale in cucina bagnato.
+// Una notte sola, dal tramonto all'alba, con due soste in cucina. Le navi si guidano con lanterna.js: chi si incaglia si salva, e sale in cucina bagnato.
 // S.flags.naviFa: chi è passato ('salve') e chi no ('arenate'). S.flags.indFa: gli indizi letti. S.flags.saFa: Elvira ha capito chi risponde.
 import { S } from '../state.js';
 import { D } from './story.js';
@@ -170,7 +170,7 @@ export async function primaOra(C) {
     elviraFa n| Due navi, nove persone, una bolletta. Non è poco. È che quando va bene non si vede.
     | Ulderico scrive qualcosa sul foglio. Poi lo cancella.`);
 }
-// Chi è in cucina fra la prima e la seconda ora
+// Chi è in cucina fra una salita alla lampada e l'altra
 export const PARLA38 = {
   primoFa: C => D(C, `primoFa n| Dica a mio fratello che la zuppa scotta.
     secFa n| Dica a mio fratello che lo so.
@@ -185,6 +185,14 @@ export const PARLA38 = {
   uldFa: C => D(C, `uldFa n| Io porto fogli. Nella vita ho chiuso due mulini, un ponte e una scuola di flauto. La gente mi guarda e aspetta che me ne vada.
     elviraFa n| E lei?
     uldFa t| Me ne vado. È compreso nella procedura.`),
+  bettaFa: C => D(C, `bettaFa n| Quanto manca all'alba?
+    elviraFa n| Meno di quanto sembra. Lui dove aspetta?
+    bettaFa f| Sul molo dell'altra riva. Con le scarpe strette.`),
+  tullioFa: C => D(C, `nicoFa n| Perché si chiama Contessa?
+    tullioFa n| L'ho vinta a carte a una contessa. Mi sembrava giusto che le restasse qualcosa.`),
+  signFa: C => D(C, `signFa n| Una candela non ce l'avete, vero? Per il compleanno.
+    elviraFa n| Al piano di sopra c'è la più grande della costa.
+    signFa f| L'ho vista. È per questo che sono venuto.`),
 };
 // ---------------------------------------------------------------- La nebbia e i tre lampi
 export async function nebbia(C) {
@@ -246,6 +254,7 @@ async function capisce(C) {
 }
 // ---------------------------------------------------------------- Il falso fuoco
 export async function fuoco(C) {
+  await palco(C, 'lampada'); C.music('malanotte'); await C.fade(0, 700);
   await D(C, `@wait 500 ; sfx fire
     nicoFa n| Un'altra luce. Ma questa è rossa.
     elviraFa d| È sulla Punta Storta. Dove non c'è niente, tranne gli scogli.

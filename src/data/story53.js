@@ -59,7 +59,7 @@ export const STRISCE53 = {
     | Accanto alla fessura, per terra, un pezzetto di spago. Azzurro.
     brando n| Ci risiamo.`],
 };
-export const meta = () => atto() === 1 ? (dati() < 3 ? `Porta il pane a chi l'ha ordinato\nConsegne: ${dati()} su 3` : 'Torna allo sportello: di là c\'è qualcuno') : trovati() < 5 ? `Cerca le strisce tagliate, in giro per il paese\nPosti trovati: ${trovati()} su 5` : 'Porta le strisce a Gemma, all\'ufficio postale';
+export const meta = () => atto() === 1 ? (dati() < 3 ? `Porta il pane a chi l'ha ordinato\nConsegne: ${dati()} su 3` : 'Torna allo sportello: di là c\'è qualcuno') : atto() === 2 ? 'La grata è una porta. Entra nel muro' : F('forbDl') ? 'Ne resta una, la più vecchia. Parla con Gemma' : trovati() < 5 ? `Cerca le strisce tagliate, in giro per il paese\nPosti trovati: ${trovati()} su 5` : 'Porta le strisce a Gemma, all\'ufficio postale';
 
 // ================================================================ 1. Undici parole
 export async function inizio(C) {
@@ -374,7 +374,7 @@ export async function rispondere(C) {
 // Undici parole: di più si pagava
 export const riga = 'Ti ho visto uscire. Allora si poteva. Sono uscito anch\'io. Grazie.';
 // ================================================================ 3. In mezzo
-export async function finale(C) {
+export async function grata(C) {
   await C.card('Di qua', 'Un minuto dopo', 2600); await palco(C, 'pane'); C.music('ninna'); await C.fade(0, 900); await D(C, `| Selene rientra. Brando è ancora per terra.
     selene n| È un pane.
     brando n| Me l'ha dato uno. Non ha voluto niente.
@@ -402,7 +402,10 @@ export async function finale(C) {
     selene n| È spesso un metro. Nessuno costruisce un muro spesso un metro, se non deve metterci dentro qualcosa.
     @wait 700
     selene c| Io so che cosa c'è, lì dentro. L'ho firmata.`);
-  await C.fade(1, 700); await palco(C, 'mezzo'); C.music('miniera'); await C.fade(0, 1000); await D(C, `| La grata era una porta. Dietro c'è una stanza lunga e stretta. Ci si sta di profilo. In fondo c'è un'altra grata, uguale, e da lì entra il sole di pomeriggio.
+  S.flags.attoDl = 2; C.obj(meta());
+}
+export async function finale(C) {
+  await palco(C, 'mezzo'); C.music('miniera'); await C.fade(0, 1000); await D(C, `| La grata era una porta. Dietro c'è una stanza lunga e stretta. Ci si sta di profilo. In fondo c'è un'altra grata, uguale, e da lì entra il sole di pomeriggio.
     @cam 9 5 1500
     | In mezzo, imbullonata al pavimento, c'è una macchina. Ha una bocca per le parole di qua, una per quelle di là, e due lame al posto della lingua.
     | Sulla targa: «Censora, modello 4. Ascolta, pesa, toglie. Approvato: S. Vohl».

@@ -74,16 +74,17 @@ const GIORNI = { casa: 'Ponteluce, la casa vicino al mulino', debito: 'Portovent
 const avanti = () => { S.flags.tappa = (S.flags.tappa || 0) + 1; };
 const obiettivo = C => { const [g, k] = tappa(); C.obj(k === 'sera' ? `Mancano ${g} giorni. Guarda il calendario e scegli con chi passare la sera` : k === 'zero' ? 'Manca un giorno. Quando sei pronta, guarda il calendario' : `Mancano ${g} giorni. Guarda il calendario quando sei pronta a partire`); };
 async function calendario(C) {
+  if (F('vigilia6')) { if (await C.choose('Manca una notte. Poi il ponte, fino al tramonto. Da qui non si torna indietro.', ['È ora', 'Non ancora'])) return; return scena(async Q => { avanti(); await R.zero(Q); })(C); }
   const [g, k] = tappa(), n = S.flags.tappa || 0;
   if (k === 'sera') {
     const L = Object.entries(VISITE).filter(([id, v]) => v[1] <= n && !S.flags.viste?.[id]); const r = await C.choose(`Mancano ${g} giorni. Una sera libera. Con chi la passi?`, [...L.map(([, v]) => v[0]), 'Non ancora']); if (!L[r]) return;
     return scena(async Q => { await R.visita(Q, L[r][0]); avanti(); obiettivo(Q); }, AL_FORTE)(C);
   }
-  if (await C.choose(`Mancano ${g} ${g === 1 ? 'giorno' : 'giorni'}. ${GIORNI[k]}.${k === 'zero' ? ' Da qui non si torna indietro.' : ''}`, [k === 'zero' ? 'È ora' : 'Si parte', 'Non ancora'])) return;
+  if (await C.choose(`Mancano ${g} ${g === 1 ? 'giorno' : 'giorni'}. ${GIORNI[k]}.`, [k === 'zero' ? 'Si fa il punto' : 'Si parte', 'Non ancora'])) return;
   if (k === 'casa') return scena(async Q => { await R.casa(Q); avanti(); obiettivo(Q); }, AL_FORTE)(C);
   if (k === 'debito') return scena(R.debito)(C);
   if (k === 'valico') return scena(R.salita)(C);
-  return scena(async Q => { await R.vigiliaI(Q); avanti(); await R.zero(Q); })(C);
+  return scena(async Q => { await R.vigiliaI(Q); set('vigilia6'); Q.obj('È l\'ultima notte. Quando sei pronta, guarda il calendario'); }, AL_FORTE)(C);
 }
 
 // ---------------------------------------------------------------- Mappe: abitanti, oggetti, inneschi
@@ -94,6 +95,10 @@ const GENTE = {
     if (!F('ballo')) { N('aren', 27, 18.2, 'right', null, { solid: 0 }); N('ione', 27.8, 18.2, 'left', null, { solid: 0 }); } else { N('aren', 28, 18.8, 'right', talk(`aren n| Capitana! La sua treccia... no, niente. Le sta bene.\nione f| Uno, due, tre. Conta, non parlare.\naren g| Capitana, mi salvi.\nilaria f| No, esploratore. Conti.`)); N('ione', 29, 18.8, 'left', talk('ione f| Ha pestato solo un piede, stavolta. Il mio. Però solo uno.')); }
   },
   forteI(N) {
+    if (F('vigilia6')) {
+      N('soldato', 15, 25, 'right', turns('darioV', `soldato n| Petra ha detto che domani mi sta accanto. L'ha detto come se fosse un rimprovero.\nilaria f| Lo è. Le stia dietro.`)); N('soldatessa', 20, 25, 'left', turns('petraV', `soldatessa n| Capitana, com'è, domani?\nilaria n| Lungo.\nsoldatessa n| Va bene. Mi porto un panino.`));
+      N('cuoco', 8.5, 19.6, 'down', async C => { await turns('ferrandoV', `cuoco n| Ho fatto la minestra per sessanta. Siamo in trenta. Domani sera avranno fame per due.\nilaria t| Domani sera. Sì.`)(C); await C.shop('bivio'); }, { verb: 'Provviste' }); N('fabbro', 25.6, 11.4, 'down', turns('minaV', `fabbro n| Stanotte ho lasciato la fucina accesa. Chi non dorme viene qui, si scalda le mani e fa finta di avere una spada da aggiustare.\nfabbro n| Ne ho già aggiustate undici. Erano tutte a posto.`)); return;
+    }
     N('soldato', 15, 25, 'right', turns('darioI', `soldato n| Alt! Parola d'ordine.\nilaria n| L'ho scelta io, Dario.\nsoldato n| ...Risposta esatta.`, `soldato n| La divisa rossa teneva caldo, però. Non lo dica a Holt.`)); N('soldatessa', 20, 25, 'left', turns('petraI', `soldatessa n| Dicono che lei sappia già tutto quello che succederà.\nilaria n| Dicono male.\nsoldatessa n| Peccato. Volevo sapere del rancio.`, `soldatessa f| Dario mi ha chiesto di ballare, alla festa. Gli ho detto di no due volte. La terza no.`));
     N('cuoco', 8.5, 19.6, 'down', async C => { await turns('ferrandoI', `cuoco n| Due piatti anche stasera, capitana?\nilaria n| ...Vediamo.\ncuoco s| «Vediamo»? Mi devo sedere.`, `cuoco n| Il sergente entra di notte a mettere croste nella pentola. Crede che non lo sappia.`)(C); await C.shop('bivio'); }, { verb: 'Provviste' });
     N('fabbro', 25.6, 11.4, 'down', turns('minaI', `fabbro n| Ho ferrato venti cavalli. Con gli zoccoli scoperti, stavolta. Gente meno strana, i soldati.`, `fabbro n| Quella sua spada. L'ha affilata qualcuno che le voleva bene.\nilaria n| L'ho affilata io.\nfabbro n| Ah. Allora qualcuno le ha insegnato.`));

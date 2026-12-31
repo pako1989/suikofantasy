@@ -250,7 +250,7 @@ export async function offerta(C) {
     osvaldo t| Il ragazzo della finale. L'anno della grandine.
     osvaldo t| Ero io. Mio fratello stava male, il medico costava ottocento corone. Il Conte ne offrì mille. Inciampai. Sono stato bravissimo anche in quello: nessuno se n'è mai accorto.
     @wait 600
-    osvaldo t| Mio fratello guarì. Non mi ha più parlato: lo aveva capito. Da allora torno ogni anno e perdo subito. Pensavo di farmi del male da solo. Invece c'era una casa, e una bambina che doveva ancora nascere.
+    osvaldo t| Mio fratello guarì. Non mi ha più parlato: lo aveva capito. Poi, undici anni fa, ho cominciato a tornare e a perdere subito. Pensavo di farmi del male da solo. Invece c'era una casa, e una bambina che doveva ancora nascere.
     | Bruna lo guarda. Le tremano le mani. Prende la pietra dalla cintura, si siede, e comincia a passarla sulla punta della lancia di lui. Avanti, indietro.
     bruna t| Sono arrabbiatissima.
     osvaldo t| Sì.
@@ -404,7 +404,7 @@ dodo n| Cinquantuno. Le conto quando ho paura. Le conto quando sono felice. Le c
 bruna n| E se ne manca una?
 dodo t| Non mi è mai mancata. Cioè, una volta. Era dietro di me.` },
   { id: 'jGiacca', storia: 'torneo', t: 'La giacca', who: ['osvaldo'], bond: 'filoJ', if: () => F('quarti'), txt: `bruna n| Perché non la butta, quella giacca?
-osvaldo n| È l'unica cosa che mi va stretta e che posso dire perché.
+osvaldo n| È l'unica cosa che mi sta stretta e di cui so il perché.
 bruna n| Le sposto i bottoni, se vuole.
 osvaldo t| No. No, lascia. Magari dimagrisco io.` },
   { id: 'jDavanti', storia: 'torneo', t: 'Chi sta davanti', who: ['osvaldo', 'dodo'], bond: 'muroJ', if: () => F('offertaJ'), txt: `osvaldo n| Domani, se ti metti davanti, tieni le ginocchia piegate.

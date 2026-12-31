@@ -89,7 +89,11 @@ const GENTE = {
     N('mercante', 37, 13.4, 'left', turns('tMerc', `mercante n| Castagne! Le ultime della linea! ...Lo dico tutti gli anni, ma stavolta è vero, e non le compra nessuno.`, `mercante n| Un sacchetto per Berta. Glielo dica che è da parte di nessuno.`));
   },
   trenoT(N) {
-    if (F('fuga') || F('chiave')) { if (F('fuga')) { N('aurelio', 71.6, 5.8, 'left', talk(`aurelio n| Io sorveglio la stufa. Dà meno ordini della gamba.`), S1); N('pace', 69.6, 5.8, 'left', talk(`pace n| Vada, vada. Il Generale tiene la posizione.`), S1); N('tino', 64.9, 5.4, 'down', talk(`tino n| Il dottore mi aveva dato una mentina. Gliela posso ridare?`)); N('zoppi', 63.6, 5.6, 'down', talk(`zoppi n| Per la Talpa a bordo ci vuole il modulo undici. Lui non l'ha compilato. Glielo dica.`)); } return; }
+    if (F('fuga') || F('chiave')) { if (F('fuga')) { N('aurelio', 71.6, 5.8, 'left', talk(`aurelio n| Io sorveglio la stufa. Dà meno ordini della gamba.`), S1); N('pace', 69.6, 5.8, 'left', talk(`pace n| Vada, vada. Il Generale tiene la posizione.`), S1); N('tino', 64.9, 5.4, 'down', talk(`tino n| Il dottore mi aveva dato una mentina. Gliela posso ridare?`)); N('zoppi', 63.6, 5.6, 'down', talk(`zoppi n| Per la Talpa a bordo ci vuole il modulo undici. Lui non l'ha compilato. Glielo dica.`)); } else if (F('casello')) {
+      N('aurelio', 71.6, 5.8, 'left', async C => { if (await C.choose('Aurelio si calca il berretto. «Ci sono tutti, Rossetti. Quando vuole.»', ['«Signori, un momento di attenzione.»', 'Non ancora'])) return; return scena(R.domande, [T3, 66, 7, 'left'])(C); }, S1);
+      N('tino', 73, 6.4, 'left', turns('tTino9', `tino n| Gliel'ho custodita bene, la chiave?\naurelio n| Benissimo. Fin troppo.`, `tino n| Non mi mandate a letto, vero? Io servo.`)); N('berta', 74.6, 7.8, 'left', turns('tBerta9', `berta n| Il fuoco tiene. Poco, ma tiene.\nemma n| E lei?\nberta n| Anche.`)); N('pace', 66, 5.8, 'right', turns('tPace9', `pace n| Ha la faccia di una che ha finito di fare i conti, cara. Il Generale la riconosce subito, quella faccia.`), S1);
+      N('zoppi', 64.4, 5.6, 'down', turns('tZoppi9', `zoppi n| Un capotreno che abbandona il treno. Ci vorrebbe un verbale.\nemma n| È andato a guardare una lampada.\nzoppi n| Allora ci vuole un verbale di ringraziamento. Non so se esiste il modulo.`)); N('agataT', 72, 8.2, 'left', turns('tAgata9', `agataT n| Isabò è uscita con la neve e io no. Le ho tenuto caldo il posto. Ci ho messo la tazza.`)); N('corradi', 62.6, 6.6, 'right', turns('tCorradi9', `corradi f| Il signor Aurelio, che sollievo. Allora possiamo ripartire.\nemma n| Fra poco.\ncorradi n| Fra poco. Certo.\n| Guarda fuori dal finestrino, dalla parte del ponte.`));
+    } return; }
     if (!F('fermo8')) {
       N('pace', 66.4, 5.6, 'down', biglietto('pace', talk(`pace n| Il Generale ha detto che lei farà strada. Anzi, binario.`)), S1); N('duilio', 62, 5.6, 'down', biglietto('duilio', talk(`duilio n| Quanto manca?\nemma n| Non siamo ancora partiti.\nduilio n| Ah. Meglio.`)), S1); N('corradi', 74, 7.6, 'left', biglietto('corradi', talk(`corradi f| Si parte in orario, spero. Io sono un uomo puntuale.`)));
       N('zoppi', 47, 6, 'down', biglietto('zoppi', talk(`zoppi n| Il lampadario oscilla di due gradi. A treno fermo.`))); N('isabo', 26.6, 6, 'down', biglietto('isabo', talk(`isabo n| La contessa gradirebbe un tè. Anche la cameriera.`))); N('agataT', 24, 5.8, 'down', biglietto('isabo', talk(`agataT n| Questi vestiti pizzicano! ...Dice la contessa. Dei miei.`)), S1);
@@ -137,7 +141,7 @@ STORY.dress = (m, W) => { if (!qui()) return una.dress(m, W); R.nomi(); VESTE[m]
 STORY.shop = async (act, C) => {
   if (!qui()) return una.shop(act, C);
   if (act === 'sali') { await C.fade(1, 260); C.sfx('door'); C.goto(T3, 61, 7, 'right'); C.save(); return C.fade(0, 300); }
-  if (act === 'casello') return scena(R.casello, [T3, 66, 7, 'left'])(C);
+  if (act === 'casello') return scena(R.casello, IN_TERZA)(C);
 };
 Object.assign(CARTELLI, {
   stazioneT: [`| «Valfredda. Partenze: una. Arrivi: si vedrà.» Sotto, una striscia di carta incollata: «Da domani: nessuna.» La colla è ancora fresca.`],

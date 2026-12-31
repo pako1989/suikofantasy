@@ -44,7 +44,7 @@ const ARRIVO = { postaPo: [8, 9], mulinoPo: [8, 9], segheriaPo: [10, 9.6], baita
 const scena = (run, torna = 1) => async C => {
   let tema = null; const Z = Object.assign(Object.create(C), { music: n => { tema = n; C.music(n); }, battle: async (k, o) => { const r = await C.battle(k, o); if (tema) C.music(tema); return r; } });
   C.scene(); muto = true; try { await run(Z); } finally { muto = false; } if (S.flags.finita || !torna) return;
-  const k = R.giro().qui; C.scene(); await C.fade(1, 450); C.goto(k, ...ARRIVO[k], 'up'); C.obj(R.metaPo()); C.save(); C.end(); await C.fade(0, 500);
+  const k = R.giro().qui; C.scene(); await C.fade(1, 450); if (F('ultimaPo')) C.goto(C0, 17, 15.4, 'up'); else if (F('colpoGiuPo')) C.goto('galleriaPo', 20.8, 10, 'right'); else C.goto(k, ...ARRIVO[k], 'up'); C.obj(R.metaPo()); C.save(); C.end(); await C.fade(0, 500);
 };
 // Dalla carta alla tappa. Una giornata può finire in un posto diverso da quello scelto
 const viaggia = async C => {
@@ -62,10 +62,18 @@ const GENTE = {
   rifugioPo(N) { N('clotildePo', 8.4, 7.4, 'down', chi('rifugioPo', 'clotildePo')); },
   osservaPo(N) { N('ofeliaPo', 9.6, 6.6, 'down', chi('osservaPo', 'ofeliaPo')); },
   eremoPo(N) { N('amerigoPo', 8, 6.8, 'down', chi('eremoPo', 'amerigoPo')); },
+  cornoPo(N) {
+    if (!F('ultimaPo')) return;
+    N('saturninaPo', 20, 13.4, 'left', turns('poSat', `saturninaPo n| D'inverno ci raccontiamo sempre le stesse storie. A febbraio le abbiamo finite. A marzo le raccontiamo al contrario.`, `saturninaPo n| La campana è lì. Tirate piano, che la corda è di quell'epoca.`));
+    N('cornoPo1', 12.6, 13.4, 'right', turns('poCo1', `| Una donna con la pala. Guarda la borsa della posta, e non chiede niente.\nlidiaPo n| Ce n'è una anche per lei. È per tutti.\n| Si toglie i guanti. Con i guanti, dice, non si ricevono lettere.`));
+    N('cornoPo3', 22.6, 14, 'left', turns('poCo3', `| Un uomo tocca la giacca di Fermino, poi quella di Lidia. Vuole essere sicuro.\nferminoPo n| Siamo veri.\n| L'uomo dice che è quello che direbbe un fantasma.`));
+  },
   pontePo(N) { if (R.giro().visti.pontePo && !S.roster.smilzaPo) N('smilzaPo', 14.4, 13, 'left', turns('poSmi', `smilzaPo n| Il ponte adesso ha tutte le assi. Mi rovinate il mercato.`, `smilzaPo n| Se vedete mia madre, a Cornovento, dite che... No. Niente. Dite che il ponte regge.`)); },
 };
 const VESTE = (m, st, act) => {
-  if (muto) return; for (const k in COSE25) { const p = st.prop(k); if (p) act(p, 'Guarda', C => D(C, typeof COSE25[k] === 'function' ? COSE25[k]() : COSE25[k])); }
+  if (muto) return; if (m === C0) { if (F('ultimaPo')) act(st.prop('campanaPo'), 'Suona', scena(R.perTutti)); return; }
+  if (m === 'galleriaPo') { for (const [k, p] of [['murettoPo', st.prop('murettoPo')], ['franaPo', st.prop('franaPo')], ['cappottoPo', st.props.find(q => q.k === 'cassa')]]) act(p, 'Guarda', C => D(C, R.GALLERIA[k])); act(st.addProp('lanterna', 23, 9.6, { id: 'lampadaPo', nofoot: 1 }), 'Raccogli', scena(R.lettera)); return; }
+  for (const k in COSE25) { const p = st.prop(k); if (p) act(p, 'Guarda', C => D(C, typeof COSE25[k] === 'function' ? COSE25[k]() : COSE25[k])); }
   if (m === 'segheriaPo' && F('data_segheriaPo')) st.props = st.props.filter(p => p.k !== 'tramezzoPo' || p.o.id === 'tramezzoPo');
   act(st.prop('dormiPo'), 'Dormi', riposa); act(st.prop('nidoPo'), 'Guarda', R.nido); if (m === U) act(st.prop('bancoPo'), 'Riposa', riposa);
 };

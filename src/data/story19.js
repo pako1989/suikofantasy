@@ -412,12 +412,11 @@ export async function stecca(C) {
     nives f| È un po' storto. Tiene.
     @sfx bell
     @emote brando !
-    | Fuori suona una campanella. Piccola, d'ottone. Quella che si suona al banco di un ufficio quando non c'è nessuno.`); set('steccata');
-  await pesata(C);
+    | Fuori suona una campanella. Piccola, d'ottone. Quella che si suona al banco di un ufficio quando non c'è nessuno.`); set('steccata'); C.obj('Fuori suona una campanella. Quando siete pronti, uscite sul molo');
 }
 
 // ================================================================ 7. La Pesatrice
-async function pesata(C) {
+export async function pesata(C) {
   await C.fade(1, 700); await palco(C, 'pesata'); C.music('varco'); await C.fade(0, 1000);
   await D(C, `| In mezzo al molo c'è un tavolino. Sul tavolino una bilancia. Dietro, una signora in grigio, con i capelli color ottone, che non fa ombra.
     pesatriceX n| Buonasera. Vi rubo poco tempo. Un minuto, l'ho già preso.

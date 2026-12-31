@@ -568,8 +568,11 @@ async function caveau(C) {
     | Solo i cartellini.
     zaira s| ...È vuoto.
     @cam 11.6 7 1200 ; wait 600
-    | No. In fondo, in mezzo alla sala, c'è una cassa. Verde, con le fasce d'oro.
-    zaira n| Quella l'ho già vista. Con sopra un vassoio di biscotti.
+    | No. In fondo, in mezzo alla sala, c'è una cassa. Verde, con le fasce d'oro.`); set('cavoAp'); C.obj('Il caveau è vuoto. In fondo c\'è una cassa verde: guardala da vicino');
+}
+export async function cassa(C) {
+  await palco(C, 'caveau'); C.music('brina'); await C.fade(0, 500);
+  await D(C, `zaira n| Quella l'ho già vista. Con sopra un vassoio di biscotti.
     | Prende un cartellino. «N. 1107. Pala da forno. Venduta.» La data è di tre mesi fa. Il sette ha un taglietto in mezzo.
     @arriva fermo 11.6 14.4 up ; walk fermo 11.6 12.8 60 ; emote zaira ! ; face zaira down
     @music lama

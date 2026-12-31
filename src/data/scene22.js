@@ -49,6 +49,7 @@ const entra = async (C, k) => {
   muto = false; C.goto(map, x, y, d); C.scene(); C.post('wave', 0); await C.fade(0, 900); await run(C); C.save();
 };
 const giudice = async C => {
+  if (detta('Z')) return await C.choose('Fare la richiesta al giudice?', ['Sì', 'Non ancora']) ? undefined : R.finale(C);
   if (detta('B') && detta('N')) { await D(C, `giudiceX n| Restano le parti. Il ricorrente non è obbligato.\narenZ n| Lo so.`); if (await C.choose('Si ascolta il ricorrente? Non si potrà tornare indietro.', ['Sì', 'Non ancora'])) return; return entra(C, 'Z'); }
   const O = ['B', 'N'].filter(k => !detta(k)), i = await C.choose('«Chi chiamo?»', [...O.map(k => ({ B: 'Brando, l\'oste', N: 'Nives, il medico' }[k])), 'Non ancora']); if (i >= O.length) return D(C, `giudiceX n| Il fiume può stare in piedi ancora un po'. Io pure.`);
   await D(C, { B: `giudiceX n| L'oste.\nbrando t| Presente. Purtroppo.`, N: `giudiceX n| Il medico.\nnives n| Facciamo in fretta. Alle cinque ho una visita.\ngiudiceX n| Alle cinque di quando?\nnives t| ...Di marzo.` }[O[i]]); return entra(C, O[i]);
@@ -66,7 +67,9 @@ const una = { npcs: STORY.npcs, dress: STORY.dress, noFoes: STORY.noFoes, shop: 
 const GENTE = {
   lettoUd(N) {
     N('giudiceX', 24, 9.6, 'down', scena(giudice));
-    N('arenZ', 28.6, 11.4, 'left', turns('uZ' + (detta('B') ? 1 : 0) + (detta('N') ? 1 : 0), ...(detta('N') ? [`arenZ n| Quel dente. Norina. Che dente era?
+    N('arenZ', 28.6, 11.4, 'left', turns('uZ' + (detta('Z') ? 2 : 0) + (detta('B') ? 1 : 0) + (detta('N') ? 1 : 0), ...(detta('Z') ? [`arenZ n| È stretta giusta.
+      nives n| È il mio mestiere.
+      arenZ t| Lo so. Me lo ricordavo, e non sapevo di chi.`, `arenZ t| Quattro posti, ho chiesto. Adesso vi vedo in faccia tutti, e non so più come si fa a chiederlo.`] : detta('N') ? [`arenZ n| Quel dente. Norina. Che dente era?
       nives n| Uno davanti. Di sopra.
       arenZ t| ...Adesso fischierà, quando dice la esse.
       nives f| Moltissimo.`, `arenZ n| Voi continuate a rispondermi con delle persone. Io ho un numero solo.`] : detta('B') ? [`arenZ n| Quella minestra. Aveva un odore buono, da fuori.
@@ -89,7 +92,7 @@ const GENTE = {
       gemelloX n| La bussola punta giù.
       vecchiaX n| Giù dove, tesoro?
       gemelloX n| *Giù*.`, `vecchiaX n| Settant'anni a fare lo stesso guanto. A quel ragazzo coi capelli bianchi vorrei dire che poi passa. Però ci vuole l'altro guanto.`)); N('gemelloX', 15.8, 10.8, 'left', turns('uTito', `gemelloX n| Punta giù, verso il pilone. Non ha mai puntato giù.`));
-    if (V()) { N('ione', 26.2, 13.8, 'up', turns('uIone', `ione n| L'acqua, in piedi, fa una nota sola. Bassa. E sotto ce n'è un'altra, più piccola. Come qualcuno che canta contando.
+    if (V()) { N('ione', 26.2, 13.8, 'up', detta('Z') ? turns('uIone2', `ione t| Lui di me si ricordava. Io di lui no. Non so se si chiede scusa, per una cosa così.`) : turns('uIone', `ione n| L'acqua, in piedi, fa una nota sola. Bassa. E sotto ce n'è un'altra, più piccola. Come qualcuno che canta contando.
       aren n| Da dove viene?
       ione n| Da sotto. Ma smette, se la ascolti.`, ...inPiu(), `ione n| Quel signore non mi guarda mai. Però si sposta, se ho il sole in faccia.`)); N('latta', 21.6, 14.4, 'up', turns('uLatta', `latta n| TRE AREN. NESSUNO DEI TRE HA FATTO COLAZIONE.\naren n| Come lo sai?\nlatta n| ESPERIENZA.`)); N('teo', 22.8, 15, 'up', turns('uTeo', `teo n| Quell'abaco, là dietro, funziona senza pietre e senza carica. Va avanti perché nessuno gli ha detto di smettere. Mi fa paura.`)); }
     else N('teo', 22.4, 14.6, 'up', turns('uTeoS', `teo n| Sono sceso solo per vedere il meccanismo. Latta è rimasto alla finestra. L'ho girato di qua, così segue.`, `teo n| Quell'abaco va senza pietre. Allora anche... No. Niente. Ogni tanto ci ricasco.`));
