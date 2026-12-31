@@ -1,0 +1,19 @@
+// Non correre: gli aspetti. Tutti hanno un nome che finisce in Nc.
+import { LOOKS } from './looks.js';
+const muso = (p, o, c) => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="300" height="350" viewBox="0 0 120 140"><rect width="120" height="140" fill="#1c2436"/><path d="M8 140Q10 84 44 66L84 72Q104 96 108 140Z" fill="${p}"/><path d="M44 60Q18 44 14 8M26 36 6 30M20 24 34 6M70 56Q88 40 104 6M86 38 110 34M95 24 82 4" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round"/><path d="M36 62Q38 44 60 44T88 64L98 96Q100 112 84 112L70 108Q42 100 36 62Z" fill="${p}"/><ellipse cx="92" cy="102" rx="7" ry="5" fill="#0e0c10"/><circle cx="66" cy="70" r="5" fill="${o}"/><path d="M58 62 76 66" stroke="#141014" stroke-width="3"/><path d="M30 92 24 116M44 104 40 128M58 110 56 134" stroke="#141014" stroke-width="3" opacity=".5"/></svg>`);
+const vero = muso('#4a4038', '#e8f2ff', '#d8cfb8'), finto = muso('#2e2a2e', '#f0d060', '#8a6a44');
+Object.assign(LOOKS, {
+  ildeNc: { skin: '#dcae8c', hair: '#6a4a36', style: 'bun', glasses: 1, eye: '#5a7a6a', coat: '#4a5a4e', trim: '#c8a86a', scarf: '#b8683a', pants: '#3e3a40', boots: '#3a2a22', gloves: '#6a4a36', fem: 1, wide: .95, weapon: 'lancia' },
+  carmineNc: { skin: '#b87e58', hair: '#7a3a24', style: 'short', beard: '#7a3a24', eye: '#4a5a4a', coat: '#7a3430', trim: '#2e2a2e', scarf: '#d8c8a4', pants: '#4a4238', boots: '#2a221e', gloves: '#5a4a3a', wide: 1.24, tall: 1.08, weapon: 'martello' },
+  delmoNc: { skin: '#d8a482', hair: '#c8c2b8', style: 'bald', baffi: '#c8c2b8', eye: '#5a6a8a', coat: '#6a5a44', apron: '#a88a5e', trim: '#d8c090', scarf: '#4a6a7a', pants: '#4a4440', boots: '#2e2620', old: 1, wide: 1.04, tall: 1.04, weapon: 'bastone' },
+  aldinaNc: { skin: '#cf9c7a', hair: '#e8e4dc', style: 'braid', eye: '#7a8a9a', coat: '#4e4460', trim: '#a8a0c0', scarf: '#c8c0b0', pants: '#3a3444', boots: '#2a2430', fem: 1, old: 1, wide: .92, tall: .92, weapon: 'libro' },
+  osvaldaNc: { skin: '#e0ac8a', hair: '#8a5a3a', style: 'bun', eye: '#6a5a3a', coat: '#8a5a4a', apron: '#e8e0cc', trim: '#e8e0cc', scarf: '#5a6a4a', pants: '#4a3e3a', boots: '#2e2622', fem: 1, wide: 1.16, weapon: 'bastone' },
+  ginestraNc: { skin: '#e4b492', hair: '#c88a3a', style: 'braid', eye: '#5a8a5a', coat: '#d8a83a', trim: '#f0e4c4', scarf: '#a84a3a', pants: '#5a4a3e', boots: '#3a2a22', fem: 1, child: 1 },
+  rovoNc: { skin: '#d8a27e', hair: '#3a2c26', style: 'spiky', eye: '#5a5a3a', coat: '#5e5a4a', trim: '#8a8468', scarf: '#e8e4dc', pants: '#3e3a36', boots: '#2a221e', wide: .94, weapon: 'bastone' },
+  isottaNc: { skin: '#c89070', hair: '#2a2430', style: 'ponytail', hat: 'ufficiale', hatc: '#34466a', eye: '#8a9aaa', coat: '#34466a', trim: '#d0b468', scarf: '#e0dccf', pants: '#2e3444', boots: '#1a1a20', gloves: '#1e1c20', fem: 1, tall: 1.06, weapon: 'balestra' },
+  levaNc: { skin: '#d0a07c', hair: '#5a4232', style: 'short', hat: 'basco', hatc: '#4a5a7a', eye: '#5a5a5a', coat: '#4a5a7a', trim: '#a8a48c', scarf: '#8a8c94', pants: '#3a4050', boots: '#1e1c20', weapon: 'balestra' },
+  nascostoNc: { skin: '#cc966e', hair: '#8a5a34', style: 'spiky', eye: '#5a6a5a', coat: '#6a6a54', trim: '#9a9478', scarf: '#7a5a44', pants: '#46423a', boots: '#2a221e', wide: .92 },
+  vetturinoNc: { skin: '#b88462', hair: '#4a4038', style: 'hood', hood: '#4a4a3e', beard: '#4a4038', eye: '#4a4a3a', coat: '#4a4a3e', trim: '#8a7a54', scarf: '#8a4a3a', pants: '#3a342e', boots: '#241e1a', wide: 1.14, weapon: 'frusta' },
+  mugghioNc: { skin: '#4a4038', hair: '#332b28', style: 'short', eye: '#e8f2ff', coat: '#4a4038', pants: '#332b28', boots: '#332b28', cre: () => 'mugghioVNc', ritratto: () => vero },
+  mugghioFNc: { skin: '#2e2a2e', hair: '#221e22', style: 'short', eye: '#f0d060', coat: '#2e2a2e', pants: '#221e22', boots: '#5a4028', cre: () => 'mugghioFVNc', ritratto: () => finto },
+});
