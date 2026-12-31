@@ -180,6 +180,17 @@ aren n| È quello di Lina. L'aveva messo in tasca a qualcuno.
 | Intorno è tutto bianco, le case, l'erba, l'ombra delle persone. Il foglio no. I colori sono ancora tutti lì, fino ai bordi.
 nives s| Perché non si cancella?
 aren n| ${F('l_tutti') ? 'Perché l\'hanno fatto in tanti. Per toglierlo bisognerebbe che se lo dimenticassero tutti insieme.' : 'Non lo so. Forse perché lo stiamo guardando.'}`, poi: `| Il pastello rosso è un po' uscito dal bordo. È la cosa più viva di tutta la piazza.` },
+  // Nessuna parte piccola: una locandina, e un posto tenuto da parte
+  { inc: 'teatro', id: 'locandinaT', prop: 'foglio', l: 'Leggi', map: 'ponteB', x: 16.4, y: 19.4, se: () => c5() && !F('soglia1'), dono: { pozione6: 2 },
+    txt: () => `| Una locandina scritta a mano, con le lettere d'oro. L'oro è tuorlo d'uovo. «Compagnia della Rocca. Prossima replica: Ponteluce, in piazza. Quando ci sarà di nuovo la piazza.»
+aren n| È la calligrafia di Amalia.
+| Sotto c'è l'elenco degli attori. Cinquantadue nomi, e uno spazio vuoto lasciato apposta, della misura giusta.
+nives s| E questo in fondo?
+| In fondo, piccola e diritta, c'è un'altra mano. «Prima fila: riservata alla signora col ventaglio. Arriverà in ritardo. Tenerle il posto.»
+@wait 500
+nives t| Ci sperano davvero.
+aren d| ${S.flags.np_corvo === 1 ? 'Uno che esce davanti a tutti può sperare quello che vuole.' : 'Uno che sa le battute di tutti, di solito sa anche come va a finire.'}
+| Dietro la locandina, legato con lo spago, c'è un involto. «Per gli attori», dice il biglietto.`, poi: `| La locandina tiene, anche qui. Qualcuno ha messo quattro sassi sugli angoli.` },
   { inc: 'piatto', id: 'piattoT', prop: 'tavolo', l: 'Siediti', map: 'ponteB', x: 34, y: 21.4, se: () => c5() && !F('soglia1'), dono: { pozione6: 2 },
     txt: () => `| Un tavolo in mezzo alla piazza. Sopra c'è un piatto, coperto con un altro piatto. È caldo.
 nives s| Chi può averlo messo qui?

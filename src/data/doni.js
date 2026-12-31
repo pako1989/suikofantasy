@@ -46,6 +46,7 @@ export const DONI = {
   disegnoL: ['riparo', 'La prima volta che si scende sotto metà PV, la difesa aumenta.'],
   chiaveM: ['scudo', 'Si comincia lo scontro con la difesa aumentata.'],
   nastroP: ['coro', 'A ogni turno, chi è accanto recupera un po\' di PV.'],
+  librettoC: ['occhi', 'Avvisa: nessuno prende chi la porta alle spalle.'],
   serraG: ['spina', 'Chi colpisce da vicino si fa male.'],
   registroH: ['avvio', 'Si comincia lo scontro con 25 PS in più.'],
 };

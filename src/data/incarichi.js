@@ -25,14 +25,14 @@ export const elenco = () => ({ corso: INCARICHI.filter(q => corso(q.id) && q.ape
 export const ULTIMI = {
   'Oltrepassa la porta': ['gatto', 'pesi', 'ruota', 'visite'], 'Trova Ottavia Rell al piano di sopra': ['farina'], 'Riposati alla Rocca. L\'inverno è vicino': ['lana'],
   'La notte più lunga: raggiungi il Palazzo dei Cento Specchi': ['fiori', 'pacco', 'fischio', 'stelle', 'pegni'], 'Scendi nel pozzo sotto il tronco centrale': ['numero', 'porta'],
-  'Raggiungi la Vetraia: Sarn e Livia sono già là': ['gregge', 'atto', 'conta'], 'La torre è aperta. Quando sei pronto, entra': ['piatto', 'fogli', 'chiavi'],
+  'Raggiungi la Vetraia: Sarn e Livia sono già là': ['gregge', 'atto', 'conta'], 'La torre è aperta. Quando sei pronto, entra': ['piatto', 'fogli', 'chiavi', 'teatro'],
 };
 export const restano = () => S.storia ? [] : INCARICHI.filter(q => ULTIMI[S.obj]?.includes(q.id) && corso(q.id) && q.aperto());
 // Lo mostra il riquadro dell'obiettivo. Sta qui e non in guida.js: importare gli incarichi da un file caricato prima della storia cambia l'ordine in cui i luoghi si riempiono
 ui.favori = () => { const n = restano().length; return n ? `<small class="prima">Prima, se vuoi: ${n > 1 ? n + ' favori da finire' : 'un favore da finire'}</small>` : ''; };
 export const testo = q => { const f = fatto(q.id) ? q.poi : q.aperto() ? q.ora : q.rimasto?.() || 'La strada è andata avanti, e questo favore è rimasto indietro.'; return typeof f === 'function' ? f() : f; };
-const accetta = (C, id) => { S.flags['i_' + id] = 1; Audio.sfx('ok'); ui.toast(`Nuovo incarico: <b>${voce(id).t}</b>. Lo trovi nel Diario`); C.save(); };
-const chiudi = (C, id) => { S.flags['i_' + id] = 2; Audio.sfx('join'); ui.toast(`Incarico concluso: <b>${voce(id).t}</b>`); C.save(); };
+export const accetta = (C, id) => { S.flags['i_' + id] = 1; Audio.sfx('ok'); ui.toast(`Nuovo incarico: <b>${voce(id).t}</b>. Lo trovi nel Diario`); C.save(); };
+export const chiudi = (C, id) => { S.flags['i_' + id] = 2; Audio.sfx('join'); ui.toast(`Incarico concluso: <b>${voce(id).t}</b>`); C.save(); };
 // Chi affida un incarico: prima lo chiede, poi ascolta come va, e dopo torna a dire le sue cose di sempre
 export const affida = (id, chiede, si, no, attesa, pronto, fine, sempre) => async C => {
   if (fatto(id) || !voce(id).aperto()) return sempre(C); C.scene();
