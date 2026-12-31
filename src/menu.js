@@ -48,6 +48,8 @@ function shell(tabs, onClose, da = 0, scelta) {
   const x = el('button', 'x', icona('Chiudi') + '<span>Chiudi</span>', nav); x.onclick = () => { root.remove(); root = null; Audio.sfx('no'); onClose(); }; chiudiMenu = () => x.onclick(); (bs[da] || bs[0]).onclick(); vaiA = i => bs[i].onclick(); return { close: () => x.onclick(), tab: i => bs[i].onclick() };
 }
 export const menuOpen = () => !!root;
+// Dal Diario: le tecniche di una persona
+export const apriTecniche = k => { sel = k; vaiA(3); };
 export let chiudiMenu = () => {};
 // Una schermata sola, con il suo titolo: serve nella schermata iniziale
 export const pannello = (titolo, f, poi) => { const a = shell([[titolo, () => f(main)]], poi); root.classList.add('solo'); return a; };

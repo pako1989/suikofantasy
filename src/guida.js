@@ -21,10 +21,10 @@ const passi = m => {
 };
 // Il primo passaggio della strada più breve fra due mappe
 export const verso = (da, a) => { const visti = new Set([da]); let L = passi(da).map(p => [p[0], p]); while (L.length) { const N = []; for (const [m, primo] of L) { if (m === a) return primo; if (visti.has(m)) continue; visti.add(m); for (const p of passi(m)) N.push([p[0], primo]); } L = N; } return null; };
-const cosa = (W, id) => W.ents.find(e => e.id === id && !e.fol && !e.hidden) || W.stage.props.find(p => p.o?.id === id);
+const cosa = (W, id) => W.ents.find(e => e.id === id && !e.fol && !e.hidden) || W.stage.props.find(p => p.o?.id === id) || W.stage.props.find(p => p.k === id);
 // Dove andare adesso, su questa mappa: { x, y, nome } oppure null se non si sa
-export function meta(W) {
-  const v = voce(W); if (!v) return null; const [m, a, b] = v, trova = q => { if (typeof q !== 'string') return q; const e = cosa(W, q); return e ? [e.x, e.y] : null; };
+export function meta(W, v = voce(W)) {
+  if (!v) return null; const [m, a, b] = v, trova = q => { if (typeof q !== 'string') return q; const e = cosa(W, q); return e ? [e.x, e.y] : null; };
   if (m !== W.map) { const p = verso(W.map, m), q = p && trova(p[1]); return q && { x: q[0], y: q[1], nome: p[1] === 'timone' ? 'Al timone, poi: ' + MAPS[m].name : p[1] === 'scaletta' ? 'A bordo della Malanotte' : MAPS[p[0]].name, via: 1 }; }
   if (a === undefined) return null; const q = trova(typeof a === 'string' ? a : punto(a, b)); return q && { x: q[0], y: q[1], nome: '' };
 }
@@ -38,9 +38,10 @@ export function cammino(W, tx, ty, vicino = 30, h = W.hero) {
 const LUCI = 16, DURA = 7;
 let accese = null;
 const spegni = () => { if (!accese) return; for (const d of accese.d) d.remove(); accese = null; };
-export function mostra(W) {
-  if (W.lock || W.g.mode !== 'world' || !voce(W)) return false; spegni(); if (!opts.guida) { opts.guida = 1; saveOpts(); }
-  const m = meta(W); if (!m) { ui.toast(S.party.length > 1 ? 'Siete già nel posto giusto. Guardatevi intorno.' : 'Il posto è questo. Guarda bene intorno.'); return false; } const P = cammino(W, m.x, m.y); if (!P) { ui.toast('Da qui la strada non si vede.'); return false; }
+// `v`: un altro posto, [mappa, id], al posto dell'obiettivo
+export function mostra(W, v = voce(W)) {
+  if (W.lock || W.g.mode !== 'world' || !v) return false; spegni(); if (!opts.guida) { opts.guida = 1; saveOpts(); }
+  const m = meta(W, v); if (!m) { ui.toast(S.party.length > 1 ? 'Siete già nel posto giusto. Guardatevi intorno.' : 'Il posto è questo. Guarda bene intorno.'); return false; } const P = cammino(W, m.x, m.y); if (!P) { ui.toast('Da qui la strada non si vede.'); return false; }
   // Una luce ogni casella scarsa, dalla terza in poi: non coprono i piedi di chi cammina
   const L = P.filter((_, i) => i % 2 === 0 && i > 2).slice(0, LUCI); L.push([m.x, m.y]); accese = { t: 0, W, map: W.map, L, d: L.map((_, i) => { const d = el('i', 'lucina' + (i === L.length - 1 ? ' meta' : ''), '', ui.hud); d.style.animationDelay = i * .07 + 's'; return d; }) };
   Audio.sfx('ok'); if (m.nome) ui.toast(`Verso: <b>${m.nome}</b>`); segui(0); return true;

@@ -223,6 +223,8 @@ const parla = t => async C => {
   for (const z of TRACCE) if (z.map === t.map && vale(z) && daVedere(z)) { const e = C.W.get(z.id) || z.prop && C.W.stage.prop(z.id); if (e) e.segno = 1; }
 };
 const daVedere = t => { const q = incrocio(t); return !!q && !visto(q); };
+// Chi ha qualcosa di nuovo da dire, e dove (per src/daffare.js)
+export const ritorni = () => S.storia ? [] : TUTTE.filter(t => vale(t) && (!t.muto && !udito(t) || daVedere(t))).map(t => ({ map: t.map, id: t.id }));
 // Quante persone aiutate sono arrivate da sole, nel capitolo 5
 export const arrivati = () => new Set(TRACCE.filter(t => t.arrivo && vale(t)).map(t => t.inc)).size;
 ITEMS.registroH = { name: 'Pagina di Holt', slot: 'acc', mod: { pv: 180, atk: 10, mag: 10, vel: 4 }, price: 0, d: 'PV massimi +180, Attacco +10, Magia +10, Velocità +4. Un elenco di nomi. In fondo c\'è scritto: «Venuti da soli».' };

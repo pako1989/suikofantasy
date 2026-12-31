@@ -29,7 +29,7 @@ def occhi(n):
     d = np.abs(a - b)[..., :3].max(2)
     d[(a[..., 3] < 250) & (b[..., 3] < 250)] = 0
     m = d > 70
-    m[:185] = m[385:] = False
+    m[:185] = m[400:] = False
     m[:, :250] = m[:, 470:] = False
     # la riga degli occhi è quella dove cambia di più; le sopracciglia stanno più su
     y = int(np.convolve(m.sum(1), np.ones(25), 'same').argmax())

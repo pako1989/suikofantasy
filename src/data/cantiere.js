@@ -72,11 +72,12 @@ mercante n| Chi dorme in un letto si batte meglio, il giorno dopo. Non l'ho lett
 const DOPO = { donna: ['infermeria', 'donna f| Oggi hanno bussato in nove. Sette stavano benissimo. Volevano provare la porta.'], mercante: ['bottega', 'mercante n| Con lo sconto vendo di più. Mia madre lo diceva. Io le rispondevo che non sapeva fare i conti.'], fabbro: ['mantice', 'fabbro f| Il mantice l\'ho chiamato Ferrando. Sbuffa, si lamenta, e non si ferma mai.'], oste: ['locanda', 'oste n| Il letto a forma di barca lo vogliono tutti. Ho dovuto fare una lista.'], bimba: ['serra', 'bimba n| Ho detto a Ernesto che siete tornati. Era contento. Era verde.'], bimbo: ['mola', 'bimbo f| Non si è mai fermata. L\'ho controllata settantuno volte.'], sergente: ['scuola', 'sergente n| Ieri Pico mi ha corretto una data. Aveva ragione lui. Non ditelo in giro.'] };
 export const RACCOLTO = 8;
 // I capitoli da cui si può costruire, e quante mani ci sono in tutto
-const CAP = ['ritorno', 'cap3', 'cap4', 'cap5'], fatte = () => S.flags.opere || [], opereDi = id => OPERE.find(o => o.id === id);
+const CAP = ['ritorno', 'cap3', 'cap4', 'cap5'];
+export const fatte = () => S.flags.opere || [], opereDi = id => OPERE.find(o => o.id === id);
 export const mani = () => CAP.filter(F).length * 2 + INCARICHI.filter(q => fatto(q.id)).length + (S.met.arresi ? 1 : 0) - fatte().reduce((a, id) => a + (opereDi(id)?.m || 0), 0);
 export const aperto = () => !S.storia && F('ritorno') && !(F('serata') && !F('piano')) && !F('soglia1');
 export const possibili = () => OPERE.filter(o => !fatte().includes(o.id) && (!o.se || o.se()));
-const pronta = () => aperto() && possibili().some(o => o.m <= mani());
+export const pronta = () => aperto() && possibili().some(o => o.m <= mani());
 PASTI.pane = { n: 'Pane della Rocca', d: 'Velocità +10%', mod: { vel: 1.1 }, opera: 'forno', dice: 'fosco n| La crosta è opera loro. La mollica è opera mia. Il resto lo fa la fame.' };
 // Al posto dell'arredo di prima. Le caselle occupate restano quelle: le scene della Rocca non se ne accorgono
 function posa(W, o) {
