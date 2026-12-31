@@ -877,3 +877,4 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Misurati 49 scontri con e senza le quattro opere che contano in battaglia: vittorie 97,4% e 97,8% a Normale, 83,4% e 85,4% a Difficile.
 - Nuova prova `test/cantiere.cjs`: tutte le opere nei due modi in cui la Rocca può presentarsi, tutti ancora raggiungibili a piedi, e ogni aiuto controllato. Scene guardate in foto in verticale, due anche in orizzontale.
 - Avviso prima dei sette punti da cui non si torna indietro, se restano favori da finire: `test/partita.cjs` controlla che ogni favore sia annunciato in tempo. In Gruppo, che cosa sa fare la squadra. Nove volti dell'autore in «La versione ufficiale».
+- Mappa delle scelte: che cosa ne è venuto (nuova prova `test/esiti.cjs`). Corretto: dopo il ritorno di un personaggio, una scelta del capitolo 1 risultava al contrario, anche nella Nuova partita +. Ai bordi dello scontro, quanti restano fuori dallo schermo.
