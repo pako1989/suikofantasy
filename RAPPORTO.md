@@ -878,3 +878,10 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Nuova prova `test/cantiere.cjs`: tutte le opere nei due modi in cui la Rocca può presentarsi, tutti ancora raggiungibili a piedi, e ogni aiuto controllato. Scene guardate in foto in verticale, due anche in orizzontale.
 - Avviso prima dei sette punti da cui non si torna indietro, se restano favori da finire: `test/partita.cjs` controlla che ogni favore sia annunciato in tempo. In Gruppo, che cosa sa fare la squadra. Nove volti dell'autore in «La versione ufficiale».
 - Mappa delle scelte: che cosa ne è venuto (nuova prova `test/esiti.cjs`). Corretto: dopo il ritorno di un personaggio, una scelta del capitolo 1 risultava al contrario, anche nella Nuova partita +. Ai bordi dello scontro, quanti restano fuori dallo schermo.
+
+## 0.165.0: «A orecchio»
+
+- Storia breve su un personaggio della storia principale, dopo un finale: circa 3000 parole a partita, otto momenti liberi, due riconoscimenti, tre finali, nessuno scontro.
+- Schermo buio illuminato dai suoni e passi da riconoscere: valgono solo in questa storia.
+- Prova `orecchio`: quattro partite con scelte ed errori diversi; controlla che ogni passo sia di una persona sola, che il buio si apra dove serve e che sparisca fuori dalla storia.
+- Limiti: volti classici finché non arrivano quelli dell'autore; niente prova su un telefono vero.
