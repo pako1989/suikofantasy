@@ -195,6 +195,10 @@ A('legno', 'Spade di legno', 'villaggio', { strati: [
   [.05, q => q.cielo([0, '#7ab0d0'], [.6, '#bcdce0'], [1, '#f0e8c0'])],
   [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#7a9a50'); cose(q, [['flagVq', -40, 30, 1], ['flagLVq', 44, 30, 1]]); chi(q, [['bertaVq', 0, 54, 'down0']], { s: 1 }); }],
 ], vivo: [] }, 'Ogni sette anni Valdiqua e Valdilà si fanno la guerra. Tre bandiere, tre giorni, spade di legno.', 'Alle sei si smette, anche se si sta vincendo. Chi vince tiene la chiave del ponte.', 'Le spade le fa Berta, per tutti e due. E chi fa le spade, dice la regola, non gioca.');
+A('ferro', 'Ferro dolce', 'villaggio', { strati: [
+  [.05, q => q.cielo([0, '#2a2438'], [.6, '#4a3448'], [1, '#8a4a3a'])],
+  [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#5a4a48'); cose(q, [['fornace', 24, 6, 1]]); chi(q, [['minaFd', -8, 40, 'side0']], { s: 1 }); }],
+], vivo: [] }, 'A Ponteluce il fuoco della fucina è acceso da tre generazioni.', 'Quest\'inverno, per la prima volta, è solo di Mina.', 'Fuori nevica. E ogni mattina qualcuno bussa con una cosa rotta.');
 A('programma', 'Fuori programma', 'circo', { strati: [
   [.05, q => q.cielo([0, '#e8a860'], [.6, '#f0c890'], [1, '#f8e8c8'])],
   [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#a88a58'); cose(q, [['tendone', 20, 6, .7]]); chi(q, [['miloFp', -20, 40, 'side0'], ['melaFp', 10, 40, 'side0']], { s: 1 }); }],

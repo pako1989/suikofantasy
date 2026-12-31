@@ -8,7 +8,7 @@ from PIL import Image
 UMORI = ['sorriso', 'triste', 'sorpreso', 'arrabbiato', 'chiusi']
 R = Path(__file__).resolve().parent.parent
 OUT = R / 'ritratti'
-LOOKS = set(re.findall(r"(?:^\s*|LOOKS\.|[{,]\s*)([A-Za-z0-9]+)\s*[:=]\s*\{[^\n]*?(?:skin|robot|\.\.\.)", '\n'.join(p.read_text() for p in (R / 'src/data').glob('*.js')), re.M))
+LOOKS = set(re.findall(r"(?:^\s*|LOOKS\.|[{,]\s*)([A-Za-z0-9]+)\s*[:=]\s*(?:\{[^\n]*?(?:skin|robot|\.\.\.)|V\()", '\n'.join(p.read_text() for p in (R / 'src/data').glob('*.js')), re.M))
 
 OUT.mkdir(exist_ok=True)
 for cartella in sys.argv[1:]:

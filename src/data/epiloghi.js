@@ -191,6 +191,15 @@ Lamberto impara a rifare i letti: la camera sette, alla fine, gli viene. E Isaur
 Ogni tanto un pallone storto fa tre ore controvento per venirla a trovare. Il tè è già pronto. Non lo lascia più raffreddare aspettando il momento giusto.`, `Isaura parte con Nilla e Zanobi: alla ditta serviva qualcuno che sapesse dove va messa la roba. La casetta resta aperta per chi passa, con un biglietto: «Fermatevi. Non dite *poi*».
 
 La vecchia pendola batteva tredici colpi, e adesso Isaura sa che ora è, la tredicesima. È adesso.`] },
+  ferro: { c: `Il primo inverno in cui la fucina fu solo sua, a Ponteluce si ruppe una cosa al giorno. A cedere era sempre un ribattino di ferro dolce. Li aveva messi suo padre, ad agosto, casa per casa: «Quando si rompe, portaglielo. Non dirle niente. E resta un po'.»
+
+Il dodicesimo era sotto la griglia della forgia. Quando cedette, il fuoco si spense, per la prima volta in tre generazioni. Rimase spento dieci minuti.`, f: [`Mina lo riaccese con l'acciarino che le aveva lasciato lui. Il primo colpo venne storto. Al nono saltò una scintilla, e quel fuoco non era più di nessun altro.
+
+Tobia partì la mattina dopo. Dell'insegna Mina aggiustò una lettera sola, l'ultima.`, `Ogni casa portò una paletta di brace. Erano tutte figlie di quel fuoco: da tre generazioni le stufe di Ponteluce si accendevano lì.
+
+Tobia partì la mattina dopo. Per un po' non si ruppe più niente, e alle otto bussarono lo stesso.`, `Sopra la locanda c'era una candela accesa al fuoco di Mina, sera dopo sera, da qualcuno che la aspettava. Lei andò a prenderla. E prima di riportarla giù, si sedette a cenare.
+
+Tobia partì la mattina dopo. In paese parlano ancora di quei dieci minuti, e nessuno ha mai chiesto perché proprio dieci.`] },
   programma: { c: `Quell'autunno il Circo Serafini partì in sette, e a ogni piazza qualcuno rimase giù dal carro. Olimpia trovò un forno murato, Timoteo undici bambini e una lavagna, Pino e Gino mezzo elefante per uno, Brace una squadra che andava dalla parte sbagliata.
 
 Ognuno, prima di andare, cucì una toppa. E ogni volta Mela scoprì che le mancava una cosa di cui non si era mai accorta.`, f: [`L'ultimo spettacolo lo fecero in tre, davanti alle panche e a una signora entrata per la pioggia. Milo saltò. Mela strizzò gli occhi, come ogni sera, e lui arrivò.
@@ -572,6 +581,7 @@ export const INDIZI = {
   drago: [ULTIMA, ULTIMA, 'Conta come ti sei avvicinata a lui, stagione dopo stagione. Con la corda si fa prima, ma se ne ricorda.'],
   muro: [ULTIMA, ULTIMA, 'La notte, quando bussano, si può anche rispondere. Più di una volta.'],
   faro: ['Nel faro ci sono carte e oggetti che raccontano una vecchia notte. Leggi tutto prima dell\'alba.', 'Dipende dall\'ultima scelta, all\'alba.', 'Si può arrivare all\'alba anche senza aver capito tutto.'],
+  ferro: ['Dipende da dove Mina va a prendere quello che le serve, l\'ultima notte.', 'Dipende da dove Mina va a prendere quello che le serve, l\'ultima notte.', 'La terza strada c\'è solo per chi ha messo in fila i ribattini, ha guardato sotto ai candelieri e, l\'ultima notte, ha parlato con tutti.'],
   programma: ['Dipende da come Mela vuole l\'ultimo spettacolo.', 'Dipende da come Mela vuole l\'ultimo spettacolo.', 'La terza strada c\'è solo per chi, strada facendo, si è accorto di che cosa mancava: a tavola, davanti a una porta e in fondo a un baule.'],
   tacca: ['Dipende da che cosa dice Orso l\'ultima notte.', 'Dipende da che cosa dice Orso l\'ultima notte.', 'La terza strada c\'è solo per chi ha letto tutto quello che c\'era da leggere, e poi ha fatto una domanda in famiglia.'],
   polvere: ['Dipende da come Odilia decide di correre l\'ultima tappa.', 'Dipende da come Odilia decide di correre l\'ultima tappa.', 'La terza strada c\'è solo per chi, l\'ultima sera, si guarda intorno e parla con chi di solito vince.'],

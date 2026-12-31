@@ -209,6 +209,11 @@ export const CHI = {
     teoPa: [0, 0, ['latta', 'Sta sempre con Latta.']], teo: '=teoPa', doraX: ['Bambina', 'Vince a nascondino, anche da grande. Gliel\'hanno detto.'], zaira: [0, 0, ['sinPa', 'Quella è l\'altra metà di qualcosa di suo.']], sinPa: ['Chi tiene le chiavi', 'Le porte non la convincono. Teneva aperto alle altre.'], genoLt: ['Vicina', 'Arriva con lo stufato e il vestito buono.', ['teoPa', 'Conosce Teo da quando viveva in discarica.']],
     doraUf: ['Impiegata', 'Di solito sta dietro uno sportello.', ['doraX', 'È Dora, da grande.']], vecUf: ['Impiegata', 'Conta le luci che restano.', ['doraUf', 'È Dora, ancora più avanti.']], lattaUf: ['Automa', 'Lavora allo sportello.', ['latta', 'È Latta, fra molti anni.']], teoUf: ['Teo, da grande', 'È passato molto tempo anche per lui.', ['teoPa', 'È Teo, fra molti anni.']],
   },
+  ferro: {
+    minaFd: 0, garzoneFd: null, tobiaFd: ['Ottonaio', 'Lavora ad Altariva. L\'ottone lo gira così sottile che suona.', ['minaFd', 'A ottobre lui e Mina dovevano sposarsi.']], nilloFd: ['Il mantice', 'Ha nove anni, e conta ogni soffio.', ['minaFd', 'Lavora per Mina. È pagato in pane e chiodi storti.']],
+    gualtieroFd: ['Oste del Ponte Storto', 'Viene per dieci minuti e resta due ore.'], adaFd: ['Mercante', 'Vende tutto. Le castagne le offre.'], ugoFd: ['Contadino', 'Ha rotto una zappa, in dicembre.'], celesteFd: ['Vive oltre il ponte', 'Non vede, e riconosce la gente dal passo.'],
+    quinziaFd: ['Ferriere Riunite di Altariva', 'Vende stufe di ghisa. È stata fabbra anche lei.'], goran: null, fabbro: null,
+  },
   programma: {
     melaFp: 0, miloFp: ['Gemello di Mela', 'Cammina sulle mani per risparmiare le scarpe.', ['melaFp', 'È il gemello di Mela. Comincia le frasi, e lei le finisce.']], rimborsoFp: null, bambinaFp: null,
     ubaldoFp: ['Direttore del circo', 'Tiene l\'incasso nel cilindro.', ['miloFp', 'È lo zio di Milo e di sua sorella.']], olimpiaFp: ['Donna Cannone', 'Carica, mira, entra e spara. Ha sempre fame.'], timoteoFp: ['Pagliaccio', 'Studia da maestro, per corrispondenza.'], braceFp: ['Mangiafuoco', 'Tre torce, mai due.'],

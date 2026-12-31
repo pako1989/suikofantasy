@@ -97,6 +97,7 @@ export const CAMBI = {
   carta: { ninna: 'finestra', memoria: 'soffitta', speranza: 'strada', boss: 'tempesta' },
   centralino: { ninna: 'gelo', memoria: 'soffitta', triste: 'pioggia', speranza: 'mattina', boss: 'maschera', battaglia: 'schermaglia' },
   trasloco: { ninna: 'finestra', memoria: 'soffitta', speranza: 'mattina', boss: 'furia', battaglia: 'imboscata' },
+  ferro: { triste: 'finestra', battaglia: 'schermaglia', boss: 'maschera', speranza: 'mattina', ninna: 'soffitta' },
   programma: { triste: 'finestra', battaglia: 'schermaglia', boss: 'maschera', speranza: 'mattina', ninna: 'soffitta' },
   tacca: { triste: 'finestra', battaglia: 'imboscata', boss: 'morsa', speranza: 'gelo', ninna: 'lettera' },
   polvere: { triste: 'finestra', battaglia: 'schermaglia', boss: 'furia', speranza: 'mattina', ninna: 'soffitta' },
