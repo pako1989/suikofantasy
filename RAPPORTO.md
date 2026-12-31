@@ -941,7 +941,7 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Nuova prova `test/lezioni.cjs`. Corretta `test/bersaglio.cjs`, che falliva ogni tanto per caso.
 - Limiti: niente prova su un telefono vero.
 
-## 0.175.0: prendere fiato
+## 0.174.0: prendere fiato
 
 - Misurate con `tools/lungo.cjs` le parole lette di fila nella storia principale: due scene superavano le duemila (13-15 minuti), un'altra le milletrecento, senza salvare.
 - Cinque momenti liberi nei finali dei capitoli 3 e 4, con salvataggio. Le battute di prima non cambiano. Ora la parte più lunga di quei finali è di circa sette minuti, scontro compreso.
