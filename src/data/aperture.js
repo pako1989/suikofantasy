@@ -195,6 +195,10 @@ A('legno', 'Spade di legno', 'villaggio', { strati: [
   [.05, q => q.cielo([0, '#7ab0d0'], [.6, '#bcdce0'], [1, '#f0e8c0'])],
   [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#7a9a50'); cose(q, [['flagVq', -40, 30, 1], ['flagLVq', 44, 30, 1]]); chi(q, [['bertaVq', 0, 54, 'down0']], { s: 1 }); }],
 ], vivo: [] }, 'Ogni sette anni Valdiqua e Valdilà si fanno la guerra. Tre bandiere, tre giorni, spade di legno.', 'Alle sei si smette, anche se si sta vincendo. Chi vince tiene la chiave del ponte.', 'Le spade le fa Berta, per tutti e due. E chi fa le spade, dice la regola, non gioca.');
+A('traduttrice', 'La traduttrice', 'cella', { strati: [
+  [.05, q => q.cielo([0, '#1a1c28'], [.7, '#2a2a38'], [1, '#3a3640'])],
+  [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#4a3a30'); cose(q, [['tavoloTr', 0, 22, 1]]); chi(q, [['belcastroTr', -46, 40, 'side0'], ['vandaTr', 0, 14, 'down0'], ['ragnaTr', 46, 40, 'side0', 1]], { s: 1 }); }],
+], vivo: [] }, 'Il quarto inverno di guerra. Due eserciti hanno finito il pane, la legna e le ragioni.', 'Trattano in una dogana, perché il confine ci passa in mezzo. Passa anche in mezzo al tavolo.', 'Non parlano la stessa lingua. C\'è una persona sola che le parla tutte e due, ed è seduta sulla riga.');
 A('orecchio', 'A orecchio', 'memoria', { strati: [
   [.05, q => q.cielo([0, '#05060f'], [.7, '#0c1024'], [1, '#141830'])],
   [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#0a0c1a'); cose(q, [['uscioAo', 0, 18, 1]]); chi(q, [['celesteAo', -30, 44, 'side0']], { s: 1 }); }],
