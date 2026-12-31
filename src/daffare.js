@@ -1,0 +1,35 @@
+// «Che cosa c'è adesso»: le cose facoltative pronte in questo momento, in un posto solo (Diario, scheda Storia). Ogni sistema del gioco dice già se ha qualcosa di nuovo: qui si raccoglie e basta.
+// cose(): [{ g: gruppo, t: frase, map, id: dove portano le luci della guida, chi: di chi aprire la scheda in Tecniche }]. Solo nella storia principale. Prova test/daffare.cjs.
+import { S } from './state.js';
+import { CHARS, SKILLS } from './data/chars.js';
+import { MAPS } from './data/maps.js';
+import { nuoviB } from './data/bacheca.js';
+import { nuoviG } from './data/gazzetta.js';
+import { nuoviC, tornati } from './data/commissioni.js';
+import { pronta, maturo, fatte } from './data/cantiere.js';
+import { cisono, migliore } from './data/tavolo.js';
+import { ritorni } from './data/tracce.js';
+import { chatsNow } from './data/chats.js';
+import { nuovi, racconti } from './occhi.js';
+import { pronte } from './evolvi.js';
+import { maestri } from './maestri.js';
+const F = k => !!S.flags[k], quanti = (n, uno, molti) => n === 1 ? uno : `${n} ${molti}`, lista = L => L.length > 1 ? `${L.slice(0, -1).join(', ')} e ${L.at(-1)}` : L[0], nome = k => CHARS[k].name;
+export function cose() {
+  if (S.storia || !S.map) return []; const L = [], metti = (g, t, o) => L.push({ g, t, ...o });
+  // Chi è stato aiutato e adesso ha qualcosa da dire: si dice dove, non chi
+  const R = {}; for (const t of ritorni()) (R[t.map] ||= []).push(t);
+  for (const m in R) if (MAPS[m]) metti('In giro', `${MAPS[m].name}: ${R[m].length === 1 ? 'una persona che conoscete vuole' : `${R[m].length} persone che conoscete vogliono`} parlarvi.`, { map: m, id: R[m][0].id });
+  if (F('cap2') && !F('soglia1')) {
+    const B = [], b = nuoviB().length, g = nuoviG().length, v = tornati(), c = nuoviC(); if (v) B.push(`${lista(v.chi.map(nome))} di ritorno`); else if (c) B.push(quanti(c, 'una commissione da affidare', 'commissioni da affidare')); if (b) B.push(quanti(b, 'un biglietto nuovo', 'biglietti nuovi')); if (g) B.push('la Gazzetta');
+    if (B.length) metti('Alla Rocca', `In bacheca: ${lista(B)}.`, { map: 'rocca', id: 'sugheroB' });
+    if (pronta()) metti('Alla Rocca', 'Al tavolo dei progetti: le mani bastano per costruire qualcosa.', { map: 'rocca', id: 'progettiRc' });
+    if (fatte().includes('serra') && maturo()) metti('Alla Rocca', 'Nell\'orto coperto: c\'è da raccogliere.', { map: 'rocca', id: 'op_serra' });
+    const n = cisono().filter(s => migliore(s) === undefined).length; if (n) metti('Alla Rocca', `Al tavolo dei rompicapi: ${quanti(n, 'uno schema mai risolto', 'schemi mai risolti')}.`, { map: 'rocca', id: 'rompicapoB' });
+  }
+  const q = chatsNow().length, o = nuovi().length, r = racconti().length, Q = [q && quanti(q, 'una conversazione', 'conversazioni'), o && quanti(o, 'un ricordo da rivivere', 'ricordi da rivivere'), r && quanti(r, 'un racconto', 'racconti')].filter(Boolean); if (Q.length) { const qui = MAPS[S.map]?.save ? S.map : F('cap2') ? 'rocca' : null; metti('Al cristallo, riposando', `${lista(Q)}.`, qui ? { map: qui, id: 'salvataggio' } : {}); }
+  // Le tecniche: in quattro o più si dice solo quanti sono, e il menu si apre sul primo
+  const P = Object.keys(S.roster).filter(k => pronte(k).length), M = Object.keys(S.roster).filter(k => !S.roster[k].imp && maestri(k).length);
+  if (P.length > 3) metti('Dal menu', `${P.length} compagni possono scegliere come cambia una tecnica.`, { chi: P[0] }); else for (const k of P) metti('Dal menu', `${nome(k)} può scegliere come cambia ${lista(pronte(k).map(s => SKILLS[s].name))}.`, { chi: k });
+  if (M.length > 3) metti('Dal menu', `${M.length} compagni possono imparare una cosa da un altro.`, { chi: M[0] }); else for (const k of M) metti('Dal menu', `${nome(k)} può imparare una cosa da ${maestri(k).length > 3 ? `${maestri(k).length} compagni` : maestri(k).map(nome).join(' o da ')}.`, { chi: k });
+  for (const x of L) x.t = x.t[0].toUpperCase() + x.t.slice(1); return L;
+}

@@ -1000,3 +1000,11 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Misurati a Normale e Difficile, 150 scontri per caso (300 per i due ritoccati), con e senza regola, in automatico. A Normale le vittorie restano fra l'82% e il 99%; a Difficile si spostano di una dozzina di punti al massimo, in su o in giù.
 - Nuova prova `regole`: ogni regola fa quello che dice, non vale nelle storie a parte, si legge su tre misure di schermo.
 - Limiti: chi combatte in automatico non sfrutta le regole, tranne quella delle mosse già viste. Quanto aiutino chi gioca lo dirà l'autore.
+
+## 0.183.0: che cosa c'è adesso
+
+- Con le versioni di oggi le cose facoltative della storia principale sono diventate una decina, sparse fra Rocca, falò e menu. Per sapere se c'era qualcosa di nuovo bisognava girarle tutte.
+- Ora il Diario, nella scheda Storia, le elenca sotto l'obiettivo. Toccandone una si accendono le luci della guida, o si apre la scheda giusta. Dice dove c'è qualcuno da ascoltare, mai chi.
+- Prova `daffare`: trentacinque punti della storia, con e senza incarichi conclusi; ogni voce si legge, porta a una cosa che c'è davvero e sparisce quando è fatta.
+- Dopo una sconfitta con un capo il primo consiglio è sulla sua regola, il secondo quello di prima.
+- Altri quaranta volti a occhi chiusi, quelli arrivati con la 0.180.0, disegnati con `tools/ciglia.py` e guardati uno per uno. Restano fuori tre: due con gli occhiali davanti agli occhi e un'oca.

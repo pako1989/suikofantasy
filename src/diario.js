@@ -7,7 +7,9 @@ import { miniatura, portraitURL } from './art/portraits.js';
 import { mappaScelte } from './data/scelte.js';
 import { conto } from './data/impronte.js';
 import { aperti, rivivi, titolo, daSentire, fatta } from './occhi.js';
-import { chiudiMenu } from './menu.js';
+import { chiudiMenu, apriTecniche } from './menu.js';
+import { cose } from './daffare.js';
+import { mostra as strada, meta } from './guida.js';
 import { persone, mondo, nuova, leggi, novita, tutte, GRUPPI, CAPITOLI_MONDO } from './data/diario.js';
 import { PAGINE, trovata, mancanti, foglio } from './data/pagine.js';
 import { lettereD, LETTERE } from './data/postina.js';
@@ -43,7 +45,7 @@ export function diario(main, g) {
   const righe = (v, prima) => v.righe.map((t, i) => `<p${i >= prima && prima ? ' class="nuova"' : ''}>${esc(t)}</p>`).join('');
   function storia() {
     el('div', 'card win full', `<div class="sp"><h3>Obiettivo</h3><p>${esc(S.obj || 'Nessuno')}</p>${restano().length ? `<p class="voce"><i>Dopo non si torna indietro. ${restano().length > 1 ? 'Restano da finire' : 'Resta da finire'}: ${restano().map(q => esc(q.t)).join(', ')}.</i></p>` : ''}</div>`, main);
-    const Q = delCapitolo(); if (Q.length) el('div', 'card win full', `<div class="sp"><h3>Fin qui</h3>${Q.map(t => `<p>${esc(t)}</p>`).join('')}</div>`, main);
+    adesso(); const Q = delCapitolo(); if (Q.length) el('div', 'card win full', `<div class="sp"><h3>Fin qui</h3>${Q.map(t => `<p>${esc(t)}</p>`).join('')}</div>`, main);
     incarichi();
     const r = el('div', 'full racconti', '<h4>Racconti illustrati</h4>', main); for (const k in RACCONTI) if (vale(RACCONTI[k].se)) { const R = RACCONTI[k], b = tasto(`<span>${esc(R.t)}<small>${esc(R.sotto || 'Prima di cominciare')}</small></span>`, 'win', async () => { const m = Audio.current; await racconta(k); Audio.music(m); }, r); b.prepend(anteprima(k)); }
     const V = Object.entries(FILMATI).filter(([, f]) => vale(f.se)); if (V.length) { const q = el('div', 'full racconti occhi', '<h4>Filmati</h4>', main); for (const [k, f] of V) tasto(`<span>${esc(f.t)}<small>${esc(f.sotto)}</small></span>`, 'win', async () => { const m = Audio.current; await filmatoStoria(k, 1); Audio.music(m); }, q); }
@@ -51,6 +53,11 @@ export function diario(main, g) {
     el('div', 'card win full', `<div class="sp"><h3>Compagni incontrati</h3><div class="stelle">${Array.from({ length: Math.max(20, Object.keys(S.roster).length) }, (_, i) => { const id = Object.keys(S.roster)[i]; return `<div class="${id ? '' : 'no'}">${id ? esc(CHARS[id].full) : '· · ·'}</div>`; }).join('')}</div></div>`, main);
     el('div', 'card win full', `<div class="sp"><h3>Mappa delle scelte</h3>${conto() ? `<p>${conto()}</p>` : ''}${mappaScelte(esc)}</div>`, main);
     el('div', 'card win full', `<div class="sp"><h3>Ultime battute</h3>${ui.log.slice(-40).map(([n, t]) => n === '»' ? `<p><i>Hai scelto: ${esc(t)}</i></p>` : `<p>${n ? `<b style="color:var(--oro)">${esc(n)}</b> ` : ''}${n ? esc(t) : `<i>${esc(t)}</i>`}</p>`).join('') || '<p>Ancora niente.</p>'}</div>`, main);
+  }
+  // Le cose facoltative pronte adesso (src/daffare.js): toccandone una le luci mostrano la strada, o si apre la scheda giusta
+  function adesso() {
+    const L = cose(), W = g.world; if (!L.length) return; const s = el('div', 'card win full adesso', '<div class="sp"><h3>Che cosa c\'è adesso</h3></div>', main).firstElementChild; let prima = '';
+    for (const q of L) { if (q.g !== prima) el('h4', '', prima = q.g, s); const v = q.map && [q.map, q.id], va = v && g.mode === 'world' && meta(W, v); if (q.chi) tasto(`<span>${esc(q.t)}</span><small>Apri</small>`, '', () => apriTecniche(q.chi), s); else if (va) tasto(`<span>${esc(q.t)}</span><small>Strada</small>`, '', () => { chiudiMenu(); setTimeout(() => strada(W, v), 80); }, s); else el('p', '', esc(q.t), s); }
   }
   // I favori chiesti per strada: che cosa manca, quelli fatti, quelli rimasti indietro. Se in giro c'è qualcuno che chiede una mano si dice solo dove
   function incarichi() {
