@@ -106,8 +106,36 @@ export const OSSERVA = {
     agoP: [`| Un ago grande come un albero. La cruna è consumata.`],
     rocchetto: [`| Un rocchetto vuoto. Sul legno, la stessa tacca ripetuta novantanove volte.`] },
 };
+// Come cambiano le stesse cose, per chi ci ripassa più avanti: [mappa, tipo, quale, quando, testo]. Vale l'ultima voce il cui momento è arrivato (prova: test/osserva.cjs).
+// Finché non le si è lette il pulsante dice «Guarda ancora» (S.flags.riviste).
+export const ORA = [
+  ['rocca', 'pilastroR', 0, 'cap3', `| Le tacche dei bambini sono salite di un dito. Una è fuori scala, molto più in alto. Accanto c'è scritto: «LATTA, SENZA BARARE».`],
+  ['rocca', 'pilastroR', 0, 'cap5', `| Le tacche si sono abbassate. Una è tornata dov'era un anno fa. Una non ha più il nome accanto.`],
+  ['rocca', 'pilastroR', 1, 'cap3', `| Al chiodo adesso i mestoli sono due. Sul secondo c'è un biglietto: «Questo NON è di Brando.» Sotto: «Nemmeno il primo.»`],
+  ['rocca', 'pilastroR', 1, 'cap5', `| Al chiodo c'è un mestolo solo. Accanto c'è un altro chiodo, ancora lucido, e nessuno si ricorda a che cosa servisse.`],
+  ['brina', 'totem', 0, 'cap3', `| La sciarpa del cervo ha una riga in più, più larga delle altre. Quest'anno l'inverno è cominciato presto.`],
+  ['brina', 'totem', 1, 'cap3', `| Sotto le due impronte ce n'è una terza, fresca. È la stessa mano di prima, parecchio più grande. La zampa si è rifiutata di ripetere.`],
+  ['brina', 'bracere', 0, 'cap3', `| Il biglietto è cambiato: «Turno di legna: Ivo. Turno di lamentele: sospeso, è finita la voce.»`],
+  ['brina', 'stendardoK', 0, 'cap5', `| La bandiera di Kharsa. Il gelo l'ha lasciata andare, e adesso pende un po'. Sembra che riposi.`],
+  ['aeronave', 'maestra', 0, 'cap4', `| Alle regole di bordo ne hanno aggiunta una. «Tre: chi perde a carte col capitano lava il ponte. Chi vince, pure.»`],
+  ['aeronave', 'motoreN', 0, 'cap4', `| Il biglietto sul motore è nuovo: «I chiodi li ha contati Latta. Preferisce non parlarne.»`],
+  ['aeronave', 'calderone', 0, 'cap5', `| La minestra di bordo è piatta come uno specchio, anche quando la nave vira. Dragan dice che così non gli piace.`],
+  ['vostrad', 'bracere', 0, 'cap4', `| «Cinque minuti a testa» è stato cancellato. Sotto, a matita: «Finché serve.»`],
+  ['vostrad', 'panca', 0, 'cap4', `| La panchina ha di nuovo tutte le assi. Due sono di un altro colore, e inchiodate fin troppo bene, da qualcuno che si vergognava.`],
+  ['altariva', 'fontana', 0, 'cap4', `| La targa è stata aggiornata: «Rata cinque di sessanta.» Sotto, col gesso: «E se vi ridiamo la fontana?»`],
+  ['altariva', 'manifesto', 0, 'cap4', `| «Teatro delle Vanità. La Principessa è assente. Questa sera la sostituisce una pianta.» Sotto, un ritaglio di giornale: «La pianta convince.»`],
+  ['altariva', 'manifesto', 1, 'cap5', `| Un manifesto con il titolo, l'ora e il prezzo. Dove va il nome dell'attore c'è uno spazio bianco. I passanti lo leggono e tirano dritto, come se fosse giusto così.`],
+  ['altariva', 'stendardoV', 0, 'cap4', `| Di bandiere della Lega ne è rimasta una ogni quaranta passi. Le altre, dicono, sono diventate coperte.`],
+  ['lume', 'carroP', 0, 'cap5', `| Il carretto delle pietre è vuoto, e il cartellino è stato girato. Dietro c'è scritto: «Sono andate da sole.» La lana è ancora tiepida.`],
+  ['lume', 'telescopio', 0, 'cap5', `| Non punta più il pero. Qualcuno l'ha spostato di un dito. Nella lente c'è la torre bianca, e da qui sembra vicinissima.`],
+  ['bivio', 'pozzo', 0, 'cap5', `| «Acqua per i cavalli.» L'acqua nel pozzo sale un dito alla volta, senza che piova, come se tornasse da dove è venuta.`],
+  ['bivio', 'carroP', 0, 'cap5', `| Nel nido ci sono tre uova. La gallina le guarda con sospetto. Ieri erano pulcini.`],
+];
+export const adesso = (m, k, i) => ORA.findLast(o => o[0] === m && o[1] === k && o[2] === i && F(o[3]));
 const prima = STORY.dress;
 STORY.dress = (m, W) => {
   prima(m, W); if (m === 'ponteluce' && F('fuoco')) return;
-  for (const k in OSSERVA[m] || {}) W.stage.props.filter(p => p.k === k).forEach((p, i) => { const t = OSSERVA[m][k][i]; if (t && !p.act) p.act = { l: LEGGI.has(k) ? 'Leggi' : 'Osserva', piano: 1, run: C => D(C, typeof t === 'function' ? t() : t) }; });
+  for (const k in OSSERVA[m] || {}) W.stage.props.filter(p => p.k === k).forEach((p, i) => { const t = OSSERVA[m][k][i]; if (!t || p.act) return; const l = LEGGI.has(k) ? 'Leggi' : 'Osserva', n = !S.storia && adesso(m, k, i), id = n && n.slice(0, 4).join('.');
+    if (!n) p.act = { l, piano: 1, run: C => D(C, typeof t === 'function' ? t() : t) };
+    else p.act = { l: S.flags.riviste?.includes(id) ? l : 'Guarda ancora', piano: 1, run: async C => { await D(C, n[4]); if (!(S.flags.riviste ||= []).includes(id)) S.flags.riviste.push(id); p.act.l = l; } }; });
 };

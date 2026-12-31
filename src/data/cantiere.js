@@ -7,6 +7,7 @@ import { T } from '../util.js';
 import { STORY, D, F } from './story.js';
 import { ITEMS } from './chars.js';
 import { INCARICHI, fatto } from './incarichi.js';
+import { TANTI } from './resa.js';
 import { Audio } from '../audio.js';
 import { ui, auto } from '../ui.js';
 import '../art/propsR.js';
@@ -72,7 +73,7 @@ const DOPO = { donna: ['infermeria', 'donna f| Oggi hanno bussato in nove. Sette
 export const RACCOLTO = 8;
 // I capitoli da cui si può costruire, e quante mani ci sono in tutto
 const CAP = ['ritorno', 'cap3', 'cap4', 'cap5'], fatte = () => S.flags.opere || [], opereDi = id => OPERE.find(o => o.id === id);
-export const mani = () => CAP.filter(F).length * 2 + INCARICHI.filter(q => fatto(q.id)).length - fatte().reduce((a, id) => a + (opereDi(id)?.m || 0), 0);
+export const mani = () => CAP.filter(F).length * 2 + INCARICHI.filter(q => fatto(q.id)).length + (S.met.arresi ? 1 : 0) - fatte().reduce((a, id) => a + (opereDi(id)?.m || 0), 0);
 export const aperto = () => !S.storia && F('ritorno') && !(F('serata') && !F('piano')) && !F('soglia1');
 export const possibili = () => OPERE.filter(o => !fatte().includes(o.id) && (!o.se || o.se()));
 const pronta = () => aperto() && possibili().some(o => o.m <= mani());
@@ -90,6 +91,8 @@ async function costruisci(C, o) {
 }
 export const cantiere = async C => {
   C.scene(); if (!S.met.cantiere) { S.met.cantiere = 1; await D(C, `| Un tavolo pieno di disegni. Alcuni sono progetti. Uno è un cavallo.\n| Sopra c'è un biglietto di Mina: «Chi arriva alla Rocca vuole dare una mano. Le mani ci sono. Dite voi da dove si comincia.»\n| Le mani arrivano con la gente: qualcuna a ogni capitolo, una in più per ogni favore concluso.`); }
+  // Chi si è arreso negli scontri ha raccontato in giro com'è andata
+  if (aperto() && !S.met.arresi && S.flags.arresi >= TANTI) { S.met.arresi = 1; await D(C, `| Davanti al tavolo c'è un uomo con le mani bene in vista. Porta una giacca da soldato con le mostrine scucite.\n| «Mi sono arreso a voi, tempo fa. Mi avete lasciato andare.»\n| Guarda i progetti. Ne raddrizza uno.\n| «Sono un carpentiere. Lo ero prima. Se posso.»\naren f| Il cavallo no. Tutto il resto sì.\n| C'è un paio di mani in più.`); C.save(); }
   const P = possibili(), n = mani(); if (!P.length) return D(C, fatte().length === OPERE.length ? '| Tutti i progetti hanno una riga sopra: fatto. È rimasto solo il cavallo.' : '| Per adesso non c\'è altro da costruire.');
   if (!aperto()) return D(C, '| Stasera non lavora nessuno.');
   const r = await C.choose(`Mani libere: ${n}. Che cosa si costruisce?`, [...P.map(o => `${o.t} (${o.m} mani)${o.m > n ? ' · non bastano' : ''}`), 'Niente, per ora']), o = P[r]; if (!o) return; await D(C, `| ${o.t}. ${o.d}`); if (o.m > n) return D(C, '| Le mani non bastano ancora. Chi aiuta qualcuno, di solito, ne trova una in più.');
