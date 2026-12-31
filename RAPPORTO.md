@@ -899,3 +899,9 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Schermo buio illuminato dai suoni e passi da riconoscere: valgono solo in questa storia.
 - Prova `orecchio`: quattro partite con scelte ed errori diversi; controlla che ogni passo sia di una persona sola, che il buio si apra dove serve e che sparisca fuori dalla storia.
 - Limiti: volti classici finché non arrivano quelli dell'autore; niente prova su un telefono vero.
+
+## 0.168.0: «La traduttrice»
+
+- Storia seria aperta a tutti: circa 3000 parole a partita, cinque momenti liberi, cinque frasi da tradurre, tre finali, nessuno scontro.
+- Prova `traduttrice`: cinque partite, traducendo fedele, dolce, duro e misto; controlla che le risposte dei comandanti vadano d'accordo con quello che si è detto.
+- Limiti: volti classici finché non arrivano quelli dell'autore; niente prova su un telefono vero.
