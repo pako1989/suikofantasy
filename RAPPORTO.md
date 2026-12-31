@@ -956,6 +956,13 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Limiti: volti classici finché non arrivano quelli dell'autore; niente prova su un telefono vero.
 - «Bandiera gialla»: circa 3400 parole a partita, tre notti, tre scontri, tre finali. La prova `bandiera` gioca quattro partite con cure diverse e controlla tutti i 386 modi in cui possono finire le tre notti: si può sempre andare avanti, con le cure giuste si salvano tutti, e chi non c'è più non parla. Misure: Normale 98-100%, Difficile 55-100%.
 
+## 0.176.0: «Non correre»
+
+- Storia di paura, circa 2600 parole a partita: tre giorni, tre notti da attraversare a piedi, tre scontri, tre finali. Prova `correre`: quattro partite dall'inizio alla fine.
+- La ricerca sulla mappa è giocata davvero dalla prova, in tutte e tre le notti: con prudenza si arriva sempre (20-50 secondi), dritti senza badarci si viene presi quasi sempre, di corsa pure. Chi resta fermo quando è visto non viene preso.
+- Misurati quaranta scontri per difficoltà: Normale 93-100%, Difficile 40-100%.
+- Limiti: volti classici finché non arrivano quelli dell'autore; la ricerca non è stata provata con le dita su un telefono vero.
+
 ## 0.177.0: a ognuno la sua musica
 
 - Misurati prima attese negli scontri (circa un secondo e mezzo a mossa, mezzo a velocità tripla), corone guadagnate e spese, parole di fila in ventiquattro storie a parte: niente da correggere.

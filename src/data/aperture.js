@@ -195,6 +195,10 @@ A('legno', 'Spade di legno', 'villaggio', { strati: [
   [.05, q => q.cielo([0, '#7ab0d0'], [.6, '#bcdce0'], [1, '#f0e8c0'])],
   [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#7a9a50'); cose(q, [['flagVq', -40, 30, 1], ['flagLVq', 44, 30, 1]]); chi(q, [['bertaVq', 0, 54, 'down0']], { s: 1 }); }],
 ], vivo: [] }, 'Ogni sette anni Valdiqua e Valdilà si fanno la guerra. Tre bandiere, tre giorni, spade di legno.', 'Alle sei si smette, anche se si sta vincendo. Chi vince tiene la chiave del ponte.', 'Le spade le fa Berta, per tutti e due. E chi fa le spade, dice la regola, non gioca.');
+A('correre', 'Non correre', 'gelo', { strati: [
+  [.05, q => q.cielo([0, '#1c2440'], [.6, '#3a4666'], [1, '#6a7690'])],
+  [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#c8d4e4'); cose(q, [['casaK2', -46, 12, 1], ['carroNc', 50, 34, 1]]); chi(q, [['ildeNc', -6, 44, 'side0']], { s: 1 }); }],
+], vivo: [] }, 'Selvarupe sta in fondo al bosco. Sul foglio ci sono ventitré abitanti, e ogni anno una riga in rosso: non pernottare.', 'Ilde Marani è venuta a contarli. Fa sempre così: conta tutto due volte, e riparte.', 'Il vetturino le ha dato un consiglio solo. Qualunque cosa veda, non corra.');
 A('bandiera', 'Bandiera gialla', 'triste', { strati: [
   [.05, q => q.cielo([0, '#5a6274'], [.6, '#98a0ac'], [1, '#c8c8c4'])],
   [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#6a4a34'); cose(q, [['bandieraQr', 20, 14, 1.1], ['cassettaQr', -44, 30, 1], ['lanciaQr', 54, 40, 1]]); chi(q, [['eleonoraQr', -14, 44, 'side0']], { s: 1 }); }],
