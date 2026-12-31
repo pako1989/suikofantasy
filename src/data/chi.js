@@ -209,6 +209,21 @@ export const CHI = {
     teoPa: [0, 0, ['latta', 'Sta sempre con Latta.']], teo: '=teoPa', doraX: ['Bambina', 'Vince a nascondino, anche da grande. Gliel\'hanno detto.'], zaira: [0, 0, ['sinPa', 'Quella è l\'altra metà di qualcosa di suo.']], sinPa: ['Chi tiene le chiavi', 'Le porte non la convincono. Teneva aperto alle altre.'], genoLt: ['Vicina', 'Arriva con lo stufato e il vestito buono.', ['teoPa', 'Conosce Teo da quando viveva in discarica.']],
     doraUf: ['Impiegata', 'Di solito sta dietro uno sportello.', ['doraX', 'È Dora, da grande.']], vecUf: ['Impiegata', 'Conta le luci che restano.', ['doraUf', 'È Dora, ancora più avanti.']], lattaUf: ['Automa', 'Lavora allo sportello.', ['latta', 'È Latta, fra molti anni.']], teoUf: ['Teo, da grande', 'È passato molto tempo anche per lui.', ['teoPa', 'È Teo, fra molti anni.']],
   },
+  giganti: {
+    egleGg: 0, brigidaGg: 0, corinnaGg: 0, costanteGg: 0, piladeGg: ['Il ragazzo dei manifesti', 'Undici anni e un pennello. Conta tutto.'], olivaGg: ['Pilota della Baronessa', 'Guida un gigante e fa la maglia, nello stesso momento.'], teobaldoGg: ['Ingegnere della Compagnia', 'Gentile, preciso, e poco contento dei numeri che porta.'],
+  },
+  posa: {
+    neddaPs: 0, adalgisaPs: ['Una donna del paese', 'Sta sempre con le maniche rimboccate. Non si siede mai.'], attilioPs: ['Guida di montagna', 'Adesso vende corde, e in montagna ci manda gli altri.'], mafaldaPs: ['Ostessa', 'Dà da mangiare a chiunque faccia domande.'], ildaPs: ['Postina', 'Cammina sempre davanti a tutti.'], palmiraPs: ['Levatrice', 'Ha fatto nascere metà del paese. Parla piano.'],
+  },
+  maschere: {
+    lucillaCn: 0, artemisiaCn: ['Donna Artemisia', 'Una faccia presa in prestito: ricca, annoiata, viene da lontano.'], doraCn: ['Dora', 'Una faccia presa in prestito: vende candele, ed entra da ogni porta di servizio.'], onorinaCn: ['La signorina Onorina', 'Una faccia presa in prestito: restaura soffitti, e non parla.'], eufemiaCn: ['Contessa', 'Riceve il giovedì. Guarda le mani prima della faccia.'], cardoneCn: ['Mercante di metalli', 'Vende catene. Riconosce i clienti dal naso.'], serafinoCn: ['Direttore del teatro', 'Sa chi è entrato in scena dal passo.'], brunettoCn: ['Pittore del teatro', 'Dipinge fondali e nuvole. Parla per due.'], pippoCn: ['Garzone di Cardone', 'Conta le viti, e guarda le candele storte.'], zampaCn: ['Facchino di Cardone', 'Solleva casse, e il resto.'], vieriCn: ['Suggeritore del teatro', 'Vive nella buca. Scrive molto grande, per leggere al buio.'],
+  },
+  nome: {
+    holtPn: 0, lorisPn: ['Sergente', 'Tiene il registro del forte da undici anni. Domani parte, per via del ginocchio.'], cosmoPn: ['Soldato', 'Fischia sulla S, e conta le finestre.'], tesioPn: ['Soldato', 'Grida sempre, anche da vicino.'], ghinoPn: ['Cuoco del forte', 'Parla con la bocca piena. Fa quarantaquattro scodelle tutte le sere.'], mirettaPn: ['Una ragazza', 'Arriva di notte dal bosco, con una giubba verde troppo grande.'], scarsiPn: ['Caporale della Lega', 'Non perde mai niente. Se ne vanta.'],
+  },
+  tavola: {
+    padreVt: ['Generale, padre di Kasimir e Selene', 'Parla pochissimo, e sempre in piedi. Di notte fa il giro delle finestre.'], trudeVt: ['Governante', 'Serve a tavola in una casa dove si sentono i cucchiai. Riempie lei i silenzi, con la minestra.'], hankeVt: ['La madre di un soldato', 'Suo figlio è tornato da Passo Lungo. È venuta a dirlo.'], dornVt: ['Commissario', 'Gentile. Fa una domanda sola, e poi aspetta.'],
+  },
   traduttrice: {
     vandaTr: 0, belcastroTr: ['Maresciallo', 'Comanda l\'esercito di qua. Ha le mani curate e tiene la porta a tutti.'], ragnaTr: ['Generale', 'Comanda l\'esercito di là. Mangia le mele col coltello.'], timoTr: ['Scrivano', 'Scrive tutto quello che si dice al tavolo. Dice di sapere dodici parole.'], celsoTr: ['Oste della dogana', 'Cucina per le due parti, e mescola le due lingue.'], ghitaTr: ['Sergente', 'È la scorta di chi traduce.'], ormTr: ['Soldato', 'Fa la guardia dall\'altra parte della riga.'],
   },

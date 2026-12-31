@@ -191,6 +191,51 @@ Lamberto impara a rifare i letti: la camera sette, alla fine, gli viene. E Isaur
 Ogni tanto un pallone storto fa tre ore controvento per venirla a trovare. Il tè è già pronto. Non lo lascia più raffreddare aspettando il momento giusto.`, `Isaura parte con Nilla e Zanobi: alla ditta serviva qualcuno che sapesse dove va messa la roba. La casetta resta aperta per chi passa, con un biglietto: «Fermatevi. Non dite *poi*».
 
 La vecchia pendola batteva tredici colpi, e adesso Isaura sa che ora è, la tredicesima. È adesso.`] },
+  giganti: { c: `I giganti di Ferralba non erano lottatori. Ansaldo, il fondatore, li aveva costruiti per tenere su la volta di roccia sotto la città, sopra un lago. Morì prima di spiegarlo, e tre furono venduti alle fiere.
+
+Costante, rimasto solo, reggeva tutto da sessant'anni. Primo, il gigante nuovo della Compagnia, era il quarto: voleva soltanto tornare a casa.`, f: [`Egle gli ha detto «Reggi», e loro reggono. La fonderia non l'ha comprata nessuno: nessuno compra una fonderia che tiene su una città.
+
+Ogni mattina qualcuno scende col carbone, e chiede ai quattro se hanno bisogno di qualcosa.`, `Brigida ha fuso tutto: i cancelli, le macchine, il martello di famiglia. Ne sono venute quattro colonne, e Costante ha abbassato le braccia.
+
+Adesso i giganti posano le rotaie verso nord, e comanda lei. La prima notte Costante le ha alzate ancora, sotto le stelle. Per abitudine.`, `Egle aveva letto il registro, l'asta dell'acqua e la scritta: d'inverno in quattro, d'estate ne basta uno. «Datevi il cambio.»
+
+Il Palio adesso è questo: il primo del mese un gigante esce dalla scala e un altro scende. Sul manifesto c'è scritto: «Costante. Oggi riposa».`] },
+  posa: { c: `Elmo, il falegname, non era sceso verso il mare. È morto nel rifugio, la decima notte, dopo aver dato la coperta a Ilda e i fagioli a tutti. Aveva chiesto lui di dire che era scappato: Adalgisa arrabbiata avrebbe continuato a vivere.
+
+L'ultima mattina gli altri otto lo misero in posa in mezzo a loro. Da allora, a turno, ogni primo del mese lasciano qualcosa sullo scalino di Adalgisa.`, f: [`Nedda le ha detto la verità. Adalgisa ha ringraziato, ha pagato la stampa, e ha riportato a ognuno degli otto quello che le avevano lasciato.
+
+A primavera sulla lapide c'era un nome in più. Loro stavano in fondo, vicini, come in posa. Lei si è spostata un poco sulla panca.`, `Nedda le ha detto che rideva. Adalgisa ha litigato con mezzo paese, e quell'inverno ha spaccato la legna da sola.
+
+Il primo del mese, prima dell'alba, sullo scalino adesso arrivano nove cose. L'ultima è una candela.`, `Adalgisa è entrata da sola nell'ultima lastra, e ha sentito Elmo. Poi ha detto che lo sapeva dalla prima sera: chi scappa si porta il cappello buono. Non l'aveva mai detto agli otto perché, se lo diceva, smettevano di venire.
+
+Hanno cenato tutti insieme. Nella fotografia nuova non sta fermo nessuno.`] },
+  maschere: { c: `Il lampadario del Teatro Lauri è caduto per tre cose piccole. Cardone aveva venduto una catena usata. La contessa Eufemia l'aveva fatto abbassare di due braccia, per il vestito. Serafino aveva firmato un controllo mai fatto. Ognuno conosceva soltanto la sua parte, e credeva di essere l'unico.
+
+Non era morto nessuno. Lo aveva inventato Vieri, il suggeritore, per far scappare Lucilla prima che la arrestassero. È lui che, quindici anni dopo, le ha scritto la verità.`, f: [`Lucilla ha suonato la campana delle prime e ha raccontato tutto davanti alla città, con quei quattro che reggevano la corda. La gente ha riso di loro come per quindici anni aveva riso di lei.
+
+Ha riavuto il nome, su una targa. Chi si era affezionato a una delle sue facce ha chiesto dov'era finita. «È partita», ha risposto lei.`, `Lucilla ha fatto posare il lampadario, e ha detto ai tre che cosa si erano nascosti a vicenda per quindici anni di cene. Poi se n'è andata all'alba, con una valigia sola.
+
+Una settimana dopo, sul teatro, c'era una targa nuova: «Il lampadario lo abbiamo fatto cadere noi». Quattro firme.`, `Lucilla è salita sulla scala e ha acceso le ottantotto candele, mentre chi reggeva la corda raccontava la sua parte, uno per volta. Alla fine nessuno aveva mollato, e pesava meno.
+
+Chi le voleva bene l'ha riconosciuta senza le facce. A Candelora si dice ancora «fare come la Lucilla». Adesso vuol dire accendere tutto.`] },
+  nome: { c: `Sul registro di Forte Falco c'erano quarantaquattro nomi, e nel forte quarantatré persone. Isacco Forse non è mai esistito: lo aveva inventato la sergente Loris, perché il suo rancio andasse a chi arrivava affamato al cancello. Chi arrivava era Isacco, finché non se la sentiva di dire il suo nome.
+
+Sono stati Isacco tutti, uno per volta. Anche Holt, per ventidue giorni.`, f: [`Holt ha scritto il nome di Miretta senza chiederglielo. L'ha salvata, e si è preso anche il suo debito: tre corone al mese, per quattro anni.
+
+«Potevi chiedermelo», gli ha detto lei. «Era mio.» Da allora, prima di scrivere un nome, aspetta.`, `Il caporale ha salutato il signor Isacco Forse, undici anni di servizio, e se n'è andato. Miretta ha portato quel nome per nove anni, prima di riprendersi il suo.
+
+Il rancio in più, però, adesso aveva un padrone. Così Holt ha cominciato a mettere in tavola metà del suo, per chi arriva.`, `Holt ha fatto l'appello davanti al caporale. Al nome di Isacco nessuno ha risposto per nessuno. Poi la ragazza ha fatto un passo avanti: «Corsi, Miretta. Presente».
+
+Sotto il suo nome la sergente ha riscritto quello di Isacco. Il posto si lascia sempre.`] },
+  tavola: { c: `L'ordine di tenere Passo Lungo fino all'ultimo uomo era del generale Vohl. Lassù c'era suo figlio, e lui lo sapeva. Tre ore dopo ne ha mandato un altro, «scendete, subito», che non è mai arrivato: la linea era interrotta.
+
+Kasimir è sceso lo stesso, con centoventi persone. A tavola suo padre non gli ha chiesto niente, perché Kasimir non sa mentire: finché taceva, nessuno poteva scrivere niente.`, f: [`Kasimir ha detto la verità in piedi, davanti al commissario. Lo hanno degradato a tenente.
+
+Le mostrine gliele ha scucite suo padre, un punto alla volta, sulla porta di casa. «Hai parlato troppo», ha detto. E poi: «L'hai detto bene».`, `Kasimir ha taciuto, e il generale ha messo sul tavolo il suo telegramma. Si è preso anche l'ordine di scendere. Gli hanno tolto il comando la sera stessa.
+
+Alle due di notte si è seduto sugli scalini, accanto a suo figlio. Non si sono detti niente fino a quando ha fatto chiaro.`, `Kasimir si è alzato e ha detto a memoria i nomi dei suoi soldati, col grado, e dopo ogni nome «a casa». Ci sono volute tre ore. Ne mancava uno, e l'ha detto suo padre: «Vohl, Kasimir. A casa».
+
+Il verbale di Selene è di una riga: «Cena in famiglia. Nessun rilievo».`] },
   traduttrice: { c: `La guerra era cominciata per una parola: «vàrd», cioè «di tutti e due». Nella traduzione che fece partire i treni c'era scritto «nostro», e per cinque anni Vanda ha creduto di averla sbagliata lei.
 
 La sua traduzione era giusta. L'aveva corretta il maresciallo Belcastro, col righello. Il generale Ragna se n'era accorta, e aveva taciuto. Tutti e due parlano le due lingue: al tavolo Vanda serviva solo per dare la colpa a qualcuno.`, f: [`Vanda ha firmato: «errore di traduzione». A mezzanotte la guerra è finita, e trecentododici persone sono tornate a casa.
@@ -473,6 +518,11 @@ export const INDIZI = {
   drago: [ULTIMA, ULTIMA, 'Conta come ti sei avvicinata a lui, stagione dopo stagione. Con la corda si fa prima, ma se ne ricorda.'],
   muro: [ULTIMA, ULTIMA, 'La notte, quando bussano, si può anche rispondere. Più di una volta.'],
   faro: ['Nel faro ci sono carte e oggetti che raccontano una vecchia notte. Leggi tutto prima dell\'alba.', 'Dipende dall\'ultima scelta, all\'alba.', 'Si può arrivare all\'alba anche senza aver capito tutto.'],
+  giganti: ['Dipende da che cosa dice Egle alla fine.', 'Dipende da che cosa dice Egle alla fine.', 'La terza risposta c\'è solo per chi ha letto bene: un registro, una scritta e un\'asta.'],
+  posa: ['Dipende da che cosa si risponde l\'ultima mattina.', 'Dipende da che cosa si risponde l\'ultima mattina.', 'La terza risposta c\'è solo per chi ha guardato bene la casa di Adalgisa: la finestra e lo scalino.'],
+  maschere: ['Dipende da che cosa si decide sotto il lampadario.', 'Dipende da che cosa si decide sotto il lampadario.', 'La terza strada si apre solo a chi ha sentito tutte e tre le risposte: ognuno le dice a una faccia sola.'],
+  nome: ['Dipende da che cosa si fa del registro, all\'alba.', 'Dipende da che cosa si dice al caporale, all\'alba.', 'La terza risposta non c\'è sempre: conta la prima domanda fatta nel bosco.'],
+  tavola: ['Dipende da che cosa fa Kasimir, davanti all\'ultima domanda.', 'Dipende da che cosa fa Kasimir, davanti all\'ultima domanda. L\'altra risposta.', 'La terza risposta non c\'è sempre: conta come si è stati a tavola tutte e tre le sere.'],
   traduttrice: ['Dipende da che cosa si fa della penna, l\'ultimo giorno.', 'Dipende da chi deve sentire, l\'ultimo giorno.', 'La terza risposta non c\'è sempre: conta come si è tradotto nei primi due giorni.'],
   orecchio: ['Dipende da chi bussa, l\'ultima sera.', 'Dipende da che cosa si dice, quando si apre la porta.', 'Dipende da che cosa non si dice, quando si apre la porta.'],
   scelte: ['La città può sapere, oppure no. Poi c\'è una cosa da tenere addosso ancora un giorno.', 'La città può sapere, oppure no. C\'è chi il segreto lo ha sempre tenuto.', 'Se la città sa, qualcuno chiederà del ferro.'],

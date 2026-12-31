@@ -13,7 +13,7 @@ import { Audio } from './audio.js';
 import { passo } from './suoni.js';
 import { STORY, D } from './data/story.js';
 import { alFalo, chatsNow } from './data/chats.js';
-import { aperti, nuovi, rivivi, titolo } from './occhi.js';
+import { aperti, nuovi, rivivi, titolo, daSentire, racconti, fatta } from './occhi.js';
 import { voci } from './voci.js';
 import { racconta } from './quadri.js';
 import { filmatoStoria, inArrivo } from './filmato.js';
@@ -100,7 +100,7 @@ export class World {
   serveCura() { const giu = S.party.some(k => S.roster[k] && S.roster[k].pv < stats(k).pv * .4); this.piano = giu ? pianoCura() : null; ui.bcura.classList.toggle('hide', !this.piano); }
   cura() { const p = pianoCura(); if (!p || this.lock || this.g.mode !== 'world') return; curaGruppo(p); Audio.sfx('heal'); for (const e of this.ents) if ((e.hero || e.fol) && e.a > .5) this.emote(e, '♥'); ui.toast('Usati: ' + Object.entries(p.usati).map(([k, n]) => `<b>${ITEMS[k].name}</b> ×${n}`).join(', ')); this.serveCura(); this.g.fissa?.(); }
   // Chi è seduto davanti a una panca o a uno sgabello ci sta sopra, gli altri per terra
-  seduta(e) { const k = e.x + ',' + e.y; if (e.posto !== k) { e.posto = k; e.panca = this.stage.props.some(p => { const w = { panchineT: 34, divanoT: 34, panca: 26, sgabello: 10, poltrona: 14, poltrone: 34, letto: 20 }[p.k]; return w && Math.abs(p.x - e.x) < w && e.y - p.y > -4 && e.y - p.y < 26; }); } return e.panca; }
+  seduta(e) { const k = e.x + ',' + e.y; if (e.posto !== k) { e.posto = k; e.panca = this.stage.props.some(p => { const w = { panchineT: 34, divanoT: 34, panca: 26, sgabello: 10, poltrona: 14, poltrone: 34, letto: 20, sediaVt: 12, sediaMVt: 12 }[p.k]; return w && Math.abs(p.x - e.x) < w && e.y - p.y > -4 && e.y - p.y < 26; }); } return e.panca; }
   // Se un compagno parla mentre è ancora nascosto dietro al protagonista, tutto il gruppo gli si mette accanto
   // Un compagno che prende la parola senza essere in scena arriva da dietro il gruppo. Alla fine della scena se ne va da solo
   chiama(who) {
@@ -179,8 +179,9 @@ export class World {
   }
   // Riposo al cristallo: cura, salva e, se ci sono, propone le conversazioni facoltative
   async camp(C) {
-    this.savePoint(); for (;;) { const L = alFalo(), R = auto.on ? [] : aperti(), nu = nuovi().length; if (!L.length && !R.length) return; ui.endSay(); const n = await ui.choose('Il gruppo riprende fiato. Con chi ti siedi?', [...L.map(c => c.t), ...(R.length ? [`Rivivi un momento con altri occhi${nu ? ` (${nu} ${nu > 1 ? 'nuovi' : 'nuovo'})` : ''}`] : []), 'Ripartiamo']);
+    this.savePoint(); for (;;) { const L = alFalo(), R = auto.on ? [] : aperti(), nu = nuovi().length, Q = auto.on ? [] : daSentire(), nq = racconti().length; if (!L.length && !R.length && !Q.length) return; ui.endSay(); const n = await ui.choose('Il gruppo riprende fiato. Con chi ti siedi?', [...L.map(c => c.t), ...(R.length ? [`Rivivi un momento con altri occhi${nu ? ` (${nu} ${nu > 1 ? 'nuovi' : 'nuovo'})` : ''}`] : []), ...(Q.length ? [`Ascolta un racconto${nq ? ` (${nq} ${nq > 1 ? 'nuovi' : 'nuovo'})` : ''}`] : []), 'Ripartiamo']);
       if (R.length && n === L.length) { const i = await ui.choose('Un momento che conosci, visto da chi era lì accanto.', [...R.map(o => titolo(o) + ((S.occhi || []).includes(o.id) ? ' ✓' : '')), 'Indietro']); if (R[i]) return rivivi(C, R[i].id); continue; }
+      if (Q.length && n === L.length + (R.length ? 1 : 0)) { const i = await ui.choose('Qualcuno ha una storia. Non è detto che sia vera.', [...Q.map(o => titolo(o) + (fatta(o) ? ' ✓' : '')), 'Indietro']); if (Q[i]) return rivivi(C, Q[i].id); continue; }
       const c = L[n]; if (!c) return;
       C.scene(); await C.fade(1, 300); const alzati = this.siediti(c.who); await C.fade(0, 450); await D(C, c.txt); await C.fade(1, 260); alzati(); await C.fade(0, 300); S.chat[c.id] = 1; ui.endSay(); ui.bars(false); const k = COMBOS.find(q => q.id === c.bond); if (k) { const b = S.bond ||= {}; b[k.id] = Math.min(3, (b[k.id] || 0) + 1); Audio.sfx('join'); ui.toast(`Legame più forte: <b>${k.name}</b> ora colpisce di più`); } save('auto'); }
   }

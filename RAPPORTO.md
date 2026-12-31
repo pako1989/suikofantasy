@@ -923,9 +923,20 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Squadre pronte: tre al massimo, nel menu del gruppo (prova `test/comodo.cjs`, su tre misure di schermo).
 - Limiti: misure da partite automatiche. Niente prova su un telefono vero.
 
+## 0.172.0: racconti al falò, «Un Vohl a tavola», «Il primo nome», «Buonasera a tutti e tre», «Fermi così», «Braccia in alto»
+
+- Racconti al falò: quattro leggende da circa 500 parole ciascuna, giocate con lo stesso motore delle scene riviste. La partita vera torna identica: lo controlla la prova `leggende`, in versione piccola e gonfiata.
+- «Un Vohl a tavola»: breve, tre cene in cui anche il silenzio è una risposta, un duello, tre finali. Prova `tavola`, cinque partite.
+- «Il primo nome»: breve, tre appelli, uno scontro, tre finali. Prova `nome`, quattro partite e scontri veri.
+- «Buonasera a tutti e tre»: tre giorni a ore contate, nove colloqui, due scontri che cambiano col sospetto, tre finali. Prova `maschere`, quattro partite e scontri veri.
+- «Fermi così»: circa 2600 parole a partita, nessuno scontro, tre finali. Prova `posa`, tre partite.
+- «Braccia in alto»: circa 2000 parole a partita, tre scontri con la regola nuova del vapore, tre finali. Prova `giganti`, tre partite e scontri veri; misurati in automatico quaranta partite per difficoltà (Normale 93-100%, Difficile 48-95%).
+- Aperture anime delle cinque storie, e quella di «La versione ufficiale». Suite completa: 145 prove; due fallite al primo giro, una corretta (una posa sbagliata in un quadro) e una dovuta al carico della macchina, ripassata da sola.
+- Limiti: volti classici nelle cinque storie finché non arrivano quelli dell'autore; niente prova su un telefono vero.
+
 ## 0.173.0: spiegazioni con calma
 
 - Trovato analizzando i primi scontri: le spiegazioni si accavallavano davanti al primo capo, sparivano da sole, non si potevano rileggere e si ripetevano in ogni storia.
-- Ora tre righe al massimo per scontro (controllati tutti gli scontri del gioco), ferme finché non si tocca, una volta sola per profilo. Chi ha già giocato non le rivede. Diciannove voci in Opzioni.
+- Ora tre righe al massimo per scontro (controllati tutti gli scontri del gioco), ferme finché non si tocca, una volta sola per profilo. Chi ha già giocato non le rivede. Venti voci in Opzioni.
 - Nuova prova `test/lezioni.cjs`. Corretta `test/bersaglio.cjs`, che falliva ogni tanto per caso.
 - Limiti: niente prova su un telefono vero.

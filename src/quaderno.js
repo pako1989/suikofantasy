@@ -19,6 +19,11 @@ import { attoKc, vistoKc, COSE58, pagina as taccuinoKc } from './data/story58.js
 import { attoSz, vistoSz, COSE59 } from './data/story59.js';
 import { attoAo, vistoAo, COSE60 } from './data/story60.js';
 import { attoTr, vistoTr, COSE62, FRASI62 } from './data/story62.js';
+import { attoVt, vistoVt, COSE63, zitto } from './data/story63.js';
+import { attoPn, vistoPn, COSE64 } from './data/story64.js';
+import { attoCn, vistoCn, prove as proveCn, COSE65, PROVE65, NOMEF, faccia as facciaCn } from './data/story65.js';
+import { attoPs, vistoPs, COSE66, REGISTRI } from './data/story66.js';
+import { attoGg, vistoGg, COSE67 } from './data/story67.js';
 import { COSE56, SERE56, visto as vistoPa, luci as luciPa, GIA as GIA56 } from './data/story56.js';
 import { COSE55, CLIENTI, visto as vistoUf, luci as luciUf } from './data/story55.js';
 import { CASE52, ORDINE52, SCRICCHIOLII, messi, fatta } from './data/story52.js';
@@ -163,6 +168,32 @@ const PAGINE = {
   spai1(carta) {
     const visti = S.flags.vistiCs || {}, chiaro = t => t.split('\n')[0].replace(/^\| /, '').replace(/\*/g, '');
     for (const k of ORDINE52) { const q = CASE52[k], m = messi(k), V = Object.keys(visti[k] || {}), n = S.flags.rumoriCs?.[k] || 0; carta(`Da ${q.nome}${fatta(k) ? ': fatto' : ''}`, `<p>${Object.entries(q.cose).map(([c, o]) => `<b>${esc(o.n[0].toUpperCase() + o.n.slice(1))}</b>: ${m[c] ? 'posa qui: ' + esc(q.posti[m[c]].l) : 'ancora in tasca'}.`).join('<br>')}</p>${V.length ? V.map(p => `<p><b>${esc(q.posti[p].l[0].toUpperCase() + q.posti[p].l.slice(1))}</b><br>${esc(chiaro(q.posti[p].t))}</p>`).join('') : ''}${n ? `<p><i>Scricchiolii: ${n} su ${SCRICCHIOLII}.</i></p>` : ''}`); }
+  },
+  giganti(carta) {
+    ['La fonderia', 'In piazza', 'Sotto la fonderia'].forEach((t, i) => { const L = i <= attoGg() ? Object.entries(COSE67[i]).filter(([k]) => vistoGg(k)) : []; if (L.length) carta(t, L.map(([, c]) => `<p>${esc(c[0])}</p>`).join('')); });
+    carta('Il vapore', '<p>I giganti hanno una caldaia. Il vapore sale di una tacca a ogni loro turno, e più ce n\'è più i colpi fanno male. Le tecniche grosse lo consumano.</p><p>Oltre le cinque tacche salta la valvola: si perde il turno. Una palata di troppo nella caldaia degli altri fa lo stesso effetto. Una secchiata lo abbassa.</p>');
+  },
+  posa(carta) {
+    const T = ['In paese', '', 'In paese, il secondo giorno', '', 'In paese, l\'ultimo giorno'], F = S.flags.regPs || [];
+    for (let i = 0; i <= Math.min(4, attoPs()); i += 2) { const L = Object.entries(COSE66[i]).filter(([k]) => vistoPs(k)); if (L.length) carta(T[i], L.map(([, c]) => `<p>${esc(c[0])}</p>`).join('')); }
+    F.forEach((v, i) => carta(REGISTRI[i].titolo, Object.entries(REGISTRI[i].va).map(([a, b]) => `<p>${esc(REGISTRI[i].A[a].t)} <em>${esc(REGISTRI[i].B[b].t.split(/[:,]/)[0])}</em></p>`).join('') + `<p>${esc(REGISTRI[i].fatto)}</p>`));
+    if (!attoPs()) carta('Le lastre', '<p>Sono all\'ecolite. Con una lampada dietro ci si entra: è tutto fermo, e di ognuno si sente l\'ultima frase detta prima dello scatto.</p><p>Per uscire si torna dalla parte della macchina.</p>');
+  },
+  maschere(carta) {
+    const T = ['La piazza, il primo giorno', 'La piazza, il secondo giorno', 'La piazza, l\'ultimo giorno'], P = proveCn();
+    if (P.length) carta('Che cosa è successo al lampadario', P.map(k => `<p>${esc(PROVE65[k])}</p>`).join(''));
+    for (let i = 0; i <= Math.min(2, attoCn()); i++) { const L = Object.entries(COSE65[i]).filter(([k]) => vistoCn(k)); if (L.length) carta(T[i], L.map(([, c]) => `<p>${esc(c[0].replace(/\*/g, ''))}</p>`).join('')); }
+    carta('Le tre facce', `<p>Adesso: ${esc(NOMEF[facciaCn()])}.</p><p>Donna Artemisia è una di loro. Dora non conta niente. Onorina non può ripetere quello che sente.</p><p>Ogni visita costa un'ora, e anche cambiarsi. Al cambio qualcosa di prima resta addosso.</p>`);
+  },
+  nome(carta) {
+    const T = ['Il forte, la prima sera', 'La branda di Isacco', 'I vecchi registri'];
+    for (let i = 0; i <= Math.min(2, attoPn()); i++) { const L = Object.entries(COSE64[i]).filter(([k]) => vistoPn(k)); if (L.length) carta(T[i], L.map(([, c]) => `<p>${esc(c[0])}</p>`).join('')); }
+    if (!attoPn()) carta('Il lavoro', '<p>Chiamare i nomi, e ascoltare chi risponde. Appello alla sera, a mezzanotte e all\'alba.</p>');
+  },
+  tavola(carta) {
+    const T = ['La prima sera', 'Il secondo giorno', 'Il terzo giorno'];
+    for (let i = 0; i <= Math.min(2, attoVt()); i++) { const L = Object.entries(COSE63[i]).filter(([k]) => vistoVt(k)); if (L.length) carta(T[i], L.map(([, c]) => `<p>${esc(c[0])}</p>`).join('')); }
+    carta('A tavola', `<p>${zitto() ? 'Quando sto zitto, parla qualcun altro. Volte in cui ho taciuto fino in fondo: ' + zitto() + '.' : 'Un Vohl a tavola parla poco. Quando nessuno risponde, dice Trude, qualcuno poi dice una cosa.'}</p>`);
   },
   traduttrice(carta) {
     const T = ['La dogana, il primo giorno', 'La prima sera', 'Il secondo giorno', '', 'Il terzo giorno'];
