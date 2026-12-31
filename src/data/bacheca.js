@@ -2,6 +2,7 @@
 // Ogni filo ha tre passi: `chi` lo scrive (deve essere nel gruppo), `se` quando compare, `txt(r)` i biglietti [firma, testo], dove r è la riga che Aren ha aggiunto al passo prima.
 // `scrivi`: le righe fra cui Aren può scegliere. S.flags.bacheca[id] = { p: passi letti, r: [righe scelte], v: visita in cui si è letto }. Il passo dopo compare solo tornando alla Rocca (S.flags.bachecaV conta le visite). Nessun premio, nessuna risposta sbagliata.
 import { nuoviG } from './gazzetta.js';
+import { nuoviC } from './commissioni.js';
 import { S } from '../state.js';
 import { STORY } from './story.js';
 import { bacheca } from '../bacheca.js';
@@ -50,6 +51,6 @@ export const scrivi = (f, i) => { S.flags.bacheca[f.id].r[letti(f) - 1] = i; };
 export const POSTO = [17.6, 12];
 const una = STORY.dress;
 STORY.dress = (m, W) => {
-  una(m, W); if (S.storia || m !== 'rocca' || !F('cap2')) return; S.flags.bachecaV = (S.flags.bachecaV || 0) + 1; const p = W.stage.addProp('sugheroB', ...POSTO, { id: 'sugheroB' }), segna = () => { p.segno = nuoviB().length + nuoviG().length > 0; }; segna();
+  una(m, W); if (S.storia || m !== 'rocca' || !F('cap2')) return; S.flags.bachecaV = (S.flags.bachecaV || 0) + 1; const p = W.stage.addProp('sugheroB', ...POSTO, { id: 'sugheroB' }), segna = () => { p.segno = nuoviB().length + nuoviG().length + nuoviC() > 0; }; segna();
   p.act = { l: 'Leggi', run: async C => { await bacheca(); segna(); C.save(); } };
 };

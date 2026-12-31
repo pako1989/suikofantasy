@@ -18,8 +18,8 @@ const { chromium } = require('playwright');
     S.storia = 'zaira'; if (Q.nuoviB().length) err.push('biglietti in un\'altra storia'); S.storia = undefined;
     // Schermo vero: si apre un filo, si risponde, si torna indietro
     st.newGame(); for (const k of ['aren', ...TUTTI]) st.addMember(k, 10); S.flags.cap2 = 1; S.flags.bachecaV = 1; auto.on = false; const { bacheca } = await import('/src/bacheca.js'); let chiuso = 0; bacheca().then(() => { chiuso = 1; }); const $ = s => [...document.querySelectorAll('#bacheca ' + s)], att = ms => new Promise(q => setTimeout(q, ms));
-    if (!$('.filo em').length) err.push('nessun filo nuovo a schermo'); $('.filo')[0].click(); if (!$('.riga').length) err.push('nessuna riga da aggiungere'); $('.riga')[0].click(); if (!$('.f.mio').length || $('.riga').length) err.push('la riga non resta'); const m = document.querySelector('#bacheca'); if (m.scrollWidth > m.clientWidth + 1) err.push('esce di lato'); $('.btn.k')[0].click(); $('.btn.k')[0].click(); await att(60); if (!chiuso) err.push('non si chiude');
-    window.riapri = () => { bacheca(); $('.filo')[1].click(); }; return { righe, err };
+    if (!$('.filo:not(.comm) em').length) err.push('nessun filo nuovo a schermo'); $('.filo:not(.comm)')[0].click(); if (!$('.riga').length) err.push('nessuna riga da aggiungere'); $('.riga')[0].click(); if (!$('.f.mio').length || $('.riga').length) err.push('la riga non resta'); const m = document.querySelector('#bacheca'); if (m.scrollWidth > m.clientWidth + 1) err.push('esce di lato'); $('.btn.k')[0].click(); $('.btn.k')[0].click(); await att(60); if (!chiuso) err.push('non si chiude');
+    window.riapri = () => { bacheca(); $('.filo:not(.comm)')[1].click(); }; return { righe, err };
   }).catch(e => ({ err: [e.stack] }));
   if (process.argv[2]) { await p.evaluate(() => window.riapri()); await p.waitForTimeout(700); await p.screenshot({ path: process.argv[2] + '/bacheca.png' }); }
   console.log(`${r.righe} biglietti letti`); console.log(r.err.length ? 'PROBLEMI\n' + r.err.join('\n') : 'Nessun problema'); await b.close(); process.exit(bad || r.err.length ? 1 : 0);

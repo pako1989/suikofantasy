@@ -1,0 +1,115 @@
+"""Disegna la versione a occhi chiusi di un ritratto che non ce l'ha: python3 tools/ciglia.py [id...]
+Toglie gli occhi riempiendo con la pelle intorno, poi traccia la palpebra abbassata; tutto il resto del volto resta identico.
+Per un volto nuovo: una voce in O con i riquadri dei due occhi (ciglia comprese) sul ritratto 600x700, poi
+python3 tools/ciglia.py <id>, python3 tools/ritratti.py, python3 tools/palpebre.py foglio.png, e guardare il foglio."""
+import sys
+from pathlib import Path
+import numpy as np
+from PIL import Image, ImageDraw
+
+R = Path(__file__).resolve().parent.parent
+O={ # x0,x1,alto,basso per occhio
+'tore':((317,370,276,314),(390,416,281,316)),'bruna':((303,346,292,320),(381,408,292,320)),'ademaro':((309,358,279,300),(394,418,278,300)),
+'ragazzaX':((287,352,257,298),(408,449,259,301)),'ginepraSp':((300,349,273,304),(389,412,275,303)),'tessaCu':((301,359,263,299),(396,426,281,314)),
+'daliaTe':((299,357,275,303),(390,412,274,302)),'ambraCv':((306,354,271,303),(393,415,275,305)),'elviraFa':((283,331,200,219),(373,408,202,221)),
+'toscaMu':((285,344,236,259),(390,425,237,260)),'gelsaDr':((279,332,194,218),(372,404,196,219)),'marziaCb':((288,343,241,271),(386,424,246,275)),
+'orsolaLz':((295,345,235,271),(398,438,235,272)),'erminiaVu':((279,343,225,257),(392,431,228,261)),'tulliaFl':((297,351,215,239),(393,434,220,242)),
+'eddaAs':((277,336,255,288),(383,438,259,290)),'nillaTc':((315,365,261,293),(403,438,264,295)),'vandaTr':((292,347,251,283),(398,444,254,284)),
+'bertaVq':((302,352,264,289),(399,435,267,290)),'zelmiraKc':((277,357,264,302),(400,456,266,306)),'bimba':((323,379,274,326),(408,421,275,317)),
+'nellaBu':((277,332,259,300),(383,423,263,303)),'bimbo':((312,362,274,326),(403,423,276,324)),'giudiceX':((316, 365, 245, 262),(404, 437, 245, 263)),
+'arenX2':((309, 356, 273, 303),(398, 417, 273, 303)),
+'donna':((307, 361, 269, 301),(393, 415, 271, 303)),
+'fabbro':((302, 341, 291, 320),(380, 409, 292, 321)),
+'contadino':((315, 361, 249, 278),(399, 420, 256, 282)),
+'doraUf':((278, 335, 225, 256),(377, 411, 232, 261)),
+'mercante':((326, 374, 272, 300),(407, 432, 282, 309)),
+'oste':((310, 354, 252, 288),(397, 425, 264, 298)),
+'registroX':((310, 368, 201, 222),(414, 446, 203, 224)),
+'barcaiolaX':((300, 352, 239, 265),(397, 438, 241, 267)),
+'isauraTc':((307, 357, 246, 270),(395, 427, 250, 272)),
+'teseoCv':((317, 362, 274, 301),(396, 418, 274, 299)),
+'sirioCv':((293, 345, 235, 270),(389, 416, 237, 273)),
+'vesna':((286, 352, 255, 298),(406, 447, 260, 300)),
+'nilde':((299, 352, 273, 303),(389, 409, 273, 304)),
+'corradoCu':((293, 349, 282, 320),(403, 441, 284, 322)),
+'santeDr':((303, 343, 245, 264),(395, 422, 248, 266)),
+'luciettaP':((304, 353, 239, 265),(399, 438, 241, 268)),
+'nicoFa':((270, 324, 248, 287),(377, 417, 250, 290)),
+'violaTe':((299, 354, 273, 303),(390, 412, 274, 305)),
+'minatore':((312, 354, 253, 282),(393, 424, 255, 284)),
+'nelaGf':((266, 335, 231, 274),(390, 435, 238, 279)),
+'orologiaiaX':((290, 339, 196, 218),(368, 396, 199, 221)),
+'pesatriceX':((325, 372, 272, 302),(408, 432, 281, 310)),
+'egisto':((301, 357, 234, 260),(394, 428, 238, 264)),
+'folcoFl':((291, 333, 225, 244),(381, 413, 229, 247)),
+'marfa':((304, 354, 280, 317),(397, 428, 281, 317)),
+'adeleAo':((268, 351, 275, 317),(411, 463, 280, 322)),
+'taddeoSp':((307, 363, 226, 261),(400, 434, 233, 266)),
+'cuoco':((319, 363, 264, 297),(393, 411, 273, 305)),
+'primoTn':((313, 362, 277, 325),(402, 422, 277, 322)),
+'uldFa':((295, 331, 197, 214),(379, 412, 200, 218)),
+'bettina':((303, 354, 279, 317),(397, 429, 281, 317)),
+'zanobiTc':((299, 336, 194, 212),(372, 397, 196, 213)),
+'cosimoTe':((308,357,273,303),(394,426,277,304)),
+}
+def sfoca(a,r):
+    z=a[150:380,220:490]; n=int(r*3)+1; g=np.exp(-np.arange(-n,n+1)**2/(2*r*r)); g/=g.sum(); o=np.zeros(a.shape,'float32')
+    for ax in (0,1):
+        P=np.pad(z,[(n,n) if ax==0 else (0,0),(n,n) if ax==1 else (0,0)],mode='edge'); L=z.shape[ax]
+        z=sum(w*(P[i:i+L] if ax==0 else P[:,i:i+L]) for i,w in enumerate(g))
+    o[150:380,220:490]=z; return o
+# capelli o occhiali vicini all'occhio: si cancella di meno; DX: quanto si va oltre l'angolo destro; SENZA: niente ciglia disegnate
+STRETTI={'ambraCv','ginepraSp','tore','orsolaLz','vandaTr','zelmiraKc','ademaro','mercante','pesatriceX','uldFa','registroX','corradoCu','arenX2','contadino','teseoCv','minatore'}
+SENZA={'giudiceX','santeDr','folcoFl','zanobiTc','uldFa','registroX','cosimoTe','egisto','taddeoSp','minatore','oste','arenX2'}
+DX={'orsolaLz':-3,'vandaTr':-3,'zelmiraKc':-4,'eddaAs':1,'bertaVq':1}
+def chiudi(n, occhi):
+    im=Image.open(R / f'ritratti/{n}.webp').convert('RGBA'); A=np.asarray(im).astype('float32').copy(); H,W=A.shape[:2]; Y,X=np.mgrid[0:H,0:W]
+    curve=[]
+    for k,(x0,x1,t,b) in enumerate(occhi):
+        cx,cy=(x0+x1)/2,(t+b)/2; rx,ry=(x1-x0)/2,(b-t)/2
+        # la pelle: il colore più chiaro e frequente sotto l'occhio
+        z=A[b+3:b+12,int(x0+rx*.4):int(x1-rx*.4),:3].reshape(-1,3); pelle=np.median(z,0)
+        d=np.sqrt(((A[...,:3]-pelle)**2).sum(-1))
+        ps=(3 if n in STRETTI else 8) if k==0 else 3; pd=3 if k==0 else DX.get(n,-1)
+        lx=np.where(X<cx,rx+ps,rx+pd); forma=((abs(X-cx)/lx)**(3.4 if n not in STRETTI else 2.6)+(abs(Y-cy)/(ry+3))**2.6)<1
+        netta=d<46
+        m=forma&(A[...,3]>200)
+        if n in ('tore','mercante','pesatriceX'):
+            o=((A[...,0]-A[...,2]>75)&(A[...,0]>140)).astype('float32'); m&=~(sfoca(o,1.4)>.22)
+        if n=='tore':
+            q=np.hypot((X-350)/29.,(Y-307)/35.); m&=~(abs(q-1)*31<2.6)
+        # si riempie solo con la pelle intorno
+        w=(netta&~m&(X>x0-14)&(X<x1+14)&(Y>t-12)&(Y<b+14)&(A[...,3]>250)).astype('float32')
+        nuovo=np.zeros((H,W,3),'float32'); peso=np.zeros((H,W),'float32')
+        for r,q in ((3,1),(7,.05),(16,.002)):
+            s=sfoca(w,r)
+            for c in range(3): nuovo[...,c]+=q*sfoca(A[...,c]*w,r)
+            peso+=q*s
+        nuovo/=np.maximum(peso,1e-9)[...,None]
+        scuro=A[t:b,x0:x1,:3].reshape(-1,3); scuro=scuro[np.argsort(scuro.sum(1))[:max(20,len(scuro)//25)]].mean(0)
+        orlo=sfoca(m.astype('float32')*1.0,.8)*m
+        for c in range(3): A[...,c]=np.where(m,A[...,c]*(1-orlo)+nuovo[...,c]*orlo,A[...,c])
+        curve.append((k,x0,x1,t,b,scuro,pelle))
+    out=Image.fromarray(A.clip(0,255).astype('uint8'),'RGBA')
+    S=6; L=Image.new('RGBA',(W*S,H*S),(0,0,0,0)); D=ImageDraw.Draw(L)
+    for k,x0,x1,t,b,scuro,pelle in curve:
+        rx=(x1-x0)/2; h=b-t; est=x0+1 if k==0 else x1-1-(2 if DX.get(n,-1)<0 else 0); ine=x1-2 if k==0 else x0+2
+        ye=t+h*.60; yi=t+h*.66; giu=max(4,min(9,h*.24)); col=tuple(int(v) for v in scuro)+(255,)
+        P=[]
+        for i in range(61):
+            u=i/60; x=est+(ine-est)*u; y=ye+(yi-ye)*u+giu*4*u*(1-u)*(.92+.16*u); P.append((x,y,u))
+        sp=max(1.5,min(2.7,h*.075))
+        for x,y,u in P:
+            g=sp*(.55+.75*np.sin(np.pi*min(1,u*.9+.12))**.8)*(1 if u<.75 else 1-(u-.75)*2.2); r=max(.35,g/2)*S; D.ellipse((x*S-r,y*S-r,x*S+r,y*S+r),fill=col)
+        v=-1 if k==0 else 1   # ciglia, verso l'esterno
+        for u,l in () if n in SENZA else ((.0,4.2),(.1,3.6),(.21,2.8)):
+            x,y,_=P[int(u*60)]; l*=min(1,rx/22); D.line((x*S,y*S,(x+v*l*(1-u*2))*S,(y+l*(.35+u*2.6))*S),fill=col,width=int(1.1*S))
+        # la piega della palpebra
+        piega=tuple(int(p*.62+s*.38) for p,s in zip(pelle,scuro))+(190,)
+        Q=[(est+(ine-est)*(u:=.12+.7*i/30), t+h*.20+giu*.0-4*u*(1-u)*h*.10) for i in range(31)]
+        for x,y in Q: r=.5*S; D.ellipse((x*S-r,y*S-r,x*S+r,y*S+r),fill=piega)
+    L=L.resize((W,H),Image.LANCZOS); al=out.getchannel('A'); 
+    out.alpha_composite(L); out.putalpha(al); return out
+if __name__=='__main__':
+    for n in sys.argv[1:] or O:
+        chiudi(n,O[n]).save(R / f'ritratti/{n}_chiusi.webp',quality=86,method=6)
