@@ -1035,3 +1035,11 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Dopo: Goran +2 e +4, Celeste +3 e +6, Brando +2 e +1; la media sale di 0,6 punti al livello 10 e di 2,2 al 19. Resta davanti chi era davanti.
 - Nuovo strumento `tools/compagni.cjs`, nuova prova `sostegno`, una spiegazione in più in «Come si combatte».
 - Limite: le mosse simili delle storie a parte restano a tempo pieno, perché quegli scontri sono regolati uno per uno.
+
+## 0.186.0: il posto combatte
+
+- Guardati tutti gli scontri della storia principale: nei capitoli 3, 4 e 5 quasi tutti i campi erano caselle vuote.
+- Nove cose da usare in quattordici scontri comuni, scelte secondo il luogo. Una volta sola, colpiscono chi sta accanto, compagni compresi. Prima di usarle si legge chi prenderanno e con quanto danno. Anche «Auto» le usa, mai se c'è un compagno vicino.
+- Misurati con e senza, stesse squadre, centocinquanta partite a scontro: a Normale vittorie alla pari o qualche punto in più; a Difficile quattro scontri diventavano più facili di dieci o trenta punti, e lì i nemici sono ora più forti, così si torna alle percentuali di prima.
+- Guardate le nove cose in 2D, tre in 3D, e i comandi in verticale e in orizzontale. Nuova prova `posto`.
+- Limite: i nemici non le usano, e nelle storie a parte non ci sono.
