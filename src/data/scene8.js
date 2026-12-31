@@ -85,11 +85,11 @@ const GENTE = {
   ponteT2(N) {
     if (!F('divisi')) return;
     N('zoppi', 8.4, 12.6, 'right', async C => { if (await C.choose('L\'ispettore soffia sulla penna, per scaldare l\'inchiostro. «Signorina Traversi, il servizio non è finito.»', ['Un ultimo giro, allora', 'Non ancora'])) return; return scena(R.testimoni)(C); });
-    N('corradi', 17, 13.6, 'right', turns('tCorr10', `corradi t| L'ho guardato cadere. Pensavo che avrei sentito qualcosa di grande. Ho sentito freddo ai piedi.\nemma n| Quello è un buon segno.\ncorradi n| Sì?\nemma n| Vuol dire che sono ancora qui.`), S1);
-    N('pace', 14.8, 12.4, 'left', turns('tPace10', `pace f| Il Generale ha avuto più coraggio di tutti. Ha dormito per tutta la discesa.`));
-    N('agataT', 7, 14, 'right', turns('tAgata10', `agataT n| Ho tirato un freno. Con le mani. Guardi: una vescica.\n| La mostra come si mostra un anello.`));
-    N('tino', 13.4, 14.2, 'up', turns('tTino10', `tino n| Papà avrà sentito il botto. Si sarà spaventato.\nemma n| Quando arrivi gli dici che eri dalla parte giusta.\ntino f| Glielo dico io per primo!`));
-    N('aurelio', 15.6, 14.4, 'left', turns('tAur10', `aurelio n| Quarant'anni di questa linea, e l'alba dal ponte non l'avevo mai vista. A quest'ora ero sempre in orario da un'altra parte.`), S1);
+    N('corradi', 17, 13, 'right', turns('tCorr10', `corradi t| L'ho guardato cadere. Pensavo che avrei sentito qualcosa di grande. Ho sentito freddo ai piedi.\nemma n| Quello è un buon segno.\ncorradi n| Sì?\nemma n| Vuol dire che sono ancora qui.`), S1);
+    N('pace', 14.8, 12, 'left', turns('tPace10', `pace f| Il Generale ha avuto più coraggio di tutti. Ha dormito per tutta la discesa.`));
+    N('agataT', 6.6, 13.2, 'right', turns('tAgata10', `agataT n| Ho tirato un freno. Con le mani. Guardi: una vescica.\n| La mostra come si mostra un anello.`));
+    N('tino', 13.4, 13.2, 'up', turns('tTino10', `tino n| Papà avrà sentito il botto. Si sarà spaventato.\nemma n| Quando arrivi gli dici che eri dalla parte giusta.\ntino f| Glielo dico io per primo!`));
+    N('aurelio', 15.6, 13.6, 'left', turns('tAur10', `aurelio n| Quarant'anni di questa linea, e l'alba dal ponte non l'avevo mai vista. A quest'ora ero sempre in orario da un'altra parte.`), S1);
   },
   stazioneT(N) {
     N('nonna', 20, 14.6, 'up', turns('tNonna', `nonna n| Sono venuta a salutare il treno. Mio marito l'ho conosciuto qui. Io salivo, lui scendeva. Abbiamo perso la coincidenza tutti e due.`, `nonna n| Domani che cosa saluto?`));

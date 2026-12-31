@@ -427,7 +427,7 @@ export async function patto(C) {
     faustaOb n| Quello non era lei. Era solo la mano.
     odillaOb d| Allora domani vado dal resto.
     ${senza ? `virgilioOb n| Signora. Ho visto da lontano che ne aveva bisogno, e il mulo non voleva partire. ...Io la conosco?
-    odillaOb f| Mi ha portata giù tre volte. Una scalza.
+    odillaOb f| Mi ha portata giù tre volte. Sempre scalza.
     virgilioOb t| Allora la riporto su anche domani.` : `virgilioOb d| Domani andiamo.
     odillaOb t| Le altre volte mi ha accompagnata?
     virgilioOb t| Le altre volte l'ho aspettata sulla strada. Mi sembrava più gentile. *Non lo era.*`}
