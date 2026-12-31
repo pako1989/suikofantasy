@@ -365,7 +365,7 @@ async function corvo(C) {
   await D(C, [`corvoS n| Tobia.\n| Lo dice piano, come si prova un gradino vecchio.\ncorvoS f| Tobia. Regge ancora. Che strano.\naren n| Lo scriviamo sul registro?\ncorvoS n| Scrivete «Corvo». Tobia lo tenete voi.`, `| Lui la guarda. La gira tra le dita. Se la rimette, ma storta, con un occhio fuori.\ncorvo f| Nessuno mi aveva mai lasciato scegliere. Di solito me la strappano, o me la comprano.`, `corvoS s| ...Prego?\naren n| Lavori per l'isola. Noi stiamo dietro una cascata, non abbiamo bandiera, e ci sparano da tutte e due le parti.\ncorvoS f| Tecnicamente siete un'isola.\nbrando n| E abbiamo la zuppa.`][r]);
   await D(C, `corvo n| Domani all'alba tireranno fuori i cannoni. Non posso far sbagliare strada a un cannone. Per quello mi servite voi.
     vera n| Se sparano in mezzo al vetro... tutte quelle pietre. Tutte insieme. Costrette.
-    latta a| CALCOLO IN CORSO. CALCOLO INTERROTTO. NON VOLEVO FINIRLO.`); set('vertice'); await unisci(C, 'corvo'); C.obj('Accampatevi al margine della foresta: domani si combatte'); C.save(); await veglia(C);
+    latta a| CALCOLO IN CORSO. CALCOLO INTERROTTO. NON VOLEVO FINIRLO.`); set('vertice'); await unisci(C, 'corvo'); C.obj('Accampatevi al margine della foresta: domani si combatte');
 }
 // ---------------------------------------------------------------- 9. La veglia
 const VEGLIE = {
@@ -524,12 +524,11 @@ async function figlia(C) {
     ilaria n| Anch'io. Tutti.
     nives t| ...Lo so. È questo che mi fa più rabbia.
     @passo nives ilaria 1.2 ; pose nives sit
-    | Nives prende una benda. Poi si inginocchia, e comincia dalla spalla.`); C.shake(1); await coro(C);
+    | Nives prende una benda. Poi si inginocchia, e comincia dalla spalla.`); set('figlia4'); C.obj('Quando sei pronto, avvicinati al grande albero');
 }
 // ---------------------------------------------------------------- 12. Il Coro
 async function coro(C) {
-  C.inArrivo('nomi');
-  C.pose('ione', null); C.pose('nives', null); C.music(null); C.sfx('quake'); await D(C, `| Il vetro, sotto di loro, canta. Non una voce. Tutte.
+  await palco(C, 'coro'); C.inArrivo('nomi'); C.shake(1); C.music(null); C.sfx('quake'); await D(C, `| Il vetro, sotto di loro, canta. Non una voce. Tutte.
     vera a| Le pietre rotte! Quelle del cannone! Sono state chiamate tutte insieme, e non c'è nessuno a rispondere! Stanno... si stanno prendendo per mano!
     | Schegge e foglie si alzano da terra e girano intorno al grande albero. Diventano un braccio. Dieci. Un volto fatto di volti.
     coro t| ...ANCORA... ...ANCORA UNA VOLTA... ...FATECI RICOMINCIARE...
@@ -555,7 +554,7 @@ async function coro(C) {
     oreste f| ...Bugiardo.
     oreste t| Buon viaggio, amico mio.
     | Va avanti fino al mattino. Quando finisce, la foresta è ancora lì. Ma è solo vetro. Bello, trasparente, muto. Nessuno potrà più scaldarcisi. E nessuno, in tutta la Marca, si lamenta di avere freddo, per quella notte.`);
-  await C.fade(1, 1200); await finale4(C);
+  set('coro4'); C.obj('Lascia la foresta: è ora di tornare a casa');
 }
 // ---------------------------------------------------------------- 13. Il primo giorno di primavera
 async function finale4(C) {
@@ -599,7 +598,8 @@ async function finale4(C) {
 export const SCENE4 = [
   { id: 'pietra', run: pietra, need: 'fine3' }, { id: 'disgelo', run: disgelo, need: 'fine3', fatto: 'cap4' }, { id: 'vera', run: vera, need: 'cap4', fatto: 'vera' }, { id: 'oreste', run: oreste, need: 'vera', fatto: 'oreste' },
   { id: 'voci', run: voci, need: 'oreste', fatto: 'voci' }, { id: 'pozzo', run: pozzo, need: 'voci', fatto: 'cento' }, { id: 'lumi', run: lumi, need: 'cento', fatto: 'lumi' },
-  { id: 'vertice', run: vertice, need: 'lumi', fatto: 'fronte' }, { id: 'ilaria', run: ilaria4, need: 'fronte', fatto: 'fine4' },
+  { id: 'vertice', run: vertice, need: 'lumi', fatto: 'vertice' }, { id: 'veglia', run: veglia, need: 'vertice', fatto: 'fronte' }, { id: 'ilaria', run: ilaria4, need: 'fronte', fatto: 'figlia4' },
+  { id: 'coro', run: coro, need: 'figlia4', fatto: 'coro4' }, { id: 'finale4', run: finale4, need: 'coro4', fatto: 'fine4' },
 ];
 // ---------------------------------------------------------------- Voci da ascoltare: nove pietre sparse per la Marca, dopo la scoperta. Facoltative.
 export const VOCI4 = [
@@ -618,6 +618,22 @@ export async function ascolta(C, v) {
   if (L.length < VOCI4.length) await C.narr(`Voci ascoltate: ${L.length} di ${VOCI4.length}. La Risonanza di tutti aumenta.`); else { await D(C, `| Nove voci. Quando si spegne l'ultima, le altre otto rispondono, ognuna da dove sta. Per un momento, in tutta la Marca, si sente cantare.\nvera t| Ci hanno ringraziati. Non è un dato. Lo scrivo lo stesso.`); C.give('piccoloCoro'); } C.save();
 }
 // ---------------------------------------------------------------- Chi si incontra in giro
+// Nei momenti liberi fra una parte e l'altra: l'accampamento, la radura prima del Coro, la radura all'alba
+export const SOSTE4 = {
+  campo: {
+    corvo: [30.4, 31.6, 'left', `corvo n| Un giorno e mezzo. Forse uno. Dormite, finché è gratis.`], ottavia: [22.4, 32.6, 'right', `ottavia n| Centododici, ha detto. Ho ricontato io: centododici. Comincio a fidarmi, ed è una sensazione scomoda.`], latta: [29.4, 35.6, 'left', `latta n| CALCOLO ANCORA INTERROTTO. LO LASCIO COSÌ.`],
+    dragan: [35, 34.4, 'left', `dragan n| La Malanotte è nascosta dietro la palude. Le ho detto di stare zitta. È la prima volta che mi ubbidisce.`], goran: [16.4, 33.4, 'right', `goran n| Legna asciutta. Poca. Basta.`],
+  },
+  figlia: {
+    ilaria: [16, 12.6, 'down', `ilaria t| Guarda dove metti il piede sinistro. ...Scusa. Mi ci vorrà un po'.`], ione: [17.6, 13.4, 'left', `ione t| Dopo questa treccia, le mie mani ne sanno fare un'altra. Me ne accorgo adesso.`], nives: [14.4, 12.8, 'right', `nives n| Non parlarmi. Sto fasciando. Se mi fermo, mi arrabbio di nuovo.`],
+    brando: [20, 16.8, 'up', `brando t| La torcia è spenta. L'ho controllata quattro volte. Vado per la quinta.`], vera: [12.4, 17.6, 'up', `vera t| Le pietre qui intorno stanno zitte, tutte. Non è un dato. È educazione.`], oreste: [10.6, 16.6, 'right', `oreste n| Mi sono rimesso l'elmo. Un cavaliere piange meglio, con l'elmo.`], latta: [21.6, 17.8, 'left', `latta n| CERCO UNA PAROLA ADATTA. NON È IN ARCHIVIO. RESTO QUI VICINO.`],
+    corvo: [19, 19, 'up', `corvo n| Era lei, che sapeva la strada a memoria. E io cercavo una spia.`],
+  },
+  coro: {
+    ilaria: [18, 13.4, 'up', `ilaria t| Li dicevo da sola, ogni sera. In tanti si fa prima.`], ione: [18.9, 18.4, 'up', `ione n| È tutto zitto. Però non è un silenzio di gente che manca. È un silenzio di gente che è arrivata.`], nives: [12.4, 16.2, 'up', `nives n| Quarantuno. Li ho contati mentre salivano. C'erano tutti.`], brando: [19.9, 16.4, 'up', `brando n| Tre colpi sul bordo della pentola. Li ho sentiti anch'io, lassù. Vuol dire che è pronto.`],
+    vera: [13.4, 18.2, 'up', `vera t| Tutte quelle voci, e adesso si sente il vento. Lo scriverò bene. Domani.`], oreste: [11, 18, 'up', `oreste f| Al pero! Quarant'anni che cerco quel cavallo, e non ho mai guardato al pero!`], latta: [21.6, 17.8, 'left', `latta n| FORESTA SPENTA. NESSUN GUASTO.`], corvo: [16.8, 20.4, 'up', `corvo n| Ho detto i nomi di chi stava sull'isola. Era tanto che non li dicevo forte.`],
+  },
+};
 export const GENTE4 = {
   rocca: {
     sergente: turns('holt4', `sergente n| Una pietra mi ha chiesto che ore erano. Le ho detto: ora di guardia. Ha risposto: «Allora buon turno.» È il collega più educato che abbia mai avuto.`, `sergente t| Novantanove volte, dicono. Spero di avere tenuto bene il registro, tutte e novantanove.`),

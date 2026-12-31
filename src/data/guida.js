@@ -55,6 +55,8 @@ export const GUIDA = {
   'La notte più lunga: raggiungi il Palazzo dei Cento Specchi': ['specchi'],
   'Aspetta la mezzanotte. Qualcuno ha chiesto di Saya, nella galleria nord': ['galleria', 32, 12.6],
   'È quasi mezzanotte: torna nel salone degli specchi': ['specchi', 14, 12.6],
+  'Raggiungi il tavolo della firma, al centro del salone': ['specchi', 14, 13],
+  'Esci sulla terrazza: qualcuno ha lasciato la porta aperta': ['terrazza'],
   'Rientra alla Rocca per cominciare il capitolo 4': rocca,
   'Con la Malanotte raggiungi Monte Lume': ['lume', 19, 8.2],
   'Attraversa il Bivio di Sant\'Orso per raggiungere la Vetraia': ['bivio', 24, 16.4],
@@ -63,6 +65,9 @@ export const GUIDA = {
   'Torna alla Rocca e racconta quello che avete scoperto': rocca,
   'Raggiungi la Vetraia: Sarn e Livia sono già là': ['vetraia', 26, 36],
   'Corri al cuore della foresta': ['cuore', 16, 16],
+  'Accampatevi al margine della foresta: domani si combatte': ['vetraia', 26, 34],
+  'Quando sei pronto, avvicinati al grande albero': ['cuore', 16, 11.4],
+  'Lascia la foresta: è ora di tornare a casa': ['vetraia'],
   'Sali sulla Malanotte e raggiungi la torre bianca, a Ponteluce': ['ponteB', 9, 18.6],
   'Trova la casa vicino al mulino, a est del ponte': ['ponteB', 37.6, 9.2],
   'Accampati nella piazza di Ponteluce, davanti alla torre': ['ponteB', 'falo5'],
@@ -72,7 +77,7 @@ export const GUIDA = {
   'Scendi nel cuore del Telaio': ['telaio', 16.5, 16],
 };
 // Qui la scelta è di chi gioca, o non c'è un posto da raggiungere
-export const LIBERI = ['Hai tre candele di tempo: parla con i compagni, poi vai da Holt per il voto', 'Accampatevi al margine della foresta: domani si combatte', 'Riposati alla Rocca. L\'inverno è vicino'];
+export const LIBERI = ['Hai tre candele di tempo: parla con i compagni, poi vai da Holt per il voto', 'Riposati alla Rocca. L\'inverno è vicino'];
 // La Malanotte: dove si può salire a bordo e scendere, e da quale fatto in poi
 export const SCALI = { rocca: 'dragan', vostrad: 'volo', altariva: 'trono', specchi: 'piano3', lume: 'cap4', bivio: 'vera', vetraia: 'voci', ponteB: 'cap5' };
 // Passaggi che non sono uscite della mappa: [da, a, x e y (o id della cosa da toccare), da quale fatto]
