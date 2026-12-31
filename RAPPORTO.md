@@ -933,3 +933,10 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - «Braccia in alto»: circa 2000 parole a partita, tre scontri con la regola nuova del vapore, tre finali. Prova `giganti`, tre partite e scontri veri; misurati in automatico quaranta partite per difficoltà (Normale 93-100%, Difficile 48-95%).
 - Aperture anime delle cinque storie, e quella di «La versione ufficiale». Suite completa: 145 prove; due fallite al primo giro, una corretta (una posa sbagliata in un quadro) e una dovuta al carico della macchina, ripassata da sola.
 - Limiti: volti classici nelle cinque storie finché non arrivano quelli dell'autore; niente prova su un telefono vero.
+
+## 0.173.0: spiegazioni con calma
+
+- Trovato analizzando i primi scontri: le spiegazioni si accavallavano davanti al primo capo, sparivano da sole, non si potevano rileggere e si ripetevano in ogni storia.
+- Ora tre righe al massimo per scontro (controllati tutti gli scontri del gioco), ferme finché non si tocca, una volta sola per profilo. Chi ha già giocato non le rivede. Venti voci in Opzioni.
+- Nuova prova `test/lezioni.cjs`. Corretta `test/bersaglio.cjs`, che falliva ogni tanto per caso.
+- Limiti: niente prova su un telefono vero.
