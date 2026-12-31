@@ -55,7 +55,7 @@ export class Battle {
   // Chi resta fuori dallo schermo: ai bordi, quanti sono da quella parte (rosso i nemici, azzurro i compagni). Toccando, la visuale va lì
   fuori() {
     const r = this.g.r, F = [[[], []], [[], []]]; if (this.scorre) for (const u of this.core.units) if (u.pv > 0 && !u.v.in) { const x = r.toScreen(u.v.x, u.v.y, 14)[0]; if (x < 6) F[0][u.side].push(u); else if (x > innerWidth - 6) F[1][u.side].push(u); }
-    this.dF ||= [0, 1].map(i => { const b = el('button', 'fuori ' + (i ? 'ds' : 'sn') + ' hide', '', this.root); b.onclick = () => this.versoFuori(i); return b; });
+    this.dF ||= [0, 1].map(i => { const b = el('button', 'oltre ' + (i ? 'ds' : 'sn') + ' hide', '', this.root); b.onclick = () => this.versoFuori(i); return b; });
     F.forEach(([noi, loro], i) => { const b = this.dF[i], k = noi.length + '|' + loro.length; if (b.k === k) return; b.k = k; b.L = [...loro, ...noi]; b.classList.toggle('hide', !b.L.length); b.innerHTML = (loro.length ? `<b>${loro.length}</b>` : '') + (noi.length ? `<i>${noi.length}</i>` : ''); const n = (q, a, c) => q ? `${q} ${q > 1 ? c : a}` : ''; b.setAttribute('aria-label', `A ${i ? 'destra' : 'sinistra'}: ${[n(loro.length, 'nemico', 'nemici'), n(noi.length, 'compagno', 'compagni')].filter(Boolean).join(' e ')}`); });
   }
   versoFuori(i) { if (!this.onTap) return; const c = this.centro() / T, L = this.dF[i].L.map(u => u.v.x / T).sort((a, b) => Math.abs(a - c) - Math.abs(b - c)); if (!L.length) return; const p = this.pan || 0; this.pan = p + L[0] - c; this.pan = p + this.centro() / T - c; Audio.sfx('ok'); }
