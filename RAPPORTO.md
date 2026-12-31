@@ -782,3 +782,10 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - «Da dove comincio?» propone prima la storia lasciata a metà, poi la prossima di un ordine consigliato.
 - Prove aggiornate: `altre`, `salvataggi`, `aperture`, `tappe`.
 - Limiti: niente prova su un telefono vero.
+
+## 0.153.0: finali da rileggere
+
+- La schermata finale resta aperta finché non la si chiude, e spiega com'è andata a finire. I finali ottenuti si rileggono da «Finali», «Altre storie» e Atlante, anche quelli visti prima.
+- Un indizio vago per ogni finale mancante.
+- Prova nuova `finali`; aggiornata `schermate`.
+- Limiti: le battute dell'ultima scena si conservano solo da questa versione. Niente prova su un telefono vero.
