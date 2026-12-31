@@ -12,7 +12,7 @@ import { melodia, NOTE } from '../melodia.js';
 import { palco, regia } from './scene3.js';
 import { INCARICHI, affida, corso, fatto, stato, rifai, VESTI } from './incarichi.js';
 
-const c4 = () => F('cap4') && F('jun') && F('goran') && F('saya'), aperto = () => c4() && !F('melaSalva');
+const c4 = () => F('cap4') && F('jun') && F('goran') && F('saya'), aperto = () => c4() && !F('melaSalva') && !F('cento');
 const NOTTI = { dp_brande: 'Conta le brande dei soldati.', dp_ciotole: 'Mette in fila le ciotole.', dp_scarpe: 'Raddrizza le scarpe dei bambini.' }, sentiti = () => Object.keys(NOTTI).filter(F).length;
 export const VERSO = [2, 3, 4, 0], CHIUDE = [...VERSO].reverse();
 INCARICHI.push({ id: 'porta', t: 'Una porta che canta', cap: 4, dove: 'Rocca Sommersa', premio: 'una serratura', aperto,

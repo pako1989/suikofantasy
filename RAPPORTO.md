@@ -1061,3 +1061,5 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Quello che si costruisce resta alla Rocca; ci sono una conversazione al falò, un ritorno dopo il capitolo 4 (che cambia se qualcuno se n'è andato) e un seguito per chi lascia a metà.
 - Scene guardate in foto: la notte era dietro una bancarella, spostata accanto alla strada.
 - Limite: chi è già oltre l'inizio del capitolo 4 non lo trova, se non in una nuova partita.
+- Rimisurati i nove capi della storia principale a Difficile, 100 partite ciascuno con due squadre: gli ultimi quattro si vincevano in media tra il 71% e l'89% delle volte, per gli aiuti delle versioni 0.185-0.187. Ritoccati solo a Difficile (`clemente`), ora stanno tra il 47% e il 72%. A Normale restano sopra il 90%.
+- Trovato da `test/oggi.cjs`: l'incarico restava aperto anche oltre un punto in cui la storia cambia tono. Ora si chiude prima.
