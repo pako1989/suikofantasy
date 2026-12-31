@@ -5,8 +5,10 @@
 import { S } from '../state.js';
 import { STORY, D, F, set } from './story.js';
 import { ITEMS } from './chars.js';
+import { ui } from '../ui.js';
 import { INCARICHI, corso, fatto } from './incarichi.js';
 import { SOSPESI } from './sospesi.js';
+import { INCROCI, visto } from './incroci.js';
 const cap = n => F('cap' + n), c5 = () => cap(5);
 export const TRACCE = [
   // Nonna Zita e il gatto arrivano alla Rocca con gli altri
@@ -199,10 +201,28 @@ const voce = id => INCARICHI.find(q => q.id === id), indietro = id => corso(id) 
 for (const t of SOSPESI) if (t.dia) voce(t.inc).rimasto = () => (S.flags.tracce || []).includes(chiave(t)) && t.dia;
 const vale = t => (SOSPESI.includes(t) ? indietro(t.inc) : fatto(t.inc)) && (t.arrivo ? c5() && !F('soglia1') : t.se());
 function chiave(t) { return t.id + (t.arrivo ? 5 : TRACCE.filter(q => q.id === t.id).indexOf(t)); }
+// Quando due favori si incrociano (incroci.js): prima si ascoltano i due ritorni, poi chi fa partire la scena ha di nuovo qualcosa da dire
+const TR = id => TRACCE.find(t => t.id === id && vale(t)), udito = t => (S.flags.tracce || []).includes(chiave(t));
+const incrocio = t => { const q = INCROCI.find(q => q.chi === t.id && q.inc.every(fatto) && TRACCE.includes(t)); return q && q.con.every(TR) && [t, ...q.con.map(TR)].every(z => z.muto || udito(z)) ? q : null; };
+const incontra = async (C, q) => {
+  const W = C.W, T = v => typeof v === 'function' ? v() : v, ora = W.hero && [(W.hero.x / 24 - .5), (W.hero.y - 20) / 24, W.hero.dir], via = Object.keys(q.posti).map(k => { const e = W.get(k); return [k, e.x, e.y, e.dir]; }); C.scene();
+  const metti = async () => { await C.fade(1, 260); C.group(...q.noi); for (const k in q.posti) C.place(k, ...q.posti[k]); C.cam(...q.cam, 0);
+    for (const c of q.cose || []) cose.push(W.stage.addProp(...c, {})); for (const [look, ...a] of q.gente || []) nuovi.push(C.spawn(look, ...a));
+    // Chi passava di lì si fa da parte finché dura
+    const scena = W.ents.filter(e => e.hero || e.fol || nuovi.includes(e) || e.id in q.posti); for (const e of W.ents) if (!scena.includes(e) && !e.hidden && scena.some(z => Math.hypot(z.x - e.x, z.y - e.y) < 30)) { e.hidden = true; tolti.push(e); }
+  }, cose = [], nuovi = [], tolti = []; await metti(); await C.fade(0, 320);
+  const P = T(q.txt).split(/^§$/m); await D(C, P[0]); if (P[1]) { await C.fade(1, 600); q.tra?.(C); await C.wait(600); await C.fade(0, 600); await D(C, P[1]); }
+  await C.fade(1, 400); for (const [k, x, y, d] of via) { const e = W.get(k); C.pose(k, null); Object.assign(e, { x, y, dir: d }); } for (const id of S.party) C.pose(id, null); for (const z of cose) W.stage.foot(z, 0); for (const e of tolti) e.hidden = false; W.ents = W.ents.filter(e => !nuovi.includes(e)); W.stage.props = W.stage.props.filter(z => !cose.includes(z)); if (ora) C.group(...ora); (S.flags.incroci ||= []).push(q.id); const e = W.get(q.chi) || W.stage.prop(q.chi); if (e) e.segno = 0; C.save(); C.camBack(0); await C.fade(0, 400);
+  ui.toast('Nel Diario: due favori si sono incontrati');
+};
+for (const q of INCROCI) for (const id of q.inc) { const v = voce(id), prima = v.poi; v.poi = () => (typeof prima === 'function' ? prima() : prima) + (visto(q) ? ' ' + q.dia : ''); }
 const parla = t => async C => {
+  { const q = incrocio(t); if (q) return visto(q) ? (C.scene(), D(C, q.poi)) : incontra(C, q); }
   const k = chiave(t), L = S.flags.tracce ||= [], T = v => typeof v === 'function' ? v() : v; C.scene(); if (L.includes(k)) return D(C, T(t.poi));
   await D(C, T(t.txt)); L.push(k); for (const o in t.dono || {}) C.give(o, t.dono[o]); C.save(); const e = C.W.get(t.id) || t.prop && C.W.stage.prop(t.id); if (e) e.segno = 0;
+  for (const z of TRACCE) if (z.map === t.map && vale(z) && daVedere(z)) { const e = C.W.get(z.id) || z.prop && C.W.stage.prop(z.id); if (e) e.segno = 1; }
 };
+const daVedere = t => { const q = incrocio(t); return !!q && !visto(q); };
 // Quante persone aiutate sono arrivate da sole, nel capitolo 5
 export const arrivati = () => new Set(TRACCE.filter(t => t.arrivo && vale(t)).map(t => t.inc)).size;
 ITEMS.registroH = { name: 'Pagina di Holt', slot: 'acc', mod: { pv: 180, atk: 10, mag: 10, vel: 4 }, price: 0, d: 'PV massimi +180, Attacco +10, Magia +10, Velocità +4. Un elenco di nomi. In fondo c\'è scritto: «Venuti da soli».' };
@@ -224,8 +244,8 @@ STORY.npcs = m => {
   let L = una.npcs(m); if (S.storia || !L.length) return L;
   if (m === 'vostrad' && fatto('stelle') && cap(4)) L = L.filter(n => n.look !== 'vesna');
   if (m === 'rocca' && c5()) { const h = L.find(n => n.look === 'sergente'); if (h && !F('soglia1')) { h.segno ||= !F('registroOk') && arrivati() >= 3; h.talk = registro(h.talk); } }
-  for (const t of TUTTE) if (!t.prop && t.map === m && vale(t)) L.push({ look: t.look, id: t.id, x: t.x, y: t.y, dir: t.dir, talk: parla(t), segno: !t.muto && !(S.flags.tracce || []).includes(chiave(t)), ...t.n });
+  for (const t of TUTTE) if (!t.prop && t.map === m && vale(t)) L.push({ look: t.look, id: t.id, x: t.x, y: t.y, dir: t.dir, talk: parla(t), segno: !t.muto && !udito(t) || daVedere(t), ...t.n });
   return L;
 };
-STORY.dress = (m, W) => { una.dress(m, W); if (S.storia) return; for (const t of TUTTE) if (t.prop && t.map === m && vale(t)) { const p = W.stage.addProp(t.prop, t.x, t.y, { id: t.id }); p.act = { l: t.l, run: parla(t) }; if (t.seg) p.segno = !(S.flags.tracce || []).includes(chiave(t)); } };
+STORY.dress = (m, W) => { una.dress(m, W); if (S.storia) return; for (const t of TUTTE) if (t.prop && t.map === m && vale(t)) { const p = W.stage.addProp(t.prop, t.x, t.y, { id: t.id }); p.act = { l: t.l, run: parla(t) }; if (t.seg) p.segno = !udito(t) || daVedere(t); } };
 
