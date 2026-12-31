@@ -7,7 +7,7 @@ const quante = () => S.flags.soglia3 ? Math.min(3, Object.keys(S.flags.tenuti ||
 export const SCELTE = [
   [1, 'La domanda del sogno', f('sogno'), ['Salvare quella persona', 'Non a quel prezzo', 'Prima dimmi chi sei'], 1],
   [1, 'La promessa a Ilaria', f('promessa'), ['Promesso', 'Più o meno intero', 'E tu mangia qualcosa']],
-  [1, 'La borsa rubata', () => S.flags.zairaPersa ? 1 : S.flags.zairaFine ? 0 : undefined, ['Fidarsi di Zaira', 'Chiamare le guardie'], 1],
+  [1, 'La borsa rubata', () => S.flags.zairaPersa !== undefined ? 1 : S.flags.zairaFine ? 0 : undefined, ['Fidarsi di Zaira', 'Chiamare le guardie'], 1],
   [1, 'La vecchia e i biscotti', f('biscotti'), ['Chi troverò?', 'Tornerò con dei biscotti']],
   [1, 'La sera della festa, con Nives', di('nivesBallo', [2, 1]), ['Ballare', 'Domani chiediamo spiegazioni']],
   [1, 'Sul ponte, con Ione', f('ioneScelta'), ['Prenderle la mano', 'Qualunque cosa sia, la cambiamo', 'Mi nascondi qualcosa']],
@@ -37,11 +37,26 @@ export const SCELTE = [
   [5, 'L\'ultima lanterna', f('vigiliaIone'), ['La inventiamo', 'La canzone', 'Il gesso']],
   [5, 'Le tre porte', () => { const n = quante(); return n === undefined ? n : n ? n > 2 ? 2 : 1 : 0; }, ['Tutti insieme', 'Qualcuno resta', 'Restano in tre'], 1],
 ];
+// Che cosa ne è venuto: si legge solo quando è già successo in questa partita. Per ogni bivio, dal valore scelto alla riga (o a una funzione che la dà quando è il momento)
+const F = k => S.flags[k], c2 = k => S.roster[k] || S.flags.tenuti?.[k];
+export const ESITI = {
+  'La domanda del sogno': () => F('vettaScelta') !== undefined && 'In cima alla torre qualcuno si ricordava la tua risposta, parola per parola.',
+  'La borsa rubata': x => x ? !F('zairaPersa') && c2('zaira') && 'La notte del fuoco Zaira ha portato via quattro bambini dai tetti. Poi, quando le hai chiesto scusa, è venuta con voi.' : F('fine') && c2('zaira') && 'Zaira è rimasta. Dice che è per la cucina.',
+  'La notte del fuoco': x => F('fine') && (x ? 'I minatori sono arrivati alla Rocca, e Berto con loro. Di Celeste vi resta il medaglione.' : 'Celeste è arrivata alla Rocca. Berto non è uscito dal mulino.'),
+  'L\'ufficiale ferito': x => x ? F('kasimirCella') && 'L\'hai ritrovato in una cella, a Portoventa. Non ti ha chiesto niente, ed è venuto con voi.' : F('fine') && c2('kasimir') && 'Kasimir ha lasciato l\'esercito ed è venuto con voi.',
+  'La frase sulla pietra': x => F('aperta') !== undefined && (x ? 'L\'ha letta Latta ad alta voce, la sera del voto, davanti a tutti.' : 'La sera del voto lo sapevano già tutti, perché gliel\'avevi detto tu.'),
+  'La luce della Rocca': () => F('aperta') === undefined ? 0 : F('aperta') ? 'La Rocca ha votato per accenderla. Sono arrivati in trecentododici.' + (F('fine2') ? ' Al valico eravate in centodieci.' : '') : 'La Rocca ha votato per tenerla spenta. Holt ha lasciato quattro sacchi sul sentiero, senza dire chi siete.' + (F('fine2') ? ' Al valico eravate in trenta.' : ''),
+  'A chi dire la verità': x => F('fronte') && ['Al tavolo della tregua Sarn vi ha ascoltato seduto.', 'Al tavolo della tregua Livia vi ha lasciato parlare.', 'Al tavolo della tregua nessuno dei due sapeva se fidarsi di voi.'][x],
+  'Le lanterne della Rocca': x => F('fine4') && (x ? 'Latta ogni sera chiede il nome a una.' : 'Undici sono rimaste accese. Latta gliel\'ha chiesto, e hanno detto di sì.'),
+  'Una persona sulla soglia': x => F('vetta') && (x ? 'In cima alla torre si è parlato di lei, e lei non c\'era.' : 'È salita fino in cima, e ha detto lei quello che doveva dire.'),
+  'La casa vicino al mulino': x => F('vetta') && ['Il disegno è tornato in tasca a chi l\'aveva perso.', 'La tazza ha ritrovato chi ci beveva.', 'La candela è rimasta accesa, per chi arriva.'][x],
+};
+const esito = (t, x) => x === undefined ? '' : ESITI[t]?.(+x) || '';
 export const raccogli = () => { const v = visti(), s = v.s ||= {}; let nuovo = 0; SCELTE.forEach(([c, t, val]) => { const x = val(); if (x === undefined) return; const k = c + t; s[k] ||= []; if (!s[k].includes(+x)) { s[k].push(+x); nuovo = 1; } }); if (nuovo) scrivi(v); return s; };
 // Il riquadro per il Diario
 export function mappaScelte(esc) {
   const s = raccogli(), v = visti().f || {}; let h = '', cap = 0, fatte = 0, tot = 0;
-  for (const [c, t, val, L, conta] of SCELTE) { const x = val(), p = s[c + t] || []; fatte += p.length; tot += L.length; if (x === undefined && !p.length) continue; if (c !== cap) { cap = c; h += `<h4>Capitolo ${c}</h4>`; } h += `<div class="bivio${conta ? ' conta' : ''}"><p>${esc(t)}${conta ? ' <small>cambia il seguito</small>' : ''}</p><div>${L.map((n, i) => x !== undefined && +x === i ? `<span class="ora">${esc(n)}</span>` : p.includes(i) ? `<span class="gia">${esc(n)}</span>` : '<span class="no">strada non percorsa</span>').join('')}</div></div>`; }
+  for (const [c, t, val, L, conta] of SCELTE) { const x = val(), p = s[c + t] || []; fatte += p.length; tot += L.length; if (x === undefined && !p.length) continue; if (c !== cap) { cap = c; h += `<h4>Capitolo ${c}</h4>`; } h += `<div class="bivio${conta ? ' conta' : ''}"><p>${esc(t)}${conta ? ' <small>cambia il seguito</small>' : ''}</p><div>${L.map((n, i) => x !== undefined && +x === i ? `<span class="ora">${esc(n)}</span>` : p.includes(i) ? `<span class="gia">${esc(n)}</span>` : '<span class="no">strada non percorsa</span>').join('')}</div>${esito(t, x) ? `<p class="esito">${esc(esito(t, x))}</p>` : ''}</div>`; }
   const fin = Object.keys(FINALI); if (Object.keys(v).length) h += `<h4>Finali</h4><div class="bivio"><div>${fin.map(k => v[k] ? `<span class="gia">${esc(FINALI[k])}</span>` : '<span class="no">finale non visto</span>').join('')}</div></div>`;
   return h ? `<p>In oro la strada di questa partita, in chiaro quelle percorse in altre. Strade scoperte: ${fatte} di ${tot}.</p>${h}` : '<p>Nessun bivio, per ora.</p>';
 }
