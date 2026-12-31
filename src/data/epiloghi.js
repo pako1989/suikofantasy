@@ -191,6 +191,15 @@ Lamberto impara a rifare i letti: la camera sette, alla fine, gli viene. E Isaur
 Ogni tanto un pallone storto fa tre ore controvento per venirla a trovare. Il tè è già pronto. Non lo lascia più raffreddare aspettando il momento giusto.`, `Isaura parte con Nilla e Zanobi: alla ditta serviva qualcuno che sapesse dove va messa la roba. La casetta resta aperta per chi passa, con un biglietto: «Fermatevi. Non dite *poi*».
 
 La vecchia pendola batteva tredici colpi, e adesso Isaura sa che ora è, la tredicesima. È adesso.`] },
+  tacca: { c: `Le tacche corte non le faceva il nonno. Le faceva prima la nonna Tilde, poi Agnese: due lavandaie, che le guerre le vedevano arrivare dai panni. Una tacca si fa a metà, e poi si fa di tutto perché resti così.
+
+Quella guerra l'aveva cominciata il nonno. Per un bicchiere, e per essere ascoltato, aveva detto a ognuno dei due comandi che l'altro si preparava. Tutti e due ci avevano creduto.`, f: [`Orso disse che la tacca l'aveva fatta lui, per scherzo. Una guerra per lo scherzo di un ragazzino non si può scrivere in un rapporto, e i due comandanti se ne tornarono a casa.
+
+Lo chiamarono Mezza Tacca per altri quarant'anni. Da allora, prima delle cinque, le tacche le fece lui.`, `Canuto tolse il cuneo, e il ponte si sedette nel fiume. Non c'era più niente da prendere prima degli altri. Fu un inverno lungo, col pane in un cesto e il medico pure.
+
+In primavera lo ricostruirono metà per parte. Non si incontrarono di un palmo, e per questo il ponte è storto.`, `Il nonno arrivò in mezzo al ponte e disse: «Sono la fonte attendibile». I due comandanti si scambiarono gli ordini, e trovarono la stessa riga.
+
+Poi il nonno diede il coltello del pane ad Agnese, davanti a tutti. L'inverno dopo, la sera, a raccontare era lei. Lui teneva la candela.`] },
   polvere: { c: `La Corsa della Polvere era una semina. Otto carri, un sacco col buco e quarant'anni di strada: la Compagnia aveva comprato tutti i campi, ma non le strade.
 
 Chi arrivava ultimo non era lento. Passava dopo, con le ruote rigate, e copriva i semi prima che li mangiassero i corvi. Vespina l'ha fatto ventidue volte. Arduino, penultimo, le rompeva la terra davanti.`, f: [`Odilia ha corso per vincere, e la bottega Bellandi è ancora lì. Dietro, quel giorno, non è passato nessuno: il grano è cresciuto fino alla Sella, e poi basta.
@@ -554,6 +563,7 @@ export const INDIZI = {
   drago: [ULTIMA, ULTIMA, 'Conta come ti sei avvicinata a lui, stagione dopo stagione. Con la corda si fa prima, ma se ne ricorda.'],
   muro: [ULTIMA, ULTIMA, 'La notte, quando bussano, si può anche rispondere. Più di una volta.'],
   faro: ['Nel faro ci sono carte e oggetti che raccontano una vecchia notte. Leggi tutto prima dell\'alba.', 'Dipende dall\'ultima scelta, all\'alba.', 'Si può arrivare all\'alba anche senza aver capito tutto.'],
+  tacca: ['Dipende da che cosa dice Orso l\'ultima notte.', 'Dipende da che cosa dice Orso l\'ultima notte.', 'La terza strada c\'è solo per chi ha letto tutto quello che c\'era da leggere, e poi ha fatto una domanda in famiglia.'],
   polvere: ['Dipende da come Odilia decide di correre l\'ultima tappa.', 'Dipende da come Odilia decide di correre l\'ultima tappa.', 'La terza strada c\'è solo per chi, l\'ultima sera, si guarda intorno e parla con chi di solito vince.'],
   correre: ['Dipende da che cosa decide Ilde in riva al lago.', 'Dipende da che cosa decide Ilde in riva al lago.', 'La terza strada c\'è solo per chi, l\'ultimo giorno, ha guardato bene tutto quello che c\'è in paese.'],
   bandiera: ['Dipende da che cosa decide Eleonora all\'alba, davanti al molo.', 'Dipende da che cosa decide Eleonora all\'alba, davanti al molo.', 'La terza strada c\'è solo per chi, l\'ultima sera, ha guardato bene tutto quello che c\'è sul ponte.'],
