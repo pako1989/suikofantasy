@@ -14,6 +14,7 @@ import { COSE49, FORME, giornoSk, vistoSk } from './data/story49.js';
 import { MEZZE, STRISCE53, trovato, fattaDl, intera53 } from './data/story53.js';
 import { COSE54, visto as vistoNs } from './data/story54.js';
 import { COSE57, attoVq, vistoVq } from './data/story57.js';
+import { attoKc, vistoKc, COSE58, pagina as taccuinoKc } from './data/story58.js';
 import { COSE56, SERE56, visto as vistoPa, luci as luciPa, GIA as GIA56 } from './data/story56.js';
 import { COSE55, CLIENTI, visto as vistoUf, luci as luciUf } from './data/story55.js';
 import { CASE52, ORDINE52, SCRICCHIOLII, messi, fatta } from './data/story52.js';
@@ -158,6 +159,11 @@ const PAGINE = {
   spai1(carta) {
     const visti = S.flags.vistiCs || {}, chiaro = t => t.split('\n')[0].replace(/^\| /, '').replace(/\*/g, '');
     for (const k of ORDINE52) { const q = CASE52[k], m = messi(k), V = Object.keys(visti[k] || {}), n = S.flags.rumoriCs?.[k] || 0; carta(`Da ${q.nome}${fatta(k) ? ': fatto' : ''}`, `<p>${Object.entries(q.cose).map(([c, o]) => `<b>${esc(o.n[0].toUpperCase() + o.n.slice(1))}</b>: ${m[c] ? 'posa qui: ' + esc(q.posti[m[c]].l) : 'ancora in tasca'}.`).join('<br>')}</p>${V.length ? V.map(p => `<p><b>${esc(q.posti[p].l[0].toUpperCase() + q.posti[p].l.slice(1))}</b><br>${esc(chiaro(q.posti[p].t))}</p>`).join('') : ''}${n ? `<p><i>Scricchiolii: ${n} su ${SCRICCHIOLII}.</i></p>` : ''}`); }
+  },
+  cinque(carta) {
+    const T = ['La casa dell\'argano', 'Le lampade', 'Il dormitorio', 'Le pompe', 'Dietro la porta'], q = taccuinoKc(0), p = t => `<p>${esc(t)}</p>`;
+    if (q.indizi.length) carta('Gli indizi', q.indizi.map(i => p(i.t)).join('')); carta('Le persone', q.gente.map(g => `<p><b>${esc(g.n)}</b><br>${g.sa.map(esc).join('<br>')}</p>`).join(''));
+    for (let i = 0; i <= attoKc(); i++) { const L = Object.entries(COSE58[i]).filter(([k, c]) => vistoKc(k) && c[0] !== k); if (L.length) carta(T[i], L.map(([, c]) => p(c[0])).join('')); }
   },
   legno(carta) {
     const T = ['La bottega', 'Il campo, la prima sera', 'Il campo, il secondo giorno', 'L\'ultima sera'];

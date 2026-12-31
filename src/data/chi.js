@@ -209,6 +209,9 @@ export const CHI = {
     teoPa: [0, 0, ['latta', 'Sta sempre con Latta.']], teo: '=teoPa', doraX: ['Bambina', 'Vince a nascondino, anche da grande. Gliel\'hanno detto.'], zaira: [0, 0, ['sinPa', 'Quella è l\'altra metà di qualcosa di suo.']], sinPa: ['Chi tiene le chiavi', 'Le porte non la convincono. Teneva aperto alle altre.'], genoLt: ['Vicina', 'Arriva con lo stufato e il vestito buono.', ['teoPa', 'Conosce Teo da quando viveva in discarica.']],
     doraUf: ['Impiegata', 'Di solito sta dietro uno sportello.', ['doraX', 'È Dora, da grande.']], vecUf: ['Impiegata', 'Conta le luci che restano.', ['doraUf', 'È Dora, ancora più avanti.']], lattaUf: ['Automa', 'Lavora allo sportello.', ['latta', 'È Latta, fra molti anni.']], teoUf: ['Teo, da grande', 'È passato molto tempo anche per lui.', ['teoPa', 'È Teo, fra molti anni.']],
   },
+  cinque: {
+    zelmiraKc: 0, bartoloKc: ['Ex minatore', 'Ha lavorato alla Fonda per trent\'anni.'], laviniaKc: ['Avvocata', 'La sua chiave viene da un fascicolo.'], medardoKc: ['Giocatore', 'Dice di aver vinto la sua chiave a carte.'], placidaKc: ['Suora', 'È arrivata con la minestra. A casa ha ventidue bambini.'], sestoKc: ['Uomo dell\'argano', 'Tiene in ordine l\'argano della Fonda. Parla poco.'], ravelliKc: ['Ispettore', 'Ha i guanti chiari, e non ha mai fretta.'], uomoKc: null, scafaKc: null,
+  },
   legno: {
     bertaVq: [0, 0, ['pervincaVq', 'È amica di Pervinca.']], tonioVq: ['Tamburino', 'Vorrebbe una spada anche lui.'], evaristoVq: ['Giudice', 'Sa a memoria tutte le regole della Guerra.'], gualdoVq: [0, 0, ['bertaVq', 'Combatte dall\'altra parte, contro la squadra di Berta.']], valdVq: null, fanteVq: null, scudoVq: null, grifaVq: ['Maggiore', 'Vuole il ponte, per conto del Conte.'],
   },
