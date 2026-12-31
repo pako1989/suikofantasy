@@ -971,7 +971,10 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Limiti: la musica è controllata sugli spartiti e sui file, non a orecchio.
 - Corretto: a volte un nemico che aveva annunciato la resa riprendeva a combattere, se la casella del turno lo curava un po'. L'aveva trovato `test/scontri.cjs`; dopo la correzione sei giri di fila senza errori.
 
-## 0.179.0: altri occhi che si chiudono
+## 0.179.0: le commissioni, e altri occhi che si chiudono
+
+- Dal capitolo 3 i compagni sono una quindicina e in campo ne vanno quattro: gli altri restavano fermi alla Rocca. Nove commissioni alla bacheca, ognuna adatta a cinque di loro: quarantacinque biglietti, diciotto righe in più per certe coppie, circa 1700 parole. Mentre sono fuori contano solo gli scontri vinti senza di loro; portarli in campo non annulla niente, ferma il conto.
+- Doni piccoli, una volta sola, più tre punti di affiatamento. Prova `commissioni`: tutte le novanta coppie, uno scontro vero, lo schermo su tre misure.
 
 - Con la 0.154.0 battevano le ciglia 74 volti. Pesati per quanto parlano, circa metà delle battute con un ritratto anime era ancora detta da volti fermi, compresi quasi tutti i protagonisti delle altre storie.
 - Disegnate 58 versioni a occhi chiusi con `tools/ciglia.py`, partendo dal ritratto che c'è già: cambia solo la fascia degli occhi. Ora ci arrivano circa sette battute su dieci. Restano fuori maschere, macchine, chi è cieco e le comparse.
