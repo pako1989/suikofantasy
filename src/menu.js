@@ -13,6 +13,7 @@ import { STORY } from './data/story.js';
 import { diario } from './diario.js';
 import { quaderno } from './quaderno.js';
 import { novita, tutte } from './data/diario.js';
+import { riassunto } from './squadra.js';
 import { cambia, manca, scelta, strade, scegli, pronte } from './evolvi.js';
 const LAB = { pv: 'PV', pe: 'PE', atk: 'Attacco', dif: 'Difesa', mag: 'Magia', res: 'Resistenza', vel: 'Velocità' };
 const members = () => [...S.party, ...Object.keys(S.roster).filter(k => !S.party.includes(k))];
@@ -64,6 +65,7 @@ function gruppo(re) {
   const lock = bloccato(); const L = members(); el('p', 'full', lock ? 'Stasera ognuno festeggia per conto suo.' : L.length > 4 ? `Combattono in quattro. ${CHARS[eroe()].name} resta sempre nel gruppo.` : 'I compagni che viaggiano con te.', main).style.margin = 0; const cura = pianoCura(); if (cura) btn(cura.testo, () => { curaGruppo(cura); Audio.sfx('heal'); re(() => gruppo(re)); }, main, 'full pri');
   meglio(S.party, true, 'Dai a chi combatte il meglio che avete', () => re(() => gruppo(re)));
   for (const id of L) { const c = el('div', 'card win membro' + (S.party.includes(id) ? '' : ' fuori'), who(id, `<p>${esc(CHARS[id].role)}</p>${bars(id)}<p>Esperienza ${S.roster[id].xp}/${xpNext(S.roster[id].lv)}</p><div class="bar xp"><i style="width:${S.roster[id].xp / xpNext(S.roster[id].lv) * 100}%"></i></div>`), main); if (id !== eroe() && L.length > 4 && !lock) { const on = S.party.includes(id); btn(on ? 'A riposo' : 'Schiera', () => { if (on) S.party = S.party.filter(p => p !== id); else S.party.push(id); re(() => gruppo(re)); }, c, on ? '' : 'pri', !on && S.party.length >= 4); } }
+  if (S.party.length > 1) el('div', 'card win full squadra', `<div class="sp">${riassunto(esc)}</div>`, main);
   el('div', 'full row', `<span>Corone: <b>${S.gold}</b></span><span>Tempo di gioco: <b>${orario(S.time)}</b></span>${S.pasto ? `<span>Pasto: <b>${PASTI[S.pasto].n}</b> (${PASTI[S.pasto].d})</span>` : ''}`, main);
 }
 function oggetti(re) {

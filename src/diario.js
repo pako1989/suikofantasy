@@ -19,7 +19,7 @@ import { RACCONTI } from './data/racconti.js';
 import { FILMATI, filmatoStoria } from './filmato.js';
 import { racconta, anteprima, sprite } from './quadri.js';
 import { vale } from './data/diario.js';
-import { elenco, testo } from './data/incarichi.js';
+import { elenco, testo, restano } from './data/incarichi.js';
 import { BESTIE, capitoli, bestie } from './data/bestiario.js';
 import { PESCI, LUOGHI, presi } from './data/pesca.js';
 import { ELEM, SKILLS, ITEMS } from './data/chars.js';
@@ -41,7 +41,7 @@ export function diario(main, g) {
   const apri = (L, i, disegna) => { const y = main.scrollTop, vai = j => { vuota(); const r = el('div', 'full naviga', '', main); tasto('‹ Indietro', 'btn', () => { mostra(); main.scrollTop = y; }, r); const g = el('span', '', '', r); const a = tasto('‹', 'btn', () => vai(j - 1), g), b = tasto('›', 'btn', () => vai(j + 1), g); a.disabled = !j; b.disabled = j === L.length - 1; a.setAttribute('aria-label', 'Precedente'); b.setAttribute('aria-label', 'Successiva'); disegna(L[j]); punto(); }; vai(i); };
   const righe = (v, prima) => v.righe.map((t, i) => `<p${i >= prima && prima ? ' class="nuova"' : ''}>${esc(t)}</p>`).join('');
   function storia() {
-    el('div', 'card win full', `<div class="sp"><h3>Obiettivo</h3><p>${esc(S.obj || 'Nessuno')}</p></div>`, main);
+    el('div', 'card win full', `<div class="sp"><h3>Obiettivo</h3><p>${esc(S.obj || 'Nessuno')}</p>${restano().length ? `<p class="voce"><i>Dopo non si torna indietro. ${restano().length > 1 ? 'Restano da finire' : 'Resta da finire'}: ${restano().map(q => esc(q.t)).join(', ')}.</i></p>` : ''}</div>`, main);
     const Q = delCapitolo(); if (Q.length) el('div', 'card win full', `<div class="sp"><h3>Fin qui</h3>${Q.map(t => `<p>${esc(t)}</p>`).join('')}</div>`, main);
     incarichi();
     const r = el('div', 'full racconti', '<h4>Racconti illustrati</h4>', main); for (const k in RACCONTI) if (vale(RACCONTI[k].se)) { const R = RACCONTI[k], b = tasto(`<span>${esc(R.t)}<small>${esc(R.sotto || 'Prima di cominciare')}</small></span>`, 'win', async () => { const m = Audio.current; await racconta(k); Audio.music(m); }, r); b.prepend(anteprima(k)); }
@@ -54,7 +54,7 @@ export function diario(main, g) {
   // I favori chiesti per strada: che cosa manca, quelli fatti, quelli rimasti indietro. Se in giro c'è qualcuno che chiede una mano si dice solo dove
   function incarichi() {
     const E = elenco(); if (!Object.values(E).some(L => L.length)) return; const riga = (q, cl, s) => `<div class="incarico ${cl}"><small>${s} · ${esc(q.dove)}</small><b>${esc(q.t)}</b><p>${esc(testo(q))}</p></div>`;
-    el('div', 'card win full', `<div class="sp"><h3>Incarichi</h3>${E.nuovi.map(q => `<p class="voce"><i>Dicono che a ${esc(q.dove)} qualcuno cerchi una mano.</i></p>`).join('')}${E.corso.map(q => riga(q, 'on', 'In corso')).join('')}${E.fatti.map(q => riga(q, 'ok', 'Concluso')).join('')}${E.persi.map(q => riga(q, 'no', 'In sospeso')).join('')}</div>`, main);
+    el('div', 'card win full', `<div class="sp"><h3>Incarichi</h3>${E.nuovi.map(q => `<p class="voce"><i>Dicono che a ${esc(q.dove)} qualcuno cerchi una mano.</i></p>`).join('')}${E.corso.map(q => riga(q, 'on', 'In corso')).join('')}${E.fatti.map(q => riga(q, 'ok', 'Concluso')).join('')}${E.persi.map(q => riga(q, 'no', 'Non più possibile')).join('')}</div>`, main);
   }
   function gente() {
     const L = GRUPPI.flatMap(g => persone().filter(p => p.gruppo === g)); el('p', 'full nota', 'Dagli appunti di Aren. Le schede si allungano quando si scopre qualcosa.', main); lette(L);

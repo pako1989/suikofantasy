@@ -21,6 +21,13 @@ export const INCARICHI = [
 const voce = id => INCARICHI.find(q => q.id === id);
 // Quello che mostra il Diario: in corso, conclusi, rimasti in sospeso, e dove c'è ancora qualcuno che chiede una mano
 export const elenco = () => ({ corso: INCARICHI.filter(q => corso(q.id) && q.aperto()), fatti: INCARICHI.filter(q => fatto(q.id)), persi: INCARICHI.filter(q => corso(q.id) && !q.aperto()), nuovi: INCARICHI.filter(q => !stato(q.id) && q.aperto()) });
+// Gli obiettivi dopo i quali non si può più tornare indietro, e gli incarichi che ci restano: il riquadro dell'obiettivo e il Diario lo dicono prima. Un incarico nuovo va aggiunto alla sua riga: lo controlla test/partita.cjs
+export const ULTIMI = {
+  'Oltrepassa la porta': ['gatto', 'pesi', 'ruota', 'visite'], 'Trova Ottavia Rell al piano di sopra': ['farina'], 'Riposati alla Rocca. L\'inverno è vicino': ['lana'],
+  'La notte più lunga: raggiungi il Palazzo dei Cento Specchi': ['fiori', 'pacco', 'fischio', 'stelle', 'pegni'], 'Scendi nel pozzo sotto il tronco centrale': ['numero'],
+  'Raggiungi la Vetraia: Sarn e Livia sono già là': ['gregge', 'atto', 'conta'], 'La torre è aperta. Quando sei pronto, entra': ['piatto', 'fogli', 'chiavi'],
+};
+export const restano = () => S.storia ? [] : INCARICHI.filter(q => ULTIMI[S.obj]?.includes(q.id) && corso(q.id) && q.aperto());
 export const testo = q => { const f = fatto(q.id) ? q.poi : q.aperto() ? q.ora : q.rimasto?.() || 'La strada è andata avanti, e questo favore è rimasto indietro.'; return typeof f === 'function' ? f() : f; };
 const accetta = (C, id) => { S.flags['i_' + id] = 1; Audio.sfx('ok'); ui.toast(`Nuovo incarico: <b>${voce(id).t}</b>. Lo trovi nel Diario`); C.save(); };
 const chiudi = (C, id) => { S.flags['i_' + id] = 2; Audio.sfx('join'); ui.toast(`Incarico concluso: <b>${voce(id).t}</b>`); C.save(); };

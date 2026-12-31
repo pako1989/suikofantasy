@@ -6,6 +6,7 @@ import { GUIDE, PASSI2 } from './data/guida2.js';
 import { S, opts, saveOpts } from './state.js';
 import { T } from './util.js';
 import { ui, el, auto } from './ui.js';
+import { restano } from './data/incarichi.js';
 import { Audio } from './audio.js';
 const F = k => !!S.flags[k], vale = need => !need || (need[0] === '!' ? !F(need.slice(1)) : F(need));
 const cerca = o => (GUIDE[S.storia] || []).find(([k]) => typeof k === 'string' ? o.startsWith(k) : k.test(o))?.[1];
@@ -51,7 +52,7 @@ export function segui(dt) {
   a.L.forEach(([x, y], i) => { const d = a.d[i], s = r.toScreen(x, y, 0); if (Math.hypot(x - h.x, y - h.y) < 18) d.classList.add('fatta'); d.style.left = s[0] + 'px'; d.style.top = s[1] + 'px'; }); if (a.t > DURA - .6) for (const d of a.d) d.classList.add('fatta');
 }
 export function initGuida(W) {
-  ui.haVia = () => !!voce(W); ui.ob.onclick = () => mostra(W); addEventListener('keydown', e => { if (e.code === 'KeyV' && !e.repeat && e.target.tagName !== 'INPUT') mostra(W); });
+  ui.haVia = () => !!voce(W); ui.favori = () => { const n = restano().length; return n ? `<small class="prima">Prima, se vuoi: ${n > 1 ? n + ' favori da finire' : 'un favore da finire'}</small>` : ''; }; ui.ob.onclick = () => mostra(W); addEventListener('keydown', e => { if (e.code === 'KeyV' && !e.repeat && e.target.tagName !== 'INPUT') mostra(W); });
 }
 // La prima volta lo si dice, una volta sola, quando si è liberi di camminare da un po'
 let attesa = 0;
