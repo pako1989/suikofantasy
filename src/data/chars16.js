@@ -40,7 +40,7 @@ Object.assign(ENEMIES, {
 Object.assign(FIGHTS, {
   lupiY: { arena: 'valleY', lieve: .85, foes: [['lupoY', 6, 1], ['lupoY', 7, 3], ['lupoY', 6, 5]], noflee: 1, meta: { k: 'resisti', titolo: 'Tieni la strada', turni: 11, almeno: 3, arrivi: [['lupoY', 8, 1], ['lupoY', 8, 4]], spiega: 'Il cervo ha bisogno di tempo per tornare nel bosco. Non serve battere tutti i lupi: ne arrivano altri. Basta che <b>qualcuno resti in piedi</b> fino alla fine del conto.' } },
   bosY1: { arena: 'boscoY', foes: [['lupoY', 6, 2], ['fungoY', 7, 4]] }, bosY2: { arena: 'boscoY', foes: [['fungoY', 6, 2], ['fungoY', 7, 4]] },
-  cervoY: { arena: 'tanaY', lieve: 1.3, clemente: 1.3, foes: [['cerY', 6, 3]], music: 'boss', noflee: 1, fasi: [{ at: .55, sfx: 'quake', dice: [['cencia', 'Bartolomeo! Sono IO!'], ['nivesG', 'Rallenta. Guardate, rallenta. Ancora un poco.']] }] },
+  cervoY: { arena: 'tanaY', lieve: 1.3, clemente: 1.38, foes: [['cerY', 6, 3]], music: 'boss', noflee: 1, fasi: [{ at: .55, sfx: 'quake', dice: [['cencia', 'Bartolomeo! Sono IO!'], ['nivesG', 'Rallenta. Guardate, rallenta. Ancora un poco.']] }] },
   roccoY: { arena: 'valleY', foes: [['rocY', 6, 3], ['lupaY', 7, 1], ['lupaY', 7, 5]], music: 'duello', noflee: 1, fasi: [
     { at: .6, sfx: 'smash', dice: [['roccoY', 'Per un cervo! Tutto questo per un CERVO!'], ['ivo', 'E per una fontana. È un discorso più lungo.']], buff: 'furia' },
     { at: .3, dice: [['nivesG', 'Brandelli, ti trema la lancia.'], ['ivo', 'Lo so!'], ['nivesG', 'Volevo dire: stai andando benissimo.']] }] },

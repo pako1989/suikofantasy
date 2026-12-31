@@ -46,7 +46,7 @@ Object.assign(FIGHTS, {
   brividi2Mu: { arena: 'torriMu', foes: [['brividoMu', 5, 0], ['brividoMu', 6, 2], ['brividoMu', 6, 4], ['brividoMu', 5, 6]], noflee: 1 },
   brividi3Mu: { arena: 'torriMu', foes: [['brivido2Mu', 5, 1], ['brivido2Mu', 6, 3], ['brivido2Mu', 5, 5]], noflee: 1 },
   isoldeMu: { arena: 'cancelloMu', noflee: 1, clemente: .965, music: 'boss', foes: [['isoldeMu', 5, 3], ['fuoriMu', 6, 1], ['fuoriMu', 6, 5]], fasi: [{ at: .5, sfx: 'knock', dice: [['elkeMu', 'Sergente, non ci stanno *seguendo*. Restano davanti al cancello.'], ['toscaMu', 'Meglio. Teniamoli lì.']] }] },
-  fondoMu: { arena: 'fuoriMu', noflee: 1, music: 'boss', foes: [['fondoMu', 5, 2]], fasi: [
+  fondoMu: { arena: 'fuoriMu', clemente: 1.06, noflee: 1, music: 'boss', foes: [['fondoMu', 5, 2]], fasi: [
     { at: .66, sfx: 'bell', dice: [['rutaMu', 'Non guardate le lucine! Sembrano case. Non sono *case!*']] },
     { at: .33, sfx: 'quake', dice: [['moseMu', 'Ventidue anni, ha provato a entrare. Ventidue anni!'], ['toscaMu', 'E stanotte gli apriamo noi. Dall\'altra parte.']], sk: [['zeroMu', .28], ['morsaMu', .22], ['buferaMu', .24]] }] },
 });

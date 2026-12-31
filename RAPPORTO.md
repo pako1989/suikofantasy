@@ -828,3 +828,11 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Finita la rilettura per chiarezza di tutte le «Altre storie» e dei due seguiti. Corrette piccole incoerenze di giorni, numeri e nomi.
 - Trama, scelte, finali e scontri non cambiano.
 - Limiti: qualche scena resta lunga dove una pausa toglierebbe tensione. Letture fatte sul testo, non su un telefono vero.
+
+## 0.159.0: la posizione conta
+
+- Colpi alle spalle, terreni (erba alta, ghiaccio, fiamme), vento e pioggia, scelta dei posti prima degli scontri che contano, danno previsto uguale a quello vero.
+- Corretti: l'anteprima della spinta sbagliava sui campi larghi e vicino ai muri; chi veniva spinto a volte non si vedeva muovere.
+- Misurati 281 scontri con le stesse squadre, prima e dopo: in media Normale invariato, Difficile uno o due punti più facile. Ritoccati i capi che si erano spostati di più.
+- Nuova prova `terreni`; aggiornate `capi` (ora preme «Comincia») e `schermate` (la scelta dei posti).
+- Limiti: i terreni ci sono solo in diciannove scontri, la pioggia in due. Le misure vengono da partite automatiche, non da una persona. Niente prova su un telefono vero.

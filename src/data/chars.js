@@ -93,7 +93,7 @@ export const FIGHTS = {
   ladri: { arena: 'villaggio', foes: [['bandito', 6, 1], ['bandito', 7, 2], ['bandito', 6, 4], ['bandito', 7, 5]] },
   mina1: { arena: 'miniera', foes: [['ragno', 6, 2], ['pipistrello', 7, 1], ['pipistrello', 7, 4]] }, mina2: { arena: 'miniera', foes: [['ragno', 6, 1], ['ragno', 6, 4]] }, mina3: { arena: 'miniera', foes: [['eco', 7, 2], ['ragno', 6, 3], ['eco', 7, 4]] },
   rov1: { arena: 'rovine', foes: [['drone', 6, 1], ['drone', 6, 4], ['eco', 7, 3]] }, rov2: { arena: 'rovine', foes: [['sentinella', 6, 2], ['drone', 7, 4]] }, rov3: { arena: 'rovine', foes: [['sentinella', 6, 1], ['sentinella', 6, 4]] },
-  custode: { arena: 'rovine', foes: [['guardiano', 6, 2]], music: 'boss', noflee: 1 },
+  custode: { arena: 'rovine', lieve: 1.03, clemente: 1.03, foes: [['guardiano', 6, 2]], music: 'boss', noflee: 1 },
   fuoco1: { arena: 'fuoco', foes: [['imperiale', 6, 1], ['imperiale', 6, 4], ['balestriere', 7, 2]] }, fuoco2: { arena: 'fuoco', foes: [['magoimp', 7, 1], ['imperiale', 5, 3], ['balestriere', 7, 4]] }, fuoco3: { arena: 'fuoco', foes: [['imperiale', 5, 2], ['magoimp', 7, 1], ['magoimp', 7, 5], ['balestriere', 7, 3]], noflee: 1 },
   ilaria: { arena: 'fuoco', foes: [['ilaria', 6, 2], ['falco', 6, 0], ['falco', 6, 5]], music: 'boss', noflee: 1, until: .35 },
 };

@@ -14,6 +14,7 @@ Indicazione dell'autore del 28 dicembre 2026: migliorare quello che c'è. Niente
 4. **Fluidità**.
 5. **Orientarsi fra le storie**: fatto nella 0.152.0.
 6. Approvati dall'autore il 30 dicembre 2026, una versione per volta: musiche nuove e scontri comuni meno scontati (fatto, 0.153.0). **Non** vuole la copia di sicurezza, la pagina «Prova sul telefono» né l'avvio più leggero (scarica il gioco completo), e i capi facoltativi non per ora.
+7. Approvati dall'autore il 31 dicembre 2026, una versione per volta: posizione, terreni e tempo negli scontri (fatto, 0.159.0); **incarichi che si incrociano** (scene in più quando due incarichi precisi sono finiti tutti e due); poi la storia nuova «La versione ufficiale».
 
 Per i punti chiesti dall'autore si prende spunto dai JRPG più noti (incarichi in bacheca, voci del diario da completare, scontri con obiettivi), adattando le idee al gioco senza copiarle.
 

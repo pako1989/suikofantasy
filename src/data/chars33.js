@@ -37,7 +37,7 @@ Object.assign(ENEMIES, {
 });
 Object.assign(FIGHTS, {
   echiLz: { arena: 'paloLz', foes: [['ecoLz', 5, 1], ['ecoLz', 6, 3], ['ecoLz', 5, 5]], noflee: 1 },
-  cesoieLz: { arena: 'casaLz', clemente: 1.32, foes: [['rovisLz', 5, 3], ['uomoLz', 4, 1], ['uomoLz', 4, 5]], noflee: 1, music: 'boss', fasi: [{ at: .5, sfx: 'knock', dice: [['rovisLz', 'Sono *in regola!* In regola!'], ['savinaLz', 'La pausa. L\'ha fatta anche adesso.']], foes: [['uomoLz', 6, 0]] }] },
+  cesoieLz: { arena: 'casaLz', clemente: 1.26, foes: [['rovisLz', 5, 3], ['uomoLz', 4, 1], ['uomoLz', 4, 5]], noflee: 1, music: 'boss', fasi: [{ at: .5, sfx: 'knock', dice: [['rovisLz', 'Sono *in regola!* In regola!'], ['savinaLz', 'La pausa. L\'ha fatta anche adesso.']], foes: [['uomoLz', 6, 0]] }] },
   viaLz: { arena: 'viaLz', foes: [['ecoLz', 5, 1], ['ecoLz', 6, 3], ['ecoLz', 5, 5]], noflee: 1 },
   viaMoltiLz: { arena: 'viaLz', foes: [['ecoLz', 5, 0], ['ecoLz', 6, 2], ['ecoLz', 6, 4], ['ecoLz', 5, 6]], noflee: 1 },
   ronzioLz: { arena: 'montagnaLz', clemente: .97, foes: [['ronzioLz', 5, 2]], noflee: 1, music: 'boss', fasi: [

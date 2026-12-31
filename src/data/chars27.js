@@ -40,7 +40,7 @@ Object.assign(FIGHTS, {
   vespeCu: { arena: 'radCu', foes: [['vespaCu', 6, 1], ['vespaCu', 7, 3], ['vespaCu', 6, 5]], noflee: 1, clemente: .8 },
   funghiCu: { arena: 'radCu', foes: [['fungoCu', 6, 1], ['fungoCu', 6, 4]], noflee: 1 },
   famiCu: { arena: 'salaCu', lieve: .85, foes: [['famettaCu', 6, 1], ['famettaCu', 7, 4]], noflee: 1, music: 'brina', meta: { k: 'proteggi', titolo: 'Proteggi il cliente', chi: 'learcoCu', nome: 'La Civetta', spr: 'civettaCu', x: 0, y: 1, pv: .8, perso: 'La Civetta è volata via dalla finestra. Senza cena.', spiega: 'Le Famette vogliono il cliente, e <b>non deve cadere</b>. Chi si difende accanto a lui lo ripara. Le cure funzionano anche su di lui.' } },
-  bestiaCu: { arena: 'salaCu', clemente: .96, foes: [['bestiaCu', 6, 3]], noflee: 1, until: .35, music: 'boss', fasi: [{ at: .7, sfx: 'quake', dice: [['tappoCu', 'Tessa! Sta piangendo! Le bestie non piangono!'], ['tessaCu', 'Le bestie no.']] }] },
+  bestiaCu: { arena: 'salaCu', clemente: 1.02, foes: [['bestiaCu', 6, 3]], noflee: 1, until: .35, music: 'boss', fasi: [{ at: .7, sfx: 'quake', dice: [['tappoCu', 'Tessa! Sta piangendo! Le bestie non piangono!'], ['tessaCu', 'Le bestie no.']] }] },
   fameCu: { arena: 'salaCu', clemente: .98, foes: [['fameCu', 6, 3]], noflee: 1, music: 'boss', fasi: [
     { at: .62, sfx: 'quake', dice: [['corradoCu', 'Più la colpisco e più ha fame.'], ['tessaCu', 'Allora insisti. Prima o poi si siede.']], foes: [['famettaCu', 4, 1]] },
     { at: .3, sfx: 'quake', dice: [['tappoCu', 'Sta chiedendo il bis!'], ['tessaCu', 'Il bis si chiede *per favore*.']], sk: [['tuttoCu', .3], ['ingoiaCu', .25], ['forchettaCu', .25]] }] },
