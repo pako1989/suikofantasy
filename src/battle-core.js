@@ -4,11 +4,13 @@ import { COPPIE } from './data/coppie.js';
 import { RUOLI } from './data/ruoli.js';
 import { COPRO, INSIEME, PARTE } from './data/copro.js';
 import { ARRESI, RESA } from './data/resa.js';
+import { PARLA, VOLTE } from './data/parla.js';
 import { opera, S, stats, skillsOf, diff, salita, perleDi, bloccato, eroe } from './state.js';
 export const GW = 9, GH = 6; // la larghezza vera è quella dello scontro: `core.w`
 const ALTURA = 1.25; // danni in più per chi colpisce dall'alto verso il basso
 const K = 58; export const dist = (a, b) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
 const SPALLE = 1.25; // danni in più per attacchi e tecniche che arrivano alle spalle
+const ESITA = 20; // quanto tempo perde un capo che ascolta
 const PAURA = 1.3; // danni in più su chi ha creduto a una minaccia
 const ERBA = .8, VENTO = .85; // l'erba alta ripara da lontano; col vento forte i colpi da lontano perdono forza
 const FIAMMA = 9; // per quante azioni brucia l'erba
@@ -51,6 +53,11 @@ export class Core {
   // Cambio: una volta sola per scontro, al prezzo del turno. Chi esce non rientra, chi entra aspetta il suo turno; chi è a terra non si sostituisce, e chi guida la storia non esce.
   // Solo con il gruppo al completo: quando la storia divide i compagni, non arriva nessuno
   puoCambiare(u) { return u.id !== eroe() && !u.casting && this.riserva().length > 0; }
+  // Cedere il turno: chi lo riceve agisce adesso, chi lo cede prende il suo posto nell'ordine. Nessuno ci guadagna tempo. Il Critico passa a chi agisce, gli altri doni li ha già presi chi era di turno
+  aChiCedere(u) { return this.f.tut || u.ceduto || u.preso ? [] : this.squadra().filter(v => v !== u && !v.casting && !v.fermo && !v.preso && !v.ceduto && !CHARS[v.id]?.turno && !CHARS[u.id]?.turno); }
+  cedi(u, v) { u.at = v.at + .01; v.at = -.001; u.ceduto = v.preso = 1; this.turn--; this.bonus.unshift(this.turnBonus === 'crit' ? 'crit' : 0); this.bonus.pop(); return [{ t: 'cedi', u, v }]; }
+  // Chi ha combattuto tanto accanto a chi esce entra prima e più carico
+  affiatati(a, b) { return !S.storia && (S.legami?.fianco?.[[a, b].sort().join('+')] || 0) >= INSIEME; }
   riserva() { return this.cambiato || this.f.tut || S.party.length < 4 || bloccato() ? [] : Object.keys(S.roster).filter(k => !S.party.includes(k) && CHARS[k] && S.roster[k].pv > 0); }
   // Scontri con un obiettivo (meta): resisti (reggere un certo numero di turni del gruppo, i nemici tornano), proteggi (qualcuno che non combatte), ferma (un nemico da battere prima che scappi),
   // applauso (sul palco: conta piacere al pubblico, e le mosse già viste annoiano. A fine turni cala il sipario, senza sconfitta)
@@ -79,6 +86,14 @@ export class Core {
     const ok = this.rand() < this.crede(v), F = CHARS[u.id].bluff, frasi = typeof F === 'function' ? F() : F, R = v.replica || ['Certo, certo.']; ev.push({ t: 'bluff', u, v, ok, frase: frasi[Math.floor(this.rand() * frasi.length)], risposta: ok ? '' : R[Math.floor(this.rand() * R.length)] }); v.gab = (v.gab || 0) + 1;
     if (!ok) { this.buff(ev, v, 'furia'); v.piano = null; this.gloria(ev, u, -15); return; }
     v.st.paura = 2; v.piano = null; v.at += v.boss ? 18 : 45; ev.push({ t: 'txt', u: v, s: 'Ci crede' }); this.ferma(ev, v); if (!v.big && !v.fisso) { const q = this.scivola(u, v, 1); if (q.x !== v.x || q.y !== v.y) { v.x = q.x; v.y = q.y; ev.push({ t: 'spinta', u: v }); } }
+  }
+  // Parlare in battaglia (data/parla.js): che cosa può dire `u` al capo, adesso. Nulla se ha già parlato, se si è già parlato abbastanza o se il capo è a terra
+  parola(u) { if (S.storia || u.side) return null; const v = this.alive(1).find(q => q.boss), q = v && !(this.detto?.size >= VOLTE) && !this.detto?.has(u.id) && PARLA[this.id]?.find(q => q.chi === u.id); return q ? { ...q, v } : null; }
+  dice(ev, u) {
+    const q = this.parola(u); if (!q) return; const v = q.v; (this.detto ||= new Set()).add(u.id); ev.push({ t: 'parla', u, v, q });
+    if (q.e === 'esita') { v.at += ESITA; ev.push({ t: 'txt', u: v, s: 'Ritardo' }); }
+    if (q.e === 'apre') this.incrina(ev, v, v.gdMax && !v.rotta ? Math.min(v.gd, 2) : 0);
+    if (q.e === 'cuore') for (const k of this.squadra()) { k.ps = Math.min(100, k.ps + 15); ev.push({ t: 'txt', u: k, s: '+15 PS' }); }
   }
   cade(ev, v) { ev.push({ t: 'ko', u: v }); if (this.fama !== null) this.gloria(ev, v, v.side ? 3 : -15); if (!v.side) this.cadute++; this.ferma(ev, v); if (v.scoppio) for (const q of this.alive()) if (q !== v && this.d(q, v) <= 1) { q.st.dot = 3; ev.push({ t: 'txt', u: q, s: 'Spore' }); } }
   get restano() { return Math.max(0, (this.meta?.turni || 0) - this.fatti); }
@@ -117,7 +132,7 @@ export class Core {
   // Chi scavalca chi: `t` in più (o in meno) sul turno di v. Dà chi agirà prima di lui (o chi si lascia dietro). Non conta chi sta scegliendo adesso
   slitta(v, t, u) { const da = v.at, a = Math.max(1, v.at + t); return this.alive().filter(q => q !== v && q !== u && !q.fermo && (t > 0 ? q.at >= da && q.at < a : q.at <= da && q.at > a)).sort((a, b) => a.at - b.at); }
   next() { const L = [...this.alive().filter(u => !u.fermo).map(u => ({ u, at: u.at })), ...this.casts.map(c => ({ u: c.u, at: c.at, cast: c }))].sort((a, b) => a.at - b.at); const n = L[0]; const t = n.at; for (const u of this.units) u.at -= t; for (const c of this.casts) c.at -= t; this.turnBonus = this.bonus.shift(); this.bonus.push(this.rollBonus()); this.turn++; if (n.cast) this.casts.splice(this.casts.indexOf(n.cast), 1); return n; }
-  startTurn(u) { const ev = []; for (const [k, t] of this.terra) if (t.fino < this.turn) this.terra.delete(k); if (this.sta(u, 'fuoco')) this.scotta(ev, u); if (u.rotta) { u.rotta = 0; if (u.boss) u.gdMax = Math.min(12, u.gdMax + 1); u.gd = u.gdMax; u.salta = 1; ev.push({ t: 'ripresa', u }); } if (this.turnBonus === 'cura') { const n = Math.round(u.maxPv * .1); u.pv = Math.min(u.maxPv, u.pv + n); ev.push({ t: 'heal', u, n }); } if (u.fiato) u.ps = Math.min(100, u.ps + u.fiato); if (this.turnBonus === 'spirito') { u.ps = Math.min(100, u.ps + 20); } if (u.st.dot) { const n = Math.min(u.pv - 1, Math.round(u.maxPv * (u.boss ? .025 : .07))); if (n > 0) { u.pv -= n; ev.push({ t: 'dmg', u, n, dot: 1 }); } } const temeva = u.st.paura; for (const k in u.st) if (--u.st[k] <= 0) delete u.st[k]; if (temeva && !u.st.paura) this.gloria(ev, u, -10, 'Erano parole.'); if (u.tolte && !u.st.muto) this.ridai(ev, u); u.def = false; u.passi = 0; return ev; }
+  startTurn(u) { const ev = []; if (u.ceduto) return ev; /* è lo stesso turno di prima, solo più tardi */ for (const [k, t] of this.terra) if (t.fino < this.turn) this.terra.delete(k); if (this.sta(u, 'fuoco')) this.scotta(ev, u); if (u.rotta) { u.rotta = 0; if (u.boss) u.gdMax = Math.min(12, u.gdMax + 1); u.gd = u.gdMax; u.salta = 1; ev.push({ t: 'ripresa', u }); } if (this.turnBonus === 'cura') { const n = Math.round(u.maxPv * .1); u.pv = Math.min(u.maxPv, u.pv + n); ev.push({ t: 'heal', u, n }); } if (u.fiato) u.ps = Math.min(100, u.ps + u.fiato); if (this.turnBonus === 'spirito') { u.ps = Math.min(100, u.ps + 20); } if (u.st.dot) { const n = Math.min(u.pv - 1, Math.round(u.maxPv * (u.boss ? .025 : .07))); if (n > 0) { u.pv -= n; ev.push({ t: 'dmg', u, n, dot: 1 }); } } const temeva = u.st.paura; for (const k in u.st) if (--u.st[k] <= 0) delete u.st[k]; if (temeva && !u.st.paura) this.gloria(ev, u, -10, 'Erano parole.'); if (u.tolte && !u.st.muto) this.ridai(ev, u); u.def = false; u.passi = 0; return ev; }
   reach(u, mov = u.mov) { const m = new Map([[u.x + ',' + u.y, { x: u.x, y: u.y, d: 0, p: null }]]), q = [m.get(u.x + ',' + u.y)]; while (q.length) { if (this.marea) q.sort((a, b) => a.d - b.d); const c = q.shift(); if (c.d >= mov) continue; for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const x = c.x + a, y = c.y + b, k = x + ',' + y; if (x < 0 || y < 0 || x >= this.w || y >= GH || m.has(k) || this.muri.size && this.chiuso(u, x, y)) continue; const o = this.units.find(v => v.pv > 0 && v !== u && this.d(v, { x, y }) === 0); if (o && o.side !== u.side) continue; const d = c.d + (!u.nuota && this.allagata(x, y) ? 2 : 1); if (d > mov) continue; const n = { x, y, d, p: c, no: !!o }; m.set(k, n); q.push(n); } } for (const [k, v] of m) if (v.no) m.delete(k); return m; }
   path(c) { const p = []; while (c) { p.unshift([c.x, c.y]); c = c.p; } return p; }
   // Miglior casella da cui colpire tgt con una certa gittata
@@ -187,11 +202,11 @@ export class Core {
   // Finita un'azione: chi l'ha fatta guarda il bersaglio, chi è stato preso alle spalle si volta
   gira(u, a) { const v = a.target || a.k === 'combo' && a.cell; if (v && v.side !== u.side && v !== u && a.k !== 'cambio' && (a.k !== 'item' || v.side === 1)) this.guarda(u, v); else if (a.k !== 'salta') this.fronte(u); this.volta(); }
   volta() { for (const [v, u] of this.voltano.splice(0)) if (v.pv > 0 && !v.rotta) this.guarda(v, u); }
-  end(u, base) { if (!u.side) this.fatti++; u.at += this.delay(u, base); if (this.taunt && --this.taunt.n <= 0) this.taunt = null; }
+  end(u, base) { u.ceduto = u.preso = 0; if (!u.side) this.fatti++; u.at += this.delay(u, base); if (this.taunt && --this.taunt.n <= 0) this.taunt = null; }
   // azione: {k:'atk'|'sk'|'combo'|'item'|'def'|'move', to, id, cell, target}
-  exec(u, a) {
+  exec(u, a) { if (a.k === 'cedi') return this.cedi(u, a.target);
     const ev = []; u.piano = null; if (a.k === 'salta') { u.salta = 0; this.end(u, 100); return ev; } if (a.k === 'resa') { const L = ARRESI[u.kind]; u.pv = 0; u.arreso = 1; ev.push({ t: 'resa', u, s: L[Math.floor(this.rand() * L.length)] }, { t: 'via', u }); return ev; } if (a.to && (a.to.x !== u.x || a.to.y !== u.y)) { const path = this.path(a.to); u.passi = path.length - 1; ev.push({ t: 'move', u, path }); u.x = a.to.x; u.y = a.to.y; }
-    if (a.k === 'cambio') { const n = this.eroe(a.id, u.x, u.y); this.cambiato = { esce: u, entra: n }; n.fac = u.fac; this.units[this.units.indexOf(u)] = n; if (this.taunt?.u === u) this.taunt = null; for (const q of this.units) if (q.piano?.target === u) q.piano = null; for (const q of this.casts) if (q.follow === u) q.follow = n; ev.push({ t: 'cambio', u, n }); this.fatti++; n.at = this.delay(n, 100); }
+    if (a.k === 'cambio') { const n = this.eroe(a.id, u.x, u.y); this.cambiato = { esce: u, entra: n }; n.fac = u.fac; this.units[this.units.indexOf(u)] = n; if (this.taunt?.u === u) this.taunt = null; for (const q of this.units) if (q.piano?.target === u) q.piano = null; for (const q of this.casts) if (q.follow === u) q.follow = n; ev.push({ t: 'cambio', u, n }); this.fatti++; const svelto = this.affiatati(u.id, n.id); n.at = this.delay(n, svelto ? 40 : 100); if (svelto) { n.ps = Math.min(100, n.ps + 20); ev.push({ t: 'txt', u: n, s: 'Il posto è tuo' }); } }
     if (a.k === 'atk') { const v = a.target, sk = { pow: 1, basic: 1, el: u.colpoEl, fx: u.rng > 1 ? (u.magA ? 'time' : 'shot') : 'slash' }; ev.push({ t: 'act', u, sk, cell: { x: v.x, y: v.y }, v }); const e2 = []; this.hurt(e2, u, this.copre(e2, v), sk); if (u.sorso) u.pe = Math.min(u.maxPe, u.pe + u.sorso); ev.push({ t: 'fx', fx: sk.fx, cell: v, ev: e2, u }); this.end(u, 100); }
     if (a.k === 'sk') { const sk = { ...SKILLS[a.id], id: a.id }; if (RUOLI[u.kind]?.id === a.id) this.usati[u.kind] = (this.usati[u.kind] || 0) + 1; if (sk.kind === 'ris') u.ps = 0; else if (sk.kind === 'tec') u.ps -= sk.ps || 0; else u.pe -= sk.pe || 0;
       if (sk.cast || sk.kind === 'arte') { const c = { u, sk, cell: { x: a.cell.x, y: a.cell.y }, follow: a.target && sk.target === 'ally' ? a.target : null, at: (sk.cast || 12) * 14 / u.vel * 1.5 }; this.casts.push(c); u.casting = c; ev.push({ t: 'cast', u, sk, cell: c.cell }); this.end(u, 100); u.at = Math.max(u.at, c.at + 5); }
@@ -200,6 +215,7 @@ export class Core {
     if (a.k === 'combo') { const c = a.combo, m = c.mate; u.ps -= 30; m.ps -= 30; ev.push({ t: 'combo', u, m, c, cell: a.cell }); const e2 = []; if (c.heal || c.buff || c.haste) for (const v of this.alive(u.side)) { if (c.heal) this.heal(e2, v, v.maxPv * c.heal); if (c.buff) this.buff(e2, v, c.buff); if (c.haste && v !== u) v.at = Math.max(1, v.at - c.haste); } if (c.pow) { const [j, colpo] = this.inDue(u, c); for (const v of this.targets(a.cell, c.area || 0, 1 - u.side)) for (let i = 0; i < (c.hits || 1) && v.pv > 0; i++) this.hurt(e2, j, v, colpo, 1 / (c.hits || 1), i); this.cambiaTerra(e2, c.el, a.cell, c.all ? 99 : c.area || 0); } if (c.healPair) for (const v of [u, m]) this.heal(e2, v, v.maxPv * c.healPair); ev.push({ t: 'fx', fx: c.heal ? 'heal' : { tempo: 'time', terra: 'smash', acqua: 'ice', fuoco: 'fire', vento: 'wind' }[c.el] || 'slash', cell: a.cell || u, area: c.area, all: c.all, ev: e2, u, big: 1 }); this.end(u, 120); }
     if (a.k === 'item') { const it = ITEMS[a.id]; S.items[a.id]--; if (!S.items[a.id]) delete S.items[a.id]; const e2 = [], v = a.target; if (it.use === 'heal') this.heal(e2, v, it.v); if (it.use === 'healall') for (const q of this.alive(u.side)) this.heal(e2, q, it.v); if (it.use === 'pe') { v.pe = Math.min(v.maxPe, v.pe + it.v); e2.push({ t: 'txt', u: v, s: `+${it.v} PE` }); } if (it.use === 'ps') { v.ps = Math.min(100, v.ps + it.v); e2.push({ t: 'txt', u: v, s: `+${it.v} PS` }); } if (it.use === 'revive') { v.pv = Math.round(v.maxPv * it.v); v.at = 60; e2.push({ t: 'rise', u: v }); } if (it.use === 'bomb') for (const q of this.targets(a.cell, 1, 1 - u.side)) { q.pv = Math.max(this.f.until && q.boss ? 1 : 0, q.pv - it.v); e2.push({ t: 'dmg', u: q, n: it.v }); if (q.pv <= 0) { e2.push({ t: 'ko', u: q }); this.ferma(e2, q); } } ev.push({ t: 'act', u, sk: { name: it.name, kind: 'obj' }, cell: a.cell || v }, { t: 'fx', fx: it.use === 'bomb' ? 'fire' : 'heal', cell: a.cell || v, area: it.use === 'bomb' ? 1 : 0, ev: e2, u }); this.end(u, 80); }
     if (a.k === 'bluff') { this.minaccia(ev, u, a.target); this.end(u, 70); }
+    if (a.k === 'parla') { this.dice(ev, u); this.end(u, 60); }
     if (a.k === 'def') { u.def = true; u.ps = Math.min(100, u.ps + 12); ev.push({ t: 'txt', u, s: 'In guardia' }); this.end(u, 70); } if (a.k === 'move') this.end(u, 60); if (this.meta?.k === 'applauso' && !u.side) { this.plaude(ev, u, a); if (ev.some(e => e.t === 'rotta' || e.ev?.some(q => q.t === 'rotta'))) this.plauso(ev, u, 6); }
     this.gira(u, a); this.alza(ev); this.rinforzi(ev); this.ondata(ev); return this.svolte(ev);
   }
