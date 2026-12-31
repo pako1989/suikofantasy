@@ -1,4 +1,6 @@
 // Menu di gioco: gruppo, oggetti, equipaggiamento, tecniche, diario, salvataggi, opzioni. E le botteghe.
+import { INSEGNA } from './data/maestri.js';
+import { maestri, impara } from './maestri.js';
 import { sipuo, scarica, mancano } from './rete.js';
 import { consiglio, vesti, voto } from './corredo.js';
 import { S, opera, eroe, DIFF, PASTI, stats, skillsOf, xpNext, give, save, opts, saveOpts, fori, lega, slega, bloccato } from './state.js';
@@ -64,9 +66,17 @@ function volti(rifai) {
 function gruppo(re) {
   const lock = bloccato(); const L = members(); el('p', 'full', lock ? 'Stasera ognuno festeggia per conto suo.' : L.length > 4 ? `Combattono in quattro. ${CHARS[eroe()].name} resta sempre nel gruppo.` : 'I compagni che viaggiano con te.', main).style.margin = 0; const cura = pianoCura(); if (cura) btn(cura.testo, () => { curaGruppo(cura); Audio.sfx('heal'); re(() => gruppo(re)); }, main, 'full pri');
   meglio(S.party, true, 'Dai a chi combatte il meglio che avete', () => re(() => gruppo(re)));
+  if (L.length > 4 && !lock) squadre(() => re(() => gruppo(re)));
   for (const id of L) { const c = el('div', 'card win membro' + (S.party.includes(id) ? '' : ' fuori'), who(id, `<p>${esc(CHARS[id].role)}</p>${bars(id)}<p>Esperienza ${S.roster[id].xp}/${xpNext(S.roster[id].lv)}</p><div class="bar xp"><i style="width:${S.roster[id].xp / xpNext(S.roster[id].lv) * 100}%"></i></div>`), main); if (id !== eroe() && L.length > 4 && !lock) { const on = S.party.includes(id); btn(on ? 'A riposo' : 'Schiera', () => { if (on) S.party = S.party.filter(p => p !== id); else S.party.push(id); re(() => gruppo(re)); }, c, on ? '' : 'pri', !on && S.party.length >= 4); } }
   if (S.party.length > 1) el('div', 'card win full squadra', `<div class="sp">${riassunto(esc)}</div>`, main);
   el('div', 'full row', `<span>Corone: <b>${S.gold}</b></span><span>Tempo di gioco: <b>${orario(S.time)}</b></span>${S.pasto ? `<span>Pasto: <b>${PASTI[S.pasto].n}</b> (${PASTI[S.pasto].d})</span>` : ''}`, main);
+}
+// Squadre pronte: tre al massimo, da richiamare con un tocco (S.squadre). Chi non c'è più si salta; l'ordine conta, perché decide i posti in battaglia
+function squadre(rifai) {
+  const Q = (S.squadre || []).map((q, i) => [q.filter(k => S.roster[k]), i]).filter(([q]) => q.length > 1), uguale = q => [...q].sort().join() === [...S.party].sort().join(), nuova = !Q.some(([q]) => uguale(q)) && S.party.length > 1; if (!Q.length && !nuova) return;
+  const c = el('div', 'card win full squadre', '<div class="sp"><h3>Squadre pronte</h3></div>', main), s = c.firstElementChild;
+  for (const [q, i] of Q) { const r = el('div', 'fila', `<span>${q.map(k => `<img alt="${esc(CHARS[k].name)}" src="${portraitURL(k)}">`).join('')}</span>`, s), on = uguale(q); btn(on ? 'In campo' : 'Richiama', () => { S.party = [eroe(), ...q.filter(k => k !== eroe())].slice(0, 4); rifai(); }, r, on ? '' : 'pri', on); const x = btn('Togli', () => { S.squadre = S.squadre.filter((_, n) => n !== i); rifai(); }, r); x.setAttribute('aria-label', 'Togli la squadra ' + (i + 1)); }
+  if (nuova) { if (Q.length < 3) btn('Tieni da parte questa squadra', () => { S.squadre = [...Q.map(([q]) => q), [...S.party]]; rifai(); }, el('div', 'row', '', s)); else el('p', 'nota', 'Ne stanno tre. Per tenere questa, togline una.', s); }
 }
 function oggetti(re) {
   const ids = Object.keys(S.items); if (!ids.length) el('p', 'full', 'Lo zaino è vuoto.', main);
@@ -105,10 +115,16 @@ let aperta = ''; // la tecnica di cui si stanno guardando le strade
 function tecniche(re) {
   volti(() => re(() => tecniche(re))); const id = sel, costo = k => { const s = SKILLS[k]; return s.kind === 'arte' ? s.pe + ' PE' : s.kind === 'ris' ? '100 PS' : s.ps + ' PS'; };
   for (const k of [...skillsOf(id), CHARS[id].ris]) {
-    const s = SKILLS[k]; el('div', 'card win tecnica', `<div class="sp"><h3>${s.name}</h3><p>${s.d || ''}</p>${cambia(id, k) && manca(id, k) ? `<p class="nota">Usala ancora ${manca(id, k) === 1 ? 'una volta' : manca(id, k) + ' volte'} e potrà cambiare.</p>` : ''}</div><p><b>${costo(k)}</b>${s.el ? `<br>${ELEM[s.el][0]}` : ''}</p>`, main);
+    const s = SKILLS[k]; el('div', 'card win tecnica', `<div class="sp"><h3>${s.name}</h3><p>${s.d || ''}</p>${s.maestro ? `<p class="nota">Imparata da ${esc(CHARS[s.maestro].name)}</p>` : ''}${cambia(id, k) && manca(id, k) ? `<p class="nota">Usala ancora ${manca(id, k) === 1 ? 'una volta' : manca(id, k) + ' volte'} e potrà cambiare.</p>` : ''}</div><p><b>${costo(k)}</b>${s.el ? `<br>${ELEM[s.el][0]}` : ''}</p>`, main);
     if (!cambia(id, k) || manca(id, k)) continue; const n = scelta(id, k), apre = `${id} ${strade(k)[0]}`, rifai = () => re(() => tecniche(re));
     if (aperta !== apre) { const c = el('div', 'full riga-strade', '', main); btn(n ? 'Cambia strada' : 'Scegli come cambia', () => { aperta = apre; Audio.sfx('ok'); rifai(); }, c, pronte(id).includes(strade(k)[0]) ? 'pri' : ''); continue; }
     const c = el('div', 'full strade', '<p>Scegline una. Puoi cambiare idea quando vuoi.</p>', main); strade(k).forEach((q, i) => { const t = SKILLS[q], b = el('button', 'strada' + (i === n ? ' on' : ''), `<b>${i ? '' : 'Com\'era: '}${t.name}</b><i>${costo(q)}</i><small>${t.d}</small>`, c); b.onclick = () => { scegli(id, k, i); aperta = ''; if (!members().some(q => pronte(q).length)) root.querySelectorAll('nav button')[3]?.querySelector('sup')?.remove(); Audio.sfx('ok'); rifai(); }; });
+  }
+  // Una cosa imparata da un compagno, fra quelli con cui si è combattuto tanto
+  const M = maestri(id), ora = S.roster[id].imp; if (M.length) {
+    const apre = id + ' maestri', rifai = () => re(() => tecniche(re)), q = el('div', 'full riga-strade', '', main); if (aperta !== apre) btn(ora ? 'Impara un\'altra cosa' : 'Impara da un compagno', () => { aperta = apre; rifai(); }, q, ora ? '' : 'pri');
+    else { const c = el('div', 'full strade maestri', '<p>Una sola per volta. Costa un po\' più che a chi la insegna, e puoi cambiarla quando vuoi.</p>', main), voce = (h, m) => { const b = el('button', 'strada' + (m === (ora || '') ? ' on' : ''), h, c); b.onclick = () => { impara(id, m); aperta = ''; Audio.sfx('ok'); rifai(); }; };
+      for (const m of M) { const [k, dice] = INSEGNA[m], t = SKILLS[k + '_m']; voce(`<img alt="" src="${portraitURL(m)}"><b>${t.name}</b><i>${costo(k + '_m')}</i><small>Da ${esc(CHARS[m].name)}. ${t.d}</small><small class="dice">«${esc(dice)}»</small>`, m); } if (ora) voce('<b>Niente</b><small>Si torna alle proprie tecniche.</small>', ''); }
   }
   const C = COMBOS.filter(c => c.pair.includes(id) && c.pair.every(p => S.roster[p]) && !(c.tranne && c.tranne === S.storia) && (!c.solo || c.solo === S.storia)); if (C.length) el('h4', 'full', 'Combo', main); for (const c of C) el('div', 'card win tecnica', `<div class="sp"><h3>${c.name}</h3><p>Con ${c.pair.filter(p => p !== id).map(p => esc(CHARS[p].name)).join(' e ')}${S.bond?.[c.id] ? ` · legame ${'★'.repeat(Math.min(3, S.bond[c.id]))}` : ''}</p><p>${c.d}</p></div><p><b>30 PS</b><br>a testa</p>`, main);
   if (C.length) el('p', 'full nota', 'Per una combo servono i due compagni vicini.', main);

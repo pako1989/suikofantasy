@@ -1,0 +1,25 @@
+// Imparare da un compagno: chi ha combattuto tanto accanto a qualcuno può portarsi in battaglia una cosa sua. Solo nella storia principale. Regole in src/maestri.js, prova test/maestri.cjs.
+// Per ogni compagno: che cosa insegna (una sua tecnica o arte, che si possa fare senza i suoi attrezzi) e che cosa dice insegnandola. Un compagno nuovo vuole la sua voce.
+export const INSEGNA = {
+  aren: ['picchiata', 'Si parte prima di averci pensato. Il resto viene da sé. Quasi sempre.'],
+  nives: ['riparo', 'Prima guardi chi sta peggio. Poi fai finta di essere calma.'],
+  brando: ['provoca', 'Ti metti lì, largo, e fai la faccia di uno che ha già mangiato.'],
+  latta: ['scudo', 'ISTRUZIONI: APRIRE. STARE SOTTO. NON CHIUDERE.'],
+  ione: ['lento', 'Pensa a un lunedì pomeriggio. Loro lo sentiranno.'],
+  zaira: ['borseggio', 'Guarda negli occhi. Se guardi la tasca, hai già sbagliato mestiere.'],
+  kasimir: ['affondo', 'Il polso morbido, la schiena dritta. E se possibile, chiedere scusa dopo.'],
+  runa: ['ululato', 'Non serve essere un lupo. Serve non vergognarsi.'],
+  goran: ['tempra', 'Le persone sono come il ferro. Scaldare poco, battere piano.'],
+  ottavia: ['cavallo', 'Due avanti e uno di lato. Nessuno guarda mai di lato.'],
+  fosco: ['brodo', 'Fuoco basso e niente fretta. Se bolle, ha vinto lui.'],
+  celeste: ['premonizione', 'Chiudi gli occhi e ascolta i piedi. I piedi non sanno mentire.'],
+  dragan: ['gancio', 'Si lancia, si tira, si ride! In quest\'ordine! Una volta ho sbagliato l\'ordine.'],
+  saya: ['attesa', 'La parte difficile è non fare niente. Fallo bene.'],
+  selene: ['sentenza', 'Un colpo solo, motivato. Gli altri sono burocrazia.'],
+  amalia: ['entrata', 'Mento alto e tre secondi di silenzio. Poi il pubblico è tuo!'],
+  milo: ['coltelli', 'Mira intorno alla persona. Tanto poi la persona si sposta.'],
+  vera: ['campione', 'Colpisci, conta fino a due e scrivi tutto. Se non lo scrivi, non è successo.'],
+  oreste: ['carica4', 'Petto in fuori! Il cavallo si immagina! Dopo un po\' ci credono anche loro!'],
+  corvo: ['falsapista', 'Fai vedere dove vai. Poi vai da un\'altra parte. Io lo faccio da anni.'],
+  ilaria: ['ranghi', 'Conta i tuoi. Finché il numero è giusto, la linea tiene.'],
+};

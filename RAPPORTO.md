@@ -914,3 +914,11 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Chi entra dalla riserva al posto di un compagno con cui ha combattuto tanto entra prima e con 20 PS in più.
 - Nuove prove `test/parla.cjs` e `test/cedi.cjs`, con foto in verticale e in orizzontale.
 - Limiti: misure da partite automatiche. Niente prova su un telefono vero.
+
+## 0.171.0: imparare da un compagno, squadre pronte
+
+- Ventuno compagni, ognuno insegna una tecnica o un'arte sua, che costa di più a chi la impara. Una sola per volta, da chi ha combattuto a lungo accanto.
+- Misurate 489 partite a Difficile con lezioni scelte a caso e altrettante senza: 325 vittorie e 323.
+- Nuova prova `test/maestri.cjs`: tutti imparano da tutti, quaranta lezioni usate davvero in uno scontro, scelta dal menu in verticale e in orizzontale.
+- Squadre pronte: tre al massimo, nel menu del gruppo (prova `test/comodo.cjs`, su tre misure di schermo).
+- Limiti: misure da partite automatiche. Niente prova su un telefono vero.
