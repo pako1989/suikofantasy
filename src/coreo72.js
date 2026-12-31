@@ -1,0 +1,16 @@
+// Mezza tacca: le animazioni. Quattordici colpi piccoli e mezzo, una tinozza rovesciata, una prima fila e un'ora di chiusura.
+import { Audio } from './audio.js';
+import { RIS, COMBO, mattoni } from './coreo.js';
+const { dash, charge, quake, near } = mattoni, CALCE = [.95, .94, .88], ACQUA = [.55, .8, 1], BLU = [.4, .58, .95], ORO = [1, .84, .5], ROSSO = [.9, .4, .38], PANE = [.95, .74, .45];
+const amici = B => B.core.units.filter(q => !q.side && !q.fermo && q.pv > 0);
+Object.assign(RIS, {
+  // Conta. Al quindici si ferma a metà, ed è quello che fa male
+  async quindiciMt(B, u, x, y) { const v = u.v, x0 = v.x, y0 = v.y; await charge(B, v, CALCE, .35); await dash(B, v, near(B, x, -1), y, .18, CALCE); for (let i = 0; i < 14; i++) { v.pose = i % 2 ? 'atk' : 'wind'; Audio.sfx('knock'); B.fx.slash(x - 24 + i * 3.6, y - 18, CALCE, 1.5, 34); B.fx.burst(x - 24 + i * 3.6, y - 6, CALCE, 4, 50, .5, 4, 20); await B.w(i < 10 ? 62 : 40); } await B.w(320); v.pose = 'atk'; Audio.sfx('crit'); B.g.flash(); quake(B, 2.6); B.fx.slash(x + 6, y - 26, ORO, 1.5, 90); B.fx.burst(x, y - 12, CALCE, 50, 160, .9, 8, 60); await B.w(420); await dash(B, v, x0, y0, .2, CALCE); },
+  async bucatoMt(B, u, x, y) { const v = u.v; await charge(B, v, ACQUA, .35); v.pose = 'cast'; Audio.sfx('ice'); for (let i = 1; i < 6; i++) { B.fx.burst(v.x + (x - v.x) * i / 5, v.y - 14 + (y - v.y) * i / 5, ACQUA, 18, 90, .7, 7, 40); await B.w(70); } Audio.sfx('smash'); B.g.flash(); quake(B, 2.6); B.fx.ring(x, y, ACQUA, 66, .6); B.fx.burst(x, y - 14, ACQUA, 70, 180, 1, 9, 70); for (let i = 0; i < 8; i++) { B.fx.rise(x - 40 + i * 11, y - 6, CALCE, 5, 16, 1); await B.w(35); } await B.w(360); },
+  async primaMt(B, u, x, y) { const v = u.v, x0 = v.x, y0 = v.y; await charge(B, v, BLU, .3); for (let i = 1; i <= 4; i++) { Audio.sfx('passoP'); await dash(B, v, x0 + (near(B, x, -1) - x0) * i / 4, y0 + (y - y0) * i / 4, .1, BLU); await B.w(90); } v.pose = 'atk'; Audio.sfx('crit'); B.g.flash(); quake(B, 2.8); B.fx.slash(x, y - 18, BLU, .1, 150); B.fx.slash(x, y - 18, ORO, -.3, 110); B.fx.burst(x, y - 12, ORO, 40, 170, .9, 8, 60); await B.w(420); await dash(B, v, x0, y0, .22, BLU); },
+  async chiudeMt(B, u, x, y) { const v = u.v; await charge(B, v, PANE, .4); v.pose = 'cast'; for (let i = 0; i < 3; i++) { Audio.sfx('bell'); B.fx.ring(v.x, v.y, PANE, 30 + i * 26, .4); await B.w(170); } v.pose = 'atk'; Audio.sfx('door'); await B.w(120); Audio.sfx('smash'); B.g.flash(); quake(B, 3.2); B.fx.ring(x, y, ROSSO, 66, .6); B.fx.burst(x, y - 12, PANE, 70, 180, 1, 9, 60); await B.w(440); },
+});
+Object.assign(COMBO, {
+  async lenzuoloMt(B, a, b, x, y) { a.pose = b.pose = 'wind'; Audio.sfx('wind'); await B.w(280); await Promise.all([dash(B, a, near(B, x, -1), y - 14, .2, CALCE), dash(B, b, near(B, x, -1), y + 14, .2, ACQUA)]); a.pose = b.pose = 'atk'; Audio.sfx('ice'); Audio.sfx('smash'); B.g.flash(); quake(B, 2.4); B.fx.slash(x, y - 18, CALCE, 1.5, 150); B.fx.burst(x, y - 14, ACQUA, 60, 170, 1, 9, 60); await B.w(420); },
+  async giroMt(B, a, b) { a.pose = b.pose = 'cast'; Audio.sfx('borsa'); await B.w(320); for (const q of amici(B)) B.fx.rise(q.v.x, q.v.y - 10, PANE, 14, 26, 1); Audio.sfx('heal'); await B.w(300); for (const q of amici(B)) B.fx.ring(q.v.x, q.v.y, BLU, 30, .6); await B.w(320); },
+});

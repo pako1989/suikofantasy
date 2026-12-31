@@ -11,7 +11,7 @@ export function taccuino(q) {
   if (auto.on) { auto.log?.('', [q.titolo, q.dice, ...q.gente.flatMap(g => [g.n, ...g.sa]), ...q.indizi.map(i => i.t)].join('\n')); return Promise.resolve(auto.taccuino ? auto.taccuino(q) : q.accusa ? q.gente[0].id : null); }
   return new Promise(res => {
     let scelto = null; const okP = Input.onOk, menuP = Input.onMenu;
-    const d = el('div', '#taccuino win', `<div class="su"><b class="tit">${q.titolo}</b><p class="dice">${q.dice}</p><div class="volti"></div><div class="sa" aria-live="polite"></div></div><div class="sotto"><div class="indizi"></div><div class="tasti"></div></div>`, ui.root), $ = s => d.querySelector(s);
+    const d = el('div', '#taccuino win', `<div class="su"><b class="tit">${q.titolo}</b><p class="dice">${q.dice}</p><div class="volti"></div><div class="sa" aria-live="polite"></div></div><div class="sotto"><div class="indizi"></div><div class="tasti"></div></div>`, ui.root), $ = s => d.querySelector(s); if (q.gente.length > 4) { d.classList.add('cinque'); d.style.setProperty('--n', q.gente.length); }
     const fine = r => { Input.onOk = okP; Input.onMenu = menuP; d.remove(); res(r); };
     const disegna = () => {
       const g = q.gente.find(x => x.id === scelto); for (const b of d.querySelectorAll('.volto')) { b.classList.toggle('on', b.dataset.k === scelto); b.setAttribute('aria-pressed', b.dataset.k === scelto); }

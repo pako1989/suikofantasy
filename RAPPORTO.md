@@ -978,6 +978,12 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Misurati gli scontri alle tre difficoltà, riaperti salvataggi e segnalibri, scene e schermi guardati in foto, in verticale e in orizzontale.
 - Limiti: volti classici provvisori; il ritmo della corsa va sentito su un telefono vero.
 
+## 0.180.0: «Mezza tacca»
+
+- Mistero di famiglia, circa 3400 parole a partita: quattro giorni, tre scontri, tre finali. Prova `tacca`: quattro partite dall'inizio alla fine.
+- Nessun gioco nuovo: taccuino dei sospetti e colloquio, con schemi nuovi. La prova controlla che gli indizi portino a una persona sola e che nessuno sia di troppo.
+- Misurati quaranta scontri per difficoltà, riaperti salvataggi e segnalibri, scene guardate in foto.
+- Limiti: volti classici finché non arrivano quelli dell'autore.
 ## 0.179.0: le commissioni, e altri occhi che si chiudono
 
 - Dal capitolo 3 i compagni sono una quindicina e in campo ne vanno quattro: gli altri restavano fermi alla Rocca. Nove commissioni alla bacheca, ognuna adatta a cinque di loro: quarantacinque biglietti, diciotto righe in più per certe coppie, circa 1700 parole. Mentre sono fuori contano solo gli scontri vinti senza di loro; portarli in campo non annulla niente, ferma il conto.
