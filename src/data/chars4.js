@@ -48,5 +48,5 @@ Object.assign(ENEMIES, {
 Object.assign(FIGHTS, {
   lume1: { arena: 'lume', foes: [['commissario', 7, 2], ['reclutaK', 5, 1], ['reclutaV', 7, 4]], noflee: 1 }, lume2: { arena: 'lume', foes: [['reclutaK', 5, 2], ['reclutaV', 7, 1], ['reclutaV', 7, 4]] }, bivio1: { arena: 'bivio', foes: [['reclutaK', 5, 1], ['reclutaK', 5, 4], ['commissario', 7, 3]] },
   vetraia1: { arena: 'vetro', foes: [['cervoV', 6, 1], ['ecoV', 7, 4]] }, vetraia2: { arena: 'vetro', foes: [['vetroso', 5, 2], ['ecoV', 7, 0], ['ecoV', 7, 5]] }, pozzo2: { arena: 'pozzo', clemente: .92, marea: { alt: ['222110122', '221100012', '210000012', '210000012', '221100012', '222110122'], ciclo: [0, 1, 2, 1], ogni: 5 }, foes: [['vetroso', 6, 1], ['vetroso', 6, 4], ['ecoV', 7, 2]] }, pozzo1: { arena: 'pozzo', foes: [['cervoV', 6, 2], ['vetroso', 6, 0], ['ecoV', 7, 4]], noflee: 1 },
-  ilaria4: { arena: 'cuore', lieve: .97, clemente: 1.03, foes: [['ilaria4', 6, 2]], music: 'ilaria', noflee: 1, until: .28 }, coro: { arena: 'cuore', lieve: .92, clemente: .88, foes: [['coro', 6, 2], ['ecoV', 5, 0], ['ecoV', 5, 5]], music: 'coro', noflee: 1 },
+  ilaria4: { arena: 'cuore', lieve: .97, clemente: 1.12, foes: [['ilaria4', 6, 2]], music: 'ilaria', noflee: 1, until: .28 }, coro: { arena: 'cuore', lieve: .92, clemente: .95, foes: [['coro', 6, 2], ['ecoV', 5, 0], ['ecoV', 5, 5]], music: 'coro', noflee: 1 },
 });

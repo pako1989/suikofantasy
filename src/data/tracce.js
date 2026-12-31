@@ -195,6 +195,17 @@ aren n| Sono i segni di dove si cade.
 @wait 400
 | Sull'ultimo quadrato c'è scritto «Mela». Dentro ci sono due impronte di scarpe, piccole. ${S.flags.nu_chi === 2 ? 'Qualcuno ci ha disegnato intorno una cornice.' : 'Lina ci ha messo accanto una sedia, per chi tiene le cose delicate.'}
 aren f| Quelle sono vere.`, poi: `| Undici quadrati di gesso. Nessuno ci passa sopra. Fanno tutti il giro, anche chi va di fretta.` },
+  // Una porta che canta
+  { inc: 'porta', id: 'scarpeJT', prop: 'scarpeJ', l: 'Guarda', seg: 1, map: 'rocca', x: 31.8, y: 11.6, se: () => F('lumi') && !cap(5), dono: { pozione5: 1 },
+    txt: () => `| Davanti alla porta del maestro ci sono ${S.flags.via?.saya ? 'otto' : 'nove'} paia di scarpe. Sei sono da bambino. Hanno tutte la punta verso fuori.
+nives s| Dormono qui?
+aren n| È l'unica porta della Rocca che canta. Non si esce di nascosto, e non si resta fuori.
+| Sul legno, in basso, qualcuno ha scritto dei numeri col gesso. Uno, due, tre. Accanto a ogni numero c'è un nome, e ogni nome ha una calligrafia diversa.
+@wait 400
+${S.flags.via?.saya ? `| Accanto al nove il nome non c'è. C'è una riga sola, scritta benissimo: «Torna sempre.»
+nives t| Non sa nemmeno chi è.
+aren n| No. Però le tiene il posto.` : `| L'ultimo è scritto più piccolo degli altri: «Nove. Saya. Scusate il ritardo.»
+nives f| Adesso il conto gli torna.`}`, poi: `| Le scarpe sono in fila, dritte. Una mano le raddrizza tutte le sere, anche quelle che erano già dritte.` },
 ];
 // Un incarico concluso ha la sua traccia; uno accettato e lasciato indietro ha il suo seguito (sospesi.js)
 const voce = id => INCARICHI.find(q => q.id === id), indietro = id => corso(id) && !voce(id).aperto(), TUTTE = [...TRACCE, ...SOSPESI];

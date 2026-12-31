@@ -24,7 +24,7 @@ export const elenco = () => ({ corso: INCARICHI.filter(q => corso(q.id) && q.ape
 // Gli obiettivi dopo i quali non si può più tornare indietro, e gli incarichi che ci restano: il riquadro dell'obiettivo e il Diario lo dicono prima. Un incarico nuovo va aggiunto alla sua riga: lo controlla test/partita.cjs
 export const ULTIMI = {
   'Oltrepassa la porta': ['gatto', 'pesi', 'ruota', 'visite'], 'Trova Ottavia Rell al piano di sopra': ['farina'], 'Riposati alla Rocca. L\'inverno è vicino': ['lana'],
-  'La notte più lunga: raggiungi il Palazzo dei Cento Specchi': ['fiori', 'pacco', 'fischio', 'stelle', 'pegni'], 'Scendi nel pozzo sotto il tronco centrale': ['numero'],
+  'La notte più lunga: raggiungi il Palazzo dei Cento Specchi': ['fiori', 'pacco', 'fischio', 'stelle', 'pegni'], 'Scendi nel pozzo sotto il tronco centrale': ['numero', 'porta'],
   'Raggiungi la Vetraia: Sarn e Livia sono già là': ['gregge', 'atto', 'conta'], 'La torre è aperta. Quando sei pronto, entra': ['piatto', 'fogli', 'chiavi'],
 };
 export const restano = () => S.storia ? [] : INCARICHI.filter(q => ULTIMI[S.obj]?.includes(q.id) && corso(q.id) && q.aperto());

@@ -1052,3 +1052,14 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - «Indossa il meglio» dà agli effetti il 12% in più sul voto dell'oggetto, e quelli per le arti li conta solo per chi le lancia.
 - Nuova prova `doni`: ogni effetto fa quello che dice, confrontato con lo stesso scontro senza.
 - Limite: gli accessori delle storie a parte restano com'erano.
+
+## 0.188.0: una porta che canta
+
+- Contate le parole di ogni compagno in tutta la storia principale, conversazioni e incarichi compresi: i due che si sentivano meno ne avevano 554 e 754, contro le oltre 2500 di chi parla di più.
+- Un incarico facoltativo per loro due all'inizio del capitolo 4, circa 1600 parole: tre scene, tre persone da ascoltare, un ragionamento, due modi di finire.
+- Nessun modo di giocare nuovo: l'ascolto del capitolo 2, con una frase da rifare al contrario.
+- Quello che si costruisce resta alla Rocca; ci sono una conversazione al falò, un ritorno dopo il capitolo 4 (che cambia se qualcuno se n'è andato) e un seguito per chi lascia a metà.
+- Scene guardate in foto: la notte era dietro una bancarella, spostata accanto alla strada.
+- Limite: chi è già oltre l'inizio del capitolo 4 non lo trova, se non in una nuova partita.
+- Rimisurati i nove capi della storia principale a Difficile, 100 partite ciascuno con due squadre: gli ultimi quattro si vincevano in media tra il 71% e l'89% delle volte, per gli aiuti delle versioni 0.185-0.187. Ritoccati solo a Difficile (`clemente`), ora stanno tra il 47% e il 72%. A Normale restano sopra il 90%.
+- Trovato da `test/oggi.cjs`: l'incarico restava aperto anche oltre un punto in cui la storia cambia tono. Ora si chiude prima.

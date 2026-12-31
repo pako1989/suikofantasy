@@ -46,6 +46,7 @@ export const DONI = {
   disegnoL: ['riparo', 'La prima volta che si scende sotto metà PV, la difesa aumenta.'],
   chiaveM: ['scudo', 'Si comincia lo scontro con la difesa aumentata.'],
   nastroP: ['coro', 'A ogni turno, chi è accanto recupera un po\' di PV.'],
+  serraG: ['spina', 'Chi colpisce da vicino si fa male.'],
   registroH: ['avvio', 'Si comincia lo scontro con 25 PS in più.'],
 };
 // La frase va nella descrizione una volta sola; `dono` è quello che legge il resto del gioco
