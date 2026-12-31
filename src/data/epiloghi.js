@@ -191,6 +191,15 @@ Lamberto impara a rifare i letti: la camera sette, alla fine, gli viene. E Isaur
 Ogni tanto un pallone storto fa tre ore controvento per venirla a trovare. Il tè è già pronto. Non lo lascia più raffreddare aspettando il momento giusto.`, `Isaura parte con Nilla e Zanobi: alla ditta serviva qualcuno che sapesse dove va messa la roba. La casetta resta aperta per chi passa, con un biglietto: «Fermatevi. Non dite *poi*».
 
 La vecchia pendola batteva tredici colpi, e adesso Isaura sa che ora è, la tredicesima. È adesso.`] },
+  traduttrice: { c: `La guerra era cominciata per una parola: «vàrd», cioè «di tutti e due». Nella traduzione che fece partire i treni c'era scritto «nostro», e per cinque anni Vanda ha creduto di averla sbagliata lei.
+
+La sua traduzione era giusta. L'aveva corretta il maresciallo Belcastro, col righello. Il generale Ragna se n'era accorta, e aveva taciuto. Tutti e due parlano le due lingue: al tavolo Vanda serviva solo per dare la colpa a qualcuno.`, f: [`Vanda ha firmato: «errore di traduzione». A mezzanotte la guerra è finita, e trecentododici persone sono tornate a casa.
+
+Il suo nome è nei libri di scuola, fra parentesi. Lei fa lezione ai bambini nella dogana, e ogni anno rimanda indietro la busta del maresciallo.`, `Vanda ha letto la lettera nel cortile, nelle due lingue. I soldati hanno posato i fucili sulla riga, ma nessuno aveva firmato: la pace vera è arrivata ventitré giorni dopo, e in quei giorni, sui monti, sono morte duecentoundici persone.
+
+Il trattato dice la verità. L'elenco dei nomi lo ha copiato lei.`, `Vanda ha scritto «vàrd» in tutte e due le colonne, senza tradurla. Niente traduzione, niente errore, niente colpevole. Timo era pronto a testimoniare, e i due comandanti hanno firmato.
+
+Com'è cominciata la guerra, nei libri, non c'è. C'è una nota: «Vedi traduttrice». E chi vuole sapere che cosa vuol dire quella parola, deve andare dall'altra parte a chiederlo.`] },
   orecchio: { c: `A trent'anni Celeste perde la vista per una febbre che svuota mezza Ponteluce. Ogni notte qualcuno bussa tre volte, sempre un po' più lontano, e un filo di lana le fa strada. Lei crede che sia Elia, il suo fidanzato.
 
 Era Adele, sua sorella: bussava perché Celeste si alzasse dal letto e imparasse di nuovo a camminare. Elia era morto il nove di marzo, dopo averla curata per undici notti. Il medaglione con le nove tacche era il suo regalo di nozze.`, f: [`Celeste ha risposto con tre colpi, da dentro. Le due sorelle non ne hanno mai parlato: per trentun anni, quando una non riusciva ad alzarsi, l'altra bussava.
@@ -464,6 +473,7 @@ export const INDIZI = {
   drago: [ULTIMA, ULTIMA, 'Conta come ti sei avvicinata a lui, stagione dopo stagione. Con la corda si fa prima, ma se ne ricorda.'],
   muro: [ULTIMA, ULTIMA, 'La notte, quando bussano, si può anche rispondere. Più di una volta.'],
   faro: ['Nel faro ci sono carte e oggetti che raccontano una vecchia notte. Leggi tutto prima dell\'alba.', 'Dipende dall\'ultima scelta, all\'alba.', 'Si può arrivare all\'alba anche senza aver capito tutto.'],
+  traduttrice: ['Dipende da che cosa si fa della penna, l\'ultimo giorno.', 'Dipende da chi deve sentire, l\'ultimo giorno.', 'La terza risposta non c\'è sempre: conta come si è tradotto nei primi due giorni.'],
   orecchio: ['Dipende da chi bussa, l\'ultima sera.', 'Dipende da che cosa si dice, quando si apre la porta.', 'Dipende da che cosa non si dice, quando si apre la porta.'],
   scelte: ['La città può sapere, oppure no. Poi c\'è una cosa da tenere addosso ancora un giorno.', 'La città può sapere, oppure no. C\'è chi il segreto lo ha sempre tenuto.', 'Se la città sa, qualcuno chiederà del ferro.'],
   cronaca: ['Dipende da che cosa si trova sul leggio, l\'ultima sera.', 'Dipende da che cosa si trova sul leggio, l\'ultima sera.', 'Il secondo giorno, in piazza, c\'è chi ama raccontare. Prova ad ascoltarlo fino in fondo, senza correggerlo.'],

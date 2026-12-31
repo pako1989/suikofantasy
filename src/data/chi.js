@@ -209,6 +209,9 @@ export const CHI = {
     teoPa: [0, 0, ['latta', 'Sta sempre con Latta.']], teo: '=teoPa', doraX: ['Bambina', 'Vince a nascondino, anche da grande. Gliel\'hanno detto.'], zaira: [0, 0, ['sinPa', 'Quella è l\'altra metà di qualcosa di suo.']], sinPa: ['Chi tiene le chiavi', 'Le porte non la convincono. Teneva aperto alle altre.'], genoLt: ['Vicina', 'Arriva con lo stufato e il vestito buono.', ['teoPa', 'Conosce Teo da quando viveva in discarica.']],
     doraUf: ['Impiegata', 'Di solito sta dietro uno sportello.', ['doraX', 'È Dora, da grande.']], vecUf: ['Impiegata', 'Conta le luci che restano.', ['doraUf', 'È Dora, ancora più avanti.']], lattaUf: ['Automa', 'Lavora allo sportello.', ['latta', 'È Latta, fra molti anni.']], teoUf: ['Teo, da grande', 'È passato molto tempo anche per lui.', ['teoPa', 'È Teo, fra molti anni.']],
   },
+  traduttrice: {
+    vandaTr: 0, belcastroTr: ['Maresciallo', 'Comanda l\'esercito di qua. Ha le mani curate e tiene la porta a tutti.'], ragnaTr: ['Generale', 'Comanda l\'esercito di là. Mangia le mele col coltello.'], timoTr: ['Scrivano', 'Scrive tutto quello che si dice al tavolo. Dice di sapere dodici parole.'], celsoTr: ['Oste della dogana', 'Cucina per le due parti, e mescola le due lingue.'], ghitaTr: ['Sergente', 'È la scorta di chi traduce.'], ormTr: ['Soldato', 'Fa la guardia dall\'altra parte della riga.'],
+  },
   orecchio: {
     celesteAo: 0, adeleAo: ['Sorella maggiore', 'Taglia le carote troppo in fretta. Vive nella casa vicino alla torre.', ['celesteAo', 'È la sorella di Celeste.']], gualtieroAo: ['Bambino', 'Porta il pane. Da grande vuole fare l\'oste.'], nevioAo: ['Guardiano del ponte', 'Ha una gamba di legno e un ponte da sorvegliare.'], anselmoAo: ['Dottore', 'Dorme due ore a notte.'], celeste: ['Veggente', 'Sta seduta al sole, dall\'altra parte del ponte.'],
   },
