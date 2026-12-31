@@ -858,3 +858,11 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Misure dei capi in automatico: Normale 100%, Difficile dal 50% al 78% negli scontri veri; quelli del libro sono facili apposta.
 - Prova `test/cronaca.cjs`: quattro giri con scelte diverse, tre finali, scontri veri.
 - Limiti: volti classici e apertura a pixel provvisori (i minuti gratuiti per creare immagini erano finiti). Niente prova su un telefono vero.
+
+## 0.163.0: «Le seconde scelte»
+
+- Storia nuova aperta a tutti, circa 3700 parole a partita, cinque momenti liberi, quattro scontri, tre finali.
+- Nuova regola per gli scontri: il bluff, con la fama. Vale solo dove uno scontro ha `fama`: gli altri non cambiano.
+- Prova `seconde`: sei partite con scelte diverse, e le regole del bluff una per una. Schermata del bluff guardata in verticale e in orizzontale.
+- Capi misurati in automatico: Normale 100%, Difficile fra il 40% e l'85%.
+- Limiti: volti classici finché non arrivano quelli dell'autore; niente prova su un telefono vero.

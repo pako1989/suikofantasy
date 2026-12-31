@@ -112,6 +112,7 @@ import './data/scene56.js';
 import './data/scene57.js';
 import './data/scene61.js';
 import './data/scene58.js';
+import './data/scene59.js';
 import { inRicordo, esci, allaccia } from './occhi.js';
 import { inizio } from './data/storie.js';
 import './data/camei.js'; // dopo tutte le storie: aggiunge ai loro abitanti
