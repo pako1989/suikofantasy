@@ -31,7 +31,7 @@ export const prendi = k => { (S.flags.cose ||= {})[k] = COSE[k].da; ui.toast(`Ha
 export const scambi = () => S.flags.scambi || 0;
 export async function manda(C, k) { C.sfx('ok'); S.flags.cose[k] = altra(); S.flags.scambi = scambi() + 1; await D(C, COSE[k].manda); C.obj('Passa all\'altra sponda, con la corda, e guarda nella cesta'); }
 export async function arrivi(C) { for (const k of Object.keys(COSE)) if (mano(k) && COSE[k].da !== sponda() && !F('vista_' + k)) { set('vista_' + k); await D(C, COSE[k].arriva); } }
-export const meta = () => F('apA') && F('apB') ? 'Le catene sono giù. Attraversa il ponte, fino all\'Anagrafe' : sponda() === 'A' ? F('apA') ? 'Di qua la catena è giù. Aiuta l\'altra sponda, con la corda' : 'Apri la catena sul secondo ponte. Se serve qualcosa, forse è sull\'altra sponda' : F('apB') ? 'Di qua la catena è giù. Aiuta l\'altra sponda, con la corda' : 'Apri la catena, da questa parte. Se serve qualcosa, forse è sull\'altra sponda';
+export const meta = () => S.flags.parteH === 1 ? 'Entra nell\'Anagrafe, in mezzo al ponte' : S.flags.parteH === 2 ? 'Esci dall\'Anagrafe: sta facendo giorno' : F('apA') && F('apB') ? 'Le catene sono giù. Attraversa il ponte, fino all\'Anagrafe' : sponda() === 'A' ? F('apA') ? 'Di qua la catena è giù. Aiuta l\'altra sponda, con la corda' : 'Apri la catena sul secondo ponte. Se serve qualcosa, forse è sull\'altra sponda' : F('apB') ? 'Di qua la catena è giù. Aiuta l\'altra sponda, con la corda' : 'Apri la catena, da questa parte. Se serve qualcosa, forse è sull\'altra sponda';
 
 // ================================================================ I nomi: chi li sa tutti, alla fine, può dirli a voce
 export const NOMI = {
@@ -328,6 +328,11 @@ async function mezzo(C) {
     arenX2 t| Dicevi così anche di là.
     brando n| E tu venivi?
     arenX2 f| Sempre.`);
+  S.flags.parteH = 1; C.obj(meta());
+}
+// Sul ponte, prima di entrare: si parla con chi si è appena incontrato, poi si apre la porta
+export async function dentro(C) {
+  C.scene(); await C.fade(1, 700);
   await palco(C, 'ufficio'); C.music('scala'); await C.fade(0, 900);
   await D(C, `| Dentro ci sono libri. Fino al soffitto, e poi ancora. In fondo, su un leggio, ce n'è uno aperto. Il Registro scrive. Non alza la testa.
     registroX n| Siete in anticipo. Mancano undici minuti al tramonto. Accomodatevi. Non c'è dove.
@@ -419,8 +424,10 @@ async function scelta(C) {
       aren n| Ce li presenta. Uno alla volta. Abbiamo tempo.
       nives n| E parecchie sedie.`);
   }
-  S.flags.fattoH = 1; await alba(C, r);
+  await D(C, `| Dalla finestra comincia a entrare un po' di luce. È passata una notte intera.`); S.flags.fattoH = 1; S.flags.parteH = 2; C.obj(meta());
 }
+// Uscendo si trova il mattino
+export const esci = C => alba(C, S.flags.sceltaH);
 
 // ================================================================ 6. Cento
 async function alba(C, r) {

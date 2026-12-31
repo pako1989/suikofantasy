@@ -43,9 +43,9 @@ const scena = (run, dopo = casa) => async C => {
   C.scene(); muto = true; try { await run(Z); } finally { muto = false; } if (S.flags.finita) return;
   await C.fade(1, 400); C.goto(...dopo()); S.obj = meta(); C.save(); C.end(); await C.fade(0, 500);
 };
-const inizio = scena(R.inizio), dieci = scena(R.dieci), zero = scena(R.zero), retro = scena(R.retro);
+const inizio = scena(R.inizio), dieci = scena(R.dieci), zero = scena(R.zero), guanto = scena(R.guanto), retro = scena(R.retro);
 const guarda = k => async C => { const t = COSE55[k].t; await D(C, typeof t === 'function' ? t() : t); (S.flags.visUf ||= {})[k] = 1; S.obj = meta(); C.save(); C.W.sync(); };
-const sportello = async C => await R.prossimo(C) === 'dieci' ? dieci(C) : undefined, bussa = async C => await R.grata(C) === 'retro' ? retro(C) : undefined;
+const sportello = async C => F('rivaUf') ? await R.fuochino(C) === 'guanto' ? guanto(C) : undefined : await R.prossimo(C) === 'dieci' ? dieci(C) : undefined, bussa = async C => await R.grata(C) === 'retro' ? retro(C) : undefined;
 const una = { npcs: STORY.npcs, dress: STORY.dress, music: STORY.music, env: STORY.env, noFoes: STORY.noFoes, exit: STORY.exit };
 const G = (look, x, y, dir, talk, segno, o) => ({ look, x, y, dir, talk, segno, ...o });
 STORY.npcs = m => !qui() ? una.npcs(m) : muto || F('finita') || m !== SA ? [] : atto() === 0 ? [G('doraUf', 11.2, 6.4, 'down', sportello, quante(0) >= 3)]

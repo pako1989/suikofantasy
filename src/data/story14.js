@@ -35,7 +35,7 @@ export async function arrivo(C) {
     @walk tore 9 21 50
     pepaQ n| Sei il postino nuovo?
     tore n| Tore Lanza. Supplente. Resto una settimana.
-    pepaQ n| Quello vecchio è morta.
+    pepaQ n| Quella di prima è morta.
     tore s| ...Mi dispiace.
     pepaQ n| Dina. A marzo. Sapeva fischiare con due dita. Tu sai fischiare con due dita?
     tore n| Io so timbrare senza guardare.
@@ -64,7 +64,7 @@ export async function lunedi(C) {
     tore s| No.
     pepaQ n| Sei il postino nuovo?
     tore s| No, no, no. Io ero... c'era l'acqua. Arrivava all'insegna del forno.
-    pepaQ n| Quello vecchio è morta.
+    pepaQ n| Quella di prima è morta.
     tore n| Dina. A marzo. Fischiava con due dita.
     pepaQ s| ...Chi te l'ha detto?
     tore n| Tu. Lunedì.
@@ -141,7 +141,7 @@ export async function ersilia(C) {
       ersiliaQ n| Mai. È per questo che sto bene.
       | Impasta. Impasta come si bussa a una porta.
       ersiliaQ t| Se riguarda mia figlia, me lo deve dire mia figlia. Io le notizie di casa mia non le voglio dalla posta.`);
-    impara('biglietto', 'il biglietto di Marisol'); await D(C, `ersiliaQ t| So del biglietto, sai? Sotto il materasso. Rifaccio i letti da ventidue anni, vuoi che non lo trovi? Aspetto. Prima o poi me lo dice.`); return;
+    impara('biglietto', 'il biglietto di Marisol'); await D(C, `ersiliaQ t| So del biglietto, sai? Sotto il materasso. Rifaccio quel letto da trent'anni, vuoi che non lo trovi? Aspetto. Prima o poi me lo dice.`); return;
   }
   if (prima) await D(C, `| Marisol entra nel forno come si entra in acqua a marzo: tutta insieme, prima di ripensarci.
     marisol n| Mamma, domenica prendo il traghetto.
@@ -153,7 +153,7 @@ export async function ersilia(C) {
     marisol t| Perché tu ci mettevi tanto a chiedermelo!
     | Si guardano. Hanno la stessa ruga, nello stesso punto. Tore studia con grande attenzione un vassoio di focacce.
     ersiliaQ n| Leggi tu. Ho le mani sporche.
-    marisol n| «Ersilia. Fai un pane in più ogni mattina, da quando Vito non è tornato dal mare. Lo so perché lo compravo io. Quarant'anni che mangio due pani al giorno, e sono sola. Adesso che non ci sono più, smetti di farlo per chi non torna. Fallo per chi parte: le serve per il viaggio. D.»
+    marisol n| «Ersilia. Fai un pane in più ogni mattina, da quando Vito non è tornato dal mare. Lo so perché lo compravo io. Trent'anni che mangio due pani al giorno, e sono sola. Adesso che non ci sono più, smetti di farlo per chi non torna. Fallo per chi parte: le serve per il viaggio. D.»
     @pose ersiliaQ sit
     ersiliaQ t| Diceva che erano per i gabbiani.
     @passo marisol ersiliaQ 2
@@ -209,7 +209,7 @@ export async function nestore(C) {
       tore n| È preoccupato per lui.
       nestoreQ n| Io? Io non gli parlo.
       | Beve. Guarda il mare per un po'.
-      nestoreQ t| Aveva la gamba nella cima. Svenuto. La barca lo tirava giù. Avevo un coltello, e un respiro. L'altra barca non l'avremo mai più così, sai? L'avevamo fatta insieme, tavola per tavola.
+      nestoreQ t| Aveva la gamba nella cima. Svenuto. La barca lo tirava giù. Avevo un coltello, e un respiro. Una barca così non l'avremo mai più, sai? L'avevamo fatta insieme, tavola per tavola.
       nestoreQ t| Ho tagliato. Lui si è svegliato, ha guardato la cima, e mi ha chiesto: «Che hai fatto?»
       tore n| E lei?
       nestoreQ c| Io ho pensato: se me lo chiede così, non lo merita. Avevo ventisei anni. Poi ne ho avuti ventisette. Poi cinquantasei.`);

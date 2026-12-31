@@ -18,9 +18,10 @@ const seVero = L => L.filter(([k, , , , nave]) => !nave || arenata(nave)).map(([
 const CUCINA = { map: 'cucinaFa', x: 8.4, y: 9.4, dir: 'up', cam: [8.6, 7.4] }, DUE = [['nicoFa', 11, 8.8, 'left'], ['uldFa', 5.4, 8.4, 'right']];
 const PRIMI = [['primoFa', 5.4, 6.4, 'right', 'fratelli'], ['secFa', 5.6, 10.2, 'right', 'fratelli'], ['irideFa', 11.8, 6.6, 'left', 'posta']];
 const SECONDI = [...PRIMI, ['bettaFa', 11.6, 10.2, 'left', 'sposa'], ['tullioFa', 6.8, 5.2, 'down', 'zattera']];
+const TERZI = [...SECONDI, ['signFa', 8.4, 5.4, 'down']];
 const cucina = L => C => pal({ ...CUCINA, env: 'internoN', cast: [...DUE, ...seVero(L)] })(C), LAMPADA = { map: 'lampadaFa', x: 8, y: 9, dir: 'up', cam: [8, 7.6], cast: [['nicoFa', 10.4, 8.8, 'left'], ['uldFa', 5.6, 9.2, 'right']] };
 Object.assign(PALCHI38, {
-  cucina: pal({ ...CUCINA, cast: DUE }), cucina2: cucina(PRIMI), cucina3: C => pal({ ...CUCINA, env: 'internoN', cast: [...DUE, ...seVero(SECONDI), ['signFa', 8.4, 5.4, 'down']] })(C),
+  cucina: pal({ ...CUCINA, cast: DUE }), cucina2: cucina(PRIMI), cucina3: C => pal({ ...CUCINA, env: 'internoN', cast: [...DUE, ...seVero(TERZI)] })(C),
   lampada: pal(LAMPADA), lampadaN: pal({ ...LAMPADA, env: 'grigio' }),
   punta: pal({ map: 'puntaFa', x: 13, y: 12.4, dir: 'up', cam: [13, 10], cast: [['nicoFa', 14.8, 12.6, 'up'], ['uldFa', 11.2, 12.6, 'up'], ['comareFa', 13, 9.6, 'down'], ['raccFa', 10.6, 8.6, 'down', { id: 'r1' }], ['raccFa', 15.4, 8.6, 'down', { id: 'r2' }]] }),
   alba: pal({ map: 'capoFa', env: 'alba', x: 21, y: 13.4, dir: 'right', cam: [21.6, 13], cast: [['nicoFa', 19.2, 12.6, 'right'], ['uldFa', 19.6, 14.8, 'right'], ['signFa', 23.2, 13.2, 'left'], ['irideFa', 24.4, 11.8, 'left'], ['bettaFa', 24.6, 14.6, 'left'], ['tullioFa', 18.6, 11, 'right'], ['primoFa', 22.6, 15.6, 'up'], ['secFa', 20.8, 16.2, 'up']] }),
@@ -36,16 +37,17 @@ const scena = (run, dopo) => async C => {
 };
 const LIBERO = ['cucinaFa', 8.5, 10, 'down'];
 const apri = scena(R.tramonto, () => { S.obj = OBIETTIVI.sera; }), prima = scena(R.primaOra, () => { S.flags.oraFa = 1; S.obj = OBIETTIVI.notte; });
-// Dalla nebbia all'alba è una scena sola: non si salva a metà
-const notte = scena(async C => { await R.nebbia(C); await R.fuoco(C); healAll(); await R.falena(C); healAll(); await R.alba(C); });
+// La notte in tre parti (S.flags.oraFa): fra l'una e l'altra si torna in cucina, e si può parlare con chi c'è
+const parte = (run, n) => scena(run, () => { S.flags.oraFa = n; S.obj = OBIETTIVI.notte; });
+const NOTTE = { 1: ['Arriva la nebbia. Salire?', parte(R.nebbia, 2)], 2: ['La nebbia è passata, la notte no. Tornare alla lampada?', parte(R.fuoco, 3)], 3: ['Sono quasi le cinque. Da qui la notte va dritta fino all\'alba. Salire?', scena(async C => { await R.falena(C); healAll(); await R.alba(C); })] };
 const scala = async C => {
   if (!S.flags.stopFa) return D(C, 'elviraFa n| Senza stoppino di sopra c\'è solo un bel panorama. Il nido è fuori, a levante.');
   if (!S.flags.oraFa) { if (await C.choose('È quasi buio. Salire e accendere?', ['Sì', 'Non ancora']) === 0) return prima(C); return; }
-  if (await C.choose('Arriva la nebbia. Salire? Da qui la notte va dritta fino all\'alba.', ['Sì, saliamo', 'Non ancora']) === 0) return notte(C);
+  const [q, via] = NOTTE[S.flags.oraFa]; if (await C.choose(q, ['Sì, saliamo', 'Non ancora']) === 0) return via(C);
 };
 const TOCCA = { registro: 'Leggi', carta: 'Guarda', finestra: 'Guarda', orologio: 'Guarda', stivali: 'Guarda', stufa: 'Guarda', pentola: 'Guarda', muretto: 'Guarda', latta: 'Guarda' };
 const una = { npcs: STORY.npcs, dress: STORY.dress, music: STORY.music, env: STORY.env, noFoes: STORY.noFoes, exit: STORY.exit };
-STORY.npcs = m => qui() ? muto || m !== 'cucinaFa' || !S.flags.oraFa ? [] : seVero(PRIMI).map(([look, x, y, dir]) => ({ look, x, y, dir, talk: PARLA38[look] })) : una.npcs(m);
+STORY.npcs = m => qui() ? muto || m !== 'cucinaFa' || !S.flags.oraFa ? [] : seVero(S.flags.oraFa > 1 ? TERZI : PRIMI).map(([look, x, y, dir]) => ({ look, x, y, dir, talk: PARLA38[look] })) : una.npcs(m);
 STORY.music = m => qui() ? S.flags.oraFa ? 'lume' : 'porto' : una.music?.(m); STORY.env = m => qui() ? S.flags.oraFa ? { capoFa: 'notte', cucinaFa: 'internoN' }[m] || null : null : una.env?.(m);
 STORY.noFoes = m => qui() ? muto : una.noFoes(m); STORY.exit = (m, to) => qui() ? null : una.exit?.(m, to);
 STORY.dress = (m, W) => {

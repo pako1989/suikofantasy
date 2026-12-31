@@ -8,7 +8,7 @@ Indicazione dell'autore del 28 dicembre 2026: migliorare quello che c'è. Niente
 
 1. **Storia principale, scena per scena**: un capitolo per versione con `tools/scene.cjs`. Fatto per tutti e cinque i capitoli (0.117.0, 0.119.0, 0.120.0). Dove un personaggio ha poco spazio si può solo aggiungere, con parti facoltative; le battute esistenti non si cambiano.
 2. **Storie del titolo**: fatto in verticale per tutte (0.121.0, 0.122.0); in orizzontale è controllato in tutte che chi parla sia nello schermo (0.137.0).
-- **Rilettura delle storie** (approvata dall'autore il 29 dicembre 2026, una versione per gruppo): chiarezza di narrazione e regia, trama uguale. Storia principale (fatto, 0.149.0 e 0.150.0); storie 6-10 e 13-18; storie 21 e 25-36; storie brevi 37-51 e 57; «Il mondo dopo» e «Cose spaiate».
+- **Rilettura delle storie** (approvata dall'autore il 29 dicembre 2026, una versione per gruppo): chiarezza di narrazione e regia, trama uguale. Storia principale (fatto, 0.149.0 e 0.150.0); primi gruppi più leggeri (fatto, 0.155.0: `ricordi`, `fratelli`, `capitana`, `zaira`, `nord`, `rotta`, `faro`, `dopo1`-`dopo3`, `spai1`-`spai5`, `corone`, `posta`, `conti`, `latta`); storie 6-10 e 13-18; storie 21 e 25-36; storie brevi 37-51 e 57; «Il mondo dopo» e «Cose spaiate».
 - **Rivedere i finali** (approvato dall'autore il 29 dicembre 2026, una versione per volta): segnalibri (fatto, 0.146.0); saltare le battute già lette (fatto, 0.147.0); saltare a scelta gli scontri già vinti rigiocando (fatto, 0.148.0).
 3. **Primi minuti, menu e scontri** sul telefono.
 4. **Fluidità**.
@@ -47,7 +47,7 @@ Consigliate all'autore, in quest'ordine; si parte dopo la storia breve in corso,
 
 ## Fatto
 
-- 0.156.0: «Chi è chi» nelle altre storie, che si riempie giocando.
+- 0.157.0: «Chi è chi» nelle altre storie, che si riempie giocando.
 - 0.154.0: ritratti che respirano e battono le ciglia, con la voce nelle Opzioni (approvati dall'autore).
 - 0.153.0: quattordici musiche nuove al posto di quelle che si ripetevano; scontri del capitolo 5 più impegnativi, picchi del 4 ammorbiditi, due obiettivi nuovi.
 - 0.152.0: «Altre storie» a gruppi, con le copertine e «Da dove comincio?».

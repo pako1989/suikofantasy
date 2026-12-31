@@ -97,7 +97,7 @@ export const COSE54 = {
 };
 // Quello che si legge tornandoci sopra
 export const GIA = { banco: 'Trentanove chiodi, pagati. Il sette ha sempre la coda.', ormeggio: 'Due solchi paralleli. Due barche, una nave.', pallone: 'Il venditore sta raccontando a un pallone verde di una signora con gli occhiali.', elenco: '«Causa: il vento.»', cima: 'La corda dondola piano, senza nessuno.', fuoco: 'Quattro posti, e uno vuoto.', sedia: 'Il bicchiere è pieno. Se si sfiora il tavolo, trabocca.', lettera: 'Undici timbri. L\'ultimo dice: «Destinatario sempre altrove».', registro: '«Motivo: assente.»', cantina: 'Una forma per anno. Il posto vuoto è spolverato.', libri: 'La bambina gira pagina. Non alza la testa.', lapide: 'Navi di gesso, tutte girate verso casa.' };
-export const meta = () => { const a = atto(), n = quante(a), q = visteDi(a).length; return a < 3 ? `${['Cerca le tracce di ieri al Mercato delle Nuvole', 'Cerca le tracce di ieri fra i Sei Pini', 'Cerca le tracce di ieri all\'Ancora Asciutta'][a]}\nTrovate: ${n} su ${q}` : tutto() ? 'Quando sei pronto, torna da Marfa' : `Aspetta. Fermo, se ci riesci\nIn paese: ${fatte()} su 5`; };
+export const meta = () => { if (F('rosaFattaNs')) return `Riaccendi i tre lumi\nAccesi: ${accesi()} su 3`; const a = atto(), n = quante(a), q = visteDi(a).length; return a < 3 ? `${['Cerca le tracce di ieri al Mercato delle Nuvole', 'Cerca le tracce di ieri fra i Sei Pini', 'Cerca le tracce di ieri all\'Ancora Asciutta'][a]}\nTrovate: ${n} su ${q}` : tutto() ? 'Quando sei pronto, torna da Marfa' : `Aspetta. Fermo, se ci riesci\nIn paese: ${fatte()} su 5`; };
 export const fatte = () => quante(3) + (S.flags?.pancaNs ? 1 : 0) + (S.flags?.levaNs ? 1 : 0), tutto = () => fatte() === 5;
 
 // ================================================================ 1. L'ago
@@ -366,16 +366,22 @@ export async function notte(C) {
     @wait 600`); await fischi(C, 4, 1400); await D(C, `livia s| Quattro fischi! Sono sopra di noi!
     marfa n| E i lumi sono spenti. L'olio se l'è preso la signora.
     @wait 800`);
-  await scelta(C);
-}
-async function scelta(C) {
   await D(C, F('assiNs') ? `| Il capitano ha tre assi sotto il braccio. Legno buono. Asciutto. È lì dalla notte che ha comprato la nave.
     dragan n| ...Dottoressa. Mi passa la scarpa? Il tè no. L'altra, quella coi fiammiferi.
     | Una per palo. Non sono belli, come lumi. Ma sono tre.` : `| Il capitano guarda la legna di Marfa, spaccata a settembre. Ne prende tre pezzi, i più grossi.
     marfa n| Ecco a che cosa serviva.
     | Una per palo. Non sono belli, come lumi. Ma sono tre.`);
-  for (const k of ['lume1', 'lume2', 'lume3']) { C.swap(k, 'lumeD1'); C.sfx('fire'); await C.wait(420); }
-  await D(C, `@wait 500
+}
+// Poi i tre lumi si riaccendono a mano, uno per uno, nell'ordine che si vuole
+export const LUMI54 = ['lume1', 'lume2', 'lume3'], accesi = () => LUMI54.filter(k => S.flags.lumiNs?.[k]).length;
+export const lume = k => async C => {
+  (S.flags.lumiNs ||= {})[k] = 1; C.swap(k, 'lumeD1'); C.sfx('fire'); const n = accesi();
+  await D(C, `@wait 300\n| ${['Il legno prende al secondo fiammifero. Una luce sola, da lassù, può essere qualunque cosa.', 'Due. Adesso è una riga. Una riga la fa solo qualcuno.', 'Tre.'][n - 1]}`);
+  if (n === 1) await fischi(C, 1, 1400); if (n === 3) return true;
+};
+export async function scelta(C) {
+  await palco(C, 'notte'); C.music('ninna'); await C.fade(0, 700);
+  await D(C, `@wait 400
     | Tre luci in fila, piccole. Da lontano devono sembrare tantissime.
     | In alto, qualcosa scricchiola e gira. A sinistra. Una vela fatta di due vele esce dal buio, storta come un cappello.
     @wait 700
@@ -499,6 +505,7 @@ async function chiusura(C, v) {
 export const zefiraN = [`zefira n| Pagano tutto. Contano il resto due volte. Sono clienti terribili.`, `zefira n| Quella con gli occhiali ha lasciato una cosa detta. «Se passa, gli dica che il conto è aperto.» L'ha detto come se fosse una minaccia. Non lo era.`];
 export const carmelaN = [`carmela n| Il giovedì cenano qui. Il venerdì ripartono. Da un mese non cambiano mai. ...Oggi è venerdì, capitano.`, `carmela f| Gegio quel giorno ha detto di sì quattro volte. Io ho capito dopo che le contava.`];
 export const liviaN = [`livia n| I bambini vogliono sapere dell'occhio. Ho detto che chiedano a lei. Io non sono all'altezza.`, `livia n| La lettera l'ho scritta io. Ho mentito su un formaggio e non ho dormito per tre notti.`];
+export const nottiN = { livia: [`livia n| Girano sopra di noi. Senza lumi non sanno dove scendere.`, `livia n| Sbrighiamoci, capitano. Ho detto *sbrighiamoci*. Non ho detto di correre.`], marfa: [`marfa n| I bambini sono in cantina. Contano i fischi.`, `marfa n| L'olio si ricompra. Intanto accenda quelli.`] };
 export const marfaN = [`marfa n| Se cerca qualcosa da fare, non c'è. È questo, il punto.`, `marfa n| Il mio Ettore non è mai uscito dal paese. Adesso la sua gamba ha visto mezzo mondo. Gli racconto dove siete stati. Invento, eh.`];
 
 CHATS.push(

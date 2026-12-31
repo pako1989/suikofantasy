@@ -33,7 +33,7 @@ const scena = (run, dove) => async C => {
   C.scene(); muto = true; try { await run(Z); } finally { muto = false; } if (S.flags.finita) return;
   await C.fade(1, 400); C.goto(P, ...dove, 'down'); S.obj = meta(); C.save(); C.end(); await C.fade(0, 500);
 };
-const inizio = scena(R.inizio, [15.4, 15.4]), finestra = scena(R.finestra, [14.2, 11]), tetti = scena(R.tetti, [9, 15.6]), fine = scena(async C => { await R.porta(C); await R.mattina(C); }, [15.4, 15.4]); // l'ultima parte va dritta fino in fondo: non si salva a metà
+const inizio = scena(R.inizio, [15.4, 15.4]), finestra = scena(R.finestra, [14.2, 11]), tetti = scena(R.tetti, [9, 15.6]), porta = scena(R.porta, [31, 15.4]), mattina = scena(R.mattina, [15.4, 15.4]), locanda = scena(R.locanda, [15.4, 15.4]);
 // ---------------------------------------------------------------- Le case
 const rumori = k => S.flags.rumoriCs?.[k] || 0, ormai = k => rumori(k) >= SCRICCHIOLII, resta = k => Object.keys(CASE52[k].cose).filter(c => !messi(k)[c]);
 const veglia = (W, k) => sorveglia(W, { chi: CASE52[k].chi, max: SCRICCHIOLII, rumori: () => rumori(k), scricchiola: () => { (S.flags.rumoriCs ||= {})[k] = rumori(k) + 1; }, sveglia: async C => { await D(C, R.sveglia(k)); } });
@@ -55,11 +55,11 @@ const esci = k => async C => {
   await C.fade(1, 400); C.goto(P, ...SOGLIA[k], 'down'); S.obj = meta(); C.save(); await C.fade(0, 500);
 };
 const una = { npcs: STORY.npcs, dress: STORY.dress, music: STORY.music, env: STORY.env, noFoes: STORY.noFoes, exit: STORY.exit, shop: STORY.shop };
-STORY.npcs = m => !qui() ? una.npcs(m) : muto || F('finita') ? [] : m === P ? [{ look: 'brando', x: 16.8, y: 15.6, dir: 'left', talk: C => fatte() === 3 ? fine(C) : turns('brandoCs', ...R.brandoN)(C), segno: fatte() === 3 }] : DI[m] ? [{ look: CASE52[DI[m]].chi, x: LETTO[DI[m]][0], y: LETTO[DI[m]][1], dir: LETTO[DI[m]][2], pose: 'sitc', still: 1, talk: C => D(C, CASE52[DI[m]].dorme) }] : [];
-STORY.music = m => qui() ? null : una.music?.(m); STORY.env = m => qui() ? null : una.env?.(m); STORY.noFoes = m => qui() ? true : una.noFoes(m); STORY.exit = (m, to) => qui() ? DI[m] ? esci(DI[m]) : null : una.exit?.(m, to);
+STORY.npcs = m => !qui() ? una.npcs(m) : muto || F('finita') ? [] : m === P ? F('sera52') ? [['mercante', 9, 14.6, 'right'], ['contadino', 20.6, 16.4, 'left'], ['fabbro', 11.4, 17.6, 'up'], ['donna', 17.4, 12.6, 'down']].map(([k, x, y, dir]) => ({ look: k, x, y, dir, talk: C => turns('sera52' + k, ...R.SERA52[k]())(C) })) : [{ look: 'brando', x: F('alba52') ? 28.4 : 16.8, y: 15.6, dir: F('alba52') ? 'right' : 'left', talk: C => F('alba52') ? turns('brandoCs2', ...R.brandoA)(C) : fatte() === 3 ? porta(C) : turns('brandoCs', ...R.brandoN)(C), segno: fatte() === 3 && !F('alba52') }] : DI[m] ? [{ look: CASE52[DI[m]].chi, x: LETTO[DI[m]][0], y: LETTO[DI[m]][1], dir: LETTO[DI[m]][2], pose: 'sitc', still: 1, talk: C => D(C, CASE52[DI[m]].dorme) }] : [];
+STORY.music = m => qui() ? null : una.music?.(m); STORY.env = m => qui() ? m === P && F('sera52') && !muto ? 'tramonto' : null : una.env?.(m); STORY.noFoes = m => qui() ? true : una.noFoes(m); STORY.exit = (m, to) => qui() ? DI[m] ? esci(DI[m]) : null : una.exit?.(m, to);
 STORY.shop = async (act, C) => {
-  if (!qui()) return una.shop(act, C); if (act === 'csLocanda') return D(C, `| Da Brando. Le luci sono spente, tranne una. La lascia sempre accesa, per chi arriva tardi.`); if (act === 'csMulino') return D(C, `| Il mulino. La soffitta è lassù, il sacco è qui, sulla spalla.`);
-  return fatta(act) ? D(C, `| ${CASE52[act].nome} dorme. Meglio non esagerare.`) : inCasa(act)(C);
+  if (!qui()) return una.shop(act, C); if (act === 'csLocanda') return F('sera52') ? locanda(C) : D(C, `| Da Brando. Le luci sono spente, tranne una. La lascia sempre accesa, per chi arriva tardi.`); if (act === 'csMulino') return F('alba52') && !F('sera52') ? mattina(C) : D(C, F('sera52') ? `| Il mulino. Sulla scala c'è ancora un po' di fuliggine, a forma di piede.` : `| Il mulino. La soffitta è lassù, il sacco è qui, sulla spalla.`);
+  return fatta(act) ? D(C, F('sera52') ? `| Stasera la porta è aperta. Per una volta non serve entrare.` : `| ${CASE52[act].nome} dorme. Meglio non esagerare.`) : inCasa(act)(C);
 };
 STORY.dress = (m, W) => {
   if (qui()) { const k = DI[m]; if (k && !muto) { for (const p in CASE52[k].posti) { const q = W.stage.prop(p); if (q) q.act = { l: 'Guarda', run: tocca(k, p) }; } veglia(W, k); } else smetti(); }

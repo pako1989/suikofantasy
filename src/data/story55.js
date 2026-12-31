@@ -85,7 +85,7 @@ export const COSE55 = {
     | Vera non scrive niente. Questa se la vuole ricordare a mente.` },
 };
 export const GIA = { quadro: () => `Trenta lampadine. Accese: ${luci()}.`, guanti: () => atto() ? 'Un guanto solo. L\'altro gancio è vuoto.' : 'Due guanti. «Non perdere.»', tavola: () => 'Una tavola per due. Le posate sono dritte come righelli.', spago: () => 'Un fiocco con un\'orecchia sola. L\'altra è di chi lo apre.', lampada: () => atto() ? 'Un filo strappato. La lampada ce l\'ha in braccio lei, e per ora nessuno gliela chiede.' : 'Il vetro è tiepido. Si ricorda ancora qualcosa.', non: () => '«NON», e poi una macchia. È la prima sera.' };
-export const meta = () => atto() === 0 ? quante(0) < 3 ? `Pausa di cinque minuti: guardati intorno\nCose viste: ${quante(0)} su ${visteDi(0).length}` : `Quando vuoi, di' all'impiegata di chiamare il prossimo\nCose viste: ${quante(0)} su ${visteDi(0).length}` : !F('rossoVistoUf') ? 'C\'è ancora un cliente seduto. Forse' : !visto('non') ? 'Guarda il cassetto più vecchio' : 'Bussa alla grata';
+export const meta = () => F('rivaUf') && !atto() ? 'Le sette e mezza. L\'impiegata riordina i cassetti: parla con lei' : atto() === 0 ? quante(0) < 3 ? `Pausa di cinque minuti: guardati intorno\nCose viste: ${quante(0)} su ${visteDi(0).length}` : `Quando vuoi, di' all'impiegata di chiamare il prossimo\nCose viste: ${quante(0)} su ${visteDi(0).length}` : !F('rossoVistoUf') ? 'C\'è ancora un cliente seduto. Forse' : !visto('non') ? 'Guarda il cassetto più vecchio' : 'Bussa alla grata';
 
 // ================================================================ 1. La supplente
 export async function inizio(C) {
@@ -190,7 +190,7 @@ export async function dieci(C) {
     | Livio guarda la lampada. Poi guarda l'orologio, che dice le sette. Ha un turno.`);
     r = await C.choose('Girare la chiavetta costa una sera. A chiedere, forse non risponde nessuno.', ['Bussare alla grata, e chiedere', 'Girare la chiavetta: lui aspetta da tre anni']); r = r ? 0 : 1; }
   if (r) await chiede(C); else await gira(C);
-  await riva(C); await guanto(C);
+  await riva(C); set('rivaUf'); C.obj(meta());
 }
 async function gira(C) {
   await D(C, `| La chiavetta fa *clic*.
@@ -249,7 +249,8 @@ async function riva(C) {
 }
 
 // ================================================================ 3. Un guanto solo
-async function guanto(C) {
+export const fuochino = async C => { if (await C.choose('L\'impiegata ha in mano la scheda di Livio e guarda i cassetti aperti.', ['Aiutarla a riordinare', 'Non ancora']) === 0) return 'guanto'; };
+export async function guanto(C) {
   await palco(C, 'furto'); C.music('lama'); await C.fade(0, 800); await D(C, `| Le sette e mezza. L'impiegata sta mettendo la scheda di Livio nel cassetto degli appaiati, quando sente un rumore alle sue spalle. Un rumore di qualcuno che non vuole fare rumore.
     voceCs n| Acqua.
     @emote doraUf !

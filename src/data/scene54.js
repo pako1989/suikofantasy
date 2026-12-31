@@ -38,7 +38,9 @@ const scena = (run, dopo = casa) => async C => {
   C.scene(); muto = true; try { await run(Z); } finally { muto = false; } if (S.flags.finita) return;
   await C.fade(1, 400); C.goto(...dopo()); S.obj = meta(); C.save(); C.end(); await C.fade(0, 500);
 };
-const AVANTI = [scena(R.versoPini), scena(R.versoAncora), scena(R.nube)], inizio = scena(R.inizio), notte = scena(R.notte);
+const AVANTI = [scena(R.versoPini), scena(R.versoAncora), scena(R.nube)], inizio = scena(R.inizio), notte = scena(R.notte, () => [TR, 19.8, 15.4, 'up']), scelta = scena(R.scelta);
+// Dopo lo scontro è notte: restano da riaccendere i tre lumi, e solo quelli
+const buio = () => F('rosaFattaNs'), accendi = k => async C => { if (await R.lume(k)(C)) return scelta(C); S.obj = meta(); C.save(); C.W.sync(); };
 const guarda = k => async C => {
   await D(C, COSE54[k].t); (S.flags.visNs ||= {})[k] = 1; const a = atto(); if (a < 3 && quante(a) === 3) return AVANTI[a](C); S.obj = meta(); C.save(); C.W.sync();
 };
@@ -48,14 +50,16 @@ const G = (look, x, y, dir, talk, segno, o) => ({ look, x, y, dir, talk, segno, 
 STORY.npcs = m => !qui() ? una.npcs(m) : muto || F('finita') ? [] : ({
   [ME]: () => [G('zefira', 17.2, 13.8, 'left', turns('zefNs', ...R.zefiraN))],
   [OS]: () => [G('carmela', 13.8, 11.4, 'left', turns('carNs', ...R.carmelaN))],
-  [TR]: () => [G('marfa', 20.4, 16.4, 'down', marfa, tutto()), G('livia', 16.6, 15.4, 'right', turns('livNs', ...R.liviaN)), G('bambinaNs', 26.2, 20.4, 'left', turns('bamNs', `bambinaNs n| Il drago non mangia nessuno. Sono a pagina quaranta e ci spero ancora.`, `bambinaNs n| Lei è quello dell'occhio? La maestra dice che esistono diciotto versioni. Io voglio la diciannove.`))],
+  [CA]: () => buio() ? [G('bambinaNs', 9.6, 7, 'left', turns('bam2Ns', `bambinaNs n| Quattro fischi. Li ho contati io. Gli altri dicono cinque, ma uno era Pietro che ha il raffreddore.`))] : [],
+  [TR]: () => buio() ? [G('marfa', 23, 14.8, 'left', turns('marfa2Ns', ...R.nottiN.marfa)), G('livia', 16.6, 15.4, 'right', turns('livia2Ns', ...R.nottiN.livia))] : [G('marfa', 20.4, 16.4, 'down', marfa, tutto()), G('livia', 16.6, 15.4, 'right', turns('livNs', ...R.liviaN)), G('bambinaNs', 26.2, 20.4, 'left', turns('bamNs', `bambinaNs n| Il drago non mangia nessuno. Sono a pagina quaranta e ci spero ancora.`, `bambinaNs n| Lei è quello dell'occhio? La maestra dice che esistono diciotto versioni. Io voglio la diciannove.`))],
 })[m]?.() || [];
-STORY.music = m => qui() ? null : una.music?.(m); STORY.env = m => qui() ? null : una.env?.(m); STORY.noFoes = m => qui() ? true : una.noFoes(m); STORY.exit = (m, to) => qui() ? null : una.exit?.(m, to);
+STORY.music = m => qui() ? null : una.music?.(m); STORY.env = m => qui() ? (m === TR && buio() && !F('finita') ? 'treluciD' : null) : una.env?.(m); STORY.noFoes = m => qui() ? true : una.noFoes(m); STORY.exit = (m, to) => qui() ? null : una.exit?.(m, to);
 STORY.dress = (m, W) => {
   if (qui() && !muto && !F('finita')) {
     const P = (id, l, run, segno) => { const p = W.stage.prop(id); if (p) { p.act = { l, run }; p.segno = segno; } };
-    if ([ME, PI, OS, TR, CA].includes(m)) for (const k in COSE54) { if (COSE54[k].a !== atto()) continue; const id = k === 'lapide' ? 'lume2' : k; P(id, COSE54[k].l, visto(k) ? C => D(C, `| ${R.GIA[k]}`) : guarda(k), !visto(k)); }
-    if (m === TR) {
+    if (m === TR && buio()) { for (const k of R.LUMI54) { const si = S.flags.lumiNs?.[k]; W.stage.swap(k, si ? 'lumeD1' : 'lumeD0'); P(k, si ? 'Guarda' : 'Accendi', si ? C => D(C, '| La fiamma è bassa, e tiene.') : accendi(k), !si); } }
+    else if ([ME, PI, OS, TR, CA].includes(m)) for (const k in COSE54) { if (COSE54[k].a !== atto()) continue; const id = k === 'lapide' ? 'lume2' : k; P(id, COSE54[k].l, visto(k) ? C => D(C, `| ${R.GIA[k]}`) : guarda(k), !visto(k)); }
+    if (m === TR && !buio()) {
       P('pancaNs', 'Siediti', S.flags.pancaNs ? C => D(C, `| ${F('fermoNs') ? 'La panca è ancora tiepida. Ci si potrebbe fare l\'abitudine.' : 'La panca aspetta. Lei sì che ci sa stare.'}`) : scena(R.panca, () => [TR, 21, 21, 'up']), !S.flags.pancaNs);
       P('naveNsP', 'Sali', S.flags.levaNs ? C => D(C, `| La Malanotte dorme sulla neve. ${F('assiNs') ? 'A poppa c\'è una leva sola, storta, senza niente sopra.' : 'A poppa ci sono tre assi, sei chiodi e un martello.'}`) : scena(R.leva, () => [TR, 8, 20.4, 'right']), !S.flags.levaNs);
     }
