@@ -5,7 +5,7 @@ import { ITEMS } from './chars.js';
 import { Audio } from '../audio.js';
 import { specchi } from '../specchi.js';
 import { INCARICHI, VESTI, affida, corso, fatto, stato, rifai } from './incarichi.js';
-const aperto = () => F('voci') && !F('vertice');
+const aperto = () => F('voci') && !F('vertice') && !F('fronte');
 INCARICHI.push({ id: 'conta', t: 'Chi trattiene il fiato', cap: 4, dove: 'Monte Lume', premio: 'uno specchio da tasca', aperto,
   ora: () => F('s_nonna') ? 'Uno sta nascosto, l\'altra lo cerca, e sono nella stessa stanza. Serve un raggio solo per tutti e due: chiedere all\'assistente, all\'osservatorio.' : F('s_bimbo') ? 'Nel cassetto con la coperta c\'è un bambino che si è nascosto, e chiede se hanno finito di contare. Fra i cassetti dal novecento al milleuno, quelli che litigano, qualcuno conta.' : 'All\'osservatorio di Monte Lume un cassetto trattiene il fiato: quello con la coperta, dal milledue in poi. Alle tre e dieci entra il sole, e con gli specchi ci si può arrivare.',
   poi: () => F('s_giro') ? 'Adesso conta lui. Ogni sera l\'assistente sposta una pietra in un cassetto a caso, e la mattina la ritrovano. Nei cassetti dal novecento al milleuno non litiga più nessuno: tifano.' : 'Due pietre, lo stesso cassetto, la stessa coperta. Dal novecento al milleuno adesso dormono tutti.' });
