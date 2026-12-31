@@ -33,6 +33,7 @@ import './data/chats6.js';
 import './data/chats7.js';
 import './art/props5.js';
 import './data/scene5.js';
+import './data/oggi.js';
 import './art/props6.js';
 import './art/props7.js';
 import './art/props8.js';
