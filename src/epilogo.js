@@ -8,6 +8,7 @@ import { tappe } from './tappe.js';
 import { fine, cScena, leggiScena } from './scena.js';
 import { ui, el, esc } from './ui.js';
 import { Audio } from './audio.js';
+import { portraitURL } from './art/portraits.js';
 const NOME = 'Il Centesimo Rintocco', par = t => t.split(/\n\s*\n/).map(p => `<p>${esc(p).replace(/\*([^*]+)\*/g, '<em>$1</em>')}</p>`).join('');
 // Le voci di una storia finita: { n, t: titolo, si: già vista }. id 'gioco': la storia principale
 export function voci(id) {
@@ -26,6 +27,11 @@ export function tastiFinali(id, c, o = {}) {
 }
 // Le battute registrate, come in «Rileggi»
 const battute = L => L.map(r => r.length === 3 ? `<p class="crt"><b>${esc(r[1])}</b>${r[2] ? esc(r[2]) : ''}</p>` : r[0] === '»' ? `<p class="sc">Hai scelto: ${esc(r[1])}</p>` : `<p${r[0] ? '' : ' class="nr"'}>${r[0] ? `<b>${esc(r[0])}</b>` : ''}${esc(r[1])}</p>`).join('');
+// La storia principale: chi c'era e com'è andata quella partita (data/ricordo.js)
+function viaggio(r, m) {
+  if (!r) return; const s = el('section', 'viag', `<h3>${esc(r.t)}</h3><p>${esc(r.d)}</p>${r.n ? `<p class="esito">${esc(r.n)}</p>` : ''}`, m);
+  for (const [k, n, t] of r.L) el('div', k ? 'cp' : 'cp vuoto', `${k ? `<img alt="" src="${portraitURL(k)}">` : '<i></i>'}<p>${n ? `<b>${esc(n)}</b>` : ''}${esc(t)}</p>`, s);
+}
 // Una pagina a tutto schermo. o: { fine: righe da mostrare a storia appena finita, tappe(id) }
 function pagina(id, n, o, poi) {
   const v = voci(id).find(q => q.n === n), si = o.fine || v.si, d = el('div', '#epilogo' + (o.fine ? ' fine' : ''), '<article><main tabindex="-1"></main><footer></footer></article>', ui.root), m = d.querySelector('main'), f = d.querySelector('footer'); d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', `${nome(id)}: ${si ? v.t : 'un indizio'}`);
@@ -34,6 +40,7 @@ function pagina(id, n, o, poi) {
   const via = () => { removeEventListener('keydown', tasti, true); d.remove(); poi(); }, tasti = e => { if (!d.isConnected) return removeEventListener('keydown', tasti, true); if (/^Arrow(Up|Down)$/.test(e.code)) { m.scrollTop += e.code === 'ArrowUp' ? -70 : 70; e.preventDefault(); } else if (e.code === 'Escape' && !o.fine) { e.preventDefault(); Audio.sfx('no'); via(); } e.stopPropagation(); }; addEventListener('keydown', tasti, true);
   if (si) {
     el('section', '', `<h3>Com'è andata a finire</h3>${par(racconto(id, n))}`, m);
+    if (id === 'gioco') viaggio(visti().viaggi?.[n], m);
     if (cScena(id, n)) { const b = el('button', 'btn', 'Rileggi l\'ultima scena', m); b.setAttribute('aria-expanded', 'false'); b.onclick = async () => { Audio.sfx('ok'); const q = m.querySelector('.scn'); if (q) { q.remove(); b.textContent = 'Rileggi l\'ultima scena'; b.setAttribute('aria-expanded', 'false'); return; } b.disabled = true; const L = await leggiScena(id, n); b.disabled = false; if (!L) return ui.toast('Questa scena non si riesce più a leggere.'); const s = el('section', 'scn', battute(L)); b.after(s); b.textContent = 'Chiudi l\'ultima scena'; b.setAttribute('aria-expanded', 'true'); b.scrollIntoView({ block: 'start' }); }; }
     else if (!o.fine) el('p', 'nota', 'Le battute dell\'ultima scena non ci sono: il gioco le conserva dalla versione 0.156. Se rigiochi questo finale le trovi qui.', m);
   } else el('section', '', `<h3>Un indizio</h3>${par(indizio(id, n))}`, m);
