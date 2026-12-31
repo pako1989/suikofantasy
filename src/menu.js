@@ -1,7 +1,7 @@
 // Menu di gioco: gruppo, oggetti, equipaggiamento, tecniche, diario, salvataggi, opzioni. E le botteghe.
 import { sipuo, scarica, mancano } from './rete.js';
 import { consiglio, vesti, voto } from './corredo.js';
-import { S, eroe, DIFF, PASTI, stats, skillsOf, xpNext, give, save, opts, saveOpts, fori, lega, slega, bloccato } from './state.js';
+import { S, opera, eroe, DIFF, PASTI, stats, skillsOf, xpNext, give, save, opts, saveOpts, fori, lega, slega, bloccato } from './state.js';
 import { CHARS, ITEMS, SKILLS, ELEM, COMBOS } from './data/chars.js';
 import { ui, el, esc, auto } from './ui.js';
 import { portraitURL, miniatura } from './art/portraits.js';
@@ -13,6 +13,8 @@ import { STORY } from './data/story.js';
 import { diario } from './diario.js';
 import { quaderno } from './quaderno.js';
 import { novita, tutte } from './data/diario.js';
+import { riassunto } from './squadra.js';
+import { cambia, manca, scelta, strade, scegli, pronte } from './evolvi.js';
 const LAB = { pv: 'PV', pe: 'PE', atk: 'Attacco', dif: 'Difesa', mag: 'Magia', res: 'Resistenza', vel: 'Velocità' };
 const members = () => [...S.party, ...Object.keys(S.roster).filter(k => !S.party.includes(k))];
 const btn = (t, f, p, cls = '', dis = false) => { const b = el('button', 'btn ' + cls, t, p); b.disabled = dis; b.onclick = () => { Audio.sfx('ok'); f(); }; return b; };
@@ -52,7 +54,7 @@ export function preparati(g, gente) {
 }
 export function openMenu(g) {
   return new Promise(res => { let api; const done = () => { g.world.followers(); res(); }; const re = f => { const y = main.scrollTop; main.innerHTML = ''; f(); main.scrollTop = y; };
-    api = shell([['Gruppo', () => gruppo(re)], ['Oggetti', () => oggetti(re)], ['Equipaggia', () => equip(re)], ['Tecniche', () => tecniche(re)], S.storia ? ['Quaderno', () => quaderno(main)] : ['Diario' + (novita(tutte()) ? ' <sup></sup>' : ''), () => diario(main, g)], ['Salva', () => salva(main, g, k => { api.close(); g.riprendi(k); })], ['Opzioni', () => opzioni(g)]], done, ultima, i => { ultima = i; }); openMenu.close = () => api.close(); });
+    api = shell([['Gruppo', () => gruppo(re)], ['Oggetti', () => oggetti(re)], ['Equipaggia', () => equip(re)], ['Tecniche' + (members().some(k => pronte(k).length) ? ' <sup></sup>' : ''), () => tecniche(re)], S.storia ? ['Quaderno', () => quaderno(main)] : ['Diario' + (novita(tutte()) ? ' <sup></sup>' : ''), () => diario(main, g)], ['Salva', () => salva(main, g, k => { api.close(); g.riprendi(k); })], ['Opzioni', () => opzioni(g)]], done, ultima, i => { ultima = i; }); openMenu.close = () => api.close(); });
 }
 // Chi guardare in Equipaggia e Tecniche: una fila di volti, prima chi combatte
 function volti(rifai) {
@@ -63,6 +65,7 @@ function gruppo(re) {
   const lock = bloccato(); const L = members(); el('p', 'full', lock ? 'Stasera ognuno festeggia per conto suo.' : L.length > 4 ? `Combattono in quattro. ${CHARS[eroe()].name} resta sempre nel gruppo.` : 'I compagni che viaggiano con te.', main).style.margin = 0; const cura = pianoCura(); if (cura) btn(cura.testo, () => { curaGruppo(cura); Audio.sfx('heal'); re(() => gruppo(re)); }, main, 'full pri');
   meglio(S.party, true, 'Dai a chi combatte il meglio che avete', () => re(() => gruppo(re)));
   for (const id of L) { const c = el('div', 'card win membro' + (S.party.includes(id) ? '' : ' fuori'), who(id, `<p>${esc(CHARS[id].role)}</p>${bars(id)}<p>Esperienza ${S.roster[id].xp}/${xpNext(S.roster[id].lv)}</p><div class="bar xp"><i style="width:${S.roster[id].xp / xpNext(S.roster[id].lv) * 100}%"></i></div>`), main); if (id !== eroe() && L.length > 4 && !lock) { const on = S.party.includes(id); btn(on ? 'A riposo' : 'Schiera', () => { if (on) S.party = S.party.filter(p => p !== id); else S.party.push(id); re(() => gruppo(re)); }, c, on ? '' : 'pri', !on && S.party.length >= 4); } }
+  if (S.party.length > 1) el('div', 'card win full squadra', `<div class="sp">${riassunto(esc)}</div>`, main);
   el('div', 'full row', `<span>Corone: <b>${S.gold}</b></span><span>Tempo di gioco: <b>${orario(S.time)}</b></span>${S.pasto ? `<span>Pasto: <b>${PASTI[S.pasto].n}</b> (${PASTI[S.pasto].d})</span>` : ''}`, main);
 }
 function oggetti(re) {
@@ -94,13 +97,19 @@ function equip(re) {
 // Perle legate all'arma. La voce compare solo quando se n'è trovata almeno una
 function perle(re, m) {
   const L = Object.keys(S.items).filter(k => ITEMS[k]?.perla), P = m.perle || [], n = fori(sel); if (!L.length && !P.length) return; const rifai = () => { Audio.sfx('ok'); re(() => equip(re)); };
-  const c = el('div', 'card win full perle', `<div class="sp"><h3>Perle: ${P.length} su ${n}</h3><p>${n < 3 ? `L'arma ne regge ${n === 1 ? 'una' : 'due'}. Con l'arma al livello ${n === 1 ? 3 : 5} ce ne sta un'altra.` : 'L\'arma non ne regge di più.'}</p></div>`, main);
+  const c = el('div', 'card win full perle', `<div class="sp"><h3>Perle: ${P.length} su ${n}</h3><p>${n < 3 ? `L'arma ne regge ${n === 1 ? 'una' : 'due'}. Con l'arma al livello ${(n === 1 ? 3 : 5) - (opera('mola') ? 1 : 0)} ce ne sta un'altra.` : 'L\'arma non ne regge di più.'}</p></div>`, main);
   P.forEach((k, i) => { const q = el('div', 'card win', `<div class="sp"><h3><i class="perla ${k}"></i>${ITEMS[k].name}</h3><p>${ITEMS[k].d}</p></div>`, main); btn('Slega', () => { slega(sel, i); rifai(); }, q); }); void c;
   const el1 = P.some(k => ITEMS[k].el); for (const k of L) { const q = el('div', 'card win', `<div class="sp"><h3><i class="perla ${k}"></i>${ITEMS[k].name}${S.items[k] > 1 ? ' ×' + S.items[k] : ''}</h3><p>${ITEMS[k].d}</p>${el1 && ITEMS[k].el ? '<p>Di elementi ne vale uno solo: il primo legato.</p>' : ''}</div>`, main); btn('Lega', () => { if (lega(sel, k)) rifai(); }, q, 'pri', P.length >= n); }
 }
+let aperta = ''; // la tecnica di cui si stanno guardando le strade
 function tecniche(re) {
   volti(() => re(() => tecniche(re))); const id = sel, costo = k => { const s = SKILLS[k]; return s.kind === 'arte' ? s.pe + ' PE' : s.kind === 'ris' ? '100 PS' : s.ps + ' PS'; };
-  for (const k of [...skillsOf(id), CHARS[id].ris]) { const s = SKILLS[k]; el('div', 'card win tecnica', `<div class="sp"><h3>${s.name}</h3><p>${s.d || ''}</p></div><p><b>${costo(k)}</b>${s.el ? `<br>${ELEM[s.el][0]}` : ''}</p>`, main); }
+  for (const k of [...skillsOf(id), CHARS[id].ris]) {
+    const s = SKILLS[k]; el('div', 'card win tecnica', `<div class="sp"><h3>${s.name}</h3><p>${s.d || ''}</p>${cambia(id, k) && manca(id, k) ? `<p class="nota">Usala ancora ${manca(id, k) === 1 ? 'una volta' : manca(id, k) + ' volte'} e potrà cambiare.</p>` : ''}</div><p><b>${costo(k)}</b>${s.el ? `<br>${ELEM[s.el][0]}` : ''}</p>`, main);
+    if (!cambia(id, k) || manca(id, k)) continue; const n = scelta(id, k), apre = `${id} ${strade(k)[0]}`, rifai = () => re(() => tecniche(re));
+    if (aperta !== apre) { const c = el('div', 'full riga-strade', '', main); btn(n ? 'Cambia strada' : 'Scegli come cambia', () => { aperta = apre; Audio.sfx('ok'); rifai(); }, c, pronte(id).includes(strade(k)[0]) ? 'pri' : ''); continue; }
+    const c = el('div', 'full strade', '<p>Scegline una. Puoi cambiare idea quando vuoi.</p>', main); strade(k).forEach((q, i) => { const t = SKILLS[q], b = el('button', 'strada' + (i === n ? ' on' : ''), `<b>${i ? '' : 'Com\'era: '}${t.name}</b><i>${costo(q)}</i><small>${t.d}</small>`, c); b.onclick = () => { scegli(id, k, i); aperta = ''; if (!members().some(q => pronte(q).length)) root.querySelectorAll('nav button')[3]?.querySelector('sup')?.remove(); Audio.sfx('ok'); rifai(); }; });
+  }
   const C = COMBOS.filter(c => c.pair.includes(id) && c.pair.every(p => S.roster[p]) && !(c.tranne && c.tranne === S.storia) && (!c.solo || c.solo === S.storia)); if (C.length) el('h4', 'full', 'Combo', main); for (const c of C) el('div', 'card win tecnica', `<div class="sp"><h3>${c.name}</h3><p>Con ${c.pair.filter(p => p !== id).map(p => esc(CHARS[p].name)).join(' e ')}${S.bond?.[c.id] ? ` · legame ${'★'.repeat(Math.min(3, S.bond[c.id]))}` : ''}</p><p>${c.d}</p></div><p><b>30 PS</b><br>a testa</p>`, main);
   if (C.length) el('p', 'full nota', 'Per una combo servono i due compagni vicini.', main);
 }
@@ -121,6 +130,8 @@ export function opzioni(g, box = main) {
 // --- Botteghe ---
 const STOCK = { zaira: ['pozione', 'pozione2', 'tisana', 'sale', 'grappa', 'bomba', 'giubba', 'veste', 'anello', 'ciondolo', 'sigTerra'], ada: ['pozione', 'pozione2', 'tisana', 'sale', 'grappa', 'bomba', 'ciondolo', 'anello', 'sigFuoco', 'sigTerra'], mina: ['giubba', 'cotta', 'veste'], ada2: ['pozione', 'pozione2', 'pozione3', 'tisana', 'tisana2', 'sale', 'grappa', 'bomba', 'bomba2', 'anello', 'sigFuoco', 'sigTerra'], mina2: ['cotta', 'veste', 'mantello'], goran: ['mantello', 'cotta2', 'veste2', 'corazzaF', 'stivali', 'spilloro'], porto: ['pozione2', 'pozione3', 'tisana2', 'sale', 'grappa', 'bomba2', 'stivali', 'spilloro', 'sigGelo', 'perVita'], vostrad: ['pozione3', 'tisana2', 'sale', 'grappa', 'bomba2', 'pelliccia', 'stivali', 'perPasso'], altariva: ['pozione3', 'pozione4', 'tisana2', 'tisana3', 'sale', 'bomba2', 'frac', 'corazzaV', 'mascheraA', 'scarpette', 'perVita', 'perPasso'], lume: ['pozione4', 'pozione5', 'tisana3', 'tisana4', 'sale', 'bomba2', 'camice', 'occhialiV'], bivio: ['pozione4', 'pozione5', 'tisana3', 'sale', 'grappa', 'bomba2', 'armatura4', 'mantelloC', 'piumaN'], bianca: ['pozione5', 'pozione6', 'tisana4', 'tisana5', 'sale', 'grappa', 'bomba2', 'mantelloB', 'corazzaT'] };
 const maxWl = () => S.roster.goran ? 8 : 5;
+// Quanto costa una cosa in bottega, e un livello d'arma: le opere della Rocca li abbassano
+export const prezzo = k => Math.round(ITEMS[k].price * (opera('bottega') ? .9 : 1)), lavoro = wl => wl * (opera('mantice') ? 90 : 100);
 export const ricavo = k => Math.floor(ITEMS[k].price * .4);
 // A chi gioverebbe di più: chi combatte viene prima
 const guadagno = (id, k) => voto(id, k) - (S.roster[id][ITEMS[k].slot] ? voto(id, S.roster[id][ITEMS[k].slot]) : 0);
@@ -133,19 +144,19 @@ const CORTI = { pv: 'PV', pe: 'PE', atk: 'Att', dif: 'Dif', mag: 'Mag', res: 'Re
 export function compraPer(k, id) { const m = S.roster[id], p = ITEMS[k].slot; if (!buy(k)) return false; if (m[p]) give(m[p]); m[p] = k; give(k, -1); const s = stats(id); m.pv = Math.min(s.pv, m.pv); m.pe = Math.min(s.pe, m.pe); return true; }
 function chiLoVuole(k, c, fatto) {
   const p = ITEMS[k].slot, L = members().filter(id => guadagno(id, k) > .01).sort((a, b) => S.party.includes(b) - S.party.includes(a) || guadagno(b, k) - guadagno(a, k)); if (!L.length) { el('p', 'serve', 'Avete già di meglio.', c); return; }
-  el('p', 'serve', S.gold < ITEMS[k].price ? 'Migliora:' : 'Compra e fai indossare a:', c); const r = el('div', 'serve vesti', '', c);
-  for (const id of L.slice(0, 6)) { const q = scarti(id, p, k).sort((a, b) => b[1] - a[1])[0], b = el('button', S.party.includes(id) ? '' : 'fuori', `<img alt="" src="${miniatura(id)}"><span>${q ? `${CORTI[q[0]]} ${q[1] > 0 ? '+' : ''}${q[1]}` : ''}</span>`, r); b.dataset.chi = id; b.setAttribute('aria-label', `Compra per ${CHARS[id].name}`); b.title = CHARS[id].name; b.disabled = S.gold < ITEMS[k].price; b.onclick = () => { if (!compraPer(k, id)) return; Audio.sfx('ok'); ui.toast(`<b>${esc(CHARS[id].name)}</b> indossa: ${ITEMS[k].name}`); fatto(); }; }
+  el('p', 'serve', S.gold < prezzo(k) ? 'Migliora:' : 'Compra e fai indossare a:', c); const r = el('div', 'serve vesti', '', c);
+  for (const id of L.slice(0, 6)) { const q = scarti(id, p, k).sort((a, b) => b[1] - a[1])[0], b = el('button', S.party.includes(id) ? '' : 'fuori', `<img alt="" src="${miniatura(id)}"><span>${q ? `${CORTI[q[0]]} ${q[1] > 0 ? '+' : ''}${q[1]}` : ''}</span>`, r); b.dataset.chi = id; b.setAttribute('aria-label', `Compra per ${CHARS[id].name}`); b.title = CHARS[id].name; b.disabled = S.gold < prezzo(k); b.onclick = () => { if (!compraPer(k, id)) return; Audio.sfx('ok'); ui.toast(`<b>${esc(CHARS[id].name)}</b> indossa: ${ITEMS[k].name}`); fatto(); }; }
 }
 export function openShop(g, id) {
   if (auto.on) { auto.shop?.(id, { STOCK, buy, forge }); return Promise.resolve(); }
   return new Promise(res => { const re = f => { const y = main.scrollTop; main.innerHTML = ''; f(); main.scrollTop = y; };
-    const stock = () => { el('p', 'full', `Hai <b>${S.gold}</b> corone.`, main).style.margin = 0; for (const k of STOCK[id]) { const it = ITEMS[k]; const c = el('div', 'card win', `<div class="sp"><h3>${it.name}</h3><p>${it.d}</p><p>${it.price} corone · ne hai ${S.items[k] || 0}</p></div>`, main); if (it.slot) { c.classList.add('avvolge'); chiLoVuole(k, el('div', 'sotto', '', c), () => re(stock)); } const r = it.slot || it.perla ? c : el('div', 'due', '', c); btn('Compra', () => { buy(k); re(stock); }, r, 'pri', S.gold < it.price); if (r !== c) btn('Compra 5', () => { for (let i = 0; i < 5; i++) buy(k); re(stock); }, r, '', S.gold < it.price * 5); } };
+    const stock = () => { el('p', 'full', `Hai <b>${S.gold}</b> corone.`, main).style.margin = 0; for (const k of STOCK[id]) { const it = ITEMS[k]; const c = el('div', 'card win', `<div class="sp"><h3>${it.name}</h3><p>${it.d}</p><p>${prezzo(k)} corone · ne hai ${S.items[k] || 0}</p></div>`, main); if (it.slot) { c.classList.add('avvolge'); chiLoVuole(k, el('div', 'sotto', '', c), () => re(stock)); } const r = it.slot || it.perla ? c : el('div', 'due', '', c); btn('Compra', () => { buy(k); re(stock); }, r, 'pri', S.gold < prezzo(k)); if (r !== c) btn('Compra 5', () => { for (let i = 0; i < 5; i++) buy(k); re(stock); }, r, '', S.gold < prezzo(k) * 5); } };
     const vendi = () => { const L = Object.keys(S.items).filter(k => ITEMS[k].slot && ITEMS[k].price > 0); el('p', 'full', `Hai <b>${S.gold}</b> corone. ${L.length ? 'Qui trovi solo quello che non indossa nessuno.' : 'Non hai niente da vendere: quello che è indossato non si tocca.'}`, main).style.margin = 0; const via = L.filter(k => !members().some(id => guadagno(id, k) > .01)), tot = via.reduce((a, k) => a + ricavo(k) * S.items[k], 0); if (via.length > 1) btn(`Vendi tutto quello che non serve a nessuno (+${tot})`, async () => { if (await ui.choose(`Vendere ${via.map(k => ITEMS[k].name + (S.items[k] > 1 ? ' ×' + S.items[k] : '')).join(', ')}?`, ['No', `Sì, per ${tot} corone`], { menu: 1 }) !== 1) return; for (const k of via) give(k, -S.items[k]); S.gold += tot; re(vendi); }, main, 'full'); for (const k of L) { const it = ITEMS[k], c = el('div', 'card win', `<div class="sp"><h3>${it.name} ×${S.items[k]}</h3><p>${it.d}</p>${aChiServe(k)}</div>`, main); btn(`Vendi a ${ricavo(k)}`, () => { S.gold += ricavo(k); give(k, -1); re(vendi); }, c); } };
-    const armi = () => { el('p', 'full', `Hai <b>${S.gold}</b> corone. Ogni livello dell'arma aumenta Attacco e Magia.`, main).style.margin = 0; for (const k of members()) { const m = S.roster[k], p = m.wl * 100; const c = el('div', 'card win', who(k, `<p>Arma livello ${m.wl}</p><p>${m.wl >= maxWl() ? (S.roster.goran ? 'Neanche Goran può fare di meglio, per ora.' : 'Mina non può fare di meglio, per ora.') : `Prossimo livello: ${p} corone`}</p>`), main); if (m.wl < maxWl()) { const [fino, costo] = finoA(m.wl), r = fino > m.wl + 1 ? el('div', 'due', '', c) : c; btn('Forgia', () => { forge(k); Audio.sfx('hit'); re(armi); }, r, 'pri', S.gold < p); if (r !== c) btn(`Fino al ${fino} (${costo})`, () => { while (m.wl < fino && forge(k)); Audio.sfx('hit'); re(armi); }, r); } } };
+    const armi = () => { el('p', 'full', `Hai <b>${S.gold}</b> corone. Ogni livello dell'arma aumenta Attacco e Magia.`, main).style.margin = 0; for (const k of members()) { const m = S.roster[k], p = lavoro(m.wl); const c = el('div', 'card win', who(k, `<p>Arma livello ${m.wl}</p><p>${m.wl >= maxWl() ? (S.roster.goran ? 'Neanche Goran può fare di meglio, per ora.' : 'Mina non può fare di meglio, per ora.') : `Prossimo livello: ${p} corone`}</p>`), main); if (m.wl < maxWl()) { const [fino, costo] = finoA(m.wl), r = fino > m.wl + 1 ? el('div', 'due', '', c) : c; btn('Forgia', () => { forge(k); Audio.sfx('hit'); re(armi); }, r, 'pri', S.gold < p); if (r !== c) btn(`Fino al ${fino} (${costo})`, () => { while (m.wl < fino && forge(k)); Audio.sfx('hit'); re(armi); }, r); } } };
     shell(['mina', 'mina2', 'goran'].includes(id) ? [['Forgia', armi], ['Armature', stock], ['Vendi', vendi]] : [['Merci', stock], ['Vendi', vendi]], res); });
 }
 // Fin dove arriva l'arma con le corone che ci sono, e quanto costa
-export function finoA(wl, soldi = S.gold) { let tot = 0; while (wl < maxWl() && tot + wl * 100 <= soldi) tot += wl++ * 100; return [wl, tot]; }
-function buy(k) { if (S.gold < ITEMS[k].price) return false; S.gold -= ITEMS[k].price; give(k); return true; }
-function forge(k) { const m = S.roster[k], p = m.wl * 100; if (m.wl >= maxWl() || S.gold < p) return false; S.gold -= p; m.wl++; return true; }
+export function finoA(wl, soldi = S.gold) { let tot = 0; while (wl < maxWl() && tot + lavoro(wl) <= soldi) tot += lavoro(wl++); return [wl, tot]; }
+function buy(k) { if (S.gold < prezzo(k)) return false; S.gold -= prezzo(k); give(k); return true; }
+function forge(k) { const m = S.roster[k], p = lavoro(m.wl); if (m.wl >= maxWl() || S.gold < p) return false; S.gold -= p; m.wl++; return true; }
 void STORY;

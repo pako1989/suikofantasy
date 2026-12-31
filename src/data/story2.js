@@ -1,5 +1,5 @@
 // Capitolo 2: La Rocca Sommersa. Le scene si agganciano a quelle di story.js; stesso formato delle battute.
-import { S, PASTI } from '../state.js';
+import { S, PASTI, opera } from '../state.js';
 import { CHARS } from './chars.js';
 import { T } from '../util.js';
 import { STORY, D, F, set, talk, turns, dentro, accanto, congeda, disponi } from './story.js';
@@ -83,7 +83,7 @@ STORY.npcs = m => {
 };
 async function cucina(C) {
   await turns('foscoB', `fosco f| Benvenuti. Il menù di oggi prevede quello che c'è. Quello che c'è, oggi, è felice di esserci.`, `fosco n| Un pasto cambia una battaglia. Non lo dico io. Lo dicono i vincitori, con la bocca piena.`, `fosco f| Si sieda, giovane Aren. Lei mangia in piedi. È così che comincia la barbarie.`)(C);
-  const k = Object.keys(PASTI), r = await C.choose('Un piatto alla volta: l\'effetto dura fino al prossimo pasto.', [...k.map(q => `${PASTI[q].n} (${PASTI[q].d})`), 'Niente, grazie']); if (!k[r]) return; S.pasto = k[r]; C.heal(); C.sfx('heal'); await D(C, ['fosco n| Il segreto è non girarlo mai per primo. L\'arrosto capisce quando hai fretta.', 'fosco n| Soffi. No, più piano. La zuppa non è un nemico.', 'fosco n| La polenta non si taglia, si convince. Buon appetito.'][r]);
+  const k = Object.keys(PASTI).filter(q => !PASTI[q].opera || opera(PASTI[q].opera)), r = await C.choose('Un piatto alla volta: l\'effetto dura fino al prossimo pasto.', [...k.map(q => `${PASTI[q].n} (${PASTI[q].d})`), 'Niente, grazie']); if (!k[r]) return; S.pasto = k[r]; C.heal(); C.sfx('heal'); await D(C, ['fosco n| Il segreto è non girarlo mai per primo. L\'arrosto capisce quando hai fretta.', 'fosco n| Soffi. No, più piano. La zuppa non è un nemico.', 'fosco n| La polenta non si taglia, si convince. Buon appetito.'][r] || PASTI[k[r]].dice);
 }
 async function holt(C) {
   const t = tappa(); if (t === 'fine') return turns('holtF', `sergente n| Il valico è chiuso, la gente dorme, e io ho trovato una sedia. Non chiedermi altro, Solvane. Per oggi abbiamo finito.`)(C); if (t === 'piano') return D(C, `sergente n| Siamo pronti. Si sale dalla Selva di Brina, uscita nord. Quando sei al valico faccio suonare il corno. Porta pozioni, e gente che si vuole bene.`);
