@@ -1,0 +1,43 @@
+// Prova dei finali da leggere con calma: ogni finale ha il suo racconto e il suo indizio, la schermata finale resta finché non la si chiude,
+// dal titolo si rilegge solo quello che si è ottenuto, l'ultima scena si conserva per finale e per profilo.
+// Uso: python3 -m http.server 8123 & node test/finali.cjs [cartella per le foto]
+const { chromium } = require('playwright'), foto = process.argv[2];
+(async () => {
+  const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), p = await b.newPage({ viewport: { width: 412, height: 860 } }), err = [];
+  p.on('pageerror', e => err.push(e.message)); const avvia = async () => { await p.goto('http://localhost:8123/#prova'); await p.waitForFunction('window.ok', null, { timeout: 60000 }); await p.waitForFunction(() => !document.querySelector('#carica')); }; await avvia();
+  const scatta = async n => { if (foto) { await p.waitForTimeout(700); await p.screenshot({ path: `${foto}/${n}.png` }); } };
+  // 1. I testi
+  err.push(...await p.evaluate(async () => {
+    const { EPILOGHI: E, INDIZI: I, PRINCIPALI } = await import('/src/data/epiloghi.js'), { STORIE } = await import('/src/data/storie.js'), { FINALI } = await import('/src/data/finali.js'), { racconto, indizio } = await import('/src/epilogo.js'), err = [], ids = [...PRINCIPALI, ...STORIE.map(s => s.id)];
+    if (Object.keys(FINALI).sort().join() !== [...PRINCIPALI].sort().join()) err.push('finali principali'); for (const k of [...Object.keys(E), ...Object.keys(I)]) if (!ids.includes(k)) err.push('testo di nessuno: ' + k);
+    const guarda = (id, n, t) => { const r = racconto(id, n), q = r.split(/\s+/).length; if (q < 50 || q > 260) err.push(`${id} ${n}: racconto di ${q} parole`); if (/undefined|\$\{/.test(r)) err.push(`${id} ${n}: testo rotto`); return r; };
+    for (const k of PRINCIPALI) { guarda('gioco', k); const h = indizio('gioco', k); if (!h || h.includes(FINALI[k])) err.push('indizio ' + k); }
+    for (const s of STORIE) { const N = s.fini ? [0, 1, 2] : s.impresa ? [0, 1] : [0], R = N.map(n => E[s.id] ? guarda(s.id, n) : ''); if (new Set(R).size !== N.length) err.push(s.id + ': racconti uguali');
+      if (s.fini || s.impresa) { const h = I[s.id]; if (!h || h.length !== (s.fini ? 3 : 1)) { err.push(s.id + ': indizi'); continue; } for (const q of h) { if (q.length > 170) err.push(s.id + ': indizio lungo'); if ([...(s.fini || []), s.impresa].some(t => t && q.toLowerCase().includes(t.toLowerCase()))) err.push(s.id + ': l\'indizio dice il titolo'); } } }
+    return err;
+  }));
+  // 2. Una storia che finisce davvero: la schermata resta, i pulsanti si attivano dopo un attimo, si chiude solo col suo
+  await p.evaluate(async () => { const { g, auto, S } = window.G, { ui } = await import('/src/ui.js'), { chiudi } = await import('/src/data/storie.js'); auto.on = false; window.unico = 1; S.storia = 'borgo'; S.partita = 'prova'; ui.scena.length = 0; for (let i = 0; i < 90; i++) ui.ricorda(i % 2 ? 'Tale' : '', `Battuta di prova ${i} à «ciao» <b>`); ui.ricorda('»', 'Una scelta'); chiudi('borgo', 1); ui.ricorda('#', 'Sette giorni a Borgo Sale', 'Finale: Posta in ritardo. Lettere di prova: 5 su 6'); g.theEnd(); });
+  await p.waitForSelector('#epilogo.fine'); await p.click('#epilogo .chiudi', { timeout: 200, force: true }).catch(() => {}); await p.mouse.click(200, 300); await p.keyboard.press('Escape'); await p.keyboard.press('Enter'); await p.waitForTimeout(6000);
+  if (!await p.evaluate(() => window.unico && document.querySelector('#epilogo h2')?.textContent === 'Posta in ritardo')) err.push('la schermata finale non è rimasta'); const t = await p.evaluate(() => document.querySelector('#epilogo').textContent); if (!t.includes('Lettere di prova: 5 su 6')) err.push('risultati spariti: ' + t.slice(0, 160)); if (/Un altro lunedì|Recapitata/.test(t)) err.push('nomina un finale non visto');
+  await scatta('fine'); await p.click('text=Rileggi l\'ultima scena'); await p.waitForSelector('.scn'); const s = await p.evaluate(() => document.querySelector('.scn').textContent); if (!s.includes('Battuta di prova 0 à «ciao» <b>') || !s.includes('Battuta di prova 89') || !s.includes('Hai scelto: Una scelta')) err.push('scena incompleta'); await scatta('scena');
+  await p.click('#epilogo .chiudi'); await p.waitForFunction(() => !window.unico, null, { timeout: 15000 }).catch(() => err.push('non torna al titolo')); await avvia();
+  // 3. Dal titolo: quello ottenuto si rilegge, il resto ha un indizio; anche un finale visto prima di questa versione, e la storia principale
+  err.push(...await p.evaluate(async () => {
+    const { visti, scrivi } = await import('/src/data/finali.js'), { paginaFinali } = await import('/src/epilogo.js'), { altreStorie } = await import('/src/salvataggi.js'), { mappamondo } = await import('/src/mappamondo.js'), err = [], v = visti(); if (!v.fini?.borgo?.[1]) err.push('finale non ricordato'); scrivi({ ...v, mostro: 1, nord: 1, capitana: 1, corone: 1, f: { silenzio: 1 }, fini: { ...v.fini, corone: { 2: 1 } } });
+    const d = document.createElement('div'); document.body.append(d); paginaFinali(d, {}); const C = id => d.querySelector(`[data-id=${id}]`), apri = (id, i) => { C(id).querySelectorAll('.fini button')[i].click(); const q = document.querySelector('#epilogo'), t = q.textContent; q.querySelector('.chiudi').click(); if (document.querySelector('#epilogo')) err.push('non si chiude'); return t; };
+    if (d.querySelectorAll('.finale').length !== 6) err.push('storie nella pagina: ' + d.querySelectorAll('.finale').length); if (/Un altro lunedì|Campanaro|Venti fili|Ad alta voce|avuto freddo/.test(d.textContent)) err.push('titoli non visti in vista');
+    if (!/Com'è andata.*Rileggi l'ultima scena/s.test(apri('borgo', 1))) err.push('borgo visto'); let q = apri('borgo', 0); if (!/Un indizio/.test(q) || /Com'è andata|Un altro lunedì/.test(q)) err.push('borgo da scoprire'); q = apri('corone', 2); if (!/Leone/.test(q) || !/0\.155/.test(q)) err.push('finale di prima'); if (!/Un anno dopo Ponteluce/.test(apri('gioco', 1)) || !/Un indizio/.test(apri('gioco', 3))) err.push('storia principale'); if (!/carbone/.test(apri('nord', 1)) || !/Corradi/.test(apri('nord', 0))) err.push('impresa'); if (!/Torna intero/.test(apri('capitana', 0))) err.push('capitana'); if (!/L'hai finita prima/.test(C('mostro').textContent)) err.push('finita da tempo');
+    d.innerHTML = ''; altreStorie(d, {}); if (d.querySelectorAll('.storia[data-id=borgo] .fini button').length !== 3 || d.querySelector('.storia[data-id=posta] .fini')) err.push('altre storie'); d.remove(); void mappamondo; return err;
+  }));
+  // 4. Scene: una per finale, limite di spazio, profili separati, scena troppo lunga
+  err.push(...await p.evaluate(async () => {
+    const { fine, finisce, cScena, leggiScena } = await import('/src/scena.js'), { ui } = await import('/src/ui.js'), st = await import('/src/state.js'), err = [], caso = n => Array.from({ length: n }, () => String.fromCharCode(97 + Math.random() * 26)).join('');
+    ui.scena = []; for (let i = 0; i < 200; i++) ui.ricorda('X', caso(400)); const u = ui.scena.at(-1)[1]; await finisce('nord', 0); const L = await leggiScena('nord', 0); if (L?.at(-1)[1] !== u || JSON.stringify(L).length > 32000) err.push('scena lunga'); if (!cScena('borgo', 1)) err.push('scena di prima persa');
+    const id = st.nuovoProfilo(); st.usaProfilo(id); if (cScena('nord', 0)) err.push('scena di un altro profilo'); st.usaProfilo('1'); if (!cScena('nord', 0)) err.push('profilo: scena persa');
+    for (let i = 0; i < 60; i++) { ui.scena = []; for (let j = 0; j < 75; j++) ui.ricorda('X', caso(390)); await finisce('p' + i, 0); } let n = 0; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (/\.scena\./.test(k)) n += localStorage.getItem(k).length; } if (n > 400000 || !cScena('p59', 0) || cScena('nord', 0)) err.push('spazio ' + n); fine.ora = null; return err;
+  }));
+  // 5. Libero di muoversi: la registrazione ricomincia
+  await p.evaluate(async () => { const { g, auto, S } = window.G, { ui } = await import('/src/ui.js'); auto.on = true; delete S.storia; (await import('/src/state.js')).newGame(); (await import('/src/state.js')).addMember('aren', 1); g.mode = 'world'; g.world.enter('forte', 12, 12, 'up', true); await g.world.run(async C => { await C.say('aren', 'Prova.'); if (!ui.scena.some(r => r[1] === 'Prova.')) throw Error('battuta non registrata'); }); window.resto = ui.scena.length; }); if (await p.evaluate(() => window.resto)) err.push('la scena non ricomincia');
+  console.log(err.length ? 'PROBLEMI\n' + err.join('\n') : 'Nessun problema'); await b.close(); process.exit(err.length ? 1 : 0);
+})();

@@ -798,7 +798,14 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Nuova prova `test/vivi.cjs` su tre misure di schermo. Guardati a occhio tutti e 74 i volti, con ogni espressione.
 - Limiti: non provato su un telefono vero.
 
-## 0.155.0: «Chi è chi» nelle altre storie
+## 0.155.0: finali da rileggere
+
+- La schermata finale resta aperta finché non la si chiude, e spiega com'è andata a finire. I finali ottenuti si rileggono da «Finali», «Altre storie» e Atlante, anche quelli visti prima.
+- Un indizio vago per ogni finale mancante.
+- Prova nuova `finali`; aggiornata `schermate`.
+- Limiti: le battute dell'ultima scena si conservano solo da questa versione. Niente prova su un telefono vero.
+
+## 0.156.0: «Chi è chi» nelle altre storie
 
 - Una pagina con le persone già incontrate nella storia che si sta giocando: volto, nome, chi sono e legami. Si apre dal Quaderno e, durante i dialoghi, da «Rileggi».
 - Ognuno compare quando dice la prima battuta, col nome che ha mostrato lui. Un legame compare solo quando si sono incontrate tutte e due le persone.

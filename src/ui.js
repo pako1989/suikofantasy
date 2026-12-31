@@ -25,7 +25,7 @@ function ritratto(pic) {
   return `<div class="rit vivo" style="animation-delay:0s,-${ora % 4200 | 0}ms"><img alt="" src="${pic}">${pal}</div>`;
 }
 export const ui = {
-  root, hud: null, adv: null, busy: false, log: [], vicini: [],
+  root, hud: null, adv: null, busy: false, log: [], scena: [], vicini: [],
   init() {
     for (const k of ['pointerup', 'pointercancel', 'blur']) addEventListener(k, () => { this.giu = 0; });
     const h = this.hud = el('div', '#hud', '', root); this.pad = el('div', '#pad', '<i></i>', h); this.ob = el('div', '#ob win', '', h); this.bmenu = el('button', '#bmenu win', '<svg viewBox="0 0 24 24" fill="none" stroke="#e8c477" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>', h); this.bmenu.setAttribute('aria-label', 'Menu'); this.bcura = el('button', '#bcura win hide', '<svg viewBox="0 0 24 24" fill="#ff8f8a" stroke="#ffd9c4" stroke-width="1.4"><path d="M12 20.5S3.5 15.4 3.5 9.3A4.6 4.6 0 0 1 12 6.8a4.6 4.6 0 0 1 8.5 2.5c0 6.1-8.5 11.2-8.5 11.2z"/></svg><span>Cura</span>', h); this.act = el('button', '#act win', 'Azione', h); this.hint = el('div', '#hint win hide', '', h); this.toasts = el('div', '#toasts', '', root); h.classList.add('hide');
@@ -37,7 +37,7 @@ export const ui = {
   async say(who, name, ex, text, right) {
     let em; [text, em] = corsivo(text); const pp = auto.on || opts.parole === 0 ? [] : parole(text, 1).filter(q => !em.some(e => q[0] < e[1] && e[0] < q[1])); if (pp.length) { em = [...em, ...pp].sort((a, b) => a[0] - b[0]); if (!opts.toccate) { opts.toccate = 1; saveOpts(); this.toast('Le parole sottolineate si possono toccare: sono nel Diario.'); } }
     if (who && who !== eroe()) this.vicini = [who, ...this.vicini.filter(k => k !== who)].slice(0, 8);
-    this.log.push([name, text]); if (this.log.length > 80) this.log.shift();
+    this.log.push([name, text]); if (this.log.length > 80) this.log.shift(); this.ricorda(name || '', text);
     if (auto.on) { auto.log?.(name, text); return; } const gia = this.sonda(text); if (this.salta) { this.endSay(); this.velo(); return wait(14); }
     let d = document.getElementById('dia'); if (!d) d = el('div', '#dia', '', root); d.className = (who || name ? '' : 'narr') + (right ? ' dx' : '') + (this.giu && performance.now() - this.giu > 650 ? ' corre' : '');
     const pic = who && LOOKS[who] ? portraitURL(who, ex) : null; d.innerHTML = `<div class="box win">${pic ? ritratto(pic) : ''}${name ? `<div class="nome win">${esc(name)}</div>` : ''}<span class="tx"></span><span class="av hide">▼</span></div>`; this.tastoRileggi(d); const nato = performance.now(); this.tastoAvanti(d, () => { if (done) conta(); }); if (gia) this.tastoSalta(d);
@@ -74,6 +74,8 @@ export const ui = {
     const via = () => { removeEventListener('keydown', k, true); o.remove(); this.rilegge = null; Audio.sfx('no'); }, k = e => { if (this.rilegge !== o) return; if (/^Arrow(Up|Down)$/.test(e.code)) m.scrollTop += e.code === 'ArrowUp' ? -60 : 60; else if (!['Escape', 'Enter', 'Space', 'KeyZ', 'KeyX', 'KeyR'].includes(e.code)) return; else if (!e.repeat) via(); e.preventDefault(); e.stopPropagation(); };
     addEventListener('keydown', k, true); o.querySelector('header > .btn').onclick = via; o.onclick = e => { const p = e.target.closest('.par'); if (p) return this.parola(p.dataset.k); if (e.target === o) via(); };
   },
+  // L'ultima scena da rileggere a storia finita (src/scena.js): battute, scelte e, con tre voci, i cartelli
+  ricorda(...r) { this.scena.push(r); if (this.scena.length > 1500) this.scena.shift(); },
   endSay() { document.getElementById('dia')?.remove(); this.adv = null; },
   // o.menu: domanda dei menu, che non fa parte del racconto e non finisce in Rileggi
   // Chi scorre in fretta i dialoghi non deve rispondere per sbaglio: le risposte si attivano dopo un attimo senza tocchi né tasti
@@ -83,8 +85,8 @@ export const ui = {
     addEventListener('keydown', di, true); s.addEventListener('pointerdown', di); t = setTimeout(via, ms);
   },
   choose(q, list, o = {}) {
-    if (auto.on) { const i = auto.pick(q, list); auto.log?.('SCELTA', list[i]); if (!o.menu) this.scelto?.(q, list[i]); return Promise.resolve(i); } this.scopri();
-    return new Promise(res => { const s = el('div', '#scelte', q ? `<p>${esc(q)}</p>` : '', root); list.forEach((t, i) => { const b = el('button', 'win', esc(t), s); b.onclick = () => { Audio.sfx('ok'); s.remove(); if (list.length > 1 && !o.menu) this.log.push(['»', t]); if (!o.menu) this.scelto?.(q, t); res(i); }; if (!i && matchMedia('(hover:hover)').matches) b.focus(); }); if (!o.menu || o.calma) this.calma(s); if (q && this.log.length && !o.menu) this.tastoRileggi(s); });
+    if (auto.on) { const i = auto.pick(q, list); auto.log?.('SCELTA', list[i]); if (!o.menu) { this.ricorda('»', list[i]); this.scelto?.(q, list[i]); } return Promise.resolve(i); } this.scopri();
+    return new Promise(res => { const s = el('div', '#scelte', q ? `<p>${esc(q)}</p>` : '', root); list.forEach((t, i) => { const b = el('button', 'win', esc(t), s); b.onclick = () => { Audio.sfx('ok'); s.remove(); if (list.length > 1 && !o.menu) this.log.push(['»', t]); if (!o.menu) { if (list.length > 1) this.ricorda('»', t); this.scelto?.(q, t); } res(i); }; if (!i && matchMedia('(hover:hover)').matches) b.focus(); }); if (!o.menu || o.calma) this.calma(s); if (q && this.log.length && !o.menu) this.tastoRileggi(s); });
   },
   // Il voto: le pietre si girano una alla volta. list: [{ look, name, v: 'apri' | 'chiudi' }]
   async vote(list) {
@@ -93,7 +95,7 @@ export const ui = {
     await wait(900); for (const [i, q] of list.entries()) { await wait(fast ? 90 : 520); F[i].classList.add(q.v); n[q.v]++; d.querySelector('.a').textContent = n.apri; d.querySelector('.c').textContent = n.chiudi; Audio.sfx(q.v === 'apri' ? 'ok' : 'passo'); }
     await wait(500); const b = el('button', 'btn win', 'Continua', d); await new Promise(r => { b.onclick = r; }); Audio.sfx('ok'); d.remove();
   },
-  async card(title, text, ms = 3200) { if (auto.on) return; this.scopri(); if (this.salta) ms = Math.min(ms, 1100); const c = el('div', '#cap', `<p>${esc(text || '')}</p><h1>${esc(title)}</h1>`, root); await Promise.race([wait(ms), new Promise(r => { setTimeout(() => c.onclick = r, 500); })]); c.style.transition = 'opacity .6s'; c.style.opacity = 0; await wait(600); c.remove(); },
+  async card(title, text, ms = 3200) { this.ricorda('#', title, text || ''); if (auto.on) return; this.scopri(); if (this.salta) ms = Math.min(ms, 1100); const c = el('div', '#cap', `<p>${esc(text || '')}</p><h1>${esc(title)}</h1>`, root); await Promise.race([wait(ms), new Promise(r => { setTimeout(() => c.onclick = r, 500); })]); c.style.transition = 'opacity .6s'; c.style.opacity = 0; await wait(600); c.remove(); },
 };
 // Il pulsante per smettere un rompicapo, solo dove si gioca per gioco (il tavolo della Rocca): chi lo usa risponde null
 export const smetti = (d, q, f) => { if (q.smetti) el('button', 'btn smetti', 'Smetti', d).onclick = f; };

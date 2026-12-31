@@ -34,7 +34,8 @@ Con l'autore si parla **senza spoiler**, anche in pull request, commit e documen
 3. Guida: voci in `GUIDE` (`src/data/guida2.js`), salvo dove cercare è il gioco.
 4. Apertura (`a_<id>` in `RACCONTI`), in stile anime: non si mostra all'autore e non gli si chiede di farla.
 5. Prova `test/<id>.cjs`, dall'inizio alla fine, scelte diverse e scontri veri; voce in `PROVE` di `test/guida2.cjs`; schermi nuovi in `test/schermate.cjs`.
-6. Riga nella tabella di `CLAUDE.md`, voce in `src/data/novita.js`.
+6. Racconto di ogni finale e indizi in `src/data/epiloghi.js` (`EPILOGHI`, `INDIZI`): l'indizio non svela niente.
+7. Riga nella tabella di `CLAUDE.md`, voce in `src/data/novita.js`.
 
 Alla fine servono `chiudi('<id>', finale)`, `C.save()` e `C.theEnd()`.
 
