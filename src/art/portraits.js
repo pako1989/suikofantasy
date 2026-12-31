@@ -5,6 +5,7 @@ import { abito } from '../abiti.js';
 import { ramp, css, hashStr, rng } from '../util.js';
 import { LOOKS } from '../data/looks.js';
 import { ANIME } from '../data/ritratti.js';
+import { PALPEBRE } from '../data/palpebre.js';
 import { opts } from '../state.js';
 const W = 360, H = 400, INK = '#2b1a30', X = 180;
 const mix = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k), sides = f => { f(-1); f(1); }, big0 = () => { const p = new Path2D(); p.rect(-80, -80, W + 160, H + 160); return p; };
@@ -201,7 +202,12 @@ function anime(n, ex) {
   if (!pronti.has(n)) { pronti.add(n); for (const u of L) new Image().src = via(u); }
   return via(L.includes(UMORI[ex]) ? UMORI[ex] : '');
 }
-addEventListener('error', e => { const m = e.target.tagName === 'IMG' && /ritratti\/([A-Za-z0-9]+)(?:_[a-z]+)?\.webp$/.exec(e.target.src); if (m) e.target.src = disegnato(m[1]); }, true);
+addEventListener('error', e => { const m = e.target.tagName === 'IMG' && /ritratti\/([A-Za-z0-9]+)(?:_[a-z]+)?\.webp$/.exec(e.target.src); if (!m) return; if (e.target.className === 'pal') e.target.remove(); else e.target.src = disegnato(m[1]); }, true);
+// Ciglia: la fascia degli occhi della versione a occhi chiusi, da mostrare per un istante sopra qualunque espressione. A occhi già chiusi o sgranati, niente
+export function ciglia(url) {
+  const m = /^ritratti\/([A-Za-z0-9]+)(?:_([a-z]+))?\.webp$/.exec(url), P = m && PALPEBRE[m[1]]; if (!P || m[2] === 'chiusi' || m[2] === 'sorpreso') return null;
+  return { src: `ritratti/${m[1]}_chiusi.webp`, stile: ['--xa', '--xb', '--ya', '--yb'].map((k, i) => `${k}:${(P[i] / (i < 2 ? 6 : 7)).toFixed(2)}%`).join(';') };
+}
 export const portraitURL = (n, ex = 'n') => { n = abito(n); return anime(n, ex) || disegnato(n, ex); };
 // Chi non è una persona porta con sé il suo ritratto (`ritratto` in LOOKS)
 function disegnato(n, ex = 'n') { if (LOOKS[n]?.ritratto) return LOOKS[n].ritratto(ex); const k = n + ex; if (!cache.has(k)) { cache.set(k, drawPortrait(n, ex, undefined, 2).toDataURL('image/webp', .9)); if (cache.size > 60) cache.delete(cache.keys().next().value); } return cache.get(k); }

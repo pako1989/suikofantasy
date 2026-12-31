@@ -1,5 +1,5 @@
 // Interfaccia in HTML: dialoghi, scelte, avvisi. Testi nitidi e adatti a ogni schermo.
-import { portraitURL, miniatura } from './art/portraits.js';
+import { portraitURL, miniatura, ciglia } from './art/portraits.js';
 import { LOOKS } from './data/looks.js';
 import { S, opts, eroe, saveOpts } from './state.js';
 import { adesso, leggi } from './data/diario.js';
@@ -17,6 +17,13 @@ const scrivi = (n, s, em, a, b) => { if (!em.length) { n.textContent = s.slice(a
 export const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 // Lo stesso testo in HTML, con tutte le parole che hanno una voce nel Diario
 const segna = t => { let s = '', i = 0; for (const [a, b, k] of opts.parole === 0 ? [] : parole(t)) { s += esc(t.slice(i, a)) + `<span class="par" data-k="${k}">${esc(t.slice(a, b))}</span>`; i = b; } return s + esc(t.slice(i)); };
+// Il ritratto di chi parla respira e batte le ciglia (opts.vivi). Il respiro è uno solo per tutti: una battuta nuova lo riprende dov'era. `batte`: quando tocca al prossimo battito
+let batte = 0;
+function ritratto(pic) {
+  if (!opts.vivi) return `<div class="rit"><img alt="" src="${pic}"></div>`; const ora = performance.now(), c = ciglia(pic); let pal = '';
+  if (c) { const giro = 2600 + Math.random() * 2600; if (batte < ora + 250) batte = ora + 500 + Math.random() * 2200; pal = `<img class="pal" alt="" src="${c.src}" style="${c.stile};animation-duration:${giro | 0}ms;animation-delay:${batte - ora | 0}ms">`; }
+  return `<div class="rit vivo" style="animation-delay:0s,-${ora % 4200 | 0}ms"><img alt="" src="${pic}">${pal}</div>`;
+}
 export const ui = {
   root, hud: null, adv: null, busy: false, log: [], vicini: [],
   init() {
@@ -33,7 +40,7 @@ export const ui = {
     this.log.push([name, text]); if (this.log.length > 80) this.log.shift();
     if (auto.on) { auto.log?.(name, text); return; } const gia = this.sonda(text); if (this.salta) { this.endSay(); this.velo(); return wait(14); }
     let d = document.getElementById('dia'); if (!d) d = el('div', '#dia', '', root); d.className = (who || name ? '' : 'narr') + (right ? ' dx' : '') + (this.giu && performance.now() - this.giu > 650 ? ' corre' : '');
-    const pic = who && LOOKS[who] ? portraitURL(who, ex) : null; d.innerHTML = `<div class="box win">${pic ? `<img class="rit" alt="" src="${pic}">` : ''}${name ? `<div class="nome win">${esc(name)}</div>` : ''}<span class="tx"></span><span class="av hide">▼</span></div>`; this.tastoRileggi(d); const nato = performance.now(); this.tastoAvanti(d, () => { if (done) conta(); }); if (gia) this.tastoSalta(d);
+    const pic = who && LOOKS[who] ? portraitURL(who, ex) : null; d.innerHTML = `<div class="box win">${pic ? ritratto(pic) : ''}${name ? `<div class="nome win">${esc(name)}</div>` : ''}<span class="tx"></span><span class="av hide">▼</span></div>`; this.tastoRileggi(d); const nato = performance.now(); this.tastoAvanti(d, () => { if (done) conta(); }); if (gia) this.tastoSalta(d);
     const tx = d.querySelector('.tx'), av = d.querySelector('.av'); let done = false, i = 0, last = 0; const speed = [26, 50, 110, 1e6][opts.txt];
     const all = el('span'); all.style.visibility = 'hidden'; scrivi(all, text, em, 0, text.length); const shown = el('span'); tx.append(shown, all);
     let conta = () => {}, timer = 0; await new Promise(res => {
