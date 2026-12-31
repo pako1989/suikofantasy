@@ -905,3 +905,12 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Storia seria aperta a tutti: circa 3000 parole a partita, cinque momenti liberi, cinque frasi da tradurre, tre finali, nessuno scontro.
 - Prova `traduttrice`: cinque partite, traducendo fedele, dolce, duro e misto; controlla che le risposte dei comandanti vadano d'accordo con quello che si è detto.
 - Limiti: volti classici finché non arrivano quelli dell'autore; niente prova su un telefono vero.
+
+## 0.170.0: parole in battaglia, cedere il turno
+
+- Dieci capi della storia principale, 52 voci. Una parola costa poco più di mezzo turno e ha uno di tre effetti: il capo perde tempo, abbassa la guardia, o il gruppo prende forza.
+- Misurati nove capi, 60 partite per caso, con la squadra che si ha davvero in quel momento, zitti e parlando appena si può: le vittorie oscillano nei due sensi, al massimo di dieci punti su un singolo capo, e in media sono 93% e 94% a Normale, 58% e 59% a Difficile.
+- Cedere il turno: 60 casi controllati, i nemici non perdono né guadagnano tempo, stati e doni non valgono due volte, e non si può rimbalzare il turno all'infinito.
+- Chi entra dalla riserva al posto di un compagno con cui ha combattuto tanto entra prima e con 20 PS in più.
+- Nuove prove `test/parla.cjs` e `test/cedi.cjs`, con foto in verticale e in orizzontale.
+- Limiti: misure da partite automatiche. Niente prova su un telefono vero.

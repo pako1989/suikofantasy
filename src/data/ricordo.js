@@ -40,6 +40,7 @@ const primo = (o, id, sep) => Object.entries(o || {}).filter(([k]) => k.split(se
 function fatti(id, ci) {
   const L = S.legami || {}, m = S.roster[id] || S.flags.tenuti?.[id] || {}, r = [], N = k => ci.has(k) ? nome(k) : null;
   const c = primo(L.copre, id, ':'); if (c && N(c[0].split(':')[1])) r.push(`Ha preso un colpo al posto di ${N(c[0].split(':')[1])}.`);
+  if (L.parla?.[id]) r.push('Ha provato a parlare anche con chi alzava la spada.');
   const s = primo(L.salva, id, ':'); if (s && N(s[0].split(':')[1])) r.push(`Ha rimesso in piedi ${N(s[0].split(':')[1])}${s[1] > 4 ? ', tante volte' : s[1] > 1 ? ', più di una volta' : ''}.`);
   const f = Object.entries(L.fianco || {}).map(([k, n]) => [k.split('+'), n]).filter(([k, n]) => n >= 10 && k.includes(id) && N(k.find(q => q !== id))).sort((a, b) => b[1] - a[1])[0]; if (f) r.push(`Quasi sempre accanto a ${N(f[0].find(q => q !== id))}.`);
   const e = Object.entries(m.evo || {})[0]; if (e) r.push(`Per strada ha imparato «${SKILLS[`${e[0]}_${e[1]}`].name}».`);

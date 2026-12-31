@@ -18,6 +18,7 @@ export function vinto(core) {
   if (S.storia) return { intese: [] }; const L = libro(), Q = core.units.filter(u => !u.side && u.pv > 0 && S.roster[u.id]).map(u => u.id), o = [...core.uniti || []], intese = [];
   Q.forEach((a, i) => Q.slice(i + 1).forEach(b => { if (piu(L.fianco, chiave(a, b)) >= 10) o.push('fianco:' + chiave(a, b)); }));
   for (const id in L.combo) if (L.combo[id] >= ABITUDINE && !L.intese.includes(id)) { L.intese.push(id); const b = S.bond ||= {}; if ((b[id] || 0) < 3) { b[id] = (b[id] || 0) + 1; intese.push(id); } }
+  if (core.detto) { L.parla ||= {}; for (const k of core.detto) piu(L.parla, k); }
   if (core.coperto) { L.copre ||= {}; piu(L.copre, `${core.coperto.q.id}:${core.coperto.v.id}`); }
   const k = o.find(q => DOPO[q] && !L.detti.includes(q)); if (k) L.detti.push(k); return { intese, parole: k && DOPO[k] };
 }
