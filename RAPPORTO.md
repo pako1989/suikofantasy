@@ -843,3 +843,10 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Gli incontri singoli, i doni e la trama non cambiano; nessun premio nuovo.
 - `test/tracce.cjs` le gioca tutte in due varianti: non compaiono con un favore solo, si vedono una volta sola, ognuno torna al suo posto.
 - Limiti: chi ha già superato il momento in cui due persone sono alla Rocca insieme non vede quella scena. Guardate in foto solo in verticale.
+
+## 0.161.0: La versione ufficiale
+
+- Storia nuova a parte, aperta a tutti: sei scontri a coppie, ognuno giocato come lo racconta il libro e poi com'è andata, sullo stesso campo. Nessun gioco nuovo: riusa le frasi che si contraddicono e la sera raccontata in due.
+- Misure dei capi in automatico: Normale 100%, Difficile dal 50% al 78% negli scontri veri; quelli del libro sono facili apposta.
+- Prova `test/cronaca.cjs`: quattro giri con scelte diverse, tre finali, scontri veri.
+- Limiti: volti classici e apertura a pixel provvisori (i minuti gratuiti per creare immagini erano finiti). Niente prova su un telefono vero.

@@ -185,6 +185,12 @@ A('ese1', 'E se fossi rimasto?', 'triste', { strati: [
   [.3, q => { tetti(q, 14, 20, 26, '#2a2030', '#ffb060', 26); }],
   [1, q => { acqua(q, 14, '#2c3450', '#8a5a50'); q.riq(0, q.O + 2, q.W, 8, '#5a3f32').riq(0, q.O - 10, q.W, 2, '#6a4a38'); }],
 ], vivo: [] }, 'La notte in cui bruciò Ponteluce, sul ponte c\'erano un ragazzo e la sua capitana. Lui alzò la spada. È andata così.', 'Ma prima di questo mondo ce ne sono stati altri. E in uno, uno solo, la spada lui la posò per terra.', 'Questo «E se...» non cambia la tua storia. È successo, e poi la campana ha suonato.');
+A('cronaca', 'La versione ufficiale', 'villaggio', { strati: [
+  [.05, q => q.cielo([0, '#5a88b8'], [.6, '#c8d8d8'], [1, '#f4e4b8']).alone(q.cx + 46, q.O * .5, 90, '#ffe8a0', .7).disco(q.cx + 46, q.O * .5, 13, '#fff4d0').nubi(7, q.O * .1, q.O * .45, '#7a90ac', .5, .75)],
+  [.2, q => q.colli(3, 26, 34, 50, '#6f8a7c', '#8aa48c', 2)],
+  [.4, q => { q.colli(9, 12, 18, 38, '#54705c'); cose(q, [['casaA', -66, 6, 1], ['casaK', 74, 8, 1]]); }],
+  [.95, q => { q.terra('#8f8a74', '#77735f', 4); cose(q, [['statuaVu', 14, 44, 1.25]]); chi(q, [['erminiaVu', -44, 70, 'down0']], { s: 1.35 }); }],
+], vivo: [] }, 'La battaglia di Montefosco la sanno tutti: il sole in faccia al nemico, quaranta contro seicento, il Generale sul cavallo bianco.', 'Fra tre giorni sono trent\'anni, e in piazza si legge la Cronaca. Ne serve una copia nuova.', 'La copia la fa Erminia, che lavora in Archivio. Legge ogni parola come se le dovesse dei soldi.');
 A('legno', 'Spade di legno', 'villaggio', { strati: [
   [.05, q => q.cielo([0, '#7ab0d0'], [.6, '#bcdce0'], [1, '#f0e8c0'])],
   [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#7a9a50'); cose(q, [['flagVq', -40, 30, 1], ['flagLVq', 44, 30, 1]]); chi(q, [['bertaVq', 0, 54, 'down0']], { s: 1 }); }],
