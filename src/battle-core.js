@@ -2,7 +2,7 @@
 import { CHARS, SKILLS, ENEMIES, FIGHTS, COMBOS, ITEMS } from './data/chars.js';
 import { COPPIE } from './data/coppie.js';
 import { RUOLI } from './data/ruoli.js';
-import { S, stats, skillsOf, diff, salita, perleDi, bloccato, eroe } from './state.js';
+import { opera, S, stats, skillsOf, diff, salita, perleDi, bloccato, eroe } from './state.js';
 export const GW = 9, GH = 6; // la larghezza vera è quella dello scontro: `core.w`
 const ALTURA = 1.25; // danni in più per chi colpisce dall'alto verso il basso
 const K = 58; export const dist = (a, b) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
@@ -18,7 +18,7 @@ export class Core {
     if (S.schiera && this.schierabile) this.schiera(S.schiera); for (const u of this.units) this.fronte(u); if (o.back) for (const u of this.alive(1)) u.fac = [1, 0];
     for (const u of this.units) u.at = 420 / u.vel * (.6 + this.rand() * .5) + (o.back && u.side ? 26 : 0); this.bonus = [0, 0, 0, 0].concat(Array.from({ length: 8 }, () => this.rollBonus()));
   }
-  eroe(id, x, y) { const s = stats(id), m = S.roster[id]; return { id, look: id, name: CHARS[id].name, side: 0, x, y, ...s, maxPv: s.pv, maxPe: s.pe, pv: Math.max(1, m.pv), pe: m.pe, ps: Math.max(this.f.tut ? 40 : 20, m.ps || 0), lv: m.lv, magA: CHARS[id].magA, sk: skillsOf(id), ris: CHARS[id].ris, st: {}, el: null, ...perleDi(id) }; }
+  eroe(id, x, y) { const s = stats(id), m = S.roster[id]; return { id, look: id, name: CHARS[id].name, side: 0, x, y, ...s, maxPv: s.pv, maxPe: s.pe, pv: Math.max(1, m.pv), pe: m.pe, ps: Math.min(100, Math.max(this.f.tut ? 40 : 20, m.ps || 0) + (opera('locanda') ? 15 : 0)), lv: m.lv, magA: CHARS[id].magA, sk: skillsOf(id), ris: CHARS[id].ris, st: {}, el: null, ...perleDi(id) }; }
   // Da che parte guarda ognuno (`fac`: [1, 0] a destra). Chi agisce si volta verso il bersaglio, chi si sposta o si difende verso il nemico più vicino, chi è colpito alle spalle verso chi l'ha colpito (se non ha la guardia spezzata)
   centro(u) { const k = u.big ? .5 : 0; return [u.x + k, u.y + k]; }
   guarda(u, c) { const [a, b] = this.centro(u), [p, q] = this.centro(c), X = p - a, Y = q - b; if (X || Y) u.fac = Math.abs(X) >= Math.abs(Y) ? [Math.sign(X), 0] : [0, Math.sign(Y)]; }

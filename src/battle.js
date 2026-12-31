@@ -10,7 +10,7 @@ import { foto, mossa, vinto } from './legami.js';
 import { scheda, vista, segni } from './scheda.js';
 import { segnaVinto } from './vinti.js';
 import { usa } from './evolvi.js';
-import { S, opts, gainXp, give, save, saveOpts, stats, skillsOf } from './state.js';
+import { S, opera, opts, gainXp, give, save, saveOpts, stats, skillsOf } from './state.js';
 import { ui, el, auto, esc } from './ui.js';
 import { LOOKS } from './data/looks.js';
 import { portraitURL } from './art/portraits.js';
@@ -96,12 +96,12 @@ export class Battle {
     this.root.remove(); this.stage.free(); return st;
   }
   // Dopo una vittoria chi era a terra si rialza con un quarto dei PV
-  sync(vinto) { for (const u of [...this.core.units, ...(this.core.cambiato ? [this.core.cambiato.esce] : [])]) if (!u.side && !u.fermo) { const m = S.roster[u.id]; m.pv = u.pv <= 0 && vinto ? Math.ceil(u.maxPv / 4) : Math.max(1, u.pv); m.pe = u.pe; m.ps = Math.min(100, u.ps); } }
+  sync(vinto) { for (const u of [...this.core.units, ...(this.core.cambiato ? [this.core.cambiato.esce] : [])]) if (!u.side && !u.fermo) { const m = S.roster[u.id]; m.pv = u.pv <= 0 && vinto ? Math.ceil(u.maxPv / (opera('infermeria') ? 2 : 4)) : Math.max(1, u.pv); m.pe = u.pe; m.ps = Math.min(100, u.ps); } }
   async win() {
     if (this.core.meta?.k === 'applauso') S.flags.plausi = this.core.plausi;
     Audio.music('vittoria'); for (const u of this.core.alive(0)) u.v.win = 1; await this.w(700); let xp = 0, g = 0, lv = 0; const dr = {}; for (const u of this.core.units) if (u.side && (!this.core.meta || u.pv <= 0)) { const e = ENEMIES[u.kind]; xp += u.xp; g += e.gold; lv = Math.max(lv, u.lv); if (e.drop && Math.random() < e.drop[1]) dr[e.drop[0]] = (dr[e.drop[0]] || 0) + 1; }
     const me = g ? this.core.meriti() : [], premio = me.length ? Math.max(1, Math.round(g * .1 * me.length)) : 0;
-    segnaVinto(this.core.id, xp, g, lv); const ups = gainXp(xp, lv), note = battuti(this.core.units.filter(u => u.side && (!this.core.meta || u.pv <= 0)).map(u => u.kind)); S.gold += g + premio; for (const k in dr) give(k, dr[k]); const legami = vinto(this.core); if (auto.on) return; if (ups.length) Audio.sfx('level'); const cura = pianoCura();
+    segnaVinto(this.core.id, xp, g, lv); const ups = gainXp(xp, lv), note = battuti(this.core.units.filter(u => u.side && (!this.core.meta || u.pv <= 0)).map(u => u.kind)); S.gold += g + premio; if (opera('serra')) S.flags.ortoRc = (S.flags.ortoRc || 0) + 1; for (const k in dr) give(k, dr[k]); const legami = vinto(this.core); if (auto.on) return; if (ups.length) Audio.sfx('level'); const cura = pianoCura();
     await new Promise(res => { const e = el('div', '#esito', `<div class="win"><h2>Vittoria</h2><p>Esperienza <b>+${xp}</b> · Corone <b>+${g}</b></p>${premio ? `<p><small>Ben fatto: ${me.join(', ')} <b>+${premio}</b></small></p>` : ''}${Object.keys(dr).map(k => `<p>Ottenuto: ${ITEMS[k].name}${dr[k] > 1 ? ' ×' + dr[k] : ''}</p>`).join('')}${note.length ? `<p><small>Nel Bestiario: <b>${note.map(k => ENEMIES[k].name).join(', ')}</b></small></p>` : ''}${legami.intese.map(k => `<p><small>Un'intesa che cresce: <b>${COMBOS.find(c => c.id === k).name}</b> ${'★'.repeat(S.bond[k])}</small></p>`).join('')}${(legami.parole || []).map(battuta).join('')}${(this.mutate || []).map(k => `<p><small>Può cambiare: <b>${SKILLS[k].name}</b>. Scegli come, nel menu, in Tecniche</small></p>`).join('')}${ups.map(u => `<p style="color:var(--oro)">${esc(this.core.units.find(q => q.id === u.id)?.name || u.id)} sale al livello ${u.to}${u.sk.length ? '<br><small>Impara: ' + u.sk.join(', ') + '</small>' : ''}</p>`).join('')}<div class="row" style="justify-content:center;margin-top:14px;flex-wrap:wrap">${cura ? `<button class="btn cura">${cura.testo}</button>` : ''}<button class="btn pri">Continua</button></div></div>`, this.root); const go = () => { Input.onOk = this.g.okFn; e.remove(); res(); }; setTimeout(() => { e.querySelector('.pri').onclick = go; const c = e.querySelector('.cura'); if (c) c.onclick = q => { q.stopPropagation(); curaGruppo(cura); for (const u of this.core.units) if (cura.pv[u.id]) u.pv = Math.max(u.pv, cura.pv[u.id]); this.schede(); Audio.sfx('heal'); c.textContent = 'Gruppo curato'; c.disabled = true; }; e.onclick = go; Input.onOk = go; }, 450); });
     await this.g.fade(1, 260);
   }

@@ -10,6 +10,8 @@ export function newGame() {
 }
 export function addMember(id, lv) { if (S.roster[id]) return; const avg = S.party.length ? Math.round(S.party.reduce((a, k) => a + S.roster[k].lv, 0) / S.party.length) : 1; const e = S.eredita, m = S.roster[id] = { lv: Math.max(lv || avg, e?.lv[id] || 0), xp: 0, wl: Math.max(1, e?.wl[id] || 1), arm: null, acc: null, ps: 20 }; if (e?.arte?.[id]) [m.usi, m.evo] = structuredClone(e.arte[id]); const s = stats(id); m.pv = s.pv; m.pe = s.pe; if (S.party.length < 4) S.party.push(id); }
 // Il piatto scelto alla cucina della Rocca vale fino al prossimo pasto
+// Un'opera della Rocca già costruita (src/data/cantiere.js)
+export const opera = k => !S.storia && !!S.flags.opere?.includes(k);
 export const PASTI = { arrosto: { n: 'Arrosto della Lega', d: 'Attacco +10%', mod: { atk: 1.1 } }, zuppa: { n: 'Zuppa di funghi e pazienza', d: 'Magia e Resistenza +10%', mod: { mag: 1.1, res: 1.1 } }, polenta: { n: 'Polenta che non perdona', d: 'PV massimi e Difesa +10%', mod: { pv: 1.1, dif: 1.1 } } };
 export function stats(id) {
   const c = CHARS[id], m = S.roster[id], o = {}; for (const k in c.st) o[k] = Math.floor(c.st[k][0] + c.st[k][1] * (m.lv - 1));
@@ -18,7 +20,7 @@ export function stats(id) {
   for (const k of m.perle || []) for (const s in ITEMS[k]?.per || {}) o[s] = Math.round(o[s] * (1 + ITEMS[k].per[s] / 100)); o.mov = c.mov; o.rng = c.rng; return o;
 }
 // Perle legate all'arma: quante ne regge (una, poi due dal livello 3 e tre dal 5) e che cosa danno in battaglia. Vale un solo elemento, il primo
-export const fori = id => { const w = S.roster[id].wl; return w >= 5 ? 3 : w >= 3 ? 2 : 1; };
+export const fori = id => { const w = S.roster[id].wl + (opera('mola') ? 1 : 0); return w >= 5 ? 3 : w >= 3 ? 2 : 1; };
 export function perleDi(id) { const o = {}; for (const k of S.roster[id]?.perle || []) { const q = ITEMS[k]; if (!q) continue; if (q.el) o.colpoEl ??= q.el; if (q.fiato) o.fiato = (o.fiato || 0) + q.fiato; if (q.sorso) o.sorso = (o.sorso || 0) + q.sorso; } return o; }
 export function lega(id, k) { const m = S.roster[id]; m.perle ||= []; if (m.perle.length >= fori(id) || !S.items[k]) return false; m.perle.push(k); give(k, -1); aggiusta(id); return true; }
 export function slega(id, i) { const m = S.roster[id], k = m.perle?.splice(i, 1)[0]; if (k) give(k); aggiusta(id); }
@@ -28,7 +30,7 @@ export const bloccato = () => !!(S.flags.gruppoFesta && !S.flags.fuoco);
 export const skillsOf = id => { const m = S.roster[id]; const l = CHARS[id].sk.filter(([, v]) => v <= m.lv).map(([k]) => m.evo?.[k] && SKILLS[`${k}_${m.evo[k]}`] ? `${k}_${m.evo[k]}` : k); for (const s of ['arm', 'acc']) { const g = m[s] && ITEMS[m[s]].grant; if (g) l.push(g); } return l; };
 export const xpNext = lv => Math.round(26 + 17 * lv + 5.5 * lv * lv);
 export function gainXp(xp, lvFoe) {
-  const ups = []; for (const id in S.roster) { const m = S.roster[id]; const k = Math.max(.2, Math.min(1.8, 1 + (lvFoe - m.lv) * .18)) * (S.party.includes(id) ? 1 : .8); m.xp += Math.round(xp * k); const from = m.lv; while (m.xp >= xpNext(m.lv)) { const a = stats(id); m.xp -= xpNext(m.lv); m.lv++; const b = stats(id); m.pv = Math.min(b.pv, m.pv + b.pv - a.pv + 20); m.pe = Math.min(b.pe, m.pe + b.pe - a.pe + 10); } if (m.lv > from) ups.push({ id, from, to: m.lv, sk: CHARS[id].sk.filter(([, v]) => v > from && v <= m.lv).map(([k2]) => SKILLS[k2].name) }); } return ups;
+  const ups = []; for (const id in S.roster) { const m = S.roster[id]; const k = Math.max(.2, Math.min(1.8, 1 + (lvFoe - m.lv) * .18)) * (S.party.includes(id) || opera('scuola') ? 1 : .8); m.xp += Math.round(xp * k); const from = m.lv; while (m.xp >= xpNext(m.lv)) { const a = stats(id); m.xp -= xpNext(m.lv); m.lv++; const b = stats(id); m.pv = Math.min(b.pv, m.pv + b.pv - a.pv + 20); m.pe = Math.min(b.pe, m.pe + b.pe - a.pe + 10); } if (m.lv > from) ups.push({ id, from, to: m.lv, sk: CHARS[id].sk.filter(([, v]) => v > from && v <= m.lv).map(([k2]) => SKILLS[k2].name) }); } return ups;
 }
 export const give = (id, n = 1) => { S.items[id] = (S.items[id] || 0) + n; if (S.items[id] <= 0) delete S.items[id]; };
 export const healAll = () => { for (const id in S.roster) { const s = stats(id), m = S.roster[id]; m.pv = s.pv; m.pe = s.pe; } };
