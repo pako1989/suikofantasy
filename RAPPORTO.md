@@ -867,6 +867,13 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Capi misurati in automatico: Normale 100%, Difficile fra il 40% e l'85%.
 - Limiti: volti classici finché non arrivano quelli dell'autore; niente prova su un telefono vero.
 
+## 0.167.0: ti copro, chi si arrende, guarda ancora
+
+- **Ti copro**: dopo quindici scontri vinti insieme, chi è accanto a un compagno prende tre quarti del colpo che lo butterebbe a terra, e resta in piedi. Una volta per scontro, solo nella storia principale. 462 partite a Difficile: 339 vittorie senza legami e 350 con tutti i legami al massimo (dal 73,4% al 75,8%). Nuova prova `test/copro.cjs`.
+- **Chi si arrende**: un nemico comune rimasto solo, sotto metà dei PV e che sa parlare, posa l'arma. Si vede prima, fra le intenzioni, e vale come una vittoria. Mai negli scontri con un obiettivo o con un capo. Nuova prova `test/resa.cjs`.
+- **Guarda ancora**: ventuno cartelli e oggetti hanno un testo nuovo per chi ci ripassa in un capitolo successivo. Nuova prova `test/osserva.cjs`: ognuno compare al suo momento, ci si arriva e si legge una volta sola.
+- Limiti: misure da partite automatiche. Niente prova su un telefono vero.
+
 ## 0.164.0: tecniche che cambiano con l'uso, Rocca che cresce
 
 - Ventuno compagni, quarantadue tecniche, due strade ciascuna: si contano gli usi negli scontri della storia principale, poi si sceglie dal menu. La scelta si può sempre cambiare.
