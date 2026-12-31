@@ -13,8 +13,8 @@ const { chromium } = require('playwright');
       Input.on = true; Input.x = 0; Input.y = -1; for (let i = 0; i < 60 && !aperta; i++) { W.lock = 0; W.update(1 / 30); }; Input.y = 0; if (aperta !== o) err.push(`${m}: porta ${o.x},${o.y} chiusa arrivando a ${s}`);
       if (!s) { aperta = null; W.hero.y = (o.y + 1.7) * 24; W.hero.face(0, -1); W.findTarget(); W.ok(); if (aperta !== o) err.push(`${m}: porta ${o.x},${o.y} senza pulsante`); }
     }
-    // Una casella 'T' senza il bosco attorno (m.forest) non ha un disegno, e la mappa resta nera
-    const { ARENAS } = await import('/src/data/maps.js'); for (const L of [MAPS, ARENAS]) for (const [k, m] of Object.entries(L)) { let q; try { q = m.build(); } catch { continue; } if (q.rows.some(r => [...r].includes('T')) && !q.wood) err.push(`${k}: caselle T senza bosco, non si disegna`); }
+    // Una casella di un tipo che terrain.js non conosce, o 'T' senza il bosco attorno (m.forest) non ha un disegno, e la mappa resta nera
+    const { ARENAS } = await import('/src/data/maps.js'); for (const L of [MAPS, ARENAS]) for (const [k, m] of Object.entries(L)) { let q; try { q = m.build(); } catch { continue; } if (q.rows.some(r => [...r].includes('T')) && !q.wood) err.push(`${k}: caselle T senza bosco, non si disegna`); const strane = [...new Set(q.rows.join(''))].filter(c => !' #.,:^gsn~LTkmcvifrqwbRuS'.includes(c)); if (strane.length) err.push(`${k}: caselle che non si disegnano: ${strane}`); }
     return { n, err };
   });
   console.log(`${r.n} arrivi alle porte`); console.log(r.err.length ? 'PROBLEMI\n' + r.err.join('\n') : 'Tutto a posto'); await b.close(); process.exit(bad || r.err.length ? 1 : 0);

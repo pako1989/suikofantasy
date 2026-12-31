@@ -95,6 +95,8 @@ export const CAMBI = {
   carta: { ninna: 'finestra', memoria: 'soffitta', speranza: 'strada', boss: 'tempesta' },
   centralino: { ninna: 'gelo', memoria: 'soffitta', triste: 'pioggia', speranza: 'mattina', boss: 'maschera', battaglia: 'schermaglia' },
   trasloco: { ninna: 'finestra', memoria: 'soffitta', speranza: 'mattina', boss: 'furia', battaglia: 'imboscata' },
+  bandiera: { triste: 'pioggia', ninna: 'gelo', speranza: 'finestra', battaglia: 'imboscata', boss: 'tempesta', miniera: 'soffitta' },
+  oca: { memoria: 'brina', triste: 'gelo', ninna: 'lettera', speranza: 'mattina', battaglia: 'maschera', boss: 'furia' },
   giganti: { boss: 'schermaglia', memoria: 'soffitta', triste: 'pioggia', ninna: 'lettera', speranza: 'mattina', battaglia: 'morsa' },
   posa: { memoria: 'soffitta', triste: 'gelo', ninna: 'lettera', speranza: 'sera' },
   maschere: { memoria: 'finestra', triste: 'gelo', ninna: 'soffitta', speranza: 'mattina', boss: 'morsa' },

@@ -51,6 +51,8 @@ export const GUIDE = {
   debito: [['Guarda la cavalla', ['bivioDb', 'pastoraDb']], ['Guarda la capanna', ['capannaDb', 'bereDb']], ['Guarda la cucina', ['casaDb', 'egidiaDb']]],
   spai1: [['Rimetti a posto la refurtiva', () => primo([['ada', 6, 13], ['ugo', 44, 15], ['mina', 6.4, 27]].map(([k, x, y]) => [() => !S.flags.fatteCs?.[k], x, y]), 'ponteCs')], ['Torna da Brando', ['ponteCs', 'brando']], ['È quasi l\'alba', ['ponteCs', 32.5, 13]], ['Si fa sera', ['ponteCs', 14, 8]]],
   spai2: [['Porta le strisce a Gemma', ['postaQuaDl', 'gemmaDl']], ['Ne resta una', ['postaQuaDl', 'gemmaDl']], ['La grata è una porta', ['postaQuaDl', 'grataDl']], ['Porta il pane', () => !S.flags.panDl?.irmaDl ? ['daDl', 'irmaDl'] : !S.flags.panDl?.ninoDl ? ['daDl', 'ninoDl'] : ['postaDaDl', 'otmarDl']], ['Torna allo sportello', ['postaDaDl', 'grataDl']]],
+  bandiera: [['Scendi dalla botola', ['ponteQr', 'botola']], ['Accendi la lampada', ['sottoQr', 'lume']], ['Guarda il sacco aperto', ['stivaQr', 'sacco']], ['Vai alla scaletta di corda', ['ponteNQr', 'corda']]],
+  oca: [['Mettiti sulla casella uno', ['villaOc', 'uno']], ['Prendi il treno', ['stazioneOc', 'treno']], ['Siediti a tavola', ['cucinaOc', 'piatti']]],
   giganti: [['Accendi il forno', ['officinaGg', 'forno']], ['Prendi Costante', ['piazzaGg', 'fonderia']], ['Vai alla fonderia', ['piazzaSGg', 'fonderia']]],
   posa: [['Ascolta chi sta partendo', ['partenzaLPs', 'macchina']], ['Ascolta chi è nel rifugio', ['rifugioLPs', 'macchina']], ['Ascolta chi è in posa', ['posaLPs', 'macchina']]],
   nome: [['Gira per il forte', ['fortePn', 'campana']], ['Scopri chi è Isacco', ['casermaPn', 'campana']], ['Leggi i vecchi registri', ['guardiaPn', 'cancello']]],

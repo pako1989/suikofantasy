@@ -191,6 +191,24 @@ Lamberto impara a rifare i letti: la camera sette, alla fine, gli viene. E Isaur
 Ogni tanto un pallone storto fa tre ore controvento per venirla a trovare. Il tè è già pronto. Non lo lascia più raffreddare aspettando il momento giusto.`, `Isaura parte con Nilla e Zanobi: alla ditta serviva qualcuno che sapesse dove va messa la roba. La casetta resta aperta per chi passa, con un biglietto: «Fermatevi. Non dite *poi*».
 
 La vecchia pendola batteva tredici colpi, e adesso Isaura sa che ora è, la tredicesima. È adesso.`] },
+  bandiera: { c: `Non era un contagio. Era la farina: grano da semina, conciato con una polvere azzurra, e macinato lo stesso. I malati peggioravano perché mangiavano il pane bianco, e il pane bianco l'aveva ordinato Eleonora.
+
+Il primo di loro aveva soltanto il mal di mare.`, f: [`Eleonora ha gettato le cime, e ha aspettato un'ora a dire della farina, per far scendere i suoi. In quell'ora ne hanno mangiato in undici.
+
+Li ha guariti tutti, ed è rimasta fino a primavera. Una donna, ogni mattina, cambiava marciapiede. Eleonora le dava ragione, e il giorno dopo ripassava.`, `Trecento sacchi in acqua, uno alla volta, davanti a una città che aveva fame. Il vento portava via le parole: dal molo si vedeva solo il pane andare a fondo.
+
+Ci hanno fatto una canzone. Ad aprile è arrivata una busta con una piuma, un pizzico di polvere azzurra e un biglietto. Il congiuntivo, quella volta, era giusto. Quasi.`, `È andata al molo da sola, e ha mangiato davanti a tutti col cucchiaio dei malati. Poi è rimasta due notti su una sedia, a farsi guardare.
+
+Il comandante le ha fatto la guardia fino alla terza mattina. Poi ha slegato la catena: prima i malati, e nessuna farina. Per un mese, a Calaferma, zuppa di galletta.`] },
+  oca: { c: `Il Conte Quondam prestava soldi, e chi non poteva renderli pagava con un'attesa: firmava, e non aspettava più. Le attese finivano nel suo gioco dell'oca, una per casella.
+
+Alla cinquantotto Zelinda ha trovato la domenica di sua madre. L'aveva data via per pagarle gli studi. Il Conte, alla sessantatré, non aveva trovato nessuno.`, f: [`Zelinda si è ripresa solo la sua, e l'ha riportata a casa fra due piatti. Era ancora calda.
+
+«Tre anni, Zelinda.» «Lo so.» L'acqua, sul fuoco, bolliva già.`, `Il Conte ha aperto tutte le caselle, in una notte sola. In paese si sono accese le finestre, una dopo l'altra.
+
+Qualcuno ha benedetto Zelinda e qualcuno l'ha maledetta. La mattina dopo, alla fermata, c'era di nuovo la panchina.`, `Un'attesa si può finire: basta arrivare. Tibaldo ha preso il treno delle sei, Ildebrando ha ammesso di avere un po' torto.
+
+Il Conte è stato invitato a pranzo, domenica all'una. È arrivato alle undici, e ha aspettato giù. Dice che sono state le due ore più lunghe della sua vita.`] },
   giganti: { c: `I giganti di Ferralba non erano lottatori. Ansaldo, il fondatore, li aveva costruiti per tenere su la volta di roccia sotto la città, sopra un lago. Morì prima di spiegarlo, e tre furono venduti alle fiere.
 
 Costante, rimasto solo, reggeva tutto da sessant'anni. Primo, il gigante nuovo della Compagnia, era il quarto: voleva soltanto tornare a casa.`, f: [`Egle gli ha detto «Reggi», e loro reggono. La fonderia non l'ha comprata nessuno: nessuno compra una fonderia che tiene su una città.
@@ -518,6 +536,8 @@ export const INDIZI = {
   drago: [ULTIMA, ULTIMA, 'Conta come ti sei avvicinata a lui, stagione dopo stagione. Con la corda si fa prima, ma se ne ricorda.'],
   muro: [ULTIMA, ULTIMA, 'La notte, quando bussano, si può anche rispondere. Più di una volta.'],
   faro: ['Nel faro ci sono carte e oggetti che raccontano una vecchia notte. Leggi tutto prima dell\'alba.', 'Dipende dall\'ultima scelta, all\'alba.', 'Si può arrivare all\'alba anche senza aver capito tutto.'],
+  bandiera: ['Dipende da che cosa decide Eleonora all\'alba, davanti al molo.', 'Dipende da che cosa decide Eleonora all\'alba, davanti al molo.', 'La terza strada c\'è solo per chi, l\'ultima sera, ha guardato bene tutto quello che c\'è sul ponte.'],
+  oca: ['Dipende da che cosa decide Zelinda nell\'ultima casella.', 'Dipende da che cosa decide Zelinda nell\'ultima casella.', 'La terza risposta c\'è solo per chi, strada facendo, ha parlato con tutti quelli che aspettavano.'],
   giganti: ['Dipende da che cosa dice Egle alla fine.', 'Dipende da che cosa dice Egle alla fine.', 'La terza risposta c\'è solo per chi ha letto bene: un registro, una scritta e un\'asta.'],
   posa: ['Dipende da che cosa si risponde l\'ultima mattina.', 'Dipende da che cosa si risponde l\'ultima mattina.', 'La terza risposta c\'è solo per chi ha guardato bene la casa di Adalgisa: la finestra e lo scalino.'],
   maschere: ['Dipende da che cosa si decide sotto il lampadario.', 'Dipende da che cosa si decide sotto il lampadario.', 'La terza strada si apre solo a chi ha sentito tutte e tre le risposte: ognuno le dice a una faccia sola.'],

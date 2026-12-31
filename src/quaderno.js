@@ -24,6 +24,8 @@ import { attoPn, vistoPn, COSE64 } from './data/story64.js';
 import { attoCn, vistoCn, prove as proveCn, COSE65, PROVE65, NOMEF, faccia as facciaCn } from './data/story65.js';
 import { attoPs, vistoPs, COSE66, REGISTRI } from './data/story66.js';
 import { attoGg, vistoGg, COSE67 } from './data/story67.js';
+import { attoOc, vistoOc, COSE68 } from './data/story68.js';
+import { attoQr, vistoQr, riga, COSE69 } from './data/story69.js';
 import { COSE56, SERE56, visto as vistoPa, luci as luciPa, GIA as GIA56 } from './data/story56.js';
 import { COSE55, CLIENTI, visto as vistoUf, luci as luciUf } from './data/story55.js';
 import { CASE52, ORDINE52, SCRICCHIOLII, messi, fatta } from './data/story52.js';
@@ -168,6 +170,14 @@ const PAGINE = {
   spai1(carta) {
     const visti = S.flags.vistiCs || {}, chiaro = t => t.split('\n')[0].replace(/^\| /, '').replace(/\*/g, '');
     for (const k of ORDINE52) { const q = CASE52[k], m = messi(k), V = Object.keys(visti[k] || {}), n = S.flags.rumoriCs?.[k] || 0; carta(`Da ${q.nome}${fatta(k) ? ': fatto' : ''}`, `<p>${Object.entries(q.cose).map(([c, o]) => `<b>${esc(o.n[0].toUpperCase() + o.n.slice(1))}</b>: ${m[c] ? 'posa qui: ' + esc(q.posti[m[c]].l) : 'ancora in tasca'}.`).join('<br>')}</p>${V.length ? V.map(p => `<p><b>${esc(q.posti[p].l[0].toUpperCase() + q.posti[p].l.slice(1))}</b><br>${esc(chiaro(q.posti[p].t))}</p>`).join('') : ''}${n ? `<p><i>Scricchiolii: ${n} su ${SCRICCHIOLII}.</i></p>` : ''}`); }
+  },
+  bandiera(carta) {
+    ['La prima notte', 'La seconda notte', 'La terza notte'].forEach((t, i) => { const N = S.flags.nottiQr?.[i]; if (N) carta(t, Object.keys(N.a).map(id => `<p>${esc(riga(i, id))}</p>`).join('')); });
+    ['Sul ponte, il primo giorno', 'Sotto coperta', 'Nella stiva', 'Sul ponte, l\'ultima sera'].forEach((t, i) => { const L = i <= attoQr() ? Object.entries(COSE69[i]).filter(([k]) => vistoQr(k)) : []; if (L.length) carta(t, L.map(([, c]) => `<p>${esc(c[0])}</p>`).join('')); });
+  },
+  oca(carta) {
+    ['Villa Quondam', 'Casella 6', 'Casella 19', 'Casella 31', 'Casella 42', 'Casella 58'].forEach((t, i) => { const L = i <= attoOc() ? Object.entries(COSE68[i]).filter(([k]) => vistoOc(k)) : []; if (L.length) carta(t, L.map(([, c]) => `<p>${esc(c[0])}</p>`).join('')); });
+    carta('Il regolamento, in breve', '<p>I dadi sono già tirati: si sceglie in che ordine spenderli. Bisogna fermarsi esattamente sulla casella d\'arrivo.</p><p>Su un\'oca si rifà lo stesso numero. Il ponte porta avanti, la buca indietro. Sulla sedia si resta fermi un giro, e si perde il dado più basso.</p>');
   },
   giganti(carta) {
     ['La fonderia', 'In piazza', 'Sotto la fonderia'].forEach((t, i) => { const L = i <= attoGg() ? Object.entries(COSE67[i]).filter(([k]) => vistoGg(k)) : []; if (L.length) carta(t, L.map(([, c]) => `<p>${esc(c[0])}</p>`).join('')); });

@@ -948,3 +948,10 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Provata la storia intera tre volte con scelte diverse, e riaperti 128 salvataggi: nessuno resta bloccato.
 - Non diviso il finale del capitolo 1 (circa nove minuti, con quattro scontri e una battaglia): lì una pausa toglierebbe tensione.
 - Limiti: niente prova su un telefono vero.
+
+## 0.175.0: «Il Gioco dell'Oca del Conte» e «Bandiera gialla»
+
+- Storia surreale, circa 3500 parole a partita: sei luoghi, quattro tabelloni, tre scontri, tre finali. Prova `oca`: tre partite dall'inizio alla fine, scontri veri, una sola soluzione per tabellone, schermata giocata coi tasti.
+- Misurati quaranta scontri per difficoltà: Normale 100%, Difficile 63-100%.
+- Limiti: volti classici finché non arrivano quelli dell'autore; niente prova su un telefono vero.
+- «Bandiera gialla»: circa 3400 parole a partita, tre notti, tre scontri, tre finali. La prova `bandiera` gioca quattro partite con cure diverse e controlla tutti i 386 modi in cui possono finire le tre notti: si può sempre andare avanti, con le cure giuste si salvano tutti, e chi non c'è più non parla. Misure: Normale 98-100%, Difficile 55-100%.
