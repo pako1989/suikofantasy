@@ -52,6 +52,13 @@ export class Battle {
     // Si guarda a metà tra chi agisce e il bersaglio; se sono troppo lontani, conta di più il bersaglio
     const b = v ? v.x + (v.big ? 1 : .5) : a, meta = vis / 2 - .9, c = clamp((a + b) / 2, b - meta, b + meta), lim = q => clamp(q, m - largo, m + largo); return (OX + lim(lim(c) + (this.pan || 0))) * T;
   }
+  // Chi resta fuori dallo schermo: ai bordi, quanti sono da quella parte (rosso i nemici, azzurro i compagni). Toccando, la visuale va lì
+  fuori() {
+    const r = this.g.r, F = [[[], []], [[], []]]; if (this.scorre) for (const u of this.core.units) if (u.pv > 0 && !u.v.in) { const x = r.toScreen(u.v.x, u.v.y, 14)[0]; if (x < 6) F[0][u.side].push(u); else if (x > innerWidth - 6) F[1][u.side].push(u); }
+    this.dF ||= [0, 1].map(i => { const b = el('button', 'fuori ' + (i ? 'ds' : 'sn') + ' hide', '', this.root); b.onclick = () => this.versoFuori(i); return b; });
+    F.forEach(([noi, loro], i) => { const b = this.dF[i], k = noi.length + '|' + loro.length; if (b.k === k) return; b.k = k; b.L = [...loro, ...noi]; b.classList.toggle('hide', !b.L.length); b.innerHTML = (loro.length ? `<b>${loro.length}</b>` : '') + (noi.length ? `<i>${noi.length}</i>` : ''); const n = (q, a, c) => q ? `${q} ${q > 1 ? c : a}` : ''; b.setAttribute('aria-label', `A ${i ? 'destra' : 'sinistra'}: ${[n(loro.length, 'nemico', 'nemici'), n(noi.length, 'compagno', 'compagni')].filter(Boolean).join(' e ')}`); });
+  }
+  versoFuori(i) { if (!this.onTap) return; const c = this.centro() / T, L = this.dF[i].L.map(u => u.v.x / T).sort((a, b) => Math.abs(a - c) - Math.abs(b - c)); if (!L.length) return; const p = this.pan || 0; this.pan = p + L[0] - c; this.pan = p + this.centro() / T - c; Audio.sfx('ok'); }
   // La camera scorre con la visuale vicina, e sempre sui campi più larghi del solito
   get scorre() { return this.vicina !== 1 || this.core.w > 9; }
   trascina(dx) { if (!this.scorre || !this.onTap) return; const p = dx / (this.g.r.toScreen(T, this.cam.y)[0] - this.g.r.toScreen(0, this.cam.y)[0]), c = this.centro(); this.pan = (this.pan || 0) - p; if (this.centro() === c) this.pan += p; }
@@ -245,6 +252,6 @@ export class Battle {
     const grandi = this.core.units.filter(u => u.big && u.pv > 0).map(u => { const v = u.v, a = v.a, copre = this.core.units.some(q => q !== u && !q.big && q.pv > 0 && !q.v.in && Math.abs(q.v.x - v.x) < 42 && v.y - q.v.y > 1 && v.y - q.v.y < 80); v.velo = (v.velo ?? 1) + ((copre ? .7 : 1) - (v.velo ?? 1)) * .12; v.a = a * v.velo; return [v, a]; });
     const dark = this.stage.env.amb[0] < .34; if (dark) { r.light((OX + 2.5) * T, (OY + 2) * T, 170, [1, .85, .65], .7 * this.dim, 60); r.light((OX + 6.5) * T, (OY + 2) * T, 170, [.7, .8, 1], .65 * this.dim, 60); }
     this.stage.draw([...this.ents, ...this.ghosts.filter(q => q.t >= 0).map(q => ({ ...q, a: .55 * (1 - q.t / q.d), em: .7 }))], t, null); for (const [v, a] of grandi) v.a = a; for (const u of this.core.units) { const v = u.v; v.x -= (v.kick || 0) * (u.side ? 1 : -1); if (u.pv > 0 && u.casting) { const c = ELEMC[u.casting.sk.el] || [.8, .8, 1]; for (let i = 0; i < 8; i++) { const a = t * 3 + i * .785; r.fx(v.x + Math.cos(a) * 16, v.y - 3 + Math.sin(a) * 7, 4.5, c, .8); } r.light(v.x, v.y - 14, 70, c, 1); } r.base(v.y); if (u.pv > 0 && u.st.scudo) r.fx(v.x, v.y - 16, 26, [.3, .6, 1], .18); if (u.pv > 0 && u.st.furia) for (let i = 0; i < 3; i++) r.fx(v.x + (i - 1) * 7, v.y - ((t * 26 + i * 11) % 32), 4, [1, .5, .2], .6); if (u.pv > 0 && u.st.dot) r.fx(v.x + Math.sin(t * 3) * 7, v.y - 30 - (t * 12 % 9), 3.5, [.6, .9, .3], .7); r.base(null); }
-    this.fx.draw(); r.end(); for (const u of this.core.units) { const e = u.v?.ins; if (!e || u.pv <= 0) continue; const a = r.toScreen(u.v.x, u.v.y, u.big ? 62 : 37), b = r.toScreen(u.v.x, u.v.y, -2); e.style.transform = `translate(${a[0].toFixed(1)}px,${a[1].toFixed(1)}px)`; e.lastChild.style.top = (b[1] - a[1]).toFixed(1) + 'px'; }
+    this.fx.draw(); r.end(); this.fuori(); for (const u of this.core.units) { const e = u.v?.ins; if (!e || u.pv <= 0) continue; const a = r.toScreen(u.v.x, u.v.y, u.big ? 62 : 37), b = r.toScreen(u.v.x, u.v.y, -2); e.style.transform = `translate(${a[0].toFixed(1)}px,${a[1].toFixed(1)}px)`; e.lastChild.style.top = (b[1] - a[1]).toFixed(1) + 'px'; }
   }
 }
