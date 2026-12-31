@@ -867,6 +867,13 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Capi misurati in automatico: Normale 100%, Difficile fra il 40% e l'85%.
 - Limiti: volti classici finché non arrivano quelli dell'autore; niente prova su un telefono vero.
 
+## 0.169.0: il viaggio raccontato, la Gazzetta, chi viene scavalcato
+
+- **Il viaggio**: arrivando a un finale della storia principale si scrive com'è andata quella partita, compagno per compagno (scelte, scontri fianco a fianco, soccorsi, tecniche cambiate). Resta sul dispositivo, uno per finale. Non dice niente sul futuro di nessuno, così non contraddice i seguiti. Nuova prova `test/ricordo.cjs`.
+- **La Gazzetta di Altariva**: quattro numeri alla bacheca, con pezzi che cambiano secondo sei scelte. Nuova prova `test/gazzetta.cjs`.
+- **Chi viene scavalcato**: il riquadro del bersaglio dice chi agirà prima di lui dopo un colpo che ritarda. Nuova prova `test/ritardo.cjs`: 122 tecniche, 2196 colpi, detto e successo coincidono.
+- Limiti: chi ha già finito la storia non ha un viaggio da rileggere finché non arriva di nuovo a un finale.
+
 ## 0.167.0: ti copro, chi si arrende, guarda ancora
 
 - **Ti copro**: dopo quindici scontri vinti insieme, chi è accanto a un compagno prende tre quarti del colpo che lo butterebbe a terra, e resta in piedi. Una volta per scontro, solo nella storia principale. 462 partite a Difficile: 339 vittorie senza legami e 350 con tutti i legami al massimo (dal 73,4% al 75,8%). Nuova prova `test/copro.cjs`.
