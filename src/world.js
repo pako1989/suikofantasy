@@ -25,6 +25,7 @@ import { primiPassi, spiega } from './passi.js';
 import { folla } from './folla.js';
 import { respira } from './tappe.js';
 import { fissa } from './letto.js';
+import { incontra } from './chi.js';
 import { preparaDiario, novita, tutte, mondo } from './data/diario.js';
 export const LOOK_OF = { latta: 'latta' };
 const px = v => v * T + T / 2, py = v => v * T + 20;
@@ -194,7 +195,7 @@ export class World {
   api() {
     const W = this, E = id => W.get(id); const nm = w => STORY.names[w] || CHARS[w]?.name || w; const fast = () => auto.on || !!ui.salta;
     const C = {
-      W, S, fast, scene() { ui.bars(true); }, say: (who, text, ex = 'n', o = {}) => { if (!auto.on) ui.sonda(text); W.doppioni(); const e = W.visto(E(who) || W.chiama(who)); if (e && !e.pose && !fast()) e.talkT = 1; if (e) W.stage.voce = e; if (e?.fol && !e.dop && !fast()) W.affianca(e); if (!fast()) W.scopri(e); return ui.say(o.look || (LOOKS[who] ? who : null), o.name || nm(who), ex, text, o.right ?? ![eroe(), W.hero?.look].includes(who)); }, narr: t => ui.say(null, null, 'n', t), choose: (q, l) => { ui.endSay(); return ui.choose(q, l); }, end: () => ui.endSay(),
+      W, S, fast, scene() { ui.bars(true); }, say: (who, text, ex = 'n', o = {}) => { if (!auto.on) ui.sonda(text); W.doppioni(); const e = W.visto(E(who) || W.chiama(who)); if (e && !e.pose && !fast()) e.talkT = 1; if (e) W.stage.voce = e; if (e?.fol && !e.dop && !fast()) W.affianca(e); if (!fast()) W.scopri(e); const n = o.name || nm(who); incontra(who, n); return ui.say(o.look || (LOOKS[who] ? who : null), n, ex, text, o.right ?? ![eroe(), W.hero?.look].includes(who)); }, narr: t => ui.say(null, null, 'n', t), choose: (q, l) => { ui.endSay(); return ui.choose(q, l); }, end: () => ui.endSay(),
       wait: ms => fast() ? null : wait(ms), walk: (id, x, y, spd) => { const e = W.muovi(E(id)); if (!e) return; if (auto.on) { e.x = px(x); e.y = py(y); return; } if (e.fol) { e.a = 1; e.mano = 1; } if (fast()) { e.path = null; e.x = px(x); e.y = py(y); return; } e.wspd = spd; e.path = [[px(x), py(y)]]; return new Promise(r => { e.done = r; setTimeout(r, 6000); }); }, face: (id, d) => W.visto(E(id))?.setDir(d), pose: (id, p) => { const e = W.visto(E(id)); if (e) { e.pose = p; if (!p) e.anim(0); } }, flip: (id, v) => { const e = E(id); if (e) e.flip = v; }, emote: async (id, s) => { const e = W.visto(E(id)); if (!e || fast()) return; Audio.sfx('ok'); W.emote(e, s); await wait(650); },
       arco: (id, x, y, h = 0, ms = 300, z = 0) => { const e = W.muovi(W.visto(E(id))); if (!e) return; if (fast()) { e.x = px(x); e.y = py(y); e.z = z; return; } e.path = null; e.mano = 1; return new Promise(r => { e.arco = { x0: e.x, y0: e.y, z0: e.z || 0, x1: px(x), y1: py(y), z1: z, h, t: 0, d: ms / 1000, r }; }); },
       // Due persone ballano il valzer attorno a un punto mentre il dialogo va avanti; C.fermi le lascia dove sono, una di fronte all'altra

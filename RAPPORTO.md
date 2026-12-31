@@ -813,3 +813,11 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Un indizio vago per ogni finale mancante.
 - Prova nuova `finali`; aggiornata `schermate`.
 - Limiti: le battute dell'ultima scena si conservano solo da questa versione. Niente prova su un telefono vero.
+
+## 0.157.0: «Chi è chi» nelle altre storie
+
+- Una pagina con le persone già incontrate nella storia che si sta giocando: volto, nome, chi sono e legami. Si apre dal Quaderno e, durante i dialoghi, da «Rileggi».
+- Ognuno compare quando dice la prima battuta, col nome che ha mostrato lui. Un legame compare solo quando si sono incontrate tutte e due le persone.
+- Vale per tutte e cinquanta le storie. Le partite già cominciate restano valide: l'elenco parte dal gruppo e si riempie da lì.
+- Nuova prova `test/chi.cjs`: ogni persona che parla ha la sua riga, e nessuna riga nomina chi non si è ancora incontrato. `test/schermate.cjs` guarda la pagina piena di ogni storia.
+- Limiti: le righe sono scritte a mano leggendo i testi; niente prova su un telefono vero.
