@@ -472,3 +472,5 @@ input[type=range]{width:100%;accent-color:var(--oro);height:32px;touch-action:no
 /* La bestia che cerca (caccia.js): che cosa sa, e il pulsante per correre */
 #caccia{position:absolute;top:calc(118px + var(--st));left:50%;translate:-50% 0;padding:5px 16px 6px;border-radius:9px;z-index:11;pointer-events:none!important;font:400 15px var(--serif);color:#cfe0f0;white-space:nowrap}#caccia[data-k=sente],#caccia[data-k=cerca]{color:var(--oro)}#caccia[data-k=vede]{color:#fff;background:#8a2f36;border-color:#ffb0a8;font-weight:700}#caccia[data-k=nasc]{color:#a8e0b0}
 #corri{position:absolute;right:calc(106px + var(--sr));bottom:calc(34px + var(--sb));min-width:64px;height:48px;border-radius:24px;font-weight:600;font-size:14px}#corri.su{color:#fff;background:#8a4a2f;border-color:#ffc890}@media (orientation:landscape) and (max-height:560px){#caccia{top:calc(14px + var(--st));left:60%}}
+/* Il tema di un compagno, nella sua scheda del Diario */
+.scheda .btn.tema{display:block;clear:both;min-height:44px;margin:4px 0 0}

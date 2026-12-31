@@ -962,3 +962,11 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - La ricerca sulla mappa è giocata davvero dalla prova, in tutte e tre le notti: con prudenza si arriva sempre (20-50 secondi), dritti senza badarci si viene presi quasi sempre, di corsa pure. Chi resta fermo quando è visto non viene preso.
 - Misurati quaranta scontri per difficoltà: Normale 93-100%, Difficile 40-100%.
 - Limiti: volti classici finché non arrivano quelli dell'autore; la ricerca non è stata provata con le dita su un telefono vero.
+
+## 0.177.0: a ognuno la sua musica
+
+- Misurati prima attese negli scontri (circa un secondo e mezzo a mossa, mezzo a velocità tripla), corone guadagnate e spese, parole di fila in ventiquattro storie a parte: niente da correggere.
+- Trovato invece che le 149 conversazioni al falò della storia principale tenevano tutte la musica del posto. Ora venti temi, uno per compagno, otto battute ciascuno (5 MB in tutto). Valgono anche al falò delle altre storie, per le stesse persone.
+- Nuova prova `test/temi.cjs`. `test/musica.cjs` controlla che melodia, accordi e durata dei file tornino.
+- Limiti: la musica è controllata sugli spartiti e sui file, non a orecchio.
+- Corretto: a volte un nemico che aveva annunciato la resa riprendeva a combattere, se la casella del turno lo curava un po'. L'aveva trovato `test/scontri.cjs`; dopo la correzione sei giri di fila senza errori.

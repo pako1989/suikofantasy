@@ -13,6 +13,7 @@ import { Audio } from './audio.js';
 import { passo } from './suoni.js';
 import { STORY, D } from './data/story.js';
 import { alFalo, chatsNow } from './data/chats.js';
+import { scegliTema } from './data/temi.js';
 import { aperti, nuovi, rivivi, titolo, daSentire, racconti, fatta } from './occhi.js';
 import { voci } from './voci.js';
 import { racconta } from './quadri.js';
@@ -183,7 +184,7 @@ export class World {
       if (R.length && n === L.length) { const i = await ui.choose('Un momento che conosci, visto da chi era lì accanto.', [...R.map(o => titolo(o) + ((S.occhi || []).includes(o.id) ? ' ✓' : '')), 'Indietro']); if (R[i]) return rivivi(C, R[i].id); continue; }
       if (Q.length && n === L.length + (R.length ? 1 : 0)) { const i = await ui.choose('Qualcuno ha una storia. Non è detto che sia vera.', [...Q.map(o => titolo(o) + (fatta(o) ? ' ✓' : '')), 'Indietro']); if (Q[i]) return rivivi(C, Q[i].id); continue; }
       const c = L[n]; if (!c) return;
-      C.scene(); await C.fade(1, 300); const alzati = this.siediti(c.who); await C.fade(0, 450); await D(C, c.txt); await C.fade(1, 260); alzati(); await C.fade(0, 300); S.chat[c.id] = 1; ui.endSay(); ui.bars(false); const k = COMBOS.find(q => q.id === c.bond); if (k) { const b = S.bond ||= {}; b[k.id] = Math.min(3, (b[k.id] || 0) + 1); Audio.sfx('join'); ui.toast(`Legame più forte: <b>${k.name}</b> ora colpisce di più`); } save('auto'); }
+      const prima = Audio.current, tema = scegliTema(c.who); C.scene(); await C.fade(1, 300); if (tema) Audio.music(tema); const alzati = this.siediti(c.who); await C.fade(0, 450); await D(C, c.txt); await C.fade(1, 260); if (tema) Audio.music(prima); alzati(); await C.fade(0, 300); S.chat[c.id] = 1; ui.endSay(); ui.bars(false); const k = COMBOS.find(q => q.id === c.bond); if (k) { const b = S.bond ||= {}; b[k.id] = Math.min(3, (b[k.id] || 0) + 1); Audio.sfx('join'); ui.toast(`Legame più forte: <b>${k.name}</b> ora colpisce di più`); } save('auto'); }
   }
   emote(e, s, ms = 1100) { const d = el('div', 'emo win', s, ui.root), o = { e, d }; this.emos.push(o); setTimeout(() => { d.remove(); this.emos.splice(this.emos.indexOf(o), 1); }, ms); }
   // Scatti e salti: si va dritti al punto in un tempo dato, con un'altezza a parabola e, volendo, una quota di partenza e una di arrivo

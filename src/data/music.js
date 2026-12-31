@@ -1,6 +1,7 @@
 // Colonna sonora originale. ch = un accordo per battuta, mel = melodia (nota:durata in ottavi), - = pausa.
 // m = sedicesimi per battuta (12 per un valzer, 16 se manca)
 // stile: basso, arpeggio, tappeto, batteria
+import { TEMI } from './temi.js';
 export const TRACKS = {
   titolo: { bpm: 76, ch: 'Am F C G Am F Dm E F G Em Am F G A A', bass: 'lungo', arp: 'arpa', pad: 1, dr: '', lead: 'archi', bell: 8, mel: 'E5:4 D5:1 C5:3 | A4:6 C5:2 | G5:4 E5:4 | D5:6 B4:2 | E5:4 F5:1 E5:3 | C5:6 A4:2 | D5:3 C5:1 B4:2 A4:2 | B4:8 | A5:4 G5:2 F5:2 | G5:4 D5:4 | E5:3 G5:1 B5:4 | A5:8 | C6:3 B5:1 A5:2 G5:2 | B5:3 A5:1 G5:2 D5:2 | E5:8 | C#5:4 E5:4' },
   // La sigla del filmato d'apertura (src/filmato.js, che segue le sue battute). parti: [dalla battuta, che cosa cambia]
@@ -70,6 +71,7 @@ export const TRACKS = {
   schermaglia: { bpm: 146, ch: 'Dm C Bb C Dm F Gm A Bb F C Dm Gm Bb A A', bass: 'corsa', arp: 'arpa', pad: 1, dr: 'rock', lead: 'lead', mel: 'A4:2 D5:3 E5:1 F5:2 | G5:2 E5:2 C5:4 | D5:2 F5:2 Bb5:3 A5:1 | G5:6 E5:2 | F5:2 D5:2 A5:3 G5:1 | F5:2 C5:2 A5:4 | Bb5:2 G5:2 D5:2 G5:2 | E5:4 C#5:4 | D5:3 F5:1 Bb5:4 | A5:3 F5:1 C5:4 | E5:2 G5:2 C6:3 Bb5:1 | A5:2 F5:2 D5:4 | G5:2 Bb5:2 D6:3 C6:1 | Bb5:2 F5:2 D5:4 | C#5:2 E5:2 A5:4 | E5:2 G5:2 C#5:4' },
   imboscata: { bpm: 134, ch: 'Bm G A Bm D A G F# Bm D G A Em G F# F#', bass: 'salti', arp: 'pizz', pad: 1, dr: 'folk', lead: 'archi', parti: [[8, { dr: 'rock' }]], mel: 'B4:2 D5:2 F#5:3 E5:1 | D5:2 B4:2 G5:4 | E5:2 C#5:2 A5:3 G5:1 | F#5:4 D5:4 | F#5:2 A5:2 D6:3 C#6:1 | C#6:2 A5:2 E5:4 | D5:2 G5:2 B5:3 A5:1 | A#5:4 F#5:4 | B5:3 A5:1 F#5:2 D5:2 | A5:3 F#5:1 D5:4 | G5:2 B5:2 D6:2 B5:2 | C#6:3 A5:1 E5:4 | G5:2 E5:2 B4:4 | D5:2 B4:2 G5:4 | F#5:2 A#5:2 C#6:4 | A#5:2 F#5:2 C#5:4' },
 };
+for (const [id, t] of Object.entries(TEMI)) TRACKS['t_' + id] = t;
 // Nelle storie a parte un brano di tutti può diventare uno più suo: { storia: { quello scritto nelle scene: quello che si sente } }. Nella storia principale e nei seguiti la ninna nanna è un tema, e resta.
 export const CAMBI = {
   zaira: { ninna: 'finestra', speranza: 'mattina', boss: 'maschera', battaglia: 'schermaglia' },
