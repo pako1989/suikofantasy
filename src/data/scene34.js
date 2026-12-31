@@ -50,23 +50,25 @@ const scena = (run, dopo) => async C => {
   if (dopo) { await C.fade(1, 450); C.goto(...dopo); } C.save(); C.end(); if (dopo) await C.fade(0, 500);
 };
 const SPIAGGIA = [P, 19, 13.6, 'up'], FONTE = [O, 15, 13.6, 'left'], PAESE = [V, 19.6, 17.4, 'down'];
-const giornoUno = scena(R.primoGiorno, FONTE), curva = scena(R.controlla, null), giornoDue = scena(async C => { healAll(); await R.secondoGiorno(C); healAll(); }, PAESE), sera = scena(R.gabbiano, PAESE), giornoTre = scena(async C => { healAll(); await R.terzoGiorno(C); }, null);
+const W4 = 'vettaCb', giornoUno = scena(R.primoGiorno, FONTE), curva = scena(R.controlla, null), giornoDue = scena(async C => { healAll(); await R.secondoGiorno(C); healAll(); }, PAESE), sera = scena(R.gabbiano, PAESE), giornoTre = scena(async C => { healAll(); await R.terzoGiorno(C); healAll(); }, [W4, 14.4, 11.8, 'right']);
 const chiedi = (domanda, si, run) => async C => await C.choose(domanda, [si, 'Non ancora']) === 0 && run(C);
 const tavolo = C => giorno() === 1 ? chiedi('Il foglio è bianco. Cominciare la strada?', 'Sì, si disegna', giornoUno)(C) : giorno() === 2 ? F('curvaCb') ? chiedi('Disegnare la strada per la valle?', 'Sì, si parte', giornoDue)(C) : curva(C) : F('notteCb') ? chiedi('Disegnare la strada per la cima?', 'Sì, tutti insieme', giornoTre)(C) : D(C, `| Un tavolo fatto con un boccaporto. Nuccio ci ha lasciato i carboncini, in ordine di quanto sono corti.`);
 
 // ---------------------------------------------------------------- Mappe: persone, cose e inneschi
 const una = { npcs: STORY.npcs, dress: STORY.dress, music: STORY.music, env: STORY.env, noFoes: STORY.noFoes, exit: STORY.exit };
 const GENTE = N => m => {
+  if (m === W4) { N('oriaCb', 21, 10.4, 'left', VOCI34.oria); N('falkCb', 23, 13, 'left', VOCI34.falk); N('ubaldoCb', 9.4, 13.4, 'right', VOCI34.ubaldo); N('nuccioCb', 18.4, 14, 'up', VOCI34.nuccio); N('sestiliaCb', 11.4, 9.4, 'down', VOCI34.sestilia); }
   if (m === V) { N('ubaldoCb', 14, 15.6, 'right', VOCI34.ubaldo); N('oriaCb', 26.6, 19, 'left', VOCI34.oria); N('nuccioCb', 23, 14, 'down', VOCI34.nuccio); N('sestiliaCb', 31, 14.4, 'down', VOCI34.sestilia); }
 };
 const NOTE = {
+  [W4]: { tavolo: C => chiedi('Manca solo l\'ultimo pezzo di costa. Finire la carta?', 'Sì, chiudere il cerchio', scena(R.finali))(C) },
   [P]: { tavolo, barca: `| La barca del commodoro. Sul fondo ci sono una coperta da bambina, piegata, e un biglietto da visita: «Falk e Figlia, Navigazione». La seconda parte è stata cancellata, e poi riscritta.` },
   [O]: { tavolo },
   [V]: { tavolo, timone: `| Il timone della Costanza fa da porta. Per entrare bisogna girare a sinistra di un quarto. A destra, si suona il campanello.`, polena: `| La polena non ha più il naso. Al collo le hanno messo una sciarpa. Le galline le vogliono bene.`, ottavio: C => F('notteCb') ? D(C, `| Il trespolo è vuoto. C'è rimasta una piuma, e una testa d'acciuga.`) : chiedi('Ottavio aspetta la copia della sera. Salire sul tetto?', 'Sì, è ora', sera)(C) },
 };
 const COME = { tavolo: 'Usa', ottavio: 'Sali' };
 STORY.npcs = m => { if (!qui()) return una.npcs(m); const L = []; if (!muto) GENTE((look, x, y, dir, talk, o = {}) => L.push({ look, x, y, dir, talk: C => D(C, talk()), ...o }))(m); return L; };
-STORY.music = m => qui() ? null : una.music?.(m); STORY.env = m => qui() ? m === V && F('notteCb') ? 'mattina' : null : una.env?.(m); STORY.noFoes = m => qui() ? muto : una.noFoes(m); STORY.exit = (m, to) => qui() ? null : una.exit?.(m, to);
+STORY.music = m => qui() ? null : una.music?.(m); STORY.env = m => qui() ? m === W4 && F('cimaCb') ? 'giorno' : m === V && F('notteCb') ? 'mattina' : null : una.env?.(m); STORY.noFoes = m => qui() ? muto : una.noFoes(m); STORY.exit = (m, to) => qui() ? null : una.exit?.(m, to);
 STORY.dress = (m, W) => {
   if (!qui()) return una.dress(m, W);
   if (!muto) for (const [id, t] of Object.entries(NOTE[m] || {})) { const p = W.stage.prop(id); if (p) p.act = { l: COME[id] || 'Guarda', run: typeof t === 'string' ? C => D(C, t) : t }; }

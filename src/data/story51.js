@@ -218,9 +218,16 @@ async function secondaSera(C) {
     ilariaEs n| Se il commissario leggesse questo, ci arriverebbe in due ore.
     arenEs t| Lo so.
     ilariaEs n| Per fortuna ha una brutta vista. O ce l'avrà.`);
-  await C.fade(1, 900); await palco(C, 'notte'); C.music('memoria'); await C.fade(0, 1200);
-  await D(C, `| Notte. Il comando è vuoto. Aren cerca il sale.
-    | Non è nella credenza, non è nella cassa. Resta il cassetto della capitana, quello dei rapporti. Non è chiuso a chiave.`);
+  S.flags.notteEs = 1;
+}
+// Nel mezzo, chi gioca cerca il sale da solo, al buio
+export const NOTTE51 = {
+  credenza: `| Farina, candele, un barattolo di miele con scritto «*Dario no*». Il sale non c'è.`,
+  cassaEs: `| Coperte piegate in quattro, tutte uguali. Il sale non c'è.`,
+};
+export async function cassetto(C) {
+  await palco(C, 'notte'); C.music('memoria'); await C.fade(0, 800);
+  await D(C, `| Resta il cassetto della capitana, quello dei rapporti. Non è chiuso a chiave.`);
   const a = await C.choose('Il cassetto della capitana.', ['Aprirlo', 'Lasciarlo chiuso']); S.flags.quadEs = +(a === 0);
   if (a === 0) await D(C, `@sfx door
     | Dentro c'è un quadernetto con la costa rotta. Non sono rapporti. Sono righe numerate.
@@ -380,4 +387,5 @@ async function finale(C, s) {
 }
 export const sere = [primaSera, secondaSera, terzo];
 export const OBIETTIVI51 = ['Guardati intorno a Ponteluce, senti Dario, poi torna al forte', 'Segui la pista nel bosco, senti Dario, poi torna al forte', 'Guarda la cascata prima che arrivi il commissario'];
+export const SALE51 = 'È notte: cerca il sale nel comando';
 export const CHIEDE51 = ['Tornare al forte?', 'Tornare al forte?', 'Posare il sacco di sale e aspettare?'];

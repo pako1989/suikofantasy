@@ -8,7 +8,7 @@ import './chars51.js';
 import '../coreo51.js';
 import './maps51.js';
 import * as R from './story51.js';
-const { PALCHI51, NOMI51, OBIETTIVI51, CHIEDE51, COSE51, DARIO51, giornoEs, vistoEs, saEs } = R;
+const { PALCHI51, NOMI51, NOTTE51, SALE51, OBIETTIVI51, CHIEDE51, COSE51, DARIO51, giornoEs, vistoEs, saEs } = R;
 Object.assign(STORY.names, NOMI51);
 const qui = () => S.storia === 'ese1', LV = 10;
 let muto = false; // durante una scena la gente la sceglie il palco
@@ -34,21 +34,25 @@ Object.assign(PALCHI51, {
   sessantadue: pal({ map: 'forteNEs', env: 'neveT', x: 24, y: 24, dir: 'up', cam: [17.8, 17.2], cast: [['ilariaEs', 18.4, 18.6, 'left'], ['holtEs', 20.2, 17.4, 'left']], prima: via }),
 });
 const DOVE = [['cenereEs', 16, 17.6, 'up'], ['boscoEs', 13.4, 18.6, 'up'], ['cascataEs', 11, 17, 'up']], CHI = { sciacalliEs: ['darioEs'], brandoEs: [], commEs: ['ilariaEs'], commDueEs: ['ilariaEs'], commTreEs: ['ilariaEs'] };
+const notte = () => S.flags.notteEs === 1, dove = () => notte() ? ['ufficioEs', 9.4, 8.4, 'up'] : DOVE[giornoEs()], obj = () => notte() ? SALE51 : OBIETTIVI51[giornoEs()]; // la notte del secondo giorno si gira da soli per il comando
 const scena = (run, dopo) => async C => {
   let tema = null; const Z = Object.assign(Object.create(C), { music: n => { tema = n; C.music(n); }, battle: async (k, o) => { const L = CHI[k], lv = Math.max(LV, S.roster.arenEs.lv); for (const q of L) { if (!S.roster[q]) addMember(q, lv); else S.roster[q].lv = Math.max(lv, S.roster[q].lv); } S.party = ['arenEs', ...L]; healAll(); const r = await C.battle(k, o); healAll(); S.party = ['arenEs']; C.music(tema); return r; } });
   C.scene(); muto = true; try { await run(Z); } finally { muto = false; } if (S.flags.finita) return;
-  healAll(); await C.fade(1, 450); dopo?.(); C.goto(...DOVE[giornoEs()]); S.obj = OBIETTIVI51[giornoEs()]; C.save(); C.end(); await C.fade(0, 500);
+  healAll(); await C.fade(1, 450); dopo?.(); C.goto(...dove()); S.obj = obj(); C.save(); C.end(); await C.fade(0, 500);
 };
-const apri = scena(R.apertura), SERE = [0, 1].map(n => scena(R.sere[n], () => { S.flags.giornoEs = n + 1; })), ultimo = scena(R.sere[2]); // il terzo giorno va dritto fino in fondo: non si salva a metà
+const apri = scena(R.apertura), SERE = [scena(R.sere[0], () => { S.flags.giornoEs = 1; }), scena(R.sere[1])], frugare = scena(R.cassetto, () => { S.flags.notteEs = 2; S.flags.giornoEs = 2; }), ultimo = scena(R.sere[2]); // il terzo giorno va dritto fino in fondo: non si salva a metà
 const torna = async C => { const n = giornoEs(), m = Object.keys(COSE51[n]).filter(k => !vistoEs(k)).length; if (m) { await D(C, [`| Manca ancora ${m > 1 ? 'qualcosa' : 'una cosa'} da guardare. ${['La capitana chiede sempre tutto.', 'Il bosco non ha finito di parlare.', 'Il commissario chiederà di tutto.'][n]}`][0]); return; } if (await C.choose(saEs(n) < 2 ? `${CHIEDE51[n]} Dario ha ancora qualcosa da raccontare.` : CHIEDE51[n], ['Sì', 'Non ancora']) === 0) return [...SERE, ultimo][n](C); };
 const guarda = k => async C => { await D(C, COSE51[giornoEs()][k].t); (S.flags.vistiEs ||= {})[k] = 1; C.W.sync(); };
 const dario = async C => { const n = giornoEs(), i = saEs(n), L = DARIO51[n]; await D(C, i < 2 ? L[i][1] : [`darioEs n| Io ho detto tutto, esploratore. Mi sento leggero.`, `darioEs n| Se torna l'orso, io salgo su quest'albero. L'ho già scelto.`, `darioEs c| Buongiorno. Buongiorno. Mi esercito a non diventare rosso.`][n]); if (i < 2) (S.flags.saEs ||= [0, 0, 0])[n] = i + 1; };
 const una = { npcs: STORY.npcs, dress: STORY.dress, music: STORY.music, env: STORY.env, noFoes: STORY.noFoes, exit: STORY.exit };
 const POSTO = [[14, 15.6, 'right'], [11.4, 16, 'right'], [9.6, 14, 'right']];
-STORY.npcs = m => !qui() ? una.npcs(m) : muto || S.flags.finita || m !== DOVE[giornoEs()][0] ? [] : [{ look: 'darioEs', x: POSTO[giornoEs()][0], y: POSTO[giornoEs()][1], dir: POSTO[giornoEs()][2], talk: dario }];
-STORY.music = m => qui() ? null : una.music?.(m); STORY.env = m => qui() ? null : una.env?.(m); STORY.noFoes = m => qui() ? true : una.noFoes(m); STORY.exit = (m, to) => qui() ? null : una.exit?.(m, to);
+STORY.npcs = m => !qui() ? una.npcs(m) : muto || S.flags.finita || notte() || m !== DOVE[giornoEs()][0] ? [] : [{ look: 'darioEs', x: POSTO[giornoEs()][0], y: POSTO[giornoEs()][1], dir: POSTO[giornoEs()][2], talk: dario }];
+STORY.music = m => qui() ? notte() ? 'memoria' : null : una.music?.(m); STORY.env = m => qui() ? notte() && m === 'ufficioEs' ? 'internoN' : null : una.env?.(m); STORY.noFoes = m => qui() ? true : una.noFoes(m); STORY.exit = (m, to) => qui() ? null : una.exit?.(m, to);
 STORY.dress = (m, W) => {
-  if (qui() && !muto && m === DOVE[giornoEs()][0]) {
+  if (qui() && !muto && notte() && m === 'ufficioEs') {
+    S.obj = SALE51; for (const k in NOTTE51) { const p = W.stage.prop(k); if (p) p.act = { l: 'Cerca', run: C => D(C, NOTTE51[k]) }; }
+    const p = W.stage.prop('cassettoEs'); if (p) p.act = { l: 'Cerca', run: frugare };
+  } else if (qui() && !muto && m === DOVE[giornoEs()][0]) {
     const n = giornoEs(), P = (id, l, run) => { const p = W.stage.prop(id); if (p) p.act = { l, run }; }; S.obj = OBIETTIVI51[n];
     for (const k in COSE51[n]) P(k, 'Guarda', guarda(k)); P('rientro51', n < 2 ? 'Torna al forte' : 'Posa il sale', torna);
   }

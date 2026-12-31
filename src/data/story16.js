@@ -241,14 +241,14 @@ async function piazza(C) {
   await D(C, `| Una volta sola. La pietra con il nome si spacca a metà. L'acqua grigia corre via, giù per la strada, e poi smette.
     | Non applaude nessuno. Poi Zeno alza il bicchiere.
     zenoY r| Quarant'anni che lo dico!`);
-  await fine(C);
+  await C.fade(1, 900); await C.card('Undici giorni dopo', 'Latte, uova, acqua del ruscello. E tempo.', 2600);
+  set('guariti'); C.obj('Saluta il paese. Poi vai incontro al carro del forte, in fondo alla strada');
 }
 
 // ================================================================ 6. La ricevuta
-async function fine(C) {
+export async function fine(C) {
   await palco(C, 'fine'); C.music('legame'); await C.fade(0, 1200);
-  await D(C, `| Dopo dieci giorni nella scuola restano due letti. Dopo undici, uno: è Betta, che sta bene ma dice che lì si dorme meglio.
-    | Il carro del forte arriva di mattina. A cassetta c'è un uomo con una benda sull'occhio e la faccia di chi ha letto un rapporto.
+  await D(C, `| A cassetta c'è un uomo con una benda sull'occhio e la faccia di chi ha letto un rapporto.
     sergente n| Kosel. Dovevi consegnare una cassa. Quattordici giorni fa.
     nivesG n| L'ho consegnata, sergente. Ho la ricevuta.
     sergente n| Ho anche quattro lettere. Le ho trovate sotto una bottiglia. La bottiglia non c'è più. Nemmeno chi la beveva.
