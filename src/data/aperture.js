@@ -195,6 +195,14 @@ A('legno', 'Spade di legno', 'villaggio', { strati: [
   [.05, q => q.cielo([0, '#7ab0d0'], [.6, '#bcdce0'], [1, '#f0e8c0'])],
   [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#7a9a50'); cose(q, [['flagVq', -40, 30, 1], ['flagLVq', 44, 30, 1]]); chi(q, [['bertaVq', 0, 54, 'down0']], { s: 1 }); }],
 ], vivo: [] }, 'Ogni sette anni Valdiqua e Valdilà si fanno la guerra. Tre bandiere, tre giorni, spade di legno.', 'Alle sei si smette, anche se si sta vincendo. Chi vince tiene la chiave del ponte.', 'Le spade le fa Berta, per tutti e due. E chi fa le spade, dice la regola, non gioca.');
+A('bandiera', 'Bandiera gialla', 'triste', { strati: [
+  [.05, q => q.cielo([0, '#5a6274'], [.6, '#98a0ac'], [1, '#c8c8c4'])],
+  [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#6a4a34'); cose(q, [['bandieraQr', 20, 14, 1.1], ['cassettaQr', -44, 30, 1], ['lanciaQr', 54, 40, 1]]); chi(q, [['eleonoraQr', -14, 44, 'side0']], { s: 1 }); }],
+], vivo: [] }, 'La Fiduciosa porta farina a una città che ha fame. A bordo ci sono cinque malati, e in cima al pennone una bandiera gialla.', 'Vuol dire: state lontani. Tre porti l\'hanno presa in parola.', 'Eleonora Soldani, medico di bordo, ha sei fiale e tre notti.');
+A('oca', 'Il Gioco dell\'Oca del Conte', 'mattina', { strati: [
+  [.05, q => q.cielo([0, '#5a4a7a'], [.6, '#c890a8'], [1, '#f0d0b8'])],
+  [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#7a6a84'); cose(q, [['registroOc', -26, 10, 1], ['casella1Oc', 16, 20, 1], ['casella6Oc', 40, 12, 1], ['casella19Oc', 62, 4, 1]]); chi(q, [['zelindaOc', 0, 32, 'side0'], ['conteOc', -46, 26, 'side0']], { s: 1 }); }],
+], vivo: [] }, 'Zelinda Arpa dà un prezzo alle cose. A Villa Quondam ne ha trovata una sola: un gioco dell\'oca, dipinto sul pavimento, grande come una piazza.', 'Il Conte vuole sapere quanto vale. Per stimarlo, dice, bisogna entrarci.', 'I dadi li ha già tirati lui, tanti anni fa.');
 A('giganti', 'Braccia in alto', 'mattina', { strati: [
   [.05, q => q.cielo([0, '#6a7a94'], [.6, '#d8a888'], [1, '#f0d0a8'])],
   [.95, q => { q.riq(0, q.O + 10, q.W, q.H, '#8a8690'); cose(q, [['fonderiaGg', -10, 4, 1], ['costanteFerGg', 40, 24, 1]]); chi(q, [['egleGg', 8, 32, 'side0'], ['brigidaGg', -14, 32, 'side0']], { s: 1 }); }],

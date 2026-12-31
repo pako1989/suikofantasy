@@ -15,7 +15,8 @@ const SEGNI = {
   dot: '<path d="M6 .8C8 4 9.800 5.700 9.800 7.800a3.800 3.600 0 0 1-7.600 0C2.200 5.700 4 4 6 .8Z"/>', lento: '<path d="M2 1h8v1.600L7.300 6 10 9.400V11H2V9.400L4.700 6 2 2.600Z"/>', muto: '<path d="M1.500 2h9v6H6.500L4 10.500V8H1.500Zm2.200 1.600 4.600 3 .6-.9-4.600-3Z" fill-rule="evenodd"/>',
   paura: '<path d="M6 1.200a4.800 4.800 0 1 0 0 9.600a4.800 4.800 0 0 0 0-9.600ZM4.300 3.900a.9.9 0 1 1 0 1.800a.9.9 0 0 1 0-1.800Zm3.400 0a.9.9 0 1 1 0 1.800a.9.9 0 0 1 0-1.800ZM6 6.800c.9 0 1.400.7 1.400 1.500S6.900 9.600 6 9.600s-1.400-.6-1.400-1.300S5.100 6.800 6 6.800Z" fill-rule="evenodd"/>',
 };
-export const segni = u => u.pv > 0 ? Object.keys(STATI).filter(k => u.st?.[k] > 0).map(k => `<i class="${STATI[k][1] ? 'su' : 'giu'}" title="${STATI[k][0]}" aria-label="${STATI[k][0]}, ${turni(u.st[k])}"><svg viewBox="0 0 12 12">${SEGNI[k]}</svg>${u.st[k]}</i>`).join('') : '';
+const MALE = ['', 'Sta male: colpisce più piano', 'Sta molto male: colpisce piano, e agisce tardi', 'Sta malissimo: si regge appena in piedi'], TERMO = '<svg viewBox="0 0 12 12"><path d="M4.700 1.500h2.600v5.200a2.600 2.600 0 1 1-2.600 0Z"/></svg>';
+export const segni = u => u.pv > 0 ? (u.mal ? `<i class="giu" title="${MALE[u.mal]}" aria-label="${MALE[u.mal]}">${TERMO}${u.mal}</i>` : '') + Object.keys(STATI).filter(k => u.st?.[k] > 0).map(k => `<i class="${STATI[k][1] ? 'su' : 'giu'}" title="${STATI[k][0]}" aria-label="${STATI[k][0]}, ${turni(u.st[k])}"><svg viewBox="0 0 12 12">${SEGNI[k]}</svg>${u.st[k]}</i>`).join('') : '';
 const nome = id => SKILLS[id]?.name;
 // Segna una mossa usata da un nemico. sk è la tecnica com'è in SKILLS
 export function vista(u, sk) {
@@ -29,7 +30,7 @@ export function conosce(u) {
 const pillola = (t, c = '') => `<span class="${c}">${t}</span>`, turni = n => n === 1 ? '1 turno' : `${n} turni`;
 export function corpo(u, B) {
   const c = B.core, riga = (a, b) => `<dt>${a}</dt><dd>${b}</dd>`, tacca = `<i class="tacca"></i>`, st = [];
-  if (u.rotta) st.push(pillola('Senza guardia', 'giu')); if (u.def) st.push(pillola('In difesa', 'su')); for (const k in u.st) if (STATI[k] && u.st[k] > 0) st.push(pillola(`${STATI[k][0]} · ${turni(u.st[k])}`, STATI[k][1] ? 'su' : 'giu')); if (u.casting) st.push(pillola(`Prepara ${esc(u.casting.sk.name)}`, 'arte'));
+  if (u.rotta) st.push(pillola('Senza guardia', 'giu')); if (u.mal) st.push(pillola(MALE[u.mal], 'giu')); if (u.def) st.push(pillola('In difesa', 'su')); for (const k in u.st) if (STATI[k] && u.st[k] > 0) st.push(pillola(`${STATI[k][0]} · ${turni(u.st[k])}`, STATI[k][1] ? 'su' : 'giu')); if (u.casting) st.push(pillola(`Prepara ${esc(u.casting.sk.name)}`, 'arte'));
   const pv = u.side && u.boss ? '???' : `${u.pv}/${u.maxPv}`; let R = riga('PV', `${pv}<div class="bar ${u.side || u.pv < u.maxPv * .3 ? 'bad' : ''}"><b style="width:${u.pv / u.maxPv * 100}%"></b></div>`);
   if (!u.side) { if (u.maxPe) R += riga('PE', `${u.pe}/${u.maxPe}`) + riga('PS', `${u.ps}/100`); }
   else {
