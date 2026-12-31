@@ -146,4 +146,14 @@ aren t| ${F('nu_pace') ? 'Eravamo pronti. Mancava solo il pubblico.' : F('nu_pro
 nives f| Alla fine però ha fatto due inchini.
 @wait 400
 | Accanto all'ultimo quadrato c'è scritto: «Posto tenuto».`, poi: `| «Posto tenuto». Il gesso è fresco. Qualcuno lo ripassa tutte le mattine.` },
+  { inc: 'porta', id: 'scarpeJS', prop: 'scarpeJ', l: 'Guarda', seg: 1, map: 'rocca', x: 31.8, y: 11.6, se: () => F('lumi') && !cap(5), dia: 'Per il maestro Jun qualcuno ha trovato un modo da sé. Adesso, la notte, torna.',
+    txt: () => F('dp_porta') ? `| Davanti alla porta ci sono due paia di scarpe, una accanto all'altra. La terra della soglia è già consumata.
+aren t| Dovevamo dirglielo noi, che era pronta.
+nives n| L'avrà trovata da solo. Una notte, con la mano.
+@wait 400
+| Il cardine di sopra è lucido. Qualcuno, passando, lo tocca.` : `| Fra due picchetti è teso uno spago, all'altezza delle caviglie. Ci sono appesi ${F('dp_fucina') ? 'cinque cardini piccoli' : 'due cucchiai e un campanello'}. Accanto ci sono due paia di scarpe.
+aren t| ${F('dp_fucina') ? 'Goran aspettava una risposta. Dovevamo chiedere in giro.' : 'Il maestro Jun ci aveva chiesto una porta.'}
+nives n| Se lui esce, suona. E qualcuno si sveglia.
+@wait 400
+| Sotto le scarpe più piccole c'è un biglietto, piegato in tre. «Non è una porta, ma sa chi torna. Scusate il disturbo. S.»`, poi: `| Due paia di scarpe, con la punta verso fuori. Nessuno le sposta, neanche per spazzare.` },
 ];
