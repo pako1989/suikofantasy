@@ -3,7 +3,7 @@ import { S } from '../state.js';
 import { T } from '../util.js';
 import { CHARS } from './chars.js';
 import { STORY, D, F, turns, talk, dentro } from './story.js';
-import { PALCHI, SCENE3, GENTE3 } from './story3.js';
+import { PALCHI, SCENE3, GENTE3, DOPO3 } from './story3.js';
 import './maps3.js';
 
 let muto = false; // durante una scena gli abitanti li sceglie il palco
@@ -39,6 +39,7 @@ Object.assign(PALCHI, {
   mezzanotte: palco({ map: 'specchi', x: 14, y: 15.4, cam: [14, 11.4], cast: [['tribuno', 11.7, 11.8, 'right'], ['banchiera', 16.3, 11.8, 'left'], ['consiglio', 9.8, 10.4, 'right', { id: 'campanaro' }], ['consiglio', 18.2, 10.4, 'left', { id: 'riflesso3' }], ['ciambellano', 12.4, 9.4, 'down'], ['nobile', 5.5, 15, 'right', { id: 'o1' }], ['dama', 22.5, 15, 'left', { id: 'o2' }]], altri: [['ottavia', 10.3, 13.7, 'right'], ['amalia', 14, 10.6, 'down'], ['ione', 18, 16, 'up'], ['selene', 18.4, 14.2, 'up'], ['nives', 10.1, 16, 'up']], prima: C => { C.prop('tavoloF', 14, 12.4); } }),
   specchi: palco({ map: 'specchi', x: 14, y: 14, env: 'specchiB', cam: [14, 11], altri: [['milo', 12.9, 11.4, 'side'], ['nives', 10.1, 14, 'right'], ['brando', 8.9, 14, 'right'], ['latta', 18.9, 14, 'left'], ['saya', 20.1, 14, 'left'], ['ione', 17.7, 14, 'left']], cast: [['mela', 15.5, 11.4, 'left'], ['maschera', 18, 10, 'left']] }),
   oblio: palco({ map: 'specchi', x: 14, y: 15.6, buio: 1, env: 'specchiB', cam: [14, 12.4], altri: [['milo', 7.9, 14.6, 'right'], ['ottavia', 12.2, 13.4, 'right'], ['nives', 7.5, 16.6, 'up'], ['amalia', 16.3, 13, 'up'], ['fosco', 18.9, 15.2, 'left'], ['brando', 20.1, 16, 'left'], ['saya', 10.9, 16.2, 'right'], ['ione', 18, 16.8, 'up']], cast: [['mela', 9.3, 14.2, 'down', { a: .7, pose: 'sit' }], ['tribuno', 11.9, 10.6, 'right'], ['banchiera', 16.3, 10.6, 'left']], prima: C => { rotti(C); C.prop('tavoloF', 14, 12.4); } }),
+  firma: palco({ map: 'specchi', x: 14, y: 15.6, buio: 1, env: 'specchiB', cam: [14, 12.4], altri: [['milo', 7.9, 14.6, 'right'], ['ottavia', 12.2, 13.4, 'right'], ['nives', 7.5, 16.6, 'up'], ['amalia', 16.3, 13, 'up'], ['fosco', 18.9, 15.2, 'left'], ['brando', 20.1, 16, 'left'], ['saya', 10.9, 16.2, 'right'], ['ione', 18, 16.8, 'up']], cast: [['mela', 9.1, 14.4, 'right', { a: .8 }], ['tribuno', 11.9, 10.6, 'right'], ['banchiera', 16.3, 10.6, 'left']], prima: C => { rotti(C); C.prop('tavoloF', 14, 12.4); } }),
   ninna: palco({ map: 'terrazza', x: 11, y: 9.4, dir: 'right', cam: [14, 8.6], cast: [['ilaria', 15, 8, 'down']], altri: [['nives', 16.6, 8.4, 'left'], ['ione', 14, 13, 'up']] }),
   finale3: palco({ map: 'rocca', x: 21, y: 13, buio: 1, cam: [21, 11.4], cast: [['bimba', 20.4, 15.3, 'up'], ['jun', 24.4, 12, 'left'], ['sergente', 18.4, 12, 'right'], ['mela', 19.6, 10, 'up']], altri: [['saya', 25.6, 12.6, 'left'], ['fosco', 27, 12.8, 'left'], ['milo', 21, 10, 'up'], ['ione', 25, 14, 'up'], ['amalia', 18, 14.8, 'up'], ['dragan', 26.4, 14.2, 'left']] }),
   cornice: palco({ map: 'galleria', x: 36, y: 12, soli: 1, buio: 1, env: 'specchiB', cam: [36, 7.4], cast: [['campanaro', 36, 8, 'up']] }),
@@ -69,7 +70,8 @@ STORY.dress = (m, W) => {
   if (m === 'brina' && F('cap3') && !F('dragan')) { P('relitto', 37, 7.4); P('cassa', 33.4, 8); P('barile', 41, 9.4); }
   if (m === 'aeronave') { act(st.prop('timone'), 'Timone', timone); if (F('milo') && !F('fine3')) st.setEnv('voloN'); }
   if (F('dragan')) { const p = { rocca: [27.6, 11.6], vostrad: [25.6, 33.4], altariva: [28.6, 33.4] }[m]; if (p) act(P('scaletta', ...p, { id: 'scaletta' }), 'Sali a bordo', nave); }
-  if (m === 'specchi' && F('jun') && !F('fine3')) P('tavoloF', 14, 12.4);
+  if (m === 'specchi' && F('jun') && !F('fine3')) { const p = P('tavoloF', 14, 12.4, { id: 'firma3' }); if (F('specchi') && !F('firma3')) act(p, 'Alla firma', scena('firma', 'specchi', 14, 17.4, 'down')); }
+  if (m === 'specchi' && F('specchi') && !F('fine3')) { rotti({ W }); st.setEnv('specchiB'); st.props = st.props.filter(p => p.k !== 'salvataggio'); }
   if (m === 'tronoK' && F('trono')) st.swap('velo', 'velluto1');
 };
 STORY.music = m => m === 'rocca' && F('fine3') ? 'legame' : una.music(m);
@@ -94,12 +96,21 @@ STORY.npcs = m => {
     const G = GENTE3.altariva; if (!F('amalia')) N('impresario', 26.5, 11.8, 'down', null); else { N('impresario', 23.4, 11.4, 'down', G.impresario); N('dama', 21, 17, 'right', G.dama); N('gondoliere', 31.6, 25, 'left', G.gondoliere); N('mercenario', 38, 23.6, 'left', G.mercenario); N('strilloA', 33.5, 18, 'down', G.strilloA, { wander: 1.6 }); }
     N('merciaiaA', 37.6, 20.2, 'down', async C => { await turns('altA', `merciaiaA n| Sete, maschere, unguenti. Il prezzo è scritto piccolo per delicatezza.`)(C); await C.shop('altariva'); }, { verb: 'Compra', id: 'merciaia', name: 'Merciaia' });
   }
-  if (m === 'specchi' && F('ballo') && !F('fine3')) {
+  if (m === 'specchi' && F('specchi') && !F('fine3')) {
+    const Q = DOPO3[F('firma3') ? 'dopo' : 'prima']; for (const k in Q) if (fuori(k)) N(k, Q[k][0], Q[k][1], Q[k][2], Q[k][3]); N('dama', 23.4, 13.4, 'left', turns('elviraD', `dama s| Il mio vaso! È intero! ...Era intero anche prima?`));
+    if (F('firma3')) N('ciambellano', 11, 10.4, 'right', turns('ciambD', `ciambellano f| È firmata! La tregua è firmata! Qualcuno ha visto la ceralacca?`)); else { N('ciambellano', 6.4, 10, 'right', turns('ciambP', `ciambellano t| Cento specchi. Avevo l'inventario. Adesso l'inventario è più semplice.`)); N('tribuno', 11.9, 10.6, 'right'); N('banchiera', 16.3, 10.6, 'left'); }
+  }
+  if (m === 'specchi' && F('ballo') && !F('specchi') && !F('fine3')) {
     N('ciambellano', 10.6, 16, 'right', turns('ciamb', `ciambellano n| Le Eccellenze sono pregate di non toccare gli specchi. Non per lo sporco. È che poi restano le impronte dalla parte sbagliata.`)); N('tribuno', 8.4, 8.4, 'right', turns('sarnB', `tribuno n| Non ballo. Una volta ho provato. Il tenente Vohl ha dovuto scrivere un rapporto.`)); N('banchiera', 19.4, 7.6, 'left', turns('liviaB', `banchiera n| Una tregua costa meno di una guerra, solo che non si può rivendere. Ci sto riflettendo.`));
     N('nobile', 5.4, 13.4, 'right', turns('nobB', `nobile n| Nel terzo specchio a destra sono molto più magro. Nel quarto non ci sono proprio. Artisti.`)); N('dama', 22.4, 13.6, 'left', turns('elviraB', `dama f| Le piace il vaso? È vero. Pesa quattro chili. La bellezza è collo.`));
   }
   return L.map(n => { if (!n.talk) delete n.talk; return n; });
 };
+STORY.music = (una => m => m === 'specchi' && F('specchi') && !F('fine3') ? 'ninna' : una(m))(STORY.music);
+STORY.exit = (una => (m, to) => {
+  if (m !== 'specchi' || !F('specchi') || F('fine3')) return una(m, to); if (to === 'terrazza' && F('firma3')) return chiudi3;
+  const su = to === 'galleria'; return async C => { await D(C, F('firma3') ? '| Di là è buio. Ogni tanto si sente cadere una scheggia rimasta indietro.' : '| Non adesso. Al tavolo qualcuno sta già cercando la penna.'); C.place('aren', 14, su ? 3.2 : 22.6, su ? 'down' : 'up'); };
+})(STORY.exit);
 const calda = vai('caldaie', 20.5, 30.6, 'up');
 STORY.shop = async (act, C) => {
   if (act === 'palazzoK') return D(C, F('trono') ? '| Il portone è chiuso. Dietro, qualcuno si sta esercitando a dire «Sua Maestà riposa» con la voce ferma.' : 'dragoK n| Sua Maestà non riceve. Sua Maestà non riceve da dieci settimane. Circolare.');
@@ -120,4 +131,5 @@ zone('vostrad', { x: 16, y: 13, w: 16, h: 13, if: () => F('volo') && !F('saya'),
 zone('caldaie', { x: 18, y: 3, w: 6, h: 6, if: () => !F('trono'), run: async C => { await scena('trono', 'aeronave', 8, 10.4, 'right')(C); } });
 zone('altariva', { x: 18, y: 10, w: 18, h: 9, if: () => F('trono') && !F('amalia'), run: scena('altariva', 'altariva', 26.5, 13, 'down') });
 zone('galleria', { x: 30, y: 5, w: 12, h: 12, if: () => F('ballo') && !F('jun'), run: scena('maestro', 'galleria', 34, 12, 'left') });
-zone('specchi', { x: 10, y: 9, w: 8, h: 7, if: () => F('jun') && !F('fine3'), run: async C => { if (await C.choose('Mancano pochi minuti. Il tavolo è pronto, la penna anche.', ['È ora', 'Ancora un momento'])) { C.place('aren', 14, 18.6, 'down'); return; } await scena('mezzanotte', 'rocca', 21, 19, 'down')(C); C.obj('Rientra alla Rocca per cominciare il capitolo 4'); C.save(); await STORY.capitolo4(C); } });
+zone('specchi', { x: 10, y: 9, w: 8, h: 7, if: () => F('jun') && !F('specchi'), run: async C => { if (await C.choose('Mancano pochi minuti. Il tavolo è pronto, la penna anche.', ['È ora', 'Ancora un momento'])) { C.place('aren', 14, 18.6, 'down'); return; } await scena('mezzanotte', 'specchi', 14, 18, 'up')(C); } });
+const chiudi3 = async C => { await scena('ninna', 'rocca', 21, 19, 'down')(C); C.obj('Rientra alla Rocca per cominciare il capitolo 4'); C.save(); await STORY.capitolo4(C); };

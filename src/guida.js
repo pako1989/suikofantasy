@@ -13,7 +13,7 @@ export const voce = W => { const q = S.obj && (S.storia ? cerca(S.obj) : GUIDA[S
 const punto = (x, y) => [(x + .5) * T, (y + .8) * T];
 // I passaggi aperti da una mappa: [dove porta, punto in cui andare]
 const passi = m => {
-  const d = MAPS[m], L = []; if (!d) return L;
+  const d = MAPS[m], L = []; if (!d) return L; if (!S.storia && m === 'vetraia' && F('vertice') && !F('fronte')) return L; /* la notte dell'accampamento non si va via */
   for (const e of d.exits || []) if (vale(e.need)) L.push([e.to, [(e.x + e.w / 2) * T, (e.y + e.h / 2) * T]]); for (const o of d.doors || []) if (o.to || S.storia && MAPS[o.act]) L.push([o.to || o.act, [o.x * T + 12, (o.y + 1) * T + 10]]);
   for (const [a, b, q, f] of S.storia ? PASSI2 : PASSAGGI) if (a === m && vale(f)) L.push([b, typeof q === 'string' ? q : punto(...q)]);
   if (S.storia) return L; if (m === 'aeronave') for (const k in SCALI) { if (F(SCALI[k]) && (k !== 'specchi' || !F('fine3'))) L.push([k, 'timone']); } else if (F(SCALI[m]) && m !== 'specchi') L.push(['aeronave', 'scaletta']);

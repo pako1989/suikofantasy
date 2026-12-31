@@ -516,6 +516,11 @@ async function oblio(C) {
     milo n| ...Mi sei debitrice di dieci anni di compleanni finti.
     mela f| Erano belli, però.
     nives t| Io so curare ossa, febbri e idiozia. Per questo non ho niente. Però so stare di guardia. Stanotte il primo turno è mio.`);
+  C.obj('Raggiungi il tavolo della firma, al centro del salone');
+}
+// Fra una parte e l'altra si cammina nel salone e si salva: qui la firma, poi la terrazza
+async function firma(C) {
+  await palco(C, 'firma'); C.music('ninna'); await C.fade(0, 700);
   await D(C, `| Al centro della sala Sarn e Livia si guardano intorno, come gente svegliata nel letto sbagliato.
     ottavia d| Tribuno. Signora. Lo avete visto tutti e due. Un uomo solo. Il grano, i cannoni, il valico: era lui. Adesso lo sapete.
     tribuno n| Lui chi?
@@ -543,7 +548,7 @@ async function oblio(C) {
     | Firmano. Nessuno dei due saprà mai spiegare bene perché.`);
   const r = await C.choose('Sarn e Livia stanno per andarsene, ognuno dalla sua parte. Solo voi sapete cosa è successo.', ['Dire tutta la verità al tribuno Sarn', 'Dire tutta la verità a Livia Corsaro', 'Non dire niente: li proteggerà']); set('verita', ['sarn', 'livia', 'nessuno'][r]);
   await D(C, [`tribuno n| Un uomo che nessuno ricorda. Un imperatore morto da dieci settimane.\n| Non ride. Tira fuori un taccuino. Le ultime pagine sono piene della sua scrittura: «Oggi ho parlato con il consigliere.» Non le riconosce.\ntribuno t| È la mia mano. Mi avete appena rovinato il sonno, ragazzo. Grazie. Credo.`, `banchiera n| Tutti i miei registri hanno una firma che non so leggere. Pensavo di invecchiare.\nbanchiera n| Se mento a me stessa da anni, è l'affare peggiore che io abbia mai fatto. Detesto gli affari peggiori.\nbanchiera d| Avrete del grano, alla Rocca. Non è un regalo. È un acconto.`, `| Li guardano andare via. Il tribuno si ferma sulla porta, come chi ha dimenticato qualcosa. Poi scuote la testa.\nottavia t| È la prima volta che so una cosa e non la dico.\naren n| Com'è?\nottavia n| Pesante. Lei come faceva?\n| Nessuno chiede chi sia «lei».`][r]); if (r === 1) C.gold(1200);
-  await ninna(C);
+  set('firma3'); C.obj('Esci sulla terrazza: qualcuno ha lasciato la porta aperta');
 }
 async function ninna(C) {
   await palco(C, 'ninna'); await D(C, `| Sulla terrazza c'è la donna in blu. La maschera è in due pezzi, sul parapetto. Un taglio lungo le attraversa la spalla.
@@ -604,9 +609,23 @@ export const SCENE3 = [
   { id: 'tenda', run: tenda, need: 'fine2' }, { id: 'inverno', run: inverno, need: 'fine2', fatto: 'cap3' }, { id: 'malanotte', run: malanotte, need: 'cap3', fatto: 'dragan' }, { id: 'volo', run: volo, need: 'dragan', fatto: 'volo' },
   { id: 'vostrad', run: vostrad, need: 'volo', fatto: 'saya' }, { id: 'selene', run: selene, need: 'saya', fatto: 'selene' }, { id: 'trono', run: trono, need: 'selene', fatto: 'trono' },
   { id: 'altariva', run: altariva, need: 'trono', fatto: 'amalia' }, { id: 'circo', run: circo, need: 'amalia', fatto: 'milo' }, { id: 'piano', run: consiglio3, need: 'milo', fatto: 'piano3' },
-  { id: 'ballo', run: ballo, need: 'piano3', fatto: 'ballo' }, { id: 'maestro', run: maestro, need: 'ballo', fatto: 'jun' }, { id: 'mezzanotte', run: mezzanotte, need: 'jun', fatto: 'fine3' },
+  { id: 'ballo', run: ballo, need: 'piano3', fatto: 'ballo' }, { id: 'maestro', run: maestro, need: 'ballo', fatto: 'jun' }, { id: 'mezzanotte', run: mezzanotte, need: 'jun', fatto: 'specchi' },
+  { id: 'firma', run: firma, need: 'specchi', fatto: 'firma3' }, { id: 'ninna', run: ninna, need: 'firma3', fatto: 'fine3' },
 ];
 // ---------------------------------------------------------------- Chi si incontra in giro. Le posizioni le daranno le mappe.
+// Nel salone, dopo mezzanotte: prima della firma e dopo
+export const DOPO3 = {
+  prima: {
+    ottavia: [12.2, 15.6, 'down', `ottavia n| Li ho visti tutti e due. L'uomo e lo specchio. Adesso mi manca solo la parte facile: farmi dare ragione.`], nives: [7.5, 16.6, 'right', `nives n| Dodici tagli, due svenuti e un nobile che ha litigato con il proprio ritratto. Vai. Qui ci penso io.`], amalia: [18.6, 13.6, 'left', `amalia c| Ho portato corone per ventidue anni. È la prima volta che una mi pesa.`],
+    fosco: [21, 14.6, 'left', `fosco n| In cucina era rimasto del brodo. Lo sto scaldando. Nessuno firma niente di buono a stomaco vuoto.`], brando: [21.4, 11.4, 'left', `brando n| Ho tenuto per mano un marchese. Piangeva. Anch'io, un po'. Resta fra noi e il marchese.`], saya: [9.4, 12, 'down', `saya n| Ho guardato tutto il pavimento. Neanche un'impronta. È andato via com'era venuto.`],
+    ione: [18.4, 17.4, 'up', `ione t| Ho ancora la mano calda. Quella con cui tenevo la fila.`], dragan: [6.4, 12.6, 'right', `dragan n| Cento specchi. Fanno settecento anni di sfortuna. Con i miei, siamo quasi a mille.`], selene: [19.4, 9.4, 'down', `selene n| Le guardie delle due parti si stanno prestando le coperte. Non ho dato nessun ordine. Non intendo darne.`],
+  },
+  dopo: {
+    ottavia: [12.2, 15.6, 'down', `ottavia t| Una dozzina. Ho contato due volte chi si ricorda. Poi ho contato anche me, per sicurezza.`], amalia: [15.8, 14.6, 'down', `amalia f| Ho cambiato la battuta e nessuno ha fischiato. A teatro si chiama trionfo.`], fosco: [21, 14.6, 'left', `fosco n| Il brodo è finito. Il marchese ha chiesto la ricetta. Gliel'ho data quasi giusta.`],
+    brando: [17.4, 17.4, 'down', `brando n| C'è corrente. Qualcuno ha lasciato aperta la porta della terrazza.`], saya: [10.4, 18.2, 'down', `saya n| Due gocce di sangue, verso la terrazza. Chi le ha perse camminava piano.`], dragan: [6.4, 12.6, 'right', `dragan n| Ho provato a raccontarlo a un valletto. Mi ha detto: «Bella storia, capitano.» È la prima volta che mi dispiace.`],
+    selene: [19.4, 9.4, 'down', `selene t| Ho scritto tutto. Data, ora, testimoni. Se domani lo dimentico, almeno riconoscerò la calligrafia.`],
+  },
+};
 export const GENTE3 = {
   vostrad: {
     vedova: turns('vedova3', `vedova n| Tre ore di fila. Ho fatto amicizia con quella davanti. Se finisce prima il calore, almeno ho lei.`, `vedova n| La mia bambina dice che la pietra di stasera ride. Le ho detto di non ascoltarla troppo.`),

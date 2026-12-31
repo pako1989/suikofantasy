@@ -1,7 +1,7 @@
 // Capitolo 4: dove e quando succedono le scene di story4.js. Posizioni, inneschi, abitanti e viaggi.
 import { S } from '../state.js';
 import { STORY, D, F, turns, talk, dentro } from './story.js';
-import { PALCHI4, SCENE4, GENTE4, VOCI4, ascolta } from './story4.js';
+import { PALCHI4, SCENE4, GENTE4, SOSTE4, VOCI4, ascolta } from './story4.js';
 import { palco, vai, regia, zitti, ROTTE } from './scene3.js';
 import './maps4.js';
 
@@ -25,6 +25,7 @@ Object.assign(PALCHI4, {
   fronte: palco({ map: 'vetraia', x: 26, y: 33.4, dir: 'down', buio: 1, env: 'frontealba', cam: [26, 34], cast: [['tribuno', 19.6, 35.4, 'right'], ['banchiera', 32.6, 35.4, 'left'], ['recluta', 17.6, 34, 'right'], ['recluta', 17, 36, 'right', { id: 'r2' }], ['recluta2', 34.8, 34, 'left'], ['recluta2', 35.4, 36, 'left', { id: 'r3' }], ['sergente', 26, 31.6, 'down']], altri: [['oreste', 23.6, 33, 'left'], ['brando', 28.6, 33, 'right'], ['nives', 24.8, 31.8, 'down'], ['corvo', 22.4, 31.8, 'left'], ['dragan', 29.8, 31.8, 'right'], ['ottavia', 27.4, 31.8, 'down']], prima: C => { C.prop('cannone', 14.6, 35); C.prop('cannone', 37.4, 35); } }),
   ilaria: palco({ map: 'cuore', x: 16, y: 16.4, cam: [16, 13], cast: [['ilaria', 16, 12, 'down']], altri: GRUPPO(16, 16.4), prima: barili }),
   figlia: palco({ map: 'cuore', x: 14.6, y: 14, dir: 'right', buio: 1, env: 'cuoreL', cam: [16, 12.8], cast: [['ilaria', 16, 12.6, 'down', { pose: 'sit' }], ['ione', 17.6, 13.4, 'left']], altri: GRUPPO(16, 17).filter(q => q[0] !== 'ione'), prima: C => { barili(C); for (const e of C.W.ents) { if (e.fol && e.id === 'ione') e.hidden = true; else if (e.fol && e.id === S.party[3]) e.x -= 14; } } }),
+  coro: palco({ map: 'cuore', x: 14.6, y: 14, dir: 'right', env: 'cuoreL', cam: [16, 12.8], cast: [['ilaria', 16, 12.6, 'down'], ['ione', 17.6, 13.4, 'left']], altri: GRUPPO(16, 17).filter(q => q[0] !== 'ione'), prima: C => { barili(C); for (const e of C.W.ents) { if (e.fol && e.id === 'ione') e.hidden = true; else if (e.fol && e.id === S.party[3]) e.x -= 14; } } }),
   dopocoro: palco({ map: 'cuore', x: 16, y: 14.6, buio: 1, env: 'cuoreL', cam: [16, 12.4], cast: [['ilaria', 18, 13.4, 'up']], altri: GRUPPO(16, 16.6) }),
   finale4: palco({ map: 'rocca', x: 21, y: 13, buio: 1, cam: [21, 11.4], cast: [['bimba', 23.4, 12.4, 'left'], ['sergente', 18, 12, 'right'], ['ilaria', 27.4, 11, 'left']], altri: [['ottavia', 26, 14.8, 'left'], ['amalia', 17.8, 15, 'up'], ['fosco', 25, 13.6, 'left'], ['ione', 21, 9.8, 'up'], ['nives', 26.6, 12.8, 'up'], ['corvo', 18.8, 9.8, 'up'], ['oreste', 17.2, 10.2, 'right'], ['vera', 23.2, 10, 'left'], ['latta', 20.4, 15.4, 'up'], ['brando', 24.2, 15.5, 'up']] }),
   corda: palco({ map: 'torre', x: 12, y: 15, soli: 1, buio: 1, cam: [12, 7.6], cast: [['campanaro', 12, 8, 'up']] }),
@@ -32,6 +33,8 @@ Object.assign(PALCHI4, {
 
 // Nuove tappe della Malanotte: [nome, si vede quando, mappa e posto]
 ROTTE.push(['Monte Lume', () => F('cap4'), 'lume', 18, 33, 'up'], ['Il Bivio di Sant\'Orso', () => F('vera'), 'bivio', 3, 16.4, 'right'], ['La Vetraia', () => F('voci'), 'vetraia', 24, 36.6, 'up']);
+// Dove si è nei momenti liberi del finale: l'accampamento, la radura prima del Coro, la radura all'alba
+const sosta = m => F('fine4') ? null : m === 'vetraia' && F('vertice') && !F('fronte') ? 'campo' : m === 'cuore' && F('figlia4') ? (F('coro4') ? 'coro' : 'figlia') : null;
 const SCALA = { lume: [21.6, 33.6], bivio: [4, 13.6], vetraia: [21.4, 37] }, nave = vai('aeronave', 8, 10.4, 'right');
 STORY.dress = (m, W) => {
   una.dress(m, W); const st = W.stage, P = (...a) => st.addProp(...a), act = (p, l, run) => { p.act = { l, run }; };
@@ -39,10 +42,18 @@ STORY.dress = (m, W) => {
   if (m === 'rocca' && F('luci')) { for (let i = 0; i < 5; i++) P(S.flags.luci === 'usa' ? 'lanterna' : 'candelabro', ...[[17.4, 13.4], [24.8, 13.4], [14.6, 19.6], [27.6, 22.6], [20, 25]][i]); }
   if (m === 'vetraia') { act(st.prop('bocca'), 'Scendi', async C => { if (!F('voci')) return D(C, '| Un pozzo largo come una stanza. Dal fondo sale una luce azzurra, e un silenzio pieno di gente.'); await vai('pozzo', 14.6, 6, 'down')(C); }); if (F('fronte') && !F('fine4')) st.setEnv('frontealba'); }
   if (m === 'pozzo') act(P('cartello', 12, 5, { id: 'su' }), 'Risali', vai('vetraia', 26, 20.4, 'down'));
-  if (m === 'cuore' && F('fine4')) st.setEnv('cuoreL');
+  if (m === 'cuore' && (F('fine4') || F('figlia4'))) st.setEnv('cuoreL');
+  if (sosta(m)) st.props = st.props.filter(p => p.k !== 'salvataggio');
+  if (sosta(m) === 'figlia') barili({ prop: P });
+  if (sosta(m) === 'campo') { st.setEnv('vetraiaN'); act(P('falo', 26, 34, { id: 'falo4' }), 'Siediti al fuoco', scena('veglia', 'vetraia', 26, 28, 'up')); P('tenda', 20.4, 32); P('tenda', 32, 31.6); act(st.prop('scaletta'), 'Sali a bordo', C => D(C, `| La Malanotte aspetta oltre la palude, a luci spente. Stanotte si resta qui.`)); }
   if (F('voci')) for (const v of VOCI4) if (v.map === m) act(P((S.flags.voci4 || []).includes(v.id) ? 'cristalloA' : 'cristalloV', v.x, v.y, { id: v.id }), 'Ascolta', async C => { await ascolta(C, v); const p = st.prop(v.id); if (p) p.k = 'cristalloA'; });
 };
-STORY.music = m => m === 'rocca' && F('lumi') && !F('fine4') ? 'memoria' : m === 'cuore' && F('fine4') ? 'ninna' : una.music(m);
+STORY.noFoes = (una => m => !!sosta(m) || una(m))(STORY.noFoes);
+STORY.exit = (una => (m, to) => {
+  const q = sosta(m); if (!q) return una(m, to); if (q === 'coro') return chiudi4;
+  return q === 'figlia' ? async C => { await D(C, '| Non adesso. Non senza di lei.'); C.place('aren', 16, 26, 'up'); } : async C => { await D(C, '| Di là ci sono i carri, e gente che litiga in due lingue. Stanotte si resta qui.'); C.place('aren', 3, 20, 'right'); };
+})(STORY.exit);
+STORY.music = m => sosta(m) ? (sosta(m) === 'campo' ? 'legame' : 'ninna') : m === 'rocca' && F('lumi') && !F('fine4') ? 'memoria' : m === 'cuore' && F('fine4') ? 'ninna' : una.music(m);
 const DOPO = { sergente: 'cento', bimba: 'lumi', oste: 'cento', fabbro: 'lumi', bimbo: 'cento' };
 const BORDO = {
   vera: [22, 11, 'left', `vera n| Il motore chiede permesso prima di partire, adesso. Gliel'ho insegnato io. Dragan dice che perdiamo dieci minuti. Il motore dice che ne valeva la pena.`, `vera f| Ho dormito cinque ore. Consecutive. Lo pubblicherò.`],
@@ -54,6 +65,7 @@ STORY.npcs = m => {
   if (F('via') || S.flags.via) L = L.filter(n => !S.flags.via?.[(n.id || n.look).replace(/[AF]$/, '')]);
   if (m === 'rocca' && F('cap4')) { for (const n of L) if (DOPO[n.look] && F(DOPO[n.look])) n.talk = GENTE4.rocca[n.look]; if (F('fine4')) N('ilaria', 33.3, 19.6, 'left', GENTE4.rocca.ilaria); }
   if (m === 'aeronave') for (const k in BORDO) if (fuori(k)) N(k, BORDO[k][0], BORDO[k][1], BORDO[k][2], turns(k + 'A', ...BORDO[k].slice(3)), { id: k + 'A' });
+  const Q = SOSTE4[sosta(m)]; if (Q) for (const k in Q) if (k === 'ilaria' || fuori(k)) N(k, ...Q[k], { id: k, ...(sosta(m) === 'figlia' && /ilaria|ione|nives/.test(k) ? { pose: 'sit' } : {}) });
   if (m === 'studio' && F('vera')) N('assistente', 9, 9.4, 'down', GENTE4.lume.assistente);
   if (m === 'lume' && F('vera')) { N('recluta', 15.6, 10.6, 'right', GENTE4.lume.recluta); N('assistente', 24.4, 11, 'left', async C => { await turns('scorte4', `assistente n| Vendo le scorte dell'osservatorio. La dottoressa ha ordinato il triplo di tutto, tre volte.`)(C); await C.shop('lume'); }, { verb: 'Compra', id: 'scorte', name: 'Assistente' }); }
   if (m === 'bivio') { if (F('oreste')) N('pastora', 31, 14, 'left', GENTE4.bivio.pastora); N('viandanteB', 12, 14.4, 'right', GENTE4.bivio.viandanteB); N('carrettiereB', 14.6, 21.4, 'down', async C => { await GENTE4.bivio.carrettiereB(C); await C.shop('bivio'); }, { verb: 'Compra', id: 'carrettiere', name: 'Carrettiere' }); }
@@ -67,6 +79,7 @@ STORY.enter.rocca = () => E.rocca?.() || (F('fine3') && !F('cap4') ? apri : F('c
 STORY.capitolo4 = C => apri(C);
 const zone = (m, ...z) => { (STORY.zones[m] ||= []).push(...z); };
 zone('bivio', { x: 20, y: 12, w: 13, h: 8, if: () => F('vera') && !F('oreste'), run: scena('oreste', 'bivio', 25.6, 16, 'right') });
-zone('vetraia', { x: 17, y: 14, w: 18, h: 11, if: () => F('oreste') && !F('voci'), run: scena('voci', 'vetraia', 26, 21, 'up') }, { x: 14, y: 30, w: 25, h: 10, if: () => F('lumi') && !F('fronte'), run: async C => { if (!F('vertice') && await C.choose('Oltre gli alberi si vedono due tende, e molti carri. Da qui in poi non si torna indietro fino a domani.', ['Andiamo', 'Prima ci prepariamo'])) { await vai('aeronave', 8, 10.4, 'right')(C); return; } await scena('vertice', 'vetraia', 26, 28, 'up')(C); } });
+zone('vetraia', { x: 17, y: 14, w: 18, h: 11, if: () => F('oreste') && !F('voci'), run: scena('voci', 'vetraia', 26, 21, 'up') }, { x: 14, y: 30, w: 25, h: 10, if: () => F('lumi') && !F('vertice'), run: async C => { if (await C.choose('Oltre gli alberi si vedono due tende, e molti carri. Da qui in poi non si torna indietro fino a domani.', ['Andiamo', 'Prima ci prepariamo'])) { await vai('aeronave', 8, 10.4, 'right')(C); return; } await scena('vertice', 'vetraia', 26, 28, 'down')(C); } });
 zone('pozzo', { x: 6, y: 25, w: 17, h: 9, if: () => F('voci') && !F('cento'), run: scena('pozzo', 'pozzo', 14.5, 30, 'up') });
-zone('cuore', { x: 9, y: 9, w: 15, h: 11, if: () => F('fronte') && !F('fine4'), run: async C => { await scena('ilaria', 'rocca', 21, 19, 'down')(C); C.save(); await STORY.capitolo5(C); } });
+zone('cuore', { x: 9, y: 9, w: 15, h: 11, if: () => F('fronte') && !F('figlia4'), run: scena('ilaria', 'cuore', 14.6, 16.4, 'up') }, { x: 11, y: 8, w: 11, h: 4.3, if: () => F('figlia4') && !F('coro4'), run: scena('coro', 'cuore', 16, 17, 'down') });
+const chiudi4 = async C => { await scena('finale4', 'rocca', 21, 19, 'down')(C); C.save(); await STORY.capitolo5(C); };
