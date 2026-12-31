@@ -1043,3 +1043,12 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Misurati con e senza, stesse squadre, centocinquanta partite a scontro: a Normale vittorie alla pari o qualche punto in più; a Difficile quattro scontri diventavano più facili di dieci o trenta punti, e lì i nemici sono ora più forti, così si torna alle percentuali di prima.
 - Guardate le nove cose in 2D, tre in 3D, e i comandi in verticale e in orizzontale. Nuova prova `posto`.
 - Limite: i nemici non le usano, e nelle storie a parte non ci sono.
+
+## 0.187.0: accessori che fanno qualcosa
+
+- I quarantaquattro accessori della storia principale davano solo numeri, tranne quattro che insegnano un'arte: si metteva sempre l'ultimo trovato.
+- Ora quaranta hanno un effetto, scelto secondo che cos'è l'oggetto, e scritto nella descrizione. I numeri non cambiano.
+- Misurati uno per uno, trecento partite a testa a Difficile: messi addosso a tutti e quattro valgono fra zero e quattordici punti di vittorie. Fa eccezione la Scarpetta Spaiata (ventisette), che però è una sola e arriva nell'ultimo capitolo.
+- «Indossa il meglio» dà agli effetti il 12% in più sul voto dell'oggetto, e quelli per le arti li conta solo per chi le lancia.
+- Nuova prova `doni`: ogni effetto fa quello che dice, confrontato con lo stesso scontro senza.
+- Limite: gli accessori delle storie a parte restano com'erano.
