@@ -1127,3 +1127,10 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Prova nuova `test/schizzi.cjs`: fogli e posti si raggiungono a piedi, il foglio sta intero in tre misure di schermo, ogni scatola si apre una volta sola. Posti guardati in foto: cinque spostati, perché alberi, tetti e casse li coprivano.
 - `tools/scimmia.cjs` con `OPZ=1` gioca a caso anche con opzioni diverse e disegnando davvero il mondo. Trovato e corretto un ritratto classico che fermava il disegno di uno scontro; ora `test/figure.cjs` li disegna tutti.
 - Limiti: quanto sia facile riconoscere i posti lo può dire solo chi gioca.
+
+## 0.197.0: «Senza fretta»
+
+- Misurate, rigiocando la storia principale, le cose facoltative pronte a ogni obiettivo: una o due nel capitolo 1, da sei a quattordici nel 2, da undici a diciassette nel 3, una decina dopo.
+- Controllato in trentacinque punti della storia che cosa sparisce se non lo si fa: fra conversazioni e scene «Intanto», una conversazione sola, nel capitolo 1.
+- «Che cosa c'è adesso» mostra prima il posto e le persone; il resto è piegato quando le righe sono più di cinque. Ogni tipo si può nascondere (`S.flags.basta`) e rimettere. Prova `test/daffare.cjs` ampliata.
+- Limiti: le frasi nuove delle persone cambiano con la storia, e per questo restano in alto.

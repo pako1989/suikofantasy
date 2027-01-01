@@ -19,7 +19,7 @@ export async function guardaI(W, q) {
 }
 export function intanto(W, dt) {
   if (r && (W.lock || W.map !== dove || (da -= dt) < 0)) via();
-  if (W.map !== dove) { dove = W.map; W.tIntanto = 7; } if (W.lock || S.storia || r || auto.muto || auto.on) return;
+  if (W.map !== dove) { dove = W.map; W.tIntanto = 7; } if (W.lock || S.storia || r || auto.muto || auto.on || S.flags.basta?.intanto) return;
   if ((W.tIntanto = (W.tIntanto ?? 7) - dt) > 0 || W.t < dopo && dopo - W.t <= PAUSA || document.querySelector('#voce')) return; W.tIntanto = 5;
   const q = pronteI(W.map)[0]; if (!q || (W.visti_ ||= {})[q.id]) return; W.visti_[q.id] = 1; da = DURA; W.tVoce = DURA + 2; dopo = W.t + PAUSA;
   r = el('button', '#intanto win', `<b>Intanto, ${esc(q.t)}</b><span>Tocca per vedere</span>`, ui.hud); r.onclick = e => { e.stopPropagation(); guardaI(W, q); };
