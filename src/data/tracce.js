@@ -206,6 +206,16 @@ aren n| Sono i segni di dove si cade.
 @wait 400
 | Sull'ultimo quadrato c'è scritto «Mela». Dentro ci sono due impronte di scarpe, piccole. ${S.flags.nu_chi === 2 ? 'Qualcuno ci ha disegnato intorno una cornice.' : 'Lina ci ha messo accanto una sedia, per chi tiene le cose delicate.'}
 aren f| Quelle sono vere.`, poi: `| Undici quadrati di gesso. Nessuno ci passa sopra. Fanno tutti il giro, anche chi va di fretta.` },
+  // Nessuno ha chiesto dove
+  { inc: 'dove', id: 'lanternaVeT', prop: 'lanternaVe', l: 'Ascolta', seg: 1, map: 'rocca', x: 32.6, y: 7.4, se: c5, dono: { pozione5: 1 },
+    txt: () => `| In cima alla scala la lanterna del minatore è più accesa del solito. Aren non ha l'orecchio di Vera. Eppure, se trattiene il fiato, qualcosa si sente.
+voce n| ...trentotto. Trentanove. Quaranta.
+| Una donna sale di corsa, con un secchio. La luce si alza.
+voce n| ...quarantuno. E poi uno che non mi viene il nome. Non importa. L'ho visto uscire, quindi c'è.
+@wait 500
+aren t| La gente si scorda i nomi. Lui no. Lui non li ha mai saputi.
+| Ci pensa, e gli sembra la cosa più sicura che abbia sentito da giorni.
+voce n| ...quarantadue. Tutti fuori.${S.flags.ve_scelta === 2 ? '\n| Sotto la lanterna c\'è uno sgabello. È di chi fa il turno.' : '\n| Sotto la lanterna qualcuno ha scritto col gesso: «Dove: qui».'}`, poi: `| La luce si alza di un dito, e poi torna giù. Ha contato anche Aren.` },
   // Mezze borse
   { inc: 'mezze', id: 'spicciolaT', look: 'spicciolaMb', map: 'rocca', x: 17.6, y: 16.8, dir: 'down', se: () => cap(4) && !cap(5), dono: { pozione5: 1 },
     txt: () => `spicciolaMb f| Aren! Siamo venute con il carro delle lenzuola! Nuccia dice che qui dormono in tanti, e che nessuno sa piegare.
