@@ -61,7 +61,7 @@ export function preparati(g, gente) {
 }
 export function openMenu(g) {
   return new Promise(res => { let api; const done = () => { g.world.followers(); res(); }; const re = f => { const y = main.scrollTop; main.innerHTML = ''; f(); main.scrollTop = y; };
-    api = shell([['Gruppo', () => gruppo(re)], ['Oggetti', () => oggetti(re)], ['Equipaggia', () => equip(re)], ['Tecniche' + (members().some(k => pronte(k).length) ? ' <sup></sup>' : ''), () => tecniche(re)], S.storia ? ['Quaderno', () => quaderno(main)] : ['Diario' + (novita(tutte()) ? ' <sup></sup>' : ''), () => diario(main, g)], ['Salva', () => salva(main, g, k => { api.close(); g.riprendi(k); })], ['Opzioni', () => opzioni(g)]], done, ultima, i => { ultima = i; }); openMenu.close = () => api.close(); });
+    api = shell([['Gruppo', () => gruppo(re)], ['Oggetti', () => oggetti(re)], ['Equipaggia', () => equip(re)], ['Tecniche' + (!S.flags.basta?.strade && members().some(k => pronte(k).length) ? ' <sup></sup>' : ''), () => tecniche(re)], S.storia ? ['Quaderno', () => quaderno(main)] : ['Diario' + (novita(tutte()) ? ' <sup></sup>' : ''), () => diario(main, g)], ['Salva', () => salva(main, g, k => { api.close(); g.riprendi(k); })], ['Opzioni', () => opzioni(g)]], done, ultima, i => { ultima = i; }); openMenu.close = () => api.close(); });
 }
 // Chi guardare in Equipaggia e Tecniche: una fila di volti, prima chi combatte
 function volti(rifai) {
