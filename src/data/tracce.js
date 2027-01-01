@@ -206,6 +206,14 @@ aren n| Sono i segni di dove si cade.
 @wait 400
 | Sull'ultimo quadrato c'è scritto «Mela». Dentro ci sono due impronte di scarpe, piccole. ${S.flags.nu_chi === 2 ? 'Qualcuno ci ha disegnato intorno una cornice.' : 'Lina ci ha messo accanto una sedia, per chi tiene le cose delicate.'}
 aren f| Quelle sono vere.`, poi: `| Undici quadrati di gesso. Nessuno ci passa sopra. Fanno tutti il giro, anche chi va di fretta.` },
+  // Pronto per domani
+  { inc: 'domani', id: 'bancoTT', prop: 'bancoTq', l: 'Guarda', seg: 1, map: 'rocca', x: 12.6, y: 10.6, se: () => cap(4) && !cap(5), dono: { pozione5: 1 },
+    txt: `| Il banco di Teo è chiuso. Davanti c'è un cartello di lamiera: «PRONTO QUANDO È PRONTO. IL TITOLARE DORME.»
+| Sotto, in piccolo, con un'altra calligrafia: «Non dormo. Ricarico le idee. T.»
+| E sotto ancora: «DORME. L.»
+@wait 400
+| Il quaderno è aperto sull'asse. L'elenco delle cose da aggiustare è tutto spuntato. Resta l'ultima riga: «Latta».
+| È stata cancellata. Accanto c'è scritto: «Basta chiederglielo.»`, poi: `| Da sotto il banco arriva un piccolo fischio, regolare. Il titolare dorme.` },
   // Una porta che canta
   { inc: 'porta', id: 'scarpeJT', prop: 'scarpeJ', l: 'Guarda', seg: 1, map: 'rocca', x: 31.8, y: 11.6, se: () => F('lumi') && !cap(5), dono: { pozione5: 1 },
     txt: () => `| Davanti alla porta del maestro ci sono ${S.flags.via?.saya ? 'otto' : 'nove'} paia di scarpe. Sei sono da bambino. Hanno tutte la punta verso fuori.

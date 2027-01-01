@@ -156,4 +156,10 @@ aren t| ${F('dp_fucina') ? 'Goran aspettava una risposta. Dovevamo chiedere in g
 nives n| Se lui esce, suona. E qualcuno si sveglia.
 @wait 400
 | Sotto le scarpe più piccole c'è un biglietto, piegato in tre. «Non è una porta, ma sa chi torna. Scusate il disturbo. S.»`, poi: `| Due paia di scarpe, con la punta verso fuori. Nessuno le sposta, neanche per spazzare.` },
+  { inc: 'domani', id: 'bancoTS', prop: 'bancoTq', l: 'Guarda', seg: 1, map: 'rocca', x: 12.6, y: 10.6, se: () => cap(4) && !cap(5), dia: 'Teo ha dormito. Ci ha pensato Nives, e lei non ruba: confisca.',
+    txt: () => `| Il banco di Teo è chiuso. C'è un cartello di lamiera: «IL TITOLARE DORME».
+aren t| ${F('tq_banco') ? 'C\'era un quaderno, vicino al sasso. Dovevamo leggerlo.' : F('tq_dorme') ? 'Avevamo detto che aprivamo noi.' : 'Latta mi aveva chiesto di rubare un cacciavite.'}
+nives n| ${F('tq_dorme') ? 'Hanno aspettato fino a sera. Poi ognuno ha preso la cosa che gli sembrava sua. Ferrando macina il pepe con una sveglia.' : 'Gliel\'ho preso io. Non era un furto. Era una terapia.'}
+@wait 400
+| In basso, sul cartello, c'è una riga graffiata con un chiodo: «AVEVA PAURA CHE MI ROMPESSI. GLI HO SPIEGATO. L.»`, poi: `| Il cartello è ancora lì. Da sotto il banco arriva un piccolo fischio, regolare.` },
 ];

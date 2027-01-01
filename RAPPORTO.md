@@ -1095,3 +1095,10 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Misurati con e senza, stesse squadre, 500 scontri per trio a Difficile: vittorie dal 62% al 63%. Uno era più forte degli altri di cinque punti, ritoccato.
 - Prova nuova `test/trii.cjs`: dati, sblocco, costo, i dodici disegni a schermo su tre misure, menu.
 - Limiti: «Auto» non usa i due che curano soltanto, come già succede con le combo che curano. Una persona che li sceglie bene ne ricava più di «Auto».
+
+## 0.193.0: un incarico in più nel capitolo 3
+
+- «Pronto per domani», circa 1500 parole, per tre compagni fra quelli con meno battute nella storia principale. Il capitolo 3 era quello con meno incarichi: ora ne ha quattro.
+- Nessun gioco nuovo: riusa lo sportello, con due schemi che la prova controlla (una soluzione sola, due domande bastano).
+- Un oggetto con il suo effetto e il suo posto nella nicchia, un ritorno e un seguito per chi lo lascia a metà, una conversazione al falò.
+- Scene guardate in foto con due squadre diverse, in verticale e in orizzontale.

@@ -47,6 +47,7 @@ export const DONI = {
   chiaveM: ['scudo', 'Si comincia lo scontro con la difesa aumentata.'],
   nastroP: ['coro', 'A ogni turno, chi è accanto recupera un po\' di PV.'],
   librettoC: ['occhi', 'Avvisa: nessuno prende chi la porta alle spalle.'],
+  cacciaviteTq: ['tacca', 'Anche l\'attacco semplice toglie una tacca di guardia.'],
   serraG: ['spina', 'Chi colpisce da vicino si fa male.'],
   registroH: ['avvio', 'Si comincia lo scontro con 25 PS in più.'],
 };
