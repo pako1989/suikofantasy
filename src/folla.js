@@ -4,7 +4,8 @@ import { S } from './state.js';
 import { T } from './util.js';
 import { ui, el, auto, esc } from './ui.js';
 import { cammino } from './guida.js';
-import { PIAZZE } from './data/folla.js';
+import { PIAZZE, BESTIE } from './data/folla.js';
+import { LOOKS } from './data/looks.js';
 const px = v => v * T + T / 2, py = v => v * T + 20, PASSO = 30, VICINO = T * 1.1, FRA = 25;
 let di = null, P = null, gente = [], fumi = [], scena = null, tScena = 0, tDice = 0;
 const caso = L => L[Math.floor(Math.random() * L.length)], lontano = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
@@ -13,12 +14,12 @@ const fumetto = (e, t, s) => { fumi = fumi.filter(f => f.e !== e || (f.d.remove(
 const via = (W, e) => { W.ents = W.ents.filter(q => q !== e); gente = gente.filter(q => q !== e); };
 // La strada fino a un posto; null se non ci si arriva davvero
 export const strada = (W, e, [x, y]) => { const p = cammino(W, px(x), py(y), 14, e); return p && Math.hypot(p.at(-1)[0] - px(x), p.at(-1)[1] - py(y)) < T ? p : null; };
-const nuovo = (W, look, [x, y], o) => { const e = W.add({ look, id: 'passa_' + look, x, y, dir: 'down', solid: 0, passa: 1, a: .01, ...o }); e.eco = 0; e.fadeTo = 1; gente.push(e); return e; };
+const nuovo = (W, look, [x, y], o) => { const e = W.add({ look, id: 'passa_' + look, x, y, dir: 'down', solid: 0, passa: 1, a: .01, cre: BESTIE[look]?.[0], ...o }); e.eco = 0; e.lena = LOOKS[look].child ? 1.5 : 1; e.fadeTo = 1; gente.push(e); return e; };
 function cammina(W, e, dt) {
   if (!e.via?.length) { e.mv = false; return true; } const [x, y] = e.via[0], dx = x - e.x, dy = y - e.y, d = Math.hypot(dx, dy), h = W.hero, k = lontano(e, h);
   // Se il gruppo gli sta davanti aspetta un momento, poi passa
   if (k < VICINO && (h.x - e.x) * dx + (h.y - e.y) * dy > 0 && (e.fermo = (e.fermo || 0) + dt) < 1.6) { e.mv = false; return false; } if (k > VICINO * 1.4) e.fermo = 0;
-  const v = PASSO * (e.fretta || 1) * dt; e.mv = true; if (d <= v) { e.x = x; e.y = y; e.via.shift(); } else { e.face(dx, dy); e.x += dx / d * v; e.y += dy / d * v; } return false;
+  const v = PASSO * Math.max(e.fretta || 1, e.lena) * dt; e.mv = true; if (d <= v) { e.x = x; e.y = y; e.via.shift(); } else { e.face(dx, dy); e.x += dx / d * v; e.y += dy / d * v; } return false;
 }
 function avvia(W, s) {
   // Se uno dei due sta già passeggiando, ci va lui: mai due persone uguali per strada
@@ -41,6 +42,6 @@ export function folla(W, dt) {
   if (W.lock) { if (fumi.length) pulisci(); for (const e of gente) { e.mv = false; e.fadeTo = W.ents.some(q => q !== e && !q.passa && !q.hidden && lontano(q, e) < T * 1.3) ? 0 : 1; } return; }
   for (const e of gente) if (!e.scena) { e.fadeTo = 1; if ((e.pausa = (e.pausa || 0) - dt) > 0) { e.mv = false; continue; } if (cammina(W, e, dt)) { e.via = strada(W, e, caso(P.giri)) || []; e.pausa = 1 + Math.random() * 4; } }
   if (scena) recita(W, dt); else if ((tScena -= dt) < 0) { tScena = 1; const s = P.scene.find(q => !(S.strada || []).includes(q.id) && q.se() && lontano(W.hero, { x: px(q.dove[0][0]), y: py(q.dove[0][1]) }) < T * 9); if (s) avvia(W, s); }
-  if ((tDice -= dt) < 0) { tDice = .5; const e = !scena && !fumi.length && gente.find(q => !q.detto && !q.scena && q.a > .8 && lontano(q, W.hero) < T * 1.6); if (e) { e.detto = 1; tDice = 9; fumetto(e, caso(P.dice), 2.2); } }
+  if ((tDice -= dt) < 0) { tDice = .5; const e = !scena && !fumi.length && gente.find(q => !q.detto && !q.scena && q.a > .8 && lontano(q, W.hero) < T * 1.6); if (e) { e.detto = 1; tDice = 9; fumetto(e, caso(BESTIE[e.look]?.[1] || P.dice), 2.2); } }
   for (const f of [...fumi]) { if ((f.t -= dt) < 0 || !W.ents.includes(f.e)) { f.d.remove(); fumi.splice(fumi.indexOf(f), 1); continue; } const [x, y] = W.g.r.toScreen(f.e.x, f.e.y, 46), w = f.d.offsetWidth / 2 + 6; f.d.style.visibility = x < -20 || y < 0 || x > innerWidth + 20 || y > innerHeight ? 'hidden' : ''; f.d.style.left = Math.max(w, Math.min(innerWidth - w, x)) + 'px'; f.d.style.top = y + 'px'; }
 }

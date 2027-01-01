@@ -4,7 +4,7 @@ import { SKILLS } from './chars.js';
 Object.assign(SKILLS, {
   chiudiR: { name: 'Brucia e Chiudi', kind: 'arte', pe: 0, quota: .3, range: 6, target: 'ally', cast: 7, fx: 'heal' }, feritaR: { name: 'Ghiaccio sulla Ferita', kind: 'arte', pe: 0, quota: .3, range: 6, target: 'ally', cast: 7, fx: 'heal' }, prorogaR: { name: 'Proroga', kind: 'arte', pe: 0, quota: .3, range: 6, target: 'ally', cast: 7, fx: 'heal' }, puntoR: { name: 'Punto Svelto', kind: 'arte', pe: 0, quota: .3, range: 6, target: 'ally', cast: 7, fx: 'heal' },
   bendeR: { name: 'Bende d\'Ordinanza', kind: 'arte', pe: 0, quota: .3, range: 6, target: 'ally', cast: 7, fx: 'heal' },
-  caricaR: { name: 'Un Giro di Chiave', kind: 'arte', pe: 0, quota: .3, range: 6, target: 'ally', cast: 7, fx: 'heal' },
+  giroChiaveR: { name: 'Un Giro di Chiave', kind: 'arte', pe: 0, quota: .3, range: 6, target: 'ally', cast: 7, fx: 'heal' },
   copreR: { name: 'Davanti a Te', kind: 'tec', ps: 0, copre: 1, range: 4, target: 'ally', dash: 1, svelta: 45, fx: 'guard' },
   addossoR: { name: 'Addosso!', kind: 'tec', ps: 0, buff: 'furia', range: 6, target: 'ally', svelta: 40, fx: 'guard' }, ululatoR: { name: 'Ululato', kind: 'tec', ps: 0, buff: 'furia', range: 6, target: 'ally', svelta: 40, fx: 'guard' }, pagaR: { name: 'Paga Doppia', kind: 'tec', ps: 0, buff: 'furia', range: 6, target: 'ally', svelta: 40, fx: 'guard' }, inchinoR: { name: 'Dopo di Lei', kind: 'tec', ps: 0, buff: 'furia', range: 6, target: 'ally', svelta: 40, fx: 'guard' },
 });
@@ -16,7 +16,7 @@ export const RUOLI = {
   drone: { k: 'arretra' }, balestriere: { k: 'arretra' }, civetta: { k: 'arretra' }, tiratore: { k: 'arretra' }, incendiario2: { k: 'arretra' }, sicario: { k: 'arretra' }, reclutaV: { k: 'cura', id: 'bendeR' },
   // Nelle storie a parte (`st`)
   fanteRU: { k: 'copre', id: 'copreR', st: 1 }, fanteVU: { k: 'copre', id: 'copreR', st: 1 }, tiroRU: { k: 'arretra', st: 1 }, tiroVU: { k: 'arretra', st: 1 },
-  lupoT: { k: 'incita', id: 'ululatoR', st: 1 }, vallettoM: { k: 'copre', id: 'copreR', st: 1 }, operaioM: { k: 'cura', id: 'caricaR', st: 1 },
+  lupoT: { k: 'incita', id: 'ululatoR', st: 1 }, vallettoM: { k: 'copre', id: 'copreR', st: 1 }, operaioM: { k: 'cura', id: 'giroChiaveR', st: 1 },
   guardiaMZ: { k: 'copre', id: 'copreR', st: 1 }, contabileZ: { k: 'cura', id: 'prorogaR', st: 1 },
   persoVMp: { k: 'cura', id: 'bendeR', st: 1 }, persoKMp: { k: 'copre', id: 'copreR', st: 1 },
   requisAs: { k: 'copre', id: 'copreR', st: 1 }, sciacalloAs: { k: 'incita', id: 'addossoR', st: 1 }, sgherroDr: { k: 'incita', id: 'pagaR', st: 1 },

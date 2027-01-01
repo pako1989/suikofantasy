@@ -1,7 +1,7 @@
 // La banda dei fantasmi: protagonisti, nemici e scontri. ATTENZIONE: contiene la trama di questa storia.
 import { CHARS, COMBOS, SKILLS, ITEMS, ENEMIES, FIGHTS } from './chars.js';
 Object.assign(CHARS, {
-  ademaro: { name: 'Ademaro', full: 'Ademaro Lenti', role: 'Accompagnatore', st: { pv: [148, 18], pe: [66, 6], atk: [25, 3.2], dif: [15, 2.1], mag: [19, 2.5], res: [16, 2.2], vel: [11, .7] }, mov: 4, rng: 1, sk: [['lanternaR', 1], ['precedenzaR', 1], ['riposoR', 5]], ris: 'ultimosaluto', bio: 'Ex becchino. Vede i fantasmi così bene che non li distingue dagli altri. Per sicurezza saluta tutti.' },
+  ademaro: { name: 'Ademaro', full: 'Ademaro Lenti', role: 'Accompagnatore', st: { pv: [148, 18], pe: [66, 6], atk: [25, 3.2], dif: [15, 2.1], mag: [19, 2.5], res: [16, 2.2], vel: [11, .7] }, mov: 4, rng: 1, sk: [['lanternaAdR', 1], ['precedenzaR', 1], ['riposoR', 5]], ris: 'ultimosaluto', bio: 'Ex becchino. Vede i fantasmi così bene che non li distingue dagli altri. Per sicurezza saluta tutti.' },
   nilde: { name: 'Nilde', full: 'Nilde Requie', role: 'Titolare', st: { pv: [120, 14], pe: [58, 5], atk: [26, 3.4], dif: [12, 1.7], mag: [14, 1.8], res: [13, 1.8], vel: [16, 1] }, mov: 4, rng: 4, sk: [['salegrosso', 1], ['percepisco', 1], ['traslocoR', 5]], ris: 'attaccapanni', bio: 'Ha ereditato una ditta, una targa e trecento corone di affitto arretrato. «Percepisce». Di solito nella direzione sbagliata.' },
   pellegrino: { name: 'Contabile', full: 'Il contabile', role: 'Contabile', st: { pv: [104, 12], pe: [94, 9], atk: [18, 2.4], dif: [12, 1.6], mag: [23, 3], res: [18, 2.3], vel: [12, .7] }, mov: 3, rng: 3, sk: [['scontoR', 1], ['interessiR', 1], ['pareggioR', 5]], ris: 'bilancio', bio: 'Tiene i conti della ditta. È preciso, è gentile, e nessuno lo ringrazia mai. Il tè lo lascia sempre lì.' },
 });
@@ -10,7 +10,7 @@ COMBOS.push(
   { id: 'quadraR', pair: ['ademaro', 'pellegrino'], name: 'I Conti Tornano', heal: .4, buff: 'scudo', all: 1, d: 'Uno regge la lanterna, l\'altro fa la somma. Cura e protegge tutti.' },
   { id: 'famigliaR', pair: ['nilde', 'pellegrino'], name: 'Ragione Sociale', pow: 2.8, area: 1, el: 'tempo', d: 'Lei non sa perché ha mirato proprio lì. È un\'idea che le è venuta in mente.' });
 Object.assign(SKILLS, {
-  lanternaR: { name: 'Lanterna', kind: 'arte', pe: 10, pow: 1.55, range: 4, el: 'fuoco', cast: 4, fx: 'fire', d: 'Illumina chi preferirebbe di no.' },
+  lanternaAdR: { name: 'Lanterna', kind: 'arte', pe: 10, pow: 1.55, range: 4, el: 'fuoco', cast: 4, fx: 'fire', d: 'Illumina chi preferirebbe di no.' },
   precedenzaR: { name: 'Prego, Dopo di Lei', kind: 'tec', ps: 20, target: 'self', buff: 'scudo', taunt: 1, fx: 'buff', d: 'Si toglie il cappello e aspetta. I nemici se la prendono con lui.' },
   riposoR: { name: 'Buon Riposo', kind: 'tec', ps: 35, pow: 2, range: 1, delay: 20, fx: 'smash', d: 'Un colpo di vanga, molto educato.' },
   ultimosaluto: { name: 'Ultimo Saluto', kind: 'ris', target: 'foes', pow: 2.5, el: 'fuoco', delay: 18, fx: 'fire', d: 'Accende tutti i lumi insieme. Colpisce tutti i nemici.' },
