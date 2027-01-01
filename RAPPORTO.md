@@ -1116,4 +1116,6 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Dodici ostacoli nei luoghi pericolosi della storia principale, con 63 modi di superarli: da due a sei compagni per ogni posto, ognuno a modo suo. Circa 3500 parole nuove e 24 disegni.
 - Stesso premio per tutti, una volta sola. Chi non ha nessuno di adatto lo sa, e può cambiare squadra e tornare; il Diario se lo ricorda finché si è lì.
 - Prova nuova `test/capaci.cjs`: ogni ostacolo si vede, si raggiunge, non chiude strade, e ogni compagno lo supera; foto di tutti i posti, chiusi e aperti.
+- «Intanto»: quattordici scene brevi dei compagni in giro per le città (circa 1300 parole), facoltative e senza premi. Un avviso da toccare, che non ferma niente, e una riga nel Diario. Prova nuova `test/intanto.cjs`; posti guardati in foto, in verticale e in orizzontale.
+- Controllati col dizionario tutti i testi del gioco (611.000 parole) e cercati gli errori più comuni: nessuna correzione necessaria.
 - Limiti: vale per i luoghi che si possono ancora visitare. Chi è già più avanti trova solo quelli che mancano.

@@ -24,6 +24,7 @@ import { pianoCura, curaGruppo } from './cura.js';
 import { segui, consiglia } from './guida.js';
 import { primiPassi, spiega } from './passi.js';
 import { folla } from './folla.js';
+import { intanto } from './intanto.js';
 import { respira } from './tappe.js';
 import { fissa } from './letto.js';
 import { incontra } from './chi.js';
@@ -75,7 +76,7 @@ export class World {
   free(x, y, me) { const st = this.stage; for (const [a, b] of [[-6, -4], [6, -4], [-6, 2], [6, 2]]) if (st.blocked(x + a, y + b)) return false; for (const e of this.ents) if (e !== me && e.solid && !e.hero && !e.hidden && !e.dop && Math.abs(e.x - x) < 14 && Math.abs(e.y - y) < 10) return Math.hypot(e.x - me.x, e.y - me.y) < Math.hypot(e.x - x, e.y - y); return true; }
   move(e, dx, dy) { let ok = false; if (dx && this.free(e.x + dx, e.y, e)) { e.x += dx; ok = true; } if (dy && this.free(e.x, e.y + dy, e)) { e.y += dy; ok = true; } if (!ok && e.hero) { const s = Math.abs(dx) + Math.abs(dy); if (Math.abs(dx) > Math.abs(dy)) for (const k of [-1, 1]) { if (this.free(e.x + dx, e.y + k * 9, e) && this.free(e.x, e.y + k * s * .7, e)) { e.y += k * s * .7; return true; } } else for (const k of [-1, 1]) if (this.free(e.x + k * 9, e.y + dy, e) && this.free(e.x + k * s * .7, e.y, e)) { e.x += k * s * .7; return true; } } return ok; }
   update(dt) {
-    this.t += dt; const h = this.hero; S.time += dt; voci(this, dt); folla(this, dt);
+    this.t += dt; const h = this.hero; S.time += dt; voci(this, dt); folla(this, dt); intanto(this, dt);
     if (!this.lock) {
       if ((this.tCura = (this.tCura || 0) - dt) <= 0) { this.tCura = .4; this.serveCura(); this.scoperta(); }
       const [ax, ay] = axis(), m = Math.hypot(ax, ay); h.mv = m > .1; if (h.mv) { h.face(ax, ay); const v = h.spd * (opts.passo || 1) * (this.andatura || 1) * dt; const ox = h.x, oy = h.y; this.move(h, ax * v, ay * v); if (ay < -.4 && h.y === oy) this.accosta(v); if (Math.hypot(h.x - ox, h.y - oy) > .2) this.trail.unshift([h.x, h.y, h.dir, h.flip]); if (this.trail.length > 90) this.trail.pop(); this.dist = (this.dist || 0) + Math.hypot(h.x - ox, h.y - oy); if (this.dist > 26) { this.dist = 0; passo(this.stage, h.x, h.y); } this.checkSpots(ay); }
