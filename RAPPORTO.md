@@ -1206,3 +1206,10 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 ## 0.207.0: «Nessuno ha chiesto dove»
 
 Contate le battute di ogni compagno nella storia principale, Vera era ultima. Il suo incarico sta nel capitolo 4, alla Rocca, e riusa lo sportello con otto posti uguali per tre interlocutori. I testi reggono con entrambe le decisioni sulle lanterne. Limite: come il ragionamento riesce a chi gioca davvero non si può misurare; ogni rompicapo si risolve con due domande e ogni errore spiega quale risposta non torna.
+
+## 0.208.0: una regola anche per i capi delle storie a parte
+
+- Trentasei scontri di trentadue storie, con i dieci tipi di regola che la storia principale aveva già e parole scritte per ciascuno. Restano fuori chi combatte da solo e chi aveva già qualcosa di suo (vapore, acqua, campo largo, obiettivo).
+- Misurati con e senza regola, stesse squadre, da 120 a 200 partite per difficoltà, con un gruppo automatico che della regola non sa niente. A Normale quasi nessuno si sposta. A Difficile sei sono stati ritoccati; gli altri restano entro una quindicina di punti, quasi tutti fra 50% e 90%.
+- Limite: quanto aiuta capire la regola, a una persona vera, non è misurato.
+- La riga in alto è stata guardata in tutti i trentasei scontri con il gruppo vero di quella storia, a 360×740 e a 860×390: non copre niente.

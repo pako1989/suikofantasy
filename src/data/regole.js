@@ -1,4 +1,4 @@
-// La regola di ogni capo della storia principale: una sola, sempre in vista in alto durante lo scontro, che si può capire e sfruttare. Mai nelle storie a parte. Prova test/regole.cjs.
+// La regola di ogni capo della storia principale: una sola, sempre in vista in alto durante lo scontro, che si può capire e sfruttare. Quelle delle storie a parte sono in regole2.js. Prova test/regole.cjs.
 // Chiave: lo scontro in FIGHTS. k: che cosa fa (metodi `r...` in battle-core.js); t: titolo; d: spiegazione, letta all'inizio e nella scheda del capo; c: il consiglio dopo una sconfitta; n, su, giu: i suoi numeri.
 export const REGOLE = {
   custode: { k: 'fissa', t: 'Guarda chi lo colpisce', d: 'Il Custode si volta verso <b>l\'ultimo che gli ha fatto male</b>, e se può arrivarci colpisce lui. Scegliete voi chi deve essere.', c: 'Il Custode va da chi l\'ha colpito per ultimo: meglio che sia chi regge di più.' },
