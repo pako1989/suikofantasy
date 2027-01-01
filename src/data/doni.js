@@ -1,5 +1,5 @@
-// Che cosa fa ogni accessorio della storia principale, oltre ai numeri (prova test/doni.cjs). DONI: accessorio → [effetto, frase]; la frase si aggiunge alla descrizione.
-// Gli effetti: `EFF` qui sotto, letti come `u.do` in battle-core.js. I sigilli e la scheggia insegnano già un'arte. Un accessorio nuovo della storia principale vuole il suo, altrimenti la prova fallisce.
+// Che cosa fa ogni accessorio, oltre ai numeri (prova test/doni.cjs). DONI: accessorio → [effetto, frase]; la frase si aggiunge alla descrizione.
+// Gli effetti: `EFF` qui sotto, letti come `u.do` in battle-core.js. I sigilli e la scheggia insegnano già un'arte. Un accessorio nuovo vuole il suo, altrimenti la prova fallisce.
 // arti: 1 in EFF se serve solo a chi lancia arti: il consiglio su che cosa indossare ne tiene conto.
 import { ITEMS } from './chars.js';
 export const EFF = {
@@ -52,6 +52,54 @@ export const DONI = {
   cacciaviteTq: ['tacca', 'Anche l\'attacco semplice toglie una tacca di guardia.'],
   serraG: ['spina', 'Chi colpisce da vicino si fa male.'],
   registroH: ['avvio', 'Si comincia lo scontro con 25 PS in più.'],
+  // Le storie a parte e i seguiti. Un effetto deve servire lì: niente `saldo` dove nessuno spinge, `asciutto` dove nessuno rallenta, `pulito` senza veleni, `oro` senza bottega, `occhi` sotto il livello 8, quando nessuno gira alle spalle (lo controlla la prova)
+  bottoneH: ['riparo', 'La prima volta che si scende sotto metà PV, la difesa aumenta.'],
+  lanternaI: ['coro', 'A ogni turno, chi è accanto recupera un po\' di PV.'],
+  regina: ['rapide', 'Le arti arrivano molto prima.'],
+  scarpeZ: ['spalle', 'Alle spalle si colpisce più forte.'],
+  cornettoP: ['risparmio', 'Le arti costano un quinto in meno.'],
+  medagliaN: ['asciutto', 'Chi la porta non rallenta mai.'],
+  ventaglioO: ['guida', 'I nemici si voltano più spesso verso chi lo porta.'],
+  pennaA: ['incrina', 'Le arti tolgono una tacca di guardia in più.'],
+  pinzaT: ['tacca', 'Anche l\'attacco semplice toglie una tacca di guardia.'],
+  guantiT: ['scudo', 'Si comincia lo scontro con la difesa aumentata.'],
+  sciarpaT: ['riparo', 'La prima volta che si scende sotto metà PV, la difesa aumenta.'],
+  ventaglioT: ['risparmio', 'Le arti costano un quinto in meno.'],
+  ditaleU: ['spina', 'Chi colpisce da vicino si fa male.'],
+  cucchiaioU: ['scatto', 'Dopo aver messo a terra qualcuno, il turno torna prima.'],
+  guantiU: ['cura', 'Le cure rendono un terzo in più.'],
+  dadoD: ['fortuna', 'Più colpi critici.'],
+  registroD: ['scudo', 'Si comincia lo scontro con la difesa aumentata.'],
+  piumaD: ['presto', 'Il primo turno arriva prima.'],
+  pennaE: ['incrina', 'Le arti tolgono una tacca di guardia in più.'],
+  calzeE: ['asciutto', 'Chi le porta non rallenta mai.'],
+  gancioQ: ['scatto', 'Dopo aver messo a terra qualcuno, il turno torna prima.'],
+  retinoQ: ['passi', 'Una casella in più a ogni turno.'],
+  pietraJ: ['furia', 'Si comincia lo scontro con l\'attacco aumentato.'],
+  fasciaJ: ['fortuna', 'Più colpi critici.'],
+  grembiuleY: ['guida', 'I nemici si voltano più spesso verso chi lo porta.'],
+  campanaY: ['coro', 'A ogni turno, chi è accanto recupera un po\' di PV.'],
+  occhialiR: ['incrina', 'Le arti tolgono una tacca di guardia in più.'],
+  luminoW: ['asciutto', 'Chi lo porta non rallenta mai.'],
+  fioccoX: ['passi', 'Una casella in più a ogni turno.'],
+  bussolaH: ['presto', 'Il primo turno arriva prima.'],
+  gessettoUd: ['rapide', 'Le arti arrivano molto prima.'],
+  biscottoTn: ['ultimo', 'Una volta per scontro, un colpo che metterebbe a terra lascia 1 PV.'],
+  ferroDr: ['saldo', 'Nessuno sposta chi lo porta.'],
+  mestolinoAp: ['cura', 'Le cure rendono un terzo in più.'],
+  guantiPo: ['spina', 'Chi colpisce da vicino si fa male.'],
+  guantoSp: ['avvio', 'Si comincia lo scontro con 25 PS in più.'],
+  conchCv: ['risparmio', 'Le arti costano un quinto in meno.'],
+  taccaFb: ['saldo', 'Nessuno sposta chi lo porta.'],
+  mattaOb: ['incrina', 'Le arti tolgono una tacca di guardia in più.'],
+  galleOb: ['asciutto', 'Chi lo porta non rallenta mai.'],
+  cordaVTc: ['scatto', 'Dopo aver messo a terra qualcuno, il turno torna prima.'],
+  grembTc: ['saldo', 'Nessuno sposta chi lo porta.'],
+  cuffiaLz: ['occhi', 'Avvisa: nessuno prende chi la porta alle spalle.'],
+  scarponeLz: ['passi', 'Una casella in più a ogni turno.'],
+  compassoCb: ['risparmio', 'Le arti costano un quinto in meno.'],
+  chiodiCb: ['spina', 'Chi colpisce da vicino si fa male.'],
+  chiodoMu: ['riparo', 'La prima volta che si scende sotto metà PV, la difesa aumenta.'],
 };
 // La frase va nella descrizione una volta sola; `dono` è quello che legge il resto del gioco
 export function preparaDoni() { for (const k in DONI) { const it = ITEMS[k]; if (!it || it.dono) continue; it.dono = DONI[k][0]; it.d = (/[.!?]»?$/.test(it.d) ? it.d : it.d + '.') + ' ' + DONI[k][1]; } }

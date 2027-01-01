@@ -1213,3 +1213,8 @@ Contate le battute di ogni compagno nella storia principale, Vera era ultima. Il
 - Misurati con e senza regola, stesse squadre, da 120 a 200 partite per difficoltà, con un gruppo automatico che della regola non sa niente. A Normale quasi nessuno si sposta. A Difficile sei sono stati ritoccati; gli altri restano entro una quindicina di punti, quasi tutti fra 50% e 90%.
 - Limite: quanto aiuta capire la regola, a una persona vera, non è misurato.
 - La riga in alto è stata guardata in tutti i trentasei scontri con il gruppo vero di quella storia, a 360×740 e a 860×390: non copre niente.
+
+## 0.209.0: «Cose che servono»
+
+- Quarantasette accessori delle storie a parte avevano solo numeri. Ora ognuno ha uno degli effetti che la storia principale usa già. Nove scelte della prima stesura sono state cambiate: non servivano contro nessun nemico di quella storia, o erano troppo forti. Le prime le segnala ora la prova.
+- Ventidue scontri in cinque storie a Difficile, ottanta partite con e ottanta senza effetti, accessori addosso: in media nessuna differenza (da -7 a +6, dentro l'oscillazione). Limite: negli altri scontri l'accessorio non era in mano alla squadra che li ha giocati, e non sono stati misurati.
