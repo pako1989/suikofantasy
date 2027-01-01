@@ -26,7 +26,7 @@ export const ULTIMI = {
   'Oltrepassa la porta': ['gatto', 'pesi', 'ruota', 'visite'], 'Trova Ottavia Rell al piano di sopra': ['farina'], 'Riposati alla Rocca. L\'inverno è vicino': ['lana'],
   'Rientra alla Rocca per cominciare il capitolo 4': ['fiori', 'pacco', 'fischio', 'stelle', 'pegni'], // solo nelle partite salvate prima della 0.174.0
   'La notte più lunga: raggiungi il Palazzo dei Cento Specchi': ['fiori', 'pacco', 'fischio', 'stelle', 'pegni', 'domani', 'mezze', 'tazza'], 'Scendi nel pozzo sotto il tronco centrale': ['numero', 'porta'],
-  'Raggiungi la Vetraia: Sarn e Livia sono già là': ['gregge', 'atto', 'conta', 'dove'], 'La torre è aperta. Quando sei pronto, entra': ['piatto', 'fogli', 'chiavi', 'teatro'],
+  'Raggiungi la Vetraia: Sarn e Livia sono già là': ['gregge', 'atto', 'conta', 'dove'], 'La torre è aperta. Quando sei pronto, entra': ['piatto', 'fogli', 'chiavi', 'teatro', 'otto'],
 };
 export const restano = () => S.storia ? [] : INCARICHI.filter(q => ULTIMI[S.obj]?.includes(q.id) && corso(q.id) && q.aperto());
 // Lo mostra il riquadro dell'obiettivo. Sta qui e non in guida.js: importare gli incarichi da un file caricato prima della storia cambia l'ordine in cui i luoghi si riempiono

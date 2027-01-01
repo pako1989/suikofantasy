@@ -177,7 +177,8 @@ export const PERSONE = [
     ['fine', `Erano della Compagnia. Ne conoscevo due.`]]],
   // --- Kharsa ---
   ['ruben', KHARSA, 'imperiale', 'Ruben', 'Lanciere della Terza Lancia', 'm:ruben3', [
-    `A Vostrad tutti dicono che il tenente Vohl li ha traditi. A lui, prima di Ponteluce, aveva dato i guanti. Dice che fa freddo, per un traditore senza guanti.`]],
+    `A Vostrad tutti dicono che il tenente Vohl li ha traditi. A lui, prima di Ponteluce, aveva dato i guanti. Dice che fa freddo, per un traditore senza guanti.`,
+    ['ot_nome', `L'ho ritrovato a Ponteluce, fermo, girato verso il ponte. Stava chiamando uno dei suoi. Il nome non c'era più. Adesso c'è.`]]],
   ['sarn', KHARSA, 'tribuno', 'Tribuno Sarn', 'Comandante di Kharsa', 'ballo', [
     `Ha riportato a casa quattromila uomini dal valico e li ha contati alla porta, uno per uno. Non balla.`,
     ['fine3', `Nel suo taccuino c'è la sua calligrafia che parla di un uomo che lui non ricorda. Gli ho rovinato il sonno. Mi ha ringraziato, crede.`],
