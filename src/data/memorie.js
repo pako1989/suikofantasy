@@ -207,10 +207,10 @@ aren n| E si è girato?
 | Corvo ci pensa. È una cosa seria.
 corvo f| Con un po' di ritardo.`,
   `| Corvo ha la maschera storta. Si vede un occhio, e mezzo sorriso.
-aren n| Le è scivolata.
+aren n| Ti è scivolata.
 corvo n| No. L'ho messa come quel giorno. Mi avete detto: noi sappiamo chi sei.
 corvo n| In undici anni ho avuto quattro nomi e tre paghe. Mai una frase così corta.
-aren n| Quindi la tiene storta?
+aren n| Quindi la tieni storta?
 corvo f| Solo qui. Fuori sono un professionista.`,
   `corvo n| Devo presentarvi il mio primo rapporto da dipendente dell'isola.
 | È un foglio solo. C'è scritto: «Oggi nessuno ha sparato. La zuppa era di fagioli.»
@@ -249,6 +249,61 @@ ilaria n| Bene.
 ilaria n| Se tu mi avessi perdonata subito, avrei pensato che non avevi capito. Così invece cammino con qualcuno che sa tutto, e cammina lo stesso.
 aren n| Hai mangiato?
 ilaria f| ...Quella è scorretta.`]);
+
+M('mValzer', 'Tre fratture sospette', ['nives'], 'nivesBallo', 'cap2', {
+  2: `| Nives si massaggia un piede, seduta su una cassa.
+aren s| Ti sei fatta male?
+nives n| Tu mi hai fatto male. Alla festa. Quando cambia il tempo lo sento ancora.
+aren t| Mi dispiace.
+nives f| Non scusarti. È l'unico dolore di quella notte che mi piace sentire.
+| Batte il tacco per terra, piano. Uno, due, tre.
+nives g| Al prossimo ballo porto gli stivali da neve.`,
+  1: `nives n| «Domani chiediamo spiegazioni.» Te lo ricordi?
+aren t| Sì.
+nives t| Da allora non lo dico più, domani. Dico un giorno preciso. Martedì. Venerdì. Mi sembra che così sia più difficile portarmelo via.
+aren n| E adesso che cosa dici?
+| Lei ci pensa. Dall'altra parte del fuoco Brando canticchia un valzer, malissimo.
+nives f| Adesso, Aren. Fammi posto.` });
+M('mValico', 'Cinque respiri', ['brando'], 'valicoIlaria', 'cap3', [
+  `brando n| «Torna con noi.» Su quel passo. Con quattromila uomini che guardavano.
+aren t| Non ha funzionato.
+brando n| Ragazzo, la capitana a una domanda risponde prima che tu abbia finito di farla. Quella volta ci ha messo cinque respiri. Li ho contati.
+aren s| Perché?
+brando t| Perché io ero ancora arrabbiato, e contare aiuta.
+brando f| Cinque respiri non sono un no.`,
+  `aren n| Le ho chiesto la verità. Ha risposto che l'ultima volta le avevo creduto.
+brando n| Ci ho pensato tutto l'inverno, a quella frase.
+aren n| E che cosa vuol dire?
+brando n| Non lo so. Però so com'è fatta una che mente per farti male. Non ti guarda le mani per vedere se hai i guanti.
+| Attizza il fuoco.
+brando t| Lei te le ha guardate.`,
+  `brando n| Al valico non le hai detto niente. Neanche una parola.
+aren n| Non me ne veniva una giusta.
+brando n| Io avevo quarantun nomi in gola. Li aveva già detti lei, tutti.
+| Restano zitti tutti e due. Dura parecchio, e non pesa.
+brando f| Ecco. Così. Te l'ha insegnato qualcuno, a stare zitto bene.
+aren n| Lei dice che non è stata lei.
+brando g| Allora sono stato io.`]);
+M('mTrave', 'Visto da sopra', ['corvo'], 'corvoScelta', 'fine4', [
+  `aren n| Ti avevo chiesto da che parte stai.
+corvo n| E io avevo risposto: sopra.
+| È seduto per terra, accanto al fuoco, con la schiena contro una cassa. Qualcuno gli ha messo una coperta sulle ginocchia. Non l'ha tolta.
+aren g| Adesso non sei sopra.
+corvo s| ...
+corvo n| È una posizione provvisoria.
+| Lo dice ogni sera.`,
+  `corvo n| Mi avevate chiesto quanto vi costavo. Ho rifatto il conto.
+aren n| Una zuppa.
+corvo n| Trentaquattro zuppe. Una coperta. Tre partite a carte perse apposta da Brando, che crede di non farsi notare.
+aren s| Siamo in debito noi?
+| Corvo sposta le carte che ha in mano. Una ha un angolo piegato.
+corvo f| No. È questo che non torna. Di solito, a questo punto, qualcuno mi chiede qualcosa in cambio.`,
+  `corvo n| Una volta mi avete chiesto perché la maschera.
+aren n| Hai detto che senza, la gente ti parla. Con, ti racconta.
+corvo n| Devo correggere il rapporto. Ieri Nives mi ha raccontato un'ora di cose sue. Io la maschera l'avevo in mano, la stavo pulendo.
+aren f| E tu che cosa hai fatto?
+corvo n| Ho continuato a pulirla. Finché non ha finito.
+corvo f| Era pulita da un pezzo.`]);
 
 // ---------------------------------------------------------------- Le voci lungo la strada
 const fatto = id => S.flags['i_' + id] === 2, prima = c => !F(c);

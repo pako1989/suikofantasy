@@ -11,7 +11,7 @@ const { chromium } = require('playwright');
     for (const [m, i, id, da] of VARIANTI) {
       no(MAPS[m].foes[i]?.[0] === id, `${id}: non è al suo posto`); no(chi(id) !== chi(da), id + ': avversari uguali a ' + da); const lv = Math.max(...FIGHTS[id].foes.map(q => ENEMIES[q[0]].lv || 1));
       const gioca = f => { let w = 0; for (let k = 0; k < 8; k++) { st.newGame(); S.diff = 1; for (const q of ['aren', 'nives', 'brando', 'latta']) { st.addMember(q, lv + 1); S.roster[q].wl = 1 + Math.floor(lv / 4); } S.items = { pozione2: 3 }; st.healAll(); const c = new Core(f); const posti = c.units.map(u => u.x + ',' + u.y); no(new Set(posti).size === posti.length, f + ': due sulla stessa casella'); for (const u of c.alive(1)) no(!(c.cose || []).some(q => q.x === u.x && q.y === u.y) && !(FIGHTS[f].campo?.muri || []).some(q => q[0] === u.x && q[1] === u.y), f + ': ' + u.id + ' sopra a qualcosa'); let n = 0; while (!c.status() && n++ < 500) { c.intenti(); const q = c.next(); if (q.cast) { c.resolveCast(q.cast); continue; } c.startTurn(q.u); c.exec(q.u, c.ai(q.u)); } w += c.status() === 'win'; } return w; };
-      const a = gioca(da), z = gioca(id); no(z >= a - 3, `${id}: vinti ${z} su 8, ${da} ${a}`);
+      let a = gioca(da), z = gioca(id), quante = 8; /* otto partite oscillano: se sembra più duro si rigioca cinque volte tanto */ if (z < a - 2) { for (let k = 0; k < 5; k++) { a += gioca(da); z += gioca(id); } quante = 48; } no(z >= a - quante * .25, `${id}: vinti ${z} su ${quante}, ${da} ${a}`);
     }
     return { err: [...new Set(err)], n, v: VARIANTI.length };
   }).catch(e => { ko(e.stack); return { err: [] }; }); r.err.forEach(ko);
