@@ -4,6 +4,7 @@ import { S } from './state.js';
 import { CHARS, SKILLS } from './data/chars.js';
 import { MAPS } from './data/maps.js';
 import { resta, adatti } from './data/capaci.js';
+import { avuti, ne, perse } from './data/schizzi.js';
 import { pronteI } from './data/intanto.js';
 import { nuoviB } from './data/bacheca.js';
 import { nuoviG } from './data/gazzetta.js';
@@ -29,6 +30,9 @@ export function cose() {
   const o_ = resta(S.map); if (o_) metti('Qui', `${o_.t}: ${adatti(S.map).length ? 'qualcuno in squadra può pensarci' : 'in squadra non c\'è nessuno di adatto, fra gli altri compagni sì'}.`, { map: S.map, id: 'capace' });
   // Che cosa fanno i compagni da un'altra parte, in questa città (data/intanto.js)
   for (const q of pronteI(S.map)) metti('Qui', `Intanto, ${q.t}: ${quanti(q.chi.filter(([k]) => CHARS[k]).length, 'un compagno', 'compagni')} da andare a vedere.`, { intanto: q.id });
+  // Uno schizzo trovato: dove sia il posto lo dice solo il disegno, ma se ci si è dentro lo si avverte (data/schizzi.js)
+  const Z = avuti().filter(q => ne(q.id) === 1 && !perse().includes(q)), z = Z.filter(q => q.qui[0] === S.map); if (z.length) metti('Qui', 'Questo posto somiglia a uno degli schizzi che hai nel Diario, fra le lettere.'); else if (Z.length) metti('In giro', `${quanti(Z.length, 'Uno schizzo', 'schizzi')} da riconoscere: nel Diario, fra le lettere.`);
+  if (F('cap2') && perse().length) metti('La Rocca', 'Sulla strada che porta al Varco qualcuno ha lasciato una scatola di latta.');
   // Le edicole: quella del posto in cui si è, e le altre solo se ci si è già fermati una volta e la strada è aperta
   for (const m in EDICOLE) if (nuoviE(m).length && (m === S.map || F('edi_' + m) && verso(S.map, m))) metti('In giro', `${MAPS[m].name}: all'edicola c'è un numero mai letto.`, { map: m, id: 'edicolaG' });
   if (F('cap2') && !F('soglia1')) {
