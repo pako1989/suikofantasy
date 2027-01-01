@@ -1,4 +1,6 @@
 // Le schermate del Diario: Storia, Personaggi, Il mondo, Lettere e pagine.
+import { guardaI } from './intanto.js';
+import { INTANTO } from './data/intanto.js';
 import { S } from './state.js';
 import { ui, el, esc } from './ui.js';
 import { Audio } from './audio.js';
@@ -58,7 +60,7 @@ export function diario(main, g) {
   // Le cose facoltative pronte adesso (src/daffare.js): toccandone una le luci mostrano la strada, o si apre la scheda giusta
   function adesso() {
     const L = cose(), W = g.world; if (!L.length) return; const s = el('div', 'card win full adesso', '<div class="sp"><h3>Che cosa c\'è adesso</h3></div>', main).firstElementChild; s.parentElement.dataset.sez = 'Adesso'; let prima = '';
-    for (const q of L) { if (q.g !== prima) el('h4', '', prima = q.g, s); const v = q.map && [q.map, q.id], va = v && g.mode === 'world' && meta(W, v); if (q.chi) tasto(`<span>${esc(q.t)}</span><small>Apri</small>`, '', () => apriTecniche(q.chi), s); else if (va) tasto(`<span>${esc(q.t)}</span><small>Strada</small>`, '', () => { chiudiMenu(); setTimeout(() => strada(W, v), 80); }, s); else el('p', '', esc(q.t), s); }
+    for (const q of L) { if (q.g !== prima) el('h4', '', prima = q.g, s); const v = q.map && [q.map, q.id], va = v && g.mode === 'world' && meta(W, v); if (q.intanto) tasto(`<span>${esc(q.t)}</span><small>Guarda</small>`, '', () => { chiudiMenu(); setTimeout(() => guardaI(W, INTANTO.find(z => z.id === q.intanto)), 420); }, s); else if (q.chi) tasto(`<span>${esc(q.t)}</span><small>Apri</small>`, '', () => apriTecniche(q.chi), s); else if (va) tasto(`<span>${esc(q.t)}</span><small>Strada</small>`, '', () => { chiudiMenu(); setTimeout(() => strada(W, v), 80); }, s); else el('p', '', esc(q.t), s); }
   }
   // I favori chiesti per strada: che cosa manca, quelli fatti, quelli rimasti indietro. Se in giro c'è qualcuno che chiede una mano si dice solo dove
   // Più di due già chiusi stanno piegati: qui serve prima quello che c'è da fare
