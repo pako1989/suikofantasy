@@ -31,6 +31,7 @@ import { BESTIE, capitoli, bestie } from './data/bestiario.js';
 import { PESCI, LUOGHI, presi } from './data/pesca.js';
 import { indice } from './indice.js';
 import { ELEM, SKILLS, ITEMS } from './data/chars.js';
+import { effetti } from './effetti.js';
 let sez = 0; const stato = {};
 const SEGNO = { imperatore: '♛', telaio: '✳', bertoN: '' };
 const ritratto = (v, cl = '') => v.look && v.look !== 'vuoto' ? `<img class="${cl}" alt="" data-r="${v.look}">` : `<i class="senza ${cl}">${SEGNO[v.id] || '?'}</i>`;
@@ -103,7 +104,7 @@ export function diario(main, g) {
   function bestia(v) {
     const prima = S.letto?.[v.k] || 0, e = v.e; leggi(v); const riga = (t, x) => `<div><small>${t}</small><span>${x}</span></div>`, tutto = !v.manca;
     const c = el('div', 'win full scheda', `${figura(v, 'grande')}<div class="sp"><small>Capitolo ${v.cap}${e.boss ? ' · Capo' : ''}</small><h3>${esc(e.name)}</h3>${righe(v, prima)}</div>`, main), i = c.querySelector('img'); if (i) i.src = portraitURL(e.look); disegna(c);
-    el('div', 'win full dati', `${riga('Punto debole', e.weak ? `<b style="color:${ELEM[e.weak][1]}">${ELEM[e.weak][0]}</b>` : 'Nessuno')}${riga('Battuti', v.q)}${tutto ? `${riga('Che cosa sa fare', e.sk.map(([k]) => esc(SKILLS[k].name)).join(', '))}${e.nota ? riga('Abitudini', esc(e.nota)) : ''}${e.drop ? riga('Può lasciare', esc(ITEMS[e.drop[0]].name)) : ''}` : riga('Il resto', `Da scoprire: ne ${v.manca === 1 ? 'manca ancora uno' : `mancano ancora ${v.manca}`}.`)}`, main);
+    el('div', 'win full dati', `${riga('Punto debole', e.weak ? `<b style="color:${ELEM[e.weak][1]}">${ELEM[e.weak][0]}</b>` : 'Nessuno')}${riga('Battuti', v.q)}${tutto ? `${riga('Che cosa sa fare', [...new Set(e.sk.map(([k]) => k))].map(k => `<span class="mo">${esc(SKILLS[k].name)}<small>${effetti(SKILLS[k]).join(' · ')}</small></span>`).join(''))}${e.nota ? riga('Abitudini', esc(e.nota)) : ''}${e.drop ? riga('Può lasciare', esc(ITEMS[e.drop[0]].name)) : ''}` : riga('Il resto', `Da scoprire: ne ${v.manca === 1 ? 'manca ancora uno' : `mancano ancora ${v.manca}`}.`)}`, main);
   }
   function pagine() {
     const L = PAGINE.filter(p => trovata(p.id)), M = mancanti(), F = S.flags, cap = F.cap5 ? 5 : F.cap4 ? 4 : F.cap3 ? 3 : F.cap2 ? 2 : 1;
