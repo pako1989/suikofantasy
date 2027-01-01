@@ -162,7 +162,7 @@ spicciolaMb n| Lei è quello che viaggia con la signora delle mezze borse. Io so
 aren s| ${S.flags.mb_scelta ? 'Dovevamo venire con te.' : 'Eri tu, ad Altariva!'}
 spicciolaMb t| Poi ho rifatto il conto. A Nuccia avevo lasciato mezza settimana. E l'altra mezza come faceva?
 @wait 400
-spicciolaMb n| Gliel'ho riportata. Lei mi ha dato un angolo di lenzuolo, e non ha detto niente. È dura, quando non dicono niente.`, poi: `spicciolaMb n| La signora Zaira è passata di qua. Mi sono trovata undici corone nel berretto. Le ho contate due volte: erano tutte.` },
+spicciolaMb n| Gliel'ho riportata. Lei mi ha dato un angolo di lenzuolo, e non ha detto niente. È dura, quando non dicono niente.`, poi: `spicciolaMb n| La signora Zaira è passata di qua. Mi sono trovata undici corone nella giacca. Le ho contate due volte: erano tutte.` },
   { inc: 'domani', id: 'bancoTS', prop: 'bancoTq', l: 'Guarda', seg: 1, map: 'rocca', x: 12.6, y: 10.6, se: () => cap(4) && !cap(5), dia: 'Teo ha dormito. Ci ha pensato Nives, e lei non ruba: confisca.',
     txt: () => `| Il banco di Teo è chiuso. C'è un cartello di lamiera: «IL TITOLARE DORME».
 aren t| ${F('tq_banco') ? 'C\'era un quaderno, vicino al sasso. Dovevamo leggerlo.' : F('tq_dorme') ? 'Avevamo detto che aprivamo noi.' : 'Latta mi aveva chiesto di rubare un cacciavite.'}

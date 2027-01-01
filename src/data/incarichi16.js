@@ -13,8 +13,8 @@ const aperto = () => F('amalia') && !F('fine3') && !F('cap4') && !!S.roster.zair
 INCARICHI.push({ id: 'mezze', t: 'Mezze borse', cap: 3, dove: 'Altariva', premio: 'mezza moneta', aperto,
   ora: () => S.flags.mb_scelta ? `${S.flags.mb_scelta === 1 ? 'Le monete tornano a posto come sono uscite: senza che nessuno se ne accorga.' : 'Le monete si riportano di persona, una porta alla volta.'} Spicciola aspetta vicino al ponte largo, ad Altariva.` : due() ? 'Il cappellaio, il ponte largo, il lavatoio. Zaira è passata da tutti e tre. Nuccia, al lavatoio di Altariva, aspetta notizie.' : `Ad Altariva qualcuno ruba solo metà delle borse. Nuccia, la lavandaia, non è l'unica. ${F('mb_dama') ? 'Manca il gondoliere.' : F('mb_nane') ? 'Manca la signora col vaso.' : 'In piazza si lamentano anche la signora col vaso e il gondoliere.'}`,
   poi: () => S.flags.mb_scelta === 1 ? 'Le mezze borse sono tornate intere, di notte. Ad Altariva danno la colpa all\'umidità.' : 'Spicciola ha riportato le mezze borse di persona. Adesso ha due mani occupate: piega lenzuola.' });
-LOOKS.nucciaMb = { ...LOOKS.donna, skin: '#e2ae88', hair: '#6a4630', style: 'bun', coat: '#7aa0b8', scarf: '#f0e8d8', skirt: '#4a5a78', trim: '#f0e8d8', eye: '#5a4a3a' };
-LOOKS.spicciolaMb = { ...LOOKS.bimba, skin: '#e8b890', hair: '#3a2a30', style: 'short', coat: '#a8763c', skirt: '#4a4a5a', ribbon: undefined, hat: 'berretto', hatc: '#5a6a4a', eye: '#4a8a6a' };
+LOOKS.nucciaMb = { ...LOOKS.donna, skin: '#f2cdb0', hair: '#7a4c34', style: 'bun', coat: '#7aa0b8', scarf: '#f4f2ee', skirt: '#f0eee8', trim: '#f4f2ee', eye: '#7a7a4a' };
+LOOKS.spicciolaMb = { ...LOOKS.bimba, skin: '#e8b890', hair: '#3a2a30', style: 'short', coat: '#8a6a48', scarf: '#2f9a88', skirt: '#4a4a5a', ribbon: undefined, eye: '#4a7ab0' };
 Object.assign(STORY.names, { nucciaMb: 'Nuccia', spicciolaMb: 'Spicciola' });
 ITEMS.mezzaMb = { name: 'Mezza Moneta', slot: 'acc', mod: { atk: 8, vel: 6 }, price: 0, d: 'Attacco +8, Velocità +6. Tagliata a metà con una lima, da una persona molto precisa.' };
 
@@ -197,7 +197,7 @@ gondoliere s| ...Ecco. Adesso non sto zitto.`],
 const nuccia = C => {
   if (!stato('mezze') && aperto()) return scena('chiede', 'altariva', ...QUI)(C);
   if (corso('mezze') && aperto()) return F('mb_ponte') ? D(C, `nucciaMb n| Il nodo lo rifaccio tutte le mattine. Non mi viene mai come a quella là.`) : due() ? scena('conto', 'altariva', 24.9, 31.6, 'up')(C) : D(C, `nucciaMb n| La signora col vaso è davanti al teatro. Nane sta vicino al ponte. Si sentono da qui, quando si lamentano.`);
-  return turns('nucciaMb' + stato('mezze'), ...(fatto('mezze') ? [`nucciaMb f| In due si finisce a mezzogiorno. Non sapevo che dopo mezzogiorno ci fosse ancora tutta quella luce.`, `nucciaMb n| Ieri mi sono trovata una corona in più, in tasca. Gliel'ho rimessa nel berretto. Adesso non so più chi ha cominciato.`] : [`nucciaMb n| Lenzuola del teatro, lenzuola del Banco, lenzuola del circo. Da bagnate sono tutte uguali.`]))(C);
+  return turns('nucciaMb' + stato('mezze'), ...(fatto('mezze') ? [`nucciaMb f| In due si finisce a mezzogiorno. Non sapevo che dopo mezzogiorno ci fosse ancora tutta quella luce.`, `nucciaMb n| Ieri mi sono trovata una corona in più, in tasca. Gliel'ho rimessa nella giacca. Adesso non so più chi ha cominciato.`] : [`nucciaMb n| Lenzuola del teatro, lenzuola del Banco, lenzuola del circo. Da bagnate sono tutte uguali.`]))(C);
 };
 const spicciola = C => corso('mezze') ? scena('fine', 'altariva', ...QUI)(C) : turns('spicciolaMb', `spicciolaMb f| Oggi ho piegato quaranta lenzuola! La signora Nuccia dice che ho le mani veloci. È la prima che lo dice *contenta*.`, `spicciolaMb n| La lima la uso ancora. Nuccia ha una porta che gratta.`)(C);
 
