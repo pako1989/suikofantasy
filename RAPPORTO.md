@@ -1216,5 +1216,5 @@ Contate le battute di ogni compagno nella storia principale, Vera era ultima. Il
 
 ## 0.209.0: «Cose che servono»
 
-- Quarantasette accessori delle storie a parte avevano solo numeri. Ora ognuno ha uno degli effetti che la storia principale usa già. Otto scelte della prima stesura sono state cambiate: non servivano contro nessun nemico di quella storia, o erano troppo forti. Le prime le segnala ora la prova.
+- Quarantasette accessori delle storie a parte avevano solo numeri. Ora ognuno ha uno degli effetti che la storia principale usa già. Nove scelte della prima stesura sono state cambiate: non servivano contro nessun nemico di quella storia, o erano troppo forti. Le prime le segnala ora la prova.
 - Ventidue scontri in cinque storie a Difficile, ottanta partite con e ottanta senza effetti, accessori addosso: in media nessuna differenza (da -7 a +6, dentro l'oscillazione). Limite: negli altri scontri l'accessorio non era in mano alla squadra che li ha giocati, e non sono stati misurati.
