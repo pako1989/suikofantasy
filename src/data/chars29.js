@@ -11,7 +11,7 @@ COMBOS.push(
   { id: 'rimorchioCv', pair: ['ambraCv', 'teseoCv'], name: 'Tira e Molla', pow: 2.9, area: 0, el: 'terra', delay: 22, d: 'Lei lo aggancia, lui lo aspetta con la spalla. Il nemico fa tutta la strada da solo.' },
   { id: 'spruzzoCv', pair: ['ambraCv', 'sirioCv'], name: 'Spreco', pow: 2.6, area: 1, el: 'acqua', slow: 1, d: 'Un otre intero, una folata. Ad Ambra piange il cuore ogni volta. Colpisce un\'area e rallenta.' },
   { id: 'panniCv', pair: ['sirioCv', 'teseoCv'], name: 'Tempesta in Borraccia', pow: 2.8, area: 1, el: 'fuoco', d: 'La fiasca di Teseo e il vento di Sirio. Mai vicino alle tende. Colpisce un\'area.' },
-  { id: 'terzaCv', pair: ['ambraCv', 'diomiCv'], name: 'Contate Insieme', healPct: .45, buff: 'scudo', target: 'allies', d: 'Una comincia dall\'uno, l\'altra dall\'ultimo. Si incontrano a metà. Cura e protegge tutti.' });
+  { id: 'terzaCv', pair: ['ambraCv', 'diomiCv'], name: 'Contate Insieme', heal: .45, buff: 'scudo', d: 'Una comincia dall\'uno, l\'altra dall\'ultimo. Si incontrano a metà. Cura e protegge tutti.' });
 Object.assign(SKILLS, {
   raffioCv: { name: 'Raffio', kind: 'tec', ps: 16, pow: 1.4, range: 4, spinge: -2, delay: 8, fx: 'slash', d: 'Serve per le ceste. Prende e tira: il bersaglio viene più vicino di due caselle.' },
   razioneCv: { name: 'Mezza Razione', kind: 'arte', pe: 12, heal: 1.8, range: 5, target: 'ally', cast: 5, fx: 'heal', d: 'Mezza, perché l\'altra mezza serve domani. Cura un compagno.' },

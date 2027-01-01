@@ -9,7 +9,7 @@ Object.assign(CHARS, {
 COMBOS.push(
   { id: 'cardineMu', pair: ['toscaMu', 'moseMu'], name: 'Porta in Faccia', pow: 2.9, area: 0, el: 'terra', delay: 20, d: 'Uno tiene la porta, l\'altra ci si butta contro. Fa perdere molto tempo.' },
   { id: 'torciaMu', pair: ['elkeMu', 'rutaMu'], name: 'Grappa Infiammabile', pow: 2.9, area: 1, el: 'fuoco', delay: 12, d: 'La medicina di Ruta, sulla punta di un dardo. Colpisce un\'area.' },
-  { id: 'cambioMu', pair: ['toscaMu', 'rutaMu'], name: 'Un\'Ora di Sonno', healPct: .36, buff: 'scudo', target: 'allies', d: 'Una veglia, gli altri dormono. A turno. Cura e protegge tutti.' });
+  { id: 'cambioMu', pair: ['toscaMu', 'rutaMu'], name: 'Un\'Ora di Sonno', heal: .36, buff: 'scudo', d: 'Una veglia, gli altri dormono. A turno. Cura e protegge tutti.' });
 Object.assign(SKILLS, {
   spallaMu: { name: 'Spallata', kind: 'tec', ps: 16, pow: 1.6, range: 1, spinge: 1, fx: 'smash', d: 'Come con le porte bloccate dal ghiaccio. Allontana il bersaglio di una casella.' },
   conmeMu: { name: 'Dietro di Me', kind: 'tec', ps: 20, target: 'self', taunt: 1, buff: 'scudo', fx: 'buff', d: 'Lo dice sempre piano. I nemici attaccano lei, che è protetta.' },

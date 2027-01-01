@@ -8,7 +8,7 @@ Object.assign(CHARS, {
 COMBOS.push(
   { id: 'scandaglioCb', pair: ['marziaCb', 'gaspareCb'], name: 'Scandaglio', pow: 3, area: 0, el: 'acqua', delay: 22, d: 'Lei segna il punto, lui ci lascia cadere l\'ancora. Fa perdere molto tempo.' },
   { id: 'aquiloneCb', pair: ['marziaCb', 'pilarCb'], name: 'Veduta dall\'Alto', pow: 2.8, area: 1, el: 'vento', delay: 16, d: 'Una carta legata a un aquilone. Da lassù i nemici sono solo puntini. Colpisce un\'area.' },
-  { id: 'cordataCb', pair: ['gaspareCb', 'pilarCb'], name: 'In Cordata', healPct: .38, buff: 'scudo', target: 'allies', d: 'Lui tiene, lei tira. Non cade nessuno. Cura e protegge tutti.' });
+  { id: 'cordataCb', pair: ['gaspareCb', 'pilarCb'], name: 'In Cordata', heal: .38, buff: 'scudo', d: 'Lui tiene, lei tira. Non cade nessuno. Cura e protegge tutti.' });
 Object.assign(SKILLS, {
   correggiCb: { name: 'Correzione', kind: 'arte', pe: 10, pow: 1.65, range: 5, el: 'tempo', delay: 10, cast: 4, fx: 'time', d: 'Una riga sola, tirata bene. Fa perdere tempo.' },
   legendaCb: { name: 'Legenda', kind: 'arte', pe: 12, target: 'ally', range: 5, heal: 1.75, buff: 'scudo', cast: 4, fx: 'heal', d: 'Spiega a un compagno dove si trova, e che va tutto bene. Cura e protegge.' },

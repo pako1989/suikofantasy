@@ -7,7 +7,7 @@ Object.assign(CHARS, {
 });
 COMBOS.push(
   { id: 'filoLz', pair: ['orsolaLz', 'brizioLz'], name: 'Linea Diretta', pow: 2.9, area: 1, el: 'luce', delay: 18, d: 'Lui tende il filo, lei infila lo spinotto. Risponde qualcuno di molto arrabbiato. Colpisce un\'area.' },
-  { id: 'paneLz', pair: ['orsolaLz', 'savinaLz'], name: 'Pane e Telefono', healPct: .38, buff: 'scudo', target: 'allies', d: 'Chi ha fame non ascolta, chi mangia sì. Cura e protegge tutti.' },
+  { id: 'paneLz', pair: ['orsolaLz', 'savinaLz'], name: 'Pane e Telefono', heal: .38, buff: 'scudo', d: 'Chi ha fame non ascolta, chi mangia sì. Cura e protegge tutti.' },
   { id: 'monteLz', pair: ['brizioLz', 'savinaLz'], name: 'Porta Chiusa', pow: 3.1, area: 0, el: 'terra', delay: 22, d: 'Lui la regge, lei la sbatte. Fa perdere molto tempo.' });
 Object.assign(SKILLS, {
   spinottoLz: { name: 'Spinotto', kind: 'tec', ps: 18, pow: 1.5, range: 4, spinge: -1, slow: 1, fx: 'slash', d: 'Filo, presa, strattone. Avvicina di una casella e rallenta.' },

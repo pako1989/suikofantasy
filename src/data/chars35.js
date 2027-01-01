@@ -18,7 +18,7 @@ Object.assign(CHARS, {
 });
 COMBOS.push(
   { id: 'fratelliDr', pair: ['gelsaDr', 'manlioDr'], name: 'Alzati, è Tardi', pow: 2.9, area: 0, el: 'vento', delay: 20, d: 'Lui suona, lei toglie la coperta. Funzionava anche a sei anni. Fa perdere molto tempo.' },
-  { id: 'mestiereDr', pair: ['gelsaDr', 'santeDr'], name: 'Il Mestiere', healPct: .36, buff: 'scudo', target: 'allies', d: 'Quattro mani, una brusca, nessuna parola. Cura e protegge tutti.' },
+  { id: 'mestiereDr', pair: ['gelsaDr', 'santeDr'], name: 'Il Mestiere', heal: .36, buff: 'scudo', d: 'Quattro mani, una brusca, nessuna parola. Cura e protegge tutti.' },
   { id: 'minestraDr', pair: ['gelsaDr', 'pastinaDr'], name: 'Minestra Bollente', pow: 2.9, area: 1, el: 'fuoco', delay: 14, d: 'Lei lancia il secchio, lui ci soffia sopra. Colpisce un\'area.' });
 Object.assign(SKILLS, {
   forconeDr: { name: 'Forcone', kind: 'tec', ps: 18, pow: 1.6, range: 2, spinge: 1, fx: 'slash', d: 'Come con il fieno, ma il fieno non insulta. Allontana il bersaglio di una casella.' },

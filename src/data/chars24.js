@@ -7,7 +7,7 @@ Object.assign(CHARS, {
 });
 COMBOS.push(
   { id: 'mestoloAp', pair: ['arenZ', 'brandoAp'], name: 'Il Mestolo Giusto', pow: 3.9, area: 0, el: 'fuoco', delay: 30, d: 'Uno lancia il mestolo, l\'altro sa già dove cadrà. Tre colpi sul bordo: vuol dire che è buona.' },
-  { id: 'ostiAp', pair: ['brando', 'brandoAp'], name: 'Due Osti', healPct: .5, buff: 'scudo', target: 'allies', d: 'Litigano sul sale, e intanto servono tutti. Cura e protegge il gruppo.' },
+  { id: 'ostiAp', pair: ['brando', 'brandoAp'], name: 'Due Osti', heal: .5, buff: 'scudo', d: 'Litigano sul sale, e intanto servono tutti. Cura e protegge il gruppo.' },
   { id: 'contrappesoAp', pair: ['arenX2', 'pesatriceX'], name: 'Contrappeso', pow: 3.3, area: 1, el: 'vento', delay: 24, d: 'Lui salta su un piatto, il nemico parte dall\'altro. Colpisce un\'area.' });
 Object.assign(SKILLS, {
   taraAp: { name: 'Tara', kind: 'tec', ps: 18, pow: 1.6, range: 2, delay: 14, fx: 'smash', d: 'Toglie dal conto quello che non serve. Di solito, l\'equilibrio. Fa perdere tempo al bersaglio.' },

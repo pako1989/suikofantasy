@@ -7,7 +7,7 @@ Object.assign(CHARS, {
 });
 COMBOS.push(
   { id: 'spiedoCu', pair: ['tessaCu', 'corradoCu'], name: 'Dal Bosco al Piatto', pow: 3, area: 0, el: 'fuoco', delay: 18, d: 'Lui lo prende, lei lo cuoce. L\'ordine è importante.' },
-  { id: 'comandaCu', pair: ['tessaCu', 'tappoCu'], name: 'Comanda Doppia', healPct: .45, buff: 'scudo', target: 'allies', d: 'Due piatti per braccio, e nessuno resta senza. Cura e protegge tutto il gruppo.' },
+  { id: 'comandaCu', pair: ['tessaCu', 'tappoCu'], name: 'Comanda Doppia', heal: .45, buff: 'scudo', d: 'Due piatti per braccio, e nessuno resta senza. Cura e protegge tutto il gruppo.' },
   { id: 'tavolataCu', pair: ['corradoCu', 'tappoCu'], name: 'Sotto il Tavolo', pow: 2.7, area: 1, el: 'terra', delay: 20, d: 'Uno rovescia la tavola, l\'altro era già sotto. Colpisce un\'area.' });
 Object.assign(SKILLS, {
   mattareCu: { name: 'Mattarello', kind: 'tec', ps: 16, pow: 1.55, range: 1, delay: 14, fx: 'smash', d: 'Di faggio, sessanta centimetri. Fa perdere tempo al bersaglio.' },

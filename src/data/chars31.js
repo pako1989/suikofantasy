@@ -8,7 +8,7 @@ Object.assign(CHARS, {
 });
 COMBOS.push(
   { id: 'carroOb', pair: ['odillaOb', 'virgilioOb'], name: 'Trecento Metri di Strada', pow: 2.7, area: 1, el: 'terra', delay: 16, d: 'Lei sale, lui parte. Il mulo è d\'accordo. Colpisce un\'area.' },
-  { id: 'rigaOb', pair: ['odillaOb', 'faustaOb'], name: 'Scritto sulla Pelle', healPct: .38, buff: 'furia', target: 'allies', d: 'Una detta, l\'altra scrive. Quello che è scritto resta. Cura tutti e aumenta l\'attacco.' },
+  { id: 'rigaOb', pair: ['odillaOb', 'faustaOb'], name: 'Scritto sulla Pelle', heal: .38, buff: 'furia', d: 'Una detta, l\'altra scrive. Quello che è scritto resta. Cura tutti e aumenta l\'attacco.' },
   { id: 'turnoOb', pair: ['virgilioOb', 'faustaOb'], name: 'Il Cambio di Guardia', pow: 2.9, area: 0, el: 'fuoco', delay: 20, d: 'Lui tiene la lanterna, lei no. Non si sono mai messi d\'accordo, e funziona.' });
 Object.assign(SKILLS, {
   definizOb: { name: 'Definizione', kind: 'arte', pe: 11, pow: 1.65, range: 5, el: 'luce', cast: 5, delay: 10, fx: 'holy', d: 'Dice che cos\'è, con precisione. A chi è fatto di nebbia non piace. Fa perdere tempo.' },
