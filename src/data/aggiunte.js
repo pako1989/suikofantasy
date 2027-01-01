@@ -12,6 +12,7 @@ export const AGGIUNTE = [
   { da: '0.179.0', t: 'Commissioni', d: 'Alla bacheca della Rocca si affidano piccole richieste a due compagni che non stanno combattendo. Tornano con qualcosa in mano.', se: alla },
   { da: '0.187.0', t: 'Accessori', d: 'Ogni accessorio adesso ha un effetto suo, scritto nella descrizione. Vale la pena riguardare quelli che hai.' },
   { da: '0.171.0', t: 'Imparare da un compagno', d: 'Chi vince molti scontri accanto a un compagno può imparare una sua tecnica. Si sceglie dal menu, in Tecniche.', se: provati },
+  { da: '0.192.0', t: 'Colpi a tre', d: 'Certi gruppi di tre compagni, se hanno già vinto dieci scontri insieme, possono colpire in tre. Quali sono si legge nel menu, in Tecniche.', se: provati },
   { da: '0.173.0', t: 'Come si combatte', d: 'Le spiegazioni degli scontri si rileggono dalle Opzioni, quando vuoi.' },
   { da: '0.118.0', t: 'Parole da toccare', d: 'Nei dialoghi, le parole sottolineate aprono la loro pagina del Diario.' },
 ];
