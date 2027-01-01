@@ -27,7 +27,7 @@ export async function passeggia(g, s) {
   Object.assign(S, { v: 1, storia: 'giro', eroe: storia(s).eroe, diff: 1, map: q.c.m, flags: { giro: s }, party: [], roster: {}, items: {}, gold: 0, time: 0, chests: {}, met: {}, bond: {}, chat: {}, obj: '' }); addMember(S.eroe, 8); S.party = [S.eroe];
   g.world.enter(q.c.m, q.c.x, q.c.y + 1, 'down', true); lontano(g.world); ui.showHud(true); await g.fade(0, 700); await g.world.run(async C => { C.scene(); await D(C, '| Non c\'è più nessuno. È rimasto il posto, come quando si torna dopo tanto tempo.\n| Da qualche parte, in giro, c\'è una cosa con uno spago azzurro.'); C.obj('Cerca la cosa con lo spago azzurro. Dal menu si torna al titolo'); });
 }
-export const congeda = async W => { if (auto.on || await ui.choose('È solo una passeggiata: la tua partita non cambia.', ['Resta ancora', 'Torna al titolo'], { menu: 1 }) === 1) W.g.theEnd(); };
+export const congeda = async W => { W.lock++; const n = auto.on ? 1 : await ui.choose('È solo una passeggiata: la tua partita non cambia.', ['Resta ancora', 'Torna al titolo'], { menu: 1 }); W.lock--; if (n === 1) W.g.theEnd(); };
 // Va chiamata dopo gli agganci di tutte le storie
 export function lega() {
   const una = { npcs: STORY.npcs, dress: STORY.dress, music: STORY.music, env: STORY.env, noFoes: STORY.noFoes, exit: STORY.exit };

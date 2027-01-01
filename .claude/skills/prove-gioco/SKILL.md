@@ -42,6 +42,8 @@ In `#prova` il mondo **non si disegna**: per le foto va fatto partire il ciclo d
 | file, uso senza rete | `rete`, `orfani` |
 | ogni versione | `novita` |
 
+Per una storia nuova, o dopo aver toccato interfaccia e scene: `tools/scimmia.cjs`, che tocca a caso e trova blocchi ed errori (uso in cima al file). Dieci secondi per partita bastano; un guaio va riprodotto prima di correggerlo.
+
 Poi **sempre la serie completa** prima di unire. `pesca` misura tempi reali: da sola, dopo le altre.
 
 ## Quando una prova fallisce

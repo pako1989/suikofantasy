@@ -31,7 +31,8 @@ export async function torna(C, visto) {
   await C.fade(0, 700); if (visto) ui.toast(o.leg ? `Racconti ascoltati: <b>${Object.keys(S.racconti).length} di ${LEGGENDE.length}</b>` : `Rivissuti: <b>${S.occhi.length} di ${OCCHI.length}</b>`);
 }
 // Nel ricordo il pulsante del menu serve solo per uscirne
-export const esci = async W => { const n = auto.on ? 0 : await ui.choose(adesso().leg ? 'È un racconto: si può smettere di ascoltare.' : 'È un ricordo: non si può cambiare niente.', ['Continua', 'Torna al presente'], { menu: 1 }); if (n === 1) await W.run(C => torna(C, 0)); };
+// (finché la domanda è aperta non si cammina e non si parla: due scene insieme bloccherebbero il gioco)
+export const esci = async W => { W.lock++; const n = auto.on ? 0 : await ui.choose(adesso().leg ? 'È un racconto: si può smettere di ascoltare.' : 'È un ricordo: non si può cambiare niente.', ['Continua', 'Torna al presente'], { menu: 1 }); W.lock--; if (n === 1) await W.run(C => torna(C, 0)); };
 // Una scena del ricordo: se finisce con 'fine', si torna al presente
 const scena = f => async C => { const o = adesso(); C.scene(); const r = typeof f === 'string' ? await D(C, f) : await f(C); if (r === 'fine' && adesso() === o) await torna(C, 1); };
 
