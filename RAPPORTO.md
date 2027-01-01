@@ -1202,3 +1202,7 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Circa 1100 parole, in tre scene, più un ritorno alla Rocca nel capitolo 4, diverso per chi l'ha finito e per chi l'ha lasciato in sospeso. Nessun gioco nuovo: è «farsi trovare», con una carta sua, che ha una via sola (lo controlla `test/incarichi.cjs`).
 - Scene riguardate in foto, in verticale e in orizzontale, e spostate due volte: la canna da pesca copriva chi parlava.
 - Guardati e non toccati: diciassette rompicapi su quattro misure di schermo (niente fuori dal bordo), le scelte delle storie a parte.
+
+## 0.207.0: «Nessuno ha chiesto dove»
+
+Contate le battute di ogni compagno nella storia principale, Vera era ultima. Il suo incarico sta nel capitolo 4, alla Rocca, e riusa lo sportello con otto posti uguali per tre interlocutori. I testi reggono con entrambe le decisioni sulle lanterne. Limite: come il ragionamento riesce a chi gioca davvero non si può misurare; ogni rompicapo si risolve con due domande e ogni errore spiega quale risposta non torna.
