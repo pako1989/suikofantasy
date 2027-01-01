@@ -1,4 +1,5 @@
 // Menu di gioco: gruppo, oggetti, equipaggiamento, tecniche, diario, salvataggi, opzioni. E le botteghe.
+import { indice } from './indice.js';
 import { INSEGNA } from './data/maestri.js';
 import { elenco } from './lezioni.js';
 import { maestri, impara } from './maestri.js';
@@ -11,7 +12,7 @@ import { portraitURL, miniatura } from './art/portraits.js';
 import { salva } from './salvataggi.js';
 import { ANIME } from './data/ritratti.js';
 import { Audio } from './audio.js';
-import { pianoCura, curaGruppo } from './cura.js';
+import { pianoCura, curaGruppo, inOrdine } from './cura.js';
 import { STORY } from './data/story.js';
 import { diario } from './diario.js';
 import { quaderno } from './quaderno.js';
@@ -84,7 +85,8 @@ function squadre(rifai) {
 function oggetti(re) {
   const ids = Object.keys(S.items); if (!ids.length) el('p', 'full', 'Lo zaino è vuoto.', main);
   const usabile = k => ['heal', 'pe', 'healall', 'ps'].includes(ITEMS[k].use), G = [['Da usare', usabile], ['In battaglia', k => ITEMS[k].use && !usabile(k)], ['Da indossare', k => ITEMS[k].slot], ['Perle', k => ITEMS[k].perla], ['Oggetti importanti', k => !ITEMS[k].use && !ITEMS[k].slot && !ITEMS[k].perla]];
-  for (const [t, f] of G) { const L = ids.filter(f); if (L.length) el('h4', 'full', t, main); for (const id of L) { const it = ITEMS[id], c = el('div', 'card win', `<div class="sp"><h3>${it.name} ×${S.items[id]}</h3><p>${it.d}</p></div>`, main); if (usabile(id)) btn('Usa', () => usa(id, re), c); else if (it.slot) { c.firstElementChild.insertAdjacentHTML('beforeend', aChiServe(id)); btn('Indossa', () => { sel = aChi(id) || sel; vaiA(2); }, c); } else if (it.perla) btn('Lega', () => vaiA(2), c); } }
+  for (const [t, f] of G) { const L = ids.filter(f); if (f === usabile) L.sort(inOrdine); if (L.length) el('h4', 'full', t, main).dataset.sez = t.replace('Oggetti importanti', 'Importanti'); for (const id of L) { const it = ITEMS[id], c = el('div', 'card win', `<div class="sp"><h3>${it.name} ×${S.items[id]}</h3><p>${it.d}</p></div>`, main); if (usabile(id)) btn('Usa', () => usa(id, re), c); else if (it.slot) { c.firstElementChild.insertAdjacentHTML('beforeend', aChiServe(id)); btn('Indossa', () => { sel = aChi(id) || sel; vaiA(2); }, c); } else if (it.perla) btn('Lega', () => vaiA(2), c); } }
+  indice(main);
 }
 function usa(id, re, prima) {
   const it = ITEMS[id], alto = prima ?? main.scrollTop, back = () => { re(() => oggetti(re)); main.scrollTop = alto; }; main.innerHTML = ''; btn('‹ Indietro', back, el('div', 'full', '', main));
