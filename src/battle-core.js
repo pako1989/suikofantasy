@@ -8,7 +8,7 @@ import { COPRO, INSIEME, PARTE } from './data/copro.js';
 import { ARRESI, RESA } from './data/resa.js';
 import { PARLA, VOLTE } from './data/parla.js';
 import { REGOLE } from './data/regole.js';
-import { opera, S, stats, skillsOf, diff, salita, perleDi, bloccato, eroe } from './state.js';
+import { PIU, opera, S, stats, skillsOf, diff, salita, perleDi, bloccato, eroe } from './state.js';
 export const GW = 9, GH = 6; // la larghezza vera è quella dello scontro: `core.w`
 const ALTURA = 1.25; // danni in più per chi colpisce dall'alto verso il basso
 const K = 58; export const dist = (a, b) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
@@ -140,7 +140,7 @@ export class Core {
   }
   plauso(ev, u, n, s) { this.plausi = Math.max(0, Math.min(100, this.plausi + n)); ev.push({ t: 'txt', u, s: s || `Applausi +${n}` }); }
   squadra() { return this.units.filter(u => !u.side && !u.fermo && u.pv > 0); }
-  foe(id, x, y, o) { const e = { ...ENEMIES[id], ...o }, n = this.cnt[id] = (this.cnt[id] || 0) + 1; if (!this.f.tut) { if (S.flags.plus || this.f.cresce) this.cresce(e); e.pv = Math.round(e.pv * this.diff.pv * (e.boss ? 1.08 : 1)); const k = e.boss ? 1.12 : e.lv > 8 ? 1.05 : 1; e.atk = Math.round(e.atk * k); e.mag = Math.round(e.mag * k); const lv = (this.f.lieve || 1) * (this.diff.altrove && this.f.clemente || 1); if (lv !== 1) for (const z of ['pv', 'atk', 'mag']) e[z] = Math.round(e[z] * lv); /* la guardia toglie mosse ai nemici: qui le restituisce in forza */ e.vel = Math.round(e.vel * (1 + (this.diff.vel || 0) * this.salita)); e.forza = 1 + ((e.boss ? this.diff.capi : this.diff.forte) || 0) * this.salita + (S.storia || this.f.meta || this.f.foes.some(q => ENEMIES[q[0]].boss) ? 0 : (this.diff.presto || 0) * Math.max(0, 1 - 2 * this.salita)); } const u = { ...e, id: id + n, kind: id, name: e.name + (this.many(id) ? ' ' + 'ABCDEF'[(n - 1) % 6] : ''), side: 1, x, y, maxPv: e.pv, ...(e.vapore ? { vap: e.vapore } : {}), ps: 0, pe: 0, st: {}, foe: 1, el: null, big: !!e.big, piano: null }; u.gd = u.gdMax = this.f.tut ? 0 : e.gd ?? (e.boss ? 8 : e.big ? 5 : e.guardia ? 4 : e.lv <= 8 ? 2 : 3); if (u.gd && this.salita) u.gd = u.gdMax += this.diff.gd || 0; u.fac = [-1, 0]; this.units.push(u); return u; }
+  foe(id, x, y, o) { const e = { ...ENEMIES[id], ...o }, n = this.cnt[id] = (this.cnt[id] || 0) + 1; if (!this.f.tut) { if (S.flags.plus || this.f.cresce) this.cresce(e); const su = this.piu; e.pv = Math.round(e.pv * this.diff.pv * (e.boss ? 1.08 : 1)); const k = e.boss ? 1.12 : e.lv > 8 ? 1.05 : 1; e.atk = Math.round(e.atk * k); e.mag = Math.round(e.mag * k); const lv = (this.f.lieve || 1) * (this.diff.altrove && this.f.clemente || 1); if (lv !== 1) for (const z of ['pv', 'atk', 'mag']) e[z] = Math.round(e[z] * lv); /* la guardia toglie mosse ai nemici: qui le restituisce in forza */ e.vel = Math.round(e.vel * (1 + (this.diff.vel || 0) * this.salita)); if (su) { e.pv = Math.round(e.pv * (1 + PIU.pv * su)); for (const z of ['atk', 'mag']) e[z] = Math.round(e[z] * (1 + PIU.forza * su)); e.vel = Math.round(e.vel * (1 + PIU.vel * su)); } e.forza = 1 + ((e.boss ? this.diff.capi : this.diff.forte) || 0) * this.salita + (S.storia || this.f.meta || this.f.foes.some(q => ENEMIES[q[0]].boss) ? 0 : (this.diff.presto || 0) * Math.max(0, 1 - 2 * this.salita)); } const u = { ...e, id: id + n, kind: id, name: e.name + (this.many(id) ? ' ' + 'ABCDEF'[(n - 1) % 6] : ''), side: 1, x, y, maxPv: e.pv, ...(e.vapore ? { vap: e.vapore } : {}), ps: 0, pe: 0, st: {}, foe: 1, el: null, big: !!e.big, piano: null }; u.gd = u.gdMax = this.f.tut ? 0 : e.gd ?? (e.boss ? 8 : e.big ? 5 : e.guardia ? 4 : e.lv <= 8 ? 2 : 3); if (u.gd && this.salita) u.gd = u.gdMax += this.diff.gd || 0; u.fac = [-1, 0]; this.units.push(u); return u; }
   // Svolte di uno scontro: scattano quando il capo scende sotto una soglia (at) o quando sono caduti abbastanza nemici (caduti)
   svolte(ev) {
     const c = this.coperto; if (c && !c.fine) { c.fine = 1; ev.push({ t: 'copro', u: c.q, v: c.v, s: COPRO[c.q.id] }); }
@@ -152,6 +152,8 @@ export class Core {
     }
   }
   libera(x, y) { let b = null, bd = 99; for (let j = 0; j < GH; j++) for (let i = 4; i < this.w; i++) if (!this.taken(i, j)) { const d = Math.hypot(i - x, j - y); if (d < bd) { bd = d; b = { x: i, y: j }; } } return b; }
+  // Nella Nuova partita + i nemici hanno anche qualcosa in più (PIU): 0 niente, 1 tutto, una parte negli scontri già duri
+  get piu() { return !S.flags.plus || S.storia || this.f.cresce || !(S.diff ?? 1) ? 0 : PIU.piano[this.id] ?? 1; }
   // Nuova partita +: i nemici salgono al livello del gruppo, seguendo la crescita media dei nemici del gioco
   cresce(e) { const L = Math.round(S.party.reduce((a, k) => a + S.roster[k].lv, 0) / S.party.length), l = e.lv || 1; if (L <= l) return; const k = f => f(L) / f(l), pv = k(x => 40 + 24 * x), at = k(x => 16 + 4.1 * x), di = k(x => 7 + 1.55 * x); e.pv = Math.round(e.pv * pv); for (const s of ['atk', 'mag']) if (e[s]) e[s] = Math.round(e[s] * at); for (const s of ['dif', 'res']) if (e[s]) e[s] = Math.round(e[s] * di); e.vel = Math.round(e.vel * k(x => 12 + .3 * x)); e.xp = Math.round(e.xp * k(x => 8 + 6 * x + .4 * x * x)); e.lv = L; }
   rollBonus() { const r = this.rand(); return r < .1 ? 'crit' : r < .2 ? 'cura' : r < .3 ? 'spirito' : 0; }

@@ -97,6 +97,8 @@ opts.vivi ??= globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matche
 // presto: a Difficile, forza in più per gli scontri comuni della storia principale finché la salita è bassa (tutta fino al livello 5, niente dal 12). I capi e gli scontri con un obiettivo hanno già la loro misura.
 // Le storie a parte hanno la loro misura: lì Normale resta com'è, Difficile cresce poco anche per loro (altrove: il massimo della salita).
 export const DIFF = [{ n: 'Storia', pv: .75, dmg: .55, d: 'Scontri leggeri, per chi vuole godersi il racconto.' }, { n: 'Normale', pv: 1, dmg: 1, forte: .4, capi: .38, vel: .1, gd: 0, d: 'La sfida pensata per il gioco: i capi chiedono attenzione.' }, { n: 'Difficile', pv: 1.2, dmg: 1.12, forte: .6, capi: .52, vel: .16, gd: 1, altrove: .35, presto: .24, d: 'Nemici più forti e più svelti, capi molto impegnativi: posizioni, guardie e combo contano.' }];
+// Nuova partita +: il gruppo ricomincia con livelli, armi e perle di fine gioco, e i nemici al suo livello non bastano. Qui c'è quanto in più (non a «Storia»); `piano`: gli scontri che con quell'aumento diventano troppo duri, e quanta parte ne prendono.
+export const PIU = { pv: .1, forza: .35, vel: .15, piano: { bosco3: .2, cardo1: .2, nave: .7, varco1: .8, branco: .5, trivella: .5, vostrad1: .5, ladri: .5, esattore: .65, telaio5: .7 } };
 export const diff = () => DIFF[S.diff ?? 1] || DIFF[1];
 export const salita = d => { const tetto = S.storia ? d.altrove || 0 : 1.5; if (!tetto || !S.party.length) return 0; const L = S.party.reduce((a, k) => a + S.roster[k].lv, 0) / S.party.length; return Math.max(0, Math.min(tetto, (L - 5) / 13)); };
 export const saveOpts = () => store.set(KEY('opzioni'), JSON.stringify(opts));

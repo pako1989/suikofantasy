@@ -1141,3 +1141,10 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Le tinte usano solo le fusioni del foglio da disegno, senza filtri che certi telefoni non hanno.
 - Prova nuova `test/foto.cjs`: 3D e 2D, tre schermi, un dito, due dita e rotella, dodici scatti controllati nei colori, e la partita identica dopo aver chiuso.
 - Limiti: «Condividi» compare solo dove il telefono lo permette, e da qui non si può provare.
+
+## 0.199.0: «La seconda volta»
+
+- Fotografati tutti gli scontri della storia principale in tre Nuove partite + intere (162 fotografie, cinquanta scontri), col gruppo che si ha davvero in quel momento, e rigiocati in automatico.
+- Prima: capi vinti al 100% a Normale e al 96% a Difficile, scontri comuni sempre. Ora: capi intorno al 95% e al 60%, scontri comuni 99% e 90% circa.
+- In più ai nemici: 10% di PV, 35% di forza, 15% di velocità (`PIU`). Dieci scontri ne prendono solo una parte, perché con tutto l'aumento diventavano un muro.
+- Limiti: le misure sono del combattimento automatico. Chi gioca con cura fa meglio.
