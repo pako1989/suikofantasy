@@ -8,7 +8,7 @@ Object.assign(CHARS, {
 COMBOS.push(
   { id: 'zioFa', pair: ['nicoFa', 'uldFa'], name: 'Lista e Firma', pow: 2.9, area: 0, delay: 18, d: 'Uno lo mette in elenco, l\'altro lo archivia. Fa perdere molto tempo.' },
   { id: 'lenteFa', pair: ['elviraFa', 'nicoFa'], name: 'Luce di Fionda', pow: 2.9, area: 1, el: 'luce', delay: 10, d: 'Un pezzo di lente, un elastico e una buona mira. Colpisce un\'area.' },
-  { id: 'zuppaFa', pair: ['elviraFa', 'uldFa'], name: 'Zuppa per Sei', healPct: .36, buff: 'scudo', target: 'allies', d: 'Prima ci si asciuga i piedi. Cura e protegge tutti.' });
+  { id: 'zuppaFa', pair: ['elviraFa', 'uldFa'], name: 'Zuppa per Sei', heal: .36, buff: 'scudo', d: 'Prima ci si asciuga i piedi. Cura e protegge tutti.' });
 Object.assign(SKILLS, {
   gancioFa: { name: 'Mezzomarinaio', kind: 'tec', ps: 15, pow: 1.65, range: 3, spinge: -1, fx: 'slash', d: 'Aggancia le barche, i gabbiani e chi non saluta. Tira il bersaglio di una casella.' },
   fascioFa: { name: 'Fascio', kind: 'arte', pe: 13, pow: 1.7, range: 6, area: 1, slow: 1, el: 'luce', cast: 4, fx: 'holy', d: 'Dice soltanto: io sono qui. Colpisce un\'area e può rallentare.' },

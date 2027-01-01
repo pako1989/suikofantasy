@@ -14,7 +14,7 @@ Object.assign(CHARS, {
 COMBOS.push(
   { id: 'paginaVu', pair: ['ansoLVu', 'micheLVu'], name: 'Pagina a Colori', pow: 3.4, area: 2, d: 'Nel libro c\'è anche l\'illustrazione. Colpisce un\'area grande.' },
   { id: 'dueVu', pair: ['ansoLVu', 'quaraVu'], name: 'Uno Vale Quaranta', pow: 3.6, area: 1, d: 'L\'altro serve da testimone. Colpisce un\'area.' },
-  { id: 'rancioVu', pair: ['dalmaVu', 'armidaGVu'], name: 'Quaranta Razioni', healPct: .34, buff: 'scudo', target: 'allies', d: 'Lui conta, lei versa. Cura e protegge tutti.' },
+  { id: 'rancioVu', pair: ['dalmaVu', 'armidaGVu'], name: 'Quaranta Razioni', heal: .34, buff: 'scudo', d: 'Lui conta, lei versa. Cura e protegge tutti.' },
   { id: 'saluteVu', pair: ['micheVu', 'bremaGVu'], name: 'Salute. Grazie.', pow: 2.8, area: 1, delay: 12, d: 'Uno starnuto, una bandiera in faccia. Colpisce un\'area e fa perdere tempo.' },
   { id: 'sbarraVu', pair: ['dalmaVu', 'bremaGVu'], name: 'Dentro e Fuori', pow: 3.2, area: 0, delay: 16, d: 'Lui toglie la sbarra, lei sta dall\'altra parte. Fa perdere tempo.' });
 Object.assign(SKILLS, {

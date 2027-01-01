@@ -8,7 +8,7 @@ Object.assign(CHARS, {
 COMBOS.push(
   { id: 'vecchiaPo', pair: ['lidiaPo', 'ferminoPo'], name: 'Vecchia Posta, Nuova Posta', pow: 2.8, area: 1, el: 'fuoco', delay: 18, d: 'Lui dice dove, lei ci arriva prima. Colpisce un\'area.' },
   { id: 'franchigiaPo', pair: ['lidiaPo', 'smilzaPo'], name: 'In Franchigia', pow: 3, area: 0, el: 'vento', delay: 20, d: 'Una ha il timbro, l\'altra non lo ha mai chiesto a nessuno. Insieme passano ovunque.' },
-  { id: 'fiaschettaPo', pair: ['ferminoPo', 'smilzaPo'], name: 'La Fiaschetta', healPct: .45, buff: 'furia', target: 'allies', d: 'Merce non dichiarata. Cura e scalda tutto il gruppo.' });
+  { id: 'fiaschettaPo', pair: ['ferminoPo', 'smilzaPo'], name: 'La Fiaschetta', heal: .45, buff: 'furia', d: 'Merce non dichiarata. Cura e scalda tutto il gruppo.' });
 Object.assign(SKILLS, {
   timbroPo: { name: 'Timbro a Secco', kind: 'tec', ps: 18, pow: 1.5, range: 1, delay: 12, fx: 'smash', d: 'Data, luogo e firma. In fronte. Fa perdere tempo al bersaglio.' },
   espressoPo: { name: 'Espresso', kind: 'tec', ps: 20, target: 'self', buff: 'furia', haste: 1, fx: 'buff', d: 'Arriva prima. È il suo mestiere.' },

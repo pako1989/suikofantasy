@@ -22,5 +22,5 @@ const pressa = o => ({ arena: 'nastroLt', noflee: 1, music: 'boss', foes: [['pre
   { at: .33, sfx: 'bolt', dice: [['genoLt', 'La leva! Ragazzi, la leva!'], ['lattaLt', '(BOBINA: SETTE PER CENTO. BASTA.)']] }] });
 Object.assign(FIGHTS, {
   topiLt: { arena: 'discaLt', noflee: 1, foes: [['topoLt', 5, 1], ['topoLt', 6, 3], ['topoLt', 5, 5]] },
-  pressaLt: pressa({}), pressa2Lt: pressa({ pv: 740 }), // la seconda: chi non ricorda quale leva la ferma
+  pressaLt: { ...pressa({}), clemente: 1.1 }, pressa2Lt: pressa({ pv: 740 }), // la seconda: chi non ricorda quale leva la ferma
 });

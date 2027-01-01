@@ -5,7 +5,7 @@ Object.assign(CHARS, {
 });
 COMBOS.push(
   { id: 'treUd', pair: ['aren', 'arenZ'], name: 'Uno, Due, Tre', pow: 3.7, area: 0, el: 'tempo', delay: 30, d: 'Lo stesso passo di valzer, da due mondi diversi. Il tre lo mette il nemico, cadendo.' },
-  { id: 'bendaUd', pair: ['nives', 'arenZ'], name: 'Nodo da Bambini', healPct: .5, buff: 'scudo', target: 'allies', d: 'Lui tiene il capo della benda, lei tira. Un nodo fatto male, che regge benissimo. Cura e protegge tutti.' });
+  { id: 'bendaUd', pair: ['nives', 'arenZ'], name: 'Nodo da Bambini', heal: .5, buff: 'scudo', d: 'Lui tiene il capo della benda, lei tira. Un nodo fatto male, che regge benissimo. Cura e protegge tutti.' });
 Object.assign(SKILLS, {
   strappoUd: { name: 'Strappo di Corda', kind: 'tec', ps: 18, pow: 1.6, range: 3, delay: 12, fx: 'slash', d: 'Il gesto di chi ha tirato una fune per anni. Fa perdere tempo al bersaglio.' },
   dietroUd: { name: 'Un Giro Indietro', kind: 'arte', pe: 16, heal: 2.2, range: 5, target: 'ally', cast: 5, fx: 'heal', d: 'Un compagno torna com\'era un momento fa. Un momento solo: ha smesso di esagerare. Cura un compagno.' },

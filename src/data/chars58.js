@@ -12,7 +12,7 @@ Object.assign(CHARS, {
 COMBOS.push(
   { id: 'crolloKc', pair: ['zelmiraKc', 'bartoloKc'], name: 'Acqua e Pietra', pow: 3, area: 1, el: 'terra', delay: 10, d: 'Lei apre, lui butta giù. Colpisce un\'area e fa perdere tempo.' },
   { id: 'bancoKc', pair: ['laviniaKc', 'medardoKc'], name: 'Il Banco Perde', pow: 3.1, area: 0, delay: 14, d: 'Lei legge le regole, lui le aggira. Fa perdere tempo.' },
-  { id: 'minestraKc', pair: ['zelmiraKc', 'placidaKc'], name: 'Prima si Mangia', healPct: .34, buff: 'scudo', target: 'allies', d: 'Dopo si discute. Cura e protegge tutti.' });
+  { id: 'minestraKc', pair: ['zelmiraKc', 'placidaKc'], name: 'Prima si Mangia', heal: .34, buff: 'scudo', d: 'Dopo si discute. Cura e protegge tutti.' });
 Object.assign(SKILLS, {
   risaleKc: { name: 'Si Risale Insieme', kind: 'ris', target: 'allies', healPct: .5, revive: 1, buff: 'scudo', fx: 'heal', d: 'Nessuno resta sotto. Cura il gruppo, lo protegge e rialza chi è a terra.' },
   fiocinaKc: { name: 'Fiocina', kind: 'tec', ps: 14, pow: 1.7, range: 4, spinge: -2, fx: 'shot', d: 'Con la corda attaccata. Tira il bersaglio di due caselle.' },
