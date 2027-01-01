@@ -10,7 +10,7 @@ Object.assign(CHARS, {
 COMBOS.push(
   { id: 'festoneVq', pair: ['bertaVq', 'ottoneVq'], name: 'Festoni e Meloni', pow: 2.9, area: 1, delay: 10, d: 'Lei dà l\'ordine, lui capisce altro. Funziona. Colpisce un\'area e fa perdere tempo.' },
   { id: 'pontileVq', pair: ['bertaVq', 'gualdoVq'], name: 'Regola Diciannove', pow: 3.1, area: 0, delay: 14, d: 'Uno per parte, come da bambini. Fa perdere tempo.' },
-  { id: 'greggeVq', pair: ['ottoneVq', 'pervincaVq'], name: 'Strette e Antipatiche', healPct: .34, buff: 'scudo', target: 'allies', d: 'Come le capre davanti al lupo. Cura e protegge tutti.' });
+  { id: 'greggeVq', pair: ['ottoneVq', 'pervincaVq'], name: 'Strette e Antipatiche', heal: .34, buff: 'scudo', d: 'Come le capre davanti al lupo. Cura e protegge tutti.' });
 Object.assign(SKILLS, {
   colazioneVq: { name: 'Dopo Colazione', kind: 'ris', target: 'allies', healPct: .5, revive: 1, buff: 'scudo', fx: 'heal', d: 'Regola uno. Cura il gruppo, lo protegge e rialza chi è a terra.' },
   toccoVq: { name: 'Toccato!', kind: 'tec', ps: 14, pow: 1.8, range: 1, delay: 7, fx: 'slash', d: 'Punta tonda, polso fermo. Fa perdere tempo.' },

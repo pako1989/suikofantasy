@@ -11,9 +11,9 @@ Object.assign(CHARS, {
 });
 COMBOS.push(
   { id: 'minaFb', pair: ['martinoFb', 'inesFb'], name: 'Un Botto Solo', pow: 2.7, area: 1, el: 'fuoco', delay: 14, d: 'Lui misura, lei accende. Resta in piedi tutto quello che doveva restare. Colpisce un\'area.' },
-  { id: 'campoFb', pair: ['martinoFb', 'lauroFb'], name: 'Ospedale da Campo', healPct: .42, buff: 'scudo', target: 'allies', d: 'Quattro pali, una tela, e nessuno chiede da che parte stai. Cura e protegge tutti.' },
+  { id: 'campoFb', pair: ['martinoFb', 'lauroFb'], name: 'Ospedale da Campo', heal: .42, buff: 'scudo', d: 'Quattro pali, una tela, e nessuno chiede da che parte stai. Cura e protegge tutti.' },
   { id: 'macineFb', pair: ['nelloFb', 'brascoFb'], name: 'Pietra che Rotola', pow: 2.9, area: 0, el: 'terra', delay: 20, d: 'Brasco la spinge, Nello conosce la discesa.' },
-  { id: 'strofaFb', pair: ['nelloFb', 'sibillaFb'], name: 'Una Strofa in Più', healPct: .36, buff: 'furia', target: 'allies', d: 'Lei comincia, lui per una volta canta anche lui. Cura tutti e aumenta l\'attacco.' },
+  { id: 'strofaFb', pair: ['nelloFb', 'sibillaFb'], name: 'Una Strofa in Più', heal: .36, buff: 'furia', d: 'Lei comincia, lui per una volta canta anche lui. Cura tutti e aumenta l\'attacco.' },
   { id: 'cordaFb', pair: ['martinoFb', 'nelloFb'], name: 'Uno Davanti e Uno Dietro', pow: 3.1, area: 1, el: 'acqua', delay: 18, d: 'La stessa corda, tenuta in due. Colpisce un\'area.' });
 Object.assign(SKILLS, {
   puntelloFb: { name: 'Puntello', kind: 'tec', ps: 17, pow: 1.5, range: 2, spinge: 1, delay: 10, fx: 'smash', d: 'Una trave messa nel posto giusto. Spinge di una casella e fa perdere tempo.' },

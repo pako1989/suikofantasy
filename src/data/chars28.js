@@ -10,8 +10,8 @@ Object.assign(CHARS, {
 COMBOS.push(
   { id: 'cimaTe', pair: ['daliaTe', 'cosimoTe'], name: 'Tira la Cima', pow: 2.9, area: 0, el: 'acqua', delay: 20, d: 'Lui la lancia, lei la stringe con la chiave inglese. Il nemico arriva da solo.' },
   { id: 'galoppoTe', pair: ['violaTe', 'cosimoTe'], name: 'Un Cavallo Basso', pow: 2.7, area: 1, el: 'terra', delay: 18, d: 'Schiena dritta, talloni bassi. La capra pensa al resto. Colpisce un\'area.' },
-  { id: 'damigellaTe', pair: ['daliaTe', 'violaTe'], name: 'Damigella d\'Onore', healPct: .4, buff: 'furia', target: 'allies', d: 'Una le regge lo strascico, l\'altra le regge tutto il resto. Cura il gruppo e lo incoraggia.' },
-  { id: 'braccioTe', pair: ['violaTe', 'martaTe'], name: 'Dammi il Braccio', healPct: .45, buff: 'scudo', target: 'allies', d: 'Ventidue passi, in due. Cura e protegge tutto il gruppo.' });
+  { id: 'damigellaTe', pair: ['daliaTe', 'violaTe'], name: 'Damigella d\'Onore', heal: .4, buff: 'furia', d: 'Una le regge lo strascico, l\'altra le regge tutto il resto. Cura il gruppo e lo incoraggia.' },
+  { id: 'braccioTe', pair: ['violaTe', 'martaTe'], name: 'Dammi il Braccio', heal: .45, buff: 'scudo', d: 'Ventidue passi, in due. Cura e protegge tutto il gruppo.' });
 Object.assign(SKILLS, {
   chiaveTe: { name: 'Chiave Inglese', kind: 'tec', ps: 16, pow: 1.55, range: 1, delay: 14, fx: 'smash', d: 'Del ventidue. Fa perdere tempo al bersaglio.' },
   bulloniTe: { name: 'Manciata di Bulloni', kind: 'tec', ps: 24, pow: 1.3, range: 4, area: 1, fx: 'shot', d: 'Li ha contati prima di lanciarli. Colpisce un\'area.' },

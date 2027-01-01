@@ -1180,3 +1180,10 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Limite: in cinque storie a parte resta qualche coppia uguale (due scontri per mappa), dove gli avversari disponibili non bastavano per una variante alla pari.
 - Corretto un difetto vecchio, trovato da una prova che falliva una volta su molte: tre tecniche (`appello`, `lanternaR`, `caricaR`) avevano lo stesso nome interno di altre tre e ne prendevano l'effetto. Rinominate le tre più recenti; `test/arti.cjs` ora segnala ogni nome doppio. Rimisurati gli scontri di «La Capitana» e de «L'ultimo treno per il Nord»: restano nei limiti voluti.
 - La 0.202.0 non è uscita da sola: è compresa in questa.
+
+## 0.204.0: «Che cosa fa davvero»
+
+- Confrontate le descrizioni con i dati delle mosse: 157 su 883 non dicevano qualche effetto (di solito che fanno perdere tempo), una non diceva che rialza.
+- `src/effetti.js`: una riga uguale per tutte, scritta dai dati, negli elenchi degli scontri, nella scheda Tecniche e nelle strade delle tecniche.
+- `test/effetti.cjs` esegue 1.100 fra mosse, combo e colpi a tre e controlla che l'effetto promesso succeda. Trovate e corrette 21 combo in 19 storie a parte che non curavano, e una tecnica di «Trenta sere».
+- Misurate 19 storie prima e dopo: «Auto» non usa le combo che curano, quindi le percentuali non cambiano; per chi gioca sono un aiuto in più, come nella storia principale. Ritoccato un capo di «Trenta sere», che con la cura funzionante era diventato facile.

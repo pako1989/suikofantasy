@@ -8,7 +8,7 @@ Object.assign(CHARS, {
 COMBOS.push(
   { id: 'cordaTc', pair: ['nillaTc', 'zanobiTc'], name: 'Consegna a Domicilio', pow: 2.8, area: 1, el: 'fuoco', delay: 16, d: 'Lui dà fuoco, lei molla la corda. Il pacco arriva. Colpisce un\'area.' },
   { id: 'ocaTc', pair: ['zanobiTc', 'isauraTc'], name: 'Ordine del Generale', pow: 3, area: 0, el: 'vento', delay: 24, d: 'Isaura fa un fischio. Zanobi si copre gli occhi. L\'oca parte. Fa perdere molto tempo.' },
-  { id: 'piattoTc', pair: ['nillaTc', 'isauraTc'], name: 'Il Servizio Buono', healPct: .38, buff: 'scudo', target: 'allies', d: 'Si apparecchia, anche in volo. Cura e protegge tutti.' });
+  { id: 'piattoTc', pair: ['nillaTc', 'isauraTc'], name: 'Il Servizio Buono', heal: .38, buff: 'scudo', d: 'Si apparecchia, anche in volo. Cura e protegge tutti.' });
 Object.assign(SKILLS, {
   imbragoTc: { name: 'Imbrago', kind: 'tec', ps: 18, pow: 1.55, range: 4, spinge: -2, fx: 'slash', d: 'Corda, gancio, strattone. Tira a sé il bersaglio di due caselle.' },
   nodoTc: { name: 'Nodo da Trasloco', kind: 'tec', ps: 18, pow: 1.35, range: 3, slow: 1, delay: 12, fx: 'slash', d: 'Più si tira, più stringe. Rallenta e fa perdere tempo.' },

@@ -11,7 +11,7 @@ Object.assign(CHARS, {
 COMBOS.push(
   { id: 'cordataFl', pair: ['tulliaFl', 'folcoFl'], name: 'Venticinque Anni', pow: 3, area: 0, delay: 16, d: 'Lui tiene la corda, lei si lancia. Lo facevano già quando lei era alta un metro. Fa perdere tempo.' },
   { id: 'unottoFl', pair: ['tulliaFl', 'sorenFl'], name: 'Dall\'Uno all\'Otto', pow: 2.9, area: 1, slow: 1, d: 'Il primo e l\'ultimo della fila. Colpisce un\'area e può rallentare.' },
-  { id: 'rancioFl', pair: ['folcoFl', 'ornellaFl'], name: 'Mangia e Zitto', healPct: .36, buff: 'scudo', target: 'allies', d: 'Lui ha il pane, lei ha l\'ago. Cura e protegge tutti.' });
+  { id: 'rancioFl', pair: ['folcoFl', 'ornellaFl'], name: 'Mangia e Zitto', heal: .36, buff: 'scudo', d: 'Lui ha il pane, lei ha l\'ago. Cura e protegge tutti.' });
 Object.assign(SKILLS, {
   tuttiFl: { name: 'Contatevi', kind: 'ris', target: 'allies', healPct: .5, revive: 1, buff: 'scudo', fx: 'heal', d: 'Chi risponde, c\'è. Cura il gruppo, lo protegge e rialza chi è a terra.' },
   piccozzaFl: { name: 'Piccozza', kind: 'tec', ps: 14, pow: 1.8, range: 1, delay: 6, fx: 'slash', d: 'Serve per salire. Fa perdere tempo.' },

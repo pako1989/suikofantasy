@@ -14,7 +14,7 @@ COMBOS.push(
   { id: 'cortileAs', pair: ['albinaAs', 'generaleAs'], name: 'Attenti all\'Oca', pow: 3, area: 0, delay: 20, d: 'C\'era il cartello. Non l\'ha letto nessuno. Fa perdere molto tempo.' },
   { id: 'scalaAs', pair: ['erminaAs', 'olmoAs'], name: 'Dal Settimo Gradino', pow: 2.9, area: 1, slow: 1, d: 'Noci da una parte, pentole dall\'altra. Colpisce un\'area e può rallentare.' },
   { id: 'muroAs', pair: ['eddaAs', 'gerlandoAs'], name: 'Fra Colleghi', pow: 3.1, area: 0, delay: 14, d: 'Uno sa dove l\'ha messa, l\'altra sa come si toglie.' },
-  { id: 'tavolaAs', pair: ['eddaAs', 'erminaAs'], name: 'Hai Mangiato?', healPct: .36, buff: 'scudo', target: 'allies', d: 'La risposta è no. Cura e protegge tutti.' });
+  { id: 'tavolaAs', pair: ['eddaAs', 'erminaAs'], name: 'Hai Mangiato?', heal: .36, buff: 'scudo', d: 'La risposta è no. Cura e protegge tutti.' });
 Object.assign(SKILLS, {
   inPiediAs: { name: 'Muro Portante', kind: 'ris', target: 'allies', healPct: .5, revive: 1, buff: 'scudo', fx: 'heal', d: 'Finché uno resta in piedi, reggono tutti. Cura il gruppo, lo protegge e rialza chi è a terra.' },
   mazzaAs: { name: 'Mazza', kind: 'tec', ps: 15, pow: 1.85, range: 1, delay: 8, fx: 'smash', d: 'Un colpo solo, nel punto giusto. Fa perdere tempo.' },
