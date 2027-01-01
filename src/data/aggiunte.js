@@ -5,6 +5,7 @@ import { S } from '../state.js';
 export const QUANTE = 5;
 const alla = () => !!S.flags.cap2, provati = () => Object.keys(S.legami?.fianco || {}).length > 0 || !!S.flags.teo;
 export const AGGIUNTE = [
+  { da: '0.199.0', t: 'Nemici più forti', d: 'Nella Nuova partita + gli scontri erano diventati troppo facili: ora i nemici colpiscono di più e sono più svelti. Se vuoi, la difficoltà si cambia dalle Opzioni.', se: () => !!S.flags.plus },
   { da: '0.183.0', t: 'Che cosa c\'è adesso', d: 'Nel Diario, alla scheda Storia, c\'è l\'elenco delle cose facoltative che puoi fare in questo momento. Toccandone una, delle luci mostrano la strada.' },
   { da: '0.159.0', t: 'Alle spalle', d: 'Chi viene colpito alle spalle subisce più danno, i tuoi e i nemici. Una freccia ai piedi dice da che parte guarda ognuno.', se: provati },
   { da: '0.164.0', t: 'Tecniche che cambiano', d: 'Le tecniche con cui ogni compagno comincia cambiano con l\'uso, in due modi diversi. Si sceglie dal menu, in Tecniche.', se: provati },
