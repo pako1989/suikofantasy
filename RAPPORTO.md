@@ -1072,3 +1072,11 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Quello che si costruisce resta alla Rocca; ci sono una conversazione al falò, un oggetto con il suo effetto e la sua nicchia, e un segno da ritrovare più avanti.
 - Scene guardate in foto: una persona del pubblico era coperta dai compagni, spostata; la chiusura era più chiara della serata, ora resta notte.
 - Limite: chi ha già passato la Rocca del capitolo 5 non lo trova, se non in una nuova partita.
+
+## 0.190.0: riprendere una partita vecchia
+
+- Raccolti 445 salvataggi facendo giocare le prove originali delle versioni 0.22.27, 0.45.1 e 0.100.0, e riaperti nella versione di oggi: nessuno resta chiuso, numeri e menu a posto. Da dieci di quelli la storia principale è stata giocata fino al finale.
+- Trovati due buchi piccoli: un obiettivo con parole che il gioco non usa più, e un momento in cui i favori si perdevano senza avviso. Succedeva solo a chi riprendeva una partita vecchia.
+- Una scheda, una volta sola, dice che cosa c'è di nuovo per la partita che si riapre. Da oggi ogni salvataggio ricorda con quale versione è stato scritto: quelli di prima non lo sanno, quindi chi ha giocato di recente può rivedere cose che conosce già.
+- Prova nuova `test/vecchie.cjs`, con 45 di quelle partite conservate come sono.
+- Limite: le partite vengono da un pilota automatico, non da una persona.
