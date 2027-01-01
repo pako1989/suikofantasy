@@ -130,6 +130,8 @@ export const ORA = [
   ['lume', 'telescopio', 0, 'cap5', `| Non punta più il pero. Qualcuno l'ha spostato di un dito. Nella lente c'è la torre bianca, e da qui sembra vicinissima.`],
   ['bivio', 'pozzo', 0, 'cap5', `| «Acqua per i cavalli.» L'acqua nel pozzo sale un dito alla volta, senza che piova, come se tornasse da dove è venuta.`],
   ['bivio', 'carroP', 0, 'cap5', `| Nel nido ci sono tre uova. La gallina le guarda con sospetto. Ieri erano pulcini.`],
+  ['varco', 'rudere', 0, 'cap4', `| La neve si è ritirata fin sulla soglia. Davanti alla porta c'è uno zerbino di paglia, nuovo. Il muro continua a non esserci.`],
+  ['varco', 'pozzo', 0, 'cap4', `| L'acqua è salita: è la neve dei tetti che non ci sono più. Accanto al primo secchio, adesso, ce n'è un secondo.`],
 ];
 export const adesso = (m, k, i) => ORA.findLast(o => o[0] === m && o[1] === k && o[2] === i && F(o[3]));
 const prima = STORY.dress;

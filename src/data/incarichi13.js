@@ -150,7 +150,7 @@ goran n| Fatta.
 | La tira fuori dal grembiule. È lucida, pesante, perfetta. Aren la gira da tutte le parti.
 aren s| Non c'è il buco per la chiave.
 goran f| No.`);
-    await C.fade(1, 700); C.env('rocca'); const g = C.W.get('goran'); if (g) g.hidden = true; if (!r) C.prop('scarpeJ', 31.9, 11.5); C.prop('scarpeJ', 33, 11.5); await C.wait(400); await C.fade(0, 800);
+    await C.fade(1, 700); C.env(STORY.env('rocca') || 'rocca'); const g = C.W.get('goran'); if (g) g.hidden = true; if (!r) C.prop('scarpeJ', 31.9, 11.5); C.prop('scarpeJ', 33, 11.5); await C.wait(400); await C.fade(0, 800);
     await D(C, `| La mattina dopo, davanti alla porta, ci sono due paia di scarpe. Saya si sveglia a mezzogiorno. Nessuno l'ha chiamata: sapevano tutti dov'era.`);
   } },
 ];
