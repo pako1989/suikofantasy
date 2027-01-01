@@ -1237,3 +1237,8 @@ Contate le battute di ogni compagno nella storia principale, Vera era ultima. Il
 Incarico facoltativo del capitolo 5, a Ponteluce ferma, solo per chi ha un certo compagno con sé: era uno degli ultimi tre senza un incarico suo. Nessun modo di giocare nuovo: riusa la fila da mettere in ordine (`src/cordata.js`), con regole che si imparano guardando le persone una per una. Una scelta alla fine, una busta alla Rocca, una conversazione al falò, una voce nella nicchia delle cose. Quattro volti nuovi, composti ricolorando ritratti già presenti.
 
 Prove: l'appello ha una soluzione sola e nessuna delle prime cinque regole è inutile (la sesta serve solo a spiegare chi è l'ultimo); due giri completi, con il compagno in squadra e fuori, appello sbagliato e lasciato a metà. Scene guardate in foto in verticale e in orizzontale. Limite: nell'appello le regole sono sei e sul telefono si scorrono; toccando una persona restano solo le sue.
+
+## 0.213.0: trenta volti
+
+- Trenta ritratti dell'autore in tre storie. Controllati uno per uno su fondo scuro dopo il ritaglio.
+- Limite: non battono ancora le ciglia.
