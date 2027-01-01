@@ -139,6 +139,7 @@ import './data/scene72.js';
 import './data/scene73.js';
 import './data/scene74.js';
 import './data/cantiere.js';
+import './data/campi2.js'; // dopo tutte le storie
 import './data/varianti.js'; // dopo tutte le mappe e campi.js
 import './data/stagioni.js'; // dopo la storia principale: cambia come si vedono i suoi luoghi
 import { inRicordo, esci, allaccia } from './occhi.js';

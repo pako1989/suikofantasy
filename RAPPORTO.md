@@ -1218,3 +1218,9 @@ Contate le battute di ogni compagno nella storia principale, Vera era ultima. Il
 
 - Quarantasette accessori delle storie a parte avevano solo numeri. Ora ognuno ha uno degli effetti che la storia principale usa già. Nove scelte della prima stesura sono state cambiate: non servivano contro nessun nemico di quella storia, o erano troppo forti. Le prime le segnala ora la prova.
 - Ventidue scontri in cinque storie a Difficile, ottanta partite con e ottanta senza effetti, accessori addosso: in media nessuna differenza (da -7 a +6, dentro l'oscillazione). Limite: negli altri scontri l'accessorio non era in mano alla squadra che li ha giocati, e non sono stati misurati.
+
+## 0.210.0: il posto conta anche nelle storie a parte
+
+- Contati gli scontri delle storie a parte: 136 su 245 non avevano terreno, tempo, cose da usare, obiettivo, regola o ruoli. Ora 60 hanno qualcosa, scelto guardando la foto di ogni campo.
+- Misurati con e senza, stesse squadre, cento partite per difficoltà: a Normale e a Difficile quasi nessuno si sposta. Tolto il vento in uno scontro (da 69% a 50%) e il ghiaccio dove non si distingueva dalla neve. Due scontri, che nessuna prova fotografa, non sono stati misurati.
+- Limite: il gruppo automatico usa poco le cose del posto; quanto cambiano lo scontro per una persona non è misurato.
