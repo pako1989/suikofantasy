@@ -1224,3 +1224,4 @@ Contate le battute di ogni compagno nella storia principale, Vera era ultima. Il
 - Contati gli scontri delle storie a parte: 136 su 245 non avevano terreno, tempo, cose da usare, obiettivo, regola o ruoli. Ora 60 hanno qualcosa, scelto guardando la foto di ogni campo.
 - Misurati con e senza, stesse squadre, cento partite per difficoltà: a Normale e a Difficile quasi nessuno si sposta. Tolto il vento in uno scontro (da 69% a 50%) e il ghiaccio dove non si distingueva dalla neve. Due scontri, che nessuna prova fotografa, non sono stati misurati.
 - Limite: il gruppo automatico usa poco le cose del posto; quanto cambiano lo scontro per una persona non è misurato.
+- La suite ha trovato di nuovo troppo dura la variante `scala1b` della storia principale (62-70% contro 80-86%): il ritocco della 0.203.0 non bastava. Abbassata ancora, ora 80-84% su trecento partite.

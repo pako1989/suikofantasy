@@ -26,7 +26,7 @@ export const VARIANTI = [
   ['vetraia', 3, 'vetraia2b', 'vetraia2', [['ecoV', 7, 0], ['cervoV', 6, 2], ['ecoV', 7, 5]], 1.08],
   ['pozzo', 1, 'pozzo2b', 'pozzo2', [['cervoV', 6, 1], ['vetroso', 6, 4], ['ecoV', 7, 2]]],
   ['ponteB', 2, 'bianca1b', 'bianca1', [['spolaN', 6, 0], ['spolaN', 7, 2], ['spolaN', 6, 5]]],
-  ['scala', 2, 'scala1b', 'scala1', [['agone', 7, 2], ['spolaN', 6, 0], ['spolaN', 6, 3, { pv: 360 }], ['spolaN', 6, 5, { pv: 360 }]]],
+  ['scala', 2, 'scala1b', 'scala1', [['agone', 7, 2], ['spolaN', 6, 0, { pv: 300 }], ['spolaN', 6, 3, { pv: 300 }], ['spolaN', 6, 5, { pv: 300 }]]],
   // Storie a parte
   ['boscoI', 3, 'boscoI2b', 'boscoI2', [['bengalaN', 7, 1], ['tiroN', 7, 4]]],
   ['boscoI', 4, 'boscoI1b', 'boscoI1', [['tiroN', 7, 4], ['esploraN', 6, 1]]],
