@@ -1148,3 +1148,10 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Prima: capi vinti al 100% a Normale e al 96% a Difficile, scontri comuni sempre. Ora: capi intorno al 95% e al 60%, scontri comuni 99% e 90% circa.
 - In più ai nemici: 10% di PV, 35% di forza, 15% di velocità (`PIU`). Dieci scontri ne prendono solo una parte, perché con tutto l'aumento diventavano un muro.
 - Limiti: le misure sono del combattimento automatico. Chi gioca con cura fa meglio.
+
+## 0.200.0: «Musica di battaglia»
+
+- Contati i brani in una partita intera della storia principale: su cinquanta scontri, quarantuno avevano lo stesso, di venticinque secondi.
+- Quattro brani nuovi (`scontro2`-`scontro5`), ventiquattro battute ciascuno, dalla neve alla scala: tonalità, ritmo e strumenti diversi, e strumenti che cambiano a metà.
+- Prova `test/musica.cjs` ampliata: battute, accordi, durata dei file, e il brano giusto in ogni capitolo. Le altre storie non cambiano.
+- Limiti: Claude non può ascoltare, controlla solo note, accordi e volume. Il giudizio vero è di chi gioca.
