@@ -12,7 +12,7 @@ import { mappaScelte } from './data/scelte.js';
 import { conto } from './data/impronte.js';
 import { aperti, rivivi, titolo, daSentire, fatta } from './occhi.js';
 import { chiudiMenu, apriTecniche } from './menu.js';
-import { cose } from './daffare.js';
+import { cose, basta, nascosti, rimetti } from './daffare.js';
 import { mostra as strada, meta } from './guida.js';
 import { persone, mondo, nuova, leggi, novita, tutte, GRUPPI, CAPITOLI_MONDO } from './data/diario.js';
 import { PAGINE, trovata, mancanti, foglio } from './data/pagine.js';
@@ -60,9 +60,15 @@ export function diario(main, g) {
     el('div', 'card win full', `<div class="sp"><h3>Ultime battute</h3>${ui.log.slice(-40).map(([n, t]) => n === '»' ? `<p><i>Hai scelto: ${esc(t)}</i></p>` : `<p>${n ? `<b style="color:var(--oro)">${esc(n)}</b> ` : ''}${n ? esc(t) : `<i>${esc(t)}</i>`}</p>`).join('') || '<p>Ancora niente.</p>'}</div>`, main).dataset.sez = 'Battute'; indice(main, main.querySelector('.schede'));
   }
   // Le cose facoltative pronte adesso (src/daffare.js): toccandone una le luci mostrano la strada, o si apre la scheda giusta
-  function adesso() {
-    const L = cose(), W = g.world; if (!L.length) return; const s = el('div', 'card win full adesso', '<div class="sp"><h3>Che cosa c\'è adesso</h3></div>', main).firstElementChild; s.parentElement.dataset.sez = 'Adesso'; let prima = '';
-    for (const q of L) { if (q.g !== prima) el('h4', '', prima = q.g, s); const v = q.map && [q.map, q.id], va = v && g.mode === 'world' && meta(W, v); if (q.intanto) tasto(`<span>${esc(q.t)}</span><small>Guarda</small>`, '', () => { chiudiMenu(); setTimeout(() => guardaI(W, INTANTO.find(z => z.id === q.intanto)), 420); }, s); else if (q.chi) tasto(`<span>${esc(q.t)}</span><small>Apri</small>`, '', () => apriTecniche(q.chi), s); else if (va) tasto(`<span>${esc(q.t)}</span><small>Strada</small>`, '', () => { chiudiMenu(); setTimeout(() => strada(W, v), 80); }, s); else el('p', '', esc(q.t), s); }
+  // Prima quello che riguarda il posto in cui si è e le persone; il resto aspetta e, quando è tanto, sta piegato. Ogni tipo si può togliere dall'elenco
+  function adesso(dentro = main) {
+    const tutte = cose(), W = g.world, N = nascosti(); if (!tutte.length && !N.length) return; const s = el('div', 'card win full adesso', '<div class="sp"><h3>Che cosa c\'è adesso</h3></div>', dentro).firstElementChild; s.parentElement.dataset.sez = 'Adesso';
+    const A = tutte.filter(q => q.ora), Q = tutte.filter(q => !q.ora), piega = Q.length > 2 && tutte.length > 5 || Q.length > 0 && N.length > 0, rifai = () => { const t = el('div'); adesso(t); const n = t.firstElementChild, d = n?.querySelector('details'); if (d) d.open = true; s.parentElement.replaceWith(...(n ? [n] : [])); };
+    const righe = (L, su, togli) => { let prima = ''; for (const q of L) { if (q.g !== prima) el('h4', '', prima = q.g, su); const r = togli ? el('div', 'rg', '', su) : su, v = q.map && [q.map, q.id], va = v && g.mode === 'world' && meta(W, v);
+      if (q.intanto) tasto(`<span>${esc(q.t)}</span><small>Guarda</small>`, '', () => { chiudiMenu(); setTimeout(() => guardaI(W, INTANTO.find(z => z.id === q.intanto)), 420); }, r); else if (q.chi) tasto(`<span>${esc(q.t)}</span><small>Apri</small>`, '', () => apriTecniche(q.chi), r); else if (va) tasto(`<span>${esc(q.t)}</span><small>Strada</small>`, '', () => { chiudiMenu(); setTimeout(() => strada(W, v), 80); }, r); else el('p', '', esc(q.t), r);
+      if (togli) tasto('✕', 'no', () => { basta(q.k); rifai(); }, r).setAttribute('aria-label', 'Non mostrare più: ' + q.t); } };
+    righe(A, s, piega); if (Q.length) { const d = piega ? el('details', 'calma', `<summary><b>Quando vuoi</b><small>${Q.length === 1 ? 'una cosa' : Q.length + ' cose'}</small></summary>`, s) : s; if (piega) el('p', 'nota', 'Non c\'è fretta: queste cose ti aspettano. Con ✕ togli dall\'elenco quello che non ti interessa.', d); righe(Q, d, piega); }
+    if (N.length) tasto(`<span>Nascoste da te: ${N.length}</span><small>Rimetti</small>`, '', () => { rimetti(); rifai(); }, s);
   }
   // I favori chiesti per strada: che cosa manca, quelli fatti, quelli rimasti indietro. Se in giro c'è qualcuno che chiede una mano si dice solo dove
   // Più di due già chiusi stanno piegati: qui serve prima quello che c'è da fare
