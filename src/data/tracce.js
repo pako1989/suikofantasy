@@ -181,6 +181,17 @@ aren n| È quello di Lina. L'aveva messo in tasca a qualcuno.
 nives s| Perché non si cancella?
 aren n| ${F('l_tutti') ? 'Perché l\'hanno fatto in tanti. Per toglierlo bisognerebbe che se lo dimenticassero tutti insieme.' : 'Non lo so. Forse perché lo stiamo guardando.'}`, poi: `| Il pastello rosso è un po' uscito dal bordo. È la cosa più viva di tutta la piazza.` },
   // Nessuna parte piccola: una locandina, e un posto tenuto da parte
+  { inc: 'otto', id: 'bustaT', prop: 'foglio', l: 'Leggi', map: 'rocca', x: 27.4, y: 17.6, se: () => c5() && !F('soglia1'), dono: { pozione6: 2 },
+    txt: () => `| La borsa di Kasimir, appesa a un chiodo. Di solito è piena di lettere che non partono. Oggi fuori ce n'è una sola, già chiusa.
+aren n| «Alla signora madre di Tilo. Strada del Maglio, seconda porta.»
+@wait 400
+nives s| C'è il francobollo.
+| È la prima volta che ne attacca uno. È dritto come un soldato.
+aren n| Non c'è posta, adesso. Non c'è nemmeno domani.
+nives n| Lo sa.
+@wait 500
+| Sul retro, dove va il mittente, c'è scritto: «Kasimir. Tornerà a mangiare. Abbia pazienza.»
+nives f| ${S.flags.ot_scelta === 2 ? 'Una parola a lui, e tre righe a sua madre. Sta prendendo la mano.' : 'A lui un ordine, e a sua madre una promessa. Sta prendendo la mano.'}`, poi: `| La busta è al suo posto, pronta. Qualcuno ci ha appoggiato sopra un sasso, perché non prenda freddo.` },
   { inc: 'teatro', id: 'locandinaT', prop: 'foglio', l: 'Leggi', map: 'ponteB', x: 16.4, y: 19.4, se: () => c5() && !F('soglia1'), dono: { pozione6: 2 },
     txt: () => `| Una locandina scritta a mano, con le lettere d'oro. L'oro è tuorlo d'uovo. «Compagnia della Rocca. Prossima replica: Ponteluce, in piazza. Quando ci sarà di nuovo la piazza.»
 aren n| È la calligrafia di Amalia.

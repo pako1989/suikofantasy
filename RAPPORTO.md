@@ -1231,3 +1231,9 @@ Contate le battute di ogni compagno nella storia principale, Vera era ultima. Il
 - Incarico facoltativo nel capitolo 3, tre scene e una scelta, circa 1100 parole, con un gioco che c'era già (i passi da riconoscere). Un oggetto con un effetto, una voce nella nicchia delle cose, un ritorno nel capitolo 4 per chi lo finisce e uno per chi lo lascia, una conversazione al falò.
 - Provato con la compagna in squadra e fuori, rifiutato e poi accettato, nei due modi di chiuderlo, e fuori tempo. Scene guardate in foto, in verticale e in orizzontale: corretti i compagni presenti in due scene che chiedevano di essere in due.
 - Limite: non c'è in tutte le partite, perché dipende da una scelta del capitolo 1.
+
+## 0.212.0: «Otto su otto»
+
+Incarico facoltativo del capitolo 5, a Ponteluce ferma, solo per chi ha un certo compagno con sé: era uno degli ultimi tre senza un incarico suo. Nessun modo di giocare nuovo: riusa la fila da mettere in ordine (`src/cordata.js`), con regole che si imparano guardando le persone una per una. Una scelta alla fine, una busta alla Rocca, una conversazione al falò, una voce nella nicchia delle cose. Quattro volti nuovi, composti ricolorando ritratti già presenti.
+
+Prove: l'appello ha una soluzione sola e nessuna delle prime cinque regole è inutile (la sesta serve solo a spiegare chi è l'ultimo); due giri completi, con il compagno in squadra e fuori, appello sbagliato e lasciato a metà. Scene guardate in foto in verticale e in orizzontale. Limite: nell'appello le regole sono sei e sul telefono si scorrono; toccando una persona restano solo le sue.
