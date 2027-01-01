@@ -57,6 +57,7 @@ import './data/incarichi14.js';
 import './data/incarichi15.js';
 import './data/capaci.js';
 import './schizzi.js';
+import { initFoto } from './foto.js';
 import './data/tracce.js';
 import './data/obiettivi.js';
 import './data/campi.js';
@@ -249,7 +250,7 @@ g.tick = (dt, draw) => {
 async function start() {
   const bar = $('#carica .barra i'), msg = $('#carica p'); let r; try { r = g.r = new Renderer($('#gioco')); } catch (e) { console.error(e); msg.textContent = 'Questo browser non supporta WebGL 2, che serve per la grafica del gioco. Prova con una versione recente di Chrome, Firefox o Safari.'; return; }
   r.post = Object.assign({ fade: [0, 0, 0, 1], sepia: 0, wave: 0, flash: 0 }, r.post, { fade: [0, 0, 0, 1] }); g.quality(); g.atlas = await buildAtlas(k => { bar.style.width = k * 100 + '%'; }); g.atlas.tex = r.makeTex(g.atlas.s, g.atlas.sh, g.atlas.c, g.atlas.n);
-  atlante(g.atlas); ui.init(); await g.grafica(); await g.figure(); initInput($('#gioco'), ui.pad); g.world = new World(g); ui.scelto = (q, t) => scelta(g.world, q, t); initGuida(g.world); Input.onOk = g.okFn; Input.onMenu = g.menuFn; Input.drag = dx => g.battleV?.trascina(dx); Input.hold = (x, y) => g.battleV?.tieni(x, y); Input.onInfo = () => g.battleV?.guarda(); Input.tap = (x, y) => { if (g.battleV) g.battleV.tap(x, y); else if (g.mode === 'world') g.world.tap(x, y); }; ui.act.onclick = g.okFn; ui.bmenu.onclick = g.menuFn; ui.bcura.onclick = () => g.world.cura();
+  atlante(g.atlas); ui.init(); await g.grafica(); await g.figure(); initInput($('#gioco'), ui.pad); g.world = new World(g); ui.scelto = (q, t) => scelta(g.world, q, t); initFoto(g.world); initGuida(g.world); Input.onOk = g.okFn; Input.onMenu = g.menuFn; Input.drag = dx => g.battleV?.trascina(dx); Input.hold = (x, y) => g.battleV?.tieni(x, y); Input.onInfo = () => g.battleV?.guarda(); Input.tap = (x, y) => { if (g.battleV) g.battleV.tap(x, y); else if (g.mode === 'world') g.world.tap(x, y); }; ui.act.onclick = g.okFn; ui.bmenu.onclick = g.menuFn; ui.bcura.onclick = () => g.world.cura();
   const wake = () => Audio.init(); for (const e of ['pointerdown', 'pointerup', 'keydown', 'touchend']) addEventListener(e, wake, { capture: true, passive: true });
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { r.resize(); g.world.stage && g.world.snap(); }, 120); }); addEventListener('contextmenu', e => e.preventDefault());
   $('#gioco').addEventListener('webglcontextlost', e => { e.preventDefault(); ui.toast('Ricarico la grafica…'); setTimeout(() => location.reload(), 800); });
