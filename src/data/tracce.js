@@ -216,6 +216,16 @@ voce n| ...quarantuno. E poi uno che non mi viene il nome. Non importa. L'ho vis
 aren t| La gente si scorda i nomi. Lui no. Lui non li ha mai saputi.
 | Ci pensa, e gli sembra la cosa più sicura che abbia sentito da giorni.
 voce n| ...quarantadue. Tutti fuori.${S.flags.ve_scelta === 2 ? '\n| Sotto la lanterna c\'è uno sgabello. È di chi fa il turno.' : '\n| Sotto la lanterna qualcuno ha scritto col gesso: «Dove: qui».'}`, poi: `| La luce si alza di un dito, e poi torna giù. Ha contato anche Aren.` },
+  // Uno che non bussa
+  { inc: 'tazza', id: 'sgabelliClT', prop: 'sgabello', l: 'Guarda', seg: 1, map: 'rocca', x: 19.6, y: 15.6, se: () => cap(4) && !cap(5), dono: { pozione5: 1 },
+    txt: () => `| Gli sgabelli adesso sono due. Su uno c'è il bastone di Celeste. Sull'altro uno scialle, piegato in quattro.
+nives n| C'è ancora la fila, la mattina. Solo che non chiedono più che cosa succede domani.
+aren n| E che cosa chiedono?
+nives n| Dei passi. Chi ha lasciato qualcuno indietro viene qui, e gli racconta come camminava. Celeste lo rifà col bastone. Sara tiene il conto.
+@wait 500
+| Per terra, fra i due sgabelli, la pietra è segnata da tanti piccoli colpi. In mezzo c'è una tazza vuota, girata all'insù.
+aren t| ${S.flags.cl_scelta === 2 ? 'Io non le ho detto niente, quella sera.' : 'Le avevo detto che mi dispiaceva. Non sapeva dove metterlo.'}
+nives n| ${S.flags.cl_scelta === 2 ? 'Lo so. Me l\'ha raccontato lei. Ha detto che si sentiva benissimo.' : 'Guarda sotto la tazza.'}${S.flags.cl_scelta === 2 ? '' : '\n| Sotto c\'è un foglietto, con la calligrafia di Sara. «Qui.»'}`, poi: `| Due sgabelli e una tazza. Non è vuota: qualcuno ci ha appena versato dell'acqua calda.` },
   // Mezze borse
   { inc: 'mezze', id: 'spicciolaT', look: 'spicciolaMb', map: 'rocca', x: 17.6, y: 16.8, dir: 'down', se: () => cap(4) && !cap(5), dono: { pozione5: 1 },
     txt: () => `spicciolaMb f| Aren! Siamo venute con il carro delle lenzuola! Nuccia dice che qui dormono in tanti, e che nessuno sa piegare.

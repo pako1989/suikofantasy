@@ -163,6 +163,12 @@ aren t| ${!F('ve_buio') && !F('ve_cucina') ? 'Vera mi aveva chiesto una mano, pe
 | «Metodo alternativo. Non capendo la risposta, l'abbiamo spostata di un passo ogni sera. Alla ventesima ha smesso di tremare. Nota: bastava chiedere. Nota alla nota: anche così.»
 @wait 400
 aren f| Venti sere.`, poi: `| La luce si alza di un dito, e poi torna giù. Sta contando qualcuno.` },
+  { inc: 'tazza', id: 'sgabelliClS', prop: 'sgabello', l: 'Guarda', seg: 1, map: 'rocca', x: 19.6, y: 15.6, se: () => cap(4) && !cap(5), dia: 'Una notte chi non bussava si è seduto. Non c\'è stato bisogno di chiedere.',
+    txt: () => `| Gli sgabelli sono due. Su uno c'è il bastone di Celeste. Sull'altro uno scialle, piegato in quattro.
+aren t| ${F('cl_notte') ? 'È lo scialle di Sara. Dovevamo andare da lei insieme, io e Celeste.' : 'Dovevo venire ad ascoltare, una notte.'}
+nives n| ${F('cl_notte') ? 'Celeste ci è andata da sola. Ha seguito il rumore dell\'acqua.' : 'Celeste ha messo fuori un altro sgabello, e ha fatto finta di dormire. La decima notte Sara si è seduta.'}
+@wait 500
+| In mezzo ci sono due tazze. Una è ancora tiepida.`, poi: `| Due sgabelli, due tazze. Di notte qualcuno si ferma ancora qui. Adesso però si siede.` },
   { inc: 'mezze', id: 'spicciolaS', look: 'spicciolaMb', map: 'rocca', x: 17.6, y: 16.8, dir: 'down', se: () => cap(4) && !cap(5), dia: 'Chi rubava mezze borse ha smesso da sola. Aveva fatto male un conto, e se n\'è accorta.',
     txt: () => `| Una bambina con una lima dietro l'orecchio piega un lenzuolo. Lo piega a metà, poi ancora a metà.
 spicciolaMb n| Lei è quello che viaggia con la signora delle mezze borse. Io sono Spicciola. ${S.flags.mb_scelta ? 'Le monete le ho riportate. Ho fatto senza di voi: avevo paura che mi passasse il coraggio.' : 'La copiavo.'}

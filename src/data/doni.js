@@ -48,6 +48,7 @@ export const DONI = {
   nastroP: ['coro', 'A ogni turno, chi è accanto recupera un po\' di PV.'],
   librettoC: ['occhi', 'Avvisa: nessuno prende chi la porta alle spalle.'],
   calzaVe: ['asciutto', 'Chi la porta non rallenta mai.'],
+  tazzaCl: ['pulito', 'Veleno e scottature non attaccano.'],
   mezzaMb: ['fortuna', 'Più colpi critici.'],
   cacciaviteTq: ['tacca', 'Anche l\'attacco semplice toglie una tacca di guardia.'],
   serraG: ['spina', 'Chi colpisce da vicino si fa male.'],
