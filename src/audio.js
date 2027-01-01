@@ -1,9 +1,10 @@
 // Musica registrata, effetti e "voci" dei dialoghi. I brani sono file pronti (audio/*.mp3, creati da tools/musica.cjs):
 // il telefono li riproduce soltanto, quindi il suono non si spezza quando il gioco lavora.
-import { TRACKS, CAMBI } from './data/music.js';
+import { TRACKS, CAMBI, CAPITOLI } from './data/music.js';
 import { S, opts } from './state.js';
-// Il brano che si sente davvero nella storia in corso (CAMBI in data/music.js)
-export const suo = id => CAMBI[S.storia]?.[id] || id;
+// Il brano che si sente davvero nella storia in corso (CAMBI in data/music.js), o nel capitolo in corso della storia principale (CAPITOLI)
+const scontro = () => { for (const c of [5, 4, 3, 2]) if (S.flags?.['cap' + c]) return CAPITOLI[c]; return 'battaglia'; };
+export const suo = id => id === 'battaglia' && !S.storia ? scontro() : CAMBI[S.storia]?.[id] || id;
 import { RACCONTO, nodo } from './suoni.js';
 import { ac, enter, reverb, speaker, osc, pluck, hiss, kick, snare, tom, I } from './synth.js';
 const bus = {}, LEAD = .1, KEEP = 5; let cur = null, wanted = null, src = null, ask = 0; const ready = new Map(), jobs = new Map();
