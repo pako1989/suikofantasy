@@ -496,3 +496,4 @@ input[type=range]{width:100%;accent-color:var(--oro);height:32px;touch-action:no
 
 /* L'ultima tecnica usata, da rifare con un tocco: due righe nell'altezza di un pulsante solo */
 #cmd button.ancora,#cmd:has(button:nth-child(5)) button.ancora{font-size:13px;line-height:1.12;padding:4px}
+@media(orientation:landscape) and (max-height:480px){#cmd button.ancora,#cmd:has(button:nth-child(5)) button.ancora{font-size:11.5px;padding:3px 1px;letter-spacing:-.1px}}
