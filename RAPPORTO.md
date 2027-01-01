@@ -1195,3 +1195,10 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Guardate e non toccate: le tecniche dei compagni (nessuna inutile), i suoni dei luoghi, le cose da guardare nelle storie a parte (già tante).
 - Delle trenta scelte della storia principale, tre non lasciavano nessun segno dopo la loro scena. Ora ognuna ha una conversazione al falò, diversa secondo la risposta data (otto testi).
 - Una variante della 0.203.0 (`scala1b`) era più dura dell'originale con una squadra poco preparata: 65% contro 79%. Ritoccata, 76%. La prova rigioca più volte quando il risultato è incerto.
+
+## 0.206.0: «Mezze borse»
+
+- Contate le battute dei compagni per sistema: Zaira pesa molto nella storia principale, ma non compariva in nessuno dei ventuno incarichi facoltativi. Ora ne ha uno, ad Altariva, che ne aveva uno solo nella piazza.
+- Circa 1100 parole, in tre scene, più un ritorno alla Rocca nel capitolo 4, diverso per chi l'ha finito e per chi l'ha lasciato in sospeso. Nessun gioco nuovo: è «farsi trovare», con una carta sua, che ha una via sola (lo controlla `test/incarichi.cjs`).
+- Scene riguardate in foto, in verticale e in orizzontale, e spostate due volte: la canna da pesca copriva chi parlava.
+- Guardati e non toccati: diciassette rompicapi su quattro misure di schermo (niente fuori dal bordo), le scelte delle storie a parte.

@@ -206,6 +206,17 @@ aren n| Sono i segni di dove si cade.
 @wait 400
 | Sull'ultimo quadrato c'è scritto «Mela». Dentro ci sono due impronte di scarpe, piccole. ${S.flags.nu_chi === 2 ? 'Qualcuno ci ha disegnato intorno una cornice.' : 'Lina ci ha messo accanto una sedia, per chi tiene le cose delicate.'}
 aren f| Quelle sono vere.`, poi: `| Undici quadrati di gesso. Nessuno ci passa sopra. Fanno tutti il giro, anche chi va di fretta.` },
+  // Mezze borse
+  { inc: 'mezze', id: 'spicciolaT', look: 'spicciolaMb', map: 'rocca', x: 17.6, y: 16.8, dir: 'down', se: () => cap(4) && !cap(5), dono: { pozione5: 1 },
+    txt: () => `spicciolaMb f| Aren! Siamo venute con il carro delle lenzuola! Nuccia dice che qui dormono in tanti, e che nessuno sa piegare.
+aren n| E Altariva?
+spicciolaMb n| Là la gente si scorda di venire a riprendersi la roba. ${S.flags.mb_scelta === 1 ? 'Io gliela riporto di notte, e la metto nei cassetti. Al mattino sono contenti, e non sanno perché.' : 'Io busso, e dico: questa è sua. Certe volte non ci credono. Allora gli faccio vedere il nome sull\'orlo.'}
+@wait 400
+spicciolaMb n| Ho pensato a quella regola, quella a cui mancava un pezzo. Secondo me il pezzo è questo: se uno ha meno di te, gli dai metà.
+aren s| ...
+spicciolaMb n| È giusto?
+aren f| Diglielo. Diglielo come l'hai detto a me.
+spicciolaMb n| Gliel'ho già detto. Ha risposto che le era entrato del sapone in un occhio.`, poi: `spicciolaMb n| Il conto adesso lo teniamo in due. Lei segna quello che prende. Io segno quello che resta.` },
   // Pronto per domani
   { inc: 'domani', id: 'bancoTT', prop: 'bancoTq', l: 'Guarda', seg: 1, map: 'rocca', x: 12.6, y: 10.6, se: () => cap(4) && !cap(5), dono: { pozione5: 1 },
     txt: `| Il banco di Teo è chiuso. Davanti c'è un cartello di lamiera: «PRONTO QUANDO È PRONTO. IL TITOLARE DORME.»
