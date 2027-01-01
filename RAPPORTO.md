@@ -1102,3 +1102,11 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Nessun gioco nuovo: riusa lo sportello, con due schemi che la prova controlla (una soluzione sola, due domande bastano).
 - Un oggetto con il suo effetto e il suo posto nella nicchia, un ritorno e un seguito per chi lo lascia a metà, una conversazione al falò.
 - Scene guardate in foto con due squadre diverse, in verticale e in orizzontale.
+
+## 0.194.0: caccia agli errori, e «Ancora»
+
+- Strumento nuovo `tools/scimmia.cjs`: apre partite vere, tocca a caso pulsanti, persone e cose, cammina, combatte, e segnala errori, schermate ferme, testi e numeri rotti. Le partite vengono dalle prove (`RACCOGLI` in `tools/riapri.cjs`).
+- Giocate così 45 partite vecchie, una partita per ognuna delle altre 67 storie e @@N@@ scontri e duelli, in verticale e in orizzontale.
+- Trovati e corretti due casi rari: un oggetto toccato due volte di fila, e una scena che cominciava mentre era aperta la domanda per uscire da un ricordo (stessa correzione per la passeggiata dei fili).
+- «Ancora» negli scontri: l'ultima tecnica di ognuno, con un tocco. Da due tocchi in meno a ogni turno in cui si ripete. Prova `test/ancora.cjs`.
+- Limiti: chi gioca a caso non segue la trama. Trova blocchi ed errori, non scene che stonano.
