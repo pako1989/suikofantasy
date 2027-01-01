@@ -6,6 +6,7 @@ import { COPPIE } from './data/coppie.js';
 import { DETTO } from './data/ruoli.js';
 import { quanti, soglia, BESTIE } from './data/bestiario.js';
 import { el, esc } from './ui.js';
+import { effetti } from './effetti.js';
 import { Audio } from './audio.js';
 import { Input } from './input.js';
 const STATI = { furia: ['Attacco più forte', 1], scudo: ['Difesa più forte', 1], dot: ['Perde PV a ogni turno', 0], lento: ['Rallentato', 0], muto: ['Ha dimenticato una mossa', 0], paura: ['Vi crede: il prossimo colpo fa più male', 0] };
@@ -30,7 +31,7 @@ export function conosce(u) {
 const pillola = (t, c = '') => `<span class="${c}">${t}</span>`, turni = n => n === 1 ? '1 turno' : `${n} turni`;
 export function corpo(u, B) {
   const c = B.core, riga = (a, b) => `<dt>${a}</dt><dd>${b}</dd>`, tacca = `<i class="tacca"></i>`, st = [];
-  if (u.rotta) st.push(pillola('Senza guardia', 'giu')); if (u.mal) st.push(pillola(MALE[u.mal], 'giu')); if (u.def) st.push(pillola('In difesa', 'su')); for (const k in u.st) if (STATI[k] && u.st[k] > 0) st.push(pillola(`${STATI[k][0]} · ${turni(u.st[k])}`, STATI[k][1] ? 'su' : 'giu')); if (u.casting) st.push(pillola(`Prepara ${esc(u.casting.sk.name)}`, 'arte'));
+  if (u.rotta) st.push(pillola('Senza guardia', 'giu')); if (u.mal) st.push(pillola(MALE[u.mal], 'giu')); if (u.def) st.push(pillola('In difesa', 'su')); for (const k in u.st) if (STATI[k] && u.st[k] > 0) st.push(pillola(`${STATI[k][0]} · ${turni(u.st[k])}`, STATI[k][1] ? 'su' : 'giu')); if (u.casting) st.push(pillola(`Prepara ${esc(u.casting.sk.name)}${u.side ? effetti(u.casting.sk).map(t => ` · ${t}`).join('') : ''}`, 'arte'));
   const pv = u.side && u.boss ? '???' : `${u.pv}/${u.maxPv}`; let R = riga('PV', `${pv}<div class="bar ${u.side || u.pv < u.maxPv * .3 ? 'bad' : ''}"><b style="width:${u.pv / u.maxPv * 100}%"></b></div>`);
   if (!u.side) { if (u.maxPe) R += riga('PE', `${u.pe}/${u.maxPe}`) + riga('PS', `${u.ps}/100`); }
   else {
@@ -39,7 +40,7 @@ export function corpo(u, B) {
     { const r = c.parte(u); if (r) R += riga('Per i suoi', `${DETTO[r.k][0]}<small>${DETTO[r.k][1]}</small>`); if (u.copre && u.copre.pv > 0) R += riga('Coperto da', esc(u.copre.name)); }
     { const d = !S.storia && COPPIE.find(q => q.di.includes(u.kind) && c.alive(1).some(v => v !== u && v.kind === (q.di[0] === u.kind ? q.di[1] : q.di[0]))); if (d && !c.duo && !u.boss) R += riga('In due', `${esc(d.name)}<small>La prepara con ${esc(ENEMIES[d.di[0] === u.kind ? d.di[1] : d.di[0]].name)}: si ferma spezzando la guardia o abbattendo uno dei due.</small>`); }
     if (u.gdMax) R += riga('Guardia', u.rotta ? 'Spezzata: subisce più danni' : `<span class="gd" style="color:${u.weak ? ELEM[u.weak][1] : '#cfd6ee'}">${tacca.repeat(u.gd)}${tacca.replace('tacca', 'tacca no').repeat(Math.max(0, u.gdMax - u.gd))}</span>`);
-    const { note, mancano } = conosce(u); R += riga('Mosse', `${note.map(k => `${esc(nome(k))}${SKILLS[k].el ? ` <em style="color:${ELEM[SKILLS[k].el][1]}">${ELEM[SKILLS[k].el][0]}</em>` : ''}`).join('<br>')}${mancano ? `<small>${note.length ? mancano === 1 ? 'Un\'altra ancora da vedere.' : `Altre ${mancano} ancora da vedere.` : 'Non ne ha ancora usate.'}</small>` : note.length ? '' : 'Solo colpi normali'}`);
+    const { note, mancano } = conosce(u); R += riga('Mosse', `${note.map(k => `<span class="mo">${esc(nome(k))}${SKILLS[k].el ? ` <em style="color:${ELEM[SKILLS[k].el][1]}">${ELEM[SKILLS[k].el][0]}</em>` : ''}${effetti(SKILLS[k]).length ? `<small>${effetti(SKILLS[k]).join(' · ')}</small>` : ''}</span>`).join('')}${mancano ? `<small>${note.length ? mancano === 1 ? 'Un\'altra ancora da vedere.' : `Altre ${mancano} ancora da vedere.` : 'Non ne ha ancora usate.'}</small>` : note.length ? '' : 'Solo colpi normali'}`);
   }
   return `<header class="${u.side ? '' : 'noi'}"><img alt="" src="${B.icon(u)}"><div><h3>${esc(u.name)}</h3>${u.boss ? '<p>Capo</p>' : u.side ? '' : '<p>Dalla vostra parte</p>'}</div></header>${st.length ? `<p class="stati">${st.join('')}</p>` : ''}<dl>${R}</dl>${u.side && u.nota ? `<p class="abi">${esc(u.nota.replace(/<[^>]+>/g, ''))}</p>` : ''}`;
 }
