@@ -1163,3 +1163,11 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - La musica della Rocca ha due versioni in più della stessa melodia, per l'inverno e per il disgelo.
 - Prova nuova `test/stagioni.cjs`: luce, terreno, ingombri uguali, neve che si ritira, niente nelle altre storie.
 - Limiti: gli scontri che partono in quei luoghi hanno il campo di sempre.
+
+## 0.202.0: «Chi va e chi viene»
+
+- Contato chi c'è alla Rocca in ogni momento della storia: una dozzina di abitanti, sempre negli stessi posti dal capitolo 2 al 5, e nessuno che cammina. Le città invece avevano già i passanti.
+- `src/data/folla.js`: cinque persone nuove e una gallina alla Rocca, con undici scenette secondo stagione e scelte; tre persone e tre scenette a Forte Falco; due galline a Ponteluce.
+- Alla Rocca nessuno cammina nella sera del consiglio, e dalla notte dei lumi in poi: lì il silenzio fa parte della storia.
+- `test/folla.cjs` mette ogni scenetta nel suo momento, controlla che nessuno stia sopra a chi c'è e che i posti non siano dentro un muro.
+- Limite: chi sta fermo resta dov'era, perché incarichi e scene contano su quei posti.
