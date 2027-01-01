@@ -7,6 +7,7 @@ import { sipuo, scarica, mancano } from './rete.js';
 import { consiglio, vesti, voto } from './corredo.js';
 import { S, opera, eroe, DIFF, PASTI, stats, skillsOf, xpNext, give, save, opts, saveOpts, fori, lega, slega, bloccato } from './state.js';
 import { CHARS, ITEMS, SKILLS, ELEM, COMBOS } from './data/chars.js';
+import { trii, pronto3, passi3, TRE, PS3 } from './data/trii.js';
 import { ui, el, esc, auto } from './ui.js';
 import { portraitURL, miniatura } from './art/portraits.js';
 import { salva } from './salvataggi.js';
@@ -133,6 +134,9 @@ function tecniche(re) {
   }
   const C = COMBOS.filter(c => c.pair.includes(id) && c.pair.every(p => S.roster[p]) && !(c.tranne && c.tranne === S.storia) && (!c.solo || c.solo === S.storia)); if (C.length) el('h4', 'full', 'Combo', main); for (const c of C) el('div', 'card win tecnica', `<div class="sp"><h3>${c.name}</h3><p>Con ${c.pair.filter(p => p !== id).map(p => esc(CHARS[p].name)).join(' e ')}${S.bond?.[c.id] ? ` · legame ${'★'.repeat(Math.min(3, S.bond[c.id]))}` : ''}</p><p>${c.d}</p></div><p><b>30 PS</b><br>a testa</p>`, main);
   if (C.length) el('p', 'full nota', 'Per una combo servono i due compagni vicini.', main);
+  // I colpi a tre: quelli pronti per intero, degli altri quanto manca
+  const A3 = trii(id); if (A3.length) el('h4', 'full', 'In tre', main); for (const c of A3) { const ok = pronto3(c), m = TRE - passi3(c); el('div', 'card win tecnica', `<div class="sp"><h3>${c.name}</h3><p>Con ${c.tre.filter(p => p !== id).map(p => esc(CHARS[p].name)).join(' e ')}</p><p>${ok ? c.d : `Devono ancora vincere ${m === 1 ? 'uno scontro' : m + ' scontri'} insieme.`}</p></div><p><b>${PS3} PS</b><br>a testa</p>`, main); }
+  if (A3.length) el('p', 'full nota', 'Una volta per scontro, con tutti e tre vicini.', main);
 }
 export function opzioni(g, box = main) {
   // In cima, una scorciatoia per ogni gruppo di opzioni
