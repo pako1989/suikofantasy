@@ -1134,3 +1134,10 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Controllato in trentacinque punti della storia che cosa sparisce se non lo si fa: fra conversazioni e scene «Intanto», una conversazione sola, nel capitolo 1.
 - «Che cosa c'è adesso» mostra prima il posto e le persone; il resto è piegato quando le righe sono più di cinque. Ogni tipo si può nascondere (`S.flags.basta`) e rimettere. Prova `test/daffare.cjs` ampliata.
 - Limiti: le frasi nuove delle persone cambiano con la storia, e per questo restano in alto.
+
+## 0.198.0: «Fotografia»
+
+- `src/foto.js`: il gioco fermo, inquadratura libera fino a sette caselle da chi guida, sei pose, quattro tinte, cornice col nome del luogo. L'immagine ha la misura vera dello schermo e si salva o si condivide; nella partita non resta niente.
+- Le tinte usano solo le fusioni del foglio da disegno, senza filtri che certi telefoni non hanno.
+- Prova nuova `test/foto.cjs`: 3D e 2D, tre schermi, un dito, due dita e rotella, dodici scatti controllati nei colori, e la partita identica dopo aver chiuso.
+- Limiti: «Condividi» compare solo dove il telefono lo permette, e da qui non si può provare.
