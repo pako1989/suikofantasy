@@ -1,7 +1,9 @@
 // Cura il gruppo con un tocco: sceglie da sé quali oggetti usare, senza sprecarli, per riportare tutti sopra il 60%
 import { S, stats } from './state.js';
 import { ITEMS } from './data/chars.js';
-const SOGLIA = .6;
+const SOGLIA = .6, FILA = ['heal', 'healall', 'revive', 'pe', 'ps', 'bomb'];
+// Gli oggetti da usare sempre nello stesso ordine, nello zaino e negli scontri: prima i PV, poi il resto, dal più piccolo al più grande
+export const inOrdine = (a, b) => FILA.indexOf(ITEMS[a].use) - FILA.indexOf(ITEMS[b].use) || (ITEMS[a].v || 0) - (ITEMS[b].v || 0);
 export function pianoCura() {
   const scorte = Object.keys(S.items).filter(k => ITEMS[k]?.use === 'heal' && S.items[k] > 0).map(k => ({ k, v: ITEMS[k].v, n: S.items[k] })).sort((a, b) => a.v - b.v), pv = Object.fromEntries(S.party.map(k => [k, S.roster[k].pv])), max = Object.fromEntries(S.party.map(k => [k, stats(k).pv])), usati = {};
   for (;;) {
