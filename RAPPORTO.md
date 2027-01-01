@@ -1080,3 +1080,10 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Una scheda, una volta sola, dice che cosa c'è di nuovo per la partita che si riapre. Da oggi ogni salvataggio ricorda con quale versione è stato scritto: quelli di prima non lo sanno, quindi chi ha giocato di recente può rivedere cose che conosce già.
 - Prova nuova `test/vecchie.cjs`, con 45 di quelle partite conservate come sono.
 - Limite: le partite vengono da un pilota automatico, non da una persona.
+
+## 0.191.0: pagine più corte
+
+- Misurati i menu con una partita alla fine del capitolo 4 su uno schermo di 412×860: la scheda Storia del Diario era lunga 9,7 schermate, lo zaino 7,3, le altre meno di 5.
+- In cima alle due pagine c'è un indice, lo stesso delle Opzioni; compare solo se la pagina supera le due schermate.
+- Oggetti da usare in un ordine fisso; incarichi conclusi e non più possibili piegati quando sono più di due.
+- Limite: la scheda Storia resta lunga, si arriva solo prima dove serve.
