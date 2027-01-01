@@ -16,6 +16,6 @@ Object.assign(LOOKS, {
   ansaldoFb: { skin: '#e0b48c', hair: '#8a5c40', style: 'slick', eye: '#4a7a8a', beard: '#8a5c40', coat: '#6e583e', trim: '#d8c060', pants: '#4a3e30', boots: '#2a221a', wide: 1.12 },
   nellinoFb: { skin: '#f4d0ac', hair: '#5c3028', style: 'spiky', eye: '#5a3a2a', coat: '#5a3a2c', trim: '#c8a860', scarf: '#c8a860', pants: '#4a4032', boots: '#2c221a', child: 1 },
   martinGFb: { skin: '#f0cca8', hair: VINO, style: 'spiky', eye: '#3a9ab0', coat: '#7e8ca8', trim: '#c8d0e0', pants: '#4a4a58', boots: '#2a2422' },
-  regioFb: { skin: '#f0ccaa', hair: '#6a4a34', style: 'helmet', eye: '#4a7aa8', coat: '#4a86b8', pads: '#9ab4c4', trim: '#d8e4ec', pants: '#2c3c58', boots: '#241f28', weapon: 'lancia' },
+  regioFb: { skin: '#f0ccaa', hair: '#6a4a34', style: 'helmet', helm: '#9ab4c4', plume: '#4a86b8', eye: '#4a7aa8', coat: '#4a86b8', pads: '#9ab4c4', trim: '#d8e4ec', pants: '#2c3c58', boots: '#241f28', weapon: 'lancia' },
   vallivoFb: { skin: '#e0b48c', hair: '#5a3a2a', style: 'hood', eye: '#4a3a2a', coat: RO, trim: '#6a2018', pants: '#4a4032', boots: '#2c221a', weapon: 'spada' },
 });

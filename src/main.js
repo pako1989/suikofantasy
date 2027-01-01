@@ -56,6 +56,7 @@ import './data/incarichi13.js';
 import './data/incarichi14.js';
 import './data/incarichi15.js';
 import './data/capaci.js';
+import './schizzi.js';
 import './data/tracce.js';
 import './data/obiettivi.js';
 import './data/campi.js';

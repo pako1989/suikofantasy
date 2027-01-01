@@ -1119,3 +1119,11 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - «Intanto»: quattordici scene brevi dei compagni in giro per le città (circa 1300 parole), facoltative e senza premi. Un avviso da toccare, che non ferma niente, e una riga nel Diario. Prova nuova `test/intanto.cjs`; posti guardati in foto, in verticale e in orizzontale.
 - Controllati col dizionario tutti i testi del gioco (611.000 parole) e cercati gli errori più comuni: nessuna correzione necessaria.
 - Limiti: vale per i luoghi che si possono ancora visitare. Chi è già più avanti trova solo quelli che mancano.
+
+## 0.196.0: «Dove l'ho messo»
+
+- Otto disegni a matita di luoghi veri del gioco, ricavati dalle mappe (`tools/schizzi.py`): si riconosce il posto, si scava, si trova una scatola. Circa 1000 parole, premi piccoli, nessun aiuto sul luogo salvo un cenno nel Diario quando ci si è dentro.
+- Chi è già oltre non perde niente: le due scatole dei luoghi chiusi arrivano alla Rocca.
+- Prova nuova `test/schizzi.cjs`: fogli e posti si raggiungono a piedi, il foglio sta intero in tre misure di schermo, ogni scatola si apre una volta sola. Posti guardati in foto: cinque spostati, perché alberi, tetti e casse li coprivano.
+- `tools/scimmia.cjs` con `OPZ=1` gioca a caso anche con opzioni diverse e disegnando davvero il mondo. Trovato e corretto un ritratto classico che fermava il disegno di uno scontro; ora `test/figure.cjs` li disegna tutti.
+- Limiti: quanto sia facile riconoscere i posti lo può dire solo chi gioca.
