@@ -156,6 +156,13 @@ aren t| ${F('dp_fucina') ? 'Goran aspettava una risposta. Dovevamo chiedere in g
 nives n| Se lui esce, suona. E qualcuno si sveglia.
 @wait 400
 | Sotto le scarpe più piccole c'è un biglietto, piegato in tre. «Non è una porta, ma sa chi torna. Scusate il disturbo. S.»`, poi: `| Due paia di scarpe, con la punta verso fuori. Nessuno le sposta, neanche per spazzare.` },
+  { inc: 'dove', id: 'lanternaVeS', prop: 'lanternaVe', l: 'Guarda', seg: 1, map: 'rocca', x: 32.6, y: 7.4, se: () => cap(5), dia: 'Le lanterne hanno trovato posto lo stesso. Ogni sera qualcuno le spostava un po\', e una sera hanno smesso di tremare.',
+    txt: () => `| In cima alla scala c'è una lanterna. ${F('ve_buio') ? 'È quella che avevamo portato fin qui noi.' : 'Prima stava in un angolo buio, e tremava.'} Adesso fa una luce dritta.
+aren t| ${!F('ve_buio') && !F('ve_cucina') ? 'Vera mi aveva chiesto una mano, per ascoltarle.' : F('ve_buio') && F('ve_cucina') ? 'Vera era ancora lì, alla sua cassa. Dovevo tornare.' : 'Ne avevamo sistemata una sola, delle due.'}
+| Sul gancio c'è un biglietto. È la calligrafia di Vera, e accanto ce ne sono altre sei, di gente che ha appena imparato a scrivere.
+| «Metodo alternativo. Non capendo la risposta, l'abbiamo spostata di un passo ogni sera. Alla ventesima ha smesso di tremare. Nota: bastava chiedere. Nota alla nota: anche così.»
+@wait 400
+aren f| Venti sere.`, poi: `| La luce si alza di un dito, e poi torna giù. Sta contando qualcuno.` },
   { inc: 'mezze', id: 'spicciolaS', look: 'spicciolaMb', map: 'rocca', x: 17.6, y: 16.8, dir: 'down', se: () => cap(4) && !cap(5), dia: 'Chi rubava mezze borse ha smesso da sola. Aveva fatto male un conto, e se n\'è accorta.',
     txt: () => `| Una bambina con una lima dietro l'orecchio piega un lenzuolo. Lo piega a metà, poi ancora a metà.
 spicciolaMb n| Lei è quello che viaggia con la signora delle mezze borse. Io sono Spicciola. ${S.flags.mb_scelta ? 'Le monete le ho riportate. Ho fatto senza di voi: avevo paura che mi passasse il coraggio.' : 'La copiavo.'}
