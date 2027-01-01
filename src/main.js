@@ -57,6 +57,7 @@ import './data/incarichi14.js';
 import './data/incarichi15.js';
 import './data/incarichi16.js';
 import './data/incarichi17.js';
+import './data/incarichi18.js';
 import './data/capaci.js';
 import './schizzi.js';
 import { initFoto } from './foto.js';

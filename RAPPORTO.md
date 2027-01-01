@@ -1225,3 +1225,9 @@ Contate le battute di ogni compagno nella storia principale, Vera era ultima. Il
 - Misurati con e senza, stesse squadre, cento partite per difficoltà: a Normale e a Difficile quasi nessuno si sposta. Tolto il vento in uno scontro (da 69% a 50%) e il ghiaccio dove non si distingueva dalla neve. Due scontri, che nessuna prova fotografa, non sono stati misurati.
 - Limite: il gruppo automatico usa poco le cose del posto; quanto cambiano lo scontro per una persona non è misurato.
 - La suite ha trovato di nuovo troppo dura la variante `scala1b` della storia principale (62-70% contro 80-86%): il ritocco della 0.203.0 non bastava. Abbassata ancora, ora 80-84% su trecento partite.
+
+## 0.211.0: «Uno che non bussa»
+
+- Incarico facoltativo nel capitolo 3, tre scene e una scelta, circa 1100 parole, con un gioco che c'era già (i passi da riconoscere). Un oggetto con un effetto, una voce nella nicchia delle cose, un ritorno nel capitolo 4 per chi lo finisce e uno per chi lo lascia, una conversazione al falò.
+- Provato con la compagna in squadra e fuori, rifiutato e poi accettato, nei due modi di chiuderlo, e fuori tempo. Scene guardate in foto, in verticale e in orizzontale: corretti i compagni presenti in due scene che chiedevano di essere in due.
+- Limite: non c'è in tutte le partite, perché dipende da una scelta del capitolo 1.
