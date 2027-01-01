@@ -26,7 +26,7 @@ export const VARIANTI = [
   ['vetraia', 3, 'vetraia2b', 'vetraia2', [['ecoV', 7, 0], ['cervoV', 6, 2], ['ecoV', 7, 5]], 1.08],
   ['pozzo', 1, 'pozzo2b', 'pozzo2', [['cervoV', 6, 1], ['vetroso', 6, 4], ['ecoV', 7, 2]]],
   ['ponteB', 2, 'bianca1b', 'bianca1', [['spolaN', 6, 0], ['spolaN', 7, 2], ['spolaN', 6, 5]]],
-  ['scala', 2, 'scala1b', 'scala1', [['agone', 7, 2], ['spolaN', 6, 0], ['spolaN', 6, 3], ['spolaN', 6, 5]]],
+  ['scala', 2, 'scala1b', 'scala1', [['agone', 7, 2], ['spolaN', 6, 0], ['spolaN', 6, 3, { pv: 360 }], ['spolaN', 6, 5, { pv: 360 }]]],
   // Storie a parte
   ['boscoI', 3, 'boscoI2b', 'boscoI2', [['bengalaN', 7, 1], ['tiroN', 7, 4]]],
   ['boscoI', 4, 'boscoI1b', 'boscoI1', [['tiroN', 7, 4], ['esploraN', 6, 1]]],
@@ -34,5 +34,11 @@ export const VARIANTI = [
   ['valicoI', 2, 'valicoI1b', 'valicoI1', [['segugioN', 6, 1], ['tiroN', 7, 3], ['esploraN', 5, 4]]],
   ['sottoJ', 2, 'sotJ1b', 'sotJ1', [['ratJ', 7, 1], ['ratJ', 7, 4]]],
   ['boscoY', 2, 'bosY1b', 'bosY1', [['lupoY', 6, 1], ['lupoY', 6, 4]]],
+  ['salinaQ', 2, 'salQ1b', 'salQ1', [['medQ', 7, 1], ['angQ', 6, 4]]],
+  ['ansaX', 2, 'ansa1Xb', 'ansa1X', [['pesoX', 6, 1], ['pesoX', 7, 4]]],
+  ['dirittaH', 1, 'macchieHb', 'macchieH', [['timbroH', 6, 3], ['macchiaH', 7, 1]]],
+  ['lettoUd', 1, 'cifreUdb', 'cifreUd', [['zeroUd', 6, 3], ['cifraUd', 7, 1]]],
+  ['mareTn', 1, 'polvereTnb', 'polvereTn', [['gattinoTn', 7, 1, { pv: 340 }], ['gattinoTn', 6, 3, { pv: 340 }], ['gattinoTn', 7, 5, { pv: 340 }]]],
+  ['boscoTn', 1, 'appesiTnb', 'appesiTn', [['cappottoneTn', 6, 1], ['cappottoneTn', 7, 4]]],
 ];
 for (const [m, i, id, da, foes, c] of VARIANTI) { FIGHTS[id] = { ...FIGHTS[da], foes }; if (c) FIGHTS[id].clemente = (FIGHTS[da].clemente || 1) * c; MAPS[m].foes = MAPS[m].foes.map((f, j) => j === i ? [id, ...f.slice(1)] : f); }
