@@ -4,7 +4,7 @@ import { DUELS } from '../duel.js';
 Object.assign(CHARS, {
   bice: { name: 'Bice', full: 'Beatrice Morandi', role: 'Nostroma', st: { pv: [166, 19], pe: [40, 3], atk: [24, 3.2], dif: [19, 2.5], mag: [11, 1.3], res: [13, 1.8], vel: [11, .6] }, mov: 4, rng: 2, sk: [['mezzomarinaio', 1], ['contipari', 1], ['legatutto', 4]], ris: 'tuttiaiposti', bio: 'Tiene i conti, le cime e la disciplina. In undici anni il capitano non ha mai alzato la voce. Lei sì, per tutti e due.' },
   gegio: { name: 'Gegio', full: 'Gegio Tralci', role: 'Timoniere', st: { pv: [118, 14], pe: [46, 4], atk: [25, 3.3], dif: [12, 1.8], mag: [12, 1.5], res: [11, 1.6], vel: [17, .9] }, mov: 5, rng: 1, sk: [['virata', 1], ['cimavolante', 1], ['quattrofischi', 4]], ris: 'vedova', bio: 'Vent\'anni. Tiene la rotta a orecchio. Domenica si sposa, se domenica è a terra.' },
-  livia: { name: 'Livia', full: 'Livia Serrani', role: 'Maestra', st: { pv: [104, 12], pe: [100, 8], atk: [14, 1.8], dif: [11, 1.7], mag: [23, 3.1], res: [19, 2.4], vel: [13, .7] }, mov: 3, rng: 4, magA: 1, sk: [['dettato', 1], ['ricreazione', 1], ['tuttiinpiedi', 5]], ris: 'appello', bio: 'Maestra a Treluci: undici bambini, un libro, tre lumi sulla piazza. Non sa mentire. È una lacuna, dice il capitano.' },
+  livia: { name: 'Livia', full: 'Livia Serrani', role: 'Maestra', st: { pv: [104, 12], pe: [100, 8], atk: [14, 1.8], dif: [11, 1.7], mag: [23, 3.1], res: [19, 2.4], vel: [13, .7] }, mov: 3, rng: 4, magA: 1, sk: [['dettato', 1], ['ricreazione', 1], ['tuttiinpiedi', 5]], ris: 'appelloD', bio: 'Maestra a Treluci: undici bambini, un libro, tre lumi sulla piazza. Non sa mentire. È una lacuna, dice il capitano.' },
 });
 COMBOS.push(
   { id: 'contosalato', pair: ['dragan', 'bice'], name: 'Il Conto e la Mancia', pow: 2.9, area: 1, el: 'fuoco', delay: 14, d: 'Lui spara. Lei annota quanto è costato, e lo mette in conto ai nemici.' },
@@ -25,7 +25,7 @@ Object.assign(SKILLS, {
   dettato: { name: 'Dettato', kind: 'arte', pe: 10, pow: 1.5, range: 5, area: 1, el: 'luce', cast: 7, fx: 'bolt', d: '«Virgola. Punto. A capo.» Il punto fa male.' },
   ricreazione: { name: 'Ricreazione', kind: 'arte', pe: 13, heal: 1.7, range: 5, area: 1, target: 'ally', cast: 7, fx: 'heal', d: 'Cinque minuti, non di più. Cura i compagni in un\'area.' },
   tuttiinpiedi: { name: 'Tutti in Piedi', kind: 'arte', pe: 18, target: 'ally', range: 5, area: 2, buff: 'furia', cast: 6, fx: 'buff', d: 'È entrata la maestra. Aumenta l\'attacco dei compagni in un\'area.' },
-  appello: { name: 'Appello', kind: 'ris', target: 'allies', healPct: .6, revive: 1, fx: 'heal', d: 'Chiama i nomi uno per uno. Devono rispondere tutti.' },
+  appelloD: { name: 'Appello', kind: 'ris', target: 'allies', healPct: .6, revive: 1, fx: 'heal', d: 'Chiama i nomi uno per uno. Devono rispondere tutti.' },
   bordataD: { name: 'Il Colpo in Canna', kind: 'tec', ps: 40, pow: 2, range: 5, area: 1, el: 'fuoco', delay: 14, fx: 'fire', d: 'Quello che teneva per un\'occasione speciale. Lo dice ogni volta.' },
   // nemici
   scossaD: { name: 'Scossa', kind: 'arte', pe: 0, pow: 1.4, range: 5, cast: 8, el: 'luce', fx: 'bolt' }, frustaD: { name: 'Colpo di Coda', kind: 'tec', ps: 0, pow: 1.4, range: 2, delay: 10, fx: 'slash' },

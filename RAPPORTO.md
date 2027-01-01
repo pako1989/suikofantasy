@@ -1171,3 +1171,12 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Alla Rocca nessuno cammina nella sera del consiglio, e dalla notte dei lumi in poi: lì il silenzio fa parte della storia.
 - `test/folla.cjs` mette ogni scenetta nel suo momento, controlla che nessuno stia sopra a chi c'è e che i posti non siano dentro un muro.
 - Limite: chi sta fermo resta dov'era, perché incarichi e scene contano su quei posti.
+
+## 0.203.0: «Mai due volte lo stesso»
+
+- Contati gli scontri che si incontrano camminando: nella storia principale 52, di cui 22 copie identiche di un altro nella stessa mappa (nelle caldaie lo stesso quattro volte).
+- `src/data/varianti.js`: ogni copia ha ora avversari diversi, scelti fra quelli dello stesso capitolo; campo, terreno e cose del posto restano quelli. Sei varianti anche in tre storie a parte.
+- Misurate con le squadre fotografate durante la storia, 50-60 partite per scontro e difficoltà: a Normale 98-100% di vittorie come prima; a Difficile entro una decina di punti dallo scontro di partenza. Ritoccate sei varianti troppo dure o troppo facili.
+- Limite: in cinque storie a parte resta qualche coppia uguale (due scontri per mappa), dove gli avversari disponibili non bastavano per una variante alla pari.
+- Corretto un difetto vecchio, trovato da una prova che falliva una volta su molte: tre tecniche (`appello`, `lanternaR`, `caricaR`) avevano lo stesso nome interno di altre tre e ne prendevano l'effetto. Rinominate le tre più recenti; `test/arti.cjs` ora segnala ogni nome doppio. Rimisurati gli scontri di «La Capitana» e de «L'ultimo treno per il Nord»: restano nei limiti voluti.
+- La 0.202.0 non è uscita da sola: è compresa in questa.

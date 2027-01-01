@@ -3,7 +3,10 @@
 const { chromium } = require('playwright');
 (async () => {
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), p = await b.newPage({ viewport: { width: 412, height: 860 } }), err = []; let dove = 'avvio';
-  p.on('pageerror', e => err.push(dove + ': ' + e.message)); await p.goto('http://localhost:8123/#prova'); await p.waitForFunction('window.ok', null, { timeout: 60000 }); dove = 'schede';
+  p.on('pageerror', e => err.push(dove + ': ' + e.message));
+  // Due cose con lo stesso nome interno: la seconda copre la prima senza dire niente (è successo a tre tecniche)
+  await p.addInitScript(() => { const una = Object.assign; window.DOPPI = []; Object.assign = (t, ...L) => { if (t && typeof t === 'object' && Object.keys(t).length > 14) for (const s of L) if (s && typeof s === 'object') for (const k in s) if (s[k] && t[k] && t[k] !== s[k] && typeof s[k] === 'object' && typeof t[k] === 'object') window.DOPPI.push(`${k}: «${t[k].name || ''}» coperto da «${s[k].name || ''}»`); return una(t, ...L); }; });
+  await p.goto('http://localhost:8123/#prova'); await p.waitForFunction('window.ok', null, { timeout: 60000 }); err.push(...await p.evaluate('window.DOPPI')); dove = 'schede';
   const r = await p.evaluate(async () => {
     const { ELEM, SKILLS, COMBOS, ENEMIES, FIGHTS, CHARS } = await import('/src/data/chars.js'), st = await import('/src/state.js'), { S, G } = { S: window.G.S }, { openMenu, chiudiMenu } = await import('/src/menu.js'), no = [], g = window.G.g; void G;
     for (const [n, L, k] of [['mossa', SKILLS, 'el'], ['nemico', ENEMIES, 'weak'], ['combo', Object.fromEntries(COMBOS.map(c => [c.id, c])), 'el']]) for (const [id, v] of Object.entries(L)) if (v[k] && !ELEM[v[k]]) no.push(`${n} ${id}: elemento «${v[k]}» sconosciuto`);
