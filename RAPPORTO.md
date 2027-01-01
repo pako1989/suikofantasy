@@ -1155,3 +1155,11 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Quattro brani nuovi (`scontro2`-`scontro5`), ventiquattro battute ciascuno, dalla neve alla scala: tonalità, ritmo e strumenti diversi, e strumenti che cambiano a metà.
 - Prova `test/musica.cjs` ampliata: battute, accordi, durata dei file, e il brano giusto in ogni capitolo. Le altre storie non cambiano.
 - Limiti: Claude non può ascoltare, controlla solo note, accordi e volume. Il giudizio vero è di chi gioca.
+
+## 0.201.0: «Le stagioni»
+
+- Fotografati gli stessi luoghi nei capitoli 2, 3, 4 e 5: la Rocca era identica, anche se la storia racconta un inverno, un disgelo e una primavera.
+- `src/data/stagioni.js`: neve che si ferma vicino al fuoco, cascata mezza gelata, poi chiazze e primi fiori; il Varco che si scopre; neve leggera a Portoventa nel capitolo 3. Due cose nuove da guardare alla Rocca, due al Varco.
+- La musica della Rocca ha due versioni in più della stessa melodia, per l'inverno e per il disgelo.
+- Prova nuova `test/stagioni.cjs`: luce, terreno, ingombri uguali, neve che si ritira, niente nelle altre storie.
+- Limiti: gli scontri che partono in quei luoghi hanno il campo di sempre.
