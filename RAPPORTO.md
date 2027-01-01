@@ -1193,3 +1193,5 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - Le 468 mosse dei nemici avevano solo un nome. Ora la scheda (per quelle già viste) e il Bestiario (per le voci complete) dicono che effetto hanno, con le stesse parole delle mosse del gruppo.
 - Sei coppie di scontri identici in cinque storie a parte: il secondo ha altri avversari. 120 partite per scontro con la squadra vera di quel momento: vittorie alla pari, PV rimasti entro sette punti.
 - Guardate e non toccate: le tecniche dei compagni (nessuna inutile), i suoni dei luoghi, le cose da guardare nelle storie a parte (già tante).
+- Delle trenta scelte della storia principale, tre non lasciavano nessun segno dopo la loro scena. Ora ognuna ha una conversazione al falò, diversa secondo la risposta data (otto testi).
+- Una variante della 0.203.0 (`scala1b`) era più dura dell'originale con una squadra poco preparata: 65% contro 79%. Ritoccata, 76%. La prova rigioca più volte quando il risultato è incerto.
