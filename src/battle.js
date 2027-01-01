@@ -102,11 +102,11 @@ export class Battle {
     if (r.k === 'fissa') { const u = c.capo && c.rPunta(c.capo); return u ? `guarda ${n([u])}` : 'non guarda ancora nessuno'; }
     if (r.k === 'ripete') return q.L.length ? `ricorda ${q.L.map(k => k === 'atk' ? 'Attacca' : esc([...COMBOS, ...TRII].find(c => c.id === k)?.name || k)).join(', ')}` : 'non ha ancora visto niente';
     if (r.k === 'riscuote') { const u = c.squadra().filter(u => u.ps > 0).sort((a, b) => b.ps - a.ps)[0]; return u ? `il prossimo è ${n([u])}` : 'nessuno ha PS'; }
-    if (r.k === 'vicini') { const L = c.squadra(), V = L.filter(u => L.some(v => v !== u && c.d(u, v) <= 1)); return V.length ? `vicini: ${V.length} su ${L.length}` : 'nessuno vicino'; }
+    if (r.k === 'vicini') { const L = c.squadra(), V = L.filter(u => L.some(v => v !== u && c.d(u, v) <= 1)); if (r.su < 1) return V.length < L.length ? `soli: ${n(L.filter(u => !V.includes(u)))}` : 'nessuno è solo'; return V.length ? `vicini: ${V.length} su ${L.length}` : 'nessuno vicino'; }
     if (r.k === 'arti') { const u = c.capo && c.rPunta(c.capo); return u ? `va da ${n([u])}` : 'nessuno ne prepara'; }
     if (r.k === 'balla') { const V = c.squadra().filter(u => u.mosso === false); return V.length ? `${V.length === 1 ? 'fermo' : 'fermi'}: ${V.map(u => esc(u.name)).join(', ')}` : 'nessuno fermo'; }
-    if (r.k === 'voci') { const k = c.alive(1).length - 1; return k > 0 ? k === 1 ? 'un\'eco canta ancora' : `${k} echi cantano` : 'canta da solo'; }
-    if (r.k === 'rintocco') return q.zitta ? 'la campana tacerà' : q.n === 1 ? 'dopo questa azione' : `fra ${q.n} azioni`;
+    if (r.k === 'voci') { const k = c.alive(1).length - 1; const [u, p, z] = r.voce || ['un\'eco canta ancora', 'echi cantano', 'canta da solo']; return k > 0 ? k === 1 ? u : `${k} ${p}` : z; }
+    if (r.k === 'rintocco') return q.zitta ? r.muta || 'la campana tacerà' : q.n === 1 ? 'dopo questa azione' : `fra ${q.n} azioni`;
     if (r.k === 'filo') { const L = c.legati; return L ? `lega ${n(L)}` : 'non lega nessuno'; } return '';
   }
   refresh() {
@@ -225,7 +225,7 @@ export class Battle {
       else if (e.t === 'cambio') { this.info(`<b>${esc(e.n.name)}</b> prende il posto di ${esc(e.u.name)}`); v.run = 1; v.flip = true; const x0 = v.x; Audio.sfx('passo'); await this.tween(.35, k => { v.x = x0 - 80 * k; v.a = 1 - k; }); this.ents = this.ents.filter(q => q !== v); const n = e.n.v; n.x = n.x0 - 80; n.in = 1; this.ents.push(n); this.refresh(); await this.w(520); this.info(''); }
       else if (e.t === 'dash') { v.pose = 'hit'; const X = cx(e.u), Y = cy(e.u), x0 = v.x, y0 = v.y; this.fx.burst(v.x, v.y - 12, [.7, .8, 1], 10, 30, .3, 4); v.back = null; await this.tween(.13, k => { v.x = lerp(x0, X, k); v.y = lerp(y0, Y, k); }); const t = this.core.alive(1 - e.u.side).find(q => this.core.d(q, e.u) === 1); if (t) v.flip = t.v.x < v.x; }
       else if (e.t === 'bandiera') { const X = (OX + e.b.x + .5) * T, Y = (OY + e.b.y + .7) * T, c = e.u.side ? [1, .4, .3] : [.45, .8, 1]; Audio.sfx(e.u.side ? 'no' : 'ok'); this.fx.ring(X, Y, c, 40, .6); this.fx.burst(X, Y - 10, c, 26, 80, .7, 5, 30); this.floatAt(X, Y - 34, e.u.side ? 'Bandiera persa' : 'Bandiera presa', 't'); this.segnaMeta(); await this.w(360); }
-      else if (e.t === 'rintocco') { this.foc = { x: e.u.x, y: e.u.y }; Audio.sfx(e.muta ? 'no' : 'bell'); this.floatAt(this.cam.x, this.cam.y - 30, e.muta ? 'La campana tace' : 'Rintocco', 't'); if (!e.muta) this.fx.ring(v.x, v.y, [1, .85, .45], 90, .8); this.segnaMeta(); await this.w(520); }
+      else if (e.t === 'rintocco') { this.foc = { x: e.u.x, y: e.u.y }; Audio.sfx(e.muta ? 'no' : 'bell'); this.floatAt(this.cam.x, this.cam.y - 30, (this.core.reg?.suona || ['Rintocco', 'La campana tace'])[e.muta ? 1 : 0], 't'); if (!e.muta) this.fx.ring(v.x, v.y, [1, .85, .45], 90, .8); this.segnaMeta(); await this.w(520); }
       else if (e.t === 'cedi') { Audio.sfx('ok'); this.info(`<b>${esc(e.u.name)}</b> cede il turno a ${esc(e.v.name)}`); this.refresh(); await this.w(420); this.info(''); }
       else if (e.t === 'parla') { this.info(''); v.pose = 'cast'; v.flip = e.v.v.x < v.x; this.foc = { x: e.v.x, y: e.v.y }; this.dimT = .55; Audio.sfx('bell'); await this.parla(e.q.t); this.dimT = 1; v.pose = null; this.fx.ring(e.v.v.x, e.v.v.y, [1, .82, .4], 44, .6); }
       else if (e.t === 'bluff') { v.pose = 'cast'; v.flip = e.v.v.x < v.x; this.foc = { x: e.v.x, y: e.v.y }; this.info(`<b>${esc(e.u.name)}</b><br>«${e.frase}»`); Audio.sfx('bell'); await this.w(1500); if (e.ok) { Audio.sfx('buff'); this.fx.ring(e.v.v.x, e.v.v.y, [1, .82, .4], 44, .6); this.shake = Math.max(this.shake, .3); } else { Audio.sfx('no'); this.info(`<b>${esc(e.v.name)}</b><br>«${e.risposta}»`); await this.w(1100); } v.pose = null; }

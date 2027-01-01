@@ -8,6 +8,7 @@ import { COPRO, INSIEME, PARTE } from './data/copro.js';
 import { ARRESI, RESA } from './data/resa.js';
 import { PARLA, VOLTE } from './data/parla.js';
 import { REGOLE } from './data/regole.js';
+import { REGOLE2 } from './data/regole2.js';
 import { PIU, opera, S, stats, skillsOf, diff, salita, perleDi, bloccato, eroe } from './state.js';
 export const GW = 9, GH = 6; // la larghezza vera è quella dello scontro: `core.w`
 const ALTURA = 1.25; // danni in più per chi colpisce dall'alto verso il basso
@@ -21,7 +22,7 @@ const FIAMMA = 9; // per quante azioni brucia l'erba
 const ROTTA = 1.35; // danni in più su chi ha la guardia spezzata
 export class Core {
   constructor(fight, rand = Math.random, o = {}) {
-    this.rand = rand; const f = this.f = FIGHTS[fight]; this.id = fight; this.w = f.campo?.w || GW; this.muri = new Set((f.campo?.muri || []).map(([x, y]) => x + ',' + y)); this.alture = new Set((f.campo?.alto || []).map(([x, y]) => x + ',' + y)); this.bandiere = f.meta?.k === 'bandiere' ? f.meta.posti.map(([x, y, di = 1]) => ({ x, y, di })) : []; this.sorpresa = !!o.back; this.units = []; this.round = 0; this.turn = 0; this.spezzate = this.cadute = this.fermate = 0; this.usati = {}; this.casts = []; this.voltano = []; this.cose = (f.cose || []).map(([k, x, y]) => ({ k, x, y })); this.cielo = f.cielo || null; this.evita = f.evita?.() || null; this.reg = !S.storia && REGOLE[fight] || null; this.rv = { L: [], n: this.reg?.n || 0 }; this.fama = f.fama === undefined ? null : Math.max(0, Math.min(100, Math.round(typeof f.fama === 'function' ? f.fama() : f.fama))); this.terra = new Map(Object.entries(f.terra || {}).flatMap(([k, L]) => L.map(([x, y]) => [x + ',' + y, { k }])));
+    this.rand = rand; const f = this.f = FIGHTS[fight]; this.id = fight; this.w = f.campo?.w || GW; this.muri = new Set((f.campo?.muri || []).map(([x, y]) => x + ',' + y)); this.alture = new Set((f.campo?.alto || []).map(([x, y]) => x + ',' + y)); this.bandiere = f.meta?.k === 'bandiere' ? f.meta.posti.map(([x, y, di = 1]) => ({ x, y, di })) : []; this.sorpresa = !!o.back; this.units = []; this.round = 0; this.turn = 0; this.spezzate = this.cadute = this.fermate = 0; this.usati = {}; this.casts = []; this.voltano = []; this.cose = (f.cose || []).map(([k, x, y]) => ({ k, x, y })); this.cielo = f.cielo || null; this.evita = f.evita?.() || null; this.reg = (S.storia ? REGOLE2 : REGOLE)[fight] || null; this.rv = { L: [], n: this.reg?.n || 0 }; this.fama = f.fama === undefined ? null : Math.max(0, Math.min(100, Math.round(typeof f.fama === 'function' ? f.fama() : f.fama))); this.terra = new Map(Object.entries(f.terra || {}).flatMap(([k, L]) => L.map(([x, y]) => [x + ',' + y, { k }])));
     const pos = f.campo?.pos || [[2, 3], [1, 2], [1, 4], [0, 3]]; S.party.forEach((id, i) => this.units.push(this.eroe(id, ...pos[i])));
     this.diff = diff(); this.salita = salita(this.diff); this.cnt = {}; this.fasi = [...(f.fasi || [])]; const tutti = [...f.foes, ...this.fasi.flatMap(q => q.foes || [])]; this.many = id => tutti.filter(q => q[0] === id).length > 1; for (const q of f.foes) this.foe(...q); this.meta = f.meta || null; this.marea = f.marea ? { i: 0, n: f.marea.ogni } : null; this.plausi = 0; this.viste = []; this.fatti = 0; if (this.meta?.chi) this.protetto(this.meta);
     if (S.schiera && this.schierabile) this.schiera(S.schiera); for (const u of this.units) this.fronte(u); if (o.back) for (const u of this.alive(1)) u.fac = [1, 0];
@@ -104,7 +105,7 @@ export class Core {
     if (q.e === 'apre') this.incrina(ev, v, v.gdMax && !v.rotta ? Math.min(v.gd, 2) : 0);
     if (q.e === 'cuore') for (const k of this.squadra()) { k.ps = Math.min(100, k.ps + 15); ev.push({ t: 'txt', u: k, s: '+15 PS' }); }
   }
-  // La regola del capo (data/regole.js): una per scontro, nella storia principale. `rv` è a che punto è
+  // La regola del capo (data/regole.js): una per scontro, nella storia principale e nelle storie a parte (regole2.js). `rv` è a che punto è
   get capo() { return this.units.find(u => u.boss && u.side && u.pv > 0); }
   chiave(sk) { return sk.basic ? 'atk' : sk.combo ? sk.id : sk.name; }
   // Da chi va il capo, se può arrivarci: chi lo ha colpito per ultimo, o chi prepara un'arte
@@ -119,8 +120,8 @@ export class Core {
   get legati() { const f = this.rv.f; return f && f.every(q => q.pv > 0 && this.units.includes(q)) && this.d(...f) <= this.reg.n ? f : null; }
   rInizio(ev, u) {
     const r = this.reg; if (!r || !u.boss || !u.side) return;
-    if (r.k === 'riscuote') { const v = this.squadra().filter(q => q.ps > 0).sort((a, b) => b.ps - a.ps)[0]; if (v) { const n = Math.min(r.n, v.ps); v.ps -= n; ev.push({ t: 'txt', u: v, s: `Riscosso: −${n} PS` }); } }
-    if (r.k === 'filo' && !u.salta && !this.legati) { const L = this.squadra(); let b = null, m = 99; for (const x of L) for (const y of L) if (x !== y && this.d(x, y) <= r.n) { const n = Math.hypot(x.x - y.x, x.y - y.y) + this.rand() * .5; if (n < m) { m = n; b = [x, y]; } } this.rv.f = b; if (b) for (const q of b) ev.push({ t: 'txt', u: q, s: 'Legato' }); }
+    if (r.k === 'riscuote') { const v = this.squadra().filter(q => q.ps > 0).sort((a, b) => b.ps - a.ps)[0]; if (v) { const n = Math.min(r.n, v.ps); v.ps -= n; ev.push({ t: 'txt', u: v, s: `${r.dice || 'Riscosso'}: −${n} PS` }); } }
+    if (r.k === 'filo' && !u.salta && !this.legati) { const L = this.squadra(); let b = null, m = 99; for (const x of L) for (const y of L) if (x !== y && this.d(x, y) <= r.n) { const n = Math.hypot(x.x - y.x, x.y - y.y) + this.rand() * .5; if (n < m) { m = n; b = [x, y]; } } this.rv.f = b; if (b) for (const q of b) ev.push({ t: 'txt', u: q, s: r.dice || 'Legato' }); }
   }
   // Dopo ogni azione (e dopo ogni arte che arriva, `arte`)
   rFine(ev, arte) {
