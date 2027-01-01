@@ -1087,3 +1087,11 @@ Dieci ritratti e apertura generati dall'autore (tolto uno stemma dal cappello di
 - In cima alle due pagine c'è un indice, lo stesso delle Opzioni; compare solo se la pagina supera le due schermate.
 - Oggetti da usare in un ordine fisso; incarichi conclusi e non più possibili piegati quando sono più di due.
 - Limite: la scheda Storia resta lunga, si arriva solo prima dove serve.
+
+## 0.192.0: colpi a tre
+
+- Dodici trii, ognuno con nome, effetto, animazione e tre battute dopo lo scontro; tutti e ventuno i personaggi della storia principale compaiono almeno una volta.
+- Si sbloccano da soli con gli scontri vinti insieme, anche quelli già vinti in una partita cominciata. Una volta per scontro.
+- Misurati con e senza, stesse squadre, 500 scontri per trio a Difficile: vittorie dal 62% al 63%. Uno era più forte degli altri di cinque punti, ritoccato.
+- Prova nuova `test/trii.cjs`: dati, sblocco, costo, i dodici disegni a schermo su tre misure, menu.
+- Limiti: «Auto» non usa i due che curano soltanto, come già succede con le combo che curano. Una persona che li sceglie bene ne ricava più di «Auto».
